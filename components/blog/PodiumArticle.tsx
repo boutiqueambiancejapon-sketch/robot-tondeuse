@@ -17,9 +17,14 @@ export const estClassementArticle = (slug: string) => /^meilleur-|-top-\d/.test(
 
 const marque = (nom: string) => nom.split(' ')[0]
 
-function marche(p: ProduitCite, i: number): MarchePodium {
+/** Robot de la base cité par l'encart : id de la fiche ou nom exact, jamais deviné. */
+export function robotCite(p: ProduitCite) {
   const id = slugFiche(p.name)
-  const robot = CATALOGUE.find((r) => r.id === id || `${r.marque} ${r.modele}`.toLowerCase() === p.name.toLowerCase())
+  return CATALOGUE.find((r) => r.id === id || `${r.marque} ${r.modele}`.toLowerCase() === p.name.toLowerCase())
+}
+
+function marche(p: ProduitCite, i: number): MarchePodium {
+  const robot = robotCite(p)
   const note = robot ? noteObjective(robot).note : null
   const amazonBas = prixBas(p.price)
   const releve = offresRelevees(p.name).find((o) => o.prix !== undefined && o.date && (amazonBas === undefined || o.prix < amazonBas))

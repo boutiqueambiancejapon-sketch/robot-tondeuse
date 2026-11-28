@@ -10,6 +10,8 @@ import { ArticleEnd } from '@/components/blog/ArticleEnd'
 import { Alternatives, type Alternative } from '@/components/v2/gabarits/Alternatives'
 import { BoutonMarchand, type OffreGabarit } from '@/components/v2/gabarits/BoutonMarchand'
 import { TableGamme, type LigneGamme } from './TableGamme'
+import { CarteMarche } from '@/components/v2/gabarits/CarteMarche'
+import type { PointMarche } from '@/lib/modele/carte-marche'
 import { dateFr } from '@/lib/fiche-note'
 import type { Ecart } from '@/lib/marques-base'
 import type { Question } from '@/lib/marques-base-texte'
@@ -22,6 +24,7 @@ export type DonneesMarque = {
   modifie: string
   reponse: string[]
   lignes: LigneGamme[]
+  carte: { points: PointMarche[]; source: string }
   ecarts: Ecart[]
   tranches: { label: string; nombre: number; meilleur: { nom: string; href?: string; detail: string } | null; moinsCher: string | null }[]
   offres: { nom: string; offres: OffreGabarit[] }[]
@@ -47,6 +50,13 @@ export function MarqueBase({ d }: { d: DonneesMarque }) {
         ))}
 
         <TableGamme marque={d.marque} lignes={d.lignes} />
+        <CarteMarche
+          points={d.carte.points}
+          vedettes={`robots ${d.marque}`}
+          autres="robots des autres marques"
+          source={d.carte.source}
+          titre={`${d.marque} sur la carte du marché`}
+        />
 
         <section className="g-sec" aria-labelledby="face-marche">
           <h2 id="face-marche" className="g-h2">
