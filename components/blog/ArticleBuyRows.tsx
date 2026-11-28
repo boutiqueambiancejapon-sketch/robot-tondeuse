@@ -15,7 +15,7 @@ export function ArticleBuyRows({ items, message }: Props) {
     <div className="art-buy">
       {rows.map((item) => {
         const { title, button } = wording(item.label, message)
-        const { href, rel } = merchantLink(item.url)
+        const { href, rel } = merchantLink(item.url, item.label)
         return (
           <div className="buyrow" key={item.url}>
             <p className="buy-name">{title}</p>

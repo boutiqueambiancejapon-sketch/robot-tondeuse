@@ -2,7 +2,7 @@
  * Liens marchands écrits dans l'en-tête d'un article (`stickyCta`) : texte affiché et adresse.
  * Fonctions pures, partagées par la ligne d'achat du haut d'article et la barre d'achat.
  */
-import { affiliateHref } from '@/lib/utils/affiliate'
+import { affiliateHref, amazonHref } from '@/lib/utils/affiliate'
 
 export type StickyCTAItem = {
   label: string
@@ -34,7 +34,10 @@ export function wording(label: string, message?: string): { title: string; butto
 }
 
 /** Adresse et attribut rel du lien : un lien Amazon passe par affiliateHref() (/go/... ou étiquette). */
-export function merchantLink(url: string): { href: string; rel: string } {
-  const isAmazon = url.includes('amazon.fr') || url.includes('amzn.to')
-  return isAmazon ? { href: affiliateHref(url), rel: 'nofollow sponsored noopener' } : { href: url, rel: 'noopener' }
+// Jamais de lien sortant non affilié (propriétaire, 28/11/2026) : Amazon ou Awin passent par /go/ ; toute autre boutique
+// (Castorama, site de la marque…) est remplacée par la recherche Amazon du produit.
+export function merchantLink(url: string, name = ''): { href: string; rel: string } {
+  const rel = 'nofollow sponsored noopener'
+  if (/amazon\.fr|amzn\.to|awin1\.com|tidd\.ly/.test(url)) return { href: affiliateHref(url), rel }
+  return { href: amazonHref(undefined, name || 'robot tondeuse'), rel }
 }

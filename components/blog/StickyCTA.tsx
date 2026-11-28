@@ -29,7 +29,7 @@ export function StickyCTA({ items, message }: Props) {
   if (!item?.url) return null
 
   const { title, button } = wording(item.label, message)
-  const { href, rel } = merchantLink(item.url)
+  const { href, rel } = merchantLink(item.url, item.label)
 
   return (
     <div className={visible ? 'buybar show' : 'buybar'} role="complementary" aria-label="Offre partenaire" inert={!visible}>
