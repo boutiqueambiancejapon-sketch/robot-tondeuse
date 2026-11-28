@@ -12,7 +12,7 @@ export function CodesAnnonces({ marque, annonces }: { marque: string; annonces: 
         {annonces.map((a) => (
           <li key={a.code}>
             <b>{a.code}</b> : {a.effet}, jusqu’au {dateFr(a.jusquau)}. Source :{' '}
-            <a className="lnk" href={a.href} rel="nofollow noopener" target="_blank">{a.source}</a>.
+            <span className="src-txt">{a.source}</span>.
           </li>
         ))}
       </ul>

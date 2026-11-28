@@ -6,6 +6,4 @@ hook: "Le seul robot grand public annoncé pour 10 000 m² (max 12 000 m²) : qu
 image: ""
 active: true
 stickyCta: "site"
-links:
-  - store: "site"
-    url: "https://gardenmotion.fr/products/robot-tondeuse-sans-fil-mammotion-luba-2x-awd"
+links: []

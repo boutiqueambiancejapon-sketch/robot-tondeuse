@@ -16,7 +16,7 @@ export function Releves({ releves, boutique }: { releves: PrixReleve[]; boutique
           const product = getProduct(r.slug)
           const ou = boutique ?? new URL(r.url).hostname.replace(/^www\./, '')
           return (
-            <a key={r.slug} href={r.url} rel="nofollow noopener" target="_blank" className="card mini">
+            <div key={r.slug} className="card mini">
               {product?.image ? <Image src={product.image} alt="" width={152} height={116} sizes="76px" /> : null}
               <div>
                 <h3>{product?.name ?? r.slug}</h3>
@@ -27,7 +27,7 @@ export function Releves({ releves, boutique }: { releves: PrixReleve[]; boutique
                 </p>
               </div>
               <span className="price num">{euros(r.price)}</span>
-            </a>
+            </div>
           )
         })}
       </div>

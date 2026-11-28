@@ -7,6 +7,8 @@
 
 export type RobotCatalogue = {
   id: string
+  /** ASIN Amazon.fr (scripts/catalogue-asin.mjs), vide si le modèle n'y est pas. */
+  asin?: string | null
   marque: string
   modele: string
   surface_m2: number | null

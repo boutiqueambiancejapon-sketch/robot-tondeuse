@@ -132,21 +132,20 @@ describe('JSON-LD Product de toutes les fiches reliées à la base', () => {
       }
       // Offres : seulement des relevés datés, valables jusqu'au lendemain du relevé.
       const offres = product.offers ? (product.offers.offers ?? [product.offers]) : []
-      expect(offres.length).toBe(f.offres.length)
+      const datees = f.offres.filter((o) => o.prix !== null && o.date !== null)
+      expect(offres.length).toBe(datees.length)
       offres.forEach((o: any, i: number) => {
         expect(o.priceCurrency).toBe('EUR')
-        expect(o.price).toBe(f.offres[i].prix)
-        expect(o.priceValidUntil).toBe(lendemain(f.offres[i].date))
+        expect(o.price).toBe(datees[i].prix)
+        expect(o.priceValidUntil).toBe(lendemain(datees[i].date as string))
       })
       expect(webPage.speakable.cssSelector).toEqual(['#note-resume', '#essentiel-liste'])
     })
   }
 
-  it('pilote : 2 offres datées (Cdiscount et boutique Mammotion) en AggregateOffer', () => {
+  it('pilote : aucune boutique de marque (lien non affilié) parmi les offres', () => {
     const f = ficheNote(CATALOGUE.find((x) => x.id === 'mammotion-luba-3-awd-3000')!, CATALOGUE)
-    const [product] = jsonLdProduit(f, page("p")) as unknown as [Record<string, any>]
-    expect(product.offers['@type']).toBe('AggregateOffer')
-    expect(product.offers.offerCount).toBe(f.offres.length)
+    expect(f.offres.some((o) => o.marchand.startsWith('Boutique'))).toBe(false)
     expect(lendemain('2026-11-30')).toBe('2026-12-01')
   })
 })

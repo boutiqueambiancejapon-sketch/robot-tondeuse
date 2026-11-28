@@ -32,7 +32,8 @@ export function BoutonMarchand({ offre, principal = true, place = 'bouton-marcha
 
 /** Plusieurs offres, la moins chère datée d'abord et seule en bouton plein ; mention des liens partenaires. */
 export function OffresMarchands({ offres, place = 'offres' }: { offres: OffreGabarit[]; place?: string }) {
-  if (!offres.length) return null
+  // Aucun marchand partenaire (Amazon ou flux Awin) : « hors stock », jamais un lien vers la boutique de la marque (28/11/2026).
+  if (!offres.length) return <p className="g-hors" data-place={place}>Hors stock chez nos marchands partenaires pour le moment.</p>
   const triees = [...offres].sort((a, b) => (a.prix && a.date ? a.prix : Infinity) - (b.prix && b.date ? b.prix : Infinity))
   return (
     <div className="g-offres" data-place={place}>

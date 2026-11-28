@@ -56,7 +56,7 @@ export function QuandBaisse({ marque, note }: { marque?: string; note?: PromoNot
         <p>
           {note.texte} Source :{' '}
           {note.href.startsWith('http') ? (
-            <a className="lnk" href={note.href} rel="nofollow noopener" target="_blank">{note.source}</a>
+            <span className="src-txt">{note.source}</span>
           ) : (
             <Link className="lnk" href={note.href}>{note.source}</Link>
           )}.

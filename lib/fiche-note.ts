@@ -8,7 +8,7 @@ import { releves as relevesAwin } from './offres-releves'
 import { noteFr, noteObjective, rangDansCatalogue, type NoteObjective } from './note-objective'
 import { concurrentsParDefaut, nomRobot, type RobotCatalogue } from './radar'
 
-export type OffreDatee = { marchand: string; prix: number; date: string; url: string; dispo: boolean | null }
+export type OffreDatee = { marchand: string; prix: number | null; date: string | null; url: string; dispo: boolean | null }
 type PrixDuJour = { date: string; slug: string; prix: number; dispo: boolean; page: string }
 
 const HISTORIQUE = (historiqueData as { releves: PrixDuJour[] }).releves
@@ -19,9 +19,13 @@ export function offresDatees(r: RobotCatalogue, historique: PrixDuJour[] = HISTO
   const liste: OffreDatee[] = []
   if (aw?.cdiscount) liste.push({ marchand: 'Cdiscount', prix: aw.cdiscount.prix, date: aw.cdiscount.date, url: aw.cdiscount.url, dispo: null })
   if (aw?.fnac) liste.push({ marchand: 'Fnac', prix: aw.fnac.prix, date: aw.fnac.date, url: aw.fnac.url, dispo: null })
-  const marque = historique.filter((h) => h.slug === r.id).sort((a, b) => b.date.localeCompare(a.date))[0]
-  if (marque) liste.push({ marchand: `Boutique ${r.marque}`, prix: marque.prix, date: marque.date, url: marque.page, dispo: marque.dispo })
-  return liste.filter((o) => o.prix > 0 && o.date).sort((a, b) => a.prix - b.prix)
+  // Boutique de la marque retirée (28/11/2026) : lien non affilié, interdit par le propriétaire. L'historique reste lu ailleurs.
+  void historique
+  const datees = liste.filter((o) => (o.prix ?? 0) > 0 && o.date).sort((a, b) => (a.prix ?? 0) - (b.prix ?? 0))
+  // Amazon (propriétaire, 28/11/2026 : « Amazon ou le flux, sinon hors stock ») : la fiche Amazon du modèle quand on a son ASIN.
+  // Pas de prix écrit : Amazon interdit un prix vieux de plus de 24 h, le visiteur voit le prix du jour en cliquant.
+  if (r.asin) datees.push({ marchand: 'Amazon', prix: null, date: null, url: `https://www.amazon.fr/dp/${r.asin}`, dispo: null })
+  return datees
 }
 
 const nf = new Intl.NumberFormat('fr-FR')
