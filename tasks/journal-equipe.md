@@ -2,6 +2,14 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 28/11/2026, samedi 21 h 55 (heure belge) — Dév QRT (mission « QRT à fond », étape 4 longue traîne, lot 1 : pages marque)
+
+- **Fait** : `/robot-tondeuse-<marque>` servi depuis la base pour les marques d'au moins 3 modèles qui n'ont aucune page : **Kress (29 robots), Stiga (8), Einhell (7), Sunseeker (6)** indexées, **Ambrogio (16) en noindex** (aucun prix public, donc aucune note). Chaque page : réponse chiffrée d'abord, tableau de la gamme (note, prix public daté, surface, pente, guidage, lien vers l'avis s'il existe), la marque face aux autres (6 médianes), un modèle par taille de jardin, offres Amazon ou « hors stock », mauvais choix, 3 rivaux d'autres marques, 6 ou 7 questions en FAQ JSON-LD. Lignes ajoutées dans `/marques` et le plan du site (4 adresses).
+- **Garde-fou Google** : pas de page marque pour Mammotion, Navimow, Husqvarna, Worx, Gardena, Dreame, Ecovacs, Mova, Bosch : elles ont déjà `/choisir/<marque>` ou un guide de gamme, même intention. Bosch et Stihl : 2 modèles, pas de page.
+- Contrôles : types OK, lint 0 erreur (21 avertissements anciens), 271 tests (6 nouveaux), construction OK, 1 H1 par page, 0 lien partenaire en clair, 0 lien sortant, 0 « testé ». Captures 390 px dans `~/drafts/qrt-longue-traine/lot1/` (3 défauts vus et corrigés avant envoi). Étiquette `sauvegarde-20261128-longue-traine-lot1`.
+- **Dév, lots suivants (un par passage)** : lot 2, ajouter le tableau de gamme et « face aux autres marques » aux 9 guides de gamme existants plutôt que créer des pages jumelles ; lot 3, collections QRT (« sans fil périphérique », « pente 45 % », « 1 000 m² », « moins de 1 000 € ») à fusionner avec les articles déjà en ligne sur la même requête (`robot-tondeuse-sans-fil-peripherique`, `robot-tondeuse-pente`, `robot-tondeuse-1000m2`, `meilleur-robot-tondeuse-moins-1000-euros-2026`) : bloc chiffré dans l'article, pas de nouvelle adresse ; lot 4, duels nouveaux seulement avec une demande prouvée (Search Console à lire par Claude en session) ; lot 5, « alternatives à » pour les 15 modèles les plus cherchés (liste à tirer de la Search Console).
+- **Chef, 29/11** : lire `/robot-tondeuse-kress` et `/robot-tondeuse-stiga` à 390 px.
+
 ## 28/11/2026, samedi 21 h 40 (heure belge) — Dév QRT (mission du propriétaire, site modèle étape 2b : COLLECTION, DUEL, mini-radar, tiroir COMPARER)
 
 - **Site modèle** : gabarit COLLECTION à `/<catégorie>/<critère>` (question en H1, phrase chiffrée, résumé chiffré, l'essentiel, filtres avec leur nombre, cartes notées, ≥ 4 produits sinon pas de page) et gabarit DUEL à `/<a>-vs-<b>` (chaque produit face à ses 2 voisins de prix ; verdict tiré des notes, prix datés et écarts du radar ; radar à 2 tracés ; tableau des seules différences ; une offre par produit). Radar commun à N axes (`lib/modele/radar.ts`, axes = critères du barème), SVG rendu par le serveur.

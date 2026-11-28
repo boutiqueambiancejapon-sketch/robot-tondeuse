@@ -11,6 +11,9 @@ import { currentYear } from '@/lib/utils/year'
 import { DEFAULT_OG_IMAGES } from '@/lib/og/default'
 import { getAllArticles, articleHref } from '@/lib/blog'
 import { PageTitle } from '@/components/v2/PageTitle'
+import { slugsMarqueBase, marqueDe } from '@/lib/server/marques-base'
+import { BASE } from '@/lib/server/avis-base'
+import { gamme } from '@/lib/marques-base'
 
 /** Marques sans page dédiée : la ligne renvoie vers le guide de leur gamme, s'il est publié. */
 const GUIDES_DE_GAMME = [
@@ -50,6 +53,8 @@ export default function MarquesHub() {
     return article ? [{ name: g.name, article }] : []
   })
   const choisir = articles.find((a) => a.slug === CHOISIR_UNE_MARQUE)
+  // Pages marque servies depuis la base (lib/marques-base.ts) : marques d'au moins 3 modèles sans autre page.
+  const pagesBase = slugsMarqueBase().map((slug) => ({ slug, marque: marqueDe(slug) as string }))
 
   return (
     <main id="main-content" className="v2">
@@ -78,6 +83,14 @@ export default function MarquesHub() {
               <div>
                 <h2>{name}</h2>
                 <p>{article.title}</p>
+              </div>
+            </Link>
+          ))}
+          {pagesBase.map(({ slug, marque }) => (
+            <Link className="mini" href={`/${slug}`} key={slug}>
+              <div>
+                <h2>{marque}</h2>
+                <p>{`${gamme(marque, BASE).length} robots tondeuses chiffrés, note sur 10 et rivaux`}</p>
               </div>
             </Link>
           ))}
