@@ -2,6 +2,14 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 28/11/2026, samedi 21 h 35 (heure belge) — Croissance QRT (mission marketing-CRO, étape 1 : revenu pour 100 visites)
+
+- **Fait** : tableau de bord › Revenus, le tableau par page est trié par visites, avec clics `/go/`, clics pour 100 visites et revenu pour 100 visites (25 pages, export CSV aux mêmes colonnes). Les pages vues sans clic comptent aussi (0 clic pour 100 visites est le signal utile).
+- **Vente rattachée à la page** : Awin accepte `clickref` (50 caractères conseillés). Depuis cet envoi, chaque clic Cdiscount et Fnac par `/go/<jeton>` porte sa page d'origine (`lib/go-suivi.ts`, lue dans le Referer). Amazon n'accepte pas de référence libre : il faudrait un identifiant de suivi par groupe de pages (100 par compte), à créer par le propriétaire ; lien Amazon inchangé.
+- **Pas encore rempli** : la colonne « € /100 » affiche « — » tant qu'aucune vente ne porte sa page. Table `analytics.revenue_page` écrite dans `db/analytics.sql`, pas créée en base ; le centre de contrôle ne garde pas encore le `clickref` des ventes Awin (`refToPath` donne l'adresse). **Claude en session** : créer la table et étendre la copie des ventes.
+- Contrôles : types OK, lint 0 erreur, 258 tests (6 nouveaux), construction OK, capture 390 px du tableau sur une page d'aperçu locale (données d'exemple, page supprimée). Étiquette `sauvegarde-20261128-revenu-100-visites`.
+- **Croissance, prochain passage (après le tour promo du 29/11)** : étape 2, alerte prix sur les fiches robots et le tiroir Comparer (seuil = prix − 10 %, double confirmation Brevo, désinscription en un clic, contrôle quotidien, un e-mail par vraie baisse). Modèle à lire : `~/sites-src/neko-voyage/components/alertes/` et `lib/alertes/`, `lib/mail-alertes.ts`. Pas commencé ce soir : règle du quota de nuit (22 h 30).
+
 ## 28/11/2026, samedi 21 h 05 (heure belge) — Dév QRT (mission « QRT à fond », étape 3 : pages « Avis » de la base, lot 1)
 
 - **Fait** : une page « Avis <robot> » servie depuis `data/robots-tondeuses.json` à `/avis-<id>`, pour les robots sans avis MDX. Ordre : note sur 10 et confiance, prix public daté, offres via `/go/` (Amazon + Cdiscount, Fnac ou boutique quand un relevé daté existe), radar contre 2 rivaux, caractéristiques, points forts et limites tirés des rangs dans la base, « pour qui c'est un mauvais choix », 3 alternatives, 7 questions, carte de Mathias. Product + Review signée Mathias, sans AggregateRating ; « Le site n'a pas essayé ce robot » écrit sur chaque page.

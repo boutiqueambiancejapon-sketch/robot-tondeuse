@@ -51,10 +51,10 @@ export default async function RevenuePage(props: SeoPageProps) {
             <ByPartner brands={d.brands} csv={csvHref('partenaires', query)} />
           </div>
           <div className="sd-gap">
-            <ByPage pages={d.pages} query={query} csv={csvHref('revenus-pages', query)} />
+            <ByPage pages={d.pages} pageSales={d.pageSales} query={query} csv={csvHref('revenus-pages', query)} />
           </div>
           <p className="sd-note sd-gap">
-            Ventes réelles : le total du mois reprend les commissions saisies dans le centre de contrôle (projet {SITE.controlProject}) quand il y en a. Tant que la valeur d’un clic est inconnue, les estimations restent à « € ? » : seuls les clics sont comptés.
+            Ventes réelles : le total du mois reprend les commissions saisies dans le centre de contrôle (projet {SITE.controlProject}) quand il y en a. Tant que la valeur d’un clic est inconnue, les estimations restent à « € ? » : seuls les clics sont comptés. Revenu pour 100 visites : depuis le 28/11/2026, chaque clic Fnac et Cdiscount (Awin) porte sa page d’origine ; la colonne se remplira quand le centre de contrôle gardera cette référence. Amazon ne prend pas de référence libre : il faudrait un identifiant de suivi par groupe de pages.
           </p>
         </>
       ) : (
