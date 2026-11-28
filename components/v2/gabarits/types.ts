@@ -1,4 +1,5 @@
 import type { PhotoProduit } from '@/lib/photos-produits'
+import type { AxeRadar, SerieGenerique } from '@/lib/modele/radar'
 
 /** Données d'un produit telles que les gabarits les affichent (déjà calculées côté serveur). */
 export type ProduitGabarit = {
@@ -18,4 +19,6 @@ export type ProduitGabarit = {
   /** Prix public ou relevé, affiché seulement avec sa date. */
   prix?: number | null
   prixDate?: string | null
+  /** Mini-radar de la carte (rangs parmi `total` modèles), rendu par le serveur. */
+  radar?: { axes: AxeRadar[]; serie: SerieGenerique; total: number }
 }

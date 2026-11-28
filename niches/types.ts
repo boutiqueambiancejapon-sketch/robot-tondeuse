@@ -147,7 +147,15 @@ export type Bareme = {
 }
 
 /** Collection par critère : un filtre sur les caractéristiques (≥ 4 modèles pour ouvrir une page). */
-export type CollectionDef = { id: string; label: string; champ: string; min?: number; max?: number }
+export type CollectionDef = {
+  id: string
+  label: string
+  champ: string
+  min?: number
+  max?: number
+  /** H1 de la page : la question exacte (« Quel robot tondeuse sans fil pour 1 000 m² ? »). */
+  titre?: string
+}
 
 /** Programme partenaire, dans l'ordre de préférence (Amazon d'abord). */
 export type Partenaire = { id: string; nom: string; tag?: string; actif: boolean }

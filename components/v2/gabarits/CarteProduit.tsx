@@ -4,17 +4,21 @@
  */
 import Link from 'next/link'
 import { dateCourte, euros } from '@/lib/gabarits'
+import { MiniRadar } from './MiniRadar'
 import { NoteSur10 } from './NoteSur10'
 import { VignetteProduit } from './VignetteProduit'
 import type { ProduitGabarit } from './types'
 
-type Props = { produit: ProduitGabarit; filtres?: string[]; enPlus?: React.ReactNode }
+type Props = { produit: ProduitGabarit; filtres?: string[]; enPlus?: React.ReactNode; /** Hors du lien : bouton « Comparer »… */ pied?: React.ReactNode }
 
-export function CarteProduit({ produit: p, filtres, enPlus }: Props) {
+export function CarteProduit({ produit: p, filtres, enPlus, pied }: Props) {
   const prix = p.prix && p.prixDate ? p.prix : null
   const corps = (
     <>
-      <VignetteProduit nom={p.nom} marque={p.marque} photo={p.photo} img={p.img} />
+      <div className="g-card__g">
+        <VignetteProduit nom={p.nom} marque={p.marque} photo={p.photo} img={p.img} />
+        {p.radar ? <MiniRadar axes={p.radar.axes} serie={p.radar.serie} total={p.radar.total} /> : null}
+      </div>
       <div className="g-card__t">
         <h3>{p.nom}</h3>
         {p.meta ? <p className="g-meta">{p.meta}</p> : null}
@@ -43,6 +47,7 @@ export function CarteProduit({ produit: p, filtres, enPlus }: Props) {
       ) : (
         <div className="g-card__a">{corps}</div>
       )}
+      {pied ? <div className="g-card__pied">{pied}</div> : null}
     </article>
   )
 }

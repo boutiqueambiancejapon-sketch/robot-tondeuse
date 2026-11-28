@@ -166,3 +166,8 @@ Branche `claude/review-design-files-HKwEE`. Migration en 8 batches commit par co
 - Modèle : `/meilleur-<catégorie>` calculé depuis le dossier du site (`lib/modele/classement.ts`). Podium : meilleur choix = meilleure note ; meilleur prix = mieux noté sous le prix médian ; haut de gamme = mieux noté dans le quart le plus cher. Seuls les produits notés avec un prix daté montent ; une marche sans candidat est retirée.
 - QRT : ses classements restent des articles (le texte choisit les robots). Le podium reprend donc l'ordre et les étiquettes (badge) de l'article, pas le calcul du modèle, pour ne pas contredire le texte. Seuil : 3 robots cités au moins, sinon la carte « Notre choix » reste.
 - Fond : celui des cartes V2 (`--white`, liseré `--line`), ligne du n° 1 sur `--sage` ; aucune animation.
+
+## Gabarits COLLECTION et DUEL, mini-radar, tiroir COMPARER (28/11/2026, étape 2b)
+- [x] Radar commun à N axes (`lib/modele/radar.ts`, `RadarSuperpose`, `MiniRadar`) : rang centile de 0 à 10, axe sans valeur = pas de point. QRT garde ses 6 axes (`lib/radar.ts`), passés dans la forme commune.
+- [x] Tiroir COMPARER : SVG et tableau de tous les produits rendus par le serveur, le client ne fait que montrer la sélection (2 à 4). Fond blanc uni, cadre fin, pas d'animation.
+- [x] Duel QRT : bloc ajouté seulement si les 2 robots du titre (`<a>-vs-<b>-comparatif`) sont trouvés dans la base parmi les encarts de l'article ; jamais deviné par l'ordre des encarts.
