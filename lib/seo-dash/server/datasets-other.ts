@@ -5,7 +5,7 @@ import { indexation } from './indexation'
 import { neverCrawled } from './today'
 import { param } from './page'
 import { liveSummary } from './live'
-import { revenueData } from './revenue'
+import { per100, revenueData } from './revenue'
 import { publications } from './content'
 import { technique } from './technique'
 
@@ -44,8 +44,13 @@ export const OTHER_DATASETS: Record<string, Dataset> = {
   },
   'revenus-pages': {
     file: 'revenus-par-page',
-    header: ['page', 'visites', 'clics_partenaires', 'clients_estimes', 'revenu_estime', 'marques'],
-    rows: async (pool, f) => (await revenueData(pool, f)).pages.map((p) => [p.page, p.visits, p.clicks, Math.round(p.clients * 100) / 100, Math.round(p.revenue), p.brands.map((b) => `${b.brand} ${b.n}`).join(', ')]),
+    header: ['page', 'visites', 'clics_partenaires', 'clics_pour_100_visites', 'revenu_reel', 'revenu_pour_100_visites', 'marques'],
+    rows: async (pool, f) =>
+      (await revenueData(pool, f)).pages.map((p) => {
+        const c100 = per100(p.clicks, p.visits)
+        const r100 = p.sold === null ? null : per100(p.sold, p.visits)
+        return [p.page, p.visits, p.clicks, c100 === null ? null : Math.round(c100 * 10) / 10, p.sold, r100 === null ? null : Math.round(r100 * 100) / 100, p.brands.map((b) => `${b.brand} ${b.n}`).join(', ')]
+      }),
   },
   sources: {
     file: 'sources-28-jours',

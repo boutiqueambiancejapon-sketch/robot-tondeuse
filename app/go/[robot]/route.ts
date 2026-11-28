@@ -5,6 +5,7 @@
 import { NextResponse } from 'next/server'
 import { fromGo } from '@/lib/go'
 import { filtreClic, GO_HEADERS } from '@/lib/go-filtre'
+import { pageRef, withPageRef } from '@/lib/go-suivi'
 
 export const dynamic = 'force-dynamic'
 export const runtime = 'nodejs'
@@ -17,5 +18,6 @@ export async function GET(request: Request, { params }: { params: Params }) {
   if (!to) return new NextResponse('Lien introuvable', { status: 404, headers: GO_HEADERS })
   const refus = filtreClic(request, jeton)
   if (refus) return refus
-  return NextResponse.redirect(to, { status: 302, headers: GO_HEADERS })
+  // Awin : la page d'origine part dans clickref, pour rattacher la vente à la page (lib/go-suivi.ts).
+  return NextResponse.redirect(withPageRef(to, pageRef(request.headers.get('referer'))), { status: 302, headers: GO_HEADERS })
 }

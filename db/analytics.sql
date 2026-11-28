@@ -134,6 +134,14 @@ CREATE TABLE IF NOT EXISTS analytics.revenue_sales (
   PRIMARY KEY (project, day, program)
 );
 
+-- 2026-11-28: real commissions per page of origin (Dashboard › Revenus, « revenu pour 100 visites »). Filled by the
+-- sales copy once the control centre keeps the Awin clickref (page set by /go/, lib/go-suivi.ts, refToPath gives the path)
+-- or an Amazon tracking ID per page group. Empty table or missing table: the screen shows « — ».
+CREATE TABLE IF NOT EXISTS analytics.revenue_page (
+  project text NOT NULL, day date NOT NULL, program text NOT NULL, page text NOT NULL, amount real NOT NULL, sales integer NOT NULL,
+  PRIMARY KEY (project, day, program, page)
+);
+
 ALTER TABLE analytics.gsc_site_daily OWNER TO qrt;
 ALTER TABLE analytics.gsc_page_daily OWNER TO qrt;
 ALTER TABLE analytics.gsc_qp_daily OWNER TO qrt;
@@ -144,6 +152,7 @@ ALTER TABLE analytics.link_status OWNER TO qrt;
 ALTER TABLE analytics.seo_notes OWNER TO qrt;
 ALTER TABLE analytics.seo_actions_done OWNER TO qrt;
 ALTER TABLE analytics.revenue_sales OWNER TO qrt;
+ALTER TABLE analytics.revenue_page OWNER TO qrt;
 
 -- The nightly jobs (qrt-seo-collect, qrt-revenue-sync) run as the owner's account `administrator`: it reads the
 -- stable git clone (automatic notes) and the control centre's database, which the site user can't. Narrow rights:
@@ -152,7 +161,7 @@ GRANT CONNECT ON DATABASE qrt TO administrator;
 GRANT USAGE ON SCHEMA analytics TO administrator;
 GRANT SELECT, INSERT, UPDATE, DELETE ON analytics.gsc_site_daily, analytics.gsc_page_daily, analytics.gsc_qp_daily,
   analytics.url_inspection, analytics.page_audit, analytics.page_links, analytics.link_status, analytics.seo_notes,
-  analytics.revenue_sales TO administrator;
+  analytics.revenue_sales, analytics.revenue_page TO administrator;
 GRANT USAGE ON SEQUENCE analytics.seo_notes_id_seq TO administrator;
 GRANT SELECT ON analytics.hits TO administrator;
 

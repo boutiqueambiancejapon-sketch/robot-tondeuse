@@ -18,6 +18,8 @@ export interface RevenuePage {
   clicks: number
   clients: number
   revenue: number
+  /** Real commissions tied to this page (Awin clickref, Amazon tracking ID per page); null: no sale carries a page yet. */
+  sold: number | null
   brands: { brand: string; n: number }[]
 }
 
@@ -30,6 +32,8 @@ export interface RevenueData {
   clicks: number
   views: number
   sellingVisits: number
+  /** True once at least one sale of the period carries its page (analytics.revenue_page). */
+  pageSales: boolean
   clients: number
   revenue: number
   /** amount null: no sale recorded and no value per click to estimate with. */
@@ -48,7 +52,7 @@ export async function revenueData(pool: Pool, f: Filters): Promise<RevenueData> 
   const v = new Params()
   const vSpan = tsIn(v, ranges.cur)
   const vWhere = filterSql(f, v, { pageCol: 'path', deviceCol: 'device', deviceKind: 'hits' })
-  const [clicks, views, real] = await Promise.all([
+  const [clicks, views, real, sold] = await Promise.all([
     pool.query<{ day: string; page: string; brand: string; n: number }>(
       `SELECT ${bucketSql(ranges.cur)} AS day, page, ${SITE.partner.groupSql} AS brand, count(*)::int AS n
          FROM analytics.events WHERE name = ${ev} AND ${span}${where} GROUP BY 1, 2, 3`,
@@ -60,6 +64,7 @@ export async function revenueData(pool: Pool, f: Filters): Promise<RevenueData> 
         WHERE project = $1 AND day >= date_trunc('month', now() AT TIME ZONE 'Europe/Paris')::date`,
       [SITE.controlProject],
     ),
+    pageSalesOf(pool, ranges.cur.start, ranges.cur.end),
   ])
   const idx = new Map(days.map((d, i) => [d, i]))
   const brandTot = new Map<string, number>()
@@ -77,7 +82,7 @@ export async function revenueData(pool: Pool, f: Filters): Promise<RevenueData> 
     if (s && i !== undefined) s[i] = (s[i] ?? 0) + r.n
     clients += v1.clients * r.n
     revenue += v1.revenue * r.n
-    const pg = byPage.get(r.page) ?? { page: r.page, visits: viewsBy.get(r.page) ?? 0, clicks: 0, clients: 0, revenue: 0, brands: [] }
+    const pg = byPage.get(r.page) ?? emptyPage(r.page, viewsBy.get(r.page) ?? 0)
     pg.clicks += r.n
     pg.clients += v1.clients * r.n
     pg.revenue += v1.revenue * r.n
@@ -86,8 +91,16 @@ export async function revenueData(pool: Pool, f: Filters): Promise<RevenueData> 
     else pg.brands.push({ brand: r.brand, n: r.n })
     byPage.set(r.page, pg)
   }
-  const pages = [...byPage.values()].sort((a, b) => b.clicks - a.clicks || b.revenue - a.revenue)
+  // Pages seen without any click count too (0 clicks for 100 visits is the useful signal); sorted by visits.
+  for (const [page, n] of viewsBy) if (!byPage.has(page)) byPage.set(page, emptyPage(page, n))
+  for (const [page, amount] of sold) {
+    const pg = byPage.get(page) ?? emptyPage(page, 0)
+    pg.sold = amount
+    byPage.set(page, pg)
+  }
+  const pages = [...byPage.values()].sort((a, b) => b.visits - a.visits || b.clicks - a.clicks)
   for (const pg of pages) pg.brands.sort((a, b) => b.n - a.n)
+  const byClicks = [...pages].sort((a, b) => b.clicks - a.clicks || b.revenue - a.revenue)
   const r0 = real.rows[0]
   const monthLabel = new Intl.DateTimeFormat('fr-FR', { month: 'long', timeZone: 'Europe/Paris' }).format(new Date())
   const monthEstimate = await monthEstimateOf(pool)
@@ -99,7 +112,8 @@ export async function revenueData(pool: Pool, f: Filters): Promise<RevenueData> 
     pages,
     clicks: [...brandTot.values()].reduce((a, b) => a + b, 0),
     views: views.rows.reduce((a, r) => a + r.n, 0),
-    sellingVisits: pages.slice(0, 10).reduce((a, pg) => a + pg.visits, 0),
+    sellingVisits: byClicks.slice(0, 10).reduce((a, pg) => a + pg.visits, 0),
+    pageSales: sold.size > 0,
     clients,
     revenue,
     month: r0?.amount
@@ -108,6 +122,34 @@ export async function revenueData(pool: Pool, f: Filters): Promise<RevenueData> 
         ? { label: monthLabel, amount: monthEstimate, real: false, note: 'estimation (aucune vente enregistrée ce mois-ci)' }
         : { label: monthLabel, amount: null, real: false, note: 'aucune vente enregistrée ce mois-ci, valeur d’un clic inconnue' },
   }
+}
+
+/** Clicks or euros for 100 visits; null when the page had no visit. */
+export function per100(value: number, visits: number): number | null {
+  return visits > 0 ? (value * 100) / visits : null
+}
+
+function emptyPage(page: string, visits: number): RevenuePage {
+  return { page, visits, clicks: 0, clients: 0, revenue: 0, sold: null, brands: [] }
+}
+
+/**
+ * Real commissions per page of origin over the period. Table analytics.revenue_page (db/analytics.sql) is filled once the
+ * control centre keeps the Awin clickref (set by /go/, lib/go-suivi.ts) or an Amazon tracking ID per page; until it
+ * exists or holds a row, the map is empty and the screen says the sale doesn't carry its page yet.
+ */
+async function pageSalesOf(pool: Pool, start: string, end: string): Promise<Map<string, number>> {
+  const out = new Map<string, number>()
+  const t = await pool.query<{ ok: boolean }>(`SELECT to_regclass('analytics.revenue_page') IS NOT NULL AS ok`)
+  if (!t.rows[0]?.ok) return out
+  const { rows } = await pool.query<{ page: string; amount: number }>(
+    `SELECT page, sum(amount)::float AS amount FROM analytics.revenue_page
+      WHERE project = $1 AND day BETWEEN $2::date AND $3::date
+      GROUP BY 1`,
+    [SITE.controlProject, start, end],
+  )
+  for (const r of rows) out.set(r.page, r.amount)
+  return out
 }
 
 async function monthEstimateOf(pool: Pool): Promise<number> {
