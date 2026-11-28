@@ -5,6 +5,7 @@ import { getPiscineArticles } from '@/lib/piscine'
 import { PISCINE_DOSSIER } from '@/lib/utils/piscine'
 import { PRODUIT_SLUGS } from '@/lib/comparateur'
 import { avisBaseIndexables } from '@/lib/server/avis-base'
+import { marquesIndexables } from '@/lib/server/marques-base'
 import { PROMO_BRANDS, PROMOS_CHECKED_AT, getBlackFridayBrands } from '@/lib/promos'
 
 const SITE_URL =
@@ -83,6 +84,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // ── Avis des robots de la base (/avis-<id>) : seulement les pages indexables (lib/avis-base.ts) ──
   for (const a of avisBaseIndexables()) {
     entries.push({ url: `${SITE_URL}/${a.slug}`, lastModified: new Date(a.modifie), changeFrequency: 'monthly', priority: 0.7 })
+  }
+
+  // ── Pages marque de la base (/robot-tondeuse-<marque>) : seulement les pages indexables (lib/marques-base.ts) ──
+  for (const m of marquesIndexables()) {
+    entries.push({ url: `${SITE_URL}/${m.slug}`, lastModified: new Date(m.modifie), changeFrequency: 'monthly', priority: 0.7 })
   }
 
   // ── Rubrique « Robots de piscine » : page de rubrique + ses articles (/robot-piscine/<adresse>) ──

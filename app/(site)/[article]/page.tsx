@@ -24,6 +24,7 @@ import { estClassement, metaClassement, PageClassement, slugsClassement } from '
 import { estDuel, metaDuel, PageDuel, slugsDuel } from './duel-modele'
 import { DuelArticle, robotsDuDuel } from '@/components/blog/DuelArticle'
 import { estAvisBase, metaAvisBase, PageAvisBase, slugsAvisBase } from './avis-base'
+import { estMarqueBase, metaMarqueBase, PageMarqueBase, slugsMarqueBase } from './marque-base'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? `https://${niche.domain}`
 
@@ -36,7 +37,8 @@ export function generateStaticParams() {
   const categories = [...new Set((siteActif.fiches?.catalogue ?? []).map((p) => p.categorie))]
   // + classements (/meilleur-<categorie>) et duels (/<a>-vs-<b>) du gabarit commun ; aucun sur QRT.
   // + avis des robots de la base sans avis MDX (/avis-<id>, lots de data/avis-lots.json).
-  return [...getAllStandaloneSlugs(), ...categories, ...slugsClassement(), ...slugsDuel(), ...slugsAvisBase()].map((article) => ({ article }))
+  // + pages marque des marques sans page (/robot-tondeuse-<marque>, lots de data/marques-lots.json).
+  return [...getAllStandaloneSlugs(), ...categories, ...slugsClassement(), ...slugsDuel(), ...slugsAvisBase(), ...slugsMarqueBase()].map((article) => ({ article }))
 }
 
 /** Normalise une URL d'image en URL absolue à partir de SITE_URL. */
@@ -62,6 +64,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   if (estClassement(slug)) return metaClassement(slug)
   if (estDuel(slug)) return metaDuel(slug)
   if (estAvisBase(slug)) return metaAvisBase(slug)
+  if (estMarqueBase(slug)) return metaMarqueBase(slug)
   const data = getStandaloneArticle(slug)
   if (!data) return {}
 
@@ -96,6 +99,7 @@ export default async function StandaloneArticlePage({ params }: { params: Params
   if (estClassement(slug)) return <PageClassement slug={slug} />
   if (estDuel(slug)) return <PageDuel slug={slug} />
   if (estAvisBase(slug)) return <PageAvisBase slug={slug} />
+  if (estMarqueBase(slug)) return <PageMarqueBase slug={slug} />
   const data = getStandaloneArticle(slug)
   if (!data) notFound()
 

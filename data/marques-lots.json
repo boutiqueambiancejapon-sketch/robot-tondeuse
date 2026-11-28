@@ -1,0 +1,6 @@
+{
+  "regle": "Pages « Robot tondeuse <marque> : avis et gamme » servies depuis data/robots-tondeuses.json (lib/marques-base.ts). Seulement les marques d'au moins 3 modèles qui n'ont ni page /choisir/<marque> ni guide de gamme MDX. Indexée seulement avec au moins 3 robots notés.",
+  "lots": [
+    { "n": 1, "publie_le": "2026-11-28", "marques": ["Kress", "Stiga", "Ambrogio", "Einhell", "Sunseeker"] }
+  ]
+}

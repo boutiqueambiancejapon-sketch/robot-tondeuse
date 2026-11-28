@@ -171,3 +171,8 @@ Branche `claude/review-design-files-HKwEE`. Migration en 8 batches commit par co
 - [x] Radar commun à N axes (`lib/modele/radar.ts`, `RadarSuperpose`, `MiniRadar`) : rang centile de 0 à 10, axe sans valeur = pas de point. QRT garde ses 6 axes (`lib/radar.ts`), passés dans la forme commune.
 - [x] Tiroir COMPARER : SVG et tableau de tous les produits rendus par le serveur, le client ne fait que montrer la sélection (2 à 4). Fond blanc uni, cadre fin, pas d'animation.
 - [x] Duel QRT : bloc ajouté seulement si les 2 robots du titre (`<a>-vs-<b>-comparatif`) sont trouvés dans la base parmi les encarts de l'article ; jamais deviné par l'ordre des encarts.
+
+## Longue traîne, étape 4, lot 1 : pages marque de la base (28/11/2026)
+- [x] `/robot-tondeuse-<marque>` servi depuis `data/robots-tondeuses.json` (`lib/marques-base.ts`, lots dans `data/marques-lots.json`) seulement pour les marques d'au moins 3 modèles SANS page voisine : les 5 marques de `/choisir/<marque>` et les 9 guides de gamme MDX (Dreame, Ecovacs, Mova, Navimow, Worx, Gardena, Husqvarna, Mammotion, Bosch) gardent leur page ; deux pages sur la même intention = une seule (garde-fou Google).
+- [x] Lot 1 : Kress, Stiga, Ambrogio, Einhell, Sunseeker. Donnée propre : toute la gamme chiffrée, la marque face aux autres marques (médianes), le mieux noté par tranche de surface. Noindex sous 3 robots notés : Ambrogio (aucun prix public, donc aucune note).
+- [x] Mobile 390 px : chiffres face au marché en liste (le tableau cachait les valeurs), colonnes Note et Prix juste après le nom, une seule mention « liens partenaires ».
