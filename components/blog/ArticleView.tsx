@@ -59,9 +59,11 @@ type Props = {
   radar?: ReactNode
   /** Note sur 10 et « L'essentiel en 30 secondes » (components/v2/note), sous la signature. */
   note?: ReactNode
+  /** Duels : radar à 2 tracés et seules différences (DuelArticle), sous la carte « Notre choix ». */
+  duel?: ReactNode
 }
 
-export function ArticleView({ slug, meta, catLabel, toc, related, children, after, produits = [], radar, note }: Props) {
+export function ArticleView({ slug, meta, catLabel, toc, related, children, after, produits = [], radar, note, duel }: Props) {
   const authorSlug = niche.author.slug || 'auteur'
   const authorName = niche.author.name || 'Auteur'
   // Ligne d'achat du haut et barre du bas : seulement sur les guides d'achat et les comparatifs (D8).
@@ -106,6 +108,7 @@ export function ArticleView({ slug, meta, catLabel, toc, related, children, afte
 
         {/* Classements à 3 robots ou plus : podium du gabarit commun (maquette validée le 28/11/2026). */}
         {vend ? podium ? <PodiumArticle produits={produits} /> : <NotreChoix produit={produits[0]} /> : null}
+        {duel}
 
         {meta.featureImage ? (
           <figure className="cover">

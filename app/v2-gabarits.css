@@ -103,3 +103,39 @@
     .g-podium { grid-template-columns: repeat(3, 1fr); }
   }
 }
+
+/* Collection, duel, mini-radar et tiroir Comparer (étape 2b, 28/11/2026). Pas d'animation ; couleurs des tracés : app/v2-radar.css. */
+.v2 {
+  .g-h3 { font-size: 17px; margin: 22px 0 10px; }
+  .g-card { display: flex; flex-direction: column; }
+  .g-card__g { display: grid; gap: 6px; justify-items: center; }
+  .g-mini { display: block; overflow: visible; }
+  .g-mini .radar__grille { stroke-width: 0.8; }
+  .g-mini__s { fill: var(--moss); fill-opacity: 0.22; stroke: var(--moss); stroke-width: 1.6; stroke-linejoin: round; }
+  .g-card__pied { padding: 0 12px 6px; border-top: 1px solid var(--line); }
+  .g-card__cmp { min-height: 44px; }
+  .g-radar .radar__svg { max-width: 380px; }
+  .g-verdict { background: var(--ink); color: var(--white); border-radius: var(--r); padding: 16px 18px; margin: 0 0 8px; }
+  .g-verdict p { margin: 0; font: 600 16px/1.5 var(--f-b); }
+  .g-verdict p + p { margin-top: 8px; }
+  .g-duel__plus { margin-top: 14px; }
+  .g-duel__plus a { color: var(--ink); text-decoration: underline; text-decoration-color: var(--copper); }
+  .g-diff table.tbl { min-width: 0; width: 100%; }
+  .g-diff .tbl th, .g-diff .tbl td { white-space: normal; vertical-align: top; padding: 10px 6px; font-size: 14px; }
+  .g-diff .tbl th:first-child, .g-diff .tbl td:first-child { position: static; min-width: 0; border-right: 0; background: transparent; }
+  .g-diff .tbl thead th[class*="radar__s--"] { border-bottom: 3px solid var(--radar-c); }
+  .g-diff caption { caption-side: bottom; text-align: left; }
+  .g-diff [hidden] { display: none; }
+  .g-tiroir { background: var(--white); border-radius: var(--r); padding: 14px; }
+  .g-tiroir__haut { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .g-tiroir__haut .g-h2 { margin: 0; }
+  .g-tiroir__choix { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+  .g-tiroir__choix button { min-height: 40px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--white); color: var(--ink); font: 600 14px/1.2 var(--f-b); cursor: pointer; text-align: left; }
+  .g-tiroir__choix button.on { border-color: var(--radar-c); box-shadow: inset 0 0 0 1.5px var(--radar-c); }
+  .g-tiroir__choix button:disabled { opacity: 0.5; cursor: default; }
+  .g-tiroir--js { display: none; }
+  .g-tiroir--js.g-tiroir--ouvert { display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; max-height: 85vh; overflow-y: auto; border-radius: var(--r) var(--r) 0 0; border-top: 1px solid var(--line); box-shadow: 0 -6px 20px rgba(18, 33, 27, .12); padding: 16px var(--pad) calc(16px + env(safe-area-inset-bottom)); }
+  .g-tiroir__barre { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--white); border-top: 1px solid var(--line); padding: 10px var(--pad) calc(10px + env(safe-area-inset-bottom)); font: 600 14px/1.3 var(--f-b); }
+}
+/* La barre du tiroir ne cache jamais la fin de la page. */
+body:has(.g-tiroir__barre) { padding-bottom: 72px; }

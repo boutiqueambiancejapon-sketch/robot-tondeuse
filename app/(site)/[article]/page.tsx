@@ -21,6 +21,8 @@ import { NoteFiche } from '@/components/v2/note/NoteFiche'
 import { getProduct } from '@/lib/products'
 import { siteActif } from '@/niches'
 import { estClassement, metaClassement, PageClassement, slugsClassement } from './classement-modele'
+import { estDuel, metaDuel, PageDuel, slugsDuel } from './duel-modele'
+import { DuelArticle, robotsDuDuel } from '@/components/blog/DuelArticle'
 import { estAvisBase, metaAvisBase, PageAvisBase, slugsAvisBase } from './avis-base'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? `https://${niche.domain}`
@@ -32,9 +34,9 @@ type Params = Promise<{ article: string }>
 export function generateStaticParams() {
   // + catégories des fiches du gabarit commun (/<categorie>/<produit>) ; aucune sur QRT (siteActif.fiches = null).
   const categories = [...new Set((siteActif.fiches?.catalogue ?? []).map((p) => p.categorie))]
-  // + classements du gabarit commun (/meilleur-<categorie>) ; aucun sur QRT.
+  // + classements (/meilleur-<categorie>) et duels (/<a>-vs-<b>) du gabarit commun ; aucun sur QRT.
   // + avis des robots de la base sans avis MDX (/avis-<id>, lots de data/avis-lots.json).
-  return [...getAllStandaloneSlugs(), ...categories, ...slugsClassement(), ...slugsAvisBase()].map((article) => ({ article }))
+  return [...getAllStandaloneSlugs(), ...categories, ...slugsClassement(), ...slugsDuel(), ...slugsAvisBase()].map((article) => ({ article }))
 }
 
 /** Normalise une URL d'image en URL absolue à partir de SITE_URL. */
@@ -58,6 +60,7 @@ function extractBodyImageUrls(content: string): string[] {
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { article: slug } = await params
   if (estClassement(slug)) return metaClassement(slug)
+  if (estDuel(slug)) return metaDuel(slug)
   if (estAvisBase(slug)) return metaAvisBase(slug)
   const data = getStandaloneArticle(slug)
   if (!data) return {}
@@ -91,6 +94,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 export default async function StandaloneArticlePage({ params }: { params: Params }) {
   const { article: slug } = await params
   if (estClassement(slug)) return <PageClassement slug={slug} />
+  if (estDuel(slug)) return <PageDuel slug={slug} />
   if (estAvisBase(slug)) return <PageAvisBase slug={slug} />
   const data = getStandaloneArticle(slug)
   if (!data) notFound()
@@ -168,12 +172,15 @@ export default async function StandaloneArticlePage({ params }: { params: Params
       : []),
   ]
 
+  const cites = produitsCites(content)
+  const duelRobots = robotsDuDuel(slug, cites)
+
   return (
     <>
       {jsonLd.map((schema, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       ))}
-      <ArticleView produits={produitsCites(content)} slug={slug} meta={meta} catLabel={catLabel} toc={toc} related={related} after={end} radar={robots.length ? <RadarFiche robots={robots} /> : null} note={fiche ? <NoteFiche fiche={fiche} /> : null}>
+      <ArticleView duel={duelRobots ? <DuelArticle robots={duelRobots} /> : null} produits={cites} slug={slug} meta={meta} catLabel={catLabel} toc={toc} related={related} after={end} radar={robots.length ? <RadarFiche robots={robots} /> : null} note={fiche ? <NoteFiche fiche={fiche} /> : null}>
         {body}
       </ArticleView>
     </>

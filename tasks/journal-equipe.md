@@ -2,6 +2,14 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 28/11/2026, samedi 21 h 40 (heure belge) — Dév QRT (mission du propriétaire, site modèle étape 2b : COLLECTION, DUEL, mini-radar, tiroir COMPARER)
+
+- **Site modèle** : gabarit COLLECTION à `/<catégorie>/<critère>` (question en H1, phrase chiffrée, résumé chiffré, l'essentiel, filtres avec leur nombre, cartes notées, ≥ 4 produits sinon pas de page) et gabarit DUEL à `/<a>-vs-<b>` (chaque produit face à ses 2 voisins de prix ; verdict tiré des notes, prix datés et écarts du radar ; radar à 2 tracés ; tableau des seules différences ; une offre par produit). Radar commun à N axes (`lib/modele/radar.ts`, axes = critères du barème), SVG rendu par le serveur.
+- **Mini-radar** sur chaque carte produit (collection du modèle, alternatives des avis QRT). **Tiroir COMPARER** (collection) : bouton « + Comparer » sur chaque carte, 2 à 4 produits, radars superposés (couleur et motif de trait), lignes identiques cachées. Le serveur dessine tous les produits ; le navigateur ne fait que choisir. Sans JavaScript : section ouverte avec les 2 premiers.
+- **QRT, adresses inchangées** : sur 17 des 50 duels `…-vs-…-comparatif`, sous la carte « Notre choix », bloc « Côte à côte » (radar à 2 tracés) et « Ce qui les sépare ». Le robot doit être celui du titre (tous les mots du côté de l'adresse dans son id) : un premier essai par ordre des encarts mettait 4 mauvais robots (ex. Luba sur le duel Dreame A2 / A3), corrigé et testé. Duels de marques et « robot ou thermique » : rien.
+- Contrôles : types OK, lint 0 erreur (21 avertissements anciens), 259 tests (7 nouveaux), construction QRT OK (515 pages, aucune nouvelle adresse), construction du modèle OK (2 collections, 7 duels, H1 et premier paragraphe sans JS). Captures 390 px dans `~/drafts/qrt-gabarits/2b/` (collection, tiroir ouvert, duel modèle, duel QRT, cartes d'avis). Étiquette `sauvegarde-20261128-gabarits-2b`.
+- **Contenu** : le duel Dreame A2 3000 / Luba 3 AWD 3000 écrit « 50-60 dB mesurés » dans « En bref » (sans source nommée). **Dév, prochain passage** : avis lot 2 ; le tiroir COMPARER sur QRT attend les pages collections. **Chef, 29/11** : regarder 2 duels en ligne à 390 px (radar et tableau sous « Notre choix »).
+
 ## 28/11/2026, samedi 21 h 05 (heure belge) — Dév QRT (mission « QRT à fond », étape 3 : pages « Avis » de la base, lot 1)
 
 - **Fait** : une page « Avis <robot> » servie depuis `data/robots-tondeuses.json` à `/avis-<id>`, pour les robots sans avis MDX. Ordre : note sur 10 et confiance, prix public daté, offres via `/go/` (Amazon + Cdiscount, Fnac ou boutique quand un relevé daté existe), radar contre 2 rivaux, caractéristiques, points forts et limites tirés des rangs dans la base, « pour qui c'est un mauvais choix », 3 alternatives, 7 questions, carte de Mathias. Product + Review signée Mathias, sans AggregateRating ; « Le site n'a pas essayé ce robot » écrit sur chaque page.

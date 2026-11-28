@@ -8,7 +8,9 @@ import path from 'node:path'
 import releveAmazon from '@/content/offres/photos-amazon.json'
 import type { ProduitGabarit } from '@/components/v2/gabarits/types'
 import { noteObjective } from '@/lib/note-objective'
-import type { RobotCatalogue } from '@/lib/radar'
+import { serieRadar, type RobotCatalogue } from '@/lib/radar'
+import { CATALOGUE } from '@/lib/radar-fiche'
+import { AXES_QRT, versGenerique } from '@/lib/modele/radar'
 import { choisirPhoto, type PhotoProduit, type RelevePhotosAmazon } from '@/lib/photos-produits'
 
 let hebergees: Set<string> | null = null
@@ -41,5 +43,6 @@ export function produitGabarit(r: RobotCatalogue, href?: string, slug?: string):
     note: noteObjective(r).note,
     prix: r.prix_eur,
     prixDate: r.prix_lu_le ?? null,
+    radar: { axes: AXES_QRT, serie: versGenerique(serieRadar(r, CATALOGUE)), total: CATALOGUE.length },
   }
 }
