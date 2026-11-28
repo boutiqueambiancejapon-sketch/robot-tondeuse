@@ -90,7 +90,7 @@ export default function CalendrierGazonPage() {
           <ul className="sources">
             {SOURCES_CALENDRIER.map((s) => (
               <li key={s.id}>
-                [{s.id}] <a href={s.url} rel="noopener" className="lnk">{s.label}</a>
+                [{s.id}] <span className="src-txt">{s.label}</span>
               </li>
             ))}
           </ul>

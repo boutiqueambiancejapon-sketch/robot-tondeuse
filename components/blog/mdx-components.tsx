@@ -13,6 +13,18 @@ import { CompareBar, CompareBarGroup } from './CompareBar'
 import { ProductCTA } from './ProductCTA'
 import { ArticleImage } from './ArticleImage'
 import { ProductCarousel } from './ProductCarousel'
+import Link from 'next/link'
+import { AffiliateLink } from '@/components/ui/AffiliateLink'
+
+// Liens d'un article (propriétaire, 28/11/2026 : « aucun lien non affilié sur le site ») : lien interne → Link ; lien marchand
+// affilié (Amazon, Awin, /go/) → AffiliateLink ; tout autre lien externe (sources, boutiques des marques, sites concurrents)
+// → texte simple, sans lien, pour ne jamais envoyer un visiteur ailleurs sans commission.
+const AFFILIE = /^https?:\/\/([a-z0-9-]+\.)*(amazon\.fr|amzn\.to|awin1\.com|tidd\.ly)\//i
+function ArticleLink({ href = '', children }: { href?: string; children: ReactNode }) {
+  if (href.startsWith('/') || href.startsWith('#')) return <Link href={href}>{children}</Link>
+  if (AFFILIE.test(href)) return <AffiliateLink href={href}>{children}</AffiliateLink>
+  return <span className="src-txt">{children}</span>
+}
 
 /** Même découpage que lib/toc.ts : l'ancre du H2 correspond au lien du sommaire. */
 function slugify(text: string): string {
@@ -35,6 +47,7 @@ function extractText(node: ReactNode): string {
 
 export const mdxComponents = {
   Tip, Warning, Verdict, ProConTable, PullQuote, StatCard, StatRow, CompareBar, CompareBarGroup, ProductCTA, ArticleImage, ProductCarousel,
+  a: ArticleLink,
   h2: ({ children }: { children: ReactNode }) => <h2 id={slugify(extractText(children))}>{children}</h2>,
   table: ({ children }: { children: ReactNode }) => (
     <div className="tbl-wrap">

@@ -11,7 +11,7 @@ const nf = new Intl.NumberFormat('fr-FR')
 
 export function NoteFiche({ fiche }: { fiche: FicheNote }) {
   const { note, rang, offres, essentiel, nom, robot } = fiche
-  const jour = offres[0]
+  const jour = offres.find((o) => o.prix !== null && o.date !== null) as { prix: number; date: string; marchand: string } | undefined
   return (
     <section className="note-sec" aria-labelledby="note-titre">
       <h2 id="note-titre" className="sr-only">

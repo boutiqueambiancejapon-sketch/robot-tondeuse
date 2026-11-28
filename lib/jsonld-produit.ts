@@ -63,7 +63,9 @@ export function proprietes(r: Robot) {
 export const lendemain = (iso: string) => new Date(Date.parse(`${iso}T00:00:00Z`) + 86_400_000).toISOString().slice(0, 10)
 
 function offres(f: FicheNote) {
-  const liste = f.offres.map((o) => ({
+  // Offres datées seulement (Amazon sans prix relevé n'entre pas dans le balisage).
+  const datees = f.offres.filter((o): o is typeof o & { prix: number; date: string } => o.prix !== null && o.date !== null)
+  const liste = datees.map((o) => ({
     '@type': 'Offer',
     price: o.prix,
     priceCurrency: 'EUR',
@@ -73,7 +75,7 @@ function offres(f: FicheNote) {
     ...(o.dispo === null ? {} : { availability: o.dispo ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock' }),
   }))
   if (liste.length <= 1) return liste[0]
-  const prix = f.offres.map((o) => o.prix)
+  const prix = datees.map((o) => o.prix)
   return { '@type': 'AggregateOffer', priceCurrency: 'EUR', lowPrice: Math.min(...prix), highPrice: Math.max(...prix), offerCount: liste.length, offers: liste }
 }
 
