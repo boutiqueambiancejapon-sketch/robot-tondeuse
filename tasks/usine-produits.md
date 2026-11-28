@@ -126,7 +126,11 @@ Chaque nuit, le Dév QRT :
 - vérifie le build et les contrôles ;
 - consigne le résultat dans `tasks/journal-equipe.md`.
 
-Pas de nouveau domaine avant que le modèle tienne les 4 premiers types.
+**Lancement en squelette (propriétaire, 28/11/2026)** : on n'attend pas un site fini de centaines de pages. Un nouveau site
+s'ouvre dès qu'il a un squelette propre : accueil, pilier catégorie, classement global, quelques fiches et collections solides,
+menu sans lien vers une page vide, aucun lien sortant non affilié. Ensuite il grandit chaque jour (plusieurs pages, une par
+intention), ce qui montre à Google un site actif. L'agent **Architecte produits** vérifie chaque nuit les nouvelles pages et
+fait évoluer le menu et les hubs (collection ajoutée au menu quand elle a 4 produits et une demande, hub de marque à 3 fiches).
 
 ## Ordre
 1. **QRT pilote** (Dév QRT, après le radar et la note) : collections de `tasks/collections-v1.md` + menu avec nombres + calculateur de
