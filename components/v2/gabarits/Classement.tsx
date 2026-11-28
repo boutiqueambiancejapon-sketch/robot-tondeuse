@@ -8,6 +8,7 @@ import { euros } from '@/lib/gabarits'
 import { noteFr } from '@/lib/note-objective'
 import type { DonneesClassement } from '@/lib/modele/classement'
 import { BarreCollante } from './BarreCollante'
+import { CarteMarche } from './CarteMarche'
 import { Podium } from './Podium'
 import { TableauClassement } from './TableauClassement'
 
@@ -31,6 +32,7 @@ export function Classement({ d, titre, libelle, crumbs }: Props) {
 
         <Podium marches={d.podium} place="classement-podium" />
         <TableauClassement lignes={d.lignes} titre={`Le top ${d.lignes.length}`} />
+        <CarteMarche points={d.carte} vedettes={`${libelle} du top`} autres={`${libelle} notés`} source="Prix datés de chaque fiche." />
 
         <section className="g-sec" aria-labelledby="methode">
           <h2 id="methode" className="g-h2">

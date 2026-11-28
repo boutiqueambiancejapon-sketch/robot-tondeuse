@@ -20,6 +20,7 @@ import { ArticleEnd } from './ArticleEnd'
 import { ArticleBuyRows } from './ArticleBuyRows'
 import { NotreChoix } from './NotreChoix'
 import { estClassementArticle, PodiumArticle } from './PodiumArticle'
+import { CarteArticle } from './CarteArticle'
 import { PrixCompares } from './PrixCompares'
 import type { ProduitCite } from '@/lib/produits-cites'
 import { StickyCTA } from './StickyCTA'
@@ -133,6 +134,7 @@ export function ArticleView({ slug, meta, catLabel, toc, related, children, afte
         {radar}
         <div className="prose">{children}</div>
         {vend ? <PrixCompares produits={produits} /> : null}
+        {vend && podium ? <CarteArticle produits={produits} /> : null}
         {after}
 
         <ArticleEnd faq={meta.faq} related={related} authorSlug={authorSlug} authorName={authorName} />

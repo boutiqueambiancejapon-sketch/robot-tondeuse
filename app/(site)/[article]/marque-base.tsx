@@ -13,6 +13,7 @@ import { ficheNote } from '@/lib/fiche-note'
 import { noteFr, noteObjective } from '@/lib/note-objective'
 import { concurrentsParDefaut, nomRobot } from '@/lib/radar'
 import { produitGabarit } from '@/lib/server/photos-produits'
+import { mieuxEtMoinsCher, pointsRobots, sourcePrix } from '@/lib/carte-marche-robots'
 import { niche } from '@/niche.config'
 
 export { estMarqueBase, slugsMarqueBase } from '@/lib/server/marques-base'
@@ -65,6 +66,7 @@ function donnees(m: string): DonneesMarque {
       prix: r.prix_eur ? `${nf.format(r.prix_eur)} €` : 'non publié',
       note: note(r),
     })),
+    carte: { points: pointsRobots(l, BASE, { etiquettes: mieuxEtMoinsCher(l), href: hrefRobot }), source: sourcePrix(l) },
     ecarts,
     tranches: parTranche(l).map((t) => ({
       label: t.tranche.label,

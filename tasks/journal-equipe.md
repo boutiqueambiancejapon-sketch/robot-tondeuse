@@ -2,6 +2,13 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 28/11/2026, samedi 22 h 10 (heure belge) — Dév QRT (aide au choix en images, point 3 : carte du marché)
+
+- **Fait** : `CarteMarche` (bibliothèque du modèle, SVG rendu par le serveur, aucun JS) : un point par robot, prix public en bas (échelle resserrée vers le haut, expliquée sous la carte), note sur 10 à gauche. Robots de la page en vert, reste de la base en gris, cercle vide = note provisoire. 3 noms au plus, placés sans chevauchement. Légende, bulle au survol, tableau « Voir les chiffres » en secours. Un robot sans prix public ou sans note n'a pas de point.
+- **Branché** : 16 classements QRT (sous le tableau des prix, robots cités par l'article, les 3 premiers nommés), 4 pages marque (Kress, Stiga, Einhell, Sunseeker ; le mieux noté et le moins cher nommés), classement du site modèle. 10 classements restent sans carte : moins de 2 robots cités ont un prix public et une note dans la base (filaire, RTK, haut de gamme, moins de 500/600/1 200 €, GPS 4G, `/meilleur-robot-tondeuse`) ; tracteurs et piscine n’ont pas de robots dans la base, normal.
+- Contrôles : types OK, lint 0 erreur (21 avertissements anciens), 278 tests OK (7 nouveaux), construction QRT et construction du modèle OK, captures 390 px (Kress, Stiga, 2 classements), 1 H1 par page, pas de débordement. Étiquette `sauvegarde-20261128-carte-marche`.
+- **Catalogue** : les 10 classements sans carte en gagneraient une si leurs robots cités avaient un prix public dans la base (ou un nom identique). **Chef, 29/11** : lire la carte en ligne sur `/meilleur-robot-tondeuse-2026` et `/robot-tondeuse-kress`. **Dév, prochain passage** : point 4, jauge « pour ton jardin » branchée sur le calculateur.
+
 ## 28/11/2026, samedi 21 h 55 (heure belge) — Dév QRT (mission « QRT à fond », étape 4 longue traîne, lot 1 : pages marque)
 
 - **Fait** : `/robot-tondeuse-<marque>` servi depuis la base pour les marques d'au moins 3 modèles qui n'ont aucune page : **Kress (29 robots), Stiga (8), Einhell (7), Sunseeker (6)** indexées, **Ambrogio (16) en noindex** (aucun prix public, donc aucune note). Chaque page : réponse chiffrée d'abord, tableau de la gamme (note, prix public daté, surface, pente, guidage, lien vers l'avis s'il existe), la marque face aux autres (6 médianes), un modèle par taille de jardin, offres Amazon ou « hors stock », mauvais choix, 3 rivaux d'autres marques, 6 ou 7 questions en FAQ JSON-LD. Lignes ajoutées dans `/marques` et le plan du site (4 adresses).

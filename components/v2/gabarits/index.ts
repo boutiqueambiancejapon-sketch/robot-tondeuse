@@ -2,6 +2,7 @@
 export { ActionsProduit } from './ActionsProduit'
 export { Alternatives, type Alternative } from './Alternatives'
 export { BarreCollante } from './BarreCollante'
+export { CarteMarche } from './CarteMarche'
 export { Classement } from './Classement'
 export { BoutonMarchand, OffresMarchands, type OffreGabarit } from './BoutonMarchand'
 export { CarteProduit } from './CarteProduit'

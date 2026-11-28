@@ -139,3 +139,27 @@
 }
 /* La barre du tiroir ne cache jamais la fin de la page. */
 body:has(.g-tiroir__barre) { padding-bottom: 72px; }
+
+/* Carte du marché (prix × note), components/v2/gabarits/CarteMarche.tsx. SVG serveur, aucune animation.
+   Accent = produits de la page ; gris = reste du marché ; cercle vide = note provisoire (forme, pas seulement couleur). */
+.v2 {
+  .g-carte__fig { margin: 12px 0 0; }
+  .g-carte__svg { display: block; width: 100%; max-width: 520px; height: auto; overflow: visible; }
+  .g-carte__grille { stroke: var(--line); stroke-width: 1; }
+  .g-carte__base { stroke: var(--muted); stroke-width: 1; }
+  .g-carte__axe { font: 500 12px/1 var(--f-b); fill: var(--muted); }
+  .g-carte__lbl { font: 700 12px/1 var(--f-b); fill: var(--ink); paint-order: stroke; stroke: var(--paper); stroke-width: 3px; stroke-linejoin: round; }
+  .g-carte__autre { fill: var(--muted); fill-opacity: .3; }
+  .g-carte__cible { fill: transparent; }
+  .g-carte__pt { fill: var(--moss); stroke: var(--paper); stroke-width: 2; }
+  .g-carte__pt--vide { fill: var(--paper); stroke: var(--moss); stroke-width: 2; }
+  .g-carte__v:hover .g-carte__pt { stroke-width: 3; }
+  .g-carte__leg { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 10px 0 0; padding: 0; list-style: none; font: 600 14px/1.35 var(--f-b); color: var(--ink); }
+  .g-carte__leg li { display: flex; align-items: center; gap: 8px; min-height: 28px; }
+  .g-carte__puce { flex: none; width: 11px; height: 11px; border-radius: 50%; background: var(--moss); }
+  .g-carte__puce--vide { background: var(--paper); border: 2px solid var(--moss); }
+  .g-carte__puce--autre { width: 7px; height: 7px; background: var(--muted); opacity: .45; }
+  .g-carte__tab { margin-top: 12px; }
+  .g-carte__tab summary { min-height: 44px; display: flex; align-items: center; font: 600 15px/1.3 var(--f-b); color: var(--ink); cursor: pointer; }
+  .g-carte__tab table.tbl { min-width: 0; }
+}
