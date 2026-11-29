@@ -5,6 +5,7 @@
  */
 
 import type { Metadata } from 'next'
+import { STUB_SLUGS } from '@/lib/stub-slugs'
 import { getAllArticles, getCategories } from '@/lib/blog'
 import { currentYear } from '@/lib/utils/year'
 import { ArticleCard } from '@/components/blog/ArticleCard'
@@ -44,7 +45,7 @@ export default async function BlogPage({ searchParams }: { searchParams: SearchP
   const { page = '1' } = await searchParams
   const currentPage = Math.max(1, parseInt(page) || 1)
 
-  const allArticles = getAllArticles()
+  const allArticles = getAllArticles().filter((a) => !STUB_SLUGS.has(a.slug))
   const categories = getCategories()
   const [featured, ...rest] = allArticles
 

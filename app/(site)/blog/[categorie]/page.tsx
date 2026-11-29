@@ -6,6 +6,7 @@
 
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
+import { STUB_SLUGS } from '@/lib/stub-slugs'
 import { getAllArticles, getCategories, CATEGORY_LABELS } from '@/lib/blog'
 import { currentYear } from '@/lib/utils/year'
 import { ArticleCard } from '@/components/blog/ArticleCard'
@@ -51,7 +52,7 @@ export default async function CategoryPage({
   const { page = '1' } = await searchParams
   const currentPage = Math.max(1, parseInt(page) || 1)
 
-  const all = getAllArticles().filter((a) => a.categorie === categorie)
+  const all = getAllArticles().filter((a) => a.categorie === categorie && !STUB_SLUGS.has(a.slug))
   if (all.length === 0) notFound()
 
   const label = CATEGORY_LABELS[categorie] ?? categorie
