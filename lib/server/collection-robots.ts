@@ -1,0 +1,101 @@
+import 'server-only'
+/**
+ * Données de la page /robots-tondeuses : une carte par robot en vente ou non (robots arrêtés exclus), prête pour le rendu
+ * serveur, et les détails de la fenêtre « Plus d'infos » (lus par le navigateur dans /robots-tondeuses/donnees).
+ * Achat : la fiche Amazon (ASIN connu) ou le relevé Cdiscount/Fnac du flux Awin ; sinon « hors stock » (propriétaire, 28/11/2026).
+ */
+import type { Achat, CarteCollection, PrixCarte } from '@/lib/collection-page'
+import type { RobotBase } from '@/lib/avis-base'
+import { clesRobot, groupesRobots, kebab, type GroupeFiltre } from '@/lib/collection-robots'
+import { offresDatees } from '@/lib/fiche-note'
+import { affiliateHref } from '@/lib/utils/affiliate'
+import { BASE, hrefsRobots } from '@/lib/server/avis-base'
+import { marquesIndexables } from '@/lib/server/marques-base'
+import { slugMarque } from '@/lib/marques-base'
+import { produitGabarit } from '@/lib/server/photos-produits'
+import { AXES_QRT, type AxeRadar, type SerieGenerique } from '@/lib/modele/radar'
+import { nomRobot } from '@/lib/radar'
+
+export type { Achat, PrixCarte } from '@/lib/collection-page'
+export type CarteRobot = CarteCollection
+
+const nf = new Intl.NumberFormat('fr-FR')
+const GUIDE: Record<string, string> = { rtk: 'GPS RTK', lidar: 'LiDAR', vision: 'caméra', fil: 'câble' }
+
+/** Robots de la page : tous ceux de la base, sauf les modèles arrêtés. */
+export const robotsCollection = (): RobotBase[] => BASE.filter((r) => !r.arrete)
+
+/**
+ * Offre du bouton : le relevé Awin daté le moins cher (son prix est affiché à côté, même marchand), sinon la fiche Amazon
+ * (sans prix : Amazon interdit d'afficher un prix vieux de plus de 24 h). Prix et bouton ne mélangent jamais deux marchands.
+ */
+export function achatDe(r: RobotBase): Achat | null {
+  const o = offresDatees(r)
+  const choisie = o.find((x) => x.prix && x.date) ?? o.find((x) => x.marchand === 'Amazon')
+  return choisie ? { marchand: choisie.marchand, url: affiliateHref(choisie.url), prix: choisie.prix, date: choisie.date } : null
+}
+
+export function prixDe(r: RobotBase): PrixCarte | null {
+  const d = offresDatees(r).find((x) => x.prix && x.date)
+  if (d) return { montant: d.prix as number, date: d.date as string, source: `${d.marchand}, relevé` }
+  if (r.prix_eur && r.prix_lu_le) return { montant: r.prix_eur, date: r.prix_lu_le, source: `prix public ${r.marque}` }
+  return null
+}
+
+let enCache: CarteRobot[] | null = null
+
+/** Calculées une fois par processus : la base et les articles ne changent qu'à la construction du site. */
+export function cartesRobots(): CarteRobot[] {
+  if (!enCache) enCache = calculerCartes()
+  return enCache
+}
+
+function calculerCartes(): CarteRobot[] {
+  const avis = hrefsRobots(robotsCollection().map((r) => r.id))
+  return robotsCollection().map((r) => {
+    const g = produitGabarit(r)
+    const prix = prixDe(r)
+    const meta = [r.surface_m2 ? `${nf.format(r.surface_m2)} m²` : null, r.pente_pct ? `${r.pente_pct} %` : null, r.guidage.split('+').map((x) => GUIDE[x] ?? x).join(' + ')]
+    return {
+      id: r.id,
+      nom: nomRobot(r),
+      marque: r.marque,
+      href: avis.get(r.id),
+      photo: g.photo ?? null,
+      note: g.note,
+      serie: g.radar?.serie as SerieGenerique,
+      achat: achatDe(r),
+      prix,
+      meta: meta.filter(Boolean).join(' · '),
+      cles: clesRobot(r, prix?.montant ?? null),
+      tri: { note: g.note, prix: prix?.montant ?? null, surface: r.surface_m2, nom: nomRobot(r) },
+    }
+  })
+}
+
+export const groupes = (): GroupeFiltre[] => groupesRobots(robotsCollection())
+export const AXES: AxeRadar[] = AXES_QRT
+
+/**
+ * Filtres qui ont déjà leur page publiée et indexée : classements et guides du site, pages marque de la base.
+ * Les adresses sont vérifiées par tests/collection-robots.test.ts (article présent, pas de renvoi).
+ */
+export const PAGES_ARTICLES: Record<string, string> = {
+  'surface:jusqua-500': '/quel-robot-tondeuse-pour-petit-jardin',
+  'surface:500-1000': '/quel-robot-tondeuse-jardin-500-1000-m2-moyen',
+  'surface:plus-2000': '/meilleur-robot-tondeuse-grand-terrain',
+  'budget:moins-500': '/meilleur-robot-tondeuse-moins-500-euros-2026',
+  'budget:moins-1000': '/meilleur-robot-tondeuse-moins-1000-euros-2026',
+  'budget:moins-1500': '/meilleur-robot-tondeuse-moins-1500-euros-2026',
+  'guidage:rtk': '/meilleur-robot-tondeuse-rtk-top-5-2026',
+  'guidage:lidar': '/robot-tondeuse-lidar-top-5-2026',
+  'guidage:fil': '/meilleur-robot-tondeuse-filaire-cable-peripherique-top-6-2026',
+  'bruit:silencieux': '/robot-tondeuse-silencieux-top-6-2026',
+}
+
+export function pagesPubliees(): Record<string, string> {
+  const t = { ...PAGES_ARTICLES }
+  const indexees = new Set(marquesIndexables().map((m) => m.slug))
+  for (const m of new Set(robotsCollection().map((r) => r.marque))) if (indexees.has(slugMarque(m))) t[`marque:${kebab(m)}`] = `/${slugMarque(m)}`
+  return t
+}
