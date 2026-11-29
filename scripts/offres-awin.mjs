@@ -86,9 +86,11 @@ async function scan(file, store) {
       const pos = n.mots.map((w) => t.indexOf(w)).filter((i) => i >= 0)
       const entre = t.slice(Math.min(...pos), Math.max(...pos) + 1)
       if (entre.some((w) => /\d/.test(w) && !n.mots.includes(w))) continue
-      // Ni variante juste après le nom (« i220 LiDAR Pro » n'est pas « i220 LiDAR »).
+      // Ni variante juste après le nom (« i220 LiDAR Pro » n'est pas « i220 LiDAR »,
+      // « Estate 384 M » n'est pas « Estate 384 » : une lettre seule marque une autre version).
       const apres = t[Math.max(...pos) + 1]
-      if (['pro', 'plus', 'max', 'ultra', 'mini', 'lite', 'x', 'awd'].includes(apres) && !n.mots.includes(apres)) continue
+      const variante = ['pro', 'plus', 'max', 'ultra', 'mini', 'lite', 'x', 'awd'].includes(apres) || /^[a-z]$/.test(apres ?? '')
+      if (variante && !n.mots.includes(apres)) continue
       const key = `nom:${n.cle}`
       const best = found[key]
       if (!best || price < best.prix) found[key] = { prix: price, url: row[head.aw_deep_link], nom: name.slice(0, 140), date: today }

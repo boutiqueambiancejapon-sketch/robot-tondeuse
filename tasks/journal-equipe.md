@@ -2,6 +2,13 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 29/11/2026, dimanche matin (heure belge) — Chef QRT (contrôle du dimanche)
+
+- **En ligne** : 13 adresses lues, 12 pages en 200 avec 1 H1, ancien lien Luba en 308, 0 lien sortant non affilié (les liens vers Labomaison, PCWorld… du texte MDX sont bien retirés à l'affichage). 6 captures à 390 px (accueil, article tracteur de la nuit, `/avis-stiga-a-140v`, `/robot-tondeuse-kress`, duel Luba 3 AWD / X4, classement général). Correction d'hier du classement moins de 3 000 € en ligne. Recherche large des faux essais : seulement des essais nommés (Presse-citron, Les Alexiens, Café du Geek).
+- **Corrigé** : article tracteur `/quel-tracteur-tondeuse-pour-3000m2`, la carte « Notre choix » Stiga Estate 384 (hydrostatique) affichait « Cdiscount 1 699 € », prix de l'**Estate 384 M** (boîte mécanique). Offre retirée de `offres.json` ; `scripts/offres-awin.mjs` refuse désormais une lettre seule juste après le nom (« Estate 384 M » n'est pas « Estate 384 »). Aucune autre offre touchée. H1 du classement général : 5 lignes → « Les 10 meilleurs robots tondeuses » ; « 3 000 m² » insécable dans le H1 du tracteur.
+- **Toujours bloquant** : `historique-awin.json` vide (0 ligne) alors que le relevé tourne maintenant deux fois par jour : le script du serveur ne l'enregistre pas (Claude en session, liste du propriétaire). Liste du propriétaire : 4 points, ajouté le choix de la prochaine niche.
+- **Dév** : jauge « pour ton jardin », plus 3 petits défauts (accueil « 55 robots » contre 190 dans la base, tableau « ces robots » sur l'article tracteur, LUBA 2 AWD 5000X à 10,0). **Contenu** : les 10 articles sans lien entrant (liste de l'Architecte), puis l'article piscine. **Chef, 30/11** : bilan de la semaine.
+
 ## 29/11/2026, dimanche 4 h 40 (heure belge) — Architecte produits (1er passage : liens, menu, hubs)
 
 - **Relevé** (construction locale, 530 pages, liens comptés dans le corps des pages hors menu) : nouvelles pages depuis le 27/11 = 20 avis de la base (lots 1 et 2), 5 pages marque, guide `/quel-tracteur-tondeuse-pour-3000m2`, guide piscine, duel Luba 3 AWD / Navimow X4. **17 avis sur 20 n'étaient reliés à aucun classement** (seulement à `/choisir/<marque>` ou à une page marque).
