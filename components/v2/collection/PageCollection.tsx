@@ -35,9 +35,9 @@ type Props = {
   arbre: Branche[]
   antiConseil?: string
   faq: { q: string; a: string }[]
-  /** Encart « Mon jardin » au-dessus des filtres (QRT : JardinCollection). */
+  /** Encart « Mon jardin », dans son bouton replié de la barre des filtres (QRT : JardinCollection). */
   jardin?: ReactNode
-  /** Carte du marché des produits filtrés, sous les filtres (QRT : CarteMarcheCollection). */
+  /** Carte du marché des produits filtrés, repliée sous les filtres pour que la grille vienne d'abord (QRT : CarteMarcheCollection). */
   marche?: ReactNode
   /** « robot », « produit » : compteur et tiroir. */
   mot?: string
@@ -51,7 +51,6 @@ export function PageCollection(p: Props) {
       <div className="wrap cr">
         <PageTitle title={p.h1} pose="balance" crumbs={p.crumbs} />
         <div className="g-lead">{p.intro}</div>
-        {p.jardin}
         <FiltresRobots
           groupes={p.groupes}
           depart={p.filtres}
@@ -63,8 +62,14 @@ export function PageCollection(p: Props) {
           action={p.adresse}
           tris={p.tris ?? TRIS}
           mot={p.mot}
+          jardin={p.jardin}
         />
-        {p.marche}
+        {p.marche ? (
+          <details className="cr-marche">
+            <summary>Voir la carte du marché (prix et note)</summary>
+            {p.marche}
+          </details>
+        ) : null}
         {gardees.length === 0 ? <p className="g-note">Aucun modèle ne répond à tous ces filtres : retirez-en un.</p> : null}
         <ul className="cr-grille" id="cr-grille">
           {triees.map((c) => (

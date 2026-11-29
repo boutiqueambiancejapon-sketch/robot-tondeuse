@@ -3,7 +3,7 @@
  * Chaque lien robot mène à la page collection filtrée, et le nombre affiché est celui des cartes de cette page :
  * il est compté dans la base que lit /robots-tondeuses, jamais écrit à la main.
  */
-import { requete, type GroupeFiltre } from '@/lib/collection-robots'
+import { MARQUES_PRINCIPALES, requete, type GroupeFiltre } from '@/lib/collection-robots'
 import { cartesRobots, groupes, pagesPubliees } from './collection-robots'
 
 export type LienMenu = { href: string; label: string; n?: number }
@@ -18,8 +18,6 @@ export type DonneesMenu = { onglets: OngletMenu[]; index: LienMenu[]; total: num
 
 const COLLECTION = '/robots-tondeuses'
 
-/** Marques montrées dans le menu, dans l'ordre du propriétaire (29/11). Les autres sont sur /marques. */
-const MARQUES = ['Mammotion', 'Husqvarna', 'Segway Navimow', 'Worx', 'Gardena', 'Dreame']
 
 /** Duels entre robots chers (priorité du 18/11). Pas de « les plus cherchés » tant qu'on n'a pas les chiffres de Google. */
 const DUELS: LienMenu[] = [
@@ -35,7 +33,7 @@ export function menuV3(): DonneesMenu {
   const g = groupes()
   const marquesPubliees = pagesPubliees()
   const compte = (cle: string) => cartes.filter((c) => c.cles.includes(cle)).length
-  const filtre = (groupe: string, option: string): string => `${COLLECTION}${requete({ choix: { [groupe]: option }, tri: 'note' }, g)}`
+  const filtre = (groupe: string, option: string): string => `${COLLECTION}${requete({ choix: { [groupe]: [option] }, tri: 'note' }, g)}`
   const option = (groupe: string, id: string, label?: string): LienMenu => {
     const o = (g.find((x) => x.id === groupe) as GroupeFiltre).options.find((x) => x.id === id)
     if (!o) throw new Error(`Filtre inconnu : ${groupe}:${id}`)
@@ -59,7 +57,7 @@ export function menuV3(): DonneesMenu {
       { titre: 'Guidage', liens: tous('guidage') },
       { titre: 'Terrain', liens: tous('pente', { '35': 'Pente de 35 % et plus', '45': 'Pente de 45 % et plus', '70': 'Pente de 70 % et plus' }) },
       { titre: 'Budget', liens: tous('budget') },
-      { titre: 'Marque', liens: [...MARQUES.map(lienMarque), { href: '/marques', label: 'Toutes les marques' }] },
+      { titre: 'Marque', liens: [...MARQUES_PRINCIPALES.map(lienMarque), { href: '/marques', label: 'Toutes les marques' }] },
       {
         titre: 'Besoin',
         liens: [

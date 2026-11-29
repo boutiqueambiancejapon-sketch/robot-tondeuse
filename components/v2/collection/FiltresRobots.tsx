@@ -1,15 +1,24 @@
 'use client'
 /**
- * FiltresRobots — filtres et tri de /robots-tondeuses. Sans JavaScript : un formulaire GET (le serveur filtre et trie).
+ * FiltresRobots — filtres et tri de /robots-tondeuses, au modèle des sites marchands (propriétaire, 29/11/2026 : « les
+ * filtres prennent trop de place »). Ordinateur : une ligne de boutons repliés (Surface ▾ … Plus ▾, Trier ▾). iPhone :
+ * un bouton « Filtres (n) » qui ouvre un panneau plein écran, critères en accordéon, « Voir les N robots » en bas.
+ * Filtres actifs en étiquettes retirables. Sans JavaScript : formulaire GET (le serveur filtre et trie).
  * Avec JavaScript : chaque choix s'applique tout de suite aux cartes rendues par le serveur (hidden, ordre du DOM),
- * l'adresse suit (?surface=…, replaceState) et le compteur annonce le nombre de résultats.
+ * l'adresse suit (replaceState) et le compteur annonce le nombre de résultats.
  */
 import Link from 'next/link'
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { useJardin } from '@/components/v2/jardin/useJardin'
 import { juger } from '@/lib/mon-jardin'
 import { annoncerGardees } from './cartes-gardees'
-import { comparer, compter, filtresActifs, garde, pagePubliee, requete, TRIS, type Filtres, type GroupeFiltre, type Tri } from '@/lib/collection-robots'
+import { Deroulant } from './Deroulant'
+import { EtiquettesFiltres } from './EtiquettesFiltres'
+import { GroupeOptions } from './GroupeOptions'
+import { PanneauFiltres } from './PanneauFiltres'
+import { TriRobots } from './TriRobots'
+import { useBarreFiltres } from './useBarreFiltres'
+import { basculer, comparer, compter, filtresActifs, garde, pagePubliee, requete, TRIS, type Filtres, type GroupeFiltre, type Tri } from '@/lib/collection-robots'
 
 type Props = {
   groupes: GroupeFiltre[]
@@ -25,37 +34,33 @@ type Props = {
   tris?: { id: Tri; label: string }[]
   /** Nom d'un produit au singulier (« robot », « produit ») ; le pluriel prend un s. */
   mot?: string
+  /** Encart « Mon jardin » (QRT), rangé dans son propre bouton replié. */
+  jardin?: ReactNode
 }
 type Carte = { el: HTMLElement; cles: string[]; note: number | null; prix: number | null; surface: number | null; pente: number | null; nom: string }
 
 const num = (s: string | undefined) => (s ? Number(s) : null)
 const rien = () => () => {}
+const FORM = 'cr-form'
+/** Les cartes rendues par le serveur, avec ce qu'il faut pour filtrer et trier sans recharger. */
+const lireCartes = (cible: string): Carte[] =>
+  [...document.querySelectorAll<HTMLElement>(`#${cible} > [data-k]`)].map((el) => ({
+    el,
+    cles: (el.dataset.k ?? '').split(' '),
+    note: num(el.dataset.note),
+    prix: num(el.dataset.prix),
+    surface: num(el.dataset.surface),
+    pente: num(el.dataset.pente),
+    nom: el.querySelector('h3')?.textContent ?? '',
+  }))
 
-export function FiltresRobots({ groupes, depart, total, nombresDepart, resultatsDepart, publiees, cible, action, tris = TRIS, mot = 'robot' }: Props) {
+export function FiltresRobots({ groupes, depart, total, nombresDepart, resultatsDepart, publiees, cible, action, tris = TRIS, mot = 'robot', jardin: encartJardin }: Props) {
   const [f, setF] = useState<Filtres>(depart)
-  const panneau = useRef<HTMLDetailsElement>(null)
+  const barre = useRef<HTMLDivElement>(null)
   // Vrai dans le navigateur, faux dans le HTML du serveur : les cartes sont alors lues une fois dans la page.
   const js = useSyncExternalStore(rien, () => true, () => false)
-  const cartes = useMemo<Carte[]>(
-    () =>
-      js
-        ? [...document.querySelectorAll<HTMLElement>(`#${cible} > [data-k]`)].map((el) => ({
-            el,
-            cles: (el.dataset.k ?? '').split(' '),
-            note: num(el.dataset.note),
-            prix: num(el.dataset.prix),
-            surface: num(el.dataset.surface),
-            pente: num(el.dataset.pente),
-            nom: el.querySelector('h3')?.textContent ?? '',
-          }))
-        : [],
-    [js, cible],
-  )
-
-  useEffect(() => {
-    document.documentElement.classList.add('cr-avec-js')
-    if (window.matchMedia('(min-width: 900px)').matches && panneau.current) panneau.current.open = true
-  }, [])
+  const { ouvert, ouvrir, fermer, titrePanneau, bouton } = useBarreFiltres(barre, cible)
+  const cartes = useMemo<Carte[]>(() => (js ? lireCartes(cible) : []), [js, cible])
 
   // « Mon jardin » : case cochée, les robots qui ne conviennent pas sortent aussi de la liste.
   const jardin = useJardin()
@@ -78,63 +83,58 @@ export function FiltresRobots({ groupes, depart, total, nombresDepart, resultats
     annoncerGardees(restantes.map((c) => c.el.dataset.id ?? ''))
   }, [cartes, restantes, f, groupes, cible, action])
 
-  const choisir = (g: string, o: string) =>
-    setF((x) => {
-      const choix = { ...x.choix }
-      if (o) choix[g] = o
-      else delete choix[g]
-      return { ...x, choix }
-    })
+  const choisir = (g: GroupeFiltre, o: string) => setF((x) => ({ ...x, choix: basculer(x.choix, g, o) }))
+  const effacer = () => setF((x) => ({ ...x, choix: {} }))
   const n = cartes.length ? restantes.length : resultatsDepart
+  const resultats = `${n} ${mot}${n > 1 ? 's' : ''}`
   const page = pagePubliee(f.choix, publiees)
   const actifs = filtresActifs(f)
+  const coches = (g: GroupeFiltre) => f.choix[g.id] ?? []
+  const options = (g: GroupeFiltre, titre?: boolean) => (
+    <GroupeOptions key={g.id} g={g} coches={coches(g)} nombres={nombres} form={FORM} js={js} titre={titre} onBasculer={(o) => choisir(g, o)} />
+  )
+  const plus = groupes.filter((g) => g.plus)
 
   return (
     <div className="cr-filtres">
-      <details ref={panneau} className="cr-filtres__panneau">
-        <summary>Filtrer et trier{actifs ? ` (${actifs} filtre${actifs > 1 ? 's' : ''})` : ''}</summary>
-        <form method="get" action={action} onSubmit={(e) => e.preventDefault()}>
-          {groupes.map((g) => (
-            <fieldset key={g.id} className="cr-groupe">
-              <legend>{g.label}</legend>
-              <label className={!f.choix[g.id] ? 'on' : undefined}>
-                <input type="radio" name={g.id} value="" checked={!f.choix[g.id]} onChange={() => choisir(g.id, '')} />
-                Tous
-              </label>
-              {g.options.map((o) => {
-                const k = nombres[`${g.id}:${o.id}`]
-                return (
-                  <label key={o.id} className={f.choix[g.id] === o.id ? 'on' : undefined} data-vide={k === 0 ? '' : undefined}>
-                    <input type="radio" name={g.id} value={o.id} checked={f.choix[g.id] === o.id} onChange={() => choisir(g.id, o.id)} />
-                    {o.label}
-                    <em>{k ?? 0}</em>
-                  </label>
-                )
-              })}
-            </fieldset>
-          ))}
-          <label className="cr-tri">
-            Trier par
-            <select name="tri" value={f.tri} onChange={(e) => setF((x) => ({ ...x, tri: e.target.value as Tri }))}>
-              {tris.map((t) => (
-                <option key={t.id} value={t.id}>
-                  {t.label}
-                </option>
-              ))}
-            </select>
-          </label>
+      <div className="cr-barre" ref={barre}>
+        <button type="button" ref={bouton} className="cr-ouvrir cr-js" aria-expanded={ouvert} aria-controls="cr-panneau" onClick={ouvrir}>
+          Filtres{actifs ? ` (${actifs})` : ''}
+        </button>
+        <PanneauFiltres ouvert={ouvert} titre={titrePanneau} resultats={resultats} actifs={actifs} onEffacer={effacer} onFermer={fermer}>
+          {groupes
+            .filter((g) => !g.plus)
+            .map((g) => (
+              <Deroulant key={g.id} label={g.court ?? g.label} n={coches(g).length}>
+                {options(g)}
+              </Deroulant>
+            ))}
+          {plus.length ? (
+            <Deroulant label={<>Plus<span className="cr-tel"> de critères</span></>} n={plus.reduce((k, g) => k + coches(g).length, 0)}>
+              {plus.map((g) => options(g, true))}
+            </Deroulant>
+          ) : null}
+        </PanneauFiltres>
+        {encartJardin ? (
+          <Deroulant label="Mon jardin" sorte="liste" className="cr-dd--jardin cr-js">
+            {encartJardin}
+          </Deroulant>
+        ) : null}
+        <TriRobots tris={tris} tri={f.tri} form={FORM} onTrier={(tri) => setF((x) => ({ ...x, tri }))} />
+        <form id={FORM} method="get" action={action} onSubmit={(e) => e.preventDefault()}>
           <noscript>
             <button type="submit" className="btn g-btn">
-              Afficher les robots
+              Afficher les {mot}s
             </button>
           </noscript>
         </form>
-      </details>
+      </div>
+      <EtiquettesFiltres groupes={groupes} choix={f.choix} onRetirer={choisir} />
       <p className="cr-compteur" aria-live="polite">
-        {`${n} ${mot}${n > 1 ? 's' : ''} sur ${total}`}
+        {`${resultats} sur ${total}`}
         {actifs ? (
-          <button type="button" className="g-ghost" onClick={() => setF((x) => ({ ...x, choix: {} }))}>
-            Effacer les filtres
+          <button type="button" className="g-ghost cr-js" onClick={effacer}>
+            Tout effacer
           </button>
         ) : null}
       </p>

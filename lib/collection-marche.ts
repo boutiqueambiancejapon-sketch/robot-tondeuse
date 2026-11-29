@@ -8,7 +8,7 @@ import { garde } from './collection-robots'
 export type PointCollection = PointMarche & { cles: string[] }
 
 /** `garder` : filtres de l'adresse (rendu serveur) ou liste des ids gardés par le navigateur (filtres et « Mon jardin »). */
-export function pointsFiltres(points: PointCollection[], garder: Record<string, string> | string[]): PointMarche[] {
+export function pointsFiltres(points: PointCollection[], garder: Record<string, string[]> | string[]): PointMarche[] {
   const ok = Array.isArray(garder) ? ((ids: Set<string>) => (p: PointCollection) => ids.has(p.id))(new Set(garder)) : (p: PointCollection) => garde(p.cles, garder)
   const v = points.filter(ok)
   const mieux = [...v].sort((a, b) => b.note - a.note || a.prix - b.prix)[0]

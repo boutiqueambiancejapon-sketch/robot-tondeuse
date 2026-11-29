@@ -7,7 +7,7 @@ const p = (id: string, prix: number, note: number, cles: string[]): PointCollect
 describe('carte du marché de /robots-tondeuses', () => {
   it('les robots filtrés en couleur, le reste en gris sans lien ; noms sur le mieux noté et le moins cher', () => {
     const pts = [p('a', 900, 7, ['marque:worx']), p('b', 2000, 9, ['marque:worx']), p('c', 1500, 8, ['marque:kress']), p('d', 1200, 6, ['marque:worx'])]
-    const r = pointsFiltres(pts, { marque: 'worx' })
+    const r = pointsFiltres(pts, { marque: ['worx'] })
     expect(r.filter((x) => x.vedette).map((x) => x.id)).toEqual(['a', 'b', 'd'])
     expect(r.filter((x) => x.etiquette).map((x) => x.id).sort()).toEqual(['a', 'b'])
     expect(r.find((x) => x.id === 'c')).toMatchObject({ vedette: false, etiquette: false, href: undefined })
