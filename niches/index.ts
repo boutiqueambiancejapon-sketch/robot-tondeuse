@@ -4,10 +4,11 @@
  * Les polices et le thème du site sont choisis au même endroit par next.config.ts (« @site-actif/… »).
  */
 import { modele } from './_modele'
+import { robotAspirateur } from './robot-aspirateur'
 import { robotTondeuse } from './robot-tondeuse'
 import type { SiteNiche } from './types'
 
-export const SITES: Record<string, SiteNiche> = { 'robot-tondeuse': robotTondeuse, _modele: modele }
+export const SITES: Record<string, SiteNiche> = { 'robot-tondeuse': robotTondeuse, 'robot-aspirateur': robotAspirateur, _modele: modele }
 
 export const SITE_PAR_DEFAUT = 'robot-tondeuse'
 
