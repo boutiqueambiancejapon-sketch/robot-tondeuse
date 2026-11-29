@@ -35,7 +35,9 @@ function donnees(r: RobotBase): DonneesAvis {
   const fiche = ficheNote(r, BASE)
   const rivaux = concurrentsParDefaut(r, BASE, 3) as RobotBase[]
   const amazon = r.asin ? `https://www.amazon.fr/dp/${r.asin}` : `https://www.amazon.fr/s?k=${encodeURIComponent(fiche.nom)}`
-  const offres = [{ marchand: 'Amazon', url: amazon }, ...fiche.offres.map((o) => ({ marchand: o.marchand, url: o.url, prix: o.prix, date: o.date }))]
+  // Une seule ligne Amazon : celle de la fiche (avec son relevé) si elle existe, sinon la page ou la recherche Amazon.
+  const autres = fiche.offres.map((o) => ({ marchand: o.marchand, url: o.url, prix: o.prix, date: o.date }))
+  const offres = autres.some((o) => o.marchand === 'Amazon') ? autres : [{ marchand: 'Amazon', url: amazon }, ...autres]
   const { forces, limites } = forcesLimites(r, BASE)
   return {
     robot: r,

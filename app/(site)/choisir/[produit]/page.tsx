@@ -15,6 +15,7 @@ import { niche } from '@/niche.config'
 import { DEFAULT_OG_IMAGES } from '@/lib/og/default'
 import { PageTitle } from '@/components/v2/PageTitle'
 import { quizMerchantLinks } from '@/components/quiz/merchant-links'
+import { FichesMarque } from '@/components/choisir/FichesMarque'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? `https://${niche.domain}`
 
@@ -99,6 +100,8 @@ export default async function ChoisirPage({ params }: { params: Params }) {
               <QuizEngine embedded merchantLinks={quizMerchantLinks()} />
             </div>
           </section>
+
+          <FichesMarque produit={produit} label={data.label} />
 
           {/* Contenu éditorial (s'il existe pour cette marque) */}
           {editorial && (
