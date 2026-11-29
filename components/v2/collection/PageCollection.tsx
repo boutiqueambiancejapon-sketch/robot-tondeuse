@@ -35,6 +35,8 @@ type Props = {
   arbre: Branche[]
   antiConseil?: string
   faq: { q: string; a: string }[]
+  /** Encart « Mon jardin » au-dessus des filtres (QRT : JardinCollection). */
+  jardin?: ReactNode
   /** Carte du marché des produits filtrés, sous les filtres (QRT : CarteMarcheCollection). */
   marche?: ReactNode
   /** « robot », « produit » : compteur et tiroir. */
@@ -49,6 +51,7 @@ export function PageCollection(p: Props) {
       <div className="wrap cr">
         <PageTitle title={p.h1} pose="balance" crumbs={p.crumbs} />
         <div className="g-lead">{p.intro}</div>
+        {p.jardin}
         <FiltresRobots
           groupes={p.groupes}
           depart={p.filtres}

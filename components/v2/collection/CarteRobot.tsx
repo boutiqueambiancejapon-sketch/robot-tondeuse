@@ -23,6 +23,7 @@ export function CarteRobot({ c, axes, total, cache }: Props) {
       data-note={c.tri.note ?? ''}
       data-prix={c.tri.prix ?? ''}
       data-surface={c.tri.surface ?? ''}
+      data-pente={c.pente ?? ''}
       hidden={cache}
     >
       <article aria-labelledby={titre}>
@@ -34,6 +35,7 @@ export function CarteRobot({ c, axes, total, cache }: Props) {
           {c.href ? c.href.includes('#') ? <a className="cr-carte__lien" href={c.href}>{c.nom}</a> : <Link className="cr-carte__lien" href={c.href}>{c.nom}</Link> : c.nom}
         </h3>
         <p className="g-meta">{c.meta}</p>
+        <p className="cr-verdict" hidden />
         <div className="cr-carte__ligne">
           <NoteSur10 note={c.note} taille="s" />
           <PrixRobot achat={c.achat} prix={c.prix} />

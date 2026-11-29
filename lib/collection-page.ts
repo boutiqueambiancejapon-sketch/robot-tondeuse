@@ -24,6 +24,8 @@ export type CarteCollection = {
   meta: string
   cles: string[]
   tri: Tris
+  /** Pente maximale annoncée (QRT) : verdict « Mon jardin ». */
+  pente?: number | null
 }
 
 export type Specification = { label: string; valeur: string }

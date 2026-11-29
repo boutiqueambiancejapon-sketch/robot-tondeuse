@@ -6,6 +6,9 @@
  */
 import Link from 'next/link'
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
+import { useJardin } from '@/components/v2/jardin/useJardin'
+import { juger } from '@/lib/mon-jardin'
+import { annoncerGardees } from './cartes-gardees'
 import { comparer, compter, filtresActifs, garde, pagePubliee, requete, TRIS, type Filtres, type GroupeFiltre, type Tri } from '@/lib/collection-robots'
 
 type Props = {
@@ -23,7 +26,7 @@ type Props = {
   /** Nom d'un produit au singulier (« robot », « produit ») ; le pluriel prend un s. */
   mot?: string
 }
-type Carte = { el: HTMLElement; cles: string[]; note: number | null; prix: number | null; surface: number | null; nom: string }
+type Carte = { el: HTMLElement; cles: string[]; note: number | null; prix: number | null; surface: number | null; pente: number | null; nom: string }
 
 const num = (s: string | undefined) => (s ? Number(s) : null)
 const rien = () => () => {}
@@ -42,6 +45,7 @@ export function FiltresRobots({ groupes, depart, total, nombresDepart, resultats
             note: num(el.dataset.note),
             prix: num(el.dataset.prix),
             surface: num(el.dataset.surface),
+            pente: num(el.dataset.pente),
             nom: el.querySelector('h3')?.textContent ?? '',
           }))
         : [],
@@ -53,7 +57,12 @@ export function FiltresRobots({ groupes, depart, total, nombresDepart, resultats
     if (window.matchMedia('(min-width: 900px)').matches && panneau.current) panneau.current.open = true
   }, [])
 
-  const restantes = useMemo(() => cartes.filter((c) => garde(c.cles, f.choix)), [cartes, f.choix])
+  // « Mon jardin » : case cochée, les robots qui ne conviennent pas sortent aussi de la liste.
+  const jardin = useJardin()
+  const restantes = useMemo(
+    () => cartes.filter((c) => garde(c.cles, f.choix) && !(jardin?.filtre && juger({ surface_m2: c.surface, pente_pct: c.pente }, jardin).verdict === 'non')),
+    [cartes, f.choix, jardin],
+  )
   const nombres = useMemo(() => (cartes.length ? compter(cartes, f.choix, groupes) : nombresDepart), [cartes, f.choix, groupes, nombresDepart])
 
   useEffect(() => {
@@ -66,7 +75,7 @@ export function FiltresRobots({ groupes, depart, total, nombresDepart, resultats
     }
     history.replaceState(history.state, '', `${action}${requete(f, groupes)}`)
     // La carte du marché (CarteMarcheCollection) suit les mêmes filtres.
-    window.dispatchEvent(new CustomEvent('cr-filtres', { detail: f.choix }))
+    annoncerGardees(restantes.map((c) => c.el.dataset.id ?? ''))
   }, [cartes, restantes, f, groupes, cible, action])
 
   const choisir = (g: string, o: string) =>
