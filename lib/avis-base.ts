@@ -31,6 +31,9 @@ export const PREFIXE = 'avis-'
 
 export const slugAvis = (id: string) => `${PREFIXE}${id}`
 
+/** Ancre d'une version dans une page de gamme : /avis-<gamme>#v=<id> (id HTML du panneau, ciblé par :target). */
+export const ancreVariante = (id: string) => `v=${id}`
+
 const nf = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 1 })
 const GUIDAGE: Record<string, string> = { rtk: 'GPS RTK', lidar: 'LiDAR', vision: 'caméra', fil: 'câble périphérique' }
 const CONNEXION: Record<string, string> = { wifi: 'wifi', bluetooth: 'Bluetooth', '4g': '4G' }

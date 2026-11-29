@@ -2,6 +2,13 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 29/11/2026, dimanche 12 h 15 (heure belge) — Dév QRT (suite collection /robots-tondeuses, point 2 sur 4)
+
+- **Fait (point 2 du propriétaire)** : une carte de `/robots-tondeuses` mène à l'avis du robot ; toute la carte est cliquable, les boutons Comparer, Plus d'infos et marchand restent à part. Sur une page de gamme (`base` à plusieurs robots : Navimow X4, Luba 3 AWD), l'adresse `#v=<id>` ouvre la bonne version : pastilles X420 / X430 / X450, photo, surface, pente, note, prix daté ou « Hors stock », bouton du même marchand. Marche sans JavaScript (`:target`). Un robot qui a son propre avis (Luba 3 AWD 3000) y va, pas sur la gamme. Sans page : pas de lien, bouton marchand seulement. La fenêtre « Plus d'infos » reste en complément.
+- Même règle pour tous les liens vers les avis (pages marque, cartes du marché) : 5 versions sur 2 gammes ont maintenant l'ancre.
+- Contrôles : types OK, lint 0 erreur (21 avertissements anciens), 301 tests OK (4 nouveaux), construction OK. Captures 390 px dans `~/drafts/qrt-gamme-20261129/` : clic sur la photo d'une carte → X450 affiché, pastille → X420, sans JavaScript → Luba 5000. Étiquette `sauvegarde-20261129-collection-gamme`.
+- **Dév, suite de la mission (un point par envoi)** : 3) carte du marché en haut, qui suit les filtres ; 1) « Mon jardin » (surface et pente gardées dans le navigateur, puis le compte ; convient / limite / ne convient pas sur cartes et fiches) ; 4) photos du flux Awin pour les cartes à initiale. **Chef** : lire en ligne `/robots-tondeuses?marque=segway-navimow`, toucher la carte X450, vérifier la version affichée.
+
 ## 29/11/2026, dimanche midi (heure belge) — Architecte produits (reprise de l'audit technique, lots courts)
 
 - **Audit relancé avant travail** (308 pages lues, 307 en 200) : il restait 1 lien en redirection, 0 lien cassé, 0 page noindex au plan du site, 1 orpheline (`/quel-robot-tondeuse-du-jour-mai-2026`, choix noindex ou renvoi toujours au **Chef**), 225 titres longs, 72 pages à moins de 3 liens reçus. Le passage de 9 h 40 avait donc réglé les points 1 à 3.

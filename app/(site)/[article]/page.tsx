@@ -4,6 +4,8 @@
  * Server Component · ISR 86400s.
  */
 
+import { VariantesGamme } from '@/components/v2/gamme/VariantesGamme'
+import type { RobotBase } from '@/lib/avis-base'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { getRelatedArticles, CATEGORY_LABELS } from '@/lib/blog'
@@ -188,7 +190,7 @@ export default async function StandaloneArticlePage({ params }: { params: Params
       {jsonLd.map((schema, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       ))}
-      <ArticleView duel={duelRobots ? <DuelArticle robots={duelRobots} /> : null} produits={cites} slug={slug} meta={meta} catLabel={catLabel} toc={toc} related={related} after={slug === CLASSEMENT_GLOBAL ? <>{end}<AutresFiches produits={cites} contenu={content} /></> : end} radar={robots.length ? <RadarFiche robots={robots} /> : null} note={fiche ? <NoteFiche fiche={fiche} /> : null}>
+      <ArticleView duel={duelRobots ? <DuelArticle robots={duelRobots} /> : null} produits={cites} slug={slug} meta={meta} catLabel={catLabel} toc={toc} related={related} after={slug === CLASSEMENT_GLOBAL ? <>{end}<AutresFiches produits={cites} contenu={content} /></> : end} radar={robots.length ? <RadarFiche robots={robots} /> : null} note={fiche ? <><VariantesGamme robots={robots as RobotBase[]} slug={slug} /><NoteFiche fiche={fiche} /></> : null}>
         {body}
       </ArticleView>
     </>
