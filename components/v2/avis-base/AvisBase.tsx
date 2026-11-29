@@ -7,6 +7,7 @@ import { PageTitle } from '@/components/v2/PageTitle'
 import { AuthorByline } from '@/components/ui/AuthorByline'
 import { ArticleEnd } from '@/components/blog/ArticleEnd'
 import { NoteFiche } from '@/components/v2/note/NoteFiche'
+import { JardinFiche } from '@/components/v2/jardin/JardinFiche'
 import { RadarFiche } from '@/components/v2/radar/RadarFiche'
 import { Alternatives, type Alternative } from '@/components/v2/gabarits/Alternatives'
 import { OffresMarchands, type OffreGabarit } from '@/components/v2/gabarits/BoutonMarchand'
@@ -69,6 +70,7 @@ export function AvisBase({ d }: { d: DonneesAvis }) {
         <AuthorByline authorSlug={author.slug} authorName={author.name} publishedAt={d.publie} updatedAt={d.modifie} />
         <PhotoFiche produit={d.photo} />
         <NoteFiche fiche={d.fiche} />
+        <JardinFiche robots={[{ id: r.id, nom, surface_m2: r.surface_m2, pente_pct: r.pente_pct }]} />
 
         <section className="art-sec" aria-labelledby="offres-titre">
           <h2 id="offres-titre" className="h-md">

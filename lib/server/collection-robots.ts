@@ -71,6 +71,7 @@ function calculerCartes(): CarteRobot[] {
       meta: meta.filter(Boolean).join(' · '),
       cles: clesRobot(r, prix?.montant ?? null),
       tri: { note: g.note, prix: prix?.montant ?? null, surface: r.surface_m2, nom: nomRobot(r) },
+      pente: r.pente_pct ?? null,
     }
   })
 }

@@ -2,6 +2,14 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 29/11/2026, dimanche 12 h 45 (heure belge) — Dév QRT (suite collection /robots-tondeuses, point 1 sur 4 : « Mon jardin »)
+
+- **Fait** : encart « Mon jardin » sur `/robots-tondeuses` : surface en m² et pente en 5 choix (« plat » à « très forte », 35 % = 35 cm de montée sur 1 m), gardées dans le navigateur. Chaque carte affiche « Convient à votre jardin », « Limite : pente juste » ou « Ne convient pas : trop petit ». Case « Masquer les robots qui ne conviennent pas » : le compteur et la carte du marché suivent (essai 1 500 m², pente 35 % : 109 robots ne conviennent pas, 79 restent).
+- **Fiches** : même verdict sur les avis reliés à la base et les avis générés (« Convient-il à votre jardin ? », une ligne par version sur les pages de gamme), avec le formulaire si aucun jardin n'est enregistré.
+- **Règle publique, écrite sous le formulaire** : « convient » = au moins 20 % de surface et 10 points de pente de plus que le jardin, d'après les chiffres des marques ; « limite » = sans cette marge ou pente non publiée. **Pas de compte visiteur sur le site** : le jardin reste dans le navigateur. Le garder dans un compte demande d'en créer un (base de données) : au propriétaire.
+- Contrôles : types OK, lint 0 erreur (21 avertissements anciens), 309 tests OK (6 nouveaux), construction OK, aucune erreur dans la page. Captures 390 px dans `~/drafts/qrt-gamme-20261129/` (9 à 12). Étiquette `sauvegarde-20261129-mon-jardin`.
+- **Dév, suite** : point 4 (photos du flux Awin pour les cartes à initiale « M »). **Chef** : sur le téléphone, enregistrer un jardin sur `/robots-tondeuses`, cocher « Masquer », ouvrir un avis.
+
 ## 29/11/2026, dimanche 12 h 30 (heure belge) — Dév QRT (suite collection /robots-tondeuses, point 3 sur 4)
 
 - **Fait (point 3 du propriétaire)** : « La carte du marché » (prix × note) sous les filtres de `/robots-tondeuses`. Les robots gardés par les filtres sont en couleur, le reste de la base en gris ; les noms vont au mieux noté et au moins cher de la sélection. La carte suit chaque filtre sans recharger (essai : 151 points, puis 18 avec « Segway Navimow »). Prix publics des marques datés, comme sur les autres cartes ; 37 robots sans prix public n'ont pas de point.
