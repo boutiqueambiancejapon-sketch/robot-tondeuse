@@ -9,7 +9,7 @@ import { CarteMarche } from '@/components/v2/gabarits/CarteMarche'
 import { pointsFiltres, type PointCollection } from '@/lib/collection-marche'
 import { EVT_FILTRES, gardeesConnues } from './cartes-gardees'
 
-type Props = { points: PointCollection[]; depart: Record<string, string>; source: string }
+type Props = { points: PointCollection[]; depart: Record<string, string[]>; source: string }
 
 const abonner = (f: () => void) => {
   window.addEventListener(EVT_FILTRES, f)

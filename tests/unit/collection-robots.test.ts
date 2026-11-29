@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { getAllStandaloneArticles } from '@/lib/articles'
-import { clesRobot, comparer, compter, garde, groupesRobots, lireFiltres, pagePubliee, requete } from '@/lib/collection-robots'
+import { basculer, clesRobot, comparer, compter, filtresActifs, garde, groupesRobots, lireFiltres, MARQUES_PRINCIPALES, pagePubliee, requete } from '@/lib/collection-robots'
 import { cartesRobots, groupes, PAGES_ARTICLES, pagesPubliees, robotsCollection } from '@/lib/server/collection-robots'
 import { donneesCollectionRobots } from '@/lib/server/collection-robots-details'
 import { BASE, hrefRobot } from '@/lib/server/avis-base'
@@ -11,9 +11,28 @@ const g = groupesRobots([{ marque: 'Worx' }, { marque: 'Segway Navimow' }])
 describe('filtres de /robots-tondeuses', () => {
   it("lit l'adresse et ignore les valeurs inconnues", () => {
     const f = lireFiltres({ surface: '500-1000', budget: 'gratuit', marque: 'segway-navimow', tri: 'prix' }, g)
-    expect(f).toEqual({ choix: { surface: '500-1000', marque: 'segway-navimow' }, tri: 'prix' })
+    expect(f).toEqual({ choix: { surface: ['500-1000'], marque: ['segway-navimow'] }, tri: 'prix' })
     expect(requete(f, g)).toBe('?surface=500-1000&marque=segway-navimow&tri=prix')
     expect(requete(lireFiltres({ tri: 'nimporte' }, g), g)).toBe('')
+  })
+
+  it('cases à cocher : plusieurs marques, un seul budget, ordre des options gardé', () => {
+    const f = lireFiltres({ marque: ['worx', 'inconnue', 'segway-navimow'], budget: ['moins-500', 'moins-1000'] }, g)
+    expect(f.choix).toEqual({ marque: ['segway-navimow', 'worx'], budget: ['moins-500'] })
+    expect(requete(f, g)).toBe('?budget=moins-500&marque=segway-navimow&marque=worx')
+    expect(filtresActifs(f)).toBe(3)
+    const marque = g.find((x) => x.id === 'marque')!
+    const budget = g.find((x) => x.id === 'budget')!
+    expect(basculer(f.choix, marque, 'worx')).toEqual({ marque: ['segway-navimow'], budget: ['moins-500'] })
+    expect(basculer(f.choix, budget, 'moins-1000')).toEqual({ marque: ['segway-navimow', 'worx'], budget: ['moins-1000'] })
+    expect(basculer({ budget: ['moins-500'] }, budget, 'moins-500')).toEqual({})
+  })
+
+  it('marques : les 6 principales d’abord, les autres derrière « Voir les autres »', () => {
+    const gg = groupesRobots([{ marque: 'Kress' }, { marque: 'Ambrogio' }, ...MARQUES_PRINCIPALES.map((marque) => ({ marque }))])
+    const m = gg.find((x) => x.id === 'marque')!
+    expect(m.visibles).toBe(6)
+    expect(m.options.map((o) => o.label)).toEqual([...MARQUES_PRINCIPALES, 'Ambrogio', 'Kress'])
   })
 
   it('range un robot dans ses tranches (budgets cumulés, pente « au moins »)', () => {
@@ -31,9 +50,11 @@ describe('filtres de /robots-tondeuses', () => {
       { id: 'surface', label: '', options: [{ id: 'a', label: '' }, { id: 'b', label: '' }] },
       { id: 'marque', label: '', options: [{ id: 'x', label: '' }, { id: 'y', label: '' }] },
     ]
-    expect(compter(cartes, { marque: 'x' }, gg)).toEqual({ 'surface:a': 1, 'surface:b': 1, 'marque:x': 2, 'marque:y': 1 })
-    expect(garde(cartes[0].cles, { surface: 'a', marque: 'x' })).toBe(true)
-    expect(garde(cartes[2].cles, { surface: 'a', marque: 'x' })).toBe(false)
+    expect(compter(cartes, { marque: ['x'] }, gg)).toEqual({ 'surface:a': 1, 'surface:b': 1, 'marque:x': 2, 'marque:y': 1 })
+    expect(garde(cartes[0].cles, { surface: ['a'], marque: ['x'] })).toBe(true)
+    expect(garde(cartes[2].cles, { surface: ['a'], marque: ['x'] })).toBe(false)
+    // Deux cases du même groupe : l'une ou l'autre.
+    expect(cartes.filter((c) => garde(c.cles, { marque: ['x', 'y'], surface: ['a'] })).length).toBe(2)
   })
 
   it('trie et met toujours les valeurs absentes à la fin', () => {
@@ -46,9 +67,10 @@ describe('filtres de /robots-tondeuses', () => {
   })
 
   it('un seul filtre publié renvoie vers sa page ; deux filtres, non', () => {
-    expect(pagePubliee({ guidage: 'rtk' }, PAGES_ARTICLES)).toBe('/meilleur-robot-tondeuse-rtk-top-5-2026')
-    expect(pagePubliee({ guidage: 'rtk', bruit: 'silencieux' }, PAGES_ARTICLES)).toBeNull()
-    expect(pagePubliee({ pente: '45' }, PAGES_ARTICLES)).toBeNull()
+    expect(pagePubliee({ guidage: ['rtk'] }, PAGES_ARTICLES)).toBe('/meilleur-robot-tondeuse-rtk-top-5-2026')
+    expect(pagePubliee({ guidage: ['rtk'], bruit: ['silencieux'] }, PAGES_ARTICLES)).toBeNull()
+    expect(pagePubliee({ guidage: ['rtk', 'lidar'] }, PAGES_ARTICLES)).toBeNull()
+    expect(pagePubliee({ pente: ['45'] }, PAGES_ARTICLES)).toBeNull()
   })
 })
 
