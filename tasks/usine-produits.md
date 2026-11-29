@@ -147,17 +147,6 @@ fait évoluer le menu et les hubs (collection ajoutée au menu quand elle a 4 pr
 - **Squelette propre, puis le site grandit chaque jour** : accueil, page catégorie, collection filtrable, classement, quelques pages de
   gamme solides ; menu par critères avec comptes, sans page vide ; aucun lien sortant non affilié (Amazon ou flux Awin, sinon « hors
   stock ») ; liens par /go/ (filtre anti-robots).
-- **Longue traîne = une page OU une section (propriétaire, 29/11/2026)** : jamais une page inutile qui nuit à la qualité du site.
-  - **Page dédiée** seulement si les 3 conditions sont réunies : (1) Google montre des résultats propres à la requête (pas les
-    mêmes pages que pour la requête voisine) ; (2) l'intention est à part : achat, comparaison ou gamme ; (3) on a de quoi faire
-    une page unique : données de la base, tableau, outil.
-  - **Sinon, une section** dans la page la plus proche : un H2 qui reprend la question, ou une question de FAQ avec un JSON-LD
-    fidèle au texte affiché.
-  - **Pages minces ou en doublon** : fusion dans la page mère avec renvoi 301 (`next.config.ts`), slug ajouté à
-    `lib/stub-slugs.ts` (sorti du plan du site et du blog), liens du menu et des hubs repointés vers la page mère.
-  - **Contrôle avant d'écrire** : chercher dans `content/articles/` et `data/` une page qui couvre déjà l'intention ; si oui,
-    on complète cette page. Appliqué dès le 29/11 : `/robot-tondeuse-terrain-complexe` (309 mots, « article en cours
-    d'enrichissement ») fusionné dans `/robot-tondeuse-terrain-complexe-pentes-obstacles`.
 - **Pages d'achat d'abord** (2 sur 3) : meilleur X pour <usage>, moins de <prix>, A vs B, alternatives, page de gamme ; chaque produit
   d'une liste a un rôle et un arbre de décision ; l'informatif renvoie vers un classement.
 - **Modèle quel-canape (structure, pas le look)** : une page par gamme avec variantes, collections par critère, « mon <projet> »
@@ -178,5 +167,9 @@ fait évoluer le menu et les hubs (collection ajoutée au menu quand elle a 4 pr
   Premier doublon relevé (29/11) : `/avis-mammotion-luba-3-awd-3000` (avis d'une variante) et `/avis-mammotion-luba-3-awd` (page
   de gamme), à fusionner dans la page de gamme avec 301 ; 7 liens internes et la redirection `/test-mammotion-luba-2-awd-avis` à
   repointer.
+  **Comment fusionner sur QRT** : 301 dans `next.config.ts`, slug ajouté à `lib/stub-slugs.ts` (sort du plan du site et du blog),
+  liens du menu (`lib/menu.ts`, `lib/home-hubs.ts`) repointés, puis contrôle « 0 lien vers l'ancienne adresse » dans le site
+  construit. La page la plus visitée (Search Console) reste. File d'attente des doublons d'articles : `tasks/fusions-longue-traine.md`
+  (fait le 29/11 : `/robot-tondeuse-terrain-complexe`, 309 mots, vers `/robot-tondeuse-terrain-complexe-pentes-obstacles`).
 - **Amazon d'abord**, programmes des marques seulement si le site prend. Pas de page méthodologie, pas de photo/bio réelle, pas de
   Reddit/Pinterest pour l'instant. Stratégie complète (privée) : `/home/administrator/docs/strategie-seo-geo.md`, `marketing-cro.md`.
