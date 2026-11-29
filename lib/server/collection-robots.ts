@@ -15,6 +15,8 @@ import { slugMarque } from '@/lib/marques-base'
 import { produitGabarit } from '@/lib/server/photos-produits'
 import { AXES_QRT, type AxeRadar, type SerieGenerique } from '@/lib/modele/radar'
 import { nomRobot } from '@/lib/radar'
+import { pointsRobots, sourcePrix } from '@/lib/carte-marche-robots'
+import type { PointCollection } from '@/lib/collection-marche'
 
 export type { Achat, PrixCarte } from '@/lib/collection-page'
 export type CarteRobot = CarteCollection
@@ -98,4 +100,12 @@ export function pagesPubliees(): Record<string, string> {
   const indexees = new Set(marquesIndexables().map((m) => m.slug))
   for (const m of new Set(robotsCollection().map((r) => r.marque))) if (indexees.has(slugMarque(m))) t[`marque:${kebab(m)}`] = `/${slugMarque(m)}`
   return t
+}
+
+/** Points de la carte du marché : tous les robots de la page qui ont un prix public et une note, avec leurs clés de filtre. */
+export function pointsCollection(): { points: PointCollection[]; source: string } {
+  const cartes = new Map(cartesRobots().map((c) => [c.id, c]))
+  const robots = robotsCollection()
+  const points = pointsRobots(robots, robots, { href: (id) => cartes.get(id)?.href }).map((p) => ({ ...p, cles: cartes.get(p.id)?.cles ?? [] }))
+  return { points, source: sourcePrix(robots) }
 }

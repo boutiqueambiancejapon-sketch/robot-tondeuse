@@ -2,6 +2,12 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 29/11/2026, dimanche 12 h 30 (heure belge) — Dév QRT (suite collection /robots-tondeuses, point 3 sur 4)
+
+- **Fait (point 3 du propriétaire)** : « La carte du marché » (prix × note) sous les filtres de `/robots-tondeuses`. Les robots gardés par les filtres sont en couleur, le reste de la base en gris ; les noms vont au mieux noté et au moins cher de la sélection. La carte suit chaque filtre sans recharger (essai : 151 points, puis 18 avec « Segway Navimow »). Prix publics des marques datés, comme sur les autres cartes ; 37 robots sans prix public n'ont pas de point.
+- Contrôles : types OK, lint 0 erreur (21 avertissements anciens), 303 tests OK (2 nouveaux), construction OK, page 72 Ko compressés (61 avant), 1 H1. Captures 390 px dans `~/drafts/qrt-gamme-20261129/`. Étiquette `sauvegarde-20261129-collection-carte`.
+- **Dév, suite** : point 1 « Mon jardin » (le plus gros), puis point 4 (photos du flux Awin pour les cartes à initiale).
+
 ## 29/11/2026, dimanche 12 h 15 (heure belge) — Dév QRT (suite collection /robots-tondeuses, point 2 sur 4)
 
 - **Fait (point 2 du propriétaire)** : une carte de `/robots-tondeuses` mène à l'avis du robot ; toute la carte est cliquable, les boutons Comparer, Plus d'infos et marchand restent à part. Sur une page de gamme (`base` à plusieurs robots : Navimow X4, Luba 3 AWD), l'adresse `#v=<id>` ouvre la bonne version : pastilles X420 / X430 / X450, photo, surface, pente, note, prix daté ou « Hors stock », bouton du même marchand. Marche sans JavaScript (`:target`). Un robot qui a son propre avis (Luba 3 AWD 3000) y va, pas sur la gamme. Sans page : pas de lien, bouton marchand seulement. La fenêtre « Plus d'infos » reste en complément.
