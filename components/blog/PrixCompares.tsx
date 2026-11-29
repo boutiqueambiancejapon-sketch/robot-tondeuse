@@ -4,7 +4,7 @@ import { formatDate, formatPrix } from '@/lib/offres-format'
 import { amazonHref } from '@/lib/utils/affiliate'
 import { prixBas } from '@/lib/produits-cites'
 
-/** Tableau « Où l'acheter ? » : chaque robot de l'article, son prix chez Amazon, Cdiscount et Fnac. */
+/** Tableau « Où l'acheter ? » : chaque modèle de l'article (robot, tracteur ou robot de piscine), son prix chez Amazon, Cdiscount et Fnac. */
 export function PrixCompares({ produits }: { produits: ProduitCite[] }) {
   const lignes = produits.slice(0, 8).map((p) => ({ p, autres: offresRelevees(p.name) }))
   if (lignes.length < 2 && !lignes.some((l) => l.autres.length)) return null
@@ -22,12 +22,12 @@ export function PrixCompares({ produits }: { produits: ProduitCite[] }) {
   }
   return (
     <section className="prix-cmp" aria-labelledby="prix-cmp-t">
-      <h2 id="prix-cmp-t" className="h-md">Où acheter ces robots au meilleur prix ?</h2>
+      <h2 id="prix-cmp-t" className="h-md">Où acheter ces modèles au meilleur prix ?</h2>
       <div className="tbl-wrap">
         <div className="tbl-scroll">
           <table className="tbl">
             <thead>
-              <tr><th>Robot</th><th>Amazon</th><th>Cdiscount</th><th>Fnac</th></tr>
+              <tr><th>Modèle</th><th>Amazon</th><th>Cdiscount</th><th>Fnac</th></tr>
             </thead>
             <tbody>
               {lignes.map((l) => (

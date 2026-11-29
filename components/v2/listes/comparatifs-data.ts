@@ -1,5 +1,4 @@
-import fs from 'fs'
-import path from 'path'
+import catalogueJson from '@/data/robots-tondeuses.json'
 import { getAllArticles, articleHref } from '@/lib/blog'
 import { PAR_JARDIN_ITEMS, PAR_BESOIN_ITEMS, COMPARATIFS_ITEMS } from '@/lib/home-hubs'
 
@@ -20,9 +19,9 @@ const fromHubs = (items: { href: string; label: string; description?: string }[]
 
 const euros = (n: number) => `${n.toLocaleString('fr-FR').replace(/\s/g, ' ')} €`
 
+/** Nombre de robots de la base chiffrée (data/robots-tondeuses.json), chacun avec ses sources lues. */
 export function countRobots(): number {
-  const dir = path.join(process.cwd(), 'content/produits')
-  return fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith('.yaml')).length : 0
+  return catalogueJson.length
 }
 
 /** Les comparatifs regroupés par besoin : surface, budget, technologie, puis les duels « X ou Y ». */

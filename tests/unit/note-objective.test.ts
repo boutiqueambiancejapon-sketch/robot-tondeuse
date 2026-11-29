@@ -2,7 +2,7 @@
 import { describe, it, expect } from 'vitest'
 import { readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { noteObjective, rangDansCatalogue, navigationDe, connexionDe } from '@/lib/note-objective'
+import { noteObjective, rangDansCatalogue, NOTE_MAX_INCOMPLETE, navigationDe, connexionDe } from '@/lib/note-objective'
 import { ficheNote } from '@/lib/fiche-note'
 import { jsonLdProduit, lendemain } from '@/lib/jsonld-produit'
 import { CATALOGUE } from '@/lib/radar-fiche'
@@ -27,6 +27,25 @@ describe('note objective sur 10', () => {
     expect(n.confiance).toBe(85)
     expect(n.note).toBe(Math.round((72 / 85) * 100) / 10)
     expect(n.manques).toEqual(['bruit non publié'])
+  })
+
+  it('un critère manque : la note ne dépasse pas 9,0 (plafond), données complètes : pas de plafond', () => {
+    // navigation 30 + prix/100 m² (≤ 50 €) 25 + pente 15 + 4G 15 = 85/85 sans le bruit : 10,0 avant le plafond
+    const incomplet = noteObjective(r({ bruit_db: null, prix_eur: 400, surface_m2: 5000, pente_pct: 80 }))
+    expect(incomplet.confiance).toBe(85)
+    expect(incomplet.note).toBe(NOTE_MAX_INCOMPLETE)
+    expect(incomplet.plafonnee).toBe(true)
+    const complet = noteObjective(r({ prix_eur: 400, surface_m2: 5000, pente_pct: 80, bruit_db: 50 }))
+    expect(complet.confiance).toBe(100)
+    expect(complet.plafonnee).toBe(false)
+    expect(complet.note).toBeGreaterThan(NOTE_MAX_INCOMPLETE)
+  })
+
+  it('base entière : aucun robot aux données incomplètes au-dessus de 9,0', () => {
+    for (const x of CATALOGUE) {
+      const n = noteObjective(x)
+      if (n.note !== null && n.confiance < 100) expect(n.note).toBeLessThanOrEqual(NOTE_MAX_INCOMPLETE)
+    }
   })
 
   it('sous 60 % de confiance : pas de note ; sans prix public : pas de note', () => {
@@ -65,7 +84,8 @@ describe('fiche pilote LUBA 3 AWD 3000', () => {
   it('note, confiance et rang tirés de la base', () => {
     expect(f.note.confiance).toBe(85)
     expect(f.note.manques).toEqual(['bruit non publié'])
-    expect(f.note.note).toBeGreaterThan(9)
+    expect(f.note.note).toBe(NOTE_MAX_INCOMPLETE) // 9,4 avant le plafond du 29/11 (bruit non publié)
+    expect(f.note.plafonnee).toBe(true)
     expect(f.rang?.analyses).toBe(CATALOGUE.length)
   })
 

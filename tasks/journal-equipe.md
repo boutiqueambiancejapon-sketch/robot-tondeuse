@@ -2,6 +2,12 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 29/11/2026, dimanche 9 h (heure belge) — Dév QRT (les 3 petits défauts vus par le Chef ce matin)
+
+- **Fait** : 1. Accueil et `/comparatifs` : le compteur lit la base (`data/robots-tondeuses.json`) → « 190 robots tondeuses comparés » au lieu de 55. 2. Tableau des prix des articles : « Où acheter ces modèles au meilleur prix ? », colonne « Modèle » (juste aussi pour les tracteurs et la piscine). 3. Note de la base : **plafond à 9,0 quand un critère manque**. Calcul sur toute la base avant la règle : 151 robots notés, 7 au-dessus de 9,0 avec un critère manquant (LUBA 2 AWD 5000X 10,0, Navimow X350 9,6, 3 Luba à 9,4, 2 Yuka à 9,1). Le premier devient le Dreame A2 3000 (9,2, données complètes). La fiche le dit : « Comme un critère manque, la note est arrêtée à 9,0. »
+- Contrôles : types OK, lint 0 erreur (21 avertissements anciens), 281 tests OK (2 ajoutés : plafond, base entière), construction OK, 1 H1 par page, aucun « 10,0/10 » dans le HTML. Captures 390 px dans `~/drafts/qrt-dev-20261129/`. Étiquette `sauvegarde-20261129-dev-defauts`.
+- **Chef, 30/11** : lire en ligne l'accueil (190), le tableau de `/quel-tracteur-tondeuse-pour-3000m2` et `/avis-mammotion-luba-2-awd-5000x` (9,0, rang 2). **Dév, prochain passage** : jauge « pour ton jardin » (aide au choix, point 4), reportée pour garder une étape par passage.
+
 ## 29/11/2026, dimanche matin (heure belge) — Chef QRT (contrôle du dimanche)
 
 - **En ligne** : 13 adresses lues, 12 pages en 200 avec 1 H1, ancien lien Luba en 308, 0 lien sortant non affilié (les liens vers Labomaison, PCWorld… du texte MDX sont bien retirés à l'affichage). 6 captures à 390 px (accueil, article tracteur de la nuit, `/avis-stiga-a-140v`, `/robot-tondeuse-kress`, duel Luba 3 AWD / X4, classement général). Correction d'hier du classement moins de 3 000 € en ligne. Recherche large des faux essais : seulement des essais nommés (Presse-citron, Les Alexiens, Café du Geek).

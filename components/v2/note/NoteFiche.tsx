@@ -46,6 +46,7 @@ export function NoteFiche({ fiche }: { fiche: FicheNote }) {
       <p className="note-conf">
         Confiance {note.confiance} %{note.manques.length ? ` : ${note.manques.join(', ')}` : ' : toutes les caractéristiques du barème sont publiées'}.
         {' '}{note.note !== null ? `Note calculée sur la fiche de ${robot.marque}, sans essai.` : `Données lues sur la fiche de ${robot.marque}.`}
+        {note.plafonnee ? ' Comme un critère manque, la note est arrêtée à 9,0.' : ''}
       </p>
 
       <h2 id="essentiel" className="h-sm">
