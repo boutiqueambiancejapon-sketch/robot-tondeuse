@@ -2,6 +2,14 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 29/11/2026, dimanche fin de matinée (heure belge) — Contenu QRT (pages isolées, article sécurité piscine)
+
+- **Liens** : sur les 10 pages isolées de la liste de l'Architecte, 6 avaient déjà 3 liens (passage de 9 h 40). Restaient 4 : `/entretien-robot-tondeuse` et `/quel-robot-tondeuse-pour-mon-jardin` sont de **faux isolés** (ébauches déjà renvoyées en 308 vers le guide d'entretien et le quiz, hors plan du site) ; lien ajouté vers le guide d'entretien complet depuis l'hivernage. Verger relié depuis le guide « jardin ombragé », cadeau de Noël depuis l'article Black Friday. Verger et cadeau pointent maintenant vers un classement.
+- **Grand terrain** (vu par l'Architecte) : la phrase « il faut quatre roues motrices… Fiche : Dreame A2 3000 » dit maintenant que l'A2 3000 n'a que 2 roues motrices, avec liens vers son avis et le duel A2 3000 / Luba 3 AWD 3000.
+- **Article sécurité piscine** relu en entier : retirés « 27 retours… aucun remis en service », « 70-85 % des conditions », « cause n° 1 de chute depuis 10 ans », « première cause de mort d'un robot », marges en cm inventées (2-8, 5-15, 10-30 cm), « le plus précis », « le LiDAR le moins cher du marché », coûts de réparation et d'assurance sans source. Le tableau donne des marges conseillées, dites « conseils de prudence du site ». La bordure de 15 cm est rattachée aux notices Husqvarna. « Le site n'a essayé aucun de ces robots » ajouté.
+- Contrôles : types OK, lint 0 erreur (21 avertissements anciens), 281 tests OK, construction OK, 1 H1 par page modifiée. Étiquette `sauvegarde-20261129-contenu-liens-piscine`.
+- **Contenu, prochain passage** : cet article garde des étiquettes « Ce qui marche / Ce qui cloche / Pour qui » en série et des prix de mai 2026 (à relever) ; puis 2e article piscine `/robot-piscine/meilleur-robot-piscine-sans-fil`. **Chef, 30/11** : lire en ligne l'article sécurité piscine (plus de « 27 retours »).
+
 ## 29/11/2026, dimanche 9 h 40 (heure belge) — Architecte produits (audit technique du propriétaire)
 
 - **Fait** : 84 liens qui passaient par une redirection pointent vers l'adresse finale (49 fichiers : articles, `lib/home-hubs.ts`, `lib/menu.ts`). Sur `/comparatifs`, « rapport qualité-prix » et « pas cher » menaient à la même page : une carte retirée ; « Haut de gamme » mène à `/meilleur-robot-tondeuse-haut-de-gamme` ; « Vision IA » s'appelle « LiDAR et vision » (la page visée parle de LiDAR). 17 liens cassés (404 vers `/choisir/<modèle>` et 2 duels mal écrits) réparés vers les avis existants ou retirés.
