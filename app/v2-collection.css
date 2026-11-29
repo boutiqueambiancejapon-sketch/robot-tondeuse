@@ -77,3 +77,31 @@ html.cr-bloque { overflow: hidden; scrollbar-gutter: stable; }
   .cr-feuille[open] { animation: cr-monte 0.22s var(--ease); }
   @keyframes cr-monte { from { transform: translateY(24px); opacity: 0.6; } }
 }
+
+/* Carte : tout le cadre mène à la page du robot (lien étiré du nom) ; les boutons restent au-dessus. */
+.v2 {
+  .cr-carte > article { position: relative; }
+  .cr-carte__lien::after { content: ""; position: absolute; inset: 0; border-radius: var(--r); }
+  .cr-carte__lien:focus-visible { outline: none; }
+  .cr-carte__lien:focus-visible::after { outline: 2px solid var(--copper); outline-offset: 2px; }
+  .cr-carte .g-btn, .cr-carte .g-ghost { position: relative; z-index: 1; }
+}
+
+/* Page de gamme : choix de la version (VariantesGamme). Sans JavaScript, #v=<id> s'affiche par :target. */
+.v2 {
+  .vg { margin: 18px 0; scroll-margin-top: 84px; }
+  .vg-panneau { display: none; scroll-margin-top: 84px; background: var(--white); border: 1px solid var(--line); border-radius: var(--r); padding: 12px; }
+  .vg-panneau:first-of-type { display: grid; gap: 10px; }
+  .vg:has(.vg-panneau:target) .vg-panneau { display: none; }
+  .vg:has(.vg-panneau:target) .vg-panneau:target { display: grid; }
+  .vg[data-js] .vg-panneau { display: none; }
+  .vg[data-js] .vg-panneau:not([hidden]) { display: grid; }
+  .vg-pastilles { display: flex; flex-wrap: wrap; gap: 6px; }
+  .vg-pastilles a { min-height: 40px; display: inline-flex; align-items: center; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; color: var(--ink); font: 600 14.5px/1 var(--f-b); text-decoration: none; }
+  .vg-pastilles a[aria-current] { background: var(--ink); border-color: var(--ink); color: var(--white); }
+  .vg-corps { display: grid; grid-template-columns: 96px 1fr; gap: 12px; align-items: start; }
+  .vg-corps .g-pic { width: 96px; }
+  .vg-nom { font-size: 16px; line-height: 1.3; margin: 0; }
+  .vg-corps .cr-prix { text-align: left; }
+  .vg-achat { width: 100%; min-height: 44px; }
+}
