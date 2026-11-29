@@ -10,6 +10,7 @@ export const MENU_V2: MenuGroup[] = [
       { href: '/comparer', label: 'Le comparateur' },
       { href: '/marques', label: 'Les marques' },
       { href: '/robot-piscine', label: 'Robots de piscine' },
+      { href: '/tracteur-tondeuse', label: 'Tracteurs tondeuses' },
     ],
   },
   {
@@ -43,6 +44,7 @@ export const FOOTER_V2 = [
   { href: '/comparer', label: 'Comparateur' },
   { href: '/marques', label: 'Marques' },
   { href: '/robot-piscine', label: 'Robots de piscine' },
+  { href: '/tracteur-tondeuse', label: 'Tracteurs tondeuses' },
   { href: '/blog', label: 'Guides' },
   { href: '/calendrier-du-gazon', label: 'Calendrier du gazon' },
   { href: '/fiche-hivernage-robot-tondeuse', label: 'Fiche hivernage' },
