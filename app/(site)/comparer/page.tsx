@@ -65,6 +65,10 @@ export default function ComparateurHubPage() {
             meta={`${total} modèles · ${produits.length} marques`}
           />
           <p className="lede">Choisissez une marque pour comparer ses modèles côte à côte.</p>
+          <p className="lede">
+            Toutes marques confondues : <Link href="/robots-tondeuses">les robots de notre base sur une seule page</Link>, avec
+            filtres par surface, budget, guidage et pente.
+          </p>
 
           <section className="sec stack-lg">
             <ul className="stack">

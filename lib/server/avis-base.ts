@@ -46,3 +46,10 @@ export function hrefRobot(id: string): string | undefined {
   return slugsAvisBase().includes(slugAvis(id)) ? `/${slugAvis(id)}` : undefined
 }
 
+
+/** Même règle que hrefRobot pour toute une liste, en ne lisant les articles qu'une fois (page collection). */
+export function hrefsRobots(ids: string[]): Map<string, string | undefined> {
+  const mdx = avisMdx()
+  const base = new Set(slugsAvisBase())
+  return new Map(ids.map((id) => [id, mdx.has(id) ? `/${mdx.get(id)}` : base.has(slugAvis(id)) ? `/${slugAvis(id)}` : undefined]))
+}

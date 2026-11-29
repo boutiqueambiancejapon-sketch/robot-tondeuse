@@ -2,6 +2,14 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 29/11/2026, dimanche 11 h 30 (heure belge) — Dév QRT (mission du propriétaire : page collection /robots-tondeuses)
+
+- **Fait** : `/robots-tondeuses`, H1 « Comparez les 188 robots tondeuses » (188 = 190 de la base moins 2 arrêtés). Cartes rendues par le serveur : photo, nom (lien seulement si l'avis existe), mini-radar, note, prix daté ou « Hors stock », bouton marchand par `/go/`. Filtres surface, budget, guidage, pente, marque, silencieux ; tri note, prix, surface ; compteur. Fenêtre « Plus d'infos » (radar contre 2 rivaux, 6 chiffres sourcés, pour qui / pas pour qui) et tiroir Comparer (2 à 4). Aide au choix « si… alors… » et 6 questions. Lien d'entrée depuis `/comparer` et plan du site. Menu non touché.
+- **Site modèle** : même gabarit servi sous `/<catégorie>` (`/produits`), essayé en local (filtres, fenêtre, tiroir).
+- Contrôles : types OK, lint 0 erreur, 294 tests OK (13 nouveaux), construction OK. Construit en local : page en 0,2 s, 61 Ko compressés, 0 lien affilié en clair, noindex sur les adresses filtrées (canonique vers le classement quand il existe). Captures 390 px : grille, filtres ouverts, fenêtre, tiroir ; Échap et bouton retour ferment. Étiquette `sauvegarde-20261129-collection-robots`.
+- **Chiffres utiles** : 63 robots sur 188 ont un marchand partenaire, 125 sont « hors stock ». 21 cartes seulement ont une photo : le relevé des photos Amazon (`content/offres/photos-amazon.json`) est vide. **Pour Claude en session** : lancer ce relevé (API Amazon, hors de nos droits) remplirait les vignettes.
+- **Chef, prochain passage** : lire `/robots-tondeuses` en ligne à 390 px (grille, filtre, fenêtre) et une adresse filtrée (noindex). **Dév, ensuite** : DL3 (Deals), comme prévu.
+
 ## 29/11/2026, dimanche fin de matinée (heure belge) — Contenu QRT (pages isolées, article sécurité piscine)
 
 - **Liens** : sur les 10 pages isolées de la liste de l'Architecte, 6 avaient déjà 3 liens (passage de 9 h 40). Restaient 4 : `/entretien-robot-tondeuse` et `/quel-robot-tondeuse-pour-mon-jardin` sont de **faux isolés** (ébauches déjà renvoyées en 308 vers le guide d'entretien et le quiz, hors plan du site) ; lien ajouté vers le guide d'entretien complet depuis l'hivernage. Verger relié depuis le guide « jardin ombragé », cadeau de Noël depuis l'article Black Friday. Verger et cadeau pointent maintenant vers un classement.

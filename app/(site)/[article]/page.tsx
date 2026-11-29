@@ -21,6 +21,7 @@ import { NoteFiche } from '@/components/v2/note/NoteFiche'
 import { getProduct } from '@/lib/products'
 import { siteActif } from '@/niches'
 import { estClassement, metaClassement, PageClassement, slugsClassement } from './classement-modele'
+import { estCollectionModele, metaCollectionModele, PageCollectionModele } from './collection-modele'
 import { estDuel, metaDuel, PageDuel, slugsDuel } from './duel-modele'
 import { DuelArticle, robotsDuDuel } from '@/components/blog/DuelArticle'
 import { estAvisBase, metaAvisBase, PageAvisBase, slugsAvisBase } from './avis-base'
@@ -63,6 +64,7 @@ function extractBodyImageUrls(content: string): string[] {
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { article: slug } = await params
   if (estClassement(slug)) return metaClassement(slug)
+  if (estCollectionModele(slug)) return metaCollectionModele(slug)
   if (estDuel(slug)) return metaDuel(slug)
   if (estAvisBase(slug)) return metaAvisBase(slug)
   if (estMarqueBase(slug)) return metaMarqueBase(slug)
@@ -98,6 +100,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 export default async function StandaloneArticlePage({ params }: { params: Params }) {
   const { article: slug } = await params
   if (estClassement(slug)) return <PageClassement slug={slug} />
+  if (estCollectionModele(slug)) return <PageCollectionModele slug={slug} />
   if (estDuel(slug)) return <PageDuel slug={slug} />
   if (estAvisBase(slug)) return <PageAvisBase slug={slug} />
   if (estMarqueBase(slug)) return <PageMarqueBase slug={slug} />
