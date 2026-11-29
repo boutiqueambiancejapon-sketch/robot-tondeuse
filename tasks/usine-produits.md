@@ -153,5 +153,19 @@ fait évoluer le menu et les hubs (collection ajoutée au menu quand elle a 4 pr
   (jardin, voiture…) qui filtre tout, maillage voisins/duels/« figure dans ».
 - **Notre différence** : radar, carte du marché, prix et historique datés, outils (calculateurs, compatibilité), alerte prix produit.
 - **Mesure** : Search Console + Bing dès l'ouverture ; boucle du lundi (Analyste SEO) et audit `~/tools/seo-audit/audit.mjs`.
+- **Longue traîne : une page OU une section, jamais une page inutile (propriétaire, 29/11/2026, valable pour QRT puis chaque site)**.
+  Une page qui n'apporte rien nuit à la qualité de tout le site. Avant de créer une adresse, trois conditions, toutes requises :
+  1) Google montre des résultats **propres à la requête** (pas les mêmes pages que pour la requête voisine) ;
+  2) l'intention est **à part** : achat, comparaison ou gamme, pas une simple question ;
+  3) on a **de quoi faire une page unique** : données chiffrées, tableau, outil (calculateur, radar, sélecteur de variante).
+  Sinon pas de page : un **H2 qui reprend la question** ou une **question de FAQ** (JSON-LD fidèle au texte visible) dans la page
+  la plus proche. Pages **minces ou en doublon** (même gamme, même intention, page en noindex faute de données) : **fusion dans la
+  page mère**, texte utile repris, **redirection 301**, liens internes et redirections en chaîne repointés vers la page mère.
+  Contrôle à chaque passage, avant de publier : écrire dans le journal, pour chaque nouvelle adresse, les 3 conditions remplies ;
+  sinon dire dans quelle page la question est allée. Fiches produits : une fiche qui serait en noindex n'est pas publiée, le robot
+  reste une ligne du tableau de sa gamme ou de sa marque jusqu'à ce que le Catalogue complète ses chiffres.
+  Premier doublon relevé (29/11) : `/avis-mammotion-luba-3-awd-3000` (avis d'une variante) et `/avis-mammotion-luba-3-awd` (page
+  de gamme), à fusionner dans la page de gamme avec 301 ; 7 liens internes et la redirection `/test-mammotion-luba-2-awd-avis` à
+  repointer.
 - **Amazon d'abord**, programmes des marques seulement si le site prend. Pas de page méthodologie, pas de photo/bio réelle, pas de
   Reddit/Pinterest pour l'instant. Stratégie complète (privée) : `/home/administrator/docs/strategie-seo-geo.md`, `marketing-cro.md`.
