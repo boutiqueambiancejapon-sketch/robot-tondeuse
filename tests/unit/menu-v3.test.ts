@@ -7,10 +7,15 @@ import { cartesRobots } from '@/lib/server/collection-robots'
 const m = menuV3()
 const liens = m.onglets.flatMap((o) => [...(o.carte ? [{ href: o.carte.href }] : []), ...o.groupes.flatMap((g) => g.liens)])
 
-describe('préversion du menu', () => {
+describe('menu du site (MenuV3)', () => {
   it('quatre onglets, aucun lien vide ni ancre #', () => {
     expect(m.onglets.map((o) => o.label)).toEqual(['Robots tondeuses', 'Autoportées', 'Robots de piscine', 'Le Mag’'])
     for (const l of liens) expect(l.href, l.href).toMatch(/^\/[^#]*$/)
+  })
+
+  it('la recherche du menu ne propose aucune ancre #', () => {
+    for (const l of m.index) expect(l.href, l.href).toMatch(/^\/[^#]*$/)
+    expect(m.index.some((l) => l.label.includes('X430'))).toBe(true)
   })
 
   it('chaque page visée existe, sans renvoi', () => {

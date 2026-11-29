@@ -6,18 +6,30 @@ import { niche } from '@/niche.config'
 import type { DonneesMenu } from '@/lib/server/menu-v3'
 import { RechercheMenu } from './RechercheMenu'
 
-type Props = { donnees: DonneesMenu; ouvert?: boolean; onglet?: string }
+type Props = {
+  donnees: DonneesMenu
+  ouvert?: boolean
+  onglet?: string
+  /** Mode piloté par l'en-tête : le bouton Menu est dans l'en-tête, le panneau est rendu hors de lui. */
+  pilote?: { open: boolean; fermer: () => void }
+}
 
 /**
  * Menu « Choisir un robot » (préversion) : « Le classement » et « Trouver mon robot » en haut, recherche, onglets, critères
  * en accordéon (repliés sur téléphone, ouverts sur ordinateur où ils tiennent en 4 colonnes), nombre de robots discret.
  */
-export function MenuV3({ donnees, ouvert = false, onglet }: Props) {
-  const [open, setOpen] = useState(ouvert)
+export function MenuV3({ donnees, ouvert = false, onglet, pilote }: Props) {
+  const [local, setLocal] = useState(ouvert)
+  const open = pilote ? pilote.open : local
+  const setOpen = (v: boolean) => (pilote ? !v && pilote.fermer() : setLocal(v))
   const [actif, setActif] = useState(donnees.onglets.some((o) => o.id === onglet) ? (onglet as string) : donnees.onglets[0].id)
   const courant = donnees.onglets.find((o) => o.id === actif) ?? donnees.onglets[0]
   const classement = donnees.onglets[0].carte
   const groupes = useRef<HTMLDivElement>(null)
+  const fermer = useRef(() => setOpen(false))
+  useEffect(() => {
+    fermer.current = () => setOpen(false)
+  })
 
   // Ordinateur : tous les critères ouverts (4 colonnes) ; téléphone : repliés, sauf un rayon d'un ou deux groupes.
   useEffect(() => {
@@ -27,7 +39,7 @@ export function MenuV3({ donnees, ouvert = false, onglet }: Props) {
 
   useEffect(() => {
     if (!open) return
-    const echap = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
+    const echap = (e: KeyboardEvent) => e.key === 'Escape' && fermer.current()
     document.addEventListener('keydown', echap)
     document.documentElement.style.overflow = 'hidden'
     return () => {
@@ -39,11 +51,19 @@ export function MenuV3({ donnees, ouvert = false, onglet }: Props) {
   const t = open ? 0 : -1
   return (
     <>
-      <button className="burger" type="button" aria-expanded={open} aria-controls="menu-v3" onClick={() => setOpen(true)}>
-        <i aria-hidden="true" />
-        Menu
-      </button>
-      <nav id="menu-v3" className={`menu mv3${open ? ' open' : ''}`} aria-label="Menu" aria-hidden={!open}>
+      {!pilote && (
+        <button className="burger" type="button" aria-expanded={open} aria-controls="menu-v3" onClick={() => setOpen(true)}>
+          <i aria-hidden="true" />
+          Menu
+        </button>
+      )}
+      <nav
+        id="menu-v3"
+        className={`menu mv3${open ? ' open' : ''}`}
+        aria-label="Menu"
+        aria-hidden={!open}
+        onClick={(e) => (e.target as HTMLElement).closest('a') && setOpen(false)}
+      >
         <div className="menu-top">
           <span className="logo">{niche.siteName}</span>
           <button className="burger" type="button" tabIndex={t} onClick={() => setOpen(false)}>

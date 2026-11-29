@@ -2,6 +2,14 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 29/11/2026, dimanche 13 h 30 (heure belge) — Dév QRT (mission : menu validé par le propriétaire)
+
+- **Fait** : le menu de `/apercu-menu` remplace l'ancien sur tout le site (ordinateur et iPhone) : « Le classement, 188 robots comparés » et « Trouver mon robot » en haut, recherche, 4 onglets, critères repliés sur iPhone et ouverts en 4 colonnes sur ordinateur. Le menu se ferme au clic sur un lien et avec Échap. L'ancien menu ne reste que pour le site modèle.
+- **`/apercu-menu` retirée** : renvoi permanent (308) vers l'accueil. Les styles de la page d'aperçu sont supprimés.
+- **Liens** : les 36 liens du menu répondent en 200, 0 ancre #. La recherche du menu proposait 4 versions de gamme avec « #v=… » : elles mènent maintenant à la page de la gamme, sous leur propre nom. Test ajouté.
+- Contrôles : types OK, lint 0 erreur (21 avertissements anciens), 312 tests OK, construction OK, 0 erreur dans la page, 0 débordement. Captures 390 et 1 440 px (fermé, ouvert, recherche « x430 », onglet Autoportées) dans `~/drafts/qrt-menu-final-20261129/`. Étiquette `sauvegarde-20261129-menu-v3`.
+- **Chef** : sur l'iPhone, ouvrir le menu, déplier « Marque », taper « luba » dans la recherche, toucher un lien. **Dév, suite** : point 4 de la collection (photos du flux Awin).
+
 ## 29/11/2026, dimanche 12 h 55 (heure belge) — Dév QRT (priorité UX du propriétaire : filtres et menu sur iPhone)
 
 - **Filtres de `/robots-tondeuses`** : sur ordinateur, une seule ligne « Surface · Budget · Guidage · Pente · Marque · Plus », puis « Mon jardin » et « Trier » ; chaque bouton ouvre une petite liste à cases, nombre de robots discret. Sur iPhone : « Filtres (n) », « Mon jardin », « Trier » ; le panneau plein écran range les critères en accordéons repliés, avec « Tout effacer » et « Voir les N robots » en bas. Filtres choisis en étiquettes « Kress × » au-dessus de la grille. Marques : les 6 du propriétaire, puis « Voir les 9 autres marques ». Plusieurs cases par critère (2 marques = l'une ou l'autre), budget et pente à un seul choix (seuils cumulés). L'adresse suit (`?marque=mammotion&marque=husqvarna`) ; sans JavaScript, le serveur filtre (essai : Worx + Dreame, moins de 1 000 € → 14 robots, page en noindex).
