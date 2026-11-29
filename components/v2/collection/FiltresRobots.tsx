@@ -65,6 +65,8 @@ export function FiltresRobots({ groupes, depart, total, nombresDepart, resultats
       grille?.appendChild(c.el)
     }
     history.replaceState(history.state, '', `${action}${requete(f, groupes)}`)
+    // La carte du marché (CarteMarcheCollection) suit les mêmes filtres.
+    window.dispatchEvent(new CustomEvent('cr-filtres', { detail: f.choix }))
   }, [cartes, restantes, f, groupes, cible, action])
 
   const choisir = (g: string, o: string) =>

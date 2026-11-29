@@ -35,6 +35,8 @@ type Props = {
   arbre: Branche[]
   antiConseil?: string
   faq: { q: string; a: string }[]
+  /** Carte du marché des produits filtrés, sous les filtres (QRT : CarteMarcheCollection). */
+  marche?: ReactNode
   /** « robot », « produit » : compteur et tiroir. */
   mot?: string
 }
@@ -59,6 +61,7 @@ export function PageCollection(p: Props) {
           tris={p.tris ?? TRIS}
           mot={p.mot}
         />
+        {p.marche}
         {gardees.length === 0 ? <p className="g-note">Aucun modèle ne répond à tous ces filtres : retirez-en un.</p> : null}
         <ul className="cr-grille" id="cr-grille">
           {triees.map((c) => (
