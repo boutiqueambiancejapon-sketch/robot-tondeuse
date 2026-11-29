@@ -21,6 +21,7 @@ const nextConfig: NextConfig = {
     resolveAlias: {
       '@site-actif/fonts': `./niches/${SITE}/fonts.ts`,
       '@site-actif/theme.css': `./niches/${SITE}/theme.css`,
+      '@site-actif/menu': `./niches/${SITE}/menu.ts`,
     },
   },
   images: {

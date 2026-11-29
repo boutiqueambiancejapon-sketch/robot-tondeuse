@@ -6,3 +6,9 @@ declare module '@site-actif/fonts' {
   export const fontPrimary: Police
   export const fontMono: Police
 }
+
+// Module « @site-actif/menu » : niches/<site>/menu.ts (menu de secours et pied de page, seulement des pages servies).
+declare module '@site-actif/menu' {
+  export const MENU_V2: import('./types').MenuGroup[]
+  export const FOOTER_V2: import('./types').LienMenu[]
+}
