@@ -21,7 +21,7 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? `https://${niche.domain}`
 const PATH = '/black-friday-robot-tondeuse'
 const DATE = dateFr(PROMOS_CHECKED_AT)
 const BF = dateFr(BLACK_FRIDAY.date)
-const TITLE = `Black Friday robot tondeuse ${BLACK_FRIDAY.year} : les offres vérifiées, marque par marque`
+const TITLE = 'Black Friday robot tondeuse : offres vérifiées par marque'
 const FAQ = faqBlackFriday(BF, dateFr(BLACK_FRIDAY.cyberMonday))
 
 export const revalidate = 86400
@@ -32,7 +32,7 @@ export function generateMetadata(): Metadata {
     ? `Black Friday robot tondeuse ${BLACK_FRIDAY.year} : aucune offre confirmée au ${DATE}. Notre règle pour vérifier une baisse et le prix indicatif des robots, marque par marque.`
     : `Black Friday robot tondeuse ${BLACK_FRIDAY.year} : ${n} offre${n > 1 ? 's' : ''} confirmée${n > 1 ? 's' : ''} au ${DATE}, comparée${n > 1 ? 's' : ''} au plus bas prix des 30 jours précédents.`
   return {
-    title: TITLE,
+    title: { absolute: TITLE },
     description,
     alternates: { canonical: `${SITE_URL}${PATH}` },
     openGraph: { images: DEFAULT_OG_IMAGES, title: TITLE, description, url: `${SITE_URL}${PATH}`, siteName: niche.siteName, type: 'website' },

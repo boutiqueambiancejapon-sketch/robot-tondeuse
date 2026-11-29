@@ -19,7 +19,7 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? `https://${niche.domain}`
 const PATH = '/code-promo'
 const DATE = dateFr(PROMOS_CHECKED_AT)
 const TOTAL = PROMO_BRANDS.reduce((n, b) => n + b.codes.length, 0)
-const TITLE = 'Code promo robot tondeuse : coupons et bons de réduction vérifiés'
+const TITLE = 'Code promo robot tondeuse : coupons vérifiés par marque'
 const DESC = TOTAL === 0
   ? `Code promo, coupon ou bon de réduction pour un robot tondeuse : aucun code vérifié au ${DATE}. Les ${PROMO_BRANDS.length} marques suivies, les prix chez les marchands et les faux coupons à écarter.`
   : `Code promo, coupon ou bon de réduction pour un robot tondeuse : ${TOTAL} code${TOTAL > 1 ? 's' : ''} contrôlé${TOTAL > 1 ? 's' : ''} au ${DATE}, marque par marque, et les faux coupons à écarter.`
@@ -28,7 +28,7 @@ const FAQ = faqCodePromo()
 export const revalidate = 86400
 
 export const metadata: Metadata = {
-  title: TITLE,
+  title: { absolute: TITLE },
   description: DESC,
   alternates: { canonical: `${SITE_URL}${PATH}` },
   openGraph: { images: DEFAULT_OG_IMAGES, title: TITLE, description: DESC, url: `${SITE_URL}${PATH}`, siteName: niche.siteName, type: 'website' },
