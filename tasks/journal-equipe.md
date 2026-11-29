@@ -328,6 +328,13 @@ Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de 
 - Contrôles : types OK, lint 0 erreur (20 avertissements anciens), 156 tests OK, construction OK, 1 H1. Étiquette `sauvegarde-20261128-contenu-luba3`.
 - **Chef, 29/11** : lire l'avis en ligne (plus de « 2 299 », plus de « marché »). **Contenu, prochain passage** : relire la page Mammotion du Luba 3 (batterie, bruit, poids, 30 zones), puis le classement autonomie (450X NERA).
 
+## 29/11/2026, dimanche 18 h 30 (heure belge) — Dév QRT (extraction du moteur produits, étape 1 : menu)
+
+- **Fait** : le menu de secours et le pied de page sont des données du site (`niches/robot-tondeuse/menu.ts`, `niches/_modele/menu.ts`), lues par l'alias `@site-actif/menu`. Le site modèle ne montre plus que son classement, ses 2 collections servies et les pages légales.
+- **QRT identique** : 532 pages construites comparées avec l'état en ligne, 0 différence ; 295 blocs de données structurées, 0 différence. Types OK, lint 0 erreur (21 avertissements anciens), 316 tests OK (2 ajoutés), construction QRT et modèle OK, capture du modèle à 390 px. Étiquette `sauvegarde-20261129-moteur-menu`.
+- **Vu à la capture** : le pied de page du modèle dit encore « Nous n'essayons pas les robots » et montre la mascotte robot (texte en dur dans `components/v2/Footer.tsx`, poses dans `lib/mascotte.ts`).
+- **Dév, prochain passage** : suite de l'étape 1 : texte du pied de page et mascotte par site, puis comparateur, piscine et calculateurs. **Chef, 30/11** : rien ne change à l'écran sur QRT ; vérifier seulement accueil et pied de page en ligne.
+
 ## 28/11/2026, samedi 10 h 50 (heure belge) — Dév QRT (Deals, étape DL2 : détection des baisses)
 
 - **Fait** : `lib/deals-detection.ts` lit l'historique Awin. Un produit entre si son prix passe sous le plus bas des 30 jours précédents chez le même marchand, avec au moins 30 jours d'historique avant la baisse. Il sort si le prix remonte, s'il quitte le flux, ou si la baisse dure depuis 30 jours (c'est alors son prix habituel). `lib/deals.ts` en tire la liste de `/deals`, avec lien et nom du dernier relevé, seulement si ce relevé porte le même prix.
