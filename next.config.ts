@@ -29,6 +29,8 @@ const nextConfig: NextConfig = {
     ],
   },
   redirects: async () => [
+    // Préversion du menu, devenue le menu du site (accord du propriétaire, 29/11/2026).
+    { source: '/apercu-menu', destination: '/', permanent: true },
     // Page « comment nous notons » supprimée à la demande du propriétaire (28/11/2026).
     { source: '/comment-nous-notons', destination: '/', permanent: true },
     // Auteur : Thomas remplacé par Mathias, le vrai propriétaire (28/11/2026).

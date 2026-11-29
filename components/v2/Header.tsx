@@ -5,10 +5,16 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { niche } from '@/niche.config'
 import { MENU_V2 } from '@/lib/menu-v2'
+import type { DonneesMenu } from '@/lib/server/menu-v3'
 import { Mascotte } from './Mascotte'
+import { MenuV3 } from './menu-v3/MenuV3'
 
-/** En-tête V2 : logo, bouton Menu, et le petit robot qui tond la barre de lecture. */
-export function Header() {
+/**
+ * En-tête V2 : logo, bouton Menu, et le petit robot qui tond la barre de lecture.
+ * Menu « Choisir un robot » (MenuV3, validé par le propriétaire le 29/11/2026), rendu hors de l'en-tête : son flou
+ * de fond enfermerait un panneau plein écran. L'ancien menu reste pour les autres sites du modèle.
+ */
+export function Header({ menu }: { menu?: DonneesMenu }) {
   const [open, setOpen] = useState(false)
   const pathname = usePathname()
   const fill = useRef<HTMLElement>(null)
@@ -38,7 +44,7 @@ export function Header() {
             <Mascotte pose="side" size={36} priority />
             {niche.siteName}
           </Link>
-          <button className="burger" type="button" aria-expanded={open} aria-controls="menu-v2" onClick={() => setOpen(true)}>
+          <button className="burger" type="button" aria-expanded={open} aria-controls={menu ? 'menu-v3' : 'menu-v2'} onClick={() => setOpen(true)}>
             <i aria-hidden="true" />
             Menu
           </button>
@@ -50,6 +56,9 @@ export function Header() {
           </span>
         </div>
       </header>
+      {menu ? (
+        <MenuV3 donnees={menu} pilote={{ open, fermer: () => setOpen(false) }} />
+      ) : (
       <nav id="menu-v2" className={`menu${open ? ' open' : ''}`} aria-label="Menu" aria-hidden={!open}>
         <div className="menu-top">
           <span className="logo">{niche.siteName}</span>
@@ -72,6 +81,7 @@ export function Header() {
           </div>
         ))}
       </nav>
+      )}
     </div>
   )
 }

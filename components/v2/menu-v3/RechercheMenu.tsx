@@ -37,7 +37,7 @@ export function RechercheMenu({ index, total, actif }: { index: LienMenu[]; tota
       {q.trim().length > 1 && (
         <ul className="mv3-res" aria-live="polite">
           {trouves.map((l) => (
-            <li key={l.href}>
+            <li key={`${l.href} ${l.label}`}>
               <Link href={l.href} tabIndex={actif ? 0 : -1}>
                 {l.label}
               </Link>

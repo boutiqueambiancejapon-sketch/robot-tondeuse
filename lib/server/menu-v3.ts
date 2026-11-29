@@ -136,15 +136,17 @@ export function menuV3(): DonneesMenu {
     ],
   }
   const onglets = [robots, autoportees, piscine, mag]
-  // Recherche : les pages du menu et les robots qui ont leur avis publié.
+  // Recherche : les pages du menu et les robots qui ont leur avis publié. Pas d'ancre « # » dans le menu (propriétaire,
+  // 29/11) : une version de gamme (« #v=… ») mène à la page de la gamme, sous son propre nom.
   const vus = new Set<string>()
   const index: LienMenu[] = []
   for (const l of [
     ...onglets.flatMap((o) => o.groupes.flatMap((x) => x.liens)),
-    ...cartes.filter((c) => c.href).map((c) => ({ href: c.href as string, label: c.nom })),
+    ...cartes.filter((c) => c.href).map((c) => ({ href: (c.href as string).split('#')[0], label: c.nom })),
   ]) {
-    if (vus.has(l.href)) continue
-    vus.add(l.href)
+    const cle = `${l.href} ${l.label}`
+    if (vus.has(cle)) continue
+    vus.add(cle)
     index.push({ href: l.href, label: l.label })
   }
   return { onglets, index, total: cartes.length }
