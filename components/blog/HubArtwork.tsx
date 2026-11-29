@@ -15,6 +15,7 @@ const SLUG_PHOTOS: Record<string, string> = {
   'robot-tondeuse-grande-surface':   '/images/jardins/jardin-grande-surface.jpeg',
   'robot-tondeuse-pente':            '/images/jardins/jardin-terrain-pente.jpeg',
   'robot-tondeuse-terrain-complexe': '/images/jardins/jardin-terrain-complexe.jpeg',
+  'robot-tondeuse-terrain-complexe-pentes-obstacles': '/images/jardins/jardin-terrain-complexe.jpeg',
   'robot-tondeuse-multi-zones':      '/images/jardins/jardin-multi-zones.jpeg',
 }
 

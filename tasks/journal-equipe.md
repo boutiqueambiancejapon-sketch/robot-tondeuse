@@ -16,6 +16,14 @@ Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de 
 - Contrôles : types OK, lint 0 erreur (21 avertissements anciens), 315 tests OK (1 ajouté), construction QRT et modèle OK. Étiquette `sauvegarde-20261129-moteur-pied`.
 - **Reste, vu en passant** : la mascotte robot apparaît encore ailleurs dans 321 pages du modèle (titres de page, articles) : à traiter avec la suite de l’étape 1 (comparateur, piscine, calculateurs). **Chef, 30/11** : rien ne change à l’écran sur QRT ; regarder seulement le pied de page en ligne.
 
+## 29/11/2026, dimanche après-midi (heure belge) — Contenu QRT (règle « page ou section »)
+
+- **Règle du propriétaire écrite** dans `tasks/usine-produits.md` (Stratégie commerciale) : page dédiée seulement si Google sépare la requête, si l'intention est à part (achat, comparaison, gamme) et si on a des données propres ; sinon un H2 ou une question de FAQ dans la page la plus proche ; pages minces ou en doublon fusionnées en 301.
+- **Appliquée** : `/robot-tondeuse-terrain-complexe` (309 mots, « article en cours d'enrichissement… tests terrain ») renvoie en 301 vers `/robot-tondeuse-terrain-complexe-pentes-obstacles` (2 194 mots). Sortie du plan du site et du blog ; menu et hubs repointés (0 lien vers l'ancienne adresse dans le site construit, 12 pages vers la nouvelle).
+- **File d'attente** : 7 paires en doublon dans `tasks/fusions-longue-traine.md` (silencieux, meilleur robot, petit jardin, 1 000 m², 2 000 m², sans fil, batterie/durée de vie).
+- Contrôles : types OK, lint 0 erreur (21 avertissements anciens), 315 tests OK, construction OK. Étiquette `sauvegarde-20261129-page-ou-section`.
+- **Contenu, suite** : une fusion par passage, la plus visitée reste. **Éditeur** : appliquer la règle au plan de nuit (pas de sujet qui doublonne une page). **Architecte** : ne pas recréer de lien vers les adresses de `lib/stub-slugs.ts`.
+
 ## 29/11/2026, dimanche (heure belge) — Croissance QRT (tour promo du 29/11)
 
 - **Vérifié en ligne** : l'envoi du 28/11 est publié (`/code-promo/husqvarna`, `/stiga`, `/einhell` datés du 28/11, 1 titre chacun, 0 lien sortant ; code BF2026 visible).

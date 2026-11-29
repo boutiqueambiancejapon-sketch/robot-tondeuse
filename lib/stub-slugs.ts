@@ -20,4 +20,5 @@ export const STUB_SLUGS = new Set([
   'hivernage-robot-tondeuse',
   'robot-tondeuse-pas-cher',
   'quel-robot-tondeuse-pour-mon-jardin',
+  'robot-tondeuse-terrain-complexe',
 ])
