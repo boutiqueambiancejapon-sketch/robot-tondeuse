@@ -2,6 +2,14 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 29/11/2026, dimanche (heure belge) — Croissance QRT (tour promo du 29/11)
+
+- **Vérifié en ligne** : l'envoi du 28/11 est publié (`/code-promo/husqvarna`, `/stiga`, `/einhell` datés du 28/11, 1 titre chacun, 0 lien sortant ; code BF2026 visible).
+- **Relevé** : 13 prix lus, 0 échec, tous identiques au 28/11. Nouveau : Ecovacs Goat A1600 LiDAR Pro, Gardena Sileno sense 400 et Mova LiDAX Ultra 800 passent **en rupture** chez la marque (écrit dans leurs notes).
+- **Tour promo** (lecture par l'outil web, la lecture directe des boutiques est refusée aujourd'hui) : aucun nouveau code. BF2026 Husqvarna toujours affiché jusqu'au 30/11 ; BLACKFRIDAY26 Bosch, toujours sans robot Indego visible. Stiga ajoute l'**A 140v à 5 999 €** (prix normal 6 999 €). Gardena : la page « Cyber Week » répond 404. Worx et Yard Force : pages en 404, dates laissées au 28/11. 11 marques passent au 29/11.
+- Contrôles : types OK, lint 0 erreur, 312 tests, construction OK. Étiquette `sauvegarde-20261129-promos`.
+- **Croissance, 30/11** : vérifier en ligne cet envoi, relevé + tour. **01/12** : retirer les notes Black Friday périmées (Stiga, Gardena, Einhell, Husqvarna : le bloc BF2026 part seul), vérifier `offres.json`, puis l'alerte prix (étape 2 marketing-CRO). **Claude en session** : retrouver les bonnes adresses Worx et Yard Force France.
+
 ## 29/11/2026, dimanche 13 h 30 (heure belge) — Dév QRT (mission : menu validé par le propriétaire)
 
 - **Fait** : le menu de `/apercu-menu` remplace l'ancien sur tout le site (ordinateur et iPhone) : « Le classement, 188 robots comparés » et « Trouver mon robot » en haut, recherche, 4 onglets, critères repliés sur iPhone et ouverts en 4 colonnes sur ordinateur. Le menu se ferme au clic sur un lien et avec Échap. L'ancien menu ne reste que pour le site modèle.
