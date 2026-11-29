@@ -14,3 +14,4 @@ part en 301. Reprendre dans la page qui reste ce que l'autre a d'unique (tableau
 | | robot-tondeuse-2000m2 (4 382) | quel-robot-tondeuse-pour-2000m2-guide-achat (4 700) | même surface |
 | | quel-robot-tondeuse-sans-fil-choisir (2 343) | robot-tondeuse-sans-fil-peripherique (3 614) | même intention |
 | | batterie-robot-tondeuse-duree-vie-remplacement / duree-de-vie-robot-tondeuse-combien-annees-2026 | à décider | vérifier si Google les sépare |
+| | avis-mammotion-luba-3-awd-3000 | avis-mammotion-luba-3-awd (page de gamme) | pris par l'agent Fiches produits |
