@@ -19,7 +19,7 @@ export const PAR_JARDIN_ITEMS: HubSectionItem[] = [
   { href: '/robot-tondeuse-2000m2', label: '2 000 m²', description: 'Grande propriété, dénivelés, zones multiples.' },
   { href: '/quel-robot-tondeuse-pour-3000m2-grand-domaine-2026', label: 'Grande surface', description: '3 000 m² et plus — propriétés, parcs.' },
   { href: '/comment-choisir-robot-tondeuse-terrain-en-pente', label: 'Terrain en pente', description: 'Modèles validés sur 35 % à 80 % de dénivelé.' },
-  { href: '/robot-tondeuse-terrain-complexe', label: 'Terrain complexe', description: 'Pentes, obstacles, formes irrégulières.' },
+  { href: '/robot-tondeuse-terrain-complexe-pentes-obstacles', label: 'Terrain complexe', description: 'Pentes, obstacles, formes irrégulières.' },
   { href: '/robot-tondeuse-multi-zones-jardins-separes-2026', label: 'Multi-zones', description: 'Jardins séparés ou plusieurs zones distinctes.' },
 ]
 

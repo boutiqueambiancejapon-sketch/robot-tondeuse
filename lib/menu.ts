@@ -81,7 +81,7 @@ export const MAIN_MENU: MenuEntry[] = [
         title: 'Par contrainte',
         items: [
           { href: '/comment-choisir-robot-tondeuse-terrain-en-pente', label: 'Terrain en pente' },
-          { href: '/robot-tondeuse-terrain-complexe', label: 'Terrain complexe' },
+          { href: '/robot-tondeuse-terrain-complexe-pentes-obstacles', label: 'Terrain complexe' },
           { href: '/robot-tondeuse-multi-zones-jardins-separes-2026', label: 'Multi-zones' },
         ],
       },
