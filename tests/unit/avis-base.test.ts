@@ -27,9 +27,18 @@ describe('lots des avis de la base', () => {
     expect(slugsAvisBase().length).toBe(LOTS.flatMap((l) => l.ids).length)
   })
 
-  it('le lot 1 est indexable en entier : 8 caractéristiques sourcées, une note, 2 rivaux', () => {
-    expect(avisBaseIndexables().length).toBe(LOTS[0].ids.length)
-    for (const id of LOTS[0].ids) expect(nbSourcees(robot(id)), id).toBeGreaterThanOrEqual(8)
+  it('les lots 1 et 2 sont indexables en entier : 8 caractéristiques sourcées, une note, 2 rivaux', () => {
+    const ids = LOTS.slice(0, 2).flatMap((l) => l.ids)
+    expect(avisBaseIndexables().length).toBeGreaterThanOrEqual(ids.length)
+    for (const id of ids) {
+      expect(nbSourcees(robot(id)), id).toBeGreaterThanOrEqual(8)
+      expect(indexable(robot(id), BASE).ok, id).toBe(true)
+    }
+  })
+  it('lot 2 : une seule page par gamme, aucun robot déjà publié dans le lot 1', () => {
+    const l1 = new Set(LOTS[0].ids)
+    expect(LOTS[1].ids.filter((id) => l1.has(id))).toEqual([])
+    expect(new Set(LOTS[1].ids).size).toBe(LOTS[1].ids.length)
   })
 })
 

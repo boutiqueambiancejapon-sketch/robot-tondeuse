@@ -31,7 +31,10 @@ describe('merchantLink', () => {
     expect(link.rel).toContain('sponsored')
     expect(link.rel).toContain('nofollow')
   })
-  it('un autre lien reste tel quel', () => {
-    expect(merchantLink('https://www.fnac.com/a1')).toEqual({ href: 'https://www.fnac.com/a1', rel: 'noopener' })
+  it('un lien vers une boutique non partenaire devient la recherche Amazon du produit (aucun lien sortant non affilié)', () => {
+    const link = merchantLink('https://www.fnac.com/a1', 'Robot X')
+    expect(link.href.startsWith('/go/')).toBe(true)
+    expect(link.href).not.toContain('fnac')
+    expect(link.rel).toContain('sponsored')
   })
 })
