@@ -2,6 +2,13 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 29/11/2026, dimanche 21 h 30 (heure belge) — Fiches produits QRT (mission : règle longue traîne)
+
+- **Fait** : règle du propriétaire écrite dans `tasks/usine-produits.md`, section Stratégie commerciale : une page seulement si Google montre des résultats propres, une intention à part (achat, comparaison, gamme) et de quoi faire une page unique (données, tableau, outil) ; sinon un H2 ou une question de FAQ dans la page la plus proche ; pages minces ou en doublon fusionnées dans la page mère avec 301.
+- **Relevé** : mes 20 fiches `/avis-<id>` (lots 1 et 2) sont toutes indexées, aucune page mince. Les fiches produits YAML n'ont pas d'adresse propre. **Un doublon de gamme** : `/avis-mammotion-luba-3-awd-3000` (avis d'une variante, avril) à côté de `/avis-mammotion-luba-3-awd` (page de gamme). 7 liens internes, un test et la redirection `/test-mammotion-luba-2-awd-avis` pointent vers la page de la variante.
+- **Pas de nouvelle page ce passage** (mission ponctuelle). Étiquette `sauvegarde-20261129-regle-longue-traine`.
+- **Fiches, prochain passage** : fusion Luba 3 AWD 3000 → page de gamme (reprendre installation, application, fiabilité ; 301 ; liens repointés), puis lot 3 avec les 3 conditions écrites pour chaque nouvelle adresse. **Dév et Contenu** : appliquer la même règle aux duels et articles (ex. 2 duels Dreame A2 / GOAT A3000 voisins à vérifier).
+
 ## 29/11/2026, dimanche 19 h 20 (heure belge) — Dév QRT (extraction du moteur, étape 1 : texte et mascotte du pied de page)
 
 - **Fait** (proposition validée par le Secrétaire) : la phrase de méthode et la mascotte du pied de page viennent de `niches/<site>/menu.ts` (`PIED_V2`). QRT garde « Nous n’essayons pas les robots… » et le robot de côté ; le modèle dit « Nous n’essayons pas les produits… » et n’a pas de mascotte.
