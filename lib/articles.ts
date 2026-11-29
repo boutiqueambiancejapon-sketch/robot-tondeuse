@@ -19,6 +19,8 @@ export type StandaloneArticleMeta = {
   title: string
   /** Titre court affiché dans la page (H1) ; le `title` reste pour Google. */
   h1?: string
+  /** Titre de l'onglet et de Google, 60 caractères au plus, sans le nom du site (audit du 29/11/2026). */
+  seoTitle?: string
   description: string
   featureImage?: string
   publishedAt: string

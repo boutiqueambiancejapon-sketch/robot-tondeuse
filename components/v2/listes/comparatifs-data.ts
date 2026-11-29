@@ -9,9 +9,8 @@ const TOP_HREF = '/meilleur-robot-tondeuse-2026'
 
 /** Phrases reprises de lib/home-hubs.ts, sauf celles qui laissaient croire à un essai ou parlaient en jargon. */
 const PHRASES: Record<string, string> = {
-  '/robot-tondeuse-pente': 'Les modèles donnés par leur fabricant pour 35 % à 80 % de pente.',
-  '/robot-tondeuse-rapport-qualite-prix': 'Le bon équilibre entre le prix et ce que le robot sait faire.',
-  '/robot-tondeuse-pas-cher': 'Les modèles sous 600 €, et ce qu’ils savent faire.',
+  '/comment-choisir-robot-tondeuse-terrain-en-pente': 'Les modèles donnés par leur fabricant pour 35 % à 80 % de pente.',
+  '/meilleur-robot-tondeuse-pas-cher-top-2026': 'Les modèles sous 600 €, et ce qu’ils savent faire.',
 }
 
 const fromHubs = (items: { href: string; label: string; description?: string }[]): Ligne[] =>

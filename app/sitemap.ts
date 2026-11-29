@@ -55,9 +55,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     // Éditorial
     { url: `${SITE_URL}/blog`, lastModified: now, changeFrequency: 'daily', priority: 0.9 },
     { url: `${SITE_URL}/deals`, lastModified: now, changeFrequency: 'daily', priority: 0.7 },
-    // Légal
-    { url: `${SITE_URL}/mentions-legales`, lastModified: now, changeFrequency: 'yearly', priority: 0.2 },
-    { url: `${SITE_URL}/confidentialite`, lastModified: now, changeFrequency: 'yearly', priority: 0.2 },
+    // Mentions légales et confidentialité : en noindex, donc hors du plan du site (audit du 29/11/2026).
   )
 
   // ── Catégories blog ──────────────────────────────────────────────────

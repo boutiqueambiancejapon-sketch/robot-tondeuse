@@ -73,7 +73,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const url = `${SITE_URL}/${slug}`
 
   return {
-    title: { absolute: `${meta.title} | ${niche.siteName}` },
+    title: { absolute: meta.seoTitle ?? `${meta.title} | ${niche.siteName}` },
     description: meta.description,
     alternates: { canonical: url },
     openGraph: {
