@@ -2,6 +2,14 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 29/11/2026, dimanche midi (heure belge) — Architecte produits (reprise de l'audit technique, lots courts)
+
+- **Audit relancé avant travail** (308 pages lues, 307 en 200) : il restait 1 lien en redirection, 0 lien cassé, 0 page noindex au plan du site, 1 orpheline (`/quel-robot-tondeuse-du-jour-mai-2026`, choix noindex ou renvoi toujours au **Chef**), 225 titres longs, 72 pages à moins de 3 liens reçus. Le passage de 9 h 40 avait donc réglé les points 1 à 3.
+- **Lot 1** (en ligne) : les listes `/blog` et `/blog/<rubrique>` ne montrent plus les ébauches renvoyées en 308 (liste commune `lib/stub-slugs.ts`, aussi lue par le plan du site). `seoTitle` court sur les 63 duels et duels de marques. Étiquette `sauvegarde-20261129-titres-duels`.
+- **Lot 2** (en ligne) : titres de `/code-promo/<marque>` et `/black-friday-robot-tondeuse/<marque>` avec le nombre d'abord (« Code promo Husqvarna : aucun code vérifié en novembre »), sans année ni nom du site ; `/choisir/<marque>`, `/comparer/<marque>`, les 2 pages d'accueil promo ; 5 anciens avis `test-…`, 9 guides de gamme et le guide des marques. Étiquette `sauvegarde-20261129-titres-marques`.
+- **Lot 3** : 30 guides par surface et sélections (silencieux, sans fil, autonomie, cadeau, Black Friday). Étiquette `sauvegarde-20261129-titres-surfaces`. Contrôles des 3 lots : types OK, lint 0 erreur, 297 tests OK, construction OK, titres lus dans les pages construites.
+- **Architecte, prochain passage** : relancer l'audit ; environ 115 titres longs restants (guides pratiques, gazon, piscine, accueil) ; 72 pages à moins de 3 liens. **Chef** : lire en ligne 3 titres (un duel, un code promo, un guide surface).
+
 ## 29/11/2026, dimanche après-midi (heure belge) — Dév QRT (mission du propriétaire : préversion du menu)
 
 - **Fait** : préversion du menu « Choisir un robot » sur **`/apercu-menu`** (noindex, hors plan du site, reliée nulle part). Le menu du site **ne change pas** tant que le propriétaire n'a pas dit oui par écrit. Bouton « Menu » de la page : ouvre le nouveau menu.
