@@ -11,4 +11,5 @@ declare module '@site-actif/fonts' {
 declare module '@site-actif/menu' {
   export const MENU_V2: import('./types').MenuGroup[]
   export const FOOTER_V2: import('./types').LienMenu[]
+  export const PIED_V2: import('./types').PiedDePage
 }

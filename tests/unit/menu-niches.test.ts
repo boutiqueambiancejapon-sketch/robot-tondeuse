@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { FOOTER_V2, MENU_V2 } from '@/lib/menu-v2'
+import { FOOTER_V2, MENU_V2, PIED_V2 } from '@/lib/menu-v2'
 import * as menuModele from '@/niches/_modele/menu'
 import * as menuQrt from '@/niches/robot-tondeuse/menu'
 import { modele } from '@/niches/_modele'
@@ -27,5 +27,12 @@ describe('menu lu dans le dossier du site', () => {
     const liens = [...menuModele.MENU_V2.flatMap((g) => g.links), ...menuModele.FOOTER_V2].map((l) => l.href)
     expect(liens.length).toBeGreaterThan(0)
     for (const href of liens) expect(servies, href).toContain(href)
+  })
+  it('le pied de page garde la phrase et la mascotte de QRT, le modèle ne parle pas de robot', () => {
+    expect(PIED_V2).toBe(menuQrt.PIED_V2)
+    expect(PIED_V2.mascotte).toBe('side')
+    expect(PIED_V2.texte).toMatch(/^Nous n’essayons pas les robots\./)
+    expect(menuModele.PIED_V2.mascotte).toBeNull()
+    expect(menuModele.PIED_V2.texte).not.toMatch(/robot|tondeuse/i)
   })
 })

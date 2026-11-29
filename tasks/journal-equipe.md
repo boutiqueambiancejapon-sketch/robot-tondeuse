@@ -2,6 +2,13 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 29/11/2026, dimanche 19 h 20 (heure belge) — Dév QRT (extraction du moteur, étape 1 : texte et mascotte du pied de page)
+
+- **Fait** (proposition validée par le Secrétaire) : la phrase de méthode et la mascotte du pied de page viennent de `niches/<site>/menu.ts` (`PIED_V2`). QRT garde « Nous n’essayons pas les robots… » et le robot de côté ; le modèle dit « Nous n’essayons pas les produits… » et n’a pas de mascotte.
+- **QRT identique** : 532 pages construites comparées avec l’état en ligne (construit dans un dossier à part), 0 différence ; 855 blocs de données structurées, 0 différence. Pied du modèle relu dans sa construction : 0 mot « robot », 0 image.
+- Contrôles : types OK, lint 0 erreur (21 avertissements anciens), 315 tests OK (1 ajouté), construction QRT et modèle OK. Étiquette `sauvegarde-20261129-moteur-pied`.
+- **Reste, vu en passant** : la mascotte robot apparaît encore ailleurs dans 321 pages du modèle (titres de page, articles) : à traiter avec la suite de l’étape 1 (comparateur, piscine, calculateurs). **Chef, 30/11** : rien ne change à l’écran sur QRT ; regarder seulement le pied de page en ligne.
+
 ## 29/11/2026, dimanche (heure belge) — Croissance QRT (tour promo du 29/11)
 
 - **Vérifié en ligne** : l'envoi du 28/11 est publié (`/code-promo/husqvarna`, `/stiga`, `/einhell` datés du 28/11, 1 titre chacun, 0 lien sortant ; code BF2026 visible).
