@@ -137,3 +137,21 @@ fait évoluer le menu et les hubs (collection ajoutée au menu quand elle a 4 pr
    surface + bons plans avec historique ; catalogue complété par Catalogue QRT (toutes marques).
 2. **Site modèle de base** (`niches/_modele/`, section ci-dessus) : un type de page par nuit ; QRT devient le premier site, identique.
 3. **2e niche** choisie par l'étude (agent Étude niches produits → `tasks/etude-niches-produits.md`), nouveau domaine, même code.
+
+
+## Stratégie commerciale appliquée à chaque nouveau site produit (propriétaire, 28-29/11/2026)
+
+- **Avant de construire** : étape 0 questions d'acheteurs (forums FR et US) ; carte de 40 à 60 pages d'achat ; **catégorie Amazon** des
+  produits (taux : 5 % Maison/Bricolage/Cuisine, 4 % Sports, 3 % autres, 2,5 % gros électroménager) ; nom de domaine exact (EMD) acheté
+  par le propriétaire.
+- **Squelette propre, puis le site grandit chaque jour** : accueil, page catégorie, collection filtrable, classement, quelques pages de
+  gamme solides ; menu par critères avec comptes, sans page vide ; aucun lien sortant non affilié (Amazon ou flux Awin, sinon « hors
+  stock ») ; liens par /go/ (filtre anti-robots).
+- **Pages d'achat d'abord** (2 sur 3) : meilleur X pour <usage>, moins de <prix>, A vs B, alternatives, page de gamme ; chaque produit
+  d'une liste a un rôle et un arbre de décision ; l'informatif renvoie vers un classement.
+- **Modèle quel-canape (structure, pas le look)** : une page par gamme avec variantes, collections par critère, « mon <projet> »
+  (jardin, voiture…) qui filtre tout, maillage voisins/duels/« figure dans ».
+- **Notre différence** : radar, carte du marché, prix et historique datés, outils (calculateurs, compatibilité), alerte prix produit.
+- **Mesure** : Search Console + Bing dès l'ouverture ; boucle du lundi (Analyste SEO) et audit `~/tools/seo-audit/audit.mjs`.
+- **Amazon d'abord**, programmes des marques seulement si le site prend. Pas de page méthodologie, pas de photo/bio réelle, pas de
+  Reddit/Pinterest pour l'instant. Stratégie complète (privée) : `/home/administrator/docs/strategie-seo-geo.md`, `marketing-cro.md`.
