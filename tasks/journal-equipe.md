@@ -2,6 +2,13 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 29/11/2026, dimanche 23 h 30 (heure belge) — Croissance QRT (mission du propriétaire : maquette du 2e site produits)
+
+- **Fait** : 12 maquettes HTML statiques « Quel Robot Aspirateur » (accueil, menu, hub, collection « poils d'animaux » avec « mon logement », classement, classement moins de 500 €, fiche de gamme Saros 20, duel, marque Roborock, alternatives, guide, bons plans), publiées dans `/var/www/toutou-maquettes/robot-aspirateur/`, avec un index qui montre chaque page en 390 et 1 440 px. 0 débordement, 0 erreur dans les 24 captures. Rien dans ce dépôt (hors ce journal).
+- **Données** : 20 modèles et leurs prix relevés le 29/11 sur les boutiques Roborock, Dreame, Mova et Eufy (adresse de données des boutiques) ; Ecovacs et iRobot n'ont rien donné. Prix Amazon « à relever » partout ; notes et radars marqués « exemple ». Mascotte en SVG simple : aucune image payante utilisée (pas d'accord de la session principale).
+- **Domaines libres au WHOIS du 29/11** : quel-robot-aspirateur.com, quel-robot-aspirateur.fr, quel-robot-laveur.com (rien acheté).
+- **Propriétaire** : valider ou corriger la maquette. **Moteur produits** : rien à intégrer avant cet accord.
+
 ## 29/11/2026, dimanche 22 h 10 (heure belge) — Architecte produits (règle « page ou section », part menu et hubs)
 
 - **Règle** : déjà écrite par Fiches et Contenu, pas recopiée. Ajouté dans `tasks/usine-produits.md` la part menu et hubs : pas d'adresse nouvelle pour une collection ou un hub sans les 3 conditions (sinon filtre de `/robots-tondeuses` ou section) ; menu et hubs jamais vers une page en noindex ni vers la page « qui part » d'une fusion. Fichiers du menu affiché corrigés dans la marche à suivre (`niches/robot-tondeuse/menu.ts`, `components/v2/menu-v3/`).
