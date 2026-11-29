@@ -37,13 +37,13 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   if (!brand) return {}
   const date = dateFr(brand.checkedAt)
   const n = brand.offers.length
-  const title = `Black Friday ${brand.label} ${BLACK_FRIDAY.year} : les offres sur les robots tondeuses`
+  const title = `Black Friday ${brand.label} : ${n === 0 ? 'aucune offre confirmée' : `${n} offre${n > 1 ? 's' : ''} confirmée${n > 1 ? 's' : ''}`}`
   const description = n === 0
     ? `Aucune offre Black Friday ${brand.label} confirmée au ${date}. Notre règle pour vérifier une baisse et le prix indicatif des robots tondeuses ${brand.label} chez les marchands.`
     : `${n} offre${n > 1 ? 's' : ''} Black Friday ${brand.label} confirmée${n > 1 ? 's' : ''} au ${date}, comparée${n > 1 ? 's' : ''} au plus bas prix des 30 jours précédents.`
   const url = `${SITE_URL}${BASE}/${brand.slug}`
   return {
-    title,
+    title: { absolute: title },
     description,
     alternates: { canonical: url },
     openGraph: { images: DEFAULT_OG_IMAGES, title, description, url, siteName: niche.siteName, type: 'website' },

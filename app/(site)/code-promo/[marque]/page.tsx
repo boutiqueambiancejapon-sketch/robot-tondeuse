@@ -34,13 +34,14 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   if (!brand) return {}
   const date = dateFr(brand.checkedAt)
   const n = brand.codes.length
-  const title = `Code promo ${brand.label} ${moisAnnee(brand.checkedAt)} : coupon et bon de réduction`
+  const mois = moisAnnee(brand.checkedAt).split(/\s/)[0]
+  const title = `Code promo ${brand.label} : ${n === 0 ? 'aucun code vérifié' : `${n} code${n > 1 ? 's' : ''} vérifié${n > 1 ? 's' : ''}`} en ${mois}`
   const description = n === 0
     ? `Aucun code promo ${brand.label} vérifié au ${date}. Coupon, bon de réduction : où sont les vraies baisses, le prix des robots ${brand.label} chez les marchands et les faux coupons à écarter.`
     : `${n} code${n > 1 ? 's' : ''} promo ${brand.label} contrôlé${n > 1 ? 's' : ''} au ${date}. Coupon, bon de réduction, prix des robots ${brand.label} chez les marchands.`
   const url = `${SITE_URL}/code-promo/${brand.slug}`
   return {
-    title,
+    title: { absolute: title },
     description,
     alternates: { canonical: url },
     openGraph: { images: DEFAULT_OG_IMAGES, title, description, url, siteName: niche.siteName, type: 'website' },
