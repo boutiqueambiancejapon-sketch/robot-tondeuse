@@ -10,12 +10,16 @@
  * donnait 10/10 aux robots dont la marque ne publie pas le prix).
  * Le prix utilisé est le prix public de la marque, daté dans la base (le même que le radar) : la note
  * ne bouge pas avec les promotions du jour.
+ * Plafond (29/11/2026) : une note calculée sans tous les critères ne dépasse pas 9,0. Sans ce plafond, le LUBA 2 AWD
+ * 5000X, dont le bruit n'est pas publié, sortait à 10,0 devant tous les robots aux données complètes.
  */
 import { CRITERES, pointsCriteres, SEUIL_PROPOSER_MIEUX, type Caracteristiques, type Connexion, type Navigation } from './bareme'
 import type { RobotCatalogue } from './radar'
 
 export const CONFIANCE_MIN_NOTE = 60
 export const CONFIANCE_MIN_BADGE = 80
+/** Note la plus haute possible quand au moins un critère du barème n'est pas publié. */
+export const NOTE_MAX_INCOMPLETE = 9
 
 /** « rtk+lidar+vision » → deux repères ou plus. « fil » seul ne dit pas si le trajet est guidé : non noté. */
 export function navigationDe(guidage: string): Navigation | null {
@@ -53,6 +57,8 @@ export type NoteObjective = {
   criteres: CritereNote[]
   proposerMieux: boolean
   badgePossible: boolean
+  /** Vrai si la note a été ramenée à NOTE_MAX_INCOMPLETE parce qu'un critère manque. */
+  plafonnee: boolean
 }
 
 export function noteObjective(r: RobotCatalogue): NoteObjective {
@@ -75,7 +81,9 @@ export function noteObjective(r: RobotCatalogue): NoteObjective {
   const total = criteres.reduce((s, d) => s + d.max, 0)
   const confiance = Math.round((maxCouvert / total) * 100)
   const sur100 = maxCouvert ? (couverts.reduce((s, d) => s + (d.points ?? 0), 0) / maxCouvert) * 100 : 0
-  const note = confiance >= CONFIANCE_MIN_NOTE && c.prix ? Math.round(sur100) / 10 : null
+  const brute = confiance >= CONFIANCE_MIN_NOTE && c.prix ? Math.round(sur100) / 10 : null
+  const plafonnee = brute !== null && confiance < 100 && brute > NOTE_MAX_INCOMPLETE
+  const note = plafonnee ? NOTE_MAX_INCOMPLETE : brute
   return {
     note,
     confiance,
@@ -83,6 +91,7 @@ export function noteObjective(r: RobotCatalogue): NoteObjective {
     criteres,
     proposerMieux: note !== null && note * 10 < SEUIL_PROPOSER_MIEUX,
     badgePossible: note !== null && confiance >= CONFIANCE_MIN_BADGE,
+    plafonnee,
   }
 }
 

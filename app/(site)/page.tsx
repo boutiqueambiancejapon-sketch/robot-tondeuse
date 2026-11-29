@@ -1,9 +1,8 @@
-import fs from 'fs'
-import path from 'path'
 import Link from 'next/link'
 import { LawnHero } from '@/components/v2/LawnHero'
 import { HomePicks } from '@/components/v2/home/HomePicks'
 import { HomeDoors } from '@/components/v2/home/HomeDoors'
+import { countRobots } from '@/components/v2/listes/comparatifs-data'
 import { HomeMethod, HomeSeason, HomeGuides } from '@/components/v2/home/HomeMore'
 
 // La saison affichée suit le calendrier : la page est reconstruite une fois par jour.
@@ -15,11 +14,6 @@ const SURFACES = [
   { label: '800 à 2 000 m²', hint: 'grand jardin' },
   { label: 'Plus de 2 000 m²', hint: 'terrain, verger' },
 ]
-
-function countRobots(): number {
-  const dir = path.join(process.cwd(), 'content/produits')
-  return fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith('.yaml')).length : 0
-}
 
 export default function HomePage() {
   const count = countRobots()
