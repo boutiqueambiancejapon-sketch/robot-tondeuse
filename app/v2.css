@@ -52,7 +52,7 @@
   mark.solid { color: var(--lime); }
 
   /* ---------- En-tête, menu ---------- */
-  .hd { position: sticky; top: 0; z-index: 40; background: color-mix(in srgb, var(--paper) 94%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  .hd { position: sticky; top: 0; z-index: 40; background: var(--paper); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
   .hd-in { display: flex; align-items: center; justify-content: space-between; height: 58px; }
   .logo { display: flex; align-items: center; gap: 9px; text-decoration: none; font: 800 17px/1 var(--f-d); letter-spacing: -0.02em; }
   .logo img { width: 36px; height: auto; }

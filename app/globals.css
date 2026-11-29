@@ -96,7 +96,8 @@ h1 em, h2 em, h3 em, h4 em {
 html {
   color-scheme: light;
   scroll-behavior: smooth;
-  overflow-x: hidden;
+  /* clip et pas hidden : hidden casse les éléments collants (colonne d'achat des articles, 29/11/2026). */
+  overflow-x: clip;
 }
 
 body {
@@ -107,7 +108,7 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   min-height: 100svh;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 :focus-visible {

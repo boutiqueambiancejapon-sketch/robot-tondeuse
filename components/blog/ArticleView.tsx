@@ -24,6 +24,7 @@ import { CarteArticle } from './CarteArticle'
 import { PrixCompares } from './PrixCompares'
 import type { ProduitCite } from '@/lib/produits-cites'
 import { StickyCTA } from './StickyCTA'
+import { ArticleSide } from './ArticleSide'
 import type { StickyCTAItem } from './sticky-wording'
 
 export type ArticleViewMeta = {
@@ -87,6 +88,7 @@ export function ArticleView({ slug, meta, catLabel, toc, related, children, afte
 
   return (
     <main id="main-content" className="v2">
+      <div className="art-layout">
       <article className="wrap art">
         <PageTitle
           title={titreAffiche(meta)}
@@ -139,6 +141,8 @@ export function ArticleView({ slug, meta, catLabel, toc, related, children, afte
 
         <ArticleEnd faq={meta.faq} related={related} authorSlug={authorSlug} authorName={authorName} />
       </article>
+      <ArticleSide produit={vend ? produits[0] : undefined} toc={toc} />
+      </div>
 
       {/* Seul élément collé en bas de l'écran. Dans <main> : les styles V2 ne valent que sous .v2. */}
       {buyLinks ? <StickyCTA items={buyLinks} message={meta.stickyCtaMessage} /> : null}
