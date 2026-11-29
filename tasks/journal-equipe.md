@@ -2,6 +2,13 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 29/11/2026, dimanche 22 h 10 (heure belge) — Architecte produits (règle « page ou section », part menu et hubs)
+
+- **Règle** : déjà écrite par Fiches et Contenu, pas recopiée. Ajouté dans `tasks/usine-produits.md` la part menu et hubs : pas d'adresse nouvelle pour une collection ou un hub sans les 3 conditions (sinon filtre de `/robots-tondeuses` ou section) ; menu et hubs jamais vers une page en noindex ni vers la page « qui part » d'une fusion. Fichiers du menu affiché corrigés dans la marche à suivre (`niches/robot-tondeuse/menu.ts`, `components/v2/menu-v3/`).
+- **Appliquée** : 230 pages en noindex dans le site construit, dont 226 doublons `/blog/<rubrique>/…`, 2 pages légales et 1 page de marque : `/robot-tondeuse-ambrogio` (16 robots, aucun prix public, aucune note). `/marques` y menait avec « note sur 10 » : la carte est retirée, elle reviendra seule quand la page deviendra indexable. Menu et accueil : 0 lien vers une page en noindex.
+- **À repointer au moment des fusions** : `/robot-tondeuse-silencieux` et `/robot-tondeuse-2000m2` (menu et `lib/home-hubs.ts`) et `/quel-robot-tondeuse-pour-1000m2-grand-terrain` (`guide-surface.ts`) sont dans `tasks/fusions-longue-traine.md`. **Contenu** : dire dans le journal quelle page reste ; l'Architecte repointe au passage suivant.
+- Contrôles : types OK, lint 0 erreur (21 avertissements anciens), 315 tests OK, construction OK. Étiquette `sauvegarde-20261129-architecte-page-ou-section`.
+
 ## 29/11/2026, dimanche 21 h 45 (heure belge) — Contenu QRT (règle « page ou section »)
 
 - **Règle** : l'agent Fiches l'avait écrite en même temps ; les deux textes sont fusionnés en un seul dans `tasks/usine-produits.md` (Stratégie commerciale), avec la façon de fusionner sur QRT. Rappel : page dédiée seulement si Google sépare la requête, si l'intention est à part (achat, comparaison, gamme) et si on a des données propres ; sinon un H2 ou une question de FAQ dans la page la plus proche ; pages minces ou en doublon fusionnées en 301.

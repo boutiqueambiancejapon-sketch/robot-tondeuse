@@ -168,8 +168,14 @@ fait évoluer le menu et les hubs (collection ajoutée au menu quand elle a 4 pr
   de gamme), à fusionner dans la page de gamme avec 301 ; 7 liens internes et la redirection `/test-mammotion-luba-2-awd-avis` à
   repointer.
   **Comment fusionner sur QRT** : 301 dans `next.config.ts`, slug ajouté à `lib/stub-slugs.ts` (sort du plan du site et du blog),
-  liens du menu (`lib/menu.ts`, `lib/home-hubs.ts`) repointés, puis contrôle « 0 lien vers l'ancienne adresse » dans le site
+  liens du menu (menu affiché : `niches/robot-tondeuse/menu.ts` et `components/v2/menu-v3/` ; ancien : `lib/menu.ts` ; accueils :
+  `lib/home-hubs.ts`, `components/tools/guide-surface.ts`) repointés, puis contrôle « 0 lien vers l'ancienne adresse » dans le site
   construit. La page la plus visitée (Search Console) reste. File d'attente des doublons d'articles : `tasks/fusions-longue-traine.md`
   (fait le 29/11 : `/robot-tondeuse-terrain-complexe`, 309 mots, vers `/robot-tondeuse-terrain-complexe-pentes-obstacles`).
+  **Menu et hubs (Architecte produits, 29/11/2026)** : la règle vaut aussi pour eux. Une nouvelle collection, un hub de marque ou une
+  entrée de menu ne crée pas d'adresse si les 3 conditions ne sont pas remplies : le critère devient un filtre de `/robots-tondeuses`
+  (`?marque=…`, en noindex) ou une section de la page mère. Le menu et les hubs ne pointent jamais vers une page en noindex, ni vers
+  la page « qui part » d'une paire de `tasks/fusions-longue-traine.md` : dès qu'une fusion est décidée, l'Architecte repointe ces
+  liens vers la page qui reste.
 - **Amazon d'abord**, programmes des marques seulement si le site prend. Pas de page méthodologie, pas de photo/bio réelle, pas de
   Reddit/Pinterest pour l'instant. Stratégie complète (privée) : `/home/administrator/docs/strategie-seo-geo.md`, `marketing-cro.md`.

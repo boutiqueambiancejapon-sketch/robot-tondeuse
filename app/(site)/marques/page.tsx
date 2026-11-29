@@ -13,7 +13,7 @@ import { getAllArticles, articleHref } from '@/lib/blog'
 import { PageTitle } from '@/components/v2/PageTitle'
 import { slugsMarqueBase, marqueDe } from '@/lib/server/marques-base'
 import { BASE } from '@/lib/server/avis-base'
-import { gamme } from '@/lib/marques-base'
+import { gamme, marqueIndexable } from '@/lib/marques-base'
 
 /** Marques sans page dédiée : la ligne renvoie vers le guide de leur gamme, s'il est publié. */
 const GUIDES_DE_GAMME = [
@@ -54,7 +54,10 @@ export default function MarquesHub() {
   })
   const choisir = articles.find((a) => a.slug === CHOISIR_UNE_MARQUE)
   // Pages marque servies depuis la base (lib/marques-base.ts) : marques d'au moins 3 modèles sans autre page.
-  const pagesBase = slugsMarqueBase().map((slug) => ({ slug, marque: marqueDe(slug) as string }))
+  // Règle « page ou section » (29/11/2026) : aucun lien vers une page de marque en noindex (ex. Ambrogio, aucun prix public).
+  const pagesBase = slugsMarqueBase()
+    .map((slug) => ({ slug, marque: marqueDe(slug) as string }))
+    .filter(({ marque }) => marqueIndexable(gamme(marque, BASE)).ok)
 
   return (
     <main id="main-content" className="v2">
