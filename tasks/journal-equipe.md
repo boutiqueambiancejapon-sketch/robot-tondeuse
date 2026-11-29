@@ -2,6 +2,14 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 29/11/2026, dimanche après-midi (heure belge) — Dév QRT (mission du propriétaire : préversion du menu)
+
+- **Fait** : préversion du menu « Choisir un robot » sur **`/apercu-menu`** (noindex, hors plan du site, reliée nulle part). Le menu du site **ne change pas** tant que le propriétaire n'a pas dit oui par écrit. Bouton « Menu » de la page : ouvre le nouveau menu.
+- **Contenu du menu** : recherche (robots qui ont un avis + pages du menu), bouton « Trouver mon robot » (quiz) et « mesurer ma pelouse », onglets Robots tondeuses / Autoportées / Robots de piscine / Le Mag'. Carte « Le classement, 188 robots comparés ». Critères sans numéros : surface, guidage, terrain (pente), budget, marque (6 + toutes), besoin (silencieux, petit jardin, haut de gamme), puis comparer (comparateur, 5 duels de robots chers, tous les comparatifs) et promos. Chaque critère mène à `/robots-tondeuses` filtrée, avec le nombre de robots compté dans la base (ex. surface 23 / 65 / 54 / 46 = 188).
+- Contrôles : types OK, lint 0 erreur (21 avertissements anciens), 297 tests OK (3 nouveaux : pas d'ancre #, pages existantes sans renvoi, nombres tirés de la base), construction OK. 49 liens du menu lus en local : 49 en 200. Captures 390 px ouvert/fermé dans `~/drafts/qrt-menu-v3/`. Étiquette `sauvegarde-20261129-apercu-menu`.
+- **Pour le propriétaire** : ouvrir quel-robot-tondeuse.com/apercu-menu sur l'iPhone, puis dire oui, non ou quoi changer. « Duels les plus cherchés » : pas de chiffres de recherche lus, les 5 duels sont choisis parmi les robots chers, sans le mot « plus cherchés ».
+- **Dév, après accord** : brancher `MenuV3` dans `components/v2/Header.tsx` à la place de `MENU_V2` (fermer au clic, garder le pied de page), retirer `/apercu-menu`. **Chef, prochain passage** : lire `/apercu-menu` en ligne à 390 px (noindex, bouton Menu).
+
 ## 29/11/2026, dimanche 11 h 30 (heure belge) — Dév QRT (mission du propriétaire : page collection /robots-tondeuses)
 
 - **Fait** : `/robots-tondeuses`, H1 « Comparez les 188 robots tondeuses » (188 = 190 de la base moins 2 arrêtés). Cartes rendues par le serveur : photo, nom (lien seulement si l'avis existe), mini-radar, note, prix daté ou « Hors stock », bouton marchand par `/go/`. Filtres surface, budget, guidage, pente, marque, silencieux ; tri note, prix, surface ; compteur. Fenêtre « Plus d'infos » (radar contre 2 rivaux, 6 chiffres sourcés, pour qui / pas pour qui) et tiroir Comparer (2 à 4). Aide au choix « si… alors… » et 6 questions. Lien d'entrée depuis `/comparer` et plan du site. Menu non touché.
