@@ -183,3 +183,5 @@ export type SiteNiche = {
 /** Lien du menu de secours ou du pied de page d'un site (niches/<site>/menu.ts). */
 export type LienMenu = { href: string; label: string }
 export type MenuGroup = { title: string; links: LienMenu[] }
+/** Pied de page d'un site : phrase de méthode et pose de la mascotte (null = pas de mascotte). */
+export type PiedDePage = { texte: string; mascotte: import('../lib/mascotte').Pose | null }

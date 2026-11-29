@@ -1,5 +1,5 @@
 /** Menu de secours et pied de page de Quel Robot Tondeuse (le menu principal est MenuV3, lib/server/menu-v3). */
-import type { LienMenu, MenuGroup } from '../types'
+import type { LienMenu, MenuGroup, PiedDePage } from '../types'
 
 export const MENU_V2: MenuGroup[] = [
   {
@@ -54,3 +54,9 @@ export const FOOTER_V2: LienMenu[] = [
   { href: '/mentions-legales', label: 'Mentions légales' },
   { href: '/confidentialite', label: 'Confidentialité' },
 ]
+
+export const PIED_V2: PiedDePage = {
+  texte:
+    'Nous n’essayons pas les robots. Nos avis comparent les fiches des fabricants et des sources lues. Les liens vers les marchands sont des liens partenaires.',
+  mascotte: 'side',
+}
