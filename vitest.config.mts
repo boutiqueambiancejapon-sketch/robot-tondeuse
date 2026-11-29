@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url'
 
 export default defineConfig({
   plugins: [react(), tsconfigPaths()],
-  resolve: { alias: { 'server-only': fileURLToPath(new URL('./tests/stubs/server-only.ts', import.meta.url)) } },
+  resolve: { alias: { '@site-actif/menu': fileURLToPath(new URL(`./niches/${process.env.NEXT_PUBLIC_SITE || 'robot-tondeuse'}/menu.ts`, import.meta.url)), 'server-only': fileURLToPath(new URL('./tests/stubs/server-only.ts', import.meta.url)) } },
   test: {
     environment: 'jsdom',
     globals: true,
