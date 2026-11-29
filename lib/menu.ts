@@ -42,9 +42,9 @@ export const MAIN_MENU: MenuEntry[] = [
         title: 'Top sélections',
         items: [
           { href: '/meilleur-robot-tondeuse-2026', label: 'Top 2026', badge: 'À jour' },
-          { href: '/robot-tondeuse-rapport-qualite-prix', label: 'Meilleur rapport qualité-prix' },
-          { href: '/robot-tondeuse-pas-cher', label: 'Robot tondeuse pas cher' },
-          { href: '/robot-tondeuse-haut-de-gamme', label: 'Haut de gamme' },
+          { href: '/meilleur-robot-tondeuse-pas-cher-top-2026', label: 'Meilleur rapport qualité-prix' },
+          { href: '/meilleur-robot-tondeuse-pas-cher-top-2026', label: 'Robot tondeuse pas cher' },
+          { href: '/meilleur-robot-tondeuse-2026', label: 'Haut de gamme' },
         ],
       },
       {
@@ -52,8 +52,8 @@ export const MAIN_MENU: MenuEntry[] = [
         items: [
           { href: '/robot-tondeuse-sans-fil-peripherique', label: 'Sans fil périphérique', badge: 'Tendance' },
           { href: '/robot-tondeuse-silencieux', label: 'Silencieux' },
-          { href: '/robot-tondeuse-connecte', label: 'Connecté / smart home' },
-          { href: '/robot-tondeuse-rtk', label: 'GPS RTK' },
+          { href: '/robot-tondeuse-connecte-wifi-smart-home-guide', label: 'Connecté / smart home' },
+          { href: '/robot-tondeuse-navigation-rtk-guide-complet', label: 'GPS RTK' },
         ],
       },
     ],
@@ -71,18 +71,18 @@ export const MAIN_MENU: MenuEntry[] = [
         title: 'Par taille',
         items: [
           { href: '/robot-tondeuse-petit-jardin', label: 'Petit jardin (< 500 m²)' },
-          { href: '/robot-tondeuse-500m2', label: '500 m²' },
+          { href: '/quel-robot-tondeuse-jardin-500-1000-m2-moyen', label: '500 m²' },
           { href: '/robot-tondeuse-1000m2', label: '1 000 m²' },
           { href: '/robot-tondeuse-2000m2', label: '2 000 m²' },
-          { href: '/robot-tondeuse-grande-surface', label: 'Grande surface (> 3 000 m²)' },
+          { href: '/quel-robot-tondeuse-pour-3000m2-grand-domaine-2026', label: 'Grande surface (> 3 000 m²)' },
         ],
       },
       {
         title: 'Par contrainte',
         items: [
-          { href: '/robot-tondeuse-pente', label: 'Terrain en pente' },
+          { href: '/comment-choisir-robot-tondeuse-terrain-en-pente', label: 'Terrain en pente' },
           { href: '/robot-tondeuse-terrain-complexe', label: 'Terrain complexe' },
-          { href: '/robot-tondeuse-multi-zones', label: 'Multi-zones' },
+          { href: '/robot-tondeuse-multi-zones-jardins-separes-2026', label: 'Multi-zones' },
         ],
       },
     ],
@@ -119,10 +119,10 @@ export const MAIN_MENU: MenuEntry[] = [
       {
         title: 'Installation & SAV',
         items: [
-          { href: '/installation-robot-tondeuse', label: 'Installation' },
-          { href: '/entretien-robot-tondeuse', label: 'Entretien' },
-          { href: '/hivernage-robot-tondeuse', label: 'Hivernage' },
-          { href: '/depannage-robot-tondeuse', label: 'Dépannage' },
+          { href: '/comment-installer-robot-tondeuse-soi-meme', label: 'Installation' },
+          { href: '/comment-entretenir-son-robot-tondeuse-guide-complet', label: 'Entretien' },
+          { href: '/comment-hiverner-son-robot-tondeuse', label: 'Hivernage' },
+          { href: '/robot-tondeuse-ne-charge-plus-diagnostic-solutions', label: 'Dépannage' },
         ],
       },
       {
@@ -130,7 +130,7 @@ export const MAIN_MENU: MenuEntry[] = [
         items: [
           { href: '/robot-tondeuse-securite-enfants-animaux', label: 'Sécurité enfants & animaux' },
           { href: '/horaires-tonte-reglementation', label: 'Horaires de tonte' },
-          { href: '/robot-tondeuse-bruit-voisinage', label: 'Bruit & voisinage' },
+          { href: '/robot-tondeuse-bruit-voisinage-reglementation', label: 'Bruit & voisinage' },
         ],
       },
     ],

@@ -2,6 +2,14 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 29/11/2026, dimanche 9 h 40 (heure belge) — Architecte produits (audit technique du propriétaire)
+
+- **Fait** : 84 liens qui passaient par une redirection pointent vers l'adresse finale (49 fichiers : articles, `lib/home-hubs.ts`, `lib/menu.ts`). Sur `/comparatifs`, « rapport qualité-prix » et « pas cher » menaient à la même page : une carte retirée ; « Haut de gamme » mène à `/meilleur-robot-tondeuse-haut-de-gamme` ; « Vision IA » s'appelle « LiDAR et vision » (la page visée parle de LiDAR). 17 liens cassés (404 vers `/choisir/<modèle>` et 2 duels mal écrits) réparés vers les avis existants ou retirés.
+- **Plan du site** : mentions légales et confidentialité retirées (pages en noindex). **Maillage** : 56 liens ajoutés dans « Pour aller plus loin » de 21 guides voisins, 3 par page, une ancre différente pour chacune, pour les 7 orphelines et les 12 pages à 4 clics.
+- **Titres** : nouveau champ `seoTitle` (titre Google sans le nom du site, 60 caractères au plus) ; posé sur 30 pages qui vendent (6 avis, 24 classements). Reste environ 218 titres longs : 63 duels, `/choisir/<marque>`, `/comparer/<marque>`, `/code-promo/<marque>`, articles guides, piscine.
+- **Laissé** : `/quel-robot-tondeuse-du-jour-mai-2026` reste orpheline exprès (sélection datée de mai) : au **Chef** de choisir noindex ou redirection vers le classement général. Phrase fausse vue dans `/meilleur-robot-tondeuse-grand-terrain` (« quatre roues motrices… Fiche : Dreame A2 3000 », un 2 roues) : au **Contenu**. La page 404 répond 308 (règle du proxy) : au **Dév**.
+- **Architecte, prochain passage** : titres des 63 duels et des pages marque, puis relance de l'audit.
+
 ## 29/11/2026, dimanche 9 h (heure belge) — Dév QRT (les 3 petits défauts vus par le Chef ce matin)
 
 - **Fait** : 1. Accueil et `/comparatifs` : le compteur lit la base (`data/robots-tondeuses.json`) → « 190 robots tondeuses comparés » au lieu de 55. 2. Tableau des prix des articles : « Où acheter ces modèles au meilleur prix ? », colonne « Modèle » (juste aussi pour les tracteurs et la piscine). 3. Note de la base : **plafond à 9,0 quand un critère manque**. Calcul sur toute la base avant la règle : 151 robots notés, 7 au-dessus de 9,0 avec un critère manquant (LUBA 2 AWD 5000X 10,0, Navimow X350 9,6, 3 Luba à 9,4, 2 Yuka à 9,1). Le premier devient le Dreame A2 3000 (9,2, données complètes). La fiche le dit : « Comme un critère manque, la note est arrêtée à 9,0. »

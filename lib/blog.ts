@@ -31,6 +31,8 @@ export type ArticleMeta = {
   title: string
   /** Titre court affiché dans la page (H1) ; le `title` reste pour Google. */
   h1?: string
+  /** Titre de l'onglet et de Google, 60 caractères au plus, sans le nom du site (audit du 29/11/2026). */
+  seoTitle?: string
   description: string
   publishedAt: string
   updatedAt?: string
@@ -68,6 +70,7 @@ export function parseMeta(data: Record<string, unknown>, slug: string, categorie
     pageType: getPageType({ slug, categorie, pageType: data.pageType }),
     title: (data.title as string) ?? '',
     h1: typeof data.h1 === 'string' ? data.h1 : undefined,
+    seoTitle: typeof data.seoTitle === 'string' ? data.seoTitle : undefined,
     description: (data.description as string) ?? '',
     publishedAt: (data.publishedAt as string) ?? '',
     updatedAt: data.updatedAt as string | undefined,
