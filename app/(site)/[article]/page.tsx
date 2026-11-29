@@ -24,6 +24,7 @@ import { estClassement, metaClassement, PageClassement, slugsClassement } from '
 import { estDuel, metaDuel, PageDuel, slugsDuel } from './duel-modele'
 import { DuelArticle, robotsDuDuel } from '@/components/blog/DuelArticle'
 import { estAvisBase, metaAvisBase, PageAvisBase, slugsAvisBase } from './avis-base'
+import { AutresFiches, CLASSEMENT_GLOBAL } from '@/components/blog/AutresFiches'
 import { estMarqueBase, metaMarqueBase, PageMarqueBase, slugsMarqueBase } from './marque-base'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? `https://${niche.domain}`
@@ -184,7 +185,7 @@ export default async function StandaloneArticlePage({ params }: { params: Params
       {jsonLd.map((schema, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       ))}
-      <ArticleView duel={duelRobots ? <DuelArticle robots={duelRobots} /> : null} produits={cites} slug={slug} meta={meta} catLabel={catLabel} toc={toc} related={related} after={end} radar={robots.length ? <RadarFiche robots={robots} /> : null} note={fiche ? <NoteFiche fiche={fiche} /> : null}>
+      <ArticleView duel={duelRobots ? <DuelArticle robots={duelRobots} /> : null} produits={cites} slug={slug} meta={meta} catLabel={catLabel} toc={toc} related={related} after={slug === CLASSEMENT_GLOBAL ? <>{end}<AutresFiches produits={cites} contenu={content} /></> : end} radar={robots.length ? <RadarFiche robots={robots} /> : null} note={fiche ? <NoteFiche fiche={fiche} /> : null}>
         {body}
       </ArticleView>
     </>
