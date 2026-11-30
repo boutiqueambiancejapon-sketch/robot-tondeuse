@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { getAllStandaloneArticles } from '@/lib/articles'
 import { basculer, clesRobot, comparer, compter, filtresActifs, garde, groupesRobots, lireFiltres, MARQUES_PRINCIPALES, pagePubliee, requete } from '@/lib/collection-robots'
-import { cartesRobots, groupes, PAGES_ARTICLES, pagesPubliees, robotsCollection } from '@/lib/server/collection-robots'
+import { achatDe, cartesRobots, groupes, PAGES_ARTICLES, pagesPubliees, robotsCollection } from '@/lib/server/collection-robots'
 import { donneesCollectionRobots } from '@/lib/server/collection-robots-details'
 import { BASE, hrefRobot } from '@/lib/server/avis-base'
 
@@ -105,7 +105,9 @@ describe('données de la page', () => {
       if (r.asin) expect(c.achat, c.id).not.toBeNull()
       if (c.achat && c.prix && c.achat.marchand !== 'Amazon') expect(c.prix.source.startsWith(c.achat.marchand), c.id).toBe(true)
     }
-    expect(cartes.some((c) => !c.achat)).toBe(true)
+    // Sans ASIN ni offre du flux, pas de bouton : « hors stock » (toutes les cartes ont un ASIN depuis le 30/11/2026).
+    const r0 = robotsCollection()[0]
+    expect(achatDe({ ...r0, id: 'robot-sans-offre', marque: 'Inconnue', modele: 'Sans offre', asin: null })).toBeNull()
   })
 
   it('aucun prix sans date ; chaque filtre de la page trie quelque chose', () => {
