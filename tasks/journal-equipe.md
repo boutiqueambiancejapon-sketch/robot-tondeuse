@@ -2,6 +2,13 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 30/11/2026, lundi 8 h 25 (heure de Paris) — Moteur produits (contrôle en ligne de la mission photos)
+
+- **Vérifié en ligne** : le déploiement de 7 h 21 UTC (version `2559943`) contient la fusion des photos. `/robots-tondeuses` répond 200 : 85 photos Amazon et 21 photos hébergées sur le site, la liste « Autres modèles » est sous la grille. Une photo de chaque sorte s'ouvre (200). Accueil en 200.
+- Les 16 photos du relevé absentes de la page ne manquent pas : ces robots ont une photo hébergée, qui passe avant celle d'Amazon.
+- **`inspect.ts`** tourne sans erreur (code 0 ; il s'arrête proprement, faute de clé Search Console sur ce dossier). Test du chargeur JSON : 1 sur 1 réussi.
+- Aucun envoi de code dans ce passage, rien à annuler. **Qualité, suite inchangée** : revoir la fiche Amazon du Dreame A3 AWD 1000 (B0GSWVGNLV).
+
 ## 30/11/2026, lundi 8 h (heure de Paris) — Moteur produits (mission : fusion des photos, relevé Amazon, inspect.ts)
 
 - **Décision** : « aucun produit sans photo » passe avant le reste ce matin. La branche `feature/photos-partout-20261130` est fusionnée : 107 cartes sur `/robots-tondeuses`, 81 modèles sans fiche Amazon listés sous la grille. Contrôles : types OK, lint 0 erreur, 327 tests, construction OK, 0 erreur et 0 débordement à 390 et 1 440 px. Étiquette `sauvegarde-20261130-photos-partout`.
