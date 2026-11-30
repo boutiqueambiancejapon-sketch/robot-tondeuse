@@ -146,7 +146,6 @@ Avant d'écrire un sujet du calendrier 12 mois :
 
 ### Novembre 2026 : priorité aux produits chers : robots à plus de 1 000 € et tracteurs tondeuses (ouvre le 18/11/2026)
 
-- [ ] Quel tracteur tondeuse pour 5 000 m² ? — tracteur tondeuse 5000 m2 — achat — Page : guide par surface · Silo : Tracteurs et autoportées · Adresse : `/quel-tracteur-tondeuse-pour-5000m2` · Mère : `/meilleur-tracteur-tondeuse` · Demande : confirmée par les suggestions (relevé du 18/11/2026) · Même plan que la page 3 000 m² : largeur de coupe (les sources citent environ 100 cm et plus : donner la source), puissance, transmission hydrostatique, 3 à 5 modèles, prix relevés et datés. Lier `/quel-robot-tondeuse-pour-5000m2-guide-achat-2026`.
 - [ ] Dreame ou Husqvarna : quelle marque de robot tondeuse choisir ? — robot tondeuse dreame ou husqvarna — achat — Page : duel de marques · Silo : Robots tondeuses · Adresse : `/dreame-vs-husqvarna-quelle-marque-choisir` · Mère : `/quelle-marque-robot-tondeuse-choisir-2026` · Demande : confirmée par les suggestions (relevé du 18/11/2026) · Même plan que les duels de marques existants (gamme, navigation, vente en ligne ou par revendeurs, garantie, prix indicatifs, pour qui). Lier `/quel-dreame-choisir-2026-guide-gamme`, `/quel-husqvarna-automower-choisir-2026-guide-gamme` et `/dreame-a3-awd-pro-5000-vs-husqvarna-automower-450x-nera-comparatif`.
 
 ### Décembre 2026 : robots de piscine (classements et duels d'abord), robots chers, tracteurs, soldes d'hiver (ouvre le 01/12/2026)
@@ -416,3 +415,4 @@ Avant d'écrire un sujet du calendrier 12 mois :
 - [x] 2026-11-27 · mammotion-luba-3-awd-vs-segway-navimow-x4-comparatif · Mammotion Luba 3 AWD ou Segway Navimow X4 : lequel choisir pour 3 000 ou 5 000 m² ?
 - [x] 2026-11-28 · robot-piscine/meilleur-robot-piscine · Meilleur robot de piscine : notre sélection par type de bassin (écrit en journée par Contenu QRT)
 - [x] 2026-11-28 · quel-tracteur-tondeuse-pour-3000m2 · Quel tracteur tondeuse pour 3 000 m² ? Largeur de coupe, transmission et 5 modèles
+- [x] 2026-11-30 · quel-tracteur-tondeuse-pour-5000m2 · Quel tracteur tondeuse pour 5 000 m² ? Largeur de coupe, bicylindre et 5 modèles
