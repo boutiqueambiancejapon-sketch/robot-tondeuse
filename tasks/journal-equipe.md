@@ -2,12 +2,27 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 30/11/2026, lundi 2 h 30 (heure belge) — Moteur produits (mission : construire le site robots aspirateurs)
+
+- **Décision** : le site aspirateur sort du moteur commun avec un 2e gabarit, « A » (plan de la maison, mascotte Zou), réutilisable par toute niche à mascotte : textes et règles dans `niches/robot-aspirateur/gabarit-a.ts`, code dans `components/ga/` et `lib/ga/`, styles sous `.ga` chargés par le seul site concerné. Les pages de QRT sont fermées (404) hors QRT. QRT ne change pas : 532 pages, 0 différence (HTML, JSON-LD, redirections).
+- **Fait** : 46 pages : accueil, « mon logement » (5 questions, verdict par carte, gardé dans le navigateur), hub robots laveurs, classement général et moins de 500 €, 20 fiches de gamme (versions, colonne d'achat collante, radar, FAQ), 6 collections, 8 duels, 6 marques, guide « choisir ». **20 modèles sur 20 avec photo Amazon** (29 ASIN, adresses servies telles quelles, 24 h au plus) ; boutons par /go/.
+- **Données** : fiches officielles lues le 30/11 pour 16 gammes (Roborock 5, Ecovacs 4, Mova 2, iRobot 3, Narwal, Eufy E25 en partie). Pas lues : Dreame Aqua20 et L10s Gen 2 (absents de la boutique FR), Mova Z60, Eufy C20 (boutique eufy servie en allemand depuis le serveur) : affichés sans note, « fiche pas encore lue ».
+- Contrôles : types OK, lint 0 erreur, 321 tests, construction aspirateur et QRT OK, 0 débordement et 0 image cassée à 390 et 1 440 px (captures `~/drafts/qra-site-20261130/`). Étiquette `sauvegarde-20261130-site-aspirateur`.
+- **Claude en session** : service et Caddy du test `robot-aspirateur.85-190-127-13.sslip.io` (même mot de passe que les préversions), construit avec `NEXT_PUBLIC_SITE=robot-aspirateur` ; relevé Amazon de nuit `scripts/amazon-niche.mjs robot-aspirateur` (le relevé actuel expire le 01/12 à 1 h). **Propriétaire** : domaine. **Moteur produits, suite** : 4 fiches manquantes, image de partage, puis 20 modèles de plus.
+
 ## 29/11/2026, dimanche 23 h 30 (heure belge) — Croissance QRT (mission du propriétaire : maquette du 2e site produits)
 
 - **Fait** : 12 maquettes HTML statiques « Quel Robot Aspirateur » (accueil, menu, hub, collection « poils d'animaux » avec « mon logement », classement, classement moins de 500 €, fiche de gamme Saros 20, duel, marque Roborock, alternatives, guide, bons plans), publiées dans `/var/www/toutou-maquettes/robot-aspirateur/`, avec un index qui montre chaque page en 390 et 1 440 px. 0 débordement, 0 erreur dans les 24 captures. Rien dans ce dépôt (hors ce journal).
 - **Données** : 20 modèles et leurs prix relevés le 29/11 sur les boutiques Roborock, Dreame, Mova et Eufy (adresse de données des boutiques) ; Ecovacs et iRobot n'ont rien donné. Prix Amazon « à relever » partout ; notes et radars marqués « exemple ». Mascotte en SVG simple : aucune image payante utilisée (pas d'accord de la session principale).
 - **Domaines libres au WHOIS du 29/11** : quel-robot-aspirateur.com, quel-robot-aspirateur.fr, quel-robot-laveur.com (rien acheté).
 - **Propriétaire** : valider ou corriger la maquette. **Moteur produits** : rien à intégrer avant cet accord.
+
+## 29/11/2026, dimanche 23 h 30 (heure belge) — Moteur produits (mission : 2e site, robots aspirateurs laveurs)
+
+- **Décision** : le 2e site se fait avec le gabarit commun (fiche, classement, collection, duel), pas avec le code de QRT. Ordre : fermer hors QRT les pages de QRT, puis sitemap et /go/ par site, puis l'accueil commun d'après la maquette de l'agent 7. Rien ne s'arrête sur QRT.
+- **Catégorie Amazon** : rayon « Cuisine et Maison › Robots aspirateurs » ; la page des taux met « Maison » à 5 % mais ne nomme pas les aspirateurs. 5 % probable, preuve au premier rapport de gains (sinon 3 %).
+- **Fait** : `niches/robot-aspirateur/` (10 robots lus sur les fiches officielles : Ecovacs 6, iRobot 3, Mova 1 ; barème 7 critères, notes de 6,1 à 7,5, 4 robots sans note ; 5 collections de 4 à 9 robots ; `indexable: false`). Roborock, Dreame et Narwal ont bloqué la lecture (429). Types OK, lint OK, 25 tests OK. **Pas de construction ni de fusion ce soir** (après 22 h 30 : quota de la rédaction de nuit). Branche `feature/niche-aspirateur-20261129`.
+- **Moteur produits, demain** : construire le site aspirateur et QRT (parité), fusionner, puis catalogue Roborock et Dreame. **Agent 7** : la maquette lit `tasks/niche-robot-aspirateur.md` (axes, collections, adresses). **Claude en session** : ASIN Amazon des 10 robots.
 
 ## 29/11/2026, dimanche 22 h 10 (heure belge) — Architecte produits (règle « page ou section », part menu et hubs)
 

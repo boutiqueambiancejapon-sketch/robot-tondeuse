@@ -1,0 +1,41 @@
+/*
+ * Thème de Quel Robot Aspirateur : couleurs de la maquette A validée le 29/11/2026 (« plan de la maison »).
+ * Uniquement des variables. --a-* : gabarit A (styles/gabarit-a.css) ; le reste : anciens styles communs.
+ * Contrastes vérifiés : encre #0C1B2E sur fond #EEF3F8 (16:1), texte doux #4A5B70 (6,3:1), blanc sur orange foncé #E0531A (3,6:1, texte gras 16 px).
+ */
+:root {
+  --a-fond: #EEF3F8;
+  --a-carte: #FFFFFF;
+  --a-encre: #0C1B2E;
+  --a-doux: #4A5B70;
+  --a-pale: #7C8BA0;
+  --a-trait: #D8E1EB;
+  --a-orange: #FF6A2B;
+  --a-orange-fonce: #E0531A;
+  /* Fond des boutons : orange de la maquette assombri pour 4,6:1 avec le texte blanc (règle de contraste du projet). */
+  --a-bouton: #C4470F;
+  --a-blanc: #FFFFFF;
+  --a-sur-encre: #9FB1C6;
+  --a-sur-encre-clair: #C6D3E1;
+  --a-trait-encre: #34506B;
+  --a-trait-encre-2: #23394F;
+  --a-piece-1: #C9DEF2;
+  --a-piece-2: #CDEDE1;
+  --a-piece-3: #E4DAF5;
+  --a-piece-4: #FBE3CB;
+  --a-orange-voile: rgb(255 106 43 / 0.22);
+  --a-ombre: 0 2px 8px rgb(12 27 46 / 0.08);
+  --a-r: 22px;
+  --a-r-s: 14px;
+  --a-pad: 18px;
+  --a-f: var(--next-font-primary), system-ui, sans-serif;
+  --a-m: var(--next-font-mono), ui-monospace, monospace;
+
+  --forest-deep: #0C1B2E;
+  --paper: #EEF3F8;
+  --ivory: #FFFFFF;
+  --copper: #E0531A;
+  --text-secondary: #4A5B70;
+  --text-muted: #4A5B70;
+  --line: #D8E1EB;
+}

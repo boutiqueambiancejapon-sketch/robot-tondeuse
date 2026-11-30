@@ -2,10 +2,23 @@ import { Header } from '@/components/v2/Header'
 import { Footer } from '@/components/v2/Footer'
 import { AffiliateClickBeacon } from '@/components/AffiliateClickBeacon'
 import { WebVitals } from '@/components/WebVitals'
+import { EnteteA, PiedA } from '@/components/ga/Entete'
+import { gabaritA } from '@/components/ga/routes'
 import { menuV3 } from '@/lib/server/menu-v3'
 import { siteActif } from '@/niches'
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
+  // Gabarit A (sites produits à mascotte, depuis le 30/11/2026) : en-tête, pied et styles propres, sous .ga.
+  if (gabaritA)
+    return (
+      <div className="ga">
+        <EnteteA a={gabaritA.a} f={gabaritA.f} />
+        {children}
+        <PiedA a={gabaritA.a} />
+        <AffiliateClickBeacon />
+        <WebVitals />
+      </div>
+    )
   return (
     <>
       <Header menu={siteActif.id === 'robot-tondeuse' ? menuV3() : undefined} />

@@ -1,0 +1,834 @@
+[
+ {
+  "id": "roborock-saros-20",
+  "marque": "Roborock",
+  "modele": "Saros 20",
+  "categorie": "robots-aspirateurs",
+  "caracteristiques": {
+   "aspiration_pa": 36000,
+   "autonomie_min": null,
+   "station": "vidage automatique, lavage à l’eau chaude jusqu’à 100 °C, séchage à 55 °C, produit nettoyant dosé",
+   "eau_chaude_c": 100,
+   "sechage_c": 55,
+   "serpillere": "2 patins rotatifs (FlexiArm)",
+   "relevage_mm": null,
+   "franchissement_mm": 88,
+   "hauteur_mm": 79.8,
+   "navigation": "ToF 3D StarSight et caméra RVB",
+   "bruit_db": null,
+   "eau_propre_l": null,
+   "eau_sale_l": null
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": "B0G4NC8KN7",
+  "lienMarchand": null,
+  "sources": [
+   {
+    "label": "Fiche officielle Roborock France",
+    "url": "https://fr.roborock.com/products/roborock-saros-20",
+    "lu_le": "2026-11-30"
+   },
+   {
+    "label": "Fiche officielle Roborock France (Sonic)",
+    "url": "https://fr.roborock.com/products/roborock-saros-20-sonic",
+    "lu_le": "2026-11-30"
+   }
+  ],
+  "versions": [
+   {
+    "asin": "B0G4NC8KN7",
+    "nom": "Saros 20 Set",
+    "detail": "sacs et serpillières en plus"
+   },
+   {
+    "asin": "B0GWCRFWRJ",
+    "nom": "Saros 20 Sonic Complete",
+    "detail": "serpillière vibrante, station RockDock"
+   },
+   {
+    "asin": "B0GXYQRWGV",
+    "nom": "Saros 20 Sonic",
+    "detail": "serpillière vibrante"
+   }
+  ],
+  "pourQui": "Logement à seuils hauts et tapis : châssis AdaptiLift 3.0 annoncé pour des seuils à deux marches de 8,8 cm."
+ },
+ {
+  "id": "roborock-saros-z70",
+  "marque": "Roborock",
+  "modele": "Saros Z70",
+  "categorie": "robots-aspirateurs",
+  "caracteristiques": {
+   "aspiration_pa": 22000,
+   "autonomie_min": 135,
+   "station": "vidage automatique, lavage à l’eau chaude à 80 °C",
+   "eau_chaude_c": 80,
+   "sechage_c": null,
+   "serpillere": "2 patins rotatifs",
+   "relevage_mm": null,
+   "franchissement_mm": null,
+   "hauteur_mm": 79.8,
+   "navigation": null,
+   "bruit_db": null,
+   "eau_propre_l": null,
+   "eau_sale_l": null
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": "B0DSLK2P4J",
+  "lienMarchand": null,
+  "sources": [
+   {
+    "label": "Fiche officielle Roborock France",
+    "url": "https://fr.roborock.com/products/roborock-saros-z70",
+    "lu_le": "2026-11-30"
+   }
+  ],
+  "versions": [
+   {
+    "asin": "B0DSLK2P4J",
+    "nom": "Saros Z70",
+    "detail": "bras mécanique OmniGrip"
+   }
+  ],
+  "pourQui": "Foyer où traînent chaussettes et petits objets : le bras OmniGrip les ramasse avant de nettoyer."
+ },
+ {
+  "id": "roborock-qrevo-curv-2",
+  "marque": "Roborock",
+  "modele": "Qrevo Curv 2",
+  "categorie": "robots-aspirateurs",
+  "caracteristiques": {
+   "aspiration_pa": 25000,
+   "autonomie_min": null,
+   "station": "vidage automatique, lavage à l’eau chaude à 100 °C, séchage à 55 °C",
+   "eau_chaude_c": 100,
+   "sechage_c": 55,
+   "serpillere": "2 patins rotatifs",
+   "relevage_mm": null,
+   "franchissement_mm": 40,
+   "hauteur_mm": 79.8,
+   "navigation": "LiDAR rétractable",
+   "bruit_db": null,
+   "eau_propre_l": null,
+   "eau_sale_l": null
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": "B0FFGQ7L2T",
+  "lienMarchand": null,
+  "sources": [
+   {
+    "label": "Fiche officielle Roborock France (Pro)",
+    "url": "https://fr.roborock.com/products/roborock-qrevo-curv-2-pro",
+    "lu_le": "2026-11-30"
+   },
+   {
+    "label": "Fiche officielle Roborock France (Flow)",
+    "url": "https://fr.roborock.com/products/roborock-qrevo-curv-2-flow",
+    "lu_le": "2026-11-30"
+   }
+  ],
+  "versions": [
+   {
+    "asin": "B0FFGQ7L2T",
+    "nom": "Qrevo Curv 2 Pro",
+    "detail": "patins, 25 000 Pa"
+   },
+   {
+    "asin": "B0FS16B394",
+    "nom": "Qrevo Curv 2 Flow",
+    "detail": "rouleau, 20 000 Pa"
+   }
+  ],
+  "pourQui": "Meubles bas : 7,98 cm de haut avec le LiDAR rentré, seuils à deux marches de 4 cm."
+ },
+ {
+  "id": "roborock-qrevo-edge",
+  "marque": "Roborock",
+  "modele": "Qrevo Edge",
+  "categorie": "robots-aspirateurs",
+  "caracteristiques": {
+   "aspiration_pa": 18500,
+   "autonomie_min": null,
+   "station": "vidage automatique, lavage à l’eau chaude à 75 °C, séchage à 45 °C",
+   "eau_chaude_c": 75,
+   "sechage_c": 45,
+   "serpillere": "2 patins rotatifs",
+   "relevage_mm": null,
+   "franchissement_mm": 40,
+   "hauteur_mm": 104.1,
+   "navigation": null,
+   "bruit_db": 55,
+   "eau_propre_l": null,
+   "eau_sale_l": null
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": "B0F9FG46ZR",
+  "lienMarchand": null,
+  "sources": [
+   {
+    "label": "Fiche officielle Roborock France",
+    "url": "https://fr.roborock.com/products/roborock-qrevo-edge",
+    "lu_le": "2026-11-30"
+   }
+  ],
+  "versions": [
+   {
+    "asin": "B0F9FG46ZR",
+    "nom": "Qrevo Edge",
+    "detail": "18 500 Pa"
+   }
+  ],
+  "pourQui": "Seuils jusqu’à 4 cm à petit prix ; 10,4 cm de haut, trop haut pour les canapés bas."
+ },
+ {
+  "id": "roborock-q10-s5-plus",
+  "marque": "Roborock",
+  "modele": "Q10 S5+",
+  "categorie": "robots-aspirateurs",
+  "caracteristiques": {
+   "aspiration_pa": 10000,
+   "autonomie_min": null,
+   "station": "vidage automatique (pas de lavage de serpillière)",
+   "eau_chaude_c": null,
+   "sechage_c": null,
+   "serpillere": "serpillière vibrante (VibraRise 2.0)",
+   "relevage_mm": null,
+   "franchissement_mm": null,
+   "hauteur_mm": 99,
+   "navigation": null,
+   "bruit_db": null,
+   "eau_propre_l": null,
+   "eau_sale_l": null
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": "B0DWK6P2GH",
+  "lienMarchand": null,
+  "sources": [
+   {
+    "label": "Fiche officielle Roborock France",
+    "url": "https://fr.roborock.com/products/roborock-q10-s5-plus-set",
+    "lu_le": "2026-11-30"
+   }
+  ],
+  "versions": [
+   {
+    "asin": "B0DWK6P2GH",
+    "nom": "Q10 S5+ Set",
+    "detail": "station de vidage"
+   }
+  ],
+  "pourQui": "Petit budget : vidage automatique du bac, serpillière à rincer à la main."
+ },
+ {
+  "id": "dreame-aqua20-pro-ultra-roller",
+  "marque": "Dreame",
+  "modele": "Aqua20 Pro Ultra Roller",
+  "categorie": "robots-aspirateurs",
+  "caracteristiques": {
+   "aspiration_pa": null,
+   "autonomie_min": null,
+   "station": null,
+   "eau_chaude_c": null,
+   "sechage_c": null,
+   "serpillere": null,
+   "relevage_mm": null,
+   "franchissement_mm": null,
+   "hauteur_mm": null,
+   "navigation": null,
+   "bruit_db": null,
+   "eau_propre_l": null,
+   "eau_sale_l": null
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": "B0H6GKD2DJ",
+  "lienMarchand": null,
+  "sources": [],
+  "versions": [
+   {
+    "asin": "B0H6GKD2DJ",
+    "nom": "Aqua20 Pro Ultra Roller X Complete"
+   }
+  ]
+ },
+ {
+  "id": "dreame-l10s-ultra-gen-2",
+  "marque": "Dreame",
+  "modele": "L10s Ultra Gen 2",
+  "categorie": "robots-aspirateurs",
+  "caracteristiques": {
+   "aspiration_pa": null,
+   "autonomie_min": null,
+   "station": null,
+   "eau_chaude_c": null,
+   "sechage_c": null,
+   "serpillere": null,
+   "relevage_mm": null,
+   "franchissement_mm": null,
+   "hauteur_mm": null,
+   "navigation": null,
+   "bruit_db": null,
+   "eau_propre_l": null,
+   "eau_sale_l": null
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": "B0DCVYS9FQ",
+  "lienMarchand": null,
+  "sources": [],
+  "versions": [
+   {
+    "asin": "B0DCVYS9FQ",
+    "nom": "L10s Ultra Gen 2"
+   }
+  ]
+ },
+ {
+  "id": "ecovacs-deebot-x12",
+  "marque": "Ecovacs",
+  "modele": "Deebot X12",
+  "categorie": "robots-aspirateurs",
+  "caracteristiques": {
+   "aspiration_pa": 22000,
+   "autonomie_min": null,
+   "station": "vidage automatique, rouleau lavé à l’eau chaude, séchage à 63 °C",
+   "eau_chaude_c": null,
+   "sechage_c": 63,
+   "serpillere": "rouleau de 27 cm (OZMO Roller 3.0)",
+   "relevage_mm": 15,
+   "franchissement_mm": 24,
+   "hauteur_mm": 98,
+   "navigation": "dToF",
+   "bruit_db": 64.4,
+   "eau_propre_l": 4,
+   "eau_sale_l": 2.2
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": "B0GVXS14LT",
+  "lienMarchand": null,
+  "sources": [
+   {
+    "label": "Fiche officielle Ecovacs France (X12 Pro Omni)",
+    "url": "https://www.ecovacs.com/fr/shop/deebot-robotic-vacuum-cleaner/deebot-x12-pro-omni",
+    "lu_le": "2026-11-30"
+   }
+  ],
+  "versions": [
+   {
+    "asin": "B0GVXS14LT",
+    "nom": "Deebot X12 Pro Omni"
+   },
+   {
+    "asin": "B0GLNVNGHJ",
+    "nom": "Deebot X12 OmniCyclone Care Complete"
+   }
+  ],
+  "pourQui": "Tapis fréquents : le rouleau se relève de 15 mm et un cache le protège."
+ },
+ {
+  "id": "ecovacs-deebot-t90-omni",
+  "marque": "Ecovacs",
+  "modele": "Deebot T90 Omni",
+  "categorie": "robots-aspirateurs",
+  "caracteristiques": {
+   "aspiration_pa": 30000,
+   "autonomie_min": 120,
+   "station": null,
+   "eau_chaude_c": null,
+   "sechage_c": null,
+   "serpillere": "rouleau de 27 cm (OZMO Roller 3.0)",
+   "relevage_mm": 15,
+   "franchissement_mm": 24,
+   "hauteur_mm": 95,
+   "navigation": null,
+   "bruit_db": 60,
+   "eau_propre_l": 4,
+   "eau_sale_l": 2.2
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": "B0GCGVJD71",
+  "lienMarchand": null,
+  "sources": [
+   {
+    "label": "Fiche officielle Ecovacs France (T90 Pro Omni)",
+    "url": "https://www.ecovacs.com/fr/shop/deebot-robotic-vacuum-cleaner/deebot-t90-pro-omni",
+    "lu_le": "2026-11-30"
+   }
+  ],
+  "versions": [
+   {
+    "asin": "B0GCGVJD71",
+    "nom": "Deebot T90 Pro Omni"
+   },
+   {
+    "asin": "B0GHR9NGT7",
+    "nom": "Deebot T90 Omni"
+   }
+  ],
+  "pourQui": "Bruit : 60 dB publiés, le plus bas des Ecovacs du site."
+ },
+ {
+  "id": "ecovacs-deebot-t80s-omni",
+  "marque": "Ecovacs",
+  "modele": "Deebot T80S Omni",
+  "categorie": "robots-aspirateurs",
+  "caracteristiques": {
+   "aspiration_pa": 24800,
+   "autonomie_min": null,
+   "station": "vidage automatique, lavage à l’eau chaude jusqu’à 75 °C, séchage à 63 °C",
+   "eau_chaude_c": 75,
+   "sechage_c": 63,
+   "serpillere": "rouleau (OZMO Roller 2.0)",
+   "relevage_mm": 10,
+   "franchissement_mm": 20,
+   "hauteur_mm": 98,
+   "navigation": "télémètre Mini-ToF et vision 3D (AIVI 3D 3.0)",
+   "bruit_db": 63,
+   "eau_propre_l": 4,
+   "eau_sale_l": 2.2
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": "B0GC5JT8QX",
+  "lienMarchand": null,
+  "sources": [
+   {
+    "label": "Fiche officielle Ecovacs France",
+    "url": "https://www.ecovacs.com/fr/shop/deebot-robotic-vacuum-cleaner/deebot-t80s-omni",
+    "lu_le": "2026-11-29"
+   }
+  ],
+  "versions": [
+   {
+    "asin": "B0GC5JT8QX",
+    "nom": "Deebot T80S Omni"
+   }
+  ],
+  "pourQui": "Rouleau lavé à 75 °C et seuils de 2 cm pour moins de 300 € au dernier relevé."
+ },
+ {
+  "id": "ecovacs-deebot-t50-pro-omni-gen3",
+  "marque": "Ecovacs",
+  "modele": "Deebot T50 Pro Omni Gen3",
+  "categorie": "robots-aspirateurs",
+  "caracteristiques": {
+   "aspiration_pa": 25000,
+   "autonomie_min": null,
+   "station": "vidage automatique, lavage à l’eau chaude à 75 °C, séchage à 45 °C",
+   "eau_chaude_c": 75,
+   "sechage_c": 45,
+   "serpillere": "2 patins rotatifs (OZMO Turbo 2.0)",
+   "relevage_mm": 9,
+   "franchissement_mm": 20,
+   "hauteur_mm": 81,
+   "navigation": "télémètre Mini-ToF, caméra RVB et lumière structurée",
+   "bruit_db": 63,
+   "eau_propre_l": 4,
+   "eau_sale_l": 4
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": "B0GQTCDX17",
+  "lienMarchand": null,
+  "sources": [
+   {
+    "label": "Fiche officielle Ecovacs France",
+    "url": "https://www.ecovacs.com/fr/shop/deebot-robotic-vacuum-cleaner/deebot-t50-pro-omni-gen3",
+    "lu_le": "2026-11-29"
+   }
+  ],
+  "versions": [
+   {
+    "asin": "B0GQTCDX17",
+    "nom": "Deebot T50 Pro Omni Gen3"
+   },
+   {
+    "asin": "B0GQTFHB2N",
+    "nom": "Deebot T50 Pro Omni Gen3 (autre vendeur)"
+   }
+  ],
+  "pourQui": "Meubles bas : 8,1 cm de haut, patins lavés à 75 °C."
+ },
+ {
+  "id": "mova-s70-ultra-roller",
+  "marque": "Mova",
+  "modele": "S70 Ultra Roller",
+  "categorie": "robots-aspirateurs",
+  "caracteristiques": {
+   "aspiration_pa": 32000,
+   "autonomie_min": null,
+   "station": "lavage du rouleau à l’eau chaude à 100 °C, séchage à 70 °C",
+   "eau_chaude_c": 100,
+   "sechage_c": 70,
+   "serpillere": "rouleau (HydroForce)",
+   "relevage_mm": null,
+   "franchissement_mm": 40,
+   "hauteur_mm": 91.5,
+   "navigation": "CovertSense (sans tourelle)",
+   "bruit_db": null,
+   "eau_propre_l": null,
+   "eau_sale_l": null
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": "B0H8257F6C",
+  "lienMarchand": null,
+  "sources": [
+   {
+    "label": "Fiche officielle Mova France",
+    "url": "https://fr.mova-tech.com/products/s70-ultra-roller-robot-aspirateur",
+    "lu_le": "2026-11-30"
+   },
+   {
+    "label": "Fiche officielle Mova France (S70 Roller)",
+    "url": "https://fr.mova-tech.com/products/s70-roller-aspirateur-robot",
+    "lu_le": "2026-11-30"
+   }
+  ],
+  "versions": [
+   {
+    "asin": "B0H8257F6C",
+    "nom": "S70 Ultra Roller (noir)"
+   },
+   {
+    "asin": "B0GTM5HFWW",
+    "nom": "S70 Ultra Roller (blanc)"
+   },
+   {
+    "asin": "B0GMKFQ78D",
+    "nom": "S70 Roller",
+    "detail": "28 000 Pa, rouleau lavé à 80 °C"
+   }
+  ],
+  "pourQui": "Grand carrelage : rouleau lavé à 100 °C, obstacles de 4 cm franchis en deux étapes."
+ },
+ {
+  "id": "mova-z60-ultra-roller",
+  "marque": "Mova",
+  "modele": "Z60 Ultra Roller",
+  "categorie": "robots-aspirateurs",
+  "caracteristiques": {
+   "aspiration_pa": null,
+   "autonomie_min": null,
+   "station": null,
+   "eau_chaude_c": null,
+   "sechage_c": null,
+   "serpillere": null,
+   "relevage_mm": null,
+   "franchissement_mm": null,
+   "hauteur_mm": null,
+   "navigation": null,
+   "bruit_db": null,
+   "eau_propre_l": null,
+   "eau_sale_l": null
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": "B0GTVD5WGW",
+  "lienMarchand": null,
+  "sources": [],
+  "versions": [
+   {
+    "asin": "B0GTVD5WGW",
+    "nom": "Z60 Ultra Roller Complete"
+   }
+  ]
+ },
+ {
+  "id": "mova-mobius-60",
+  "marque": "Mova",
+  "modele": "Mobius 60",
+  "categorie": "robots-aspirateurs",
+  "caracteristiques": {
+   "aspiration_pa": 30000,
+   "autonomie_min": null,
+   "station": "planche de lavage chauffée à 100 °C",
+   "eau_chaude_c": 100,
+   "sechage_c": null,
+   "serpillere": "serpillière flottante",
+   "relevage_mm": 10,
+   "franchissement_mm": 80,
+   "hauteur_mm": 89.5,
+   "navigation": "dToF rétractable",
+   "bruit_db": null,
+   "eau_propre_l": null,
+   "eau_sale_l": null
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": "B0FRMV3487",
+  "lienMarchand": null,
+  "sources": [
+   {
+    "label": "Fiche officielle Mova France",
+    "url": "https://fr.mova-tech.com/products/mobius-60-aspirateur-robot",
+    "lu_le": "2026-11-30"
+   }
+  ],
+  "versions": [
+   {
+    "asin": "B0FRMV3487",
+    "nom": "Mobius 60"
+   }
+  ],
+  "pourQui": "Marches et seuils hauts : obstacles de 8 cm annoncés avec ses pieds StepMaster 2.0."
+ },
+ {
+  "id": "irobot-roomba-plus-675-combo",
+  "marque": "iRobot",
+  "modele": "Roomba Plus 675 Combo",
+  "categorie": "robots-aspirateurs",
+  "caracteristiques": {
+   "aspiration_pa": 30000,
+   "autonomie_min": null,
+   "station": "vidage automatique, lavage à l’eau chaude à 80 °C, séchage à 55 °C",
+   "eau_chaude_c": 80,
+   "sechage_c": 55,
+   "serpillere": "rouleau (PowerSpin)",
+   "relevage_mm": 10,
+   "franchissement_mm": 35,
+   "hauteur_mm": 99.8,
+   "navigation": "LiDAR ClearView Pro et caméra (PrecisionVision)",
+   "bruit_db": null,
+   "eau_propre_l": null,
+   "eau_sale_l": null
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": "B0H9YZ5PZT",
+  "lienMarchand": null,
+  "sources": [
+   {
+    "label": "Fiche officielle iRobot France",
+    "url": "https://www.irobot.fr/fr_FR/roomba-plus-675-combo/V185040.html",
+    "lu_le": "2026-11-29"
+   }
+  ],
+  "versions": [
+   {
+    "asin": "B0H9YZ5PZT",
+    "nom": "Roomba Plus 675 Combo + base AutoWash"
+   }
+  ],
+  "pourQui": "Seuils de 3,5 cm et rouleau lavé à 80 °C."
+ },
+ {
+  "id": "irobot-roomba-plus-515-combo",
+  "marque": "iRobot",
+  "modele": "Roomba Plus 515 Combo",
+  "categorie": "robots-aspirateurs",
+  "caracteristiques": {
+   "aspiration_pa": 22000,
+   "autonomie_min": null,
+   "station": "vidage automatique, lingettes lavées à 75 °C et séchées à 45 °C, remplissage automatique",
+   "eau_chaude_c": 75,
+   "sechage_c": 45,
+   "serpillere": "2 lingettes rotatives (DualClean)",
+   "relevage_mm": 10,
+   "franchissement_mm": null,
+   "hauteur_mm": 83.5,
+   "navigation": "LiDAR ClearView",
+   "bruit_db": null,
+   "eau_propre_l": null,
+   "eau_sale_l": null
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": "B0GXWW96HL",
+  "lienMarchand": null,
+  "sources": [
+   {
+    "label": "Fiche officielle iRobot France",
+    "url": "https://www.irobot.fr/fr_FR/roomba-plus-515-combo/N285040.html",
+    "lu_le": "2026-11-30"
+   }
+  ],
+  "versions": [
+   {
+    "asin": "B0GXWW96HL",
+    "nom": "Roomba Plus 515 Combo + base AutoWash"
+   }
+  ],
+  "pourQui": "Meubles bas : 8,35 cm de haut, lingettes relevées de 10 mm sur les tapis."
+ },
+ {
+  "id": "irobot-roomba-combo-2-essential",
+  "marque": "iRobot",
+  "modele": "Roomba Combo 2 Essential",
+  "categorie": "robots-aspirateurs",
+  "caracteristiques": {
+   "aspiration_pa": null,
+   "autonomie_min": null,
+   "station": "vidage automatique (pas de lavage de serpillière)",
+   "eau_chaude_c": null,
+   "sechage_c": null,
+   "serpillere": "serpillière à rincer à la main",
+   "relevage_mm": null,
+   "franchissement_mm": null,
+   "hauteur_mm": 85,
+   "navigation": "trajets en lignes droites et capteurs",
+   "bruit_db": null,
+   "eau_propre_l": null,
+   "eau_sale_l": null
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": "B0DK5NGL5N",
+  "lienMarchand": null,
+  "sources": [
+   {
+    "label": "Fiche officielle iRobot France",
+    "url": "https://www.irobot.fr/fr_FR/roomba-combo-2-essential/Y051040.html",
+    "lu_le": "2026-11-30"
+   }
+  ],
+  "versions": [
+   {
+    "asin": "B0DK5NGL5N",
+    "nom": "Roomba Combo 2 Essential + autovidage"
+   }
+  ],
+  "pourQui": "Premier prix avec vidage automatique ; iRobot ne publie pas son aspiration en Pa."
+ },
+ {
+  "id": "eufy-omni-e25",
+  "marque": "Eufy",
+  "modele": "Omni E25",
+  "categorie": "robots-aspirateurs",
+  "caracteristiques": {
+   "aspiration_pa": 20000,
+   "autonomie_min": null,
+   "station": "vidage, lavage et séchage à l’air chaud, remplissage automatique",
+   "eau_chaude_c": null,
+   "sechage_c": null,
+   "serpillere": null,
+   "relevage_mm": null,
+   "franchissement_mm": null,
+   "hauteur_mm": null,
+   "navigation": null,
+   "bruit_db": null,
+   "eau_propre_l": null,
+   "eau_sale_l": null
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": "B0FG2HNTMK",
+  "lienMarchand": null,
+  "sources": [
+   {
+    "label": "Fiche officielle eufy France",
+    "url": "https://fr.eufy.com/products/t2353g11",
+    "lu_le": "2026-11-30"
+   }
+  ],
+  "versions": [
+   {
+    "asin": "B0FG2HNTMK",
+    "nom": "Omni E25"
+   }
+  ]
+ },
+ {
+  "id": "eufy-omni-c20",
+  "marque": "Eufy",
+  "modele": "Omni C20",
+  "categorie": "robots-aspirateurs",
+  "caracteristiques": {
+   "aspiration_pa": null,
+   "autonomie_min": null,
+   "station": null,
+   "eau_chaude_c": null,
+   "sechage_c": null,
+   "serpillere": null,
+   "relevage_mm": null,
+   "franchissement_mm": null,
+   "hauteur_mm": null,
+   "navigation": null,
+   "bruit_db": null,
+   "eau_propre_l": null,
+   "eau_sale_l": null
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": "B0DBVMD8Z8",
+  "lienMarchand": null,
+  "sources": [],
+  "versions": [
+   {
+    "asin": "B0DBVMD8Z8",
+    "nom": "Omni C20"
+   }
+  ]
+ },
+ {
+  "id": "narwal-flow-2",
+  "marque": "Narwal",
+  "modele": "Flow 2",
+  "categorie": "robots-aspirateurs",
+  "caracteristiques": {
+   "aspiration_pa": 31000,
+   "autonomie_min": null,
+   "station": "auto-nettoyage à 100 °C, séchage à 60 °C",
+   "eau_chaude_c": 100,
+   "sechage_c": 60,
+   "serpillere": "rouleau lavé en continu à 60 °C (FlowWash)",
+   "relevage_mm": null,
+   "franchissement_mm": 40,
+   "hauteur_mm": 95,
+   "navigation": null,
+   "bruit_db": 56.5,
+   "eau_propre_l": null,
+   "eau_sale_l": null
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": "B0HBVFCYDY",
+  "lienMarchand": null,
+  "sources": [
+   {
+    "label": "Fiche officielle Narwal France",
+    "url": "https://fr.narwal.com/products/narwal-flow-2-aspirateur-robot-laveur",
+    "lu_le": "2026-11-30"
+   }
+  ],
+  "versions": [
+   {
+    "asin": "B0HBVFCYDY",
+    "nom": "Flow 2 (blanc)",
+    "detail": "31 000 Pa"
+   },
+   {
+    "asin": "B0GRH78JQ7",
+    "nom": "Flow 2 (station compacte)"
+   }
+  ],
+  "pourQui": "Rouleau lavé à l’eau chaude pendant le passage, seuils de 4 cm à double marche."
+ }
+]
