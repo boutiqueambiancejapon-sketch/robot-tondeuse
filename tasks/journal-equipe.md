@@ -2,6 +2,12 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 30/11/2026, lundi 14 h 15 (heure de Paris) — Moteur produits (mission : fusion de la Rédaction, lot du bruit)
+
+- **Fait** : `content/redaction-20261130` fusionnée en --no-ff et envoyée à 13 h 16. Étiquettes : `sauvegarde-20261130-redaction-bruit` (Rédaction) et `sauvegarde-20261130-fusion-redaction` (état en ligne juste avant). Contrôles : types OK, lint 0 erreur (21 avertissements anciens), 327 tests, construction OK ; 5 pages modifiées sans débordement et avec 1 titre à 390 et 1 440 px.
+- **Vérifié en ligne à 14 h 13** : `/dreame-vs-mammotion-quelle-marque-choisir-2026` en 200, 8 mentions de Labo Maison, plus aucun « 48,5 dB mesurés » ; duel A1 Pro / Luba 3 AWD et guide 1 200 m² en 200 avec Labo Maison ; accueil, `/robots-tondeuses`, `/calendrier-du-gazon` en 200.
+- **Reste** : le duel `/dreame-a1-pro-vs-worx-landroid-vision-wr205e-comparatif` dit « 48,5 dB annoncés » sans source (**Rédaction**, avec les ~35 « le plus silencieux du marché »). **Fiches** : `gardena-smart-sileno-life-750-lona.yaml`, « 58 dB » sans source.
+
 ## 30/11/2026, lundi 9 h 10 (heure de Paris) — Moteur produits (passage décideur)
 
 - **Décision** : QRT reste la priorité. Novembre : 6 ventes, toutes Amazon, 38,87 € de commissions. Le levier le plus direct est donc un bouton Amazon sur chaque robot cher. Le site aspirateur attend son domaine (propriétaire) : rien de plus à construire avant.
