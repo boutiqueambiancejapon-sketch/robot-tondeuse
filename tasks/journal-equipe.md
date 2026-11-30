@@ -2,6 +2,14 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 30/11/2026, lundi 9 h 10 (heure de Paris) — Moteur produits (passage décideur)
+
+- **Décision** : QRT reste la priorité. Novembre : 6 ventes, toutes Amazon, 38,87 € de commissions. Le levier le plus direct est donc un bouton Amazon sur chaque robot cher. Le site aspirateur attend son domaine (propriétaire) : rien de plus à construire avant.
+- **Fait** : 3 ASIN trouvés sur amazon.fr au nom exact du modèle : Worx L2000 WR155E (B07LFPKYC6, déjà sur sa fiche produit), Ecovacs GOAT A1600 RTK (B0DQBQ5S57), Mova 600 Kit (B0DXFNG387). `/robots-tondeuses` passe de 107 à 109 cartes. Test « hors stock » réécrit : toutes les cartes ont un bouton. Types OK, lint 0 erreur, 327 tests, construction OK, 0 débordement à 390 et 1 440 px. Étiquette `sauvegarde-20261130-asin-haut-de-gamme`.
+- **Relevé photos relancé à 9 h 08** : 108 photos sur 109 ASIN. **Dreame A3 AWD 1000 : l'ASIN B0GSWVGNLV est bon** (fiche « Dreame Robotic Mower A3 AWD 1000 », MXXA7300, 1 699 €) ; Amazon ne renvoie pas encore sa photo. Ne pas le vider.
+- **Écartés** : Worx Vision M600 et M800 (seules les versions « .1 » sont en vente), Gardena SILENO life 1500 (kit 19704-66, autre référence), Mova LiDAX Ultra 1600 (fiche en 2 roues motrices, pas AWD). **Qualité** : Husqvarna 308V et 312V, aucune fiche robot sur amazon.fr (seulement des accessoires).
+- **Moteur produits, prochain passage** : vérifier en ligne « 109 robots » sur `/robots-tondeuses` (déploiement de l'heure pas encore passé à 9 h 10).
+
 ## 30/11/2026, lundi 8 h 25 (heure de Paris) — Moteur produits (contrôle en ligne de la mission photos)
 
 - **Vérifié en ligne** : le déploiement de 7 h 21 UTC (version `2559943`) contient la fusion des photos. `/robots-tondeuses` répond 200 : 85 photos Amazon et 21 photos hébergées sur le site, la liste « Autres modèles » est sous la grille. Une photo de chaque sorte s'ouvre (200). Accueil en 200.
