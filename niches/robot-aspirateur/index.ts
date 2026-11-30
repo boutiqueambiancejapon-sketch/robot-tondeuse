@@ -1,20 +1,20 @@
 /**
  * Quel Robot Aspirateur, 2e site du moteur (choix du propriétaire, 29/11/2026 : robots aspirateurs laveurs, Amazon seulement).
- * Jamais indexé tant que la maquette n'est pas validée et que le domaine n'est pas acheté.
- * Le prix daté du produit est recopié en caractéristique `prix_eur` : le barème et le radar ne lisent que les caractéristiques.
+ * Gabarit A « plan de la maison » (identité validée le 29/11/2026). Jamais indexé tant que le domaine n'est pas acheté.
+ * Prix et photos : relevé Amazon (amazon.json, scripts/amazon-niche.mjs), ignoré au-delà de 24 heures (lib/ga/amazon.ts).
  */
+import { avecAmazon, type ReleveAmazon } from '@/lib/ga/amazon'
 import type { ProduitCatalogue, SiteNiche } from '../types'
+import releve from './amazon.json'
 import { bareme } from './bareme'
 import { caracteristiques } from './caracteristiques'
 import brut from './catalogue.json'
 import { collections } from './collections'
+import { gabaritA } from './gabarit-a'
 import { partenaires } from './partenaires'
 import { site } from './site'
 
-const catalogue: ProduitCatalogue[] = (brut as ProduitCatalogue[]).map((p) => ({
-  ...p,
-  caracteristiques: { ...p.caracteristiques, prix_eur: p.prix_eur },
-}))
+const catalogue: ProduitCatalogue[] = avecAmazon(brut as ProduitCatalogue[], releve as ReleveAmazon, Date.now())
 
 export const robotAspirateur: SiteNiche = {
   id: 'robot-aspirateur',
@@ -22,4 +22,5 @@ export const robotAspirateur: SiteNiche = {
   indexable: false,
   partenaires,
   fiches: { catalogue, caracteristiques, bareme, collections },
+  gabaritA,
 }

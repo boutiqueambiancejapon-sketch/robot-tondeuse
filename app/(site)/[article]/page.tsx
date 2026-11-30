@@ -31,6 +31,7 @@ import { DuelArticle, robotsDuDuel } from '@/components/blog/DuelArticle'
 import { estAvisBase, metaAvisBase, PageAvisBase, slugsAvisBase } from './avis-base'
 import { AutresFiches, CLASSEMENT_GLOBAL } from '@/components/blog/AutresFiches'
 import { estMarqueBase, metaMarqueBase, PageMarqueBase, slugsMarqueBase } from './marque-base'
+import { gabaritA, racineA, slugsRacine } from '@/components/ga/routes'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? `https://${niche.domain}`
 
@@ -39,6 +40,8 @@ export const revalidate = 86400
 type Params = Promise<{ article: string }>
 
 export function generateStaticParams() {
+  // Gabarit A (sites produits à mascotte) : seulement ses pages, aucune page de QRT.
+  if (gabaritA) return slugsRacine().map((article) => ({ article }))
   // + catégories des fiches du gabarit commun (/<categorie>/<produit>) ; aucune sur QRT (siteActif.fiches = null).
   const categories = [...new Set((siteActif.fiches?.catalogue ?? []).map((p) => p.categorie))]
   // + classements (/meilleur-<categorie>) et duels (/<a>-vs-<b>) du gabarit commun ; aucun sur QRT.
@@ -67,6 +70,7 @@ function extractBodyImageUrls(content: string): string[] {
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { article: slug } = await params
+  if (gabaritA) return racineA(slug)?.meta ?? {}
   if (estClassement(slug)) return metaClassement(slug)
   if (estCollectionModele(slug)) return metaCollectionModele(slug)
   if (estDuel(slug)) return metaDuel(slug)
@@ -103,6 +107,11 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 
 export default async function StandaloneArticlePage({ params }: { params: Params }) {
   const { article: slug } = await params
+  if (gabaritA) {
+    const r = racineA(slug)
+    if (!r) notFound()
+    return r.page
+  }
   if (estClassement(slug)) return <PageClassement slug={slug} />
   if (estCollectionModele(slug)) return <PageCollectionModele slug={slug} />
   if (estDuel(slug)) return <PageDuel slug={slug} />

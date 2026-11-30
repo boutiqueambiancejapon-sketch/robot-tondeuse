@@ -1,5 +1,5 @@
 /**
- * Quel Robot Aspirateur : identité provisoire. Domaine à acheter par le propriétaire (quel-robot-aspirateur.fr et .com
+ * Quel Robot Aspirateur : identité validée le 29/11/2026 (direction A, mascotte Zou ; couleurs dans theme.css). Domaine à acheter par le propriétaire (quel-robot-aspirateur.fr et .com
  * semblaient libres le 28/11/2026, tasks/etude-niches-produits.md § 3). Couleurs et polices : maquette de l'agent 7.
  * Étiquette Amazon à créer dans le compte Partenaires du propriétaire avant l'ouverture.
  */
@@ -19,10 +19,10 @@ export const site: NicheConfig = {
   heroSuffix: 'pour vos sols',
   rotatingWords: ['carrelage', 'parquet', 'tapis'],
   subtitle: 'Aspiration, station, serpillière, seuils et bruit : chiffres des marques, datés.',
-  ctaPrimary: { text: 'Voir le classement', url: '/meilleur-robots-aspirateurs' },
+  ctaPrimary: { text: 'Voir le classement', url: '/meilleur-robot-aspirateur' },
   ctaSecondary: { text: 'Accueil', url: '/' },
 
-  categories: [{ slug: 'robots-aspirateurs', label: 'Robots aspirateurs laveurs', accent: '#2f5bd3', description: 'Robots qui aspirent et lavent, avec ou sans station' }],
+  categories: [{ slug: 'robots-aspirateurs', label: 'Robots aspirateurs laveurs', accent: '#FF6A2B', description: 'Robots qui aspirent et lavent, avec ou sans station' }],
 
   quiz: { enabled: false, question: '', criteria: [] },
   comparator: { enabled: false, criteria: [] },
@@ -30,19 +30,19 @@ export const site: NicheConfig = {
 
   // Valeurs reprises dans theme.css (seule source des couleurs affichées).
   palette: {
-    accent1: '#2f5bd3',
-    accent2: '#3d5a80',
-    accent3: '#1b2430',
-    accent4: '#4a74e8',
-    accent5: '#9fb3c8',
-    bgPrimary: '#f4f6f9',
-    bgSurface: '#ffffff',
-    bgSurface2: '#e9edf3',
-    textPrimary: '#1b2430',
-    textSecondary: '#3c4656',
-    textMuted: '#5f6b7a',
+    accent1: '#FF6A2B',
+    accent2: '#E0531A',
+    accent3: '#0C1B2E',
+    accent4: '#C9DEF2',
+    accent5: '#CDEDE1',
+    bgPrimary: '#EEF3F8',
+    bgSurface: '#FFFFFF',
+    bgSurface2: '#D8E1EB',
+    textPrimary: '#0C1B2E',
+    textSecondary: '#4A5B70',
+    textMuted: '#7C8BA0',
   },
-  fonts: { display: 'Schibsted Grotesk', body: 'Hanken Grotesk' },
+  fonts: { display: 'Sora', body: 'Sora' },
 
   author: {
     name: 'Auteur du site',
@@ -54,7 +54,8 @@ export const site: NicheConfig = {
     formulations: ['Concrètement,'],
   },
 
-  affiliateTag: '',
+  // Étiquette du compte Partenaires en attendant celle du site (à créer par le propriétaire avant l'ouverture).
+  affiliateTag: 'ambiancejap0a-21',
   defaultStore: 'Amazon',
 
   defaultLocale: 'fr',

@@ -12,6 +12,7 @@ import { adresseCollection, collectionsServies, donneesCollection } from '@/lib/
 import { adresseFiche, donneesFiche, jsonLdFiche, nomProduit } from '@/lib/modele/fiche'
 import { siteActif } from '@/niches'
 import { niche } from '@/niche.config'
+import { gabaritA, pairesProduit, produitPageA } from '@/components/ga/routes'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? `https://${niche.domain}`
 
@@ -23,6 +24,7 @@ type Params = Promise<{ article: string; produit: string }>
 const catalogue = siteActif.fiches?.catalogue ?? []
 
 export function generateStaticParams() {
+  if (gabaritA) return pairesProduit()
   // Toutes les fiches du site actif, avec leur catégorie (aucune sur QRT).
   return [
     ...catalogue.map((p) => ({ article: p.categorie, produit: p.id })),
@@ -41,6 +43,7 @@ const description = (nom: string) => `${nom} : note sur 10 calculée sur les car
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { article, produit } = await params
+  if (gabaritA) return produitPageA(article, produit)?.meta ?? {}
   const c = collection(article, produit)
   if (c)
     return {
@@ -60,6 +63,11 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 
 export default async function FicheProduitPage({ params }: { params: Params }) {
   const { article, produit } = await params
+  if (gabaritA) {
+    const r = produitPageA(article, produit)
+    if (!r) notFound()
+    return r.page
+  }
   const fiches = siteActif.fiches
   const c = collection(article, produit)
   if (fiches && c) {

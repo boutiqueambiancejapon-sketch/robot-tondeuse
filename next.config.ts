@@ -16,11 +16,17 @@ const csp = [
   "connect-src 'self' https://affiliate-api.amazon.fr https://api.github.com https://nominatim.openstreetmap.org https://server.arcgisonline.com https://services.arcgisonline.com",
 ].join('; ')
 
+// Pages propres à Quel Robot Tondeuse : fermées (404) sur les autres sites du moteur, qui ne servent que leurs pages.
+const PAGES_QRT = ['auteurs', 'black-friday-robot-tondeuse', 'blog', 'calculateur-rentabilite-robot-tondeuse', 'calendrier-du-gazon', 'choisir', 'code-promo', 'comparatifs', 'comparer', 'deals', 'fiche-hivernage-robot-tondeuse', 'marques', 'quiz', 'robot-piscine', 'robots-tondeuses', 'simulateur', 'superficie']
+const QRT = SITE === 'robot-tondeuse'
+
 const nextConfig: NextConfig = {
   turbopack: {
     resolveAlias: {
       '@site-actif/fonts': `./niches/${SITE}/fonts.ts`,
       '@site-actif/theme.css': `./niches/${SITE}/theme.css`,
+      // Styles du gabarit A (sites produits à mascotte) ; feuille vide pour les autres sites.
+      '@site-actif/gabarit.css': `./niches/${SITE}/gabarit.css`,
       '@site-actif/menu': `./niches/${SITE}/menu.ts`,
     },
   },
@@ -29,7 +35,8 @@ const nextConfig: NextConfig = {
       { protocol: 'https', hostname: '*.public.blob.vercel-storage.com' },
     ],
   },
-  redirects: async () => [
+  ...(QRT ? {} : { rewrites: async () => ({ beforeFiles: PAGES_QRT.flatMap((p) => [`/${p}`, `/${p}/:reste*`].map((source) => ({ source, destination: '/page-fermee-sur-ce-site' }))), afterFiles: [], fallback: [] }) }),
+  redirects: async () => (!QRT ? [] : [
     // Préversion du menu, devenue le menu du site (accord du propriétaire, 29/11/2026).
     { source: '/apercu-menu', destination: '/', permanent: true },
     // Page « comment nous notons » supprimée à la demande du propriétaire (28/11/2026).
@@ -66,7 +73,7 @@ const nextConfig: NextConfig = {
     { source: '/test-husqvarna-automower-450x-nera-avis', destination: '/avis-husqvarna-automower-450x-nera', permanent: true },
     // Ancienne adresse « luba-2 » d'un avis qui porte sur le Luba 3 AWD 3000.
     { source: '/test-mammotion-luba-2-awd-avis', destination: '/avis-mammotion-luba-3-awd-3000', permanent: true },
-  ],
+  ]),
   headers: async () => [
     {
       source: '/((?!admin|api/cms).*)',

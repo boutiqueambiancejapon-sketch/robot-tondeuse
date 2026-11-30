@@ -5,6 +5,8 @@ import { siteActif } from '@/niches'
 import './globals.css'
 // Thème du site actif (variables seulement), après les valeurs de base : niches/<site>/theme.css.
 import '@site-actif/theme.css'
+// Styles du gabarit du site actif (gabarit A : niches/<site>/gabarit.css ; vide sur QRT).
+import '@site-actif/gabarit.css'
 
 // Polices du site actif : niches/<site>/fonts.ts (choisi par next.config.ts).
 
