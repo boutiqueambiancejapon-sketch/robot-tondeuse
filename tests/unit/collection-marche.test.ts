@@ -16,7 +16,7 @@ describe('carte du marché de /robots-tondeuses', () => {
 
   it('sans filtre, tous les robots qui ont un prix public et une note ont leur point', () => {
     const { points, source } = pointsCollection()
-    expect(points.length).toBeGreaterThan(100)
+    expect(points.length).toBeGreaterThan(80) // robots en carte seulement (photo), consigne du 30/11/2026
     expect(pointsFiltres(points, {}).every((x) => x.vedette)).toBe(true)
     expect(points.every((x) => x.cles.length > 0)).toBe(true)
     expect(source).toMatch(/^Prix publics des marques/)

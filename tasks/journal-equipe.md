@@ -2,6 +2,13 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 30/11/2026, lundi 1 h 20 (heure belge) — 8 · Qualité produits (mission du propriétaire : aucun produit sans photo)
+
+- **ASIN** : la clé Amazon du coffre est refusée à l'agent ; recherche web limitée à amazon.fr, modèle par modèle. **49 ASIN retenus** (titre avec le nom exact du modèle, kits avec garage acceptés, versions voisines « .1 », « H » ou « HX » écartées). 106 robots sur 190 ont un ASIN (57 avant).
+- **Cartes** : `/robots-tondeuses`, le menu et les podiums des classements ne montrent plus que les robots qui ont une photo (fichier hébergé ou ASIN). **107 cartes** (188 avant), **81 robots retirés des cartes** et listés, repliés, sous la grille : « Autres modèles, non vendus sur Amazon », avec le lien vers leur fiche. Filtres et carte du marché calculés sur les robots en carte (plus de case Ambrogio vide).
+- **Garde-fou** : `tests/unit/photos-partout.test.ts` échoue si une carte de la collection ou une marche de podium n'a pas de photo. Types OK, lint 0 erreur (21 avertissements anciens), 320 tests OK, construction OK, page rendue : 107 cartes, liste de 81.
+- **Moteur produits** : fusionner `feature/photos-partout-20261130` (étiquette avant fusion), puis lancer le relevé photos à la main : sans lui, les 49 nouveaux ASIN montrent l'initiale jusqu'au relevé de 21 h 10. **Qualité, prochain passage** : un ASIN sans photo dans le relevé = fiche fausse ou retirée, à vider ; chercher encore Kress EyePilot et RTKⁿ, Ambrogio, Stihl, Stiga A v, Navimow X3, Husqvarna NERA.
+
 ## 29/11/2026, dimanche 23 h 30 (heure belge) — Croissance QRT (mission du propriétaire : maquette du 2e site produits)
 
 - **Fait** : 12 maquettes HTML statiques « Quel Robot Aspirateur » (accueil, menu, hub, collection « poils d'animaux » avec « mon logement », classement, classement moins de 500 €, fiche de gamme Saros 20, duel, marque Roborock, alternatives, guide, bons plans), publiées dans `/var/www/toutou-maquettes/robot-aspirateur/`, avec un index qui montre chaque page en 390 et 1 440 px. 0 débordement, 0 erreur dans les 24 captures. Rien dans ce dépôt (hors ce journal).
