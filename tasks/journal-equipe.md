@@ -67,6 +67,15 @@ Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de 
 - **Garde-fou** : `tests/unit/photos-partout.test.ts` échoue si une carte de la collection ou une marche de podium n'a pas de photo. Types OK, lint 0 erreur (21 avertissements anciens), 320 tests OK, construction OK, page rendue : 107 cartes, liste de 81.
 - **Moteur produits** : fusionner `feature/photos-partout-20261130` (étiquette avant fusion), puis lancer le relevé photos à la main : sans lui, les 49 nouveaux ASIN montrent l'initiale jusqu'au relevé de 21 h 10. **Qualité, prochain passage** : un ASIN sans photo dans le relevé = fiche fausse ou retirée, à vider ; chercher encore Kress EyePilot et RTKⁿ, Ambrogio, Stihl, Stiga A v, Navimow X3, Husqvarna NERA.
 
+## 30/11/2026, lundi (heure belge) — Croissance QRT (promos, dernier jour du Black Friday)
+
+- **Vérifié en ligne** : l'envoi du 29/11 est visible (`/code-promo`, `/code-promo/husqvarna`, `/black-friday-robot-tondeuse` en 200, date du 29/11 et BF2026 affichés).
+- **Relevé** : 13 prix lus, 0 échec, 0 prix changé. Stock : Dreame A2 passe en rupture ; Ecovacs Goat A1600 et Mova LiDAX Ultra 800 sont de nouveau en vente (notes corrigées).
+- **Tour des marques** : aucun nouveau code. BF2026 (Husqvarna) finit ce soir et disparaîtra seul demain ; sa page annonce aussi l'Aspire R4 « avec kit » à 499 € (ajouté à la note, sans date de fin). Bosch BLACKFRIDAY26 toujours sans robot (jusqu'au 02/12). Gardena « Cyber Week » toujours en 404 ; Worx et Yard Force en 404, gardent le 28/11 ; 11 marques passent au 30/11.
+- **Lettre de décembre** (`docs/lettre-du-jardin.md`, lettre-12) relue : rien à corriger, 2 liens en 200. Aucun envoi.
+- Contrôles : types OK, lint 0 erreur (21 avertissements anciens), 327 tests OK, construction OK, 0 lien sortant sur la page Husqvarna construite. Étiquette `sauvegarde-20261130-promos`.
+- **Croissance, 01/12** : retirer les notes Black Friday périmées (toutes les offres finissaient le 30/11, sauf Bosch au 02/12), garder les relevés datés ; vérifier que `offres.json` dépasse le 23/11.
+
 ## 29/11/2026, dimanche 23 h 30 (heure belge) — Croissance QRT (mission du propriétaire : maquette du 2e site produits)
 
 - **Fait** : 12 maquettes HTML statiques « Quel Robot Aspirateur » (accueil, menu, hub, collection « poils d'animaux » avec « mon logement », classement, classement moins de 500 €, fiche de gamme Saros 20, duel, marque Roborock, alternatives, guide, bons plans), publiées dans `/var/www/toutou-maquettes/robot-aspirateur/`, avec un index qui montre chaque page en 390 et 1 440 px. 0 débordement, 0 erreur dans les 24 captures. Rien dans ce dépôt (hors ce journal).
