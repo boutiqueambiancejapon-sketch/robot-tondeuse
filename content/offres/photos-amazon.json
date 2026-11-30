@@ -1,5 +1,5 @@
 {
-  "releve": "2026-11-30T06:32Z",
+  "releve": "2026-11-30T08:08Z",
   "produits": {
     "mammotion-luba-3-awd-5000": {
       "asin": "B0GR8MRCYC",
@@ -236,6 +236,12 @@
       "hauteur": 500,
       "prix": 460
     },
+    "worx-landroid-l2000-wr155e": {
+      "asin": "B07LFPKYC6",
+      "image": "https://m.media-amazon.com/images/I/31jsCimG6uL._SL500_.jpg",
+      "largeur": 500,
+      "hauteur": 500
+    },
     "worx-landroid-m500-plus-wr165e": {
       "asin": "B0913J9BTB",
       "image": "https://m.media-amazon.com/images/I/41vF3I50N7L._SL500_.jpg",
@@ -254,7 +260,7 @@
       "image": "https://m.media-amazon.com/images/I/41z1jtO6YnL._SL500_.jpg",
       "largeur": 500,
       "hauteur": 361,
-      "prix": 1127.12
+      "prix": 1142.78
     },
     "worx-landroid-vision-ai-s250-wr202e": {
       "asin": "B0D9YDV4RF",
@@ -386,7 +392,7 @@
       "image": "https://m.media-amazon.com/images/I/41t1mGYuDUL._SL500_.jpg",
       "largeur": 500,
       "hauteur": 386,
-      "prix": 896.13
+      "prix": 905.84
     },
     "gardena-smart-sileno-max-800": {
       "asin": "B0DN25LKDQ",
@@ -478,6 +484,12 @@
       "largeur": 400,
       "hauteur": 500,
       "prix": 8168.1
+    },
+    "ecovacs-goat-a1600-rtk": {
+      "asin": "B0DQBQ5S57",
+      "image": "https://m.media-amazon.com/images/I/41a0OBFBnxL._SL500_.jpg",
+      "largeur": 500,
+      "hauteur": 500
     },
     "ecovacs-goat-o1200-lidar-pro": {
       "asin": "B0G62PK4LK",
@@ -623,6 +635,12 @@
       "hauteur": 500,
       "prix": 1004.63
     },
+    "mova-600-kit": {
+      "asin": "B0DXFNG387",
+      "image": "https://m.media-amazon.com/images/I/312+FPHMvkL._SL500_.jpg",
+      "largeur": 500,
+      "hauteur": 500
+    },
     "mova-viax-250": {
       "asin": "B0H5Q9R2JS",
       "image": "https://m.media-amazon.com/images/I/41ZMpfo7UQL._SL500_.jpg",
@@ -695,7 +713,7 @@
       "image": "https://m.media-amazon.com/images/I/41iMcE9BeNL._SL500_.jpg",
       "largeur": 500,
       "hauteur": 500,
-      "prix": 448.77
+      "prix": 449.21
     },
     "einhell-freelexo-cam-plus-600": {
       "asin": "B0DCBVRY89",
