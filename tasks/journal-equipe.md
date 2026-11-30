@@ -2,6 +2,14 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 30/11/2026, lundi 5 h (heure belge) — Architecte produits (passage de nuit)
+
+- **Pages nouvelles depuis le 29/11 au matin** : une seule côté QRT, `/robots-tondeuses` (au menu, 1re carte). Aucune fusion de `fusions-longue-traine.md` faite depuis terrain-complexe : rien à repointer. Les 46 pages aspirateur ne sortent pas sur QRT.
+- **Relevé sur le site construit (301 pages indexables)** : 26 avis, 1 sans lien depuis un classement (`/avis-segway-navimow-x4`) ; 63 duels, tous dans `/comparatifs` ; 1 vraie orpheline (`/quel-robot-tondeuse-du-jour-mai-2026`, déjà au Chef) ; 0 lien sortant non affilié (les 3 adresses Amazon sont des images préchargées) ; 0 lien partenaire en clair.
+- **Fait** : le classement haut de gamme disait « notre avis est à venir » sur le Navimow X4 : il mène à son avis. Fil d'Ariane des avis de la base : Accueil › Marques › <marque> › Avis, quand la page marque est indexable (Kress 1 → 3 liens, Stiga 1 → 2, Sunseeker 1 → 4 ; Ambrogio exclue). 11 guides sans lien vers un classement en reçoivent un (6 guides gazon, lames, gammes Bosch, Gardena, Worx, Navimow série i).
+- **Contenu** : `/calendrier-du-gazon` et `/fiche-hivernage-robot-tondeuse` n'ont aucun lien vers un classement (pages en code, à faire avec une phrase). Einhell n'a pas d'avis publié : sa page marque reste reliée par `/marques` seul. **Fiches** : un avis Einhell (lot suivant) la relierait tout seul.
+- Contrôles : types OK, lint 0 erreur (21 avertissements anciens), 321 tests OK, construction OK. Étiquette `sauvegarde-20261130-architecte-liens`.
+
 ## 30/11/2026, lundi 2 h 30 (heure belge) — Moteur produits (mission : construire le site robots aspirateurs)
 
 - **Décision** : le site aspirateur sort du moteur commun avec un 2e gabarit, « A » (plan de la maison, mascotte Zou), réutilisable par toute niche à mascotte : textes et règles dans `niches/robot-aspirateur/gabarit-a.ts`, code dans `components/ga/` et `lib/ga/`, styles sous `.ga` chargés par le seul site concerné. Les pages de QRT sont fermées (404) hors QRT. QRT ne change pas : 532 pages, 0 différence (HTML, JSON-LD, redirections).

@@ -23,6 +23,12 @@ export const estMarqueBase = (slug: string) => slug.startsWith('robot-tondeuse-'
 /** Adresse de la page marque, si elle existe (liens depuis /marques et les avis). */
 export const hrefMarque = (marque: string) => (marquesServies().includes(marque) ? `/${slugMarque(marque)}` : undefined)
 
+/** Même adresse, seulement si la page est indexable : le fil d'Ariane d'un avis ne mène jamais vers une page en noindex. */
+export const hrefMarqueIndexable = (marque: string) => {
+  const h = hrefMarque(marque)
+  return h && marqueIndexable(gamme(marque, BASE)).ok ? h : undefined
+}
+
 /** Pages indexables (plan du site), avec leur date de mise à jour. */
 export function marquesIndexables(): { slug: string; modifie: string }[] {
   return marquesServies()
