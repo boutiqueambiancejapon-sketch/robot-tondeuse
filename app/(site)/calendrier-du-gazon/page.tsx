@@ -63,7 +63,7 @@ export default function CalendrierGazonPage() {
             Les sources ne donnent pas toutes la même hauteur de tonte : 1 à 3 cm pour un gazon d’ornement selon SEMAE [S1], 5 cm au moins selon FREDON [S5], 10 cm en été selon Jardiner autrement [S4]. Le calendrier retient 5 à 6 cm en saison et 7 à 8 cm l’été ou en terrain sec.
           </p>
           <p>
-            Les consignes pour le robot viennent des guides Husqvarna, écrits pour l’Automower. Sur une autre marque, la notice de votre modèle passe avant ce calendrier. La surface du jardin ne change pas ces gestes ; elle compte pour <Link href="/superficie" className="lnk">choisir le robot</Link>.
+            Les consignes pour le robot viennent des guides Husqvarna, écrits pour l’Automower. Sur une autre marque, la notice de votre modèle passe avant ce calendrier. La surface du jardin ne change pas ces gestes ; elle compte pour <Link href="/superficie" className="lnk">choisir le robot</Link>. Pour comparer les modèles du moment, prix et pente annoncés compris, voyez le <Link href="/meilleur-robot-tondeuse-2026" className="lnk">classement des meilleurs robots tondeuses</Link>.
           </p>
         </section>
 

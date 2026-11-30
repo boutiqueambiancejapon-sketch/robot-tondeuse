@@ -91,6 +91,9 @@ export default function FicheHivernagePage() {
           <p className="small muted">
             Sources relues le 13 novembre 2026. La fiche rapporte les consignes écrites du fabricant : l’équipe ne les a pas essayées elle-même.
           </p>
+          <p>
+            Votre robot vieillit ou sa batterie ne tient plus une tonte ? Avant de payer une batterie neuve, comparez avec les modèles récents du <Link href="/meilleur-robot-tondeuse-2026" className="lnk">classement des meilleurs robots tondeuses</Link>.
+          </p>
           <div className="no-print stack">
             <Link href="/comment-hiverner-son-robot-tondeuse" className="btn btn--ivory btn--full">Le guide complet de l’hivernage</Link>
             <Link href="/quiz" className="btn btn--ivory btn--full">Trouver le robot adapté à mon jardin</Link>
