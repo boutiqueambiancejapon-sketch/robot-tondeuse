@@ -3,6 +3,14 @@
 Dossier : `niches/robot-aspirateur/`. Construire en local : `NEXT_PUBLIC_SITE=robot-aspirateur vps-build -- npm run build`.
 Rien en ligne avant la validation de la maquette de l'agent 7 (CRO, marketing et design produits). `indexable: false`.
 
+## 0. État au 30/11/2026 (site construit, fusionné, pas encore servi)
+
+- Construire : `NEXT_PUBLIC_SITE=robot-aspirateur vps-build -- npm run build`, puis `next start` avec la même variable.
+- Catalogue : 20 gammes (`catalogue.json`, versions = ASIN), prix et photos dans `amazon.json` (relevé `node scripts/amazon-niche.mjs robot-aspirateur`, clés du serveur ; au-delà de 24 h, ni photo ni prix).
+- Textes, questions « mon logement », marques, duels : `gabarit-a.ts`. Pages : voir `components/ga/routes.tsx`.
+- Manques du § 4 réglés : 1 (pages QRT fermées), 2 (accueil), 3 (sitemap), 4 (/go/ par `toGo`), 7 (en-tête). Restent : 6 (image de partage), 8 (hors code).
+- Fiches officielles à lire : Dreame Aqua20 Pro Ultra Roller et L10s Ultra Gen 2, Mova Z60 Ultra Roller, Eufy Omni C20 (et le reste de l'E25).
+
 ## 1. Catégorie Amazon : 5 % probable, pas prouvé (relevé du 29/11/2026)
 
 - Page des taux (https://partenaires.amazon.fr/help/node/topic/GRXPHT8U84RAYDXZ, lue le 29/11) : « Maison » et

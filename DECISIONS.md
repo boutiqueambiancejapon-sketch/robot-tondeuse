@@ -184,3 +184,9 @@ Branche `claude/review-design-files-HKwEE`. Migration en 8 batches commit par co
 - [x] Fenêtre « Plus d'infos » et tiroir Comparer sur `<dialog>` (focus gardé, Échap, bouton retour) ; leurs données dans un JSON statique `/robots-tondeuses/donnees` chargé au premier clic, pour garder la page légère (61 Ko compressés).
 - [x] Fond : cartes blanches à cadre fin (`--line`), filtres en pastilles, feuille sur fond `--paper`. Seul mouvement : la feuille monte de 24 px, et seulement sans `prefers-reduced-motion`.
 - [x] Site modèle : même gabarit (`components/v2/collection/PageCollection.tsx`) servi sous `/<catégorie>` (`lib/modele/collection-page.ts`) ; filtres = collections du dossier, budget au prix médian, marque.
+
+## Gabarit A « plan de la maison » : 2e site produits (30/11/2026)
+- Quel Robot Aspirateur (`NEXT_PUBLIC_SITE=robot-aspirateur`) suit la maquette validée le 29/11 : `components/ga/`, `lib/ga/`, `styles/gabarit-a*.css` (tout sous `.ga`, chargé par l'alias `@site-actif/gabarit.css`, feuille vide pour QRT et le modèle).
+- Fond des sections : fond clair `--a-fond`, cartes blanches, bloc « votre logement » et colonne d'achat sur fond encre, scènes de Zou. Boutons : orange de la maquette assombri en `#C4470F` (4,9:1 avec le blanc) au lieu de `#FF6A2B` (2,9:1).
+- Photos produits : adresses Amazon servies telles quelles (`next/image` unoptimized), effacées au-delà de 24 h de relevé.
+- Pages de QRT fermées sur les autres sites par réécriture dans `next.config.ts` (liste `PAGES_QRT`) ; redirections de QRT seulement sur QRT.

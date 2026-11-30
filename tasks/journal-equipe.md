@@ -2,6 +2,14 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 30/11/2026, lundi 2 h 30 (heure belge) — Moteur produits (mission : construire le site robots aspirateurs)
+
+- **Décision** : le site aspirateur sort du moteur commun avec un 2e gabarit, « A » (plan de la maison, mascotte Zou), réutilisable par toute niche à mascotte : textes et règles dans `niches/robot-aspirateur/gabarit-a.ts`, code dans `components/ga/` et `lib/ga/`, styles sous `.ga` chargés par le seul site concerné. Les pages de QRT sont fermées (404) hors QRT. QRT ne change pas : 532 pages, 0 différence (HTML, JSON-LD, redirections).
+- **Fait** : 46 pages : accueil, « mon logement » (5 questions, verdict par carte, gardé dans le navigateur), hub robots laveurs, classement général et moins de 500 €, 20 fiches de gamme (versions, colonne d'achat collante, radar, FAQ), 6 collections, 8 duels, 6 marques, guide « choisir ». **20 modèles sur 20 avec photo Amazon** (29 ASIN, adresses servies telles quelles, 24 h au plus) ; boutons par /go/.
+- **Données** : fiches officielles lues le 30/11 pour 16 gammes (Roborock 5, Ecovacs 4, Mova 2, iRobot 3, Narwal, Eufy E25 en partie). Pas lues : Dreame Aqua20 et L10s Gen 2 (absents de la boutique FR), Mova Z60, Eufy C20 (boutique eufy servie en allemand depuis le serveur) : affichés sans note, « fiche pas encore lue ».
+- Contrôles : types OK, lint 0 erreur, 321 tests, construction aspirateur et QRT OK, 0 débordement et 0 image cassée à 390 et 1 440 px (captures `~/drafts/qra-site-20261130/`). Étiquette `sauvegarde-20261130-site-aspirateur`.
+- **Claude en session** : service et Caddy du test `robot-aspirateur.85-190-127-13.sslip.io` (même mot de passe que les préversions), construit avec `NEXT_PUBLIC_SITE=robot-aspirateur` ; relevé Amazon de nuit `scripts/amazon-niche.mjs robot-aspirateur` (le relevé actuel expire le 01/12 à 1 h). **Propriétaire** : domaine. **Moteur produits, suite** : 4 fiches manquantes, image de partage, puis 20 modèles de plus.
+
 ## 29/11/2026, dimanche 23 h 30 (heure belge) — Croissance QRT (mission du propriétaire : maquette du 2e site produits)
 
 - **Fait** : 12 maquettes HTML statiques « Quel Robot Aspirateur » (accueil, menu, hub, collection « poils d'animaux » avec « mon logement », classement, classement moins de 500 €, fiche de gamme Saros 20, duel, marque Roborock, alternatives, guide, bons plans), publiées dans `/var/www/toutou-maquettes/robot-aspirateur/`, avec un index qui montre chaque page en 390 et 1 440 px. 0 débordement, 0 erreur dans les 24 captures. Rien dans ce dépôt (hors ce journal).
