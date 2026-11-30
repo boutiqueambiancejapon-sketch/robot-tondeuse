@@ -1,0 +1,332 @@
+[
+ {
+  "id": "ecovacs-deebot-x9-pro-omni",
+  "marque": "Ecovacs",
+  "modele": "Deebot X9 Pro Omni",
+  "categorie": "robots-aspirateurs",
+  "caracteristiques": {
+   "aspiration_pa": 16600,
+   "autonomie_min": null,
+   "station": "vidage automatique, lavage à l’eau chaude (40 à 75 °C), séchage à 63 °C",
+   "eau_chaude_c": 75,
+   "sechage_c": 63,
+   "serpillere": "rouleau (OZMO Roller)",
+   "relevage_mm": null,
+   "franchissement_mm": null,
+   "hauteur_mm": 98,
+   "navigation": "télémètre dToF, caméra RGBD et lumière structurée (AIVI 3D 3.0)",
+   "bruit_db": null,
+   "eau_propre_l": 4,
+   "eau_sale_l": 2.2
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": null,
+  "lienMarchand": null,
+  "sources": [
+   {
+    "label": "Fiche officielle Ecovacs France",
+    "url": "https://www.ecovacs.com/fr/shop/deebot-robotic-vacuum-cleaner/deebot-x9-pro-omni",
+    "lu_le": "2026-11-29"
+   }
+  ]
+ },
+ {
+  "id": "ecovacs-deebot-t80-omni",
+  "marque": "Ecovacs",
+  "modele": "Deebot T80 Omni",
+  "categorie": "robots-aspirateurs",
+  "caracteristiques": {
+   "aspiration_pa": 18000,
+   "autonomie_min": null,
+   "station": "lavage à l’eau chaude (40 à 75 °C), séchage à 45 °C",
+   "eau_chaude_c": 75,
+   "sechage_c": 45,
+   "serpillere": "rouleau (OZMO Roller)",
+   "relevage_mm": null,
+   "franchissement_mm": null,
+   "hauteur_mm": 98,
+   "navigation": "télémètre dToF, lumière structurée et caméra RVB",
+   "bruit_db": 63.4,
+   "eau_propre_l": 3.7,
+   "eau_sale_l": 2.2
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": null,
+  "lienMarchand": null,
+  "sources": [
+   {
+    "label": "Fiche officielle Ecovacs France",
+    "url": "https://www.ecovacs.com/fr/shop/deebot-robotic-vacuum-cleaner/deebot-t80-omni",
+    "lu_le": "2026-11-29"
+   }
+  ]
+ },
+ {
+  "id": "ecovacs-deebot-t80s-omni",
+  "marque": "Ecovacs",
+  "modele": "Deebot T80S Omni",
+  "categorie": "robots-aspirateurs",
+  "caracteristiques": {
+   "aspiration_pa": 24800,
+   "autonomie_min": null,
+   "station": "vidage automatique, lavage à l’eau chaude jusqu’à 75 °C, séchage à 63 °C",
+   "eau_chaude_c": 75,
+   "sechage_c": 63,
+   "serpillere": "rouleau (OZMO Roller 2.0)",
+   "relevage_mm": 10,
+   "franchissement_mm": 20,
+   "hauteur_mm": 98,
+   "navigation": "télémètre Mini-ToF et vision 3D (AIVI 3D 3.0)",
+   "bruit_db": 63,
+   "eau_propre_l": 4,
+   "eau_sale_l": 2.2
+  },
+  "prix_eur": 299,
+  "prix_lu_le": "2026-11-29",
+  "prix_source": "prix affiché sur la boutique Ecovacs France",
+  "asin": null,
+  "lienMarchand": null,
+  "sources": [
+   {
+    "label": "Fiche officielle Ecovacs France",
+    "url": "https://www.ecovacs.com/fr/shop/deebot-robotic-vacuum-cleaner/deebot-t80s-omni",
+    "lu_le": "2026-11-29"
+   }
+  ]
+ },
+ {
+  "id": "ecovacs-deebot-t50-pro-omni-gen3",
+  "marque": "Ecovacs",
+  "modele": "Deebot T50 Pro Omni Gen3",
+  "categorie": "robots-aspirateurs",
+  "caracteristiques": {
+   "aspiration_pa": 25000,
+   "autonomie_min": null,
+   "station": "vidage automatique, lavage à l’eau chaude à 75 °C, séchage à 45 °C",
+   "eau_chaude_c": 75,
+   "sechage_c": 45,
+   "serpillere": "2 patins rotatifs (OZMO Turbo 2.0)",
+   "relevage_mm": 9,
+   "franchissement_mm": 20,
+   "hauteur_mm": 81,
+   "navigation": "télémètre Mini-ToF, caméra RVB et lumière structurée",
+   "bruit_db": 63,
+   "eau_propre_l": 4,
+   "eau_sale_l": 4
+  },
+  "prix_eur": 298,
+  "prix_lu_le": "2026-11-29",
+  "prix_source": "prix affiché sur la boutique Ecovacs France",
+  "asin": null,
+  "lienMarchand": null,
+  "sources": [
+   {
+    "label": "Fiche officielle Ecovacs France",
+    "url": "https://www.ecovacs.com/fr/shop/deebot-robotic-vacuum-cleaner/deebot-t50-pro-omni-gen3",
+    "lu_le": "2026-11-29"
+   }
+  ]
+ },
+ {
+  "id": "ecovacs-deebot-t50-omni-gen3",
+  "marque": "Ecovacs",
+  "modele": "Deebot T50 Omni Gen3",
+  "categorie": "robots-aspirateurs",
+  "caracteristiques": {
+   "aspiration_pa": 25000,
+   "autonomie_min": 170,
+   "station": "vidage automatique, lavage à l’eau chaude à 75 °C, séchage à 45 °C",
+   "eau_chaude_c": 75,
+   "sechage_c": 45,
+   "serpillere": "2 patins rotatifs (OZMO Turbo 2.0)",
+   "relevage_mm": 9,
+   "franchissement_mm": 20,
+   "hauteur_mm": 81,
+   "navigation": "télémètre Mini-ToF et lumière infrarouge structurée (TrueDetect 3D)",
+   "bruit_db": 63,
+   "eau_propre_l": 4,
+   "eau_sale_l": 4
+  },
+  "prix_eur": 299,
+  "prix_lu_le": "2026-11-29",
+  "prix_source": "prix affiché sur la boutique Ecovacs France",
+  "asin": null,
+  "lienMarchand": null,
+  "sources": [
+   {
+    "label": "Fiche officielle Ecovacs France",
+    "url": "https://www.ecovacs.com/fr/shop/deebot-robotic-vacuum-cleaner/deebot-t50-omni-gen3",
+    "lu_le": "2026-11-29"
+   }
+  ]
+ },
+ {
+  "id": "ecovacs-deebot-x12s-omnicyclone",
+  "marque": "Ecovacs",
+  "modele": "Deebot X12S OmniCyclone",
+  "categorie": "robots-aspirateurs",
+  "caracteristiques": {
+   "aspiration_pa": null,
+   "autonomie_min": null,
+   "station": "vidage automatique sans sac, lavage à l’eau chaude jusqu’à 75 °C, séchage à 63 °C",
+   "eau_chaude_c": 75,
+   "sechage_c": 63,
+   "serpillere": "rouleau de 27 cm (OZMO Roller 3.0)",
+   "relevage_mm": 15,
+   "franchissement_mm": 25,
+   "hauteur_mm": 98,
+   "navigation": "télémètre dToF et caméra RGBD (AIVI 3D 4.0)",
+   "bruit_db": 60.2,
+   "eau_propre_l": 3.5,
+   "eau_sale_l": 2.4
+  },
+  "prix_eur": 799,
+  "prix_lu_le": "2026-11-29",
+  "prix_source": "prix affiché sur la boutique Ecovacs France",
+  "asin": null,
+  "lienMarchand": null,
+  "sources": [
+   {
+    "label": "Fiche officielle Ecovacs France",
+    "url": "https://www.ecovacs.com/fr/shop/deebot-robotic-vacuum-cleaner/deebot-x12s-omnicyclone",
+    "lu_le": "2026-11-29"
+   }
+  ]
+ },
+ {
+  "id": "irobot-roomba-max-875-combo",
+  "marque": "iRobot",
+  "modele": "Roomba Max 875 Combo",
+  "categorie": "robots-aspirateurs",
+  "caracteristiques": {
+   "aspiration_pa": 35000,
+   "autonomie_min": null,
+   "station": "vidage automatique, lavage à l’eau chaude à 80 °C, séchage à 55 °C",
+   "eau_chaude_c": 80,
+   "sechage_c": 55,
+   "serpillere": "rouleau (PowerSpin Max)",
+   "relevage_mm": 14.5,
+   "franchissement_mm": 35,
+   "hauteur_mm": 99.8,
+   "navigation": "LiDAR ClearView Pro et caméra (PrecisionVision)",
+   "bruit_db": null,
+   "eau_propre_l": null,
+   "eau_sale_l": null
+  },
+  "prix_eur": 699,
+  "prix_lu_le": "2026-11-29",
+  "prix_source": "prix affiché sur la boutique iRobot France",
+  "asin": null,
+  "lienMarchand": null,
+  "sources": [
+   {
+    "label": "Fiche officielle iRobot France",
+    "url": "https://www.irobot.fr/fr_FR/roomba-max-875-combo/Z185040.html",
+    "lu_le": "2026-11-29"
+   }
+  ]
+ },
+ {
+  "id": "irobot-roomba-max-775-combo",
+  "marque": "iRobot",
+  "modele": "Roomba Max 775 Combo",
+  "categorie": "robots-aspirateurs",
+  "caracteristiques": {
+   "aspiration_pa": 30000,
+   "autonomie_min": null,
+   "station": "vidage automatique, lavage à l’eau chaude à 75 °C, séchage à 50 °C",
+   "eau_chaude_c": 75,
+   "sechage_c": 50,
+   "serpillere": "rouleau (PowerSpin)",
+   "relevage_mm": null,
+   "franchissement_mm": null,
+   "hauteur_mm": 105,
+   "navigation": "LiDAR ClearView Pro et caméra (PrecisionVision)",
+   "bruit_db": null,
+   "eau_propre_l": null,
+   "eau_sale_l": null
+  },
+  "prix_eur": 529,
+  "prix_lu_le": "2026-11-29",
+  "prix_source": "prix affiché sur la boutique iRobot France",
+  "asin": null,
+  "lienMarchand": null,
+  "sources": [
+   {
+    "label": "Fiche officielle iRobot France",
+    "url": "https://www.irobot.fr/fr_FR/roomba-max-775-combo/X285040.html",
+    "lu_le": "2026-11-29"
+   }
+  ]
+ },
+ {
+  "id": "irobot-roomba-plus-675-combo",
+  "marque": "iRobot",
+  "modele": "Roomba Plus 675 Combo",
+  "categorie": "robots-aspirateurs",
+  "caracteristiques": {
+   "aspiration_pa": 30000,
+   "autonomie_min": null,
+   "station": "vidage automatique, lavage à l’eau chaude à 80 °C, séchage à 55 °C",
+   "eau_chaude_c": 80,
+   "sechage_c": 55,
+   "serpillere": "rouleau (PowerSpin)",
+   "relevage_mm": 10,
+   "franchissement_mm": 35,
+   "hauteur_mm": 99.8,
+   "navigation": "LiDAR ClearView Pro et caméra (PrecisionVision)",
+   "bruit_db": null,
+   "eau_propre_l": null,
+   "eau_sale_l": null
+  },
+  "prix_eur": 499,
+  "prix_lu_le": "2026-11-29",
+  "prix_source": "prix affiché sur la boutique iRobot France",
+  "asin": null,
+  "lienMarchand": null,
+  "sources": [
+   {
+    "label": "Fiche officielle iRobot France",
+    "url": "https://www.irobot.fr/fr_FR/roomba-plus-675-combo/V185040.html",
+    "lu_le": "2026-11-29"
+   }
+  ]
+ },
+ {
+  "id": "mova-v70-ultra-pure",
+  "marque": "Mova",
+  "modele": "V70 Ultra Pure",
+  "categorie": "robots-aspirateurs",
+  "caracteristiques": {
+   "aspiration_pa": 40000,
+   "autonomie_min": null,
+   "station": "séchage de la serpillière à l’air chaud à 70 °C",
+   "eau_chaude_c": null,
+   "sechage_c": 70,
+   "serpillere": null,
+   "relevage_mm": null,
+   "franchissement_mm": 60,
+   "hauteur_mm": null,
+   "navigation": null,
+   "bruit_db": null,
+   "eau_propre_l": null,
+   "eau_sale_l": null
+  },
+  "prix_eur": 599,
+  "prix_lu_le": "2026-11-29",
+  "prix_source": "prix affiché sur la boutique Mova France",
+  "asin": null,
+  "lienMarchand": null,
+  "sources": [
+   {
+    "label": "Fiche officielle Mova France (catalogue de la boutique)",
+    "url": "https://fr.mova.tech/products/mova-v70-ultra-pure-robot-vacuum",
+    "lu_le": "2026-11-29"
+   }
+  ]
+ }
+]

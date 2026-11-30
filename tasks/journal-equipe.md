@@ -9,6 +9,13 @@ Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de 
 - **Domaines libres au WHOIS du 29/11** : quel-robot-aspirateur.com, quel-robot-aspirateur.fr, quel-robot-laveur.com (rien acheté).
 - **Propriétaire** : valider ou corriger la maquette. **Moteur produits** : rien à intégrer avant cet accord.
 
+## 29/11/2026, dimanche 23 h 30 (heure belge) — Moteur produits (mission : 2e site, robots aspirateurs laveurs)
+
+- **Décision** : le 2e site se fait avec le gabarit commun (fiche, classement, collection, duel), pas avec le code de QRT. Ordre : fermer hors QRT les pages de QRT, puis sitemap et /go/ par site, puis l'accueil commun d'après la maquette de l'agent 7. Rien ne s'arrête sur QRT.
+- **Catégorie Amazon** : rayon « Cuisine et Maison › Robots aspirateurs » ; la page des taux met « Maison » à 5 % mais ne nomme pas les aspirateurs. 5 % probable, preuve au premier rapport de gains (sinon 3 %).
+- **Fait** : `niches/robot-aspirateur/` (10 robots lus sur les fiches officielles : Ecovacs 6, iRobot 3, Mova 1 ; barème 7 critères, notes de 6,1 à 7,5, 4 robots sans note ; 5 collections de 4 à 9 robots ; `indexable: false`). Roborock, Dreame et Narwal ont bloqué la lecture (429). Types OK, lint OK, 25 tests OK. **Pas de construction ni de fusion ce soir** (après 22 h 30 : quota de la rédaction de nuit). Branche `feature/niche-aspirateur-20261129`.
+- **Moteur produits, demain** : construire le site aspirateur et QRT (parité), fusionner, puis catalogue Roborock et Dreame. **Agent 7** : la maquette lit `tasks/niche-robot-aspirateur.md` (axes, collections, adresses). **Claude en session** : ASIN Amazon des 10 robots.
+
 ## 29/11/2026, dimanche 22 h 10 (heure belge) — Architecte produits (règle « page ou section », part menu et hubs)
 
 - **Règle** : déjà écrite par Fiches et Contenu, pas recopiée. Ajouté dans `tasks/usine-produits.md` la part menu et hubs : pas d'adresse nouvelle pour une collection ou un hub sans les 3 conditions (sinon filtre de `/robots-tondeuses` ou section) ; menu et hubs jamais vers une page en noindex ni vers la page « qui part » d'une fusion. Fichiers du menu affiché corrigés dans la marche à suivre (`niches/robot-tondeuse/menu.ts`, `components/v2/menu-v3/`).
