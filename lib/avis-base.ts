@@ -22,8 +22,25 @@ export type RobotBase = RobotCatalogue & {
   sources?: { url: string; lu_le: string; note?: string }[]
 }
 
-export type Lot = { n: number; publie_le: string; ids: string[] }
+/**
+ * Gamme : une page pour toutes les versions d'un même modèle (propriétaire, 29/11/2026), /avis-<id de la gamme>,
+ * avec un sélecteur de version (#v=<id>). La première version est celle de la note détaillée et du radar.
+ */
+export type Gamme = { id: string; nom: string; ids: string[] }
+export type Lot = { n: number; publie_le: string; ids: string[]; gammes?: Gamme[] }
 export const LOTS = (lotsJson as { lots: Lot[] }).lots
+
+/** Toutes les gammes publiées, dans l'ordre des lots. */
+export const gammesPubliees = (lots: Lot[] = LOTS) => lots.flatMap((l) => (l.gammes ?? []).map((g) => ({ ...g, publie_le: l.publie_le })))
+
+/** Gamme d'une version, si elle en a une. */
+export const gammeDeRobot = (id: string, lots: Lot[] = LOTS) => gammesPubliees(lots).find((g) => g.ids.includes(id)) ?? null
+
+/**
+ * Anciennes pages par version fusionnées dans la page de gamme : /avis-<version> → /avis-<gamme> (lu par next.config.ts).
+ */
+export const redirectionsGammes = (lots: Lot[] = LOTS) =>
+  gammesPubliees(lots).flatMap((g) => g.ids.filter((id) => id !== g.id).map((id) => ({ source: `/${PREFIXE}${id}`, destination: `/${PREFIXE}${g.id}` })))
 
 export const MIN_CARACTERISTIQUES = 8
 export const MAX_PAR_LOT = 10
@@ -63,10 +80,14 @@ export function caracteristiques(r: RobotBase): { label: string; valeur: string 
 /** Nombre de caractéristiques sourcées (le guidage compte ; le câble, simple conséquence du guidage, non). */
 export const nbSourcees = (r: RobotBase) => (r.sources?.length ? caracteristiques(r).filter((c) => c.label !== 'Câble périphérique').length : 0)
 
-/** Ids de robots publiés dans un lot, dans l'ordre des lots. */
-export const idsPublies = (lots: Lot[] = LOTS) => lots.flatMap((l) => l.ids)
+/** Ids de robots publiés seuls dans un lot (hors versions passées dans une page de gamme), dans l'ordre des lots. */
+export const idsPublies = (lots: Lot[] = LOTS) => {
+  const enGamme = new Set(gammesPubliees(lots).flatMap((g) => g.ids))
+  return lots.flatMap((l) => l.ids).filter((id) => !enGamme.has(id))
+}
 
-export const lotDe = (id: string, lots: Lot[] = LOTS) => lots.find((l) => l.ids.includes(id)) ?? null
+/** Lot d'un robot seul, ou de la gamme qui le contient. */
+export const lotDe = (id: string, lots: Lot[] = LOTS) => lots.find((l) => l.ids.includes(id) || (l.gammes ?? []).some((g) => g.id === id || g.ids.includes(id))) ?? null
 
 /** La page peut-elle être indexée ? Sinon, la raison en clair (écrite dans le journal et en commentaire). */
 export function indexable(r: RobotBase, catalogue: RobotBase[]): { ok: boolean; raison: string | null } {
@@ -107,4 +128,18 @@ export function descriptionAvis(r: RobotBase): string {
 /** Dernière date utile de la page : relevé du prix, lecture des sources ou publication du lot. */
 export function dateModif(r: RobotBase, publie: string): string {
   return [publie, r.prix_lu_le ?? '', ...(r.sources ?? []).map((s) => s.lu_le)].filter(Boolean).sort().at(-1) as string
+}
+
+/** « Avis Kress EyePilot 4×4 RTKⁿ : 800 à 5 000 m² » ; 60 signes au plus, sans année. */
+export function titreGamme(nom: string, robots: RobotBase[]): string {
+  const s = robots.map((r) => r.surface_m2).filter((x): x is number => Boolean(x))
+  const fin = s.length ? (Math.min(...s) === Math.max(...s) ? `${nf.format(s[0])}\u00a0m²` : `${nf.format(Math.min(...s))} à ${nf.format(Math.max(...s))}\u00a0m²`) : `${robots.length} versions`
+  const t = `Avis ${nom} : ${fin}`
+  return t.length <= 60 ? t : `Avis ${nom}`.slice(0, 60)
+}
+
+export function descriptionGamme(nom: string, robots: RobotBase[]): string {
+  const p = robots.map((r) => r.prix_eur).filter((x): x is number => Boolean(x))
+  const prix = p.length ? `, de ${nf.format(Math.min(...p))} à ${nf.format(Math.max(...p))} € prix public` : ''
+  return `${nom} : ${robots.length} versions comparées${prix}. Note, radar face aux rivaux, limites et version à choisir selon le jardin, sans essai.`
 }

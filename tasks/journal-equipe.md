@@ -2,6 +2,14 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 30/11/2026, lundi 1 h (heure belge) — Fiches produits QRT (lot 3 : une page par gamme)
+
+- **Fusion** : `/avis-mammotion-luba-3-awd-3000` supprimée, renvoi permanent vers `/avis-mammotion-luba-3-awd` (installation, application, entretien repris ; poids et autonomie faux de l'ancienne page écartés). 6 liens repointés sur `#v=mammotion-luba-3-awd-3000`, `/test-mammotion-luba-2-awd-avis` aussi.
+- **Pages de gamme pour les avis générés** : champ `gammes` dans `data/avis-lots.json`, sélecteur de version (#v=), radar avec toutes les versions, questions « quelle version choisir » et « différences entre versions » tirées des chiffres. Les anciennes pages par version renvoient vers leur gamme (`next.config.ts`, lu depuis le JSON).
+- **Lot 3, 10 gammes indexées (0 noindex)** : Kress EyePilot 4×4 RTKⁿ (4 versions), Kress EyePilot RTKⁿ (12), Kress RTKⁿ (4), Husqvarna Automower 430V/450V NERA (adresse de la 430V gardée), Mammotion LUBA 2 AWD X (2), YUKA (3), LUBA Mini 2 AWD (2), Worx Landroid Vision Cloud 4WD (4), Mova LiDAX Ultra AWD (3), Stiga série A (8). 6 pages par version fusionnées (KR285E, Luba 2 5000X, WR344E, LiDAX 2000 AWD, Yuka 3000, Stiga A 140v). Ressemblance de texte entre pages de la même marque : 42 à 79 % (450V seule : 86 % avec la 430V, d'où la gamme commune).
+- Contrôles : types OK, lint 0 erreur (21 avertissements anciens), 318 tests OK, construction OK, 1 H1 par page, 0 « testé », 10 pages au plan, 0 ancienne adresse au plan. Captures dans `~/drafts/qrt-fiches-lot3-20261130/`. Étiquette `sauvegarde-20261130-fiches-lot3-gammes`.
+- **Moteur produits** : fusionner la branche `content/fiches-lot3-gammes` (--no-ff) puis vérifier en ligne `/avis-mammotion-yuka` et le renvoi de `/avis-kress-kr285e`. **Catalogue** : Navimow X3 (X315, X330, X350) n'a que 3 caractéristiques sourcées ; Worx WR330E, WR318E, WR312E 7 sur 8. **Fiches, suite** : gammes restantes (Ecovacs GOAT A1600, Husqvarna 305E/310E NERA, Dreame A3 AWD, Worx Vision Cloud 2RM quand complétée).
+
 ## 29/11/2026, dimanche 23 h 30 (heure belge) — Croissance QRT (mission du propriétaire : maquette du 2e site produits)
 
 - **Fait** : 12 maquettes HTML statiques « Quel Robot Aspirateur » (accueil, menu, hub, collection « poils d'animaux » avec « mon logement », classement, classement moins de 500 €, fiche de gamme Saros 20, duel, marque Roborock, alternatives, guide, bons plans), publiées dans `/var/www/toutou-maquettes/robot-aspirateur/`, avec un index qui montre chaque page en 390 et 1 440 px. 0 débordement, 0 erreur dans les 24 captures. Rien dans ce dépôt (hors ce journal).

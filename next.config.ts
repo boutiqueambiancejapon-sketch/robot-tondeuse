@@ -1,4 +1,10 @@
 import type { NextConfig } from 'next'
+import avisLots from './data/avis-lots.json'
+
+// Avis générés : une version passée dans une page de gamme renvoie vers elle (même règle que redirectionsGammes, lib/avis-base.ts).
+const redirectionsGammes = (avisLots.lots as { gammes?: { id: string; ids: string[] }[] }[])
+  .flatMap((l) => l.gammes ?? [])
+  .flatMap((g) => g.ids.filter((id) => id !== g.id).map((id) => ({ source: `/avis-${id}`, destination: `/avis-${g.id}`, permanent: true })))
 
 // Site lu par le moteur (niches/<site>/) : NEXT_PUBLIC_SITE=_modele npm run build ; Quel Robot Tondeuse par défaut.
 // Polices et thème du site sont des fichiers : ils sont choisis ici, le reste par niches/index.ts.
@@ -30,6 +36,7 @@ const nextConfig: NextConfig = {
     ],
   },
   redirects: async () => [
+    ...redirectionsGammes,
     // Préversion du menu, devenue le menu du site (accord du propriétaire, 29/11/2026).
     { source: '/apercu-menu', destination: '/', permanent: true },
     // Page « comment nous notons » supprimée à la demande du propriétaire (28/11/2026).
@@ -65,7 +72,9 @@ const nextConfig: NextConfig = {
     { source: '/test-mammotion-yuka-mini-2-avis', destination: '/avis-mammotion-yuka-mini-2', permanent: true },
     { source: '/test-husqvarna-automower-450x-nera-avis', destination: '/avis-husqvarna-automower-450x-nera', permanent: true },
     // Ancienne adresse « luba-2 » d'un avis qui porte sur le Luba 3 AWD 3000.
-    { source: '/test-mammotion-luba-2-awd-avis', destination: '/avis-mammotion-luba-3-awd-3000', permanent: true },
+    { source: '/test-mammotion-luba-2-awd-avis', destination: '/avis-mammotion-luba-3-awd', permanent: true },
+    // Avis d'une version fusionné dans la page de la gamme (propriétaire 29/11/2026 : une page par gamme).
+    { source: '/avis-mammotion-luba-3-awd-3000', destination: '/avis-mammotion-luba-3-awd', permanent: true },
   ],
   headers: async () => [
     {

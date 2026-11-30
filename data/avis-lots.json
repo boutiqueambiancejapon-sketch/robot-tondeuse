@@ -1,5 +1,5 @@
 {
-  "regle": "Pages « Avis » servies depuis data/robots-tondeuses.json (lib/avis-base.ts), publiées par lots de 10 au plus. Un robot qui a déjà un avis MDX (champ base) n'est jamais listé ici.",
+  "regle": "Pages « Avis » servies depuis data/robots-tondeuses.json (lib/avis-base.ts), publiées par lots de 10 au plus. Un robot qui a déjà un avis MDX (champ base) n'est jamais listé ici. Depuis le lot 3 (30/11/2026) : une page par gamme (champ gammes, /avis-<id de la gamme>, sélecteur #v=<version>) ; une version déjà publiée seule dans un lot précédent passe dans la page de gamme, son ancienne adresse renvoie vers elle (next.config.ts).",
   "lots": [
     {
       "n": 1,
@@ -31,6 +31,117 @@
         "gardena-smart-sileno-free-1200",
         "sunseeker-s4",
         "sunseeker-v3"
+      ]
+    },
+    {
+      "n": 3,
+      "publie_le": "2026-11-30",
+      "ids": [],
+      "gammes": [
+        {
+          "id": "husqvarna-automower-430v-nera",
+          "nom": "Husqvarna Automower 430V/450V NERA",
+          "ids": [
+            "husqvarna-automower-430v-nera",
+            "husqvarna-automower-450v-nera"
+          ]
+        },
+        {
+          "id": "kress-eyepilot-4x4-rtk",
+          "nom": "Kress EyePilot 4×4 RTKⁿ",
+          "ids": [
+            "kress-kr283e",
+            "kress-kr280ex",
+            "kress-kr281e",
+            "kress-kr285e"
+          ]
+        },
+        {
+          "id": "kress-eyepilot-rtk",
+          "nom": "Kress EyePilot RTKⁿ",
+          "ids": [
+            "kress-kr273e",
+            "kress-kr250e",
+            "kress-kr250es",
+            "kress-kr251e",
+            "kress-kr251es",
+            "kress-kr260e",
+            "kress-kr260es",
+            "kress-kr261e",
+            "kress-kr261es",
+            "kress-kr271e",
+            "kress-kr272e",
+            "kress-kr274e"
+          ]
+        },
+        {
+          "id": "kress-rtk",
+          "nom": "Kress RTKⁿ",
+          "ids": [
+            "kress-kr172e",
+            "kress-kr171e",
+            "kress-kr172ea",
+            "kress-kr174e"
+          ]
+        },
+        {
+          "id": "mammotion-luba-2-awd-x",
+          "nom": "Mammotion LUBA 2 AWD X",
+          "ids": [
+            "mammotion-luba-2-awd-5000x",
+            "mammotion-luba-2-awd-3000x"
+          ]
+        },
+        {
+          "id": "worx-landroid-vision-cloud-4wd",
+          "nom": "Worx Landroid Vision Cloud 4WD",
+          "ids": [
+            "worx-landroid-vision-cloud-4wd-2000-m2-wr342e",
+            "worx-landroid-vision-cloud-4wd-600-m2-wr340e",
+            "worx-landroid-vision-cloud-4wd-1000-m2-wr341e",
+            "worx-landroid-vision-cloud-4wd-4000-m2-wr344e"
+          ]
+        },
+        {
+          "id": "mova-lidax-ultra-awd",
+          "nom": "Mova LiDAX Ultra AWD",
+          "ids": [
+            "mova-lidax-ultra-1600-awd",
+            "mova-lidax-ultra-1000-awd",
+            "mova-lidax-ultra-2000-awd"
+          ]
+        },
+        {
+          "id": "mammotion-yuka",
+          "nom": "Mammotion YUKA",
+          "ids": [
+            "mammotion-yuka-2000",
+            "mammotion-yuka-1000",
+            "mammotion-yuka-3000"
+          ]
+        },
+        {
+          "id": "mammotion-luba-mini-2-awd",
+          "nom": "Mammotion LUBA Mini 2 AWD",
+          "ids": [
+            "mammotion-luba-mini-2-awd-1500",
+            "mammotion-luba-mini-2-awd-1000"
+          ]
+        },
+        {
+          "id": "stiga-serie-a",
+          "nom": "Stiga série A",
+          "ids": [
+            "stiga-a-25v",
+            "stiga-a-6v",
+            "stiga-a-8v",
+            "stiga-a-10v",
+            "stiga-a-15v",
+            "stiga-a-50v",
+            "stiga-a-100v",
+            "stiga-a-140v"
+          ]
+        }
       ]
     }
   ]
