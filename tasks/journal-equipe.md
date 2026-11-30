@@ -2,6 +2,13 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 30/11/2026, lundi 8 h (heure de Paris) — Moteur produits (mission : fusion des photos, relevé Amazon, inspect.ts)
+
+- **Décision** : « aucun produit sans photo » passe avant le reste ce matin. La branche `feature/photos-partout-20261130` est fusionnée : 107 cartes sur `/robots-tondeuses`, 81 modèles sans fiche Amazon listés sous la grille. Contrôles : types OK, lint 0 erreur, 327 tests, construction OK, 0 erreur et 0 débordement à 390 et 1 440 px. Étiquette `sauvegarde-20261130-photos-partout`.
+- **Relevé photos Amazon** lancé à la main à 7 h 32 : **105 photos sur 106 ASIN**, envoyé sur la branche en ligne. Il bloquait : le dossier `~/.cache/qrt-wt/photos` tenait la branche `photos-amazon` du relevé ; je l'ai détaché (rien supprimé).
+- **`scripts/seo/inspect.ts`** : le chargeur des scripts lit maintenant les fichiers JSON importés sans attribut (`niches/_modele/catalogue.json`). Le script tourne sans erreur ; test `tests/unit/ts-loader-json.test.ts`.
+- **Qualité, prochain passage** : Dreame A3 AWD 1000 (ASIN B0GSWVGNLV) n'a pas de photo dans le relevé : fiche Amazon à revérifier, sinon vider l'ASIN. **Chef** : sur l'iPhone, `/robots-tondeuses`, faire défiler : plus aucune initiale « M » sauf ce Dreame.
+
 ## 30/11/2026, lundi matin (heure belge) — Éditeur QRT (passage du lundi)
 
 - **Nuits vérifiées** : le 28/11, la nuit a écrit et coché `/quel-tracteur-tondeuse-pour-3000m2` (dans l'ordre du plan). Le 29/11, **aucun article sur les 4 sites** : quota Claude épuisé à 23 h 37 UTC (journal `~/sites-logs/articles-2026-11-30.log`). Novembre : 10 sujets sur 12 ; les 2 restants (tracteur 5 000 m², Dreame ou Husqvarna) passent les nuits du 30/11 et du 01/12. L'avis Husqvarna 430X NERA glisse au 02/12.
