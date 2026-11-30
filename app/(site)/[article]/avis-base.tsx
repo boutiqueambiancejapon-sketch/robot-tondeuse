@@ -11,6 +11,7 @@ import { ficheNote } from '@/lib/fiche-note'
 import { jsonLdProduit } from '@/lib/jsonld-produit'
 import { concurrentsParDefaut } from '@/lib/radar'
 import { produitGabarit } from '@/lib/server/photos-produits'
+import { hrefMarqueIndexable } from '@/lib/server/marques-base'
 import { niche } from '@/niche.config'
 
 export { estAvisBase, slugsAvisBase } from '@/lib/server/avis-base'
@@ -51,6 +52,7 @@ function donnees(r: RobotBase): DonneesAvis {
     forces,
     limites,
     mauvais: mauvaisChoix(r),
+    hrefMarque: hrefMarqueIndexable(r.marque),
     alternatives: rivaux.map((x) => {
       const ecart = x.prix_eur && r.prix_eur ? x.prix_eur - r.prix_eur : null
       const nf = new Intl.NumberFormat('fr-FR')
@@ -79,7 +81,8 @@ export function PageAvisBase({ slug }: { slug: string }) {
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Accueil', item: SITE_URL },
         { '@type': 'ListItem', position: 2, name: 'Marques', item: `${SITE_URL}/marques` },
-        { '@type': 'ListItem', position: 3, name: d.titre, item: url },
+        ...(d.hrefMarque ? [{ '@type': 'ListItem', position: 3, name: r.marque, item: `${SITE_URL}${d.hrefMarque}` }] : []),
+        { '@type': 'ListItem', position: d.hrefMarque ? 4 : 3, name: d.titre, item: url },
       ],
     },
     {
