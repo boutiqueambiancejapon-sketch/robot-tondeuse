@@ -123,7 +123,7 @@ const marque = (
 
 export const PROMO_BRANDS: PromoBrand[] = [
   marque('dreame', 'Dreame', {
-    texte: 'Dreame annonce son Black Friday du 16 au 30 novembre 2026, après des remises ouvertes le 30 octobre. Le 30 novembre, sa boutique indique l’A2 en rupture.',
+    texte: 'Le Black Friday de Dreame a pris fin le 30 novembre 2026. Ce jour-là, sa boutique indiquait l’A2 en rupture.',
     href: 'https://fr.dreametech.com/pages/black-friday',
     source: 'la page Black Friday de Dreame, lue le 30 novembre 2026',
   }, 'dreame', {
@@ -134,7 +134,7 @@ export const PROMO_BRANDS: PromoBrand[] = [
     ],
   }),
   marque('husqvarna', 'Husqvarna', {
-    texte: 'Le 28 novembre, Husqvarna publie le code BF2026, valable jusqu’au lundi 30 novembre : −30 % sur sa gamme à batterie Aspire, robot Aspire R6V compris, mais pas l’Aspire R4. Sa page Aspire annonce le R6V à 769,30 € avec ce code ; sa fiche le vend 1 099 € sans code. Nous n’avons pas essayé le code dans un panier. La même page annonce l’Automower Aspire R4 « avec kit » à 499 €, sans date de fin ni contenu du kit lisibles chez nous. Husqvarna range aussi huit robots (Aspire R6V, 305E NERA, 310E NERA, 320 NERA, 430V NERA, 435X AWD NERA, Aspire R4 et 305) dans sa page « Offres en cours », sans autre prix lisible chez nous. Il annonce enfin 5 % contre une inscription à sa lettre : nous n’avons pas vérifié si cette remise vaut pour un robot.',
+    texte: 'Le code BF2026 de Husqvarna a pris fin le 30 novembre 2026. Ce jour-là, sa page Aspire annonçait l’Automower Aspire R4 « avec kit » à 499 €, sans date de fin ni contenu du kit lisibles chez nous. Husqvarna rangeait aussi huit robots (Aspire R6V, 305E NERA, 310E NERA, 320 NERA, 430V NERA, 435X AWD NERA, Aspire R4 et 305) dans sa page « Offres en cours », sans autre prix lisible chez nous. Il annonce enfin 5 % contre une inscription à sa lettre : nous n’avons pas vérifié si cette remise vaut pour un robot.',
     href: 'https://www.husqvarna.com/fr/offres-en-cours/',
     source: 'la page « Offres en cours » et la page Aspire de Husqvarna, lues le 30 novembre 2026, et la fiche de l’Aspire R6V, lue le 28 novembre 2026',
   }, 'husqvarna', {
@@ -148,7 +148,7 @@ export const PROMO_BRANDS: PromoBrand[] = [
   }),
   marque('worx', 'Worx', undefined, 'worx', { checkedAt: '2026-11-28' }),
   marque('gardena', 'Gardena', {
-    texte: 'Gardena annonce une « Cyber Week » du 23 au 30 novembre 2026 dans sa boutique. Le 24 novembre, elle affichait le Sileno sense 400 m² à 899,99 €, le Sileno sense 600 m² à 989,99 € et le Sileno life 1 500 m² à 649,99 €. Du 25 au 30 novembre, nous n’avons pu relire que le prix du sense 400, toujours à 899,99 € ; depuis le 29 novembre, la boutique l’indique en rupture et la page « Cyber Week » ne répond plus. Nous n’avons pas contrôlé leur plus bas prix des 30 derniers jours.',
+    texte: 'La « Cyber Week » de Gardena a pris fin le 30 novembre 2026. Ce jour-là, sa boutique indiquait le Sileno sense 400 m² en rupture.',
     href: 'https://www.gardena.com/fr/c/promo-jeux-concours/cyber-week',
     source: 'la page « Cyber Week » de Gardena, lue le 24 novembre 2026, et la fiche du sense 400, relue le 30 novembre 2026',
   }, 'gardena', {
@@ -157,7 +157,7 @@ export const PROMO_BRANDS: PromoBrand[] = [
     ],
   }),
   marque('segway-navimow', 'Segway Navimow', {
-    texte: 'Navimow annonce ses offres Black Friday du 10 au 30 novembre 2026, avec un « prix garanti pendant 30 jours » écrit sur sa page. Nous n’avons pas pu y lire le stock des i208, i215 et i220 LiDAR le 28 novembre.',
+    texte: 'Les offres Black Friday de Navimow ont pris fin le 30 novembre 2026. Sa page annonçait un « prix garanti pendant 30 jours ».',
     href: 'https://fr.navimow.com/pages/black-friday',
     source: 'la page Black Friday de Navimow, lue le 30 novembre 2026',
   }, 'segway', {
@@ -167,7 +167,7 @@ export const PROMO_BRANDS: PromoBrand[] = [
     ],
   }),
   marque('mammotion', 'Mammotion', {
-    texte: 'Mammotion annonce ses offres Black Friday du 10 au 30 novembre 2026.',
+    texte: 'Les offres Black Friday de Mammotion ont pris fin le 30 novembre 2026.',
     href: 'https://fr.mammotion.com/',
     source: 'la boutique Mammotion, lue le 30 novembre 2026',
   }, 'mammotion', {
@@ -178,7 +178,7 @@ export const PROMO_BRANDS: PromoBrand[] = [
     ],
   }),
   marque('stiga', 'Stiga', {
-    texte: 'Stiga annonce son Black Friday du 23 au 30 novembre 2026. Le 30 novembre, sa boutique affiche l’A 6v à 899 €, l’A 8v à 1 079 €, l’A 10v à 1 249 €, l’A 15v à 1 499 € et l’A 140v à 5 999 € ; nous n’avons pas contrôlé leur plus bas prix des 30 derniers jours. Stiga promet aussi 10 % sur un premier achat contre une inscription à sa lettre, sans que nous ayons vérifié si cela vaut pour un robot.',
+    texte: 'Le Black Friday de Stiga a pris fin le 30 novembre 2026. Stiga promet 10 % sur un premier achat contre une inscription à sa lettre, sans que nous ayons vérifié si cela vaut pour un robot.',
     href: 'https://www.stiga.com/fr/black-friday',
     source: 'la page Black Friday de Stiga, lue le 30 novembre 2026',
   }),
@@ -188,7 +188,7 @@ export const PROMO_BRANDS: PromoBrand[] = [
     source: 'la page « Semaines Black Friday » de Bosch, lue le 30 novembre 2026',
   }),
   marque('ecovacs', 'Ecovacs', {
-    texte: 'Ecovacs annonce son Black Friday du 9 au 30 novembre 2026. Pour le Goat A1600 LiDAR Pro, sa boutique indique elle-même 999 € comme prix le plus bas des 30 derniers jours. Indiqué en rupture le 29 novembre, il est de nouveau en vente le 30.',
+    texte: 'Le Black Friday d’Ecovacs a pris fin le 30 novembre 2026. Ce jour-là, pour le Goat A1600 LiDAR Pro, sa boutique indiquait elle-même 999 € comme prix le plus bas des 30 derniers jours.',
     href: 'https://www.ecovacs.com/fr/shop/goat-robotic-lawn-mower',
     source: 'la boutique Ecovacs, lue le 30 novembre 2026',
   }, 'ecovacs', {
@@ -197,7 +197,7 @@ export const PROMO_BRANDS: PromoBrand[] = [
     ],
   }),
   marque('mova', 'Mova', {
-    texte: 'Mova annonce ses offres Black Friday du 10 au 30 novembre 2026, après un accès anticipé du 27 octobre au 9 novembre.',
+    texte: 'Les offres Black Friday de Mova ont pris fin le 30 novembre 2026.',
     href: 'https://fr.mova.tech/pages/offre-black-friday',
     source: 'la page Black Friday de Mova, lue le 30 novembre 2026',
   }, 'mova', {
