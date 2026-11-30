@@ -39,6 +39,8 @@ type Props = {
   jardin?: ReactNode
   /** Carte du marché des produits filtrés, repliée sous les filtres pour que la grille vienne d'abord (QRT : CarteMarcheCollection). */
   marche?: ReactNode
+  /** Sous la grille : modèles sans carte (QRT : robots sans photo ni fiche Amazon). */
+  autres?: ReactNode
   /** « robot », « produit » : compteur et tiroir. */
   mot?: string
 }
@@ -76,6 +78,7 @@ export function PageCollection(p: Props) {
             <CarteRobot key={c.id} c={c} axes={p.axes} total={p.total} cache={!garde(c.cles, p.filtres.choix)} />
           ))}
         </ul>
+        {p.autres}
 
         {p.arbre.length ? (
           <section className="g-sec" aria-labelledby="cr-aide">

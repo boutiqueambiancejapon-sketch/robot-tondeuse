@@ -77,9 +77,9 @@ describe('filtres de /robots-tondeuses', () => {
 describe('données de la page', () => {
   const cartes = cartesRobots()
 
-  it('tous les robots de la base sauf les modèles arrêtés', () => {
-    expect(cartes.length).toBe(BASE.filter((r) => !r.arrete).length)
-    expect(cartes.length).toBeGreaterThan(150)
+  it('les robots de la base qui ont une photo, sauf les modèles arrêtés (consigne du 30/11/2026)', () => {
+    expect(cartes.length).toBeLessThanOrEqual(BASE.filter((r) => !r.arrete).length)
+    expect(cartes.length).toBeGreaterThan(100)
   })
 
   it('les pages publiées existent, sans renvoi ni noindex', () => {

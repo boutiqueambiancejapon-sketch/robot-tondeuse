@@ -12,7 +12,7 @@ import { affiliateHref } from '@/lib/utils/affiliate'
 import { BASE, hrefsRobots } from '@/lib/server/avis-base'
 import { marquesIndexables } from '@/lib/server/marques-base'
 import { slugMarque } from '@/lib/marques-base'
-import { produitGabarit } from '@/lib/server/photos-produits'
+import { aUneSourcePhoto, produitGabarit } from '@/lib/server/photos-produits'
 import { AXES_QRT, type AxeRadar, type SerieGenerique } from '@/lib/modele/radar'
 import { nomRobot } from '@/lib/radar'
 import { pointsRobots, sourcePrix } from '@/lib/carte-marche-robots'
@@ -46,10 +46,28 @@ export function prixDe(r: RobotBase): PrixCarte | null {
 
 let enCache: CarteRobot[] | null = null
 
-/** Calculées une fois par processus : la base et les articles ne changent qu'à la construction du site. */
-export function cartesRobots(): CarteRobot[] {
+/** Toutes les cartes, photo ou non (détails de la fenêtre, carte du marché). Calculées une fois par processus. */
+export function toutesCartesRobots(): CarteRobot[] {
   if (!enCache) enCache = calculerCartes()
   return enCache
+}
+
+/** Robots montrés en carte : seulement ceux qui ont une photo (hébergée ou Amazon). Propriétaire, 30/11/2026. */
+export const enCarte = (r: RobotBase) => aUneSourcePhoto(r)
+
+/** Cartes de la grille, du menu et des comptes de la page : les robots sans photo n'y sont pas. */
+export function cartesRobots(): CarteRobot[] {
+  const ids = new Set(robotsCollection().filter(enCarte).map((r) => r.id))
+  return toutesCartesRobots().filter((c) => ids.has(c.id))
+}
+
+/** Robots sans photo ni fiche Amazon : courte liste « autres modèles » en bas de la collection, vers leur fiche. */
+export function autresModeles(): { id: string; nom: string; marque: string; href?: string }[] {
+  const avis = hrefsRobots(robotsCollection().map((r) => r.id))
+  return robotsCollection()
+    .filter((r) => !enCarte(r))
+    .map((r) => ({ id: r.id, nom: nomRobot(r), marque: r.marque, href: avis.get(r.id) }))
+    .sort((a, b) => a.nom.localeCompare(b.nom, 'fr'))
 }
 
 function calculerCartes(): CarteRobot[] {
@@ -76,7 +94,8 @@ function calculerCartes(): CarteRobot[] {
   })
 }
 
-export const groupes = (): GroupeFiltre[] => groupesRobots(robotsCollection())
+/** Filtres de la grille : calculés sur les robots en carte, pour qu'aucune case ne mène à une grille vide. */
+export const groupes = (): GroupeFiltre[] => groupesRobots(robotsCollection().filter(enCarte))
 export const AXES: AxeRadar[] = AXES_QRT
 
 /**
@@ -99,14 +118,14 @@ export const PAGES_ARTICLES: Record<string, string> = {
 export function pagesPubliees(): Record<string, string> {
   const t = { ...PAGES_ARTICLES }
   const indexees = new Set(marquesIndexables().map((m) => m.slug))
-  for (const m of new Set(robotsCollection().map((r) => r.marque))) if (indexees.has(slugMarque(m))) t[`marque:${kebab(m)}`] = `/${slugMarque(m)}`
+  for (const m of new Set(robotsCollection().filter(enCarte).map((r) => r.marque))) if (indexees.has(slugMarque(m))) t[`marque:${kebab(m)}`] = `/${slugMarque(m)}`
   return t
 }
 
 /** Points de la carte du marché : tous les robots de la page qui ont un prix public et une note, avec leurs clés de filtre. */
 export function pointsCollection(): { points: PointCollection[]; source: string } {
   const cartes = new Map(cartesRobots().map((c) => [c.id, c]))
-  const robots = robotsCollection()
+  const robots = robotsCollection().filter(enCarte)
   const points = pointsRobots(robots, robots, { href: (id) => cartes.get(id)?.href }).map((p) => ({ ...p, cles: cartes.get(p.id)?.cles ?? [] }))
   return { points, source: sourcePrix(robots) }
 }
