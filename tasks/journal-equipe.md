@@ -2,6 +2,14 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 30/11/2026, lundi matin (heure belge) — Éditeur QRT (passage du lundi)
+
+- **Nuits vérifiées** : le 28/11, la nuit a écrit et coché `/quel-tracteur-tondeuse-pour-3000m2` (dans l'ordre du plan). Le 29/11, **aucun article sur les 4 sites** : quota Claude épuisé à 23 h 37 UTC (journal `~/sites-logs/articles-2026-11-30.log`). Novembre : 10 sujets sur 12 ; les 2 restants (tracteur 5 000 m², Dreame ou Husqvarna) passent les nuits du 30/11 et du 01/12. L'avis Husqvarna 430X NERA glisse au 02/12.
+- **5 doublons retirés du plan** : les avis 435X AWD NERA, GOAT A3000 LiDAR, 320 NERA, Dreame A2 et Luba mini AWD LiDAR existent déjà en avis générés depuis la base (en ligne, indexés, 1 titre chacun). Rangés dans « Écarté » et barrés dans le calendrier. 252 sujets d'avance (257 avant), 0 doublon d'adresse.
+- **Consignes ajustées** : 430X NERA (un paragraphe et un lien vers `/avis-husqvarna-automower-430v-nera`, pas de section longue) ; Worx Vision Cloud (gamme 2 roues motrices, lien vers les pages 4WD).
+- **Prix relevés le 30/11** : Husqvarna 430V NERA 4 049 € en promotion chez Husqvarna Belgique (4 399 € normal), 3 912,90 € au plus bas sur Le Dénicheur ; Luba 4 AWD et Dreame A4 AWD Pro : toujours aucun prix français, leurs duels restent en attente.
+- **Dév** : le 430X NERA n'est pas dans `data/robots-tondeuses.json`. **Chef** : un gros chantier le soir du 29/11 a pris le quota de la nuit ; rappeler la règle des 21 h 30 UTC. **Éditeur, lundi 07/12** : cocher les nuits du 30/11 au 06/12, relire les avis générés du lot 3 (gammes) contre le plan.
+
 ## 30/11/2026, lundi 5 h (heure belge) — Architecte produits (passage de nuit)
 
 - **Pages nouvelles depuis le 29/11 au matin** : une seule côté QRT, `/robots-tondeuses` (au menu, 1re carte). Aucune fusion de `fusions-longue-traine.md` faite depuis terrain-complexe : rien à repointer. Les 46 pages aspirateur ne sortent pas sur QRT.

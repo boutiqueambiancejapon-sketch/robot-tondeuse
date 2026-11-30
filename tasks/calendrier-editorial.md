@@ -41,7 +41,7 @@ Rédigé le 15/11/2026 par le responsable éditorial, tenu chaque lundi par Édi
 
 Pourquoi maintenant : Décision du 18/11/2026 : les produits chers d'abord. La rédaction de nuit prend ces 12 sujets dès ce soir, avant les sections anciennes (gazon, dépannage). Toutes les adresses sont à la racine du site : rien à attendre du code. Les avis et les duels de robots à plus de 2 000 € sortent quatre mois avant le pic de mars ; la rubrique « Tracteurs et tondeuses autoportées » commence par sa page mère et son classement.
 
-**Avancement au 28/11/2026** : 9 sujets écrits sur 12 (n° 1 à 9, du 20 au 27/11, tous dans l'ordre). Il reste 3 sujets pour 3 nuits (28 au 30/11). Avancement au 23/11 : 4 sur 12.
+**Avancement au 30/11/2026** : 10 sujets écrits sur 12, plus le guide piscine écrit en journée par Contenu. La nuit du 28/11 a écrit le tracteur pour 3 000 m² ; la nuit du 29/11 n'a rien écrit (quota Claude épuisé à 23 h 37 UTC sur les 4 sites). Il reste 2 sujets de novembre (tracteur 5 000 m², Dreame ou Husqvarna) : ils passent les nuits du 30/11 et du 01/12, avant décembre. **Avancement au 28/11/2026** : 9 sujets écrits sur 12 (n° 1 à 9, du 20 au 27/11, tous dans l'ordre). Il reste 3 sujets pour 3 nuits (28 au 30/11). Avancement au 23/11 : 4 sur 12.
 
 | # | Sujet | Requête visée | Type de page | Rubrique | Adresse |
 |---|---|---|---|---|---|
@@ -76,20 +76,20 @@ Pourquoi maintenant : La rubrique Robots de piscine est avancée d'un mois : cla
 | 8 | Robot tondeuse offert à Noël : l'installer en hiver ou attendre le printemps ? | installer robot tondeuse en hiver | guide | Robots tondeuses | `/installer-robot-tondeuse-en-hiver` |
 | 9 | Soldes d'hiver : faut-il acheter son robot tondeuse en janvier ? | robot tondeuse soldes | promo (page permanente) | Promos | `/soldes-robot-tondeuse` |
 | 10 | Meilleur robot de piscine haut de gamme 2027 : que paie-t-on au-dessus de 1 000 € ? | meilleur robot piscine haut de gamme | classement | Robots de piscine | `/robot-piscine/meilleur-robot-piscine-haut-de-gamme` |
-| 11 | Avis Husqvarna Automower 435X AWD NERA : le robot des fortes pentes vaut-il son prix ? | avis husqvarna automower 435x awd nera | avis d'un robot | Robots tondeuses | `/avis-husqvarna-automower-435x-awd-nera` |
+| 11 | ~~Avis Husqvarna Automower 435X AWD NERA : le robot des fortes pentes vaut-il son prix ?~~ (retiré le 30/11/2026 : avis généré depuis la base déjà en ligne) | avis husqvarna automower 435x awd nera | avis d'un robot | Robots tondeuses | `/avis-husqvarna-automower-435x-awd-nera` |
 | 12 | Meilleur tracteur tondeuse à moins de 3 000 € en 2027 | tracteur tondeuse 3000 € | classement | Tracteurs et autoportées | `/meilleur-tracteur-tondeuse-moins-3000-euros` |
 | 13 | Dolphin ou Zodiac : quel robot de piscine choisir ? | dolphin ou zodiac | duel de marques | Robots de piscine | `/robot-piscine/dolphin-vs-zodiac` |
 | 14 | Mammotion Luba 3 AWD ou Luba 2 AWD : faut-il payer le nouveau modèle ? | luba 3 awd vs luba 2 awd | duel | Robots tondeuses | `/mammotion-luba-3-awd-vs-luba-2-awd-comparatif` |
 | 15 | Quel tracteur tondeuse pour 1 hectare ? | quel tracteur tondeuse pour 1 hectare | guide par surface | Tracteurs et autoportées | `/quel-tracteur-tondeuse-pour-1-hectare` |
 | 16 | Aiper ou Wybot : lequel choisir ? | aiper ou wybot | duel de marques | Robots de piscine | `/robot-piscine/aiper-vs-wybot` |
-| 17 | Avis Ecovacs GOAT A3000 LiDAR : pour quel jardin ? | avis ecovacs goat a3000 lidar | avis d'un robot | Robots tondeuses | `/avis-ecovacs-goat-a3000-lidar` |
+| 17 | ~~Avis Ecovacs GOAT A3000 LiDAR : pour quel jardin ?~~ (retiré le 30/11/2026 : avis généré depuis la base déjà en ligne) | avis ecovacs goat a3000 lidar | avis d'un robot | Robots tondeuses | `/avis-ecovacs-goat-a3000-lidar` |
 | 18 | Tondeuse autoportée ou tracteur tondeuse : quelles différences, lequel choisir ? | autoportée ou tracteur tondeuse | duel | Tracteurs et autoportées | `/tondeuse-autoportee-ou-tracteur-tondeuse` |
 | 19 | Meilleur robot de piscine à moins de 1 000 € en 2027 | meilleur robot piscine moins de 1000 euros | classement | Robots de piscine | `/robot-piscine/meilleur-robot-piscine-moins-1000-euros` |
 | 20 | Meilleur robot tondeuse pour forte pente : le classement par pente annoncée | meilleur robot tondeuse forte pente | classement | Robots tondeuses | `/meilleur-robot-tondeuse-forte-pente` |
 | 21 | Meilleure tondeuse autoportée 2027 : riders et mini-riders | meilleure tondeuse autoportée | classement | Tracteurs et autoportées | `/meilleure-tondeuse-autoportee` |
 | 22 | Quelle est la meilleure marque de robot de piscine ? | meilleure marque robot piscine | guide (page mère des avis de marque) | Robots de piscine | `/robot-piscine/meilleure-marque-robot-piscine` |
 | 23 | Quel Mammotion Luba 3 AWD choisir : 1500, 3000, 5000 ou 10000 ? | luba 3 awd 1500 ou 3000 | guide de gamme | Robots tondeuses | `/quel-mammotion-luba-3-awd-choisir` |
-| 24 | Avis Dreame A2 : que vaut-il à son prix actuel ? | avis dreame a2 | avis d'un robot | Robots tondeuses | `/avis-dreame-a2` |
+| 24 | ~~Avis Dreame A2 : que vaut-il à son prix actuel ?~~ (retiré le 30/11/2026 : avis généré depuis la base déjà en ligne) | avis dreame a2 | avis d'un robot | Robots tondeuses | `/avis-dreame-a2` |
 | 25 | Avis Stiga : que valent les robots tondeuses de la marque ? | avis stiga robot tondeuse | avis de marque | Robots tondeuses | `/avis-robot-tondeuse-stiga` |
 | 26 | Accessoires de robot tondeuse : lesquels valent vraiment le coup | accessoires robot tondeuse | guide (page mère du silo) | Autour du robot | `/accessoires-robot-tondeuse` |
 | 27 | Meilleur garage pour robot tondeuse 2027 : universel ou de marque | garage robot tondeuse | classement | Autour du robot | `/meilleur-garage-robot-tondeuse` |
@@ -123,7 +123,7 @@ Pourquoi maintenant : Les acheteurs comparent les marques avant mars. On finit l
 | 19 | Prix d'un tracteur tondeuse : combien prévoir en 2027, achat et entretien | tracteur tondeuse prix neuf | guide | Tracteurs et autoportées | `/prix-tracteur-tondeuse` |
 | 20 | Avis Dolphin (Maytronics) : quelle gamme choisir ? | robot piscine dolphin | avis de marque | Robots de piscine | `/robot-piscine/avis-dolphin-maytronics` |
 | 21 | Robot tondeuse sans fil et sans antenne RTK : les meilleurs modèles | robot tondeuse sans antenne rtk | classement | Robots tondeuses | `/meilleur-robot-tondeuse-sans-antenne-rtk` |
-| 22 | Avis Mammotion Luba mini AWD LiDAR : le petit 4 roues motrices à plus de 2 000 € | avis luba mini awd lidar | avis d'un robot | Robots tondeuses | `/avis-mammotion-luba-mini-awd-lidar` |
+| 22 | ~~Avis Mammotion Luba mini AWD LiDAR : le petit 4 roues motrices à plus de 2 000 €~~ (retiré le 30/11/2026 : avis généré depuis la base déjà en ligne) | avis luba mini awd lidar | avis d'un robot | Robots tondeuses | `/avis-mammotion-luba-mini-awd-lidar` |
 | 23 | Robot de piscine électrique, hydraulique ou à pression : les différences | robot piscine electrique ou hydraulique | guide | Robots de piscine | `/robot-piscine/robot-piscine-electrique-ou-hydraulique` |
 | 24 | Quel est le robot tondeuse le plus fiable ? Ce que disent les enquêtes et les garanties | robot tondeuse le plus fiable | guide | Robots tondeuses | `/robot-tondeuse-le-plus-fiable` |
 | 25 | Quel robot tondeuse pour 6 000 à 8 000 m² ? | robot tondeuse 6000 m2 | guide par surface | Robots tondeuses | `/quel-robot-tondeuse-pour-6000m2-8000m2` |
@@ -179,7 +179,7 @@ Pourquoi maintenant : Mars et avril sont les deux gros mois d'achat du robot ton
 
 | # | Sujet | Requête visée | Type de page | Rubrique | Adresse |
 |---|---|---|---|---|---|
-| 1 | Avis Husqvarna Automower 320 NERA : le NERA le moins cher suffit-il ? | avis husqvarna 320 nera | avis d'un robot | Robots tondeuses | `/avis-husqvarna-automower-320-nera` |
+| 1 | ~~Avis Husqvarna Automower 320 NERA : le NERA le moins cher suffit-il ?~~ (retiré le 30/11/2026 : avis généré depuis la base déjà en ligne) | avis husqvarna 320 nera | avis d'un robot | Robots tondeuses | `/avis-husqvarna-automower-320-nera` |
 | 2 | Avis Dolphin Liberty : 200, 300, 400 ou 600, que valent les Dolphin sans fil ? | avis dolphin liberty | avis d'un produit | Robots de piscine | `/robot-piscine/avis-dolphin-liberty` |
 | 3 | Tondeuse à rayon de braquage zéro (zero turn) : pour quel terrain ? | tondeuse zero turn | guide | Tracteurs et autoportées | `/tondeuse-zero-turn-rayon-de-braquage-zero` |
 | 4 | Avis Yarbo : le robot tondeuse modulaire est-il vendu en France, et à quel prix ? | avis yarbo | avis d'un robot | Robots tondeuses | `/avis-robot-tondeuse-yarbo` |
