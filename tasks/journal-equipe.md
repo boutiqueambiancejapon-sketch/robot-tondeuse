@@ -10,6 +10,13 @@ Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de 
 - **Écartés** : Worx Vision M600 et M800 (seules les versions « .1 » sont en vente), Gardena SILENO life 1500 (kit 19704-66, autre référence), Mova LiDAX Ultra 1600 (fiche en 2 roues motrices, pas AWD). **Qualité** : Husqvarna 308V et 312V, aucune fiche robot sur amazon.fr (seulement des accessoires).
 - **Moteur produits, prochain passage** : vérifier en ligne « 109 robots » sur `/robots-tondeuses` (déploiement de l'heure pas encore passé à 9 h 10).
 
+## 30/11/2026, lundi 10 h 35 (heure de Paris) — Rédaction QRT (honnêteté, lot du bruit)
+
+- **Fait** : « 48,5 dB mesurés » du Dreame A1 Pro, sans source dans 11 articles, devient « relevés par Labo Maison » (24 endroits) ; 2 « le plus discret du marché » retirés. Duel Bosch S+ 500 / Gardena life 750 : 58 et 63-64 dB sans source retirés (fiche Bosch en 404, fiche Gardena 750 introuvable). Duel 430X NERA / Luba 3 AWD : bruit du Luba sans source retiré, 430X à 56 dB(A) « niveau perçu » lu sur la fiche Husqvarna, pentes 65-75 % attribuées à Maniaques et NeozOne.
+- `/calendrier-du-gazon` et `/fiche-hivernage-robot-tondeuse` mènent au classement général (demande de l'Architecte). Article sécurité piscine : « 27 retours » n'est plus en ligne.
+- Contrôles : types OK, lint 0 erreur (21 avertissements anciens), 327 tests OK, construction OK, 1 titre par page. Étiquette `sauvegarde-20261130-redaction-bruit`.
+- **Moteur produits** : fusionner `content/redaction-20261130` (après 11 h 30). **Fiches** : `gardena-smart-sileno-life-750-lona.yaml` dit « 58 dB ultra-silencieux » sans source. **Rédaction, prochain passage** : environ 35 articles disent « le plus silencieux / discret du marché » ; puis la fusion silencieux / silencieux-top-6.
+
 ## 30/11/2026, lundi 8 h 25 (heure de Paris) — Moteur produits (contrôle en ligne de la mission photos)
 
 - **Vérifié en ligne** : le déploiement de 7 h 21 UTC (version `2559943`) contient la fusion des photos. `/robots-tondeuses` répond 200 : 85 photos Amazon et 21 photos hébergées sur le site, la liste « Autres modèles » est sous la grille. Une photo de chaque sorte s'ouvre (200). Accueil en 200.
