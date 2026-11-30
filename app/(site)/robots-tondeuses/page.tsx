@@ -7,7 +7,8 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { PageCollection } from '@/components/v2/collection/PageCollection'
 import { comparer, filtresActifs, lireFiltres, pagePubliee } from '@/lib/collection-robots'
-import { AXES, cartesRobots, groupes, pagesPubliees } from '@/lib/server/collection-robots'
+import { AXES, autresModeles, cartesRobots, groupes, pagesPubliees } from '@/lib/server/collection-robots'
+import { AutresModeles } from '@/components/v2/collection/AutresModeles'
 import { arbreChoix, questionsCollection } from '@/lib/server/collection-robots-texte'
 import { CATALOGUE } from '@/lib/radar-fiche'
 import { JardinCollection } from '@/components/v2/jardin/JardinCollection'
@@ -93,6 +94,7 @@ export default async function PageRobotsTondeuses({ searchParams }: Props) {
         antiConseil="À éviter : choisir sur la seule surface annoncée. C’est un maximum en conditions favorables ; sur un jardin découpé en plusieurs zones ou en pente, le robot en couvre moins, gardez de la marge."
         faq={faq}
         jardin={<JardinCollection cible="cr-grille" />}
+        autres={<AutresModeles modeles={autresModeles()} />}
         marche={<CarteMarcheCollection {...pointsCollection()} depart={f.choix} />}
       />
     </main>

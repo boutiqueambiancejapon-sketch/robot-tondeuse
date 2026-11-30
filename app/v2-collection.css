@@ -94,6 +94,10 @@ html.cr-bloque { overflow: hidden; scrollbar-gutter: stable; }
     .cr-dd > summary::after { transition: transform 0.15s var(--ease); }
   }
 
+  .cr-autres { margin: 20px 0 8px; padding: 12px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .cr-autres summary { cursor: pointer; font-weight: 600; color: var(--ink); }
+  .cr-autres ul { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 6px; }
+  .cr-autres a { color: var(--ink); text-decoration-color: var(--copper); }
   .cr-arbre { margin: 0 0 12px; padding-left: 18px; display: grid; gap: 10px; }
   .cr-arbre a { color: var(--ink); text-decoration-color: var(--copper); }
 

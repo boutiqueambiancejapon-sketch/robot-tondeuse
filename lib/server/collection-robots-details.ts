@@ -11,7 +11,7 @@ import { dateFr } from '@/lib/fiche-note'
 import { concurrentsParDefaut } from '@/lib/radar'
 import { CATALOGUE } from '@/lib/radar-fiche'
 import type { DetailCollection, DonneesDetails, Specification } from '@/lib/collection-page'
-import { AXES, cartesRobots, robotsCollection } from './collection-robots'
+import { AXES, cartesRobots, enCarte, robotsCollection } from './collection-robots'
 
 export type DetailRobot = DetailCollection
 export type DonneesCollectionRobots = DonneesDetails
@@ -61,7 +61,7 @@ export function pasPourQuiDe(r: RobotBase): string[] {
 }
 
 export function donneesCollectionRobots(): DonneesCollectionRobots {
-  const robots = robotsCollection()
+  const robots = robotsCollection().filter(enCarte)
   const cartes = new Map(cartesRobots().map((c) => [c.id, c]))
   const detail = (r: RobotBase): DetailRobot => {
     const c = cartes.get(r.id)!
