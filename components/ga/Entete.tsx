@@ -13,7 +13,7 @@ export function EnteteA({ a, f }: { a: SiteA; f: FichesSite }) {
       <div className="wrap">
         <Link className="logo" href="/">
           <Image src={m.src} alt="" width={m.largeur} height={m.hauteur} priority />
-          {a.logo[0]} <i>{a.logo[1]}</i>
+          <span className="logo-t">{a.logo[0]} <i>{a.logo[1]}</i></span>
         </Link>
         <nav className="nav" aria-label="Principal">
           {a.nav.map((l) => (

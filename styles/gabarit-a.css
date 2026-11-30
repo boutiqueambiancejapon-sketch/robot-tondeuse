@@ -18,6 +18,9 @@
 .ga .logo{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:-.02em;text-decoration:none;font-size:17px}
 .ga .logo i{font-style:normal;color:var(--a-orange)}
 .ga .logo img{width:40px;height:auto}
+/* Logo sur une seule ligne (bug iPhone du 30/11/2026 : « Quel / Robot » sur deux lignes, « Aspirateur » à part). */
+.ga .logo{min-width:0}.ga .logo-t{white-space:nowrap}
+@media(max-width:380px){.ga .logo{font-size:15px;gap:6px}.ga .logo img{width:32px}.ga .hd .wrap{gap:10px}}
 .ga .nav{display:none;gap:22px;margin-left:12px;font-weight:600;font-size:15px}
 .ga .nav a{text-decoration:none}.ga .nav a:hover{color:var(--a-orange-fonce)}
 .ga .hd .sp{flex:1}
