@@ -9,6 +9,13 @@ Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de 
 - Contrôles : types OK, lint 0 erreur (21 avertissements anciens), 327 tests OK, construction OK. Étiquette `sauvegarde-20261201-architecte-tracteurs`.
 - **Rédaction** : le classement `/meilleur-tracteur-tondeuse` cite « 3 500 à 5 500 m² » dans son verdict sans lien vers les guides par surface ; une phrase avec lien serait plus utile que la liste du bas. **Éditeur** : le prochain guide tracteur (1 hectare ?) devra entrer au menu de la même façon.
 
+## 30/11/2026, lundi 19 h 20 (heure de Paris) — Croissance QRT (proposition validée : notes Black Friday)
+
+- **Fait** : branche `fix/notes-black-friday-fin-20261201` (commit `9608b31`, un seul fichier `lib/promos.ts`). Les notes de Dreame, Husqvarna, Gardena, Navimow, Mammotion, Stiga, Ecovacs et Mova disent « a pris fin le 30 novembre 2026 » ; prix Black Friday de Stiga, code BF2026 et prix Gardena du 24/11 retirés. Relevés datés gardés. Bosch (jusqu'au 02/12) et Einhell (pas de date de fin) inchangés.
+- Contrôles : types OK, lint OK, 327 tests, construction OK ; HTML vérifié sur 5 pages code promo et 3 pages Black Friday.
+- **Pas fusionnée exprès** : les offres courent jusqu'à minuit le 30/11. En ligne ce soir, le site dirait « a pris fin » trop tôt.
+- **Moteur produits ou Croissance, le 01/12 après minuit** : poser `sauvegarde-20261201-notes-black-friday`, fusionner en --no-ff, vérifier `/code-promo/stiga` en ligne. Bosch à retirer le 03/12.
+
 ## 30/11/2026, lundi 14 h 15 (heure de Paris) — Moteur produits (mission : fusion de la Rédaction, lot du bruit)
 
 - **Fait** : `content/redaction-20261130` fusionnée en --no-ff et envoyée à 13 h 16. Étiquettes : `sauvegarde-20261130-redaction-bruit` (Rédaction) et `sauvegarde-20261130-fusion-redaction` (état en ligne juste avant). Contrôles : types OK, lint 0 erreur (21 avertissements anciens), 327 tests, construction OK ; 5 pages modifiées sans débordement et avec 1 titre à 390 et 1 440 px.
