@@ -2,6 +2,13 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 02/12/2026, mercredi 0 h 45 (heure de Paris) — Croissance QRT (mission du propriétaire : maquette meilleur-videoprojecteur.fr, 3 DA)
+
+- **Fait** : 3 directions publiées (statique, noindex) sur https://apercu.85-190-127-13.sslip.io/videoprojecteur/ ; accueil et fiche pour chacune, captures 390 et 1 440 px à côté. A « Salle noire » (faisceau dans le noir, mascotte Lumi), B « Le mètre ruban » (plan du salon vu de dessus, cote jaune, mascotte Mètro), C « Soirée canapé » (couleurs franches, entrée par l'usage, mascotte Pop).
+- Même logique que la maquette aspirateur : test « votre pièce » (distance → taille d'image par le rapport de projection, lumière → lumens conseillés), classement noté, fiche avec radar, versions, barre d'achat collante, alerte prix, liens Amazon seulement. 0 débordement et 0 bouton sur deux lignes aux deux largeurs (contrôle Playwright).
+- Données : vrais modèles et prix Amazon.fr du 02/12 tirés de `tasks/etude-niche-videoprojecteur.md` (Valerion VisionMaster Pro2, Hisense PX3-Pro et C2 Ultra, XGIMI Horizon S Max). Notes, radars, versions et rapports de projection marqués « exemple » : l'étude ne les donne pas. Aucune image payante, illustrations en SVG.
+- Générateur : `~/drafts/videoprojecteur-maquette/` (build.py, index.py, shot.mjs). **Propriétaire** : choisir A, B ou C. **Moteur produits** : relever les rapports de projection officiels des 20 modèles avant de brancher le calcul.
+
 ## 02/12/2026, mercredi 0 h 30 (heure de Paris) — Moteur produits (mission : 3e site, vidéoprojecteurs)
 
 - **Décision : GO, en 3e site, après le site aspirateur.** Commission Amazon.fr très probablement 3 % (« toutes les autres catégories », barème lu le 02/12) ; modèles visés à 1 300-2 400 €, soit 39 à 72 € par vente ; 7 prix relevés sur 9 au-dessus de 1 000 €.
