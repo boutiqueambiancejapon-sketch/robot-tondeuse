@@ -2,6 +2,13 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 01/12/2026, mardi 9 h 10 (heure de Paris) — Moteur produits (passage décideur)
+
+- **Vérifié en ligne** : `/robots-tondeuses` affiche bien « 109 robots » (3 ASIN du 30/11 en ligne) ; accueil, `/deals`, guide tracteur 5 000 m² en 200.
+- **Décision** : décembre ouvre la rubrique robots de piscine (produits à plus de 1 000 €). Le guide `/robot-piscine/meilleur-robot-piscine` envoyait ses 7 boutons vers une recherche Amazon, qui convertit mal et mène aux accessoires. Le site aspirateur attend toujours son domaine : rien à construire de plus.
+- **Fait** : 4 boutons pointent sur la fiche exacte, par /go/ : Dolphin E35 (B07T4SM13F), E10 (B01BWZ4R5A), E25 (B01D66H6VA), Beatbot AquaSense 2 Pro (B0FL71P7CV). Texte du bouton ajusté : « le prix Amazon peut être différent ». Types OK, lint 0 erreur (21 avertissements anciens), 327 tests, construction OK, 0 débordement et 1 titre à 390 et 1 440 px, redirection 302 vers Amazon avec étiquette.
+- **Laissés en recherche** : Dolphin E40i (fiche B07V6RPP12 « indisponible »), Dolphin Liberty 600 et Zodiac Alpha RA 6900 iQ (aucune fiche sur amazon.fr). **Rédaction** : le classement tracteurs dit encore « stock limité selon Amazon » relevé le 28/11 ; à retirer ou redater (pas de fausse urgence).
+
 ## 01/12/2026, mardi 8 h 25 (heure de Paris) — Moteur produits (mission : fusion des notes Black Friday, R478)
 
 - **Fait** : `fix/notes-black-friday-fin-20261201` (Croissance) fusionnée en --no-ff et envoyée à 7 h 27 (commit `5d6080e`). Conflit dans ce journal seulement, les deux entrées gardées. Étiquette `sauvegarde-20261201-notes-black-friday` sur l'état en ligne d'avant (`aefc4fc`).
