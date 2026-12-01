@@ -1,0 +1,34 @@
+/*
+ * Thème de Meilleur Vidéoprojecteur : DA « C » Soirée canapé (choix du propriétaire du 02/12/2026), couleurs reprises
+ * à la lettre de la maquette /var/www/toutou-maquettes/apercu/videoprojecteur/c/c.css. Uniquement des variables :
+ * --c-* pour le gabarit C (styles/gabarit-c.css), le reste pour les anciens styles communs (mentions légales).
+ * Contrastes : nuit #1B1640 sur blanc (16,4:1), sur maïs #FFC53D (10,6:1), sur tomate claire #FF8A72 (7,4:1),
+ * sur menthe #17B897 (6,9:1) ; texte doux #5C5878 sur blanc (6,6:1) ; maïs sur nuit (10,6:1).
+ */
+:root {
+  --c-blanc: #FFFFFF;
+  --c-fond: #FFFFFF;
+  --c-lavande: #EEEDFF;
+  --c-nuit: #1B1640;
+  --c-doux: #5C5878;
+  --c-ligne: #E2E0F2;
+  --c-tomate: #EE4436;
+  --c-tomate-c: #FF8A72;
+  --c-mais: #FFC53D;
+  --c-menthe: #17B897;
+  --c-creme-pop: #FFF3D1;
+  /* Tomate assombrie pour les petits textes rouges sur fond blanc (rang, sortie du test) : 4,9:1. */
+  --c-tomate-texte: #C92F22;
+  --c-titre: var(--next-font-display), system-ui, sans-serif;
+  --c-corps: var(--next-font-primary), system-ui, sans-serif;
+  --c-r: 22px;
+  --c-max: 1200px;
+
+  --forest-deep: #1B1640;
+  --paper: #FFFFFF;
+  --ivory: #FFFFFF;
+  --copper: #EE4436;
+  --text-secondary: #5C5878;
+  --text-muted: #5C5878;
+  --line: #E2E0F2;
+}

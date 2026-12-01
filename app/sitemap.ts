@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { niche } from '@/niche.config'
 import { urlsSitemapA } from '@/components/ga/routes'
+import { urlsSitemapC } from '@/components/gc/routes'
 import { getAllArticles, articleHref, getCategories } from '@/lib/blog'
 import { STUB_SLUGS } from '@/lib/stub-slugs'
 import { getPiscineArticles } from '@/lib/piscine'
@@ -16,7 +17,7 @@ const SITE_URL =
 
 export default function sitemap(): MetadataRoute.Sitemap {
   // Gabarit A : seulement les pages du site (aucune page de QRT).
-  const a = urlsSitemapA()
+  const a = [...urlsSitemapA(), ...urlsSitemapC()]
   if (a.length) return a.map((url) => ({ url, lastModified: new Date(), changeFrequency: 'weekly' }))
   const now = new Date()
   const entries: MetadataRoute.Sitemap = []

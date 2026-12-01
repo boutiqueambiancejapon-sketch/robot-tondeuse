@@ -4,10 +4,23 @@ import { AffiliateClickBeacon } from '@/components/AffiliateClickBeacon'
 import { WebVitals } from '@/components/WebVitals'
 import { EnteteA, PiedA } from '@/components/ga/Entete'
 import { gabaritA } from '@/components/ga/routes'
+import { EnteteC, PiedC } from '@/components/gc/Entete'
+import { gabaritC } from '@/components/gc/routes'
 import { menuV3 } from '@/lib/server/menu-v3'
 import { siteActif } from '@/niches'
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
+  // Gabarit C (Meilleur Vidéoprojecteur, depuis le 02/12/2026) : en-tête, pied et styles propres, sous .gc.
+  if (gabaritC)
+    return (
+      <div className="gc">
+        <EnteteC c={gabaritC.c} f={gabaritC.f} />
+        {children}
+        <PiedC c={gabaritC.c} />
+        <AffiliateClickBeacon />
+        <WebVitals />
+      </div>
+    )
   // Gabarit A (sites produits à mascotte, depuis le 30/11/2026) : en-tête, pied et styles propres, sous .ga.
   if (gabaritA)
     return (

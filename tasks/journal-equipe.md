@@ -2,6 +2,13 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 02/12/2026, mercredi 1 h (heure de Paris) — Moteur produits (mission : construire meilleur-videoprojecteur.fr)
+
+- **Décision** : le 3e site garde le moteur commun (catalogue, barème, relevé Amazon de `lib/ga/`) mais prend son propre gabarit C « Soirée canapé » (`components/gc/`, `lib/gc/`, `styles/gabarit-c.css`), la DA C étant trop différente du plan de la maison. QRT et l'aspirateur n'y passent jamais.
+- **Fait** : `NEXT_PUBLIC_SITE=videoprojecteur`, `niches/videoprojecteur/` : 20 modèles avec ASIN, fiches officielles lues le 02/12 (XGIMI, Epson, BenQ, Hisense, Samsung, Nebula, Valerion), 18 notés sur 10 (C2 Ultra et Freestyle 2 sans note : lumens sans norme). Pages : accueil et test du salon, classement, 4 usages, 4 reculs, 7 marques, guide, 20 fiches. « M'alerter » par e-mail remplacé par « Suivre le prix » dans le navigateur.
+- Contrôles : types OK, lint 0 erreur (21 avertissements anciens), 338 tests, construction OK ; 8 gabarits à 390 et 1 440 px : 1 titre, 0 débordement. Parité : QRT 534 pages et aspirateur 328 pages identiques avant/après. Étiquette `sauvegarde-20261202-site-videoprojecteur`.
+- **Orchestrateur** : ajouter `node scripts/amazon-niche.mjs videoprojecteur` au relevé de nuit (sans lui, ni prix ni photos) ; service de test (port 3111 proposé, `NEXT_PUBLIC_SITE=videoprojecteur`). **Propriétaire** : étiquette Amazon du site.
+
 ## 02/12/2026, mercredi 0 h 30 (heure de Paris) — Moteur produits (mission : 3e site, vidéoprojecteurs)
 
 - **Décision : GO, en 3e site, après le site aspirateur.** Commission Amazon.fr très probablement 3 % (« toutes les autres catégories », barème lu le 02/12) ; modèles visés à 1 300-2 400 €, soit 39 à 72 € par vente ; 7 prix relevés sur 9 au-dessus de 1 000 €.

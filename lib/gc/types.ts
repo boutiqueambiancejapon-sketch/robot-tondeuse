@@ -1,0 +1,58 @@
+/**
+ * lib/gc/types.ts — gabarit C « Soirée canapé » (DA C choisie par le propriétaire le 02/12/2026 pour Meilleur
+ * Vidéoprojecteur ; maquette /var/www/toutou-maquettes/apercu/videoprojecteur/c/). Même moteur que le gabarit A
+ * (catalogue, barème, relevé Amazon) ; le site fournit ses textes et ses règles (niches/<site>/gabarit-c.ts).
+ */
+import type { LienMenu } from '@/niches/types'
+
+/** Règle publique sur une caractéristique publiée : seuil minimum, maximum ou valeur exacte. */
+export type RegleC = { champ: string; min?: number; max?: number; egal?: string; texte: string }
+
+export type SectionC = { h2: string; p: string[] }
+
+/** Page par usage (films, match, jeux, petit salon) : une liste triée par note, filtrée par une ou deux règles. */
+export type PageUsageC = {
+  slug: string
+  /** Libellé court (menu, tuile de l'accueil). */
+  court: string
+  tuile: string
+  titre: string
+  description: string
+  intro: string
+  regles: RegleC[]
+  sections: SectionC[]
+}
+
+/** Page par recul : taille d'image calculée à ces distances avec le rapport de projection publié. */
+export type PageReculC = {
+  slug: string
+  court: string
+  titre: string
+  description: string
+  intro: string
+  /** Distances du tableau (m). */
+  distances: number[]
+  /** Distances qui décident qui entre : image de 80 pouces ou plus, dans les tailles publiées, à l'une d'elles. */
+  decide: number[]
+  /** mur : ultra courte focale seulement ; salon : les autres ; plafond : fixation au plafond publiée. */
+  pose: 'mur' | 'salon' | 'plafond'
+  sections: SectionC[]
+}
+
+export type PageTexteC = { slug: string; titre: string; description: string; intro: string; sections: SectionC[] }
+
+export type SiteC = {
+  /** Logo en deux morceaux, le second en tomate (« Meilleur Vidéo » + « projecteur »). */
+  logo: [string, string]
+  nav: LienMenu[]
+  pied: { liens: LienMenu[]; texte: string }
+  accueil: { title: string; description: string; titre: string; texte: string; classementTitre: string }
+  classement: { slug: string; titre: string; description: string; intro: string }
+  usages: PageUsageC[]
+  reculs: PageReculC[]
+  guide: PageTexteC
+  marques: { id: string; nom: string; intro: string }[]
+  prefixeMarque: string
+  indexMarques: { slug: string; titre: string; description: string; intro: string }
+  noteMethode: string
+}
