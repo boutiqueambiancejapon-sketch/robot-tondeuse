@@ -1,0 +1,168 @@
+/**
+ * Meilleur Vidéoprojecteur : textes et règles du gabarit C (DA « C » Soirée canapé, choisie par le propriétaire le
+ * 02/12/2026). Aucun essai : chaque chiffre vient d'une fiche officielle datée (catalogue.json) ou du relevé Amazon
+ * (amazon.json). Les règles des pages (lumens, latence, recul) sont publiques et ne bougent pas pour un modèle.
+ */
+import type { SiteC } from '@/lib/gc/types'
+
+export const gabaritC: SiteC = {
+  logo: ['Meilleur Vidéo', 'projecteur'],
+  nav: [
+    { href: '/videoprojecteur-films', label: 'Films' },
+    { href: '/videoprojecteur-match', label: 'Match' },
+    { href: '/videoprojecteur-gaming', label: 'Jeux' },
+    { href: '/videoprojecteur-courte-focale', label: 'Petit salon' },
+    { href: '/meilleur-videoprojecteur', label: 'Classement' },
+  ],
+  pied: {
+    liens: [
+      { href: '/meilleur-videoprojecteur', label: 'Classement' },
+      { href: '/choisir-videoprojecteur', label: 'Bien choisir' },
+      { href: '/marques-videoprojecteur', label: 'Marques' },
+      { href: '/mentions-legales', label: 'Mentions légales' },
+    ],
+    texte: 'Liens Amazon partenaires : une commission peut nous être versée, sans surcoût pour vous. Aucune note ne dépend d’un partenaire. Aucun projecteur n’est essayé par le site : les chiffres viennent des fiches des fabricants, avec leur date de lecture.',
+  },
+  accueil: {
+    title: 'Quel vidéoprojecteur pour votre salon ?',
+    description: 'Le test du salon calcule la taille d’image de 20 vidéoprojecteurs selon votre recul, avec le rapport de projection publié. Note sur 10, prix Amazon datés.',
+    titre: 'Ce soir, on regarde quoi, et sur quelle taille d’écran ?',
+    texte: 'Dites-nous la pièce et l’usage : on calcule l’image possible avec les chiffres des fabricants, puis on vous montre les bons modèles et leur prix Amazon daté.',
+    classementTitre: 'Le classement',
+  },
+  classement: {
+    slug: 'meilleur-videoprojecteur',
+    titre: 'Meilleur vidéoprojecteur : le classement sur 10',
+    description: 'Les vidéoprojecteurs du site classés par note sur 10, calculée sur les fiches des fabricants : lumens normés, 4K, latence, son, prix Amazon.',
+    intro: 'Note sur 10 tirée des fiches officielles : luminosité mesurée selon une norme (ISO ou ANSI), définition, latence en jeu, puissance des haut-parleurs et prix. Un critère non publié ne compte ni pour ni contre.',
+  },
+  usages: [
+    {
+      slug: 'videoprojecteur-films',
+      court: 'Films',
+      tuile: 'Noir, 4K, contraste',
+      titre: 'Vidéoprojecteur pour les films : les 4K classés',
+      description: 'Les vidéoprojecteurs 4K du site, classés par note sur 10 d’après les fiches des fabricants, avec la taille d’image selon votre recul.',
+      intro: 'Pour un film le soir, la définition compte plus que la puissance lumineuse. Selon la règle du site, 100 pouces demandent 500 lumens dans une pièce noire et 800 en pénombre. Seuls les modèles qui annoncent la 4K entrent ici.',
+      regles: [{ champ: 'definition_px', min: 3840, texte: '4K annoncée, décalage de pixels compris' }],
+      sections: [
+        { h2: '4K native ou décalage de pixels : quelle différence ?', p: ['Epson explique dans ses notes que la « 4K PRO-UHD » vient de trois dalles 1 920 × 1 080 dont chaque point est décalé en diagonale pour doubler la définition. BenQ écrit « True 4K » et 8,3 millions de pixels sur les TK710. XGIMI et Samsung annoncent 3 840 × 2 160 sans préciser la méthode.', 'Le site compte les deux de la même façon dans la note, et l’écrit sur chaque fiche quand la marque le précise.'] },
+        { h2: 'Pour qui une 4K est-elle un mauvais choix ?', p: ['Avec 2 m de recul et une image de 75 pouces, l’écart avec une 1080p se voit moins depuis le canapé. Si la pièce reste claire, le budget sert mieux à prendre des lumens.'] },
+      ],
+    },
+    {
+      slug: 'videoprojecteur-match',
+      court: 'Match',
+      tuile: 'Lumière du jour, fluidité',
+      titre: 'Vidéoprojecteur pour le foot en journée : 2 500 lumens et plus',
+      description: 'Les vidéoprojecteurs du site qui annoncent 2 500 lumens ISO ou ANSI ou plus, pour regarder un match volets ouverts.',
+      intro: 'Un match à 15 h se regarde souvent volets ouverts. La règle du site vise 1 700 lumens pour 100 pouces en plein jour (600 lumens par m² d’image). À partir de 2 500 lumens mesurés selon une norme, il reste de la marge.',
+      regles: [{ champ: 'lumens', min: 2500, texte: '2 500 lumens ISO ou ANSI ou plus' }],
+      sections: [
+        { h2: 'Lumens ISO, ANSI ou sans norme : lesquels comparer ?', p: ['Les lumens ISO 21118 et ANSI se mesurent de façon proche. Un chiffre sans norme ne se compare à rien : Samsung annonce 550 « LED Lumen » sur le Freestyle 2 et Hisense 3 000 lumens sans norme sur le C2 Ultra. Ces deux chiffres ne comptent pas dans la note.'] },
+        { h2: 'Faut-il un écran pour le match en plein jour ?', p: ['Un mur blanc renvoie la lumière de la fenêtre autant que celle du projecteur. Un écran anti-lumière ambiante garde le contraste, surtout avec une ultra courte focale. Sans écran, réduisez la taille d’image l’après-midi.'] },
+      ],
+    },
+    {
+      slug: 'videoprojecteur-gaming',
+      court: 'Jeux',
+      tuile: 'Latence basse',
+      titre: 'Vidéoprojecteur gaming : 20 ms de latence ou moins',
+      description: 'Les vidéoprojecteurs du site qui annoncent 20 ms de latence ou moins en mode Jeu, avec la définition et la fréquence de la mesure.',
+      intro: 'Au-delà de 20 ms entre la manette et l’image, un jeu de tir ou de course se ressent. Les marques mesurent en mode Jeu, souvent en 1080p à 120 ou 240 Hz : la définition et la fréquence sont sur chaque fiche.',
+      regles: [{ champ: 'latence_ms', max: 20, texte: '20 ms ou moins annoncés' }],
+      sections: [
+        { h2: 'Pourquoi certaines fiches annoncent-elles 1 ms ?', p: ['XGIMI écrit « 1 ms at 1080P@240Hz » sur les Mira et l’Horizon 20 Max, en mode Jeu. En 4K à 60 Hz, l’Horizon 20 Max annonce 3 ms, le Valerion VisionMaster Pro2 15 ms et le BenQ TK710 16,7 ms.', 'Comparez deux projecteurs à la même définition et à la même fréquence, pas le plus petit chiffre de chaque fiche.'] },
+      ],
+    },
+    {
+      slug: 'videoprojecteur-courte-focale',
+      court: 'Petit salon',
+      tuile: 'Courte focale',
+      titre: 'Petit salon : vidéoprojecteur courte ou ultra courte focale',
+      description: 'Les vidéoprojecteurs courte et ultra courte focale du site : rapport de projection de 0,8:1 ou moins, taille d’image selon le recul.',
+      intro: 'Avec un rapport de projection de 1,2:1, il faut 2,1 m de recul pour 80 pouces. Une courte focale fait la même image à moins de 1,5 m ; une ultra courte focale se pose sur le meuble télé, à quelques centimètres du mur.',
+      regles: [{ champ: 'ratio_min', max: 0.8, texte: 'rapport de projection de 0,8:1 ou moins' }],
+      sections: [
+        { h2: 'Ultra courte focale : quel mur faut-il ?', p: ['Le faisceau arrive presque à plat sur le mur : la moindre bosse se voit dans l’image. Un mur lisse ou un écran tendu évite les déformations.'] },
+        { h2: 'Pour qui l’ultra courte focale est-elle un mauvais choix ?', p: ['Si le meuble télé n’est pas face au canapé ou si le mur est bosselé. Une courte focale comme le BenQ TK710STi (0,69 à 0,83:1) se pose alors sur une table basse, à 1,2 m du mur environ pour 80 pouces.'] },
+      ],
+    },
+  ],
+  reculs: [
+    {
+      slug: 'videoprojecteur-moins-de-1-metre',
+      court: 'Moins d’1 m',
+      titre: 'Vidéoprojecteur à moins d’1 m du mur : les ultra courtes focales',
+      description: 'Les vidéoprojecteurs ultra courte focale du site, avec la taille d’image calculée de 30 à 60 cm du mur.',
+      intro: 'Posé sur le meuble télé, le projecteur ne gêne personne et l’ombre des passants ne coupe pas l’image. Entrent ici les modèles qui donnent 80 pouces ou plus entre 30 et 50 cm du mur, d’après leur rapport de projection publié.',
+      distances: [0.3, 0.4, 0.5, 0.6],
+      decide: [0.3, 0.4, 0.5],
+      pose: 'mur',
+      sections: [{ h2: 'D’où se mesure la distance ?', p: ['Les marques comptent le plus souvent depuis l’objectif ou l’arrière du boîtier. Quelques centimètres changent la taille d’image d’une ultra courte focale : vérifiez le schéma d’installation de la notice avant de choisir un meuble.'] }],
+    },
+    {
+      slug: 'videoprojecteur-2-3-metres',
+      court: '2 à 3 m',
+      titre: 'Vidéoprojecteur avec 2 à 3 m de recul : la taille d’image',
+      description: 'Les vidéoprojecteurs du site qui donnent 80 pouces ou plus à 2,5 m, avec la taille d’image calculée à 2, 2,5 et 3 m.',
+      intro: 'Un salon courant laisse 2 à 3 m entre le meuble du fond et le mur. Entrent ici les modèles qui donnent 80 pouces ou plus à 2,5 m, d’après leur rapport de projection publié.',
+      distances: [2, 2.5, 3],
+      decide: [2.5],
+      pose: 'salon',
+      sections: [{ h2: 'Et si le recul fait moins de 2 m ?', p: ['Regardez les courtes focales : le BenQ TK710STi annonce un rapport de 0,69:1, soit environ 1,2 m pour 80 pouces.'] }],
+    },
+    {
+      slug: 'videoprojecteur-3-5-metres',
+      court: '3 à 5 m',
+      titre: 'Vidéoprojecteur avec 3 à 5 m de recul : grande image',
+      description: 'Les vidéoprojecteurs du site qui tiennent 4 m de recul dans leurs tailles d’image publiées, calculs à 3, 4 et 5 m.',
+      intro: 'Avec 4 m de recul, un rapport de 1,2:1 donne 150 pouces. Encore faut-il que la marque annonce une image aussi grande : le Freestyle 2 s’arrête à 100 pouces, le Capsule 3 Laser à 120.',
+      distances: [3, 4, 5],
+      decide: [4],
+      pose: 'salon',
+      sections: [{ h2: 'Pourquoi un zoom optique aide-t-il ici ?', p: ['Le zoom réduit l’image sans bouger le projecteur. Avec 5 m de recul, l’Epson EH-TW7100 (1,32 à 2,15:1) garde une image de 100 pouces environ ; sans zoom, il faudrait avancer le projecteur.'] }],
+    },
+    {
+      slug: 'videoprojecteur-plafond',
+      court: 'Au plafond',
+      titre: 'Vidéoprojecteur au plafond : les modèles prévus pour',
+      description: 'Les vidéoprojecteurs du site dont la fiche officielle prévoit la fixation au plafond, avec la taille d’image selon le recul.',
+      intro: 'Fixé au plafond, le projecteur libère la table basse. Entrent ici les modèles dont la fiche prévoit la fixation au plafond (projection inversée) et qui donnent 80 pouces ou plus à 3 m.',
+      distances: [2.5, 3, 3.5, 4],
+      decide: [3],
+      pose: 'plafond',
+      sections: [{ h2: 'Que prévoir avant de percer ?', p: ['Un support adapté (vérifiez s’il est fourni), une prise au plafond et un câble HDMI assez long. Le poids publié sur chaque fiche dit quel support prendre.'] }],
+    },
+  ],
+  guide: {
+    slug: 'choisir-videoprojecteur',
+    titre: 'Choisir un vidéoprojecteur : 4 mesures à prendre chez vous',
+    description: 'Recul, lumière, pose et usage : les 4 mesures à prendre chez vous avant d’acheter un vidéoprojecteur, avec les chiffres des fabricants.',
+    intro: 'Mesurez la pièce avant de comparer les fiches. Le recul et la lumière du jour écartent la moitié des modèles, et ils se prennent avec un mètre ruban et un coup d’œil aux fenêtres.',
+    sections: [
+      { h2: 'Combien de recul faut-il pour 100 pouces ?', p: ['Largeur d’image = distance ÷ rapport de projection. Avec un rapport de 1,2:1, 100 pouces (2,21 m de large) demandent 2,66 m de recul. Une ultra courte focale à 0,25:1 fait la même image à 55 cm du mur.', 'Le rapport de projection figure sur chaque fiche officielle. Sans lui, aucune taille d’image ne se calcule.'] },
+      { h2: 'Combien de lumens selon la pièce ?', p: ['La règle du site compte 150 lumens par m² d’image dans une pièce noire, 300 en pénombre et 600 en plein jour. Pour 100 pouces, cela fait 500, 800 et 1 700 lumens.', 'Ne comparez que des lumens mesurés selon une norme (ISO 21118 ou ANSI). Un « 9 000 lumens » sans norme sur un mini-projecteur à 60 € ne veut rien dire.'] },
+      { h2: 'Table, plafond ou meuble télé ?', p: ['Sur une table au fond de la pièce, tous les modèles classiques conviennent. Au plafond, il faut une fixation prévue par la marque. Contre le mur, seule une ultra courte focale fait une grande image.'] },
+      { h2: 'Quelle latence pour jouer ?', p: ['20 ms ou moins en mode Jeu, à la définition de votre console. BenQ annonce 16,7 ms en 4K 60 Hz sur le TK710, Valerion 15 ms sur le VisionMaster Pro2.'] },
+      { h2: 'Quel piège éviter sur Amazon ?', p: ['« 4K supporté » veut dire que le projecteur accepte un signal 4K, puis l’affiche en 1080p ou moins. N’achetez pas un modèle qui ne publie ni sa définition native ni ses lumens normés.'] },
+    ],
+  },
+  marques: [
+    { id: 'xgimi', nom: 'XGIMI', intro: 'XGIMI vend des ultra courtes focales (Mira, Aura 2), des projecteurs de salon (Horizon) et des portables (MoGo). Les fiches françaises publient les lumens ISO et le rapport de projection.' },
+    { id: 'epson', nom: 'Epson', intro: 'Epson fabrique des projecteurs 3LCD : ultra courtes focales laser EH-LS et projecteurs à lampe EH-TW. Sa 4K « PRO-UHD » vient d’un décalage de pixels, écrit dans ses notes.' },
+    { id: 'benq', nom: 'BenQ', intro: 'BenQ publie la latence à plusieurs fréquences, de 4,2 ms en 1080p 240 Hz à 16,7 ms en 4K 60 Hz sur les TK710. Gammes W (cinéma) et TK (salon et jeux).' },
+    { id: 'hisense', nom: 'Hisense', intro: 'Hisense vend des projecteurs laser sous VIDAA : PX3-Pro en ultra courte focale, C2 Ultra sur pied orientable.' },
+    { id: 'samsung', nom: 'Samsung', intro: 'Samsung vend The Premiere (ultra courte focale) et The Freestyle (portable orientable), sous Tizen comme ses téléviseurs.' },
+    { id: 'nebula', nom: 'Nebula', intro: 'Nebula (groupe Anker) vend des portables à batterie, dont le Capsule 3 Laser.' },
+    { id: 'valerion', nom: 'Valerion', intro: 'Valerion vend des projecteurs triple laser 4K avec zoom optique, dont le VisionMaster Pro2.' },
+  ],
+  prefixeMarque: '/videoprojecteur-',
+  indexMarques: {
+    slug: 'marques-videoprojecteur',
+    titre: 'Marques de vidéoprojecteurs comparées',
+    description: 'XGIMI, Epson, BenQ, Hisense, Samsung, Nebula, Valerion : les modèles comparés sur leurs fiches officielles.',
+    intro: 'Chaque marque publie ses chiffres à sa façon : lumens ISO ou ANSI, latence à 60 ou 240 Hz. Les pages marque rangent leurs modèles par la même note sur 10.',
+  },
+  noteMethode: 'Note sur 10 tirée des fiches des fabricants. Aucun projecteur n’a été essayé par le site.',
+}

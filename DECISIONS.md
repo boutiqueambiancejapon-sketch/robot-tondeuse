@@ -190,3 +190,9 @@ Branche `claude/review-design-files-HKwEE`. Migration en 8 batches commit par co
 - Fond des sections : fond clair `--a-fond`, cartes blanches, bloc « votre logement » et colonne d'achat sur fond encre, scènes de Zou. Boutons : orange de la maquette assombri en `#C4470F` (4,9:1 avec le blanc) au lieu de `#FF6A2B` (2,9:1).
 - Photos produits : adresses Amazon servies telles quelles (`next/image` unoptimized), effacées au-delà de 24 h de relevé.
 - Pages de QRT fermées sur les autres sites par réécriture dans `next.config.ts` (liste `PAGES_QRT`) ; redirections de QRT seulement sur QRT.
+
+## Gabarit C « Soirée canapé » : 3e site produits, Meilleur Vidéoprojecteur (02/12/2026)
+- DA C choisie par le propriétaire le 02/12 (maïs, tomate, menthe, nuit ; Dela Gothic One + DM Sans ; télé, canapé, Pop le pot de pop-corn). `NEXT_PUBLIC_SITE=videoprojecteur` : `components/gc/`, `lib/gc/`, `styles/gabarit-c.css` (maquette c.css reprise à la lettre, tout sous `.gc`), jetons `--c-*` dans `niches/videoprojecteur/theme.css`. Polices locales (`next/font/local`), aucune requête Google Fonts.
+- Fonds : accueil maïs, tuiles nuit/menthe/tomate claire/lavande, test du salon lavande, cartes blanches cadre `--c-ligne`, fiche bandeau tomate claire, taille d'image maïs, radar lavande, pied nuit. Petits textes rouges en `#C92F22` (4,9:1) au lieu de la tomate `#EE4436`.
+- Écarts voulus avec la maquette : notes « exemple » remplacées par le barème ; le formulaire e-mail « M'alerter » devient « Suivre le prix », gardé dans le navigateur (aucun envoi d'e-mail sans accord du propriétaire) ; le test du salon liste les modèles qui conviennent.
+- Seul mouvement : la largeur de l'écran du test (0,25 s), coupée sous `prefers-reduced-motion`, comme la pression des boutons.

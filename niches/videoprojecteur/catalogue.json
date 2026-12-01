@@ -1,0 +1,987 @@
+[
+ {
+  "id": "xgimi-mira",
+  "marque": "XGIMI",
+  "modele": "Mira",
+  "categorie": "videoprojecteurs",
+  "pourQui": "Meuble télé contre le mur : 80 à 120 pouces annoncés avec un rapport de 0,175:1, 2 000 lumens ISO.",
+  "caracteristiques": {
+   "type": "ultra courte focale",
+   "source_lumiere": "triple laser",
+   "lumens": 2000,
+   "lumens_norme": "ISO",
+   "lumens_sans_norme": null,
+   "definition": "4K (3 840 × 2 160) par décalage de pixels",
+   "definition_px": 3840,
+   "ratio": "0,175:1",
+   "ratio_min": 0.175,
+   "ratio_max": 0.175,
+   "image_min_po": 80,
+   "image_max_po": 120,
+   "zoom_optique": "non",
+   "latence_ms": 1,
+   "latence_detail": "1080p 240 Hz (mode Jeu, VRR activé, AK désactivé)",
+   "son_w": 36,
+   "bruit_db": 28,
+   "fixation_plafond": null,
+   "batterie": null,
+   "systeme": "Google TV",
+   "poids_kg": 4.8
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": "B0GY8F55QT",
+  "lienMarchand": null,
+  "sources": [
+   {
+    "label": "Fiche officielle XGIMI",
+    "url": "https://fr.xgimi.com/pages/mira",
+    "lu_le": "2026-12-02"
+   }
+  ],
+  "versions": [
+   {
+    "asin": "B0GY8F55QT",
+    "nom": "Mira"
+   }
+  ]
+ },
+ {
+  "id": "xgimi-mira-pro",
+  "marque": "XGIMI",
+  "modele": "Mira Pro",
+  "categorie": "videoprojecteurs",
+  "pourQui": "Salon clair, meuble télé contre le mur : 3 000 lumens ISO en ultra courte focale.",
+  "caracteristiques": {
+   "type": "ultra courte focale",
+   "source_lumiere": "triple laser",
+   "lumens": 3000,
+   "lumens_norme": "ISO",
+   "lumens_sans_norme": null,
+   "definition": "4K (3 840 × 2 160) par décalage de pixels",
+   "definition_px": 3840,
+   "ratio": "0,175:1",
+   "ratio_min": 0.175,
+   "ratio_max": 0.175,
+   "image_min_po": 80,
+   "image_max_po": 120,
+   "zoom_optique": "non",
+   "latence_ms": 1,
+   "latence_detail": "1080p 240 Hz (mode Jeu, VRR activé, AK désactivé)",
+   "son_w": 36,
+   "bruit_db": 28,
+   "fixation_plafond": null,
+   "batterie": null,
+   "systeme": "Google TV",
+   "poids_kg": 5.3
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": "B0GY8V5JKG",
+  "lienMarchand": null,
+  "sources": [
+   {
+    "label": "Fiche officielle XGIMI",
+    "url": "https://fr.xgimi.com/pages/mira-pro",
+    "lu_le": "2026-12-02"
+   }
+  ],
+  "versions": [
+   {
+    "asin": "B0GY8V5JKG",
+    "nom": "Mira Pro"
+   }
+  ]
+ },
+ {
+  "id": "xgimi-aura-2",
+  "marque": "XGIMI",
+  "modele": "Aura 2",
+  "categorie": "videoprojecteurs",
+  "pourQui": "Grande image depuis le meuble télé : jusqu’à 150 pouces annoncés, quatre haut-parleurs Harman Kardon de 15 W.",
+  "caracteristiques": {
+   "type": "ultra courte focale",
+   "source_lumiere": "laser + LED",
+   "lumens": 2300,
+   "lumens_norme": "ISO",
+   "lumens_sans_norme": null,
+   "definition": "4K (3 840 × 2 160) par décalage de pixels",
+   "definition_px": 3840,
+   "ratio": "0,177:1",
+   "ratio_min": 0.177,
+   "ratio_max": 0.177,
+   "image_min_po": 90,
+   "image_max_po": 150,
+   "zoom_optique": null,
+   "latence_ms": 20,
+   "latence_detail": "définition et fréquence non précisées (AK désactivé)",
+   "son_w": 60,
+   "bruit_db": 32,
+   "fixation_plafond": null,
+   "batterie": null,
+   "systeme": "Android TV",
+   "poids_kg": 9
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": "B0D87FKHSD",
+  "lienMarchand": null,
+  "sources": [
+   {
+    "label": "Fiche officielle XGIMI",
+    "url": "https://fr.xgimi.com/pages/aura-2",
+    "lu_le": "2026-12-02"
+   }
+  ],
+  "versions": [
+   {
+    "asin": "B0D87FKHSD",
+    "nom": "Aura 2"
+   }
+  ]
+ },
+ {
+  "id": "xgimi-horizon-20-max",
+  "marque": "XGIMI",
+  "modele": "Horizon 20 Max",
+  "categorie": "videoprojecteurs",
+  "pourQui": "Grande pièce et match en journée : 5 700 lumens ISO, zoom optique de 1,2 à 1,5:1.",
+  "caracteristiques": {
+   "type": "longue focale (salon)",
+   "source_lumiere": "triple laser",
+   "lumens": 5700,
+   "lumens_norme": "ISO",
+   "lumens_sans_norme": null,
+   "definition": "4K (3 840 × 2 160) par décalage de pixels",
+   "definition_px": 3840,
+   "ratio": "1,2 à 1,5:1",
+   "ratio_min": 1.2,
+   "ratio_max": 1.5,
+   "image_min_po": 40,
+   "image_max_po": 300,
+   "zoom_optique": "oui",
+   "latence_ms": 1,
+   "latence_detail": "1080p 240 Hz (mode Jeu, AK désactivé) ; 2,2 ms en 1080p 120 Hz ; 3 ms en 4K 60 Hz",
+   "son_w": 24,
+   "bruit_db": 28,
+   "fixation_plafond": "oui",
+   "batterie": null,
+   "systeme": "Google TV",
+   "poids_kg": 5.4
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": "B0FMXYZCZF",
+  "lienMarchand": null,
+  "sources": [
+   {
+    "label": "Fiche officielle XGIMI",
+    "url": "https://fr.xgimi.com/pages/horizon-20-max",
+    "lu_le": "2026-12-02"
+   }
+  ],
+  "versions": [
+   {
+    "asin": "B0FMXYZCZF",
+    "nom": "Horizon 20 Max"
+   }
+  ]
+ },
+ {
+  "id": "xgimi-horizon-s-max",
+  "marque": "XGIMI",
+  "modele": "Horizon S Max",
+  "categorie": "videoprojecteurs",
+  "pourQui": "Projecteur posé sur un meuble et orienté à la main : 3 100 lumens ISO sur pied intégré.",
+  "caracteristiques": {
+   "type": "sur pied orientable",
+   "source_lumiere": "laser + LED",
+   "lumens": 3100,
+   "lumens_norme": "ISO",
+   "lumens_sans_norme": null,
+   "definition": "4K (3 840 × 2 160) par décalage de pixels",
+   "definition_px": 3840,
+   "ratio": "1,2:1",
+   "ratio_min": 1.2,
+   "ratio_max": 1.2,
+   "image_min_po": 40,
+   "image_max_po": 200,
+   "zoom_optique": "non",
+   "latence_ms": 20,
+   "latence_detail": "mode Jeu, AK désactivé ; définition et fréquence non précisées",
+   "son_w": 24,
+   "bruit_db": null,
+   "fixation_plafond": "oui",
+   "batterie": null,
+   "systeme": "Android TV",
+   "poids_kg": 4.81
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": "B0DD3Y19LM",
+  "lienMarchand": null,
+  "sources": [
+   {
+    "label": "Fiche officielle XGIMI",
+    "url": "https://fr.xgimi.com/pages/horizon-s-max",
+    "lu_le": "2026-12-02"
+   }
+  ],
+  "versions": [
+   {
+    "asin": "B0DD3Y19LM",
+    "nom": "Horizon S Max"
+   }
+  ]
+ },
+ {
+  "id": "xgimi-mogo-3-pro",
+  "marque": "XGIMI",
+  "modele": "MoGo 3 Pro",
+  "categorie": "videoprojecteurs",
+  "pourQui": "Chambre ou soirée chez des amis : 1,1 kg, mais pas de batterie intégrée (bloc externe vendu à part).",
+  "caracteristiques": {
+   "type": "portable",
+   "source_lumiere": "LED",
+   "lumens": 450,
+   "lumens_norme": "ISO",
+   "lumens_sans_norme": null,
+   "definition": "1080p (1 920 × 1 080)",
+   "definition_px": 1920,
+   "ratio": "1,2:1",
+   "ratio_min": 1.2,
+   "ratio_max": 1.2,
+   "image_min_po": 40,
+   "image_max_po": 200,
+   "zoom_optique": "non",
+   "latence_ms": 27,
+   "latence_detail": "1080p 60 Hz (mode Jeu, AK désactivé) ; ≤ 60 ms AK activé",
+   "son_w": 10,
+   "bruit_db": 32,
+   "fixation_plafond": "oui",
+   "batterie": null,
+   "systeme": "Google TV",
+   "poids_kg": 1.1
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": "B0DWJM6P6V",
+  "lienMarchand": null,
+  "sources": [
+   {
+    "label": "Fiche officielle XGIMI",
+    "url": "https://fr.xgimi.com/pages/mogo-3-pro",
+    "lu_le": "2026-12-02"
+   }
+  ],
+  "versions": [
+   {
+    "asin": "B0DWJM6P6V",
+    "nom": "MoGo 3 Pro"
+   }
+  ]
+ },
+ {
+  "id": "xgimi-mogo-4-laser",
+  "marque": "XGIMI",
+  "modele": "MoGo 4 Laser",
+  "categorie": "videoprojecteurs",
+  "pourQui": "Projection dehors ou en voyage : 2,5 h de batterie annoncées en mode Éco, 1,32 kg.",
+  "caracteristiques": {
+   "type": "portable",
+   "source_lumiere": "laser",
+   "lumens": 550,
+   "lumens_norme": "ISO",
+   "lumens_sans_norme": null,
+   "definition": "1080p (1 920 × 1 080)",
+   "definition_px": 1920,
+   "ratio": "1,2:1",
+   "ratio_min": 1.2,
+   "ratio_max": 1.2,
+   "image_min_po": 40,
+   "image_max_po": 200,
+   "zoom_optique": "non",
+   "latence_ms": 20,
+   "latence_detail": "1080p 60 Hz (mode Jeu, AK désactivé) ; ≤ 56 ms AK activé",
+   "son_w": 12,
+   "bruit_db": 28,
+   "fixation_plafond": "oui",
+   "batterie": "2,5 h de vidéo annoncées (mode Éco), 71 Wh",
+   "systeme": "Google TV",
+   "poids_kg": 1.32
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": "B0F38FQ1SZ",
+  "lienMarchand": null,
+  "sources": [
+   {
+    "label": "Fiche officielle XGIMI",
+    "url": "https://fr.xgimi.com/pages/mogo-4-laser",
+    "lu_le": "2026-12-02"
+   }
+  ],
+  "versions": [
+   {
+    "asin": "B0F38FQ1SZ",
+    "nom": "MoGo 4 Laser"
+   }
+  ]
+ },
+ {
+  "id": "samsung-the-freestyle-2",
+  "marque": "Samsung",
+  "modele": "The Freestyle 2",
+  "categorie": "videoprojecteurs",
+  "pourQui": "Projeter sur le plafond d’une chambre : socle orientable, 0,8 kg. Samsung le dit « non disponible à la vente » sur son site.",
+  "caracteristiques": {
+   "type": "sur pied orientable",
+   "source_lumiere": "LED",
+   "lumens": null,
+   "lumens_norme": null,
+   "lumens_sans_norme": 550,
+   "definition": "1080p (1 920 × 1 080)",
+   "definition_px": 1920,
+   "ratio": "1,2:1",
+   "ratio_min": 1.2,
+   "ratio_max": 1.2,
+   "image_min_po": 30,
+   "image_max_po": 100,
+   "zoom_optique": null,
+   "latence_ms": null,
+   "latence_detail": null,
+   "son_w": 5,
+   "bruit_db": 30,
+   "fixation_plafond": null,
+   "batterie": null,
+   "systeme": "Tizen",
+   "poids_kg": 0.8
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": "B0CC2SD3Y2",
+  "lienMarchand": null,
+  "sources": [
+   {
+    "label": "Fiche officielle Samsung",
+    "url": "https://www.samsung.com/fr/projectors/the-freestyle/lff3c-the-freestyle-2nd-gen--sp-lff3claxxxe/",
+    "lu_le": "2026-12-02"
+   }
+  ],
+  "versions": [
+   {
+    "asin": "B0CC2SD3Y2",
+    "nom": "The Freestyle 2"
+   }
+  ]
+ },
+ {
+  "id": "nebula-capsule-3-laser",
+  "marque": "Nebula",
+  "modele": "Capsule 3 Laser",
+  "categorie": "videoprojecteurs",
+  "pourQui": "Soirée dehors ou en voyage : 2,5 h de batterie annoncées en mode éco, 0,9 kg, 300 lumens ANSI.",
+  "caracteristiques": {
+   "type": "portable",
+   "source_lumiere": "laser",
+   "lumens": 300,
+   "lumens_norme": "ANSI",
+   "lumens_sans_norme": null,
+   "definition": "1080p (1 920 × 1 080)",
+   "definition_px": 1920,
+   "ratio": "1,2:1",
+   "ratio_min": 1.2,
+   "ratio_max": 1.2,
+   "image_min_po": 40,
+   "image_max_po": 120,
+   "zoom_optique": "non",
+   "latence_ms": null,
+   "latence_detail": null,
+   "son_w": 8,
+   "bruit_db": null,
+   "fixation_plafond": null,
+   "batterie": "intégrée, 2,5 h de vidéo (mode éco) ; 52 Wh selon la page Anker Canada FR",
+   "systeme": "Google TV",
+   "poids_kg": 0.9
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": "B0BDCQP6ZZ",
+  "lienMarchand": null,
+  "sources": [
+   {
+    "label": "Fiche officielle Nebula",
+    "url": "https://www.anker.com/uk/products/d2426-capsule-3-laser",
+    "lu_le": "2026-12-02"
+   }
+  ],
+  "versions": [
+   {
+    "asin": "B0BDCQP6ZZ",
+    "nom": "Capsule 3 Laser"
+   }
+  ]
+ },
+ {
+  "id": "epson-eh-ls650b",
+  "marque": "Epson",
+  "modele": "EH-LS650B",
+  "categorie": "videoprojecteurs",
+  "pourQui": "Meuble télé contre le mur, salon lumineux : 3 600 lumens ISO. Epson le marque « arrêté », remplacé par l’EH-LS670B.",
+  "caracteristiques": {
+   "type": "ultra courte focale",
+   "source_lumiere": "laser",
+   "lumens": 3600,
+   "lumens_norme": "ISO",
+   "lumens_sans_norme": null,
+   "definition": "4K (3 840 × 2 160) par décalage de pixels",
+   "definition_px": 3840,
+   "ratio": "0,25 à 0,62:1",
+   "ratio_min": 0.25,
+   "ratio_max": 0.62,
+   "image_min_po": 60,
+   "image_max_po": 120,
+   "zoom_optique": "non",
+   "latence_ms": 20,
+   "latence_detail": "« inférieur à 20 ms » en mode RAPIDE, méthode Epson ; fréquence et définition non précisées",
+   "son_w": 20,
+   "bruit_db": 36,
+   "fixation_plafond": "non",
+   "batterie": null,
+   "systeme": "Android TV",
+   "poids_kg": 7.4
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": "B0CJ36CN99",
+  "lienMarchand": null,
+  "sources": [
+   {
+    "label": "Fiche officielle Epson",
+    "url": "https://www.epson.eu/fr_EU/produits/projector/home-cin%C3%A9ma/projecteur-laser-intelligent-eh-ls650b-4k-pro-uhd%2C-3%C2%A0600%C2%A0lumens%2C-%C3%A9cran-jusqu%E2%80%99%C3%A0-120-pouces-%283%2C04%C2%A0m%29/p/40744",
+    "lu_le": "2026-12-02"
+   }
+  ],
+  "versions": [
+   {
+    "asin": "B0CJ36CN99",
+    "nom": "EH-LS650B"
+   }
+  ]
+ },
+ {
+  "id": "epson-eh-ls800b",
+  "marque": "Epson",
+  "modele": "EH-LS800B",
+  "categorie": "videoprojecteurs",
+  "pourQui": "Grand salon sans recul : 4 000 lumens ISO et 150 pouces annoncés depuis le meuble télé.",
+  "caracteristiques": {
+   "type": "ultra courte focale",
+   "source_lumiere": "laser",
+   "lumens": 4000,
+   "lumens_norme": "ISO",
+   "lumens_sans_norme": null,
+   "definition": "4K (3 840 × 2 160) par décalage de pixels",
+   "definition_px": 3840,
+   "ratio": "0,16 à 0,4:1",
+   "ratio_min": 0.16,
+   "ratio_max": 0.4,
+   "image_min_po": 80,
+   "image_max_po": 150,
+   "zoom_optique": "non",
+   "latence_ms": 20,
+   "latence_detail": "« inférieur à 20 ms » avec le mode de jeu (mode RAPIDE selon les notes Epson), méthode Epson ; fréquence non précisée",
+   "son_w": 20,
+   "bruit_db": 32,
+   "fixation_plafond": "oui",
+   "batterie": null,
+   "systeme": "Android TV",
+   "poids_kg": 12.3
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": "B0B988BSBC",
+  "lienMarchand": null,
+  "sources": [
+   {
+    "label": "Fiche officielle Epson",
+    "url": "https://www.epson.eu/fr_EU/produits/projector/home-cin%C3%A9ma/projecteur-laser-intelligent-eh-ls800b-4k-pro-uhd%2C-4%C2%A0000%C2%A0lumens%2C-%C3%A9cran-jusqu%E2%80%99%C3%A0-150-pouces-%283%2C81%C2%A0m%29/p/36911",
+    "lu_le": "2026-12-02"
+   }
+  ],
+  "versions": [
+   {
+    "asin": "B0B988BSBC",
+    "nom": "EH-LS800B"
+   }
+  ]
+ },
+ {
+  "id": "epson-eh-tw7100",
+  "marque": "Epson",
+  "modele": "EH-TW7100",
+  "categorie": "videoprojecteurs",
+  "pourQui": "Pièce dédiée avec 3 à 5 m de recul : zoom optique de 1,32 à 2,15:1, lampe, 3 000 lumens ISO.",
+  "caracteristiques": {
+   "type": "longue focale (salon)",
+   "source_lumiere": "lampe",
+   "lumens": 3000,
+   "lumens_norme": "ISO",
+   "lumens_sans_norme": null,
+   "definition": "4K (3 840 × 2 160) par décalage de pixels",
+   "definition_px": 3840,
+   "ratio": "1,32 à 2,15:1",
+   "ratio_min": 1.32,
+   "ratio_max": 2.15,
+   "image_min_po": 40,
+   "image_max_po": 500,
+   "zoom_optique": "oui",
+   "latence_ms": null,
+   "latence_detail": null,
+   "son_w": 10,
+   "bruit_db": 32,
+   "fixation_plafond": "oui",
+   "batterie": null,
+   "systeme": null,
+   "poids_kg": 6.9
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": "B07Z44F2DC",
+  "lienMarchand": null,
+  "sources": [
+   {
+    "label": "Fiche officielle Epson",
+    "url": "https://www.epson.eu/fr_EU/produits/projector/home-cin%C3%A9ma/eh-tw7100-with-hc-lamp-warranty/p/28496",
+    "lu_le": "2026-12-02"
+   }
+  ],
+  "versions": [
+   {
+    "asin": "B07Z44F2DC",
+    "nom": "EH-TW7100"
+   }
+  ]
+ },
+ {
+  "id": "benq-w2720i",
+  "marque": "BenQ",
+  "modele": "W2720i",
+  "categorie": "videoprojecteurs",
+  "pourQui": "Films dans une pièce sombre : 4K, zoom optique, 17,9 ms annoncés en 4K 60 Hz.",
+  "caracteristiques": {
+   "type": "longue focale (salon)",
+   "source_lumiere": "LED",
+   "lumens": 2500,
+   "lumens_norme": "ANSI",
+   "lumens_sans_norme": null,
+   "definition": "4K (3 840 × 2 160) par décalage de pixels",
+   "definition_px": 3840,
+   "ratio": "1 à 1,3:1",
+   "ratio_min": 1.0,
+   "ratio_max": 1.3,
+   "image_min_po": null,
+   "image_max_po": null,
+   "zoom_optique": "oui",
+   "latence_ms": 6.5,
+   "latence_detail": "6,5 ms en 1080p 240 Hz ; 12,8 ms 1080p 120 Hz ; 17,9 ms 1080p 60 Hz et 4K 60 Hz",
+   "son_w": null,
+   "bruit_db": 28,
+   "fixation_plafond": "oui",
+   "batterie": null,
+   "systeme": "Android TV",
+   "poids_kg": 6.4
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": "B0DMV8HNMK",
+  "lienMarchand": null,
+  "sources": [
+   {
+    "label": "Fiche officielle BenQ",
+    "url": "https://www.benq.eu/fr-fr/projector/cinema/w2720i/spec.html",
+    "lu_le": "2026-12-02"
+   },
+   {
+    "label": "Fiche officielle BenQ (présentation)",
+    "url": "https://www.benq.eu/fr-fr/projector/cinema/w2720i.html",
+    "lu_le": "2026-12-02"
+   }
+  ],
+  "versions": [
+   {
+    "asin": "B0DMV8HNMK",
+    "nom": "W2720i"
+   }
+  ]
+ },
+ {
+  "id": "benq-tk710",
+  "marque": "BenQ",
+  "modele": "TK710",
+  "categorie": "videoprojecteurs",
+  "pourQui": "Jeux sur console : 16,7 ms en 4K 60 Hz et 4,2 ms en 1080p 240 Hz annoncés, 3 200 lumens ANSI.",
+  "caracteristiques": {
+   "type": "longue focale (salon)",
+   "source_lumiere": "laser",
+   "lumens": 3200,
+   "lumens_norme": "ANSI",
+   "lumens_sans_norme": null,
+   "definition": "4K (3 840 × 2 160) par décalage de pixels",
+   "definition_px": 3840,
+   "ratio": "1,15 à 1,5:1",
+   "ratio_min": 1.15,
+   "ratio_max": 1.5,
+   "image_min_po": null,
+   "image_max_po": null,
+   "zoom_optique": "oui",
+   "latence_ms": 4.2,
+   "latence_detail": "4,2 ms en 1080p 240 Hz ; 8,3 ms 1080p 120 Hz ; 16,7 ms 1080p et 4K 60 Hz",
+   "son_w": 5,
+   "bruit_db": 31,
+   "fixation_plafond": "oui",
+   "batterie": null,
+   "systeme": null,
+   "poids_kg": 3.0
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": "B0D3PXK64F",
+  "lienMarchand": null,
+  "sources": [
+   {
+    "label": "Fiche officielle BenQ",
+    "url": "https://www.benq.eu/fr-fr/projector/home-projectors/tk710/spec.html",
+    "lu_le": "2026-12-02"
+   },
+   {
+    "label": "Fiche officielle BenQ (présentation)",
+    "url": "https://www.benq.eu/fr-fr/projector/home-projectors/tk710.html",
+    "lu_le": "2026-12-02"
+   }
+  ],
+  "versions": [
+   {
+    "asin": "B0D3PXK64F",
+    "nom": "TK710"
+   }
+  ]
+ },
+ {
+  "id": "benq-tk710sti",
+  "marque": "BenQ",
+  "modele": "TK710STi",
+  "categorie": "videoprojecteurs",
+  "pourQui": "Petit salon et jeux : courte focale (0,69 à 0,83:1), 4,2 ms annoncés en 1080p 240 Hz.",
+  "caracteristiques": {
+   "type": "courte focale",
+   "source_lumiere": "laser",
+   "lumens": 3200,
+   "lumens_norme": "ANSI",
+   "lumens_sans_norme": null,
+   "definition": "4K (3 840 × 2 160) par décalage de pixels",
+   "definition_px": 3840,
+   "ratio": "0,69 à 0,83:1",
+   "ratio_min": 0.69,
+   "ratio_max": 0.83,
+   "image_min_po": null,
+   "image_max_po": null,
+   "zoom_optique": "oui",
+   "latence_ms": 4.2,
+   "latence_detail": "4,2 ms en 1080p 240 Hz ; 8,3 ms 1080p 120 Hz ; 16,7 ms 1080p et 4K 60 Hz",
+   "son_w": 5,
+   "bruit_db": 31,
+   "fixation_plafond": "oui",
+   "batterie": null,
+   "systeme": "Android TV",
+   "poids_kg": 3.1
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": "B0DSFPSGHZ",
+  "lienMarchand": null,
+  "sources": [
+   {
+    "label": "Fiche officielle BenQ",
+    "url": "https://www.benq.eu/fr-fr/projector/home-projectors/tk710sti/spec.html",
+    "lu_le": "2026-12-02"
+   },
+   {
+    "label": "Fiche officielle BenQ (présentation)",
+    "url": "https://www.benq.eu/fr-fr/projector/home-projectors/tk710sti.html",
+    "lu_le": "2026-12-02"
+   }
+  ],
+  "versions": [
+   {
+    "asin": "B0DSFPSGHZ",
+    "nom": "TK710STi"
+   }
+  ]
+ },
+ {
+  "id": "benq-tk705i",
+  "marque": "BenQ",
+  "modele": "TK705i",
+  "categorie": "videoprojecteurs",
+  "pourQui": "Salon avec Google TV intégré : 3 000 lumens ANSI, 5 ms annoncés en 4K 60 Hz.",
+  "caracteristiques": {
+   "type": "longue focale (salon)",
+   "source_lumiere": "LED",
+   "lumens": 3000,
+   "lumens_norme": "ANSI",
+   "lumens_sans_norme": null,
+   "definition": "4K (3 840 × 2 160) par décalage de pixels",
+   "definition_px": 3840,
+   "ratio": "1 à 1,3:1",
+   "ratio_min": 1.0,
+   "ratio_max": 1.3,
+   "image_min_po": null,
+   "image_max_po": 150,
+   "zoom_optique": "oui",
+   "latence_ms": 5,
+   "latence_detail": "5 ms en 1080p 60 Hz et en 4K 60 Hz (balayage vertical max 60 Hz)",
+   "son_w": null,
+   "bruit_db": 26,
+   "fixation_plafond": "oui",
+   "batterie": null,
+   "systeme": "Google TV",
+   "poids_kg": 3.8
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": "B0FPQDW1P1",
+  "lienMarchand": null,
+  "sources": [
+   {
+    "label": "Fiche officielle BenQ",
+    "url": "https://www.benq.eu/fr-fr/projector/home-projectors/tk705i/spec.html",
+    "lu_le": "2026-12-02"
+   },
+   {
+    "label": "Fiche officielle BenQ (présentation)",
+    "url": "https://www.benq.eu/fr-fr/projector/home-projectors/tk705i.html",
+    "lu_le": "2026-12-02"
+   }
+  ],
+  "versions": [
+   {
+    "asin": "B0FPQDW1P1",
+    "nom": "TK705i"
+   }
+  ]
+ },
+ {
+  "id": "hisense-px3-pro",
+  "marque": "Hisense",
+  "modele": "PX3-Pro",
+  "categorie": "videoprojecteurs",
+  "pourQui": "Meuble télé contre le mur et son puissant : 50 W annoncés, rapport de projection de 0,22:1.",
+  "caracteristiques": {
+   "type": "ultra courte focale",
+   "source_lumiere": "laser",
+   "lumens": 3000,
+   "lumens_norme": "ANSI",
+   "lumens_sans_norme": null,
+   "definition": "4K (3 840 × 2 160) par décalage de pixels",
+   "definition_px": 3840,
+   "ratio": "0,22:1",
+   "ratio_min": 0.22,
+   "ratio_max": 0.22,
+   "image_min_po": 80,
+   "image_max_po": 150,
+   "zoom_optique": "non",
+   "latence_ms": 30,
+   "latence_detail": "« Input lag en mode jeu : ≤ 30 ms », sans définition ni fréquence",
+   "son_w": 50,
+   "bruit_db": null,
+   "fixation_plafond": null,
+   "batterie": null,
+   "systeme": "VIDAA",
+   "poids_kg": 9
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": "B0DMVPDKCH",
+  "lienMarchand": null,
+  "sources": [
+   {
+    "label": "Fiche officielle Hisense",
+    "url": "https://hisense.fr/produit/videoprojecteurs-laser/tout-videoprojecteurs-laser/laser-cinema/CONSOLE-PX3-PRO-HSN/p/000000000020014484",
+    "lu_le": "2026-12-02"
+   }
+  ],
+  "versions": [
+   {
+    "asin": "B0DMVPDKCH",
+    "nom": "PX3-Pro"
+   }
+  ]
+ },
+ {
+  "id": "hisense-c2-ultra",
+  "marque": "Hisense",
+  "modele": "C2 Ultra",
+  "categorie": "videoprojecteurs",
+  "pourQui": "Image orientable du mur au plafond, sur pied : zoom de 0,9 à 1,5:1, jusqu’à 300 pouces annoncés.",
+  "caracteristiques": {
+   "type": "sur pied orientable",
+   "source_lumiere": "triple laser",
+   "lumens": null,
+   "lumens_norme": null,
+   "lumens_sans_norme": 3000,
+   "definition": "4K (3 840 × 2 160) par décalage de pixels",
+   "definition_px": 3840,
+   "ratio": "0,9 à 1,5:1",
+   "ratio_min": 0.9,
+   "ratio_max": 1.5,
+   "image_min_po": 65,
+   "image_max_po": 300,
+   "zoom_optique": "oui",
+   "latence_ms": 60,
+   "latence_detail": "« Input lag en mode jeu : ≤ 60 ms », sans définition ni fréquence",
+   "son_w": 40,
+   "bruit_db": null,
+   "fixation_plafond": "oui",
+   "batterie": null,
+   "systeme": "VIDAA",
+   "poids_kg": 6.3
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": "B0DHHWGY8T",
+  "lienMarchand": null,
+  "sources": [
+   {
+    "label": "Fiche officielle Hisense",
+    "url": "https://hisense.fr/produit/videoprojecteurs-laser/tout-videoprojecteurs-laser/laser-projecteur/CONSOLE-C2TUK-Ultra-HSN/p/000000000020015225",
+    "lu_le": "2026-12-02"
+   }
+  ],
+  "versions": [
+   {
+    "asin": "B0DHHWGY8T",
+    "nom": "C2 Ultra"
+   }
+  ]
+ },
+ {
+  "id": "samsung-the-premiere-lpu7d",
+  "marque": "Samsung",
+  "modele": "The Premiere LPU7D",
+  "categorie": "videoprojecteurs",
+  "pourQui": "Meuble télé contre le mur avec les applications Samsung (Tizen) : 2 500 lumens ISO, 30 W de son.",
+  "caracteristiques": {
+   "type": "ultra courte focale",
+   "source_lumiere": "laser",
+   "lumens": 2500,
+   "lumens_norme": "ISO",
+   "lumens_sans_norme": null,
+   "definition": "4K (3 840 × 2 160) par décalage de pixels",
+   "definition_px": 3840,
+   "ratio": null,
+   "ratio_min": null,
+   "ratio_max": null,
+   "image_min_po": null,
+   "image_max_po": 120,
+   "zoom_optique": null,
+   "latence_ms": null,
+   "latence_detail": null,
+   "son_w": 30,
+   "bruit_db": null,
+   "fixation_plafond": "non",
+   "batterie": null,
+   "systeme": "Tizen",
+   "poids_kg": 9.2
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": "B0DMWS2L83",
+  "lienMarchand": null,
+  "sources": [
+   {
+    "label": "Fiche officielle Samsung",
+    "url": "https://www.samsung.com/fr/projectors/the-premiere/lpu7d-smart-4k-uhd-ultra-short-throwprojector-lpu7d-sp-lpu7dsaxxxe/",
+    "lu_le": "2026-12-02"
+   }
+  ],
+  "versions": [
+   {
+    "asin": "B0DMWS2L83",
+    "nom": "The Premiere LPU7D"
+   }
+  ]
+ },
+ {
+  "id": "valerion-visionmaster-pro2",
+  "marque": "Valerion",
+  "modele": "VisionMaster Pro2",
+  "categorie": "videoprojecteurs",
+  "pourQui": "Films et jeux dans une pièce sombre : 3 000 lumens ISO, 4 ms annoncés en 1080p 240 Hz, zoom optique.",
+  "caracteristiques": {
+   "type": "longue focale (salon)",
+   "source_lumiere": "triple laser",
+   "lumens": 3000,
+   "lumens_norme": "ISO",
+   "lumens_sans_norme": null,
+   "definition": "4K (3 840 × 2 160) par décalage de pixels",
+   "definition_px": 3840,
+   "ratio": "0,9 à 1,5:1",
+   "ratio_min": 0.9,
+   "ratio_max": 1.5,
+   "image_min_po": null,
+   "image_max_po": 300,
+   "zoom_optique": "oui",
+   "latence_ms": 4,
+   "latence_detail": "4 ms en 1080p 240 Hz ; 8 ms 1080p 120 Hz ; 15 ms 4K 60 Hz",
+   "son_w": 24,
+   "bruit_db": null,
+   "fixation_plafond": "oui",
+   "batterie": null,
+   "systeme": "Google TV",
+   "poids_kg": 7
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": "B0DSP4M85X",
+  "lienMarchand": null,
+  "sources": [
+   {
+    "label": "Fiche officielle Valerion",
+    "url": "https://www.valerion.com/eu/visionmaster-pro2",
+    "lu_le": "2026-12-02"
+   },
+   {
+    "label": "Fiche officielle Valerion (présentation)",
+    "url": "https://www.valerion.com/eu/product/valerion-visionmaster-pro2-pro-4k-rgb-triple-laser-projector-eu",
+    "lu_le": "2026-12-02"
+   }
+  ],
+  "versions": [
+   {
+    "asin": "B0DSP4M85X",
+    "nom": "VisionMaster Pro2"
+   }
+  ]
+ }
+]

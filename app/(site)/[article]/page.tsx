@@ -32,6 +32,7 @@ import { estAvisBase, metaAvisBase, PageAvisBase, slugsAvisBase } from './avis-b
 import { AutresFiches, CLASSEMENT_GLOBAL } from '@/components/blog/AutresFiches'
 import { estMarqueBase, metaMarqueBase, PageMarqueBase, slugsMarqueBase } from './marque-base'
 import { gabaritA, racineA, slugsRacine } from '@/components/ga/routes'
+import { gabaritC, racineC, slugsRacineGC } from '@/components/gc/routes'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? `https://${niche.domain}`
 
@@ -41,6 +42,7 @@ type Params = Promise<{ article: string }>
 
 export function generateStaticParams() {
   // Gabarit A (sites produits à mascotte) : seulement ses pages, aucune page de QRT.
+  if (gabaritC) return slugsRacineGC().map((article) => ({ article }))
   if (gabaritA) return slugsRacine().map((article) => ({ article }))
   // + catégories des fiches du gabarit commun (/<categorie>/<produit>) ; aucune sur QRT (siteActif.fiches = null).
   const categories = [...new Set((siteActif.fiches?.catalogue ?? []).map((p) => p.categorie))]
@@ -70,6 +72,7 @@ function extractBodyImageUrls(content: string): string[] {
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { article: slug } = await params
+  if (gabaritC) return racineC(slug)?.meta ?? {}
   if (gabaritA) return racineA(slug)?.meta ?? {}
   if (estClassement(slug)) return metaClassement(slug)
   if (estCollectionModele(slug)) return metaCollectionModele(slug)
@@ -107,6 +110,11 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 
 export default async function StandaloneArticlePage({ params }: { params: Params }) {
   const { article: slug } = await params
+  if (gabaritC) {
+    const r = racineC(slug)
+    if (!r) notFound()
+    return r.page
+  }
   if (gabaritA) {
     const r = racineA(slug)
     if (!r) notFound()

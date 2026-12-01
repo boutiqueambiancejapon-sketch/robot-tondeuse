@@ -187,6 +187,8 @@ export type SiteNiche = {
   fiches: FichesSite | null
   /** Gabarit « plan de la maison » (sites produits à mascotte, depuis le 30/11/2026) : textes et pages du site. */
   gabaritA?: import('../lib/ga/types').SiteA
+  /** Gabarit « Soirée canapé » (Meilleur Vidéoprojecteur, depuis le 02/12/2026) : textes et règles du site. */
+  gabaritC?: import('../lib/gc/types').SiteC
 }
 
 /** Lien du menu de secours ou du pied de page d'un site (niches/<site>/menu.ts). */
