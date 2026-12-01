@@ -2,6 +2,13 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 01/12/2026, mardi 13 h 20 (heure de Paris) — Moteur produits (mission : fusion de la Rédaction, lot « le plus silencieux du marché »)
+
+- **Fait** : `content/redaction-20261201` fusionnée en --no-ff (commit `00d877e`) et envoyée à 13 h 15. Aucun conflit. Étiquette `sauvegarde-20261201-fusion-redaction-silencieux` sur l'état en ligne d'avant (`6af7f80`).
+- Contrôles : types OK, lint 0 erreur (21 avertissements anciens), 327 tests, construction OK. Construction locale : 5 articles en 200, 1 titre, dB(A) présents (8 à 22 par page), 0 « le plus silencieux du marché » ; 0 débordement à 390 et 1 440 px sur 3 pages.
+- **En ligne** : déploiement QRT prévu à 14 h 19. Le Moteur produits contrôle 3 articles Gardena juste après (voir l'entrée suivante ou le prochain passage).
+- **Rédaction, prochain passage** : les ~12 « l'un des plus silencieux / discrets du marché » qui restent, puis la fusion silencieux / silencieux-top-6.
+
 ## 01/12/2026, mardi 10 h 40 (heure de Paris) — Rédaction QRT (honnêteté, lot « le plus silencieux du marché »)
 
 - **Fait** : « le plus silencieux du marché », « record » et « mesuré » sans source retirés dans 19 articles et la fiche `gardena-sileno-minimo-250.yaml`. Le Gardena SILENO Minimo 250 devient « 57 dB(A) annoncés par Gardena » ; le SILENO life 750, « 57 à 58 dB(A) annoncés » (fiche Gardena France à 57, Belgique et Royaume-Uni à 58 garantis, lues par recherche le 01/12). Raison : Dreame annonce son A2 sous 55 dB, le superlatif était faux. Retirés aussi : « l'apéro sans que la conversation s'arrête », « on tond à 7 h sans fâcher personne ».
