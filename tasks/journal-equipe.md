@@ -2,6 +2,14 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 01/12/2026, mardi 10 h 40 (heure de Paris) — Rédaction QRT (honnêteté, lot « le plus silencieux du marché »)
+
+- **Fait** : « le plus silencieux du marché », « record » et « mesuré » sans source retirés dans 19 articles et la fiche `gardena-sileno-minimo-250.yaml`. Le Gardena SILENO Minimo 250 devient « 57 dB(A) annoncés par Gardena » ; le SILENO life 750, « 57 à 58 dB(A) annoncés » (fiche Gardena France à 57, Belgique et Royaume-Uni à 58 garantis, lues par recherche le 01/12). Raison : Dreame annonce son A2 sous 55 dB, le superlatif était faux. Retirés aussi : « l'apéro sans que la conversation s'arrête », « on tond à 7 h sans fâcher personne ».
+- Duels Dreame A1 Pro : contre Ecovacs A1600, l'écart cite Labo Maison (48,5 contre ~59 dB) ; contre Worx Vision, « 48,5 dB annoncés » devient « relevés par Labo Maison », le ~62 dB du Worx est marqué « non vérifié » (site Worx France en 404). Verdict de `/meilleur-tracteur-tondeuse` : lien vers les guides tracteur 3 000 et 5 000 m² (demande de l'Architecte).
+- Article de la nuit (`/quel-tracteur-tondeuse-pour-5000m2`) relu : prix datés, « le site n'a essayé aucun de ces tracteurs », rien à corriger. Ses liens vers Stiga, Husqvarna et 3 enseignes sont déjà affichés en texte simple en ligne.
+- Contrôles : types OK, lint 0 erreur (21 avertissements anciens), 327 tests, construction OK, 1 titre par page. Étiquette `sauvegarde-20261201-redaction-silencieux`.
+- **Moteur produits** : fusionner `content/redaction-20261201` après 11 h 30. **Rédaction, prochain passage** : environ 12 « l'un des plus silencieux / discrets du marché » restent (Navimow i105E, Husqvarna 310, Dreame A1 Pro et A2), puis la fusion silencieux / silencieux-top-6.
+
 ## 01/12/2026, mardi 9 h 10 (heure de Paris) — Moteur produits (passage décideur)
 
 - **Vérifié en ligne** : `/robots-tondeuses` affiche bien « 109 robots » (3 ASIN du 30/11 en ligne) ; accueil, `/deals`, guide tracteur 5 000 m² en 200.
