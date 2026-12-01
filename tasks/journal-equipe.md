@@ -2,6 +2,14 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 01/12/2026, mardi 1 h 30 (heure belge) — Fiches produits QRT (lot 4 : 10 pages de gamme)
+
+- **Lot 4, 10 gammes indexées (0 noindex)**, des plus chères aux moins chères : Husqvarna Automower 305E à 410VE NERA (4 versions, adresse de la 410VE gardée), Kress Mission Mega (adresse de la KR136E gardée), Kress Mission (4), Ecovacs GOAT A1600 (LiDAR PRO et RTK), Mova LiDAX Ultra (3), Dreame A2 (adresse de l'A2 3000 gardée), Husqvarna Automower 308V/312V (adresse de la 312V gardée), Gardena smart SILENO free (4, adresse de la 1200 gardée), Ecovacs GOAT O RTK (2), Gardena smart SILENO max (4). Titres de 33 à 59 signes, 1 H1 par page, 0 « testé », 10 pages au plan, anciennes adresses en 308 vers la gamme.
+- **Page jumelle évitée** : 305E/310E et 405VE/410VE seules avaient 87 % de texte commun, d'où une seule gamme de 4 versions. Les autres pages d'une même marque : 7 à 79 %.
+- **Écartées (avis déjà rédigés, pour ne pas faire doublon)** : Dreame A3 AWD (`/avis-dreame-a3-awd-pro`), YUKA Mini 2 (`/avis-mammotion-yuka-mini-2`), Navimow série i (`/test-segway-navimow-i-series-avis`). **Contenu** : y ajouter le champ `base` (liste des versions) pour que la collection mène à ces pages.
+- **Corrigé dans le générateur** : « l'Ecovacs », « de l'Automower » au lieu de « le Ecovacs », « du Automower » (touchait déjà `/avis-ecovacs-goat-a3000-lidar`) ; prix au centime (999,99 € n'est plus arrondi à 1 000 €) ; versions de même surface regroupées (plus de « de 1 150 à 1 150 m² »).
+- Contrôles : types OK, lint 0 erreur (21 avertissements anciens), 331 tests OK, construction OK. Captures dans `~/drafts/qrt-fiches-lot4-20261201/`. Étiquette `sauvegarde-20261201-fiches-lot4-gammes`. **Moteur produits** : fusionner `content/fiches-lot4-gammes` (contient aussi le lot 3, pas encore en ligne), puis IndexNow. **Catalogue** : Navimow X3 (3 caractéristiques), Worx WR330E/WR318E/WR312E et iMOW 7 (7 sur 8), Navimow i108E/i105E (6).
+
 ## 30/11/2026, lundi 14 h 15 (heure de Paris) — Moteur produits (mission : fusion de la Rédaction, lot du bruit)
 
 - **Fait** : `content/redaction-20261130` fusionnée en --no-ff et envoyée à 13 h 16. Étiquettes : `sauvegarde-20261130-redaction-bruit` (Rédaction) et `sauvegarde-20261130-fusion-redaction` (état en ligne juste avant). Contrôles : types OK, lint 0 erreur (21 avertissements anciens), 327 tests, construction OK ; 5 pages modifiées sans débordement et avec 1 titre à 390 et 1 440 px.

@@ -2,7 +2,7 @@
  * lib/avis-gamme-texte.ts — phrases propres aux pages de gamme générées (/avis-<gamme>, lib/avis-base.ts) : réponse courte,
  * version à choisir selon la surface, écarts entre versions. Tout vient des chiffres de data/robots-tondeuses.json.
  */
-import { texteGuidage, type RobotBase } from './avis-base'
+import { du, le, Le, prixFr, texteGuidage, type RobotBase } from './avis-base'
 import type { Question } from './avis-base-texte'
 
 const nf = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 1 })
@@ -36,13 +36,16 @@ function ecarts(l: RobotBase[]) {
 export function introGamme(nom: string, robots: RobotBase[]): string[] {
   const l = parSurface(robots)
   const s = l.map((r) => r.surface_m2).filter((x): x is number => Boolean(x))
-  const p = l.filter((r) => r.prix_eur)
-  const dates = p.map((r) => r.prix_lu_le).filter((x): x is string => Boolean(x)).sort()
+  const p = l.map((r) => r.prix_eur).filter((x): x is number => Boolean(x))
+  const dates = l.filter((r) => r.prix_eur).map((r) => r.prix_lu_le).filter((x): x is string => Boolean(x)).sort()
   const { communs, variables } = ecarts(l)
-  const out = [
-    `Le ${nom} existe en ${l.length} versions${s.length ? `, de ${borne(s)} m² annoncés` : ''}${p.length ? `, pour ${borne(p.map((r) => r.prix_eur as number))} € en prix public de la marque${dates.length ? ` (relevé du ${dateFr(dates.at(-1) as string)})` : ''}` : ''}.`,
-  ]
-  if (communs.length) out.push(`Toutes partagent ${communs.join(', ')}. ${variables.length ? `Changent d’une version à l’autre : la surface, ${variables.map((c) => c.label).join(', ')} et le prix.` : 'Seuls la surface et le prix changent.'}`)
+  const unique = (x: number[]) => new Set(x).size === 1
+  const surface = s.length ? (unique(s) ? `, toutes annoncées pour ${borne(s)} m²` : `, de ${borne(s)} m² annoncés`) : ''
+  const prix = p.length ? `, pour ${unique(p) ? prixFr(p[0]) : `${prixFr(Math.min(...p))} à ${prixFr(Math.max(...p))}`} € en prix public de la marque${dates.length ? ` (relevé du ${dateFr(dates.at(-1) as string)})` : ''}` : ''
+  const out = [`${Le(nom)} existe en ${l.length} versions${surface}${prix}.`]
+  const change = [...(unique(s) ? [] : ['la surface']), ...variables.map((c) => c.label), ...(p.length > 1 && !unique(p) ? ['le prix'] : [])]
+  const liste = change.length > 1 ? `${change.slice(0, -1).join(', ')} et ${change.at(-1)}` : (change[0] ?? '')
+  if (communs.length) out.push(`Toutes partagent ${communs.join(', ')}. ${change.length ? `${change.length > 1 ? 'Changent' : 'Change'} d’une version à l’autre : ${liste}.` : 'Rien d’autre ne change dans les fiches officielles.'}`)
   return out
 }
 
@@ -50,18 +53,27 @@ export function introGamme(nom: string, robots: RobotBase[]): string[] {
 export function questionsGamme(nom: string, robots: RobotBase[]): Question[] {
   const l = parSurface(robots).filter((r) => r.surface_m2)
   const q: Question[] = []
-  if (l.length > 1)
+  // Versions de même surface regroupées : « le KR120E (699 €) ou le KR121E (799 €) », jamais « de 1 150 à 1 150 m² ».
+  const groupes = [...new Set(l.map((r) => r.surface_m2 as number))].map((m2) => ({ m2, rs: l.filter((r) => r.surface_m2 === m2).sort((a, b) => (a.prix_eur ?? 0) - (b.prix_eur ?? 0)) }))
+  const versions = (rs: RobotBase[]) => rs.map((r) => `${le(r.modele)}${r.prix_eur ? ` (${prixFr(r.prix_eur)} €)` : ''}`).join(' ou ')
+  const { variables: diff } = ecarts(l)
+  if (l.length > 1 && groupes.length > 1)
     q.push({
-      q: `Quelle version du ${nom} choisir ?`,
-      a: `${l
-        .map((r, i) => `${i === 0 ? 'jusqu’à' : `de ${nf.format(surfaceConfort(l[i - 1].surface_m2 as number))} à`} ${nf.format(surfaceConfort(r.surface_m2 as number))} m² de pelouse, le ${r.modele}${r.prix_eur ? ` (${nf.format(r.prix_eur)} €)` : ''}`)
+      q: `Quelle version ${du(nom)} choisir ?`,
+      a: `${groupes
+        .map((g, i) => `${i === 0 ? 'jusqu’à' : `de ${nf.format(surfaceConfort(groupes[i - 1].m2))} à`} ${nf.format(surfaceConfort(g.m2))} m² de pelouse, ${versions(g.rs)}`)
         .join(' ; ')
         .replace(/^./, (c) => c.toUpperCase())}. On garde un quart de marge sous la surface annoncée, pour les semaines de forte pousse et les terrains découpés.`,
+    })
+  else if (l.length > 1)
+    q.push({
+      q: `Quelle version ${du(nom)} choisir ?`,
+      a: `Les ${l.length} versions annoncent ${nf.format(groupes[0].m2)} m², soit environ ${nf.format(surfaceConfort(groupes[0].m2))} m² de pelouse avec un quart de marge : ${versions(l)}. ${diff.length ? `Le choix se fait sur ${diff.map((c) => c.label).join(' et ')}, détaillés à la question suivante.` : 'Seul le prix les sépare.'}`,
     })
   const { variables, val } = ecarts(l)
   if (variables.length)
     q.push({
-      q: `Quelles différences entre les versions du ${nom} ?`,
+      q: `Quelles différences entre les versions ${du(nom)} ?`,
       a: variables.map((c) => `${c.label.replace(/^./, (x) => x.toUpperCase())} : ${l.map((r) => `${val(r, c)} (${r.modele})`).join(', ')}`).join('. ') + '. Chiffres annoncés par la marque.',
     })
   return q

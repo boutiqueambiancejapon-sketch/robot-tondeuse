@@ -143,6 +143,102 @@
           ]
         }
       ]
+    },
+    {
+      "n": 4,
+      "publie_le": "2026-12-01",
+      "ids": [],
+      "gammes": [
+        {
+          "id": "husqvarna-automower-410ve-nera",
+          "nom": "Husqvarna Automower 305E à 410VE NERA",
+          "ids": [
+            "husqvarna-automower-410ve-nera",
+            "husqvarna-automower-405ve-nera",
+            "husqvarna-automower-310e-nera",
+            "husqvarna-automower-305e-nera"
+          ]
+        },
+        {
+          "id": "kress-kr136e",
+          "nom": "Kress Mission Mega",
+          "ids": [
+            "kress-kr136e",
+            "kress-kr133e"
+          ]
+        },
+        {
+          "id": "kress-mission",
+          "nom": "Kress Mission",
+          "ids": [
+            "kress-kr123e",
+            "kress-kr122e",
+            "kress-kr121e",
+            "kress-kr120e"
+          ]
+        },
+        {
+          "id": "ecovacs-goat-a1600",
+          "nom": "Ecovacs GOAT A1600",
+          "ids": [
+            "ecovacs-goat-a1600-lidar-pro",
+            "ecovacs-goat-a1600-rtk"
+          ]
+        },
+        {
+          "id": "mova-lidax-ultra",
+          "nom": "Mova LiDAX Ultra",
+          "ids": [
+            "mova-lidax-ultra-1600",
+            "mova-lidax-ultra-1200",
+            "mova-lidax-ultra-800"
+          ]
+        },
+        {
+          "id": "dreame-a2-3000",
+          "nom": "Dreame A2",
+          "ids": [
+            "dreame-a2-3000",
+            "dreame-a2-1200"
+          ]
+        },
+        {
+          "id": "husqvarna-automower-312v",
+          "nom": "Husqvarna Automower 308V/312V",
+          "ids": [
+            "husqvarna-automower-312v",
+            "husqvarna-automower-308v"
+          ]
+        },
+        {
+          "id": "gardena-smart-sileno-free-1200",
+          "nom": "Gardena smart SILENO free",
+          "ids": [
+            "gardena-smart-sileno-free-1200",
+            "gardena-smart-sileno-free-800",
+            "gardena-smart-sileno-free-650",
+            "gardena-smart-sileno-free-600"
+          ]
+        },
+        {
+          "id": "ecovacs-goat-o-rtk",
+          "nom": "Ecovacs GOAT O RTK",
+          "ids": [
+            "ecovacs-goat-o1200-rtk",
+            "ecovacs-goat-o800-rtk"
+          ]
+        },
+        {
+          "id": "gardena-smart-sileno-max",
+          "nom": "Gardena smart SILENO max",
+          "ids": [
+            "gardena-smart-sileno-max-1500",
+            "gardena-smart-sileno-max-1200",
+            "gardena-smart-sileno-max-1000",
+            "gardena-smart-sileno-max-800"
+          ]
+        }
+      ]
     }
   ]
 }

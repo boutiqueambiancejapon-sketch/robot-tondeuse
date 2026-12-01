@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { caracteristiques, gammesPubliees, idsPublies, indexable, LOTS, MAX_PAR_LOT, nbSourcees, redirectionsGammes, slugAvis, titreAvis, titreGamme, type RobotBase } from '@/lib/avis-base'
+import { au, caracteristiques, du, gammesPubliees, Le, le, idsPublies, indexable, LOTS, MAX_PAR_LOT, nbSourcees, redirectionsGammes, slugAvis, titreAvis, titreGamme, type RobotBase } from '@/lib/avis-base'
 import { forcesLimites, mauvaisChoix, questions } from '@/lib/avis-base-texte'
 import { getAllStandaloneArticles } from '@/lib/articles'
 import { avisBaseIndexables, BASE, gammeDe, hrefRobot, slugsAvisBase } from '@/lib/server/avis-base'
@@ -58,14 +58,22 @@ describe('pages de gamme (propriétaire, 29/11/2026 : une page par gamme)', () =
     }
     expect(redirectionsGammes()).toContainEqual({ source: '/avis-kress-kr285e', destination: '/avis-kress-eyepilot-4x4-rtk' })
   })
-  it('lot 3 : chaque page de gamme est indexable, titre de 60 signes au plus, question « quelle version »', () => {
+  it('lots 3 et 4 : chaque page de gamme est indexable, titre de 60 signes au plus, question « quelle version »', () => {
     for (const g of gammes) {
       const rs = g.ids.map(robot)
       expect(indexable(rs[0], BASE).ok, g.id).toBe(true)
       expect(titreGamme(g.nom, rs).length).toBeLessThanOrEqual(60)
-      expect(questionsGamme(g.nom, rs)[0].q).toBe(`Quelle version du ${g.nom} choisir ?`)
+      expect(questionsGamme(g.nom, rs)[0].q).toBe(`Quelle version ${du(g.nom)} choisir ?`)
     }
     expect(avisBaseIndexables().map((x) => x.slug)).toContain('avis-mammotion-yuka')
+    expect(avisBaseIndexables().map((x) => x.slug)).toContain('avis-ecovacs-goat-a1600')
+    expect(redirectionsGammes()).toContainEqual({ source: '/avis-husqvarna-automower-405ve-nera', destination: '/avis-husqvarna-automower-410ve-nera' })
+  })
+  it('élision devant une voyelle, jamais devant un h aspiré ni un Y', () => {
+    expect(du('Ecovacs GOAT A1600')).toBe('de l’Ecovacs GOAT A1600')
+    expect(Le('Automower 305E')).toBe('L’Automower 305E')
+    expect(au('Husqvarna Automower 312V')).toBe('au Husqvarna Automower 312V')
+    expect(le('YUKA 1000')).toBe('le YUKA 1000')
   })
 })
 

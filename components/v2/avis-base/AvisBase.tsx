@@ -19,7 +19,7 @@ import type { ProduitGabarit } from '@/components/v2/gabarits/types'
 import type { FicheNote } from '@/lib/fiche-note'
 import { dateFr } from '@/lib/fiche-note'
 import type { Ligne, Question } from '@/lib/avis-base-texte'
-import type { RobotBase } from '@/lib/avis-base'
+import { au, du, type RobotBase } from '@/lib/avis-base'
 import { niche } from '@/niche.config'
 
 export type DonneesAvis = {
@@ -110,8 +110,8 @@ export function AvisBase({ d }: { d: DonneesAvis }) {
           </div>
         </section>
 
-        <Liste id="forces" titre={`Points forts du ${nom}, chiffres à l’appui`} lignes={d.forces} />
-        <Liste id="limites" titre={`Limites du ${nom}`} lignes={d.limites} />
+        <Liste id="forces" titre={`Points forts ${du(nom)}, chiffres à l’appui`} lignes={d.forces} />
+        <Liste id="limites" titre={`Limites ${du(nom)}`} lignes={d.limites} />
 
         {d.mauvais.length ? (
           <section className="art-sec" aria-labelledby="mauvais-choix">
@@ -126,7 +126,7 @@ export function AvisBase({ d }: { d: DonneesAvis }) {
           </section>
         ) : null}
 
-        <Alternatives items={d.alternatives} titre={`Alternatives au ${nom}`} />
+        <Alternatives items={d.alternatives} titre={`Alternatives ${au(nom)}`} />
 
         {r.sources?.length ? (
           <p className="g-note">

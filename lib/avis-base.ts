@@ -55,6 +55,17 @@ const nf = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 1 })
 const GUIDAGE: Record<string, string> = { rtk: 'GPS RTK', lidar: 'LiDAR', vision: 'caméra', fil: 'câble périphérique' }
 const CONNEXION: Record<string, string> = { wifi: 'wifi', bluetooth: 'Bluetooth', '4g': '4G' }
 
+/** Articles devant un nom de robot : « l’Ecovacs », « de l’Automower », mais « le Husqvarna » (h aspiré), « le YUKA ». */
+const voyelle = (nom: string) => /^[aeiouéèêâîôû]/i.test(nom)
+export const le = (nom: string) => (voyelle(nom) ? `l’${nom}` : `le ${nom}`)
+export const Le = (nom: string) => (voyelle(nom) ? `L’${nom}` : `Le ${nom}`)
+export const du = (nom: string) => (voyelle(nom) ? `de l’${nom}` : `du ${nom}`)
+export const au = (nom: string) => (voyelle(nom) ? `à l’${nom}` : `au ${nom}`)
+
+/** Prix au centime près quand il en a (999,99 € reste 999,99 €, jamais arrondi à 1 000 €). */
+const nf2 = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+export const prixFr = (eur: number) => (Number.isInteger(eur) ? new Intl.NumberFormat('fr-FR').format(eur) : nf2.format(eur))
+
 export const texteGuidage = (g: string) => g.split('+').map((x) => GUIDAGE[x] ?? x).join(' + ')
 
 /** Caractéristiques publiées, dans l'ordre du tableau. Une valeur absente n'apparaît pas (jamais « 0 »). */
@@ -120,7 +131,7 @@ export function descriptionAvis(r: RobotBase): string {
     note !== null ? `note ${noteFr(note)}/10 sur la fiche officielle` : 'fiche officielle chiffrée',
     r.surface_m2 ? `${nf.format(r.surface_m2)} m²` : null,
     r.pente_pct ? `${r.pente_pct} % de pente` : null,
-    r.prix_eur ? `${nf.format(r.prix_eur)} € prix public` : null,
+    r.prix_eur ? `${prixFr(r.prix_eur)} € prix public` : null,
   ].filter(Boolean)
   return `${nomRobot(r)} : ${parts.join(', ')}. Radar face à ses rivaux, points forts, limites et alternatives, sans essai.`
 }
@@ -140,6 +151,6 @@ export function titreGamme(nom: string, robots: RobotBase[]): string {
 
 export function descriptionGamme(nom: string, robots: RobotBase[]): string {
   const p = robots.map((r) => r.prix_eur).filter((x): x is number => Boolean(x))
-  const prix = p.length ? `, de ${nf.format(Math.min(...p))} à ${nf.format(Math.max(...p))} € prix public` : ''
+  const prix = p.length ? (Math.min(...p) === Math.max(...p) ? `, ${prixFr(p[0])} € prix public` : `, de ${prixFr(Math.min(...p))} à ${prixFr(Math.max(...p))} € prix public`) : ''
   return `${nom} : ${robots.length} versions comparées${prix}. Note, radar face aux rivaux, limites et version à choisir selon le jardin, sans essai.`
 }
