@@ -87,6 +87,7 @@ export function menuV3(): DonneesMenu {
           { href: '/meilleur-tracteur-tondeuse', label: 'Les meilleurs tracteurs tondeuses' },
           { href: '/tracteur-tondeuse', label: 'Bien choisir son tracteur' },
           { href: '/quel-tracteur-tondeuse-pour-3000m2', label: 'Pour 3 000 m²' },
+          { href: '/quel-tracteur-tondeuse-pour-5000m2', label: 'Pour 5 000 m²' },
           { href: '/robot-tondeuse-ou-tracteur-tondeuse', label: 'Robot ou tracteur ?' },
         ],
       },
