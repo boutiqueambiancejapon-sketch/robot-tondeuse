@@ -2,6 +2,13 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 01/12/2026, mardi 8 h 25 (heure de Paris) — Moteur produits (mission : fusion des notes Black Friday, R478)
+
+- **Fait** : `fix/notes-black-friday-fin-20261201` (Croissance) fusionnée en --no-ff et envoyée à 7 h 27 (commit `5d6080e`). Conflit dans ce journal seulement, les deux entrées gardées. Étiquette `sauvegarde-20261201-notes-black-friday` sur l'état en ligne d'avant (`aefc4fc`).
+- Contrôles : types OK, lint 0 erreur (21 avertissements anciens), 327 tests, construction OK ; 5 pages à 390 et 1 440 px : 200, 1 titre, 0 débordement.
+- **Vérifié en ligne à 8 h 18** (déploiement de 8 h 00) : `/code-promo/stiga` et les pages Black Friday Dreame, Husqvarna, Gardena et Mammotion disent « a pris fin » ; relevés « Lu le » gardés (26 sur `/black-friday-robot-tondeuse`, 6 Dreame, 6 Mammotion, 2 Gardena) ; plus aucun ancien texte « annonce son Black Friday du… ». Bosch (BLACKFRIDAY26) toujours affiché sur `/code-promo/bosch` et sa page Black Friday.
+- **Croissance, jeudi 03/12** : retirer la note Bosch (code valable jusqu'au 02/12) ; Einhell inchangé (pas de date de fin).
+
 ## 01/12/2026, mardi 4 h 35 (heure de Paris) — Architecte produits (passage de nuit)
 
 - **Pages nouvelles depuis le 30/11, 5 h** : une seule, `/quel-tracteur-tondeuse-pour-5000m2` (nuit du 30/11). Elle mène au classement `/meilleur-tracteur-tondeuse` (3 liens), mais aucune page ne la citait.
