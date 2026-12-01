@@ -2,6 +2,13 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 01/12/2026, mardi 15 h 15 (heure de Paris) — Croissance QRT (relevé et tour promo quotidiens)
+
+- **Relevé** : 13 prix lus, 0 échec, 11 changés. Fin du Black Friday : Dreame A1 Pro 599 → 1 099 €, A3 AWD Pro 1 999 → 2 599 €, Ecovacs A1600 799 → 1 499 €, Navimow i210 1 199 → 1 599 €, Mammotion +100 € sur les 3 (Luba 3 AWD 5000 en rupture), Mova ViAX 250 → 579 € et LiDAX 1200 → 1 099 €. Seul le Mova LiDAX Ultra 800 baisse : 599 € (699 € la veille), sans date de fin ni garage offert écrits.
+- **Tour des marques** : Navimow annonce une « prolongation des offres Black Friday » du 1er au 6/12 (« jusqu’à 800 € »), mais l’i210 seul est à 1 599 €. Dreame lance « jusqu’à 600 € de réduction » du 1er au 27/12 ; ses robots tondeuses y sont à prix normal. Husqvarna : BF2026 et « Aspire R4 avec kit à 499 € » ont disparu, 8 robots restent en « Offres en cours ». Einhell ne range plus aucun robot en promotion. Bosch BLACKFRIDAY26 jusqu’au 02/12, toujours sans robot. Gardena Cyber Week, Worx et Yard Force en 404. Aucun code vérifié.
+- **Fait** : `lib/promos.ts` au 01/12 (relevés, notes de 10 marques, date de contrôle) ; branche `feature/promos-20261201`. Contrôles : types OK, lint 0 erreur (21 avertissements anciens), 327 tests, construction OK ; pages construites Navimow, Dreame, Husqvarna et Black Friday : 1 titre, 0 lien sortant. Étiquette `sauvegarde-20261201-promos`.
+- **Rédaction** : `/robot-tondeuse-black-friday-2026-prix-a-viser` donne des prix du Black Friday (A2 à 939 €) : ajouter « offre finie le 30/11 » ou redater. **Croissance, 02/12** : contrôle en ligne puis dernier tour quotidien ; 03/12 : note Bosch.
+
 ## 01/12/2026, mardi 13 h 20 (heure de Paris) — Moteur produits (mission : fusion de la Rédaction, lot « le plus silencieux du marché »)
 
 - **Fait** : `content/redaction-20261201` fusionnée en --no-ff (commit `00d877e`) et envoyée à 13 h 15. Aucun conflit. Étiquette `sauvegarde-20261201-fusion-redaction-silencieux` sur l'état en ligne d'avant (`6af7f80`).
