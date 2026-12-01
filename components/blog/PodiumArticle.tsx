@@ -11,6 +11,7 @@ import { offresRelevees } from '@/lib/offres-releves'
 import { prixBas, type ProduitCite } from '@/lib/produits-cites'
 import { CATALOGUE } from '@/lib/radar-fiche'
 import { amazonHref } from '@/lib/utils/affiliate'
+import { aUneSourcePhoto, photoProduit } from '@/lib/server/photos-produits'
 
 /** Classements : adresses « meilleur-… » et « …-top-N… ». */
 export const estClassementArticle = (slug: string) => /^meilleur-|-top-\d/.test(slug)
@@ -39,6 +40,7 @@ function marche(p: ProduitCite, i: number): MarchePodium {
       nom: p.name,
       marque: marque(p.name),
       img: p.image ?? null,
+      photo: p.image ? null : robot ? photoProduit(robot.id) : null,
       note,
       prix: releve?.prix ?? null,
       prixDate: releve?.date ?? null,
@@ -47,6 +49,18 @@ function marche(p: ProduitCite, i: number): MarchePodium {
   }
 }
 
+/**
+ * Un produit monte sur le podium seulement s'il a une photo : image de l'encart ou de sa fiche produit, sinon photo de la
+ * base (fichier hébergé ou fiche Amazon). Consigne du propriétaire, 30/11/2026 : « aucun produit sans photo ».
+ */
+export function aPhotoPodium(p: ProduitCite): boolean {
+  if (p.image) return true
+  const r = robotCite(p)
+  return r ? aUneSourcePhoto(r) : false
+}
+
 export function PodiumArticle({ produits }: { produits: ProduitCite[] }) {
-  return <Podium marches={produits.slice(0, 3).map(marche)} place="classement-podium" />
+  // Rang d'origine gardé : « 3e de l'article » reste vrai même si le 2e, sans photo, est retiré.
+  const marches = produits.map((p, i) => ({ p, i })).filter(({ p }) => aPhotoPodium(p)).slice(0, 3).map(({ p, i }) => marche(p, i))
+  return marches.length ? <Podium marches={marches} place="classement-podium" /> : null
 }

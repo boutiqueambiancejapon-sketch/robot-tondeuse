@@ -121,9 +121,16 @@ export type ProduitCatalogue = {
   lienMarchand?: { marchand: string; url: string } | null
   sources: SourceDatee[]
   faq?: { q: string; r: string }[]
+  /** Photo principale Amazon : adresse servie telle quelle (jamais copiée), relevée avec le prix, 24 h au plus. */
+  image?: string | null
+  /** Versions d'une gamme (une fiche par gamme) : la première porte le prix et la photo de la fiche. */
+  versions?: VersionProduit[]
   /** Données d'exemple du site modèle : bandeau « exemple » sur la fiche, jamais en ligne. */
   exemple?: boolean
 }
+
+/** Version vendue d'une gamme : son ASIN, et prix et photo du dernier relevé Amazon. */
+export type VersionProduit = { asin: string; nom: string; detail?: string; prix?: number | null; image?: string | null; dispo?: string | null }
 
 /** Palier d'un critère : à partir de `des` (ou jusqu'à `des` si le critère est « plus bas = mieux »), `points`. */
 export type Palier = { des: number; points: number }
@@ -178,6 +185,8 @@ export type SiteNiche = {
   indexable: boolean
   partenaires: Partenaire[]
   fiches: FichesSite | null
+  /** Gabarit « plan de la maison » (sites produits à mascotte, depuis le 30/11/2026) : textes et pages du site. */
+  gabaritA?: import('../lib/ga/types').SiteA
 }
 
 /** Lien du menu de secours ou du pied de page d'un site (niches/<site>/menu.ts). */

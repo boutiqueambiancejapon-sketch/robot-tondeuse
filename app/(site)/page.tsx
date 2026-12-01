@@ -1,3 +1,4 @@
+import { accueilA, metaAccueilA } from '@/components/ga/routes'
 import Link from 'next/link'
 import { LawnHero } from '@/components/v2/LawnHero'
 import { HomePicks } from '@/components/v2/home/HomePicks'
@@ -15,7 +16,14 @@ const SURFACES = [
   { label: 'Plus de 2 000 m²', hint: 'terrain, verger' },
 ]
 
+export function generateMetadata() {
+  // Gabarit A (sites produits à mascotte) : titre et description du site ; QRT garde ceux du layout.
+  return metaAccueilA() ?? {}
+}
+
 export default function HomePage() {
+  const a = accueilA()
+  if (a) return a
   const count = countRobots()
   return (
     <main id="main-content" className="v2">

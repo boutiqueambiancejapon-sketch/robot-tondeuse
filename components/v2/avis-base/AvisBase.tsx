@@ -38,6 +38,8 @@ export type DonneesAvis = {
   mauvais: string[]
   alternatives: Alternative[]
   faq: Question[]
+  /** Page « Robot tondeuse <marque> » indexable, si elle existe : étape du fil d'Ariane. */
+  hrefMarque?: string
 }
 
 /** « site officiel Mammotion (fr.mammotion.com) » ; un fichier de données sur un CDN : « tableau technique officiel ». */
@@ -73,7 +75,7 @@ export function AvisBase({ d }: { d: DonneesAvis }) {
   return (
     <main id="main-content" className="v2">
       <article className="wrap art">
-        <PageTitle title={`Avis ${g?.nom ?? nom}`} pose="lecture" crumbs={[{ href: '/', label: 'Accueil' }, { href: '/marques', label: 'Marques' }, { label: `Avis ${r.marque}` }]} />
+        <PageTitle title={`Avis ${g?.nom ?? nom}`} pose="lecture" crumbs={[{ href: '/', label: 'Accueil' }, { href: '/marques', label: 'Marques' }, ...(d.hrefMarque ? [{ href: d.hrefMarque, label: r.marque }, { label: g ? `Avis ${g.nom}` : `Avis ${r.modele}` }] : [{ label: `Avis ${r.marque}` }])]} />
         <AuthorByline authorSlug={author.slug} authorName={author.name} publishedAt={d.publie} updatedAt={d.modifie} />
         {g ? <p>{introGamme(g.nom, g.robots).join(' ')}</p> : null}
         <PhotoFiche produit={d.photo} />

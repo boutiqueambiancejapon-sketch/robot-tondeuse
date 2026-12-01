@@ -32,6 +32,11 @@ export async function resolve(specifier, context, next) {
 }
 
 export async function load(url, context, next) {
+  // `import x from './a.json'` in TypeScript (Next.js accepts it) has no `with { type: 'json' }`: plain Node refuses it
+  // (ERR_IMPORT_ATTRIBUTE_MISSING, niches/_modele/catalogue.json, 30/11/2026). Served here as a module with a default export.
+  if (url.startsWith('file:') && url.endsWith('.json') && !context.importAttributes?.type) {
+    return { format: 'module', source: `export default ${readFileSync(fileURLToPath(url), 'utf8')}`, shortCircuit: true }
+  }
   if (!/\.(ts|tsx|mts)$/.test(url)) return next(url, context)
   const source = readFileSync(fileURLToPath(url), 'utf8')
   const out = ts.transpileModule(source, {

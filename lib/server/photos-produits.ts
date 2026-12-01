@@ -32,6 +32,16 @@ export function photoProduit(...cles: (string | undefined)[]): PhotoProduit | nu
   return choisirPhoto(cles.filter((c): c is string => Boolean(c)), photosHebergees(), releveAmazon as RelevePhotosAmazon)
 }
 
+/**
+ * Le robot a-t-il une source de photo : fichier hébergé (id ou adresse de fiche) ou fiche Amazon (ASIN), dont la photo
+ * arrive avec le relevé du soir ? Sans aucune des deux, il ne sort plus en carte (collection, podium, classement) :
+ * consigne du propriétaire du 30/11/2026, « aucun produit sans photo ».
+ */
+export function aUneSourcePhoto(r: { id: string; asin?: string | null }, slug?: string): boolean {
+  const h = photosHebergees()
+  return h.has(r.id) || (slug ? h.has(slug) : false) || Boolean(r.asin)
+}
+
 /** Robot de la base prêt pour CarteProduit, Podium, Alternatives et le haut de fiche. `href` : adresse de sa fiche. */
 export function produitGabarit(r: RobotCatalogue, href?: string, slug?: string): ProduitGabarit {
   return {

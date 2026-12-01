@@ -1,0 +1,104 @@
+/*
+ * Gabarit A « plan de la maison » (maquette validée le 29/11/2026 : /var/www/toutou-maquettes/robot-aspirateur/a/a.css).
+ * Mêmes mesures que la maquette ; couleurs et polices en variables (niches/<site>/theme.css). Tout est sous .ga :
+ * chargé seulement par les sites du gabarit A (alias @site-actif/gabarit.css), jamais par QRT.
+ */
+.ga{background:var(--a-fond);color:var(--a-encre);font:16px/1.5 var(--a-f);min-height:100vh}
+.ga *{box-sizing:border-box}
+.ga a{color:inherit}
+.ga img{max-width:100%;display:block}
+.ga .wrap{max-width:1160px;margin:0 auto;padding:0 var(--a-pad)}
+.ga .mono{font-family:var(--a-m);font-weight:500;letter-spacing:.02em}
+.ga .k{font:700 11px var(--a-m);text-transform:uppercase;letter-spacing:.08em;color:var(--a-doux)}
+.ga h1,.ga h2,.ga h3{font-family:var(--a-f)}
+
+/* En-tête */
+.ga .hd{position:sticky;top:0;z-index:20;background:var(--a-fond);border-bottom:1px solid var(--a-trait)}
+.ga .hd .wrap{display:flex;align-items:center;gap:18px;height:62px}
+.ga .logo{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:-.02em;text-decoration:none;font-size:17px}
+.ga .logo i{font-style:normal;color:var(--a-orange)}
+.ga .logo img{width:40px;height:auto}
+/* Logo sur une seule ligne (bug iPhone du 30/11/2026 : « Quel / Robot » sur deux lignes, « Aspirateur » à part). */
+.ga .logo{min-width:0}.ga .logo-t{white-space:nowrap}
+@media(max-width:380px){.ga .logo{font-size:15px;gap:6px}.ga .logo img{width:32px}.ga .hd .wrap{gap:10px}}
+.ga .nav{display:none;gap:22px;margin-left:12px;font-weight:600;font-size:15px}
+.ga .nav a{text-decoration:none}.ga .nav a:hover{color:var(--a-orange-fonce)}
+.ga .hd .sp{flex:1}
+.ga .btn-m{font:700 12px var(--a-m);background:var(--a-carte);border:0;border-radius:99px;padding:9px 13px;color:var(--a-encre);cursor:pointer}
+.ga .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;background:var(--a-bouton);color:var(--a-blanc);font:700 16px var(--a-f);border:0;border-radius:99px;padding:14px 20px;text-decoration:none;cursor:pointer}
+.ga .btn:hover{background:var(--a-encre)}
+.ga .btn.ghost{background:transparent;color:var(--a-encre);box-shadow:inset 0 0 0 1.5px var(--a-encre)}
+.ga .btn.petit{font-size:14px;padding:10px 14px}
+
+/* Menu (iPhone) */
+.ga .menu{position:fixed;inset:0;z-index:50;background:var(--a-fond);overflow-y:auto;padding:0 var(--a-pad) 40px}
+.ga .menu[hidden]{display:none}
+.ga .menu .top{display:flex;justify-content:space-between;align-items:center;height:62px;border-bottom:1px solid var(--a-trait);margin-bottom:14px}
+.ga .menu h2{font:700 11px var(--a-m);text-transform:uppercase;letter-spacing:.08em;color:var(--a-doux);margin:18px 0 8px}
+.ga .menu ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.ga .menu li a{display:flex;justify-content:space-between;gap:10px;background:var(--a-carte);border-radius:var(--a-r-s);padding:13px 16px;text-decoration:none;font-weight:600}
+.ga .menu li a small{font:500 12px var(--a-m);color:var(--a-doux)}
+
+/* Accueil */
+.ga .hero{padding:18px 0 8px;display:flex;flex-direction:column}
+.ga .hero .plan{order:2;margin-top:18px}
+.ga .hero h1{font-size:30px;line-height:1.08;letter-spacing:-.035em;margin:16px 0 10px;font-weight:800}
+.ga .hero h1 em,.ga h1 em{font-style:normal;color:var(--a-orange-fonce)}
+.ga .hero p{color:var(--a-doux);margin:0 0 18px;max-width:34em}
+.ga .plan{border-radius:var(--a-r);overflow:hidden;background:var(--a-carte);position:relative}
+.ga .plan img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}
+.ga .quiz{background:var(--a-encre);color:var(--a-blanc);border-radius:var(--a-r);padding:20px;margin:18px 0}
+.ga .quiz h2{margin:0 0 4px;font-size:21px;letter-spacing:-.02em}
+.ga .quiz .q{margin:14px 0 6px;font:700 11px var(--a-m);text-transform:uppercase;letter-spacing:.08em;color:var(--a-sur-encre)}
+.ga .ch{display:flex;flex-wrap:wrap;gap:8px}
+.ga .ch button{font:600 15px var(--a-f);color:var(--a-blanc);background:transparent;border:1.5px solid var(--a-trait-encre);border-radius:99px;padding:9px 14px;white-space:nowrap;cursor:pointer}
+.ga .ch button[aria-pressed=true]{background:var(--a-bouton);border-color:var(--a-bouton)}
+.ga .quiz .res{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;padding-top:16px;border-top:1px solid var(--a-trait-encre-2)}
+.ga .quiz .res b{font:800 34px var(--a-f);color:var(--a-orange)}
+.ga .quiz .res span{color:var(--a-sur-encre-clair);font-size:14px}
+.ga .quiz .regles{font-size:13px;color:var(--a-sur-encre-clair);margin:12px 0 0}
+
+.ga .sec{margin:34px 0}
+.ga .sec h2{font-size:24px;letter-spacing:-.03em;margin:0 0 4px;font-weight:800}
+.ga .sec .sub{color:var(--a-doux);margin:0 0 16px;font-size:15px}
+.ga .podium{display:grid;gap:12px}
+.ga .pc{background:var(--a-carte);border-radius:var(--a-r);padding:16px;display:grid;grid-template-columns:auto 1fr auto;gap:4px 14px;align-items:center;text-decoration:none}
+.ga .rank{font:700 12px var(--a-m);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--a-fond);grid-row:span 2}
+.ga .pc.first .rank{background:var(--a-bouton);color:var(--a-blanc)}
+.ga .pc b{font-size:17px;letter-spacing:-.01em}
+.ga .pc .sc{font:800 28px var(--a-f);color:var(--a-encre);grid-row:span 2;text-align:right}
+.ga .sc small,.ga .big small{font:500 12px var(--a-m);color:var(--a-doux)}
+.ga .pc .meta{font:500 12px var(--a-m);color:var(--a-doux)}
+.ga .situ{display:grid;gap:12px}
+.ga .st{background:var(--a-carte);border-radius:var(--a-r);overflow:hidden;text-decoration:none;display:grid;grid-template-columns:120px 1fr;align-items:center}
+.ga .st img{height:100%;width:120px;aspect-ratio:1;object-fit:cover}
+.ga .st div{padding:12px 14px}
+.ga .st b{display:block;font-size:16px;letter-spacing:-.01em}
+.ga .st span{font:500 12px var(--a-m);color:var(--a-doux);text-transform:uppercase}
+.ga .alert{background:var(--a-piece-2);border-radius:var(--a-r);padding:20px;display:grid;gap:10px}
+.ga .alert h2{margin:0;font-size:20px;letter-spacing:-.02em}
+.ga .ft{margin-top:40px;padding:26px 0 90px;border-top:1px solid var(--a-trait);font-size:14px;color:var(--a-doux)}
+.ga .ft nav{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:10px}
+
+@media(min-width:1000px){
+  .ga{--a-pad:28px}
+  .ga .nav{display:flex}
+  .ga .btn-m{display:none}
+  .ga .hero{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:center;padding:42px 0 10px}
+  .ga .hero h1{font-size:46px}
+  .ga .hero .plan{order:2;margin-top:0}
+  .ga .quiz{display:grid;grid-template-columns:repeat(5,1fr) auto;gap:0 22px;align-items:start;padding:26px 28px}
+  .ga .quiz h2,.ga .quiz .regles{grid-column:1/-1}
+  .ga .quiz .res{grid-column:6;grid-row:2/4;flex-direction:column;align-items:flex-start;border:0;margin:0;padding:0}
+  .ga .podium{grid-template-columns:repeat(3,1fr)}
+  .ga .pc{grid-template-columns:auto 1fr;align-content:start}
+  .ga .pc .rank{grid-row:auto}
+  .ga .pc .sc{grid-row:auto;grid-column:1/-1;text-align:left;font-size:40px;margin-top:6px}
+  .ga .pc .meta{grid-column:1/-1}
+  .ga .situ{grid-template-columns:repeat(3,1fr)}
+  .ga .st{grid-template-columns:1fr}
+  .ga .st img{aspect-ratio:3/2;width:100%}
+  .ga .alert{grid-template-columns:1fr 1.2fr;align-items:center;padding:28px}
+  .ga .ft{padding-bottom:30px}
+}
+@media(prefers-reduced-motion:reduce){.ga *{transition:none!important;animation:none!important;scroll-behavior:auto!important}}

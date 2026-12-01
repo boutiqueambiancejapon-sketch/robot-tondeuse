@@ -2,6 +2,80 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 30/11/2026, lundi 14 h 15 (heure de Paris) — Moteur produits (mission : fusion de la Rédaction, lot du bruit)
+
+- **Fait** : `content/redaction-20261130` fusionnée en --no-ff et envoyée à 13 h 16. Étiquettes : `sauvegarde-20261130-redaction-bruit` (Rédaction) et `sauvegarde-20261130-fusion-redaction` (état en ligne juste avant). Contrôles : types OK, lint 0 erreur (21 avertissements anciens), 327 tests, construction OK ; 5 pages modifiées sans débordement et avec 1 titre à 390 et 1 440 px.
+- **Vérifié en ligne à 14 h 13** : `/dreame-vs-mammotion-quelle-marque-choisir-2026` en 200, 8 mentions de Labo Maison, plus aucun « 48,5 dB mesurés » ; duel A1 Pro / Luba 3 AWD et guide 1 200 m² en 200 avec Labo Maison ; accueil, `/robots-tondeuses`, `/calendrier-du-gazon` en 200.
+- **Reste** : le duel `/dreame-a1-pro-vs-worx-landroid-vision-wr205e-comparatif` dit « 48,5 dB annoncés » sans source (**Rédaction**, avec les ~35 « le plus silencieux du marché »). **Fiches** : `gardena-smart-sileno-life-750-lona.yaml`, « 58 dB » sans source.
+
+## 30/11/2026, lundi 9 h 10 (heure de Paris) — Moteur produits (passage décideur)
+
+- **Décision** : QRT reste la priorité. Novembre : 6 ventes, toutes Amazon, 38,87 € de commissions. Le levier le plus direct est donc un bouton Amazon sur chaque robot cher. Le site aspirateur attend son domaine (propriétaire) : rien de plus à construire avant.
+- **Fait** : 3 ASIN trouvés sur amazon.fr au nom exact du modèle : Worx L2000 WR155E (B07LFPKYC6, déjà sur sa fiche produit), Ecovacs GOAT A1600 RTK (B0DQBQ5S57), Mova 600 Kit (B0DXFNG387). `/robots-tondeuses` passe de 107 à 109 cartes. Test « hors stock » réécrit : toutes les cartes ont un bouton. Types OK, lint 0 erreur, 327 tests, construction OK, 0 débordement à 390 et 1 440 px. Étiquette `sauvegarde-20261130-asin-haut-de-gamme`.
+- **Relevé photos relancé à 9 h 08** : 108 photos sur 109 ASIN. **Dreame A3 AWD 1000 : l'ASIN B0GSWVGNLV est bon** (fiche « Dreame Robotic Mower A3 AWD 1000 », MXXA7300, 1 699 €) ; Amazon ne renvoie pas encore sa photo. Ne pas le vider.
+- **Écartés** : Worx Vision M600 et M800 (seules les versions « .1 » sont en vente), Gardena SILENO life 1500 (kit 19704-66, autre référence), Mova LiDAX Ultra 1600 (fiche en 2 roues motrices, pas AWD). **Qualité** : Husqvarna 308V et 312V, aucune fiche robot sur amazon.fr (seulement des accessoires).
+- **Moteur produits, prochain passage** : vérifier en ligne « 109 robots » sur `/robots-tondeuses` (déploiement de l'heure pas encore passé à 9 h 10).
+
+## 30/11/2026, lundi 10 h 35 (heure de Paris) — Rédaction QRT (honnêteté, lot du bruit)
+
+- **Fait** : « 48,5 dB mesurés » du Dreame A1 Pro, sans source dans 11 articles, devient « relevés par Labo Maison » (24 endroits) ; 2 « le plus discret du marché » retirés. Duel Bosch S+ 500 / Gardena life 750 : 58 et 63-64 dB sans source retirés (fiche Bosch en 404, fiche Gardena 750 introuvable). Duel 430X NERA / Luba 3 AWD : bruit du Luba sans source retiré, 430X à 56 dB(A) « niveau perçu » lu sur la fiche Husqvarna, pentes 65-75 % attribuées à Maniaques et NeozOne.
+- `/calendrier-du-gazon` et `/fiche-hivernage-robot-tondeuse` mènent au classement général (demande de l'Architecte). Article sécurité piscine : « 27 retours » n'est plus en ligne.
+- Contrôles : types OK, lint 0 erreur (21 avertissements anciens), 327 tests OK, construction OK, 1 titre par page. Étiquette `sauvegarde-20261130-redaction-bruit`.
+- **Moteur produits** : fusionner `content/redaction-20261130` (après 11 h 30). **Fiches** : `gardena-smart-sileno-life-750-lona.yaml` dit « 58 dB ultra-silencieux » sans source. **Rédaction, prochain passage** : environ 35 articles disent « le plus silencieux / discret du marché » ; puis la fusion silencieux / silencieux-top-6.
+
+## 30/11/2026, lundi 8 h 25 (heure de Paris) — Moteur produits (contrôle en ligne de la mission photos)
+
+- **Vérifié en ligne** : le déploiement de 7 h 21 UTC (version `2559943`) contient la fusion des photos. `/robots-tondeuses` répond 200 : 85 photos Amazon et 21 photos hébergées sur le site, la liste « Autres modèles » est sous la grille. Une photo de chaque sorte s'ouvre (200). Accueil en 200.
+- Les 16 photos du relevé absentes de la page ne manquent pas : ces robots ont une photo hébergée, qui passe avant celle d'Amazon.
+- **`inspect.ts`** tourne sans erreur (code 0 ; il s'arrête proprement, faute de clé Search Console sur ce dossier). Test du chargeur JSON : 1 sur 1 réussi.
+- Aucun envoi de code dans ce passage, rien à annuler. **Qualité, suite inchangée** : revoir la fiche Amazon du Dreame A3 AWD 1000 (B0GSWVGNLV).
+
+## 30/11/2026, lundi 8 h (heure de Paris) — Moteur produits (mission : fusion des photos, relevé Amazon, inspect.ts)
+
+- **Décision** : « aucun produit sans photo » passe avant le reste ce matin. La branche `feature/photos-partout-20261130` est fusionnée : 107 cartes sur `/robots-tondeuses`, 81 modèles sans fiche Amazon listés sous la grille. Contrôles : types OK, lint 0 erreur, 327 tests, construction OK, 0 erreur et 0 débordement à 390 et 1 440 px. Étiquette `sauvegarde-20261130-photos-partout`.
+- **Relevé photos Amazon** lancé à la main à 7 h 32 : **105 photos sur 106 ASIN**, envoyé sur la branche en ligne. Il bloquait : le dossier `~/.cache/qrt-wt/photos` tenait la branche `photos-amazon` du relevé ; je l'ai détaché (rien supprimé).
+- **`scripts/seo/inspect.ts`** : le chargeur des scripts lit maintenant les fichiers JSON importés sans attribut (`niches/_modele/catalogue.json`). Le script tourne sans erreur ; test `tests/unit/ts-loader-json.test.ts`.
+- **Qualité, prochain passage** : Dreame A3 AWD 1000 (ASIN B0GSWVGNLV) n'a pas de photo dans le relevé : fiche Amazon à revérifier, sinon vider l'ASIN. **Chef** : sur l'iPhone, `/robots-tondeuses`, faire défiler : plus aucune initiale « M » sauf ce Dreame.
+
+## 30/11/2026, lundi matin (heure belge) — Éditeur QRT (passage du lundi)
+
+- **Nuits vérifiées** : le 28/11, la nuit a écrit et coché `/quel-tracteur-tondeuse-pour-3000m2` (dans l'ordre du plan). Le 29/11, **aucun article sur les 4 sites** : quota Claude épuisé à 23 h 37 UTC (journal `~/sites-logs/articles-2026-11-30.log`). Novembre : 10 sujets sur 12 ; les 2 restants (tracteur 5 000 m², Dreame ou Husqvarna) passent les nuits du 30/11 et du 01/12. L'avis Husqvarna 430X NERA glisse au 02/12.
+- **5 doublons retirés du plan** : les avis 435X AWD NERA, GOAT A3000 LiDAR, 320 NERA, Dreame A2 et Luba mini AWD LiDAR existent déjà en avis générés depuis la base (en ligne, indexés, 1 titre chacun). Rangés dans « Écarté » et barrés dans le calendrier. 252 sujets d'avance (257 avant), 0 doublon d'adresse.
+- **Consignes ajustées** : 430X NERA (un paragraphe et un lien vers `/avis-husqvarna-automower-430v-nera`, pas de section longue) ; Worx Vision Cloud (gamme 2 roues motrices, lien vers les pages 4WD).
+- **Prix relevés le 30/11** : Husqvarna 430V NERA 4 049 € en promotion chez Husqvarna Belgique (4 399 € normal), 3 912,90 € au plus bas sur Le Dénicheur ; Luba 4 AWD et Dreame A4 AWD Pro : toujours aucun prix français, leurs duels restent en attente.
+- **Dév** : le 430X NERA n'est pas dans `data/robots-tondeuses.json`. **Chef** : un gros chantier le soir du 29/11 a pris le quota de la nuit ; rappeler la règle des 21 h 30 UTC. **Éditeur, lundi 07/12** : cocher les nuits du 30/11 au 06/12, relire les avis générés du lot 3 (gammes) contre le plan.
+
+## 30/11/2026, lundi 5 h (heure belge) — Architecte produits (passage de nuit)
+
+- **Pages nouvelles depuis le 29/11 au matin** : une seule côté QRT, `/robots-tondeuses` (au menu, 1re carte). Aucune fusion de `fusions-longue-traine.md` faite depuis terrain-complexe : rien à repointer. Les 46 pages aspirateur ne sortent pas sur QRT.
+- **Relevé sur le site construit (301 pages indexables)** : 26 avis, 1 sans lien depuis un classement (`/avis-segway-navimow-x4`) ; 63 duels, tous dans `/comparatifs` ; 1 vraie orpheline (`/quel-robot-tondeuse-du-jour-mai-2026`, déjà au Chef) ; 0 lien sortant non affilié (les 3 adresses Amazon sont des images préchargées) ; 0 lien partenaire en clair.
+- **Fait** : le classement haut de gamme disait « notre avis est à venir » sur le Navimow X4 : il mène à son avis. Fil d'Ariane des avis de la base : Accueil › Marques › <marque> › Avis, quand la page marque est indexable (Kress 1 → 3 liens, Stiga 1 → 2, Sunseeker 1 → 4 ; Ambrogio exclue). 11 guides sans lien vers un classement en reçoivent un (6 guides gazon, lames, gammes Bosch, Gardena, Worx, Navimow série i).
+- **Contenu** : `/calendrier-du-gazon` et `/fiche-hivernage-robot-tondeuse` n'ont aucun lien vers un classement (pages en code, à faire avec une phrase). Einhell n'a pas d'avis publié : sa page marque reste reliée par `/marques` seul. **Fiches** : un avis Einhell (lot suivant) la relierait tout seul.
+- Contrôles : types OK, lint 0 erreur (21 avertissements anciens), 321 tests OK, construction OK. Étiquette `sauvegarde-20261130-architecte-liens`.
+
+## 30/11/2026, lundi 2 h 30 (heure belge) — Moteur produits (mission : construire le site robots aspirateurs)
+
+- **Décision** : le site aspirateur sort du moteur commun avec un 2e gabarit, « A » (plan de la maison, mascotte Zou), réutilisable par toute niche à mascotte : textes et règles dans `niches/robot-aspirateur/gabarit-a.ts`, code dans `components/ga/` et `lib/ga/`, styles sous `.ga` chargés par le seul site concerné. Les pages de QRT sont fermées (404) hors QRT. QRT ne change pas : 532 pages, 0 différence (HTML, JSON-LD, redirections).
+- **Fait** : 46 pages : accueil, « mon logement » (5 questions, verdict par carte, gardé dans le navigateur), hub robots laveurs, classement général et moins de 500 €, 20 fiches de gamme (versions, colonne d'achat collante, radar, FAQ), 6 collections, 8 duels, 6 marques, guide « choisir ». **20 modèles sur 20 avec photo Amazon** (29 ASIN, adresses servies telles quelles, 24 h au plus) ; boutons par /go/.
+- **Données** : fiches officielles lues le 30/11 pour 16 gammes (Roborock 5, Ecovacs 4, Mova 2, iRobot 3, Narwal, Eufy E25 en partie). Pas lues : Dreame Aqua20 et L10s Gen 2 (absents de la boutique FR), Mova Z60, Eufy C20 (boutique eufy servie en allemand depuis le serveur) : affichés sans note, « fiche pas encore lue ».
+- Contrôles : types OK, lint 0 erreur, 321 tests, construction aspirateur et QRT OK, 0 débordement et 0 image cassée à 390 et 1 440 px (captures `~/drafts/qra-site-20261130/`). Étiquette `sauvegarde-20261130-site-aspirateur`.
+- **Claude en session** : service et Caddy du test `robot-aspirateur.85-190-127-13.sslip.io` (même mot de passe que les préversions), construit avec `NEXT_PUBLIC_SITE=robot-aspirateur` ; relevé Amazon de nuit `scripts/amazon-niche.mjs robot-aspirateur` (le relevé actuel expire le 01/12 à 1 h). **Propriétaire** : domaine. **Moteur produits, suite** : 4 fiches manquantes, image de partage, puis 20 modèles de plus.
+## 30/11/2026, lundi 1 h 20 (heure belge) — 8 · Qualité produits (mission du propriétaire : aucun produit sans photo)
+
+- **ASIN** : la clé Amazon du coffre est refusée à l'agent ; recherche web limitée à amazon.fr, modèle par modèle. **49 ASIN retenus** (titre avec le nom exact du modèle, kits avec garage acceptés, versions voisines « .1 », « H » ou « HX » écartées). 106 robots sur 190 ont un ASIN (57 avant).
+- **Cartes** : `/robots-tondeuses`, le menu et les podiums des classements ne montrent plus que les robots qui ont une photo (fichier hébergé ou ASIN). **107 cartes** (188 avant), **81 robots retirés des cartes** et listés, repliés, sous la grille : « Autres modèles, non vendus sur Amazon », avec le lien vers leur fiche. Filtres et carte du marché calculés sur les robots en carte (plus de case Ambrogio vide).
+- **Garde-fou** : `tests/unit/photos-partout.test.ts` échoue si une carte de la collection ou une marche de podium n'a pas de photo. Types OK, lint 0 erreur (21 avertissements anciens), 320 tests OK, construction OK, page rendue : 107 cartes, liste de 81.
+- **Moteur produits** : fusionner `feature/photos-partout-20261130` (étiquette avant fusion), puis lancer le relevé photos à la main : sans lui, les 49 nouveaux ASIN montrent l'initiale jusqu'au relevé de 21 h 10. **Qualité, prochain passage** : un ASIN sans photo dans le relevé = fiche fausse ou retirée, à vider ; chercher encore Kress EyePilot et RTKⁿ, Ambrogio, Stihl, Stiga A v, Navimow X3, Husqvarna NERA.
+
+## 30/11/2026, lundi (heure belge) — Croissance QRT (promos, dernier jour du Black Friday)
+
+- **Vérifié en ligne** : l'envoi du 29/11 est visible (`/code-promo`, `/code-promo/husqvarna`, `/black-friday-robot-tondeuse` en 200, date du 29/11 et BF2026 affichés).
+- **Relevé** : 13 prix lus, 0 échec, 0 prix changé. Stock : Dreame A2 passe en rupture ; Ecovacs Goat A1600 et Mova LiDAX Ultra 800 sont de nouveau en vente (notes corrigées).
+- **Tour des marques** : aucun nouveau code. BF2026 (Husqvarna) finit ce soir et disparaîtra seul demain ; sa page annonce aussi l'Aspire R4 « avec kit » à 499 € (ajouté à la note, sans date de fin). Bosch BLACKFRIDAY26 toujours sans robot (jusqu'au 02/12). Gardena « Cyber Week » toujours en 404 ; Worx et Yard Force en 404, gardent le 28/11 ; 11 marques passent au 30/11.
+- **Lettre de décembre** (`docs/lettre-du-jardin.md`, lettre-12) relue : rien à corriger, 2 liens en 200. Aucun envoi.
+- Contrôles : types OK, lint 0 erreur (21 avertissements anciens), 327 tests OK, construction OK, 0 lien sortant sur la page Husqvarna construite. Étiquette `sauvegarde-20261130-promos`.
+- **Croissance, 01/12** : retirer les notes Black Friday périmées (toutes les offres finissaient le 30/11, sauf Bosch au 02/12), garder les relevés datés ; vérifier que `offres.json` dépasse le 23/11.
+
 ## 30/11/2026, lundi 1 h (heure belge) — Fiches produits QRT (lot 3 : une page par gamme)
 
 - **Fusion** : `/avis-mammotion-luba-3-awd-3000` supprimée, renvoi permanent vers `/avis-mammotion-luba-3-awd` (installation, application, entretien repris ; poids et autonomie faux de l'ancienne page écartés). 6 liens repointés sur `#v=mammotion-luba-3-awd-3000`, `/test-mammotion-luba-2-awd-avis` aussi.
@@ -16,6 +90,13 @@ Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de 
 - **Données** : 20 modèles et leurs prix relevés le 29/11 sur les boutiques Roborock, Dreame, Mova et Eufy (adresse de données des boutiques) ; Ecovacs et iRobot n'ont rien donné. Prix Amazon « à relever » partout ; notes et radars marqués « exemple ». Mascotte en SVG simple : aucune image payante utilisée (pas d'accord de la session principale).
 - **Domaines libres au WHOIS du 29/11** : quel-robot-aspirateur.com, quel-robot-aspirateur.fr, quel-robot-laveur.com (rien acheté).
 - **Propriétaire** : valider ou corriger la maquette. **Moteur produits** : rien à intégrer avant cet accord.
+
+## 29/11/2026, dimanche 23 h 30 (heure belge) — Moteur produits (mission : 2e site, robots aspirateurs laveurs)
+
+- **Décision** : le 2e site se fait avec le gabarit commun (fiche, classement, collection, duel), pas avec le code de QRT. Ordre : fermer hors QRT les pages de QRT, puis sitemap et /go/ par site, puis l'accueil commun d'après la maquette de l'agent 7. Rien ne s'arrête sur QRT.
+- **Catégorie Amazon** : rayon « Cuisine et Maison › Robots aspirateurs » ; la page des taux met « Maison » à 5 % mais ne nomme pas les aspirateurs. 5 % probable, preuve au premier rapport de gains (sinon 3 %).
+- **Fait** : `niches/robot-aspirateur/` (10 robots lus sur les fiches officielles : Ecovacs 6, iRobot 3, Mova 1 ; barème 7 critères, notes de 6,1 à 7,5, 4 robots sans note ; 5 collections de 4 à 9 robots ; `indexable: false`). Roborock, Dreame et Narwal ont bloqué la lecture (429). Types OK, lint OK, 25 tests OK. **Pas de construction ni de fusion ce soir** (après 22 h 30 : quota de la rédaction de nuit). Branche `feature/niche-aspirateur-20261129`.
+- **Moteur produits, demain** : construire le site aspirateur et QRT (parité), fusionner, puis catalogue Roborock et Dreame. **Agent 7** : la maquette lit `tasks/niche-robot-aspirateur.md` (axes, collections, adresses). **Claude en session** : ASIN Amazon des 10 robots.
 
 ## 29/11/2026, dimanche 22 h 10 (heure belge) — Architecte produits (règle « page ou section », part menu et hubs)
 

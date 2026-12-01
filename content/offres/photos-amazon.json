@@ -1,6 +1,12 @@
 {
-  "releve": "2026-11-29T22:55Z",
+  "releve": "2026-11-30T20:10Z",
   "produits": {
+    "mammotion-luba-3-awd-5000": {
+      "asin": "B0GR8MRCYC",
+      "image": "https://m.media-amazon.com/images/I/41niYuNLyCL._SL500_.jpg",
+      "largeur": 500,
+      "hauteur": 500
+    },
     "mammotion-luba-3-awd-3000": {
       "asin": "B0GN6J68V4",
       "image": "https://m.media-amazon.com/images/I/414UrgKYBpL._SL500_.jpg",
@@ -29,6 +35,12 @@
       "hauteur": 500,
       "prix": 1799
     },
+    "mammotion-yuka-mini-2-1000": {
+      "asin": "B0GJ4TWVVV",
+      "image": "https://m.media-amazon.com/images/I/31mez+BSNfL._SL500_.jpg",
+      "largeur": 500,
+      "hauteur": 500
+    },
     "mammotion-yuka-mini-2-800": {
       "asin": "B0GLFSVCLD",
       "image": "https://m.media-amazon.com/images/I/31c2R-gPB4L._SL500_.jpg",
@@ -50,12 +62,48 @@
       "hauteur": 500,
       "prix": 899
     },
+    "mammotion-luba-2-awd-5000x": {
+      "asin": "B0DT487MM4",
+      "image": "https://m.media-amazon.com/images/I/41xoSoOGbTL._SL500_.jpg",
+      "largeur": 500,
+      "hauteur": 500
+    },
+    "mammotion-luba-2-awd-3000x": {
+      "asin": "B0DT46VJPG",
+      "image": "https://m.media-amazon.com/images/I/41xoSoOGbTL._SL500_.jpg",
+      "largeur": 500,
+      "hauteur": 500
+    },
+    "mammotion-luba-mini-awd-lidar-1500": {
+      "asin": "B0GVYFFTFS",
+      "image": "https://m.media-amazon.com/images/I/41F2hdVwcLL._SL500_.jpg",
+      "largeur": 500,
+      "hauteur": 338
+    },
+    "mammotion-yuka-3000": {
+      "asin": "B0FJFW87T4",
+      "image": "https://m.media-amazon.com/images/I/41+z2dS1YqL._SL500_.jpg",
+      "largeur": 500,
+      "hauteur": 500
+    },
     "mammotion-yuka-2000": {
       "asin": "B0DT47TX7V",
       "image": "https://m.media-amazon.com/images/I/31UqtHIo7UL._SL500_.jpg",
       "largeur": 500,
       "hauteur": 500,
       "prix": 1249
+    },
+    "mammotion-yuka-1000": {
+      "asin": "B0DT48KY1S",
+      "image": "https://m.media-amazon.com/images/I/41eEevLypxL._SL500_.jpg",
+      "largeur": 500,
+      "hauteur": 500
+    },
+    "mammotion-yuka-mini-500": {
+      "asin": "B0DT4975N8",
+      "image": "https://m.media-amazon.com/images/I/31oW+1UYDCL._SL500_.jpg",
+      "largeur": 500,
+      "hauteur": 500
     },
     "segway-navimow-i205-awd": {
       "asin": "B0GRV87TPH",
@@ -64,6 +112,18 @@
       "hauteur": 500,
       "prix": 749
     },
+    "segway-navimow-i206-awd": {
+      "asin": "B0GQGJCKSL",
+      "image": "https://m.media-amazon.com/images/I/41iBPyueutL._SL500_.jpg",
+      "largeur": 500,
+      "hauteur": 500
+    },
+    "segway-navimow-i208-awd": {
+      "asin": "B0GDYSQXNM",
+      "image": "https://m.media-amazon.com/images/I/319gKEv9sIL._SL500_.jpg",
+      "largeur": 500,
+      "hauteur": 500
+    },
     "segway-navimow-i210-awd": {
       "asin": "B0GQ98WCTF",
       "image": "https://m.media-amazon.com/images/I/410SfOcUPkL._SL500_.jpg",
@@ -71,12 +131,24 @@
       "hauteur": 500,
       "prix": 1199
     },
+    "segway-navimow-i208-lidar": {
+      "asin": "B0GDYQYLD4",
+      "image": "https://m.media-amazon.com/images/I/415VJJVdpCL._SL500_.jpg",
+      "largeur": 500,
+      "hauteur": 500
+    },
     "segway-navimow-i210-lidar": {
       "asin": "B0GQ98WCTF",
       "image": "https://m.media-amazon.com/images/I/410SfOcUPkL._SL500_.jpg",
       "largeur": 500,
       "hauteur": 500,
       "prix": 1199
+    },
+    "segway-navimow-i215-lidar": {
+      "asin": "B0GDYL779G",
+      "image": "https://m.media-amazon.com/images/I/41FEW3B8tnL._SL500_.jpg",
+      "largeur": 500,
+      "hauteur": 500
     },
     "segway-navimow-i220-lidar": {
       "asin": "B0GVYT6G45",
@@ -106,6 +178,18 @@
       "hauteur": 500,
       "prix": 3299
     },
+    "segway-navimow-x430": {
+      "asin": "B0G8Y8CNH7",
+      "image": "https://m.media-amazon.com/images/I/31PCfqtO+CL._SL500_.jpg",
+      "largeur": 500,
+      "hauteur": 500
+    },
+    "segway-navimow-x450": {
+      "asin": "B0G8XZMMR5",
+      "image": "https://m.media-amazon.com/images/I/31PCfqtO+CL._SL500_.jpg",
+      "largeur": 500,
+      "hauteur": 500
+    },
     "segway-navimow-i105e": {
       "asin": "B0HMBY4MVD",
       "image": "https://m.media-amazon.com/images/I/41dnSdrCi8L._SL500_.jpg",
@@ -126,12 +210,64 @@
       "hauteur": 333,
       "prix": 892
     },
+    "husqvarna-automower-315-mark-ii": {
+      "asin": "B0BWN38TQZ",
+      "image": "https://m.media-amazon.com/images/I/31kVG2AMc-L._SL500_.jpg",
+      "largeur": 500,
+      "hauteur": 500
+    },
+    "husqvarna-automower-320-nera": {
+      "asin": "B0CF5Q64QS",
+      "image": "https://m.media-amazon.com/images/I/41CT5cW6-hL._SL500_.jpg",
+      "largeur": 500,
+      "hauteur": 375
+    },
     "husqvarna-automower-aspire-r6v": {
       "asin": "B0H1RVS2M2",
       "image": "https://m.media-amazon.com/images/I/41owAi4TugL._SL500_.jpg",
       "largeur": 500,
       "hauteur": 500,
       "prix": 949
+    },
+    "worx-landroid-l1000-wr147e-1": {
+      "asin": "B0913HV2SS",
+      "image": "https://m.media-amazon.com/images/I/41vq-zns5BL._SL500_.jpg",
+      "largeur": 500,
+      "hauteur": 500,
+      "prix": 460
+    },
+    "worx-landroid-l2000-wr155e": {
+      "asin": "B07LFPKYC6",
+      "image": "https://m.media-amazon.com/images/I/31jsCimG6uL._SL500_.jpg",
+      "largeur": 500,
+      "hauteur": 500
+    },
+    "worx-landroid-m500-plus-wr165e": {
+      "asin": "B0913J9BTB",
+      "image": "https://m.media-amazon.com/images/I/41vF3I50N7L._SL500_.jpg",
+      "largeur": 500,
+      "hauteur": 364,
+      "prix": 405.48
+    },
+    "worx-landroid-vision-ai-l1300-wr213e": {
+      "asin": "B0C4YRBKCY",
+      "image": "https://m.media-amazon.com/images/I/31P2LmhsZBL._SL500_.jpg",
+      "largeur": 500,
+      "hauteur": 500
+    },
+    "worx-landroid-vision-ai-l1600-wr216e": {
+      "asin": "B0BWNX8Y7T",
+      "image": "https://m.media-amazon.com/images/I/41z1jtO6YnL._SL500_.jpg",
+      "largeur": 500,
+      "hauteur": 361,
+      "prix": 1127.12
+    },
+    "worx-landroid-vision-ai-s250-wr202e": {
+      "asin": "B0D9YDV4RF",
+      "image": "https://m.media-amazon.com/images/I/31nI80fvoCL._SL500_.jpg",
+      "largeur": 500,
+      "hauteur": 500,
+      "prix": 669.99
     },
     "worx-landroid-vision-cloud-4wd-1000-m2-wr341e": {
       "asin": "B0GY8SYZ9L",
@@ -147,6 +283,75 @@
       "hauteur": 500,
       "prix": 2303.9
     },
+    "worx-landroid-vision-cloud-4wd-4000-m2-wr344e": {
+      "asin": "B0FVG276BP",
+      "image": "https://m.media-amazon.com/images/I/41Hv-BDYBKL._SL500_.jpg",
+      "largeur": 500,
+      "hauteur": 500,
+      "prix": 2499
+    },
+    "worx-landroid-vision-cloud-4wd-600-m2-wr340e": {
+      "asin": "B0FVG3XLBJ",
+      "image": "https://m.media-amazon.com/images/I/41cl80UWosL._SL500_.jpg",
+      "largeur": 500,
+      "hauteur": 500,
+      "prix": 1186.58
+    },
+    "worx-landroid-vision-cloud-1200-m2-wr312e": {
+      "asin": "B0GR5V9HVR",
+      "image": "https://m.media-amazon.com/images/I/41VHLTc+LLL._SL500_.jpg",
+      "largeur": 500,
+      "hauteur": 500,
+      "prix": 1232.88
+    },
+    "worx-landroid-vision-cloud-1800-m2-wr318e": {
+      "asin": "B0GJZPSVMZ",
+      "image": "https://m.media-amazon.com/images/I/41qr5WeEmzL._SL500_.jpg",
+      "largeur": 500,
+      "hauteur": 500,
+      "prix": 1235.9
+    },
+    "worx-landroid-vision-cloud-300-m2-wr303e": {
+      "asin": "B0GR5X9XVZ",
+      "image": "https://m.media-amazon.com/images/I/41wWK2T-YAL._SL500_.jpg",
+      "largeur": 500,
+      "hauteur": 500,
+      "prix": 731.88
+    },
+    "worx-landroid-vision-cloud-3000-m2-wr330e": {
+      "asin": "B0GJZT69MG",
+      "image": "https://m.media-amazon.com/images/I/41qr5WeEmzL._SL500_.jpg",
+      "largeur": 500,
+      "hauteur": 500,
+      "prix": 1926.9
+    },
+    "worx-landroid-vision-cloud-400-m2-wr304e": {
+      "asin": "B0GR5J1ZQF",
+      "image": "https://m.media-amazon.com/images/I/41cMZrrQLBL._SL500_.jpg",
+      "largeur": 500,
+      "hauteur": 500
+    },
+    "worx-landroid-vision-cloud-500-m2-wr305e": {
+      "asin": "B0FVG2L52Q",
+      "image": "https://m.media-amazon.com/images/I/41Qyu29wuoL._SL500_.jpg",
+      "largeur": 500,
+      "hauteur": 500,
+      "prix": 593.98
+    },
+    "worx-landroid-vision-cloud-600-m2-wr306e": {
+      "asin": "B0GR5RY2XP",
+      "image": "https://m.media-amazon.com/images/I/41Pj1vrwc3L._SL500_.jpg",
+      "largeur": 500,
+      "hauteur": 500,
+      "prix": 883.88
+    },
+    "worx-landroid-vision-cloud-800-m2-wr308e": {
+      "asin": "B0GK135DMY",
+      "image": "https://m.media-amazon.com/images/I/41gUDE2XnML._SL500_.jpg",
+      "largeur": 500,
+      "hauteur": 500,
+      "prix": 880.9
+    },
     "gardena-smart-sileno-free-1200": {
       "asin": "B0DMFBW76F",
       "image": "https://m.media-amazon.com/images/I/314yDE9RcWL._SL500_.jpg",
@@ -158,15 +363,14 @@
       "asin": "B0DMF6FZ1M",
       "image": "https://m.media-amazon.com/images/I/41seULQyMyL._SL500_.jpg",
       "largeur": 500,
-      "hauteur": 500,
-      "prix": 1097.05
+      "hauteur": 500
     },
     "gardena-smart-sileno-free-800": {
       "asin": "B0DMF82WY3",
       "image": "https://m.media-amazon.com/images/I/314yDE9RcWL._SL500_.jpg",
       "largeur": 500,
       "hauteur": 378,
-      "prix": 703.26
+      "prix": 711.01
     },
     "gardena-smart-sileno-max-1000": {
       "asin": "B09M76JPSB",
@@ -187,7 +391,13 @@
       "image": "https://m.media-amazon.com/images/I/41t1mGYuDUL._SL500_.jpg",
       "largeur": 500,
       "hauteur": 386,
-      "prix": 896.08
+      "prix": 897.19
+    },
+    "gardena-smart-sileno-max-800": {
+      "asin": "B0DN25LKDQ",
+      "image": "https://m.media-amazon.com/images/I/41t1mGYuDUL._SL500_.jpg",
+      "largeur": 500,
+      "hauteur": 386
     },
     "gardena-smart-sileno-sense-400": {
       "asin": "B0G1Z9KBVD",
@@ -203,6 +413,18 @@
       "hauteur": 500,
       "prix": 1474.92
     },
+    "bosch-visimow-18v-100": {
+      "asin": "B0G4DLKMXV",
+      "image": "https://m.media-amazon.com/images/I/41nDRkolj1L._SL500_.jpg",
+      "largeur": 500,
+      "hauteur": 500
+    },
+    "bosch-visimow-18v-200": {
+      "asin": "B0G4DZ2G5F",
+      "image": "https://m.media-amazon.com/images/I/41m7RjSTlLL._SL500_.jpg",
+      "largeur": 500,
+      "hauteur": 500
+    },
     "dreame-a1-pro": {
       "asin": "B0F6NVVW8D",
       "image": "https://m.media-amazon.com/images/I/413g6v3Mo8L._SL500_.jpg",
@@ -217,25 +439,57 @@
       "hauteur": 500,
       "prix": 672
     },
+    "dreame-a2-3000": {
+      "asin": "B0DWFW56NX",
+      "image": "https://m.media-amazon.com/images/I/41g7gmA5ftL._SL500_.jpg",
+      "largeur": 500,
+      "hauteur": 500
+    },
+    "dreame-a3-awd-2000": {
+      "asin": "B0GSX54L9X",
+      "image": "https://m.media-amazon.com/images/I/41feNkFH6EL._SL500_.jpg",
+      "largeur": 500,
+      "hauteur": 500
+    },
+    "dreame-a3-awd-pro-3500": {
+      "asin": "B0GJRDXKBH",
+      "image": "https://m.media-amazon.com/images/I/41feNkFH6EL._SL500_.jpg",
+      "largeur": 500,
+      "hauteur": 500
+    },
     "dreame-a3-awd-pro-5000": {
       "asin": "B0GJRPFR8Y",
       "image": "https://m.media-amazon.com/images/I/41XdWsEUU3L._SL500_.jpg",
       "largeur": 500,
       "hauteur": 500,
-      "prix": 2399
+      "prix": 2999
     },
     "ecovacs-goat-a1600-lidar-pro": {
       "asin": "B0G632KXYD",
       "image": "https://m.media-amazon.com/images/I/41uLtHNo+PL._SL500_.jpg",
       "largeur": 400,
-      "hauteur": 500
+      "hauteur": 500,
+      "prix": 1446.47
+    },
+    "ecovacs-goat-a3000-lidar-pro": {
+      "asin": "B0GGYYQLXL",
+      "image": "https://m.media-amazon.com/images/I/41-I+gdU+YL._SL500_.jpg",
+      "largeur": 500,
+      "hauteur": 500,
+      "prix": 4856.53
     },
     "ecovacs-goat-a3000-lidar": {
       "asin": "B0DRFY1BDV",
       "image": "https://m.media-amazon.com/images/I/41FbLw1OjjL._SL500_.jpg",
       "largeur": 400,
       "hauteur": 500,
-      "prix": 8168.1
+      "prix": 8222.07
+    },
+    "ecovacs-goat-a1600-rtk": {
+      "asin": "B0DQBQ5S57",
+      "image": "https://m.media-amazon.com/images/I/41a0OBFBnxL._SL500_.jpg",
+      "largeur": 500,
+      "hauteur": 500
     },
     "ecovacs-goat-o1200-lidar-pro": {
       "asin": "B0G62PK4LK",
@@ -265,19 +519,44 @@
       "hauteur": 500,
       "prix": 399
     },
+    "ecovacs-goat-o500-panorama": {
+      "asin": "B0DPW56QYY",
+      "image": "https://m.media-amazon.com/images/I/416D2TI-AGL._SL500_.jpg",
+      "largeur": 500,
+      "hauteur": 500
+    },
+    "ecovacs-goat-g1": {
+      "asin": "B0BQ35NDW1",
+      "image": "https://m.media-amazon.com/images/I/41J6jurJ-9L._SL500_.jpg",
+      "largeur": 500,
+      "hauteur": 500,
+      "prix": 1159.02
+    },
+    "ecovacs-goat-g1-800": {
+      "asin": "B0CQRD78P7",
+      "image": "https://m.media-amazon.com/images/I/410rW8UblML._SL500_.jpg",
+      "largeur": 500,
+      "hauteur": 500
+    },
     "ecovacs-goat-g1-2000": {
       "asin": "B0CQRD7DV4",
       "image": "https://m.media-amazon.com/images/I/311Bdm1eQ3L._SL500_.jpg",
       "largeur": 500,
       "hauteur": 500,
-      "prix": 2896.82
+      "prix": 2747.57
+    },
+    "ecovacs-goat-gx-600": {
+      "asin": "B0CWF8JLPL",
+      "image": "https://m.media-amazon.com/images/I/31kDg7vxbiL._SL500_.jpg",
+      "largeur": 500,
+      "hauteur": 500
     },
     "stiga-a-6v": {
       "asin": "B0GKGYDBX5",
       "image": "https://m.media-amazon.com/images/I/31nEdDPztsL._SL500_.jpg",
       "largeur": 500,
       "hauteur": 500,
-      "prix": 899
+      "prix": 999
     },
     "stiga-a-8v": {
       "asin": "B0GKH489HF",
@@ -306,6 +585,13 @@
       "largeur": 500,
       "hauteur": 500,
       "prix": 1999
+    },
+    "kress-kr101e": {
+      "asin": "B08QW6DMTF",
+      "image": "https://m.media-amazon.com/images/I/31jdg6gE5TL._SL500_.jpg",
+      "largeur": 500,
+      "hauteur": 333,
+      "prix": 1653.26
     },
     "sunseeker-s3": {
       "asin": "B0HFW24X4R",
@@ -349,12 +635,18 @@
       "hauteur": 500,
       "prix": 1004.63
     },
+    "mova-600-kit": {
+      "asin": "B0DXFNG387",
+      "image": "https://m.media-amazon.com/images/I/312+FPHMvkL._SL500_.jpg",
+      "largeur": 500,
+      "hauteur": 500
+    },
     "mova-viax-250": {
       "asin": "B0H5Q9R2JS",
       "image": "https://m.media-amazon.com/images/I/41ZMpfo7UQL._SL500_.jpg",
       "largeur": 500,
       "hauteur": 500,
-      "prix": 479
+      "prix": 529
     },
     "mova-viax-500": {
       "asin": "B0HF4DHL5C",
@@ -384,6 +676,25 @@
       "hauteur": 500,
       "prix": 799
     },
+    "mova-lidax-ultra-1000-awd": {
+      "asin": "B0GNMHBGRX",
+      "image": "https://m.media-amazon.com/images/I/410H4831A-L._SL500_.jpg",
+      "largeur": 500,
+      "hauteur": 500
+    },
+    "mova-lidax-ultra-2000-awd": {
+      "asin": "B0GNMLJD2F",
+      "image": "https://m.media-amazon.com/images/I/410H4831A-L._SL500_.jpg",
+      "largeur": 500,
+      "hauteur": 500
+    },
+    "einhell-freelexo-450-bt-solo": {
+      "asin": "B08X4FYDRZ",
+      "image": "https://m.media-amazon.com/images/I/41S+4neSvxL._SL500_.jpg",
+      "largeur": 471,
+      "hauteur": 500,
+      "prix": 541.27
+    },
     "einhell-freelexo-1200-lcd-bt": {
       "asin": "B08W578NN1",
       "image": "https://m.media-amazon.com/images/I/51NNNCytFlL._SL500_.jpg",
@@ -396,6 +707,20 @@
       "image": "https://m.media-amazon.com/images/I/413fG5P4W4L._SL500_.jpg",
       "largeur": 500,
       "hauteur": 334
+    },
+    "einhell-freelexo-cam-500": {
+      "asin": "B0B4JVJMH4",
+      "image": "https://m.media-amazon.com/images/I/41iMcE9BeNL._SL500_.jpg",
+      "largeur": 500,
+      "hauteur": 500,
+      "prix": 449.21
+    },
+    "einhell-freelexo-cam-plus-600": {
+      "asin": "B0DCBVRY89",
+      "image": "https://m.media-amazon.com/images/I/41drYIxxVZL._SL500_.jpg",
+      "largeur": 500,
+      "hauteur": 500,
+      "prix": 498.46
     }
   }
 }
