@@ -2,6 +2,14 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 02/12/2026, mercredi 0 h 30 (heure de Paris) — Moteur produits (mission : 3e site, vidéoprojecteurs)
+
+- **Décision : GO, en 3e site, après le site aspirateur.** Commission Amazon.fr très probablement 3 % (« toutes les autres catégories », barème lu le 02/12) ; modèles visés à 1 300-2 400 €, soit 39 à 72 € par vente ; 7 prix relevés sur 9 au-dessus de 1 000 €.
+- Domaine `meilleur-videoprojecteur.fr` : ancien petit WordPress d'affiliation (sept. 2024 à début 2025, une dizaine de pages, rien de douteux), parking LWS depuis le 29/05/2026. Risque faible, liens entrants non vérifiés.
+- Angle : quiz « votre pièce » (recul, lumière, pose, usage, budget) sur le gabarit A du site aspirateur ; concurrence forte sur la requête de tête (Futura, Clubic, Son-Vidéo, Meilleurtest).
+- Livrable : `tasks/etude-niche-videoprojecteur.md` (20 ASIN de départ, photos à relever par le script de nuit). Aucun code, rien acheté, DNS non touché.
+- **Étude niches produits** : questions des acheteurs FR et US (`tasks/questions-acheteurs-videoprojecteur.md`). **Propriétaire** : étiquette Amazon du site.
+
 ## 01/12/2026, mardi 15 h 15 (heure de Paris) — Croissance QRT (relevé et tour promo quotidiens)
 
 - **Relevé** : 13 prix lus, 0 échec, 11 changés. Fin du Black Friday : Dreame A1 Pro 599 → 1 099 €, A3 AWD Pro 1 999 → 2 599 €, Ecovacs A1600 799 → 1 499 €, Navimow i210 1 199 → 1 599 €, Mammotion +100 € sur les 3 (Luba 3 AWD 5000 en rupture), Mova ViAX 250 → 579 € et LiDAX 1200 → 1 099 €. Seul le Mova LiDAX Ultra 800 baisse : 599 € (699 € la veille), sans date de fin ni garage offert écrits.
