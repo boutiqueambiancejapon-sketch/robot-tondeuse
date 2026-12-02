@@ -150,7 +150,10 @@ export function titreGamme(nom: string, robots: RobotBase[]): string {
 }
 
 export function descriptionGamme(nom: string, robots: RobotBase[]): string {
-  const p = robots.map((r) => r.prix_eur).filter((x): x is number => Boolean(x))
-  const prix = p.length ? (Math.min(...p) === Math.max(...p) ? `, ${prixFr(p[0])} € prix public` : `, de ${prixFr(Math.min(...p))} à ${prixFr(Math.max(...p))} € prix public`) : ''
+  const avecPrix = robots.filter((r) => r.prix_eur)
+  const p = avecPrix.map((r) => r.prix_eur as number)
+  // Un seul prix connu sur plusieurs versions : il est attribué à sa version (Aspire R6V), jamais à toute la gamme.
+  const prix = !p.length ? '' : avecPrix.length === 1 && robots.length > 1 ? `, ${prixFr(p[0])} € prix public pour ${le(avecPrix[0].modele)}`
+    : Math.min(...p) === Math.max(...p) ? `, ${prixFr(p[0])} € prix public` : `, de ${prixFr(Math.min(...p))} à ${prixFr(Math.max(...p))} € prix public`
   return `${nom} : ${robots.length} versions comparées${prix}. Note, radar face aux rivaux, limites et version à choisir selon le jardin, sans essai.`
 }

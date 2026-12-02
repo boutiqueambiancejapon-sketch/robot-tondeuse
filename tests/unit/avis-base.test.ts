@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { au, caracteristiques, du, gammesPubliees, Le, le, idsPublies, indexable, LOTS, MAX_PAR_LOT, nbSourcees, redirectionsGammes, slugAvis, titreAvis, titreGamme, type RobotBase } from '@/lib/avis-base'
+import { au, caracteristiques, descriptionGamme, du, gammesPubliees, Le, le, idsPublies, indexable, LOTS, MAX_PAR_LOT, nbSourcees, redirectionsGammes, slugAvis, titreAvis, titreGamme, type RobotBase } from '@/lib/avis-base'
 import { forcesLimites, mauvaisChoix, questions } from '@/lib/avis-base-texte'
 import { getAllStandaloneArticles } from '@/lib/articles'
 import { avisBaseIndexables, BASE, gammeDe, hrefRobot, slugsAvisBase } from '@/lib/server/avis-base'
-import { questionsGamme } from '@/lib/avis-gamme-texte'
+import { introGamme, questionsGamme } from '@/lib/avis-gamme-texte'
 
 const robot = (id: string) => BASE.find((r) => r.id === id) as RobotBase
 
@@ -117,5 +117,14 @@ describe('textes', () => {
       const texte = JSON.stringify([forces, limites, mauvaisChoix(r), questions(r, [])])
       expect(texte).not.toMatch(/testé|notre test|nous avons|j'ai|j’ai/i)
     }
+  })
+
+  it('lot 5 : un prix connu pour une seule version reste attaché à elle (Aspire R4 sans prix public)', () => {
+    const aspire = ['husqvarna-automower-aspire-r6v', 'husqvarna-automower-aspire-r4'].map(robot)
+    const plat = (t: string) => t.replace(/[\u00a0\u202f]/g, ' ')
+    const intro = plat(introGamme('Husqvarna Automower Aspire', aspire).join(' '))
+    expect(intro).toContain('1 099 € en prix public de la marque pour l’Automower Aspire R6V')
+    expect(intro).toContain('sans prix public pour l’autre')
+    expect(plat(descriptionGamme('Husqvarna Automower Aspire', aspire))).toContain('1 099 € prix public pour l’Automower Aspire R6V')
   })
 })

@@ -41,7 +41,11 @@ export function introGamme(nom: string, robots: RobotBase[]): string[] {
   const { communs, variables } = ecarts(l)
   const unique = (x: number[]) => new Set(x).size === 1
   const surface = s.length ? (unique(s) ? `, toutes annoncées pour ${borne(s)} m²` : `, de ${borne(s)} m² annoncés`) : ''
-  const prix = p.length ? `, pour ${unique(p) ? prixFr(p[0]) : `${prixFr(Math.min(...p))} à ${prixFr(Math.max(...p))}`} € en prix public de la marque${dates.length ? ` (relevé du ${dateFr(dates.at(-1) as string)})` : ''}` : ''
+  const releve = dates.length ? ` (relevé du ${dateFr(dates.at(-1) as string)})` : ''
+  // Un seul prix connu sur plusieurs versions : il reste attaché à sa version (Aspire R6V, la R4 n'a pas de prix public).
+  const seul = p.length === 1 && l.length > 1 ? l.find((r) => r.prix_eur) : undefined
+  const prix = !p.length ? '' : seul ? `, ${prixFr(p[0])} € en prix public de la marque pour ${le(seul.modele)}${releve}, sans prix public pour ${l.length === 2 ? 'l’autre' : 'les autres'}`
+    : `, pour ${unique(p) ? prixFr(p[0]) : `${prixFr(Math.min(...p))} à ${prixFr(Math.max(...p))}`} € en prix public de la marque${releve}`
   const out = [`${Le(nom)} existe en ${l.length} versions${surface}${prix}.`]
   const change = [...(unique(s) ? [] : ['la surface']), ...variables.map((c) => c.label), ...(p.length > 1 && !unique(p) ? ['le prix'] : [])]
   const liste = change.length > 1 ? `${change.slice(0, -1).join(', ')} et ${change.at(-1)}` : (change[0] ?? '')

@@ -239,6 +239,74 @@
           ]
         }
       ]
+    },
+    {
+      "n": 5,
+      "publie_le": "2026-12-02",
+      "ids": [
+        "husqvarna-automower-315-mark-ii",
+        "husqvarna-automower-305",
+        "mova-600-kit",
+        "sunseeker-s3"
+      ],
+      "gammes": [
+        {
+          "id": "segway-navimow-i2-lidar",
+          "nom": "Segway Navimow i2 LiDAR",
+          "ids": [
+            "segway-navimow-i220-lidar-pro",
+            "segway-navimow-i210-lidar-pro",
+            "segway-navimow-i220-lidar",
+            "segway-navimow-i215-lidar",
+            "segway-navimow-i210-lidar",
+            "segway-navimow-i208-lidar"
+          ]
+        },
+        {
+          "id": "segway-navimow-i2-awd",
+          "nom": "Segway Navimow i2 AWD",
+          "ids": [
+            "segway-navimow-i210-awd",
+            "segway-navimow-i208-awd",
+            "segway-navimow-i206-awd",
+            "segway-navimow-i205-awd"
+          ]
+        },
+        {
+          "id": "worx-landroid-vision-ai-l1600-wr216e",
+          "nom": "Worx Landroid Vision AI",
+          "ids": [
+            "worx-landroid-vision-ai-l1600-wr216e",
+            "worx-landroid-vision-ai-l1300-wr213e",
+            "worx-landroid-vision-ai-m800-wr208e",
+            "worx-landroid-vision-ai-m600-wr206e"
+          ]
+        },
+        {
+          "id": "husqvarna-automower-aspire",
+          "nom": "Husqvarna Automower Aspire",
+          "ids": [
+            "husqvarna-automower-aspire-r6v",
+            "husqvarna-automower-aspire-r4"
+          ]
+        },
+        {
+          "id": "worx-landroid-l",
+          "nom": "Worx Landroid L",
+          "ids": [
+            "worx-landroid-l2000-wr155e",
+            "worx-landroid-l1000-wr147e-1"
+          ]
+        },
+        {
+          "id": "gardena-smart-sileno-sense",
+          "nom": "Gardena smart SILENO sense",
+          "ids": [
+            "gardena-smart-sileno-sense-600",
+            "gardena-smart-sileno-sense-400"
+          ]
+        }
+      ]
     }
   ]
 }
