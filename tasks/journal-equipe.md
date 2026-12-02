@@ -2,6 +2,14 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 02/12/2026, mercredi 12 h 55 (heure de Paris) — Rédaction QRT (honnêteté, fin du lot « plus discrets du marché »)
+
+- **Fait** : les 12 derniers « l'un des plus discrets / silencieux du marché » (11 articles) remplacés par le chiffre officiel du catalogue : Navimow i105E 58 dB(A), Husqvarna 310 Mark II 59 dB (et non 58), Mova ViAX 250 57 dB. Il n'en reste plus aucun. 3 « montre en main » (récit d'essai) retirés ou reformulés ; tonte de nuit déconseillée (hérissons) au lieu d'être conseillée.
+- **Duel Ecovacs G1-2000 / Navimow i220 LiDAR** : toute la page disait 65 dB et 50 % pour Ecovacs, et « bruit non communiqué » pour Navimow. Les fiches officielles donnent 59 dB(A) et 45 % aux deux : 9 passages corrigés, le 65 dB reste cité comme chiffre de revendeur.
+- **Article de la nuit** (`/dreame-vs-husqvarna-quelle-marque-choisir`) relu : sourcé et daté. Deux boutons gardaient le prix du Black Friday fini (1 399 € et 599 €) : retirés. Ses liens vers husqvarna.com, Bricomarché et Le Dénicheur s'affichent déjà en texte simple sur le site.
+- **Maillage** : guides entretien, hivernage et installation → classement `/meilleur-robot-tondeuse-2026` ; guide Husqvarna → duel Dreame / Husqvarna (demandes de l'Architecte du 02/12).
+- Contrôles : types OK, lint 0 erreur (21 avertissements anciens), 349 tests, construction OK, 1 titre par page. Étiquette `sauvegarde-20261202-redaction-discrets`. **Moteur produits** : fusionner `content/redaction-20261202`. **Rédaction, prochain passage** : `/quel-husqvarna-automower-choisir-2026-guide-gamme` donne l'Aspire R4 à « 649-699 € » 7 fois sans date ni prix officiel (catalogue : aucun prix public), et « 800+ revendeurs » sans source.
+
 ## 02/12/2026, mercredi 11 h 35 (heure de Paris) — Moteur produits (mission : offres Fnac et Cdiscount du site vidéoprojecteur)
 
 - **Fait** : `scripts/offres-niche.mjs videoprojecteur <flux multi>` lit le flux Awin (Fnac FR et Cdiscount FR) et écrit `niches/videoprojecteur/offres.json`. Correspondance par EAN d'abord (16 EAN vérifiés à la main dans `correspondances.json`), sinon marque + modèle exact ; accessoires, occasion et prix sous 150 € écartés. **16 modèles sur 20 chez Fnac**, 0 chez Cdiscount (aucune de nos marques dans son flux). Capsule 3 Laser trouvé en plus (vendu sous « Anker »). Écartés exprès : EH-LS650W et EH-LS800W (blancs, pas les B), The Premiere LPU7 (pas la LPU7D), Aura 2 absent.
