@@ -1,4 +1,8 @@
-/** Partenaires de Meilleur Vidéoprojecteur : Amazon seulement (mission du propriétaire, 02/12/2026). Étiquette à poser à l'ouverture. */
+/** Partenaires de Meilleur Vidéoprojecteur : Amazon (02/12/2026), puis Fnac et Cdiscount par le flux Awin fourni par le propriétaire le 02/12/2026. */
 import type { Partenaire } from '../types'
 
-export const partenaires: Partenaire[] = [{ id: 'amazon', nom: 'Amazon', actif: true }]
+export const partenaires: Partenaire[] = [
+  { id: 'amazon', nom: 'Amazon', actif: true },
+  { id: 'fnac', nom: 'Fnac', actif: true },
+  { id: 'cdiscount', nom: 'Cdiscount', actif: true },
+]

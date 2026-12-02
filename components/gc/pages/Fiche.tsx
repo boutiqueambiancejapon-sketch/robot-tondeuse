@@ -16,6 +16,8 @@ import { PhotoC } from '../Photo'
 import { Pop } from '../Pop'
 import { RadarC } from '../Radar'
 import { SpecC, TailleC } from './FicheBlocs'
+import { enseignesMarchands } from '@/lib/offres-niche'
+import { meilleurPrix } from '@/lib/gc/enseignes'
 
 export function FicheC({ c, f, x }: { c: SiteC; f: FichesSite; x: ProduitA }) {
   const t = texteFicheC(f, x)
@@ -25,7 +27,8 @@ export function FicheC({ c, f, x }: { c: SiteC; f: FichesSite; x: ProduitA }) {
   const marque = c.marques.find((m) => m.nom === x.p.marque)
   const tailles = tableTailles(x)
   const v = (k: string) => valeurA(f, x.p, k)
-  const pills = [x.rang ? `N° ${x.rang} du classement` : null, v('lumens') ? `${v('lumens')} ${x.p.caracteristiques.lumens_norme ?? ''}`.trim() : null, v('latence_ms') ? `${v('latence_ms')} en jeu` : null, x.p.prix_eur ? `${euros(x.p.prix_eur)}` : null].filter(Boolean)
+  const m = meilleurPrix(x.p)
+  const pills = [x.rang ? `N° ${x.rang} du classement` : null, v('lumens') ? `${v('lumens')} ${x.p.caracteristiques.lumens_norme ?? ''}`.trim() : null, v('latence_ms') ? `${v('latence_ms')} en jeu` : null, m ? `${euros(m.prix!)} chez ${m.marchand}` : x.p.horsVente ? 'pas en vente en ce moment' : null].filter(Boolean)
   const titre = vs.length > 1 ? `${x.nom} : avis et prix des ${vs.length} versions` : `${x.nom} : avis, caractéristiques et prix`
   return (
     <main id="main-content">
@@ -40,7 +43,7 @@ export function FicheC({ c, f, x }: { c: SiteC; f: FichesSite; x: ProduitA }) {
               <h1>{titre}</h1>
               <p className="by">
                 ASIN {x.p.asin} · {lignePreuveC(x)}
-                {x.p.prix_lu_le ? ` · prix Amazon.fr relevé le ${dateFr(x.p.prix_lu_le)}` : ''} · aucun essai par le site
+                {m?.date ? ` · meilleur prix relevé le ${dateFr(m.date)} (${m.marchand})` : ''} · aucun essai par le site
               </p>
             </div>
             <Pop pose="telecommande" />
@@ -121,8 +124,10 @@ export function FicheC({ c, f, x }: { c: SiteC; f: FichesSite; x: ProduitA }) {
           note={x.note.note}
           rang={rangTexteC(f, x)}
           date={x.p.prix_lu_le}
-          photo={<PhotoC src={x.p.image} nom={x.nom} marque={x.p.marque} />}
+          photo={<PhotoC src={x.p.image} nom={x.nom} marque={x.p.marque} source={x.p.imageSource} />}
           versions={vs.map((w) => ({ ...w, go: lienAmazon(w.asin) }))}
+          autres={enseignesMarchands(x.p)}
+          horsVente={x.p.horsVente}
         />
       </div>
     </main>
