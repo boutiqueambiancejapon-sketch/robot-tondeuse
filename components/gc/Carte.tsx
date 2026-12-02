@@ -1,42 +1,124 @@
 /**
- * Carte du classement du gabarit C (maquette C) : rang, nom, note, pour qui, deux chiffres publiés, meilleur prix daté
- * et boutons de chaque enseigne. Le nom porte le lien de la fiche, étiré sur toute la carte ; les boutons passent au-dessus.
+ * Carte e-commerce du gabarit C (préversion V2 validée le 02/12/2026) : grande photo, marque, modèle, note (ou « pas de
+ * note »), chiffres publiés, recul pour 100 pouces, meilleur prix daté et son enseigne, autres enseignes, bouton
+ * d'achat par /go/ et case « Comparer ». Les data-* servent aux filtres et au tri (components/gc/Outils.tsx).
+ * Même carte pour les modèles notés et pour les modèles Amazon sans note.
  */
+import Image from 'next/image'
 import Link from 'next/link'
-import type { ProduitA } from '@/lib/ga/donnees'
 import { euros, noteFr } from '@/lib/ga/format'
-import { tagsC } from '@/lib/gc/fiche'
-import { enseignes, meilleurPrix } from '@/lib/gc/enseignes'
-import { EnseignesC } from './Enseignes'
+import { avecPrix, chez, plusBas, releveTxt, voir, type OffreV2 } from '@/lib/gc/v2'
 
-export function CarteC({ x, rang }: { x: ProduitA; rang?: string }) {
-  const m = meilleurPrix(x.p)
+export type CarteDonnees = {
+  id: string
+  href: string | null
+  marque: string
+  modele: string
+  nom: string
+  /** undefined : modèle Amazon sans note (fiche officielle pas lue) ; null : trop de chiffres non publiés. */
+  note?: number | null
+  specs: string
+  recul?: { txt: string; r: [number, number] | null }
+  image: { src: string; source: string } | null
+  offres: OffreV2[]
+  horsVente?: boolean
+  attrs: Record<string, string>
+  cmp?: boolean
+}
+
+function MiniEcran({ r }: { r: [number, number] }) {
+  const w = (v: number) => Math.max(2, Math.min(v / 3.5, 1) * 44).toFixed(1)
   return (
-    <article className="card">
-      <span className="rk">{rang ?? (x.rang ? `N° ${x.rang}` : 'Sans note')}</span>
-      <b>
-        <Link className="lien" href={x.href}>
-          {x.nom}
+    <svg viewBox="0 0 48 12" aria-hidden="true">
+      <rect x="0" y="0" width="3" height="12" style={{ fill: 'var(--c-nuit)' }} />
+      <rect x="3" y="5" width="44" height="2" style={{ fill: 'var(--c-ligne-forte)' }} />
+      <rect x="3" y="4" width={w(r[1])} height="4" style={{ fill: 'var(--c-mais)' }} />
+      <rect x="3" y="4" width={w(r[0])} height="4" style={{ fill: 'var(--c-nuit)' }} />
+    </svg>
+  )
+}
+
+const Btn = ({ href, children }: { href: string; children: React.ReactNode }) => (
+  <a className="btn btn-achat" rel="sponsored nofollow noopener" target="_blank" href={href}>
+    {children}
+  </a>
+)
+
+export function Carte({ d }: { d: CarteDonnees }) {
+  const prix = avecPrix(d.offres)
+  const b = prix[0]
+  const sansPrix = d.horsVente ? undefined : d.offres[0]
+  const data = Object.fromEntries(Object.entries(d.attrs).map(([k, v]) => [`data-${k}`, v]))
+  const photo = d.image && <Image src={d.image.src} alt={`${d.nom}, photo ${d.image.source}`} width={400} height={300} loading="lazy" unoptimized />
+  return (
+    <article className="carte" {...data}>
+      {d.href ? (
+        <Link className="photo" href={d.href} tabIndex={-1} aria-hidden="true">
+          {photo}
         </Link>
-      </b>
-      {x.note.note === null ? (
-        <span className="nt sans" title="Trop peu de caractéristiques publiées pour noter">
-          —<small>/10</small>
-        </span>
       ) : (
-        <span className="nt">
-          {noteFr(x.note.note)}
-          <small>/10</small>
-        </span>
+        <span className="photo">{photo}</span>
       )}
-      {x.p.pourQui && <span className="pr">{x.p.pourQui}</span>}
-      <span className="tags">
-        {tagsC(x).map((t) => (
-          <i key={t}>{t}</i>
-        ))}
-      </span>
-      <span className="px">{m ? euros(m.prix!) : x.p.horsVente ? 'pas en vente en ce moment' : 'prix chez le marchand'}</span>
-      <EnseignesC e={enseignes(x.p)} horsVente={x.p.horsVente} />
+      <div className="corps">
+        <div className="ligne1">
+          <div>
+            <div className="marque">{d.marque}</div>
+            <h3>{d.href ? <Link href={d.href}>{d.modele}</Link> : d.modele}</h3>
+          </div>
+          <div className="note">
+            {typeof d.note === 'number' ? (
+              <>
+                {noteFr(d.note)}
+                <small>/10</small>
+              </>
+            ) : (
+              <small>pas de note</small>
+            )}
+          </div>
+        </div>
+        <p className="specs">{d.specs}</p>
+        {d.recul && (
+          <p className="recul">
+            {d.recul.r && <MiniEcran r={d.recul.r} />}
+            <span>{d.recul.txt}</span>
+          </p>
+        )}
+        <div className="prix">
+          {b ? (
+            <>
+              <span className="gros">{euros(b.prix as number)}</span>
+              <span className="ou">
+                {chez(b.marchand)}, {releveTxt(b)}
+              </span>
+              {plusBas(d.offres) && <span className="meilleur-prix">Meilleur prix sur {prix.length} enseignes</span>}
+              {prix.slice(1).map((o) => (
+                <a key={o.marchand} className="autre" rel="sponsored nofollow noopener" target="_blank" href={o.go}>
+                  {o.marchand} : {euros(o.prix as number)}
+                </a>
+              ))}
+            </>
+          ) : (
+            <span className="sans-prix">{d.horsVente ? 'Aucun prix chez nos partenaires : pas en vente en ce moment.' : 'Prix affiché chez le marchand au clic.'}</span>
+          )}
+        </div>
+        <div className="actions">
+          {b ? (
+            <Btn href={b.go}>{voir(b.marchand)}</Btn>
+          ) : sansPrix ? (
+            <Btn href={sansPrix.go}>{voir(sansPrix.marchand)}</Btn>
+          ) : d.href ? (
+            <Link className="btn btn-ligne" href={d.href}>
+              Voir la fiche
+            </Link>
+          ) : null}
+          {d.cmp !== false && (
+            <label className="cmp">
+              <input type="checkbox" value={d.id} data-nom={d.nom} />
+              Comparer
+            </label>
+          )}
+        </div>
+      </div>
     </article>
   )
 }

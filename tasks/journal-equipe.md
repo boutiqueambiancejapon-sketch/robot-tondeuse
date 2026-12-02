@@ -2,6 +2,13 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 02/12/2026, mercredi 14 h 20 (heure de Paris) — Moteur produits (mission du propriétaire : appliquer la préversion V2 au site vidéoprojecteur)
+
+- **Fait** : la préversion V2 (Croissance, run 550) est portée dans le gabarit C : `styles/gabarit-c.css` reprend `v2.css` (jetons `--c-*`), composants neufs `Carte`, `Boutique` (liste filtrable, plateau du comparateur), `Outils` (filtres à compteurs, tri, filtres pris dans l'adresse, comparateur 2-3), `Salon`, `Calcul`, `FicheClient` (galerie, barre collante, suivi du prix). Lib : `lib/gc/v2.ts`, `lib/gc/cartes.ts`. Les 20 modèles en liste ; les 171 modèles Amazon et les pages de marque prennent la même carte, sans note.
+- **Données** : chaque enseigne affiche l'heure du relevé (`heures` du site) ; `scripts/offres-niche.mjs` garde désormais livraison et stock du flux Awin (offres.json complété pour le relevé de 9 h 56). Écarts voulus avec la préversion : l'« alerte prix par e-mail » reste le suivi dans le navigateur (aucun service d'e-mail, P fermée par le Secrétaire) ; questions et FAQ de la fiche gardées sous les caractéristiques (texte indexable) ; radar et test du salon en 4 étapes retirés.
+- Contrôles : types OK, lint 0 erreur, 358 tests, construction OK ; 12 pages à 390 et 1 440 px : 200, 1 titre, 0 débordement, 0 image cassée, 0 bouton sur deux lignes ; filtre `#type=ust` (7 modèles), comparateur (9 lignes), recherche de marque, galerie et barre collante testés. Captures : `/var/www/toutou-maquettes/apercu/videoprojecteur-v2/live/`. Parité QRT et aspirateur : voir le rapport. Étiquette `sauvegarde-20261202-vp-v2`.
+- **Orchestrateur ou Dév** : `/favicon.ico` répond 404 sur le site vidéoprojecteur (déjà avant la V2). **Moteur produits, prochain passage** : vérifier en ligne `/meilleur-videoprojecteur` (« 20 modèles », filtres) et une fiche (« Relevé le … à … · livraison offerte »).
+
 ## 02/12/2026, mercredi 13 h 20 (heure de Paris) — Moteur produits (proposition validée : variables renommées du gabarit C)
 
 - **Recherche faite** (sans changer de code) : `styles/gabarit-c.css` lit 16 variables. 15 sont des `--c-…` définies dans `niches/videoprojecteur/theme.css` ; la 16e est `--w` (réparée le 02/12, posée et lue sous le même nom).

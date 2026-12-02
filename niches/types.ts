@@ -136,7 +136,7 @@ export type ProduitCatalogue = {
 }
 
 /** Offre d'un marchand du flux Awin : prix, lien partenaire (passé par /go/ à l'affichage), date du relevé. */
-export type OffreMarchand = { marchand: string; prix: number; url: string; date: string; nom?: string; detail?: string; image?: string | null }
+export type OffreMarchand = { marchand: string; prix: number; url: string; date: string; nom?: string; detail?: string; image?: string | null; livraison?: number | null; stock?: boolean | null }
 
 /** Version vendue d'une gamme : son ASIN, et prix et photo du dernier relevé Amazon. */
 export type VersionProduit = { asin: string; nom: string; detail?: string; prix?: number | null; image?: string | null; dispo?: string | null }
@@ -187,6 +187,8 @@ export type FichesSite = {
   collections: CollectionDef[]
   /** Modèles vendus sur Amazon hors catalogue noté, avec photo fraîche (gabarit C, lib/gc/autres.ts). */
   autresAmazon?: import('../lib/gc/autres').AutreModele[]
+  /** Heure de chaque relevé (ISO), par enseigne (« Amazon », « Fnac »…) : affichée près du prix (gabarit C). */
+  heures?: Record<string, string>
 }
 
 export type SiteNiche = {

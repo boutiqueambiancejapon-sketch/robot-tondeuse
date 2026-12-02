@@ -8,11 +8,10 @@ import type { SiteC } from '@/lib/gc/types'
 export const gabaritC: SiteC = {
   logo: ['Meilleur Vidéo', 'projecteur'],
   nav: [
-    { href: '/videoprojecteur-films', label: 'Films' },
-    { href: '/videoprojecteur-match', label: 'Match' },
-    { href: '/videoprojecteur-gaming', label: 'Jeux' },
-    { href: '/videoprojecteur-courte-focale', label: 'Petit salon' },
-    { href: '/meilleur-videoprojecteur', label: 'Classement' },
+    { href: '/meilleur-videoprojecteur', label: 'Tous les modèles' },
+    { href: '/meilleur-videoprojecteur#type=ust', label: 'Ultra courte focale' },
+    { href: '/meilleur-videoprojecteur#type=portable', label: 'Portables' },
+    { href: '/meilleur-videoprojecteur#image=4k', label: '4K' },
   ],
   pied: {
     liens: [
@@ -21,15 +20,23 @@ export const gabaritC: SiteC = {
       { href: '/marques-videoprojecteur', label: 'Marques' },
       { href: '/mentions-legales', label: 'Mentions légales' },
     ],
-    texte: 'Liens partenaires Amazon, Fnac et Cdiscount : une commission peut nous être versée, sans surcoût pour vous. Aucune note ne dépend d’un partenaire. Aucun projecteur n’est essayé par le site : les chiffres viennent des fiches des fabricants, avec leur date de lecture.',
+    texte: 'Les boutons « Voir sur Amazon » et « Voir à la Fnac » mènent à Amazon et à la Fnac (par Awin). Le site touche une commission si vous achetez, sans surcoût pour vous. Cela ne change ni les notes ni l’ordre.',
   },
   accueil: {
-    title: 'Quel vidéoprojecteur pour votre salon ?',
-    description: 'Le test du salon calcule la taille d’image de 20 vidéoprojecteurs selon votre recul, avec le rapport de projection publié. Note sur 10, meilleur prix daté entre Amazon et Fnac.',
-    titre: 'Ce soir, on regarde quoi, et sur quelle taille d’écran ?',
-    texte: 'Dites-nous la pièce et l’usage : on calcule l’image possible avec les chiffres des fabricants, puis on vous montre les bons modèles et leur meilleur prix daté.',
-    classementTitre: 'Le classement',
+    title: 'Quel vidéoprojecteur pour votre mur ?',
+    description: 'Taille d’image selon le recul, 20 vidéoprojecteurs notés sur 10 et leur meilleur prix du jour entre Amazon et la Fnac.',
+    titre: 'Quel vidéoprojecteur pour votre mur ?',
+    texte: 'Réglez la distance entre le canapé et le mur : l’image change de taille comme chez vous. Puis comparez les modèles et leur meilleur prix du jour.',
+    classementTitre: 'Les mieux notés, au prix du jour',
   },
+  /** Même gamme chez la même marque : le choix « Même gamme » de la fiche. */
+  gammes: [
+    ['xgimi-mira', 'xgimi-mira-pro'],
+    ['xgimi-mogo-3-pro', 'xgimi-mogo-4-laser'],
+    ['benq-tk710', 'benq-tk710sti'],
+    ['epson-eh-ls650b', 'epson-eh-ls800b'],
+    ['hisense-px3-pro', 'hisense-c2-ultra'],
+  ],
   classement: {
     slug: 'meilleur-videoprojecteur',
     titre: 'Meilleur vidéoprojecteur : le classement sur 10',
