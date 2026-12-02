@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { getAllStandaloneArticles } from '@/lib/articles'
 import { libellesCourts } from '@/components/v2/gamme/VariantesGamme'
 import { cartesRobots } from '@/lib/server/collection-robots'
-import { hrefRobot } from '@/lib/server/avis-base'
+import { hrefRobot, slugsAvisBase } from '@/lib/server/avis-base'
 
 describe('cartes vers la page de gamme (propriétaire, 29/11/2026)', () => {
   const pages = getAllStandaloneArticles().filter((a) => Array.isArray(a.base) && a.base.length > 1)
@@ -18,13 +18,14 @@ describe('cartes vers la page de gamme (propriétaire, 29/11/2026)', () => {
       }
   })
 
-  it('le Luba 3 AWD 3000 garde son avis propre ; le 5000 va sur la gamme', () => {
-    expect(hrefRobot('mammotion-luba-3-awd-3000')).toBe('/avis-mammotion-luba-3-awd-3000')
+  it('le Luba 3 AWD 3000, fusionné dans la gamme le 30/11, et le 5000 vont sur la page de gamme', () => {
+    expect(hrefRobot('mammotion-luba-3-awd-3000')).toBe('/avis-mammotion-luba-3-awd#v=mammotion-luba-3-awd-3000')
     expect(hrefRobot('mammotion-luba-3-awd-5000')).toBe('/avis-mammotion-luba-3-awd#v=mammotion-luba-3-awd-5000')
   })
 
   it('aucune carte ne mène vers une page absente', () => {
-    const slugs = new Set(getAllStandaloneArticles().map((a) => a.slug))
+    // Pages de gamme MDX et pages de gamme générées depuis la base (lot 3, 30/11/2026).
+    const slugs = new Set([...getAllStandaloneArticles().map((a) => a.slug), ...slugsAvisBase()])
     for (const c of cartesRobots().filter((x) => x.href?.includes('#'))) expect(slugs.has(c.href!.slice(1).split('#')[0])).toBe(true)
   })
 

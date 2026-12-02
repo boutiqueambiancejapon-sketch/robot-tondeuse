@@ -22,8 +22,25 @@ export type RobotBase = RobotCatalogue & {
   sources?: { url: string; lu_le: string; note?: string }[]
 }
 
-export type Lot = { n: number; publie_le: string; ids: string[] }
+/**
+ * Gamme : une page pour toutes les versions d'un même modèle (propriétaire, 29/11/2026), /avis-<id de la gamme>,
+ * avec un sélecteur de version (#v=<id>). La première version est celle de la note détaillée et du radar.
+ */
+export type Gamme = { id: string; nom: string; ids: string[] }
+export type Lot = { n: number; publie_le: string; ids: string[]; gammes?: Gamme[] }
 export const LOTS = (lotsJson as { lots: Lot[] }).lots
+
+/** Toutes les gammes publiées, dans l'ordre des lots. */
+export const gammesPubliees = (lots: Lot[] = LOTS) => lots.flatMap((l) => (l.gammes ?? []).map((g) => ({ ...g, publie_le: l.publie_le })))
+
+/** Gamme d'une version, si elle en a une. */
+export const gammeDeRobot = (id: string, lots: Lot[] = LOTS) => gammesPubliees(lots).find((g) => g.ids.includes(id)) ?? null
+
+/**
+ * Anciennes pages par version fusionnées dans la page de gamme : /avis-<version> → /avis-<gamme> (lu par next.config.ts).
+ */
+export const redirectionsGammes = (lots: Lot[] = LOTS) =>
+  gammesPubliees(lots).flatMap((g) => g.ids.filter((id) => id !== g.id).map((id) => ({ source: `/${PREFIXE}${id}`, destination: `/${PREFIXE}${g.id}` })))
 
 export const MIN_CARACTERISTIQUES = 8
 export const MAX_PAR_LOT = 10
@@ -37,6 +54,17 @@ export const ancreVariante = (id: string) => `v=${id}`
 const nf = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 1 })
 const GUIDAGE: Record<string, string> = { rtk: 'GPS RTK', lidar: 'LiDAR', vision: 'caméra', fil: 'câble périphérique' }
 const CONNEXION: Record<string, string> = { wifi: 'wifi', bluetooth: 'Bluetooth', '4g': '4G' }
+
+/** Articles devant un nom de robot : « l’Ecovacs », « de l’Automower », mais « le Husqvarna » (h aspiré), « le YUKA ». */
+const voyelle = (nom: string) => /^[aeiouéèêâîôû]/i.test(nom)
+export const le = (nom: string) => (voyelle(nom) ? `l’${nom}` : `le ${nom}`)
+export const Le = (nom: string) => (voyelle(nom) ? `L’${nom}` : `Le ${nom}`)
+export const du = (nom: string) => (voyelle(nom) ? `de l’${nom}` : `du ${nom}`)
+export const au = (nom: string) => (voyelle(nom) ? `à l’${nom}` : `au ${nom}`)
+
+/** Prix au centime près quand il en a (999,99 € reste 999,99 €, jamais arrondi à 1 000 €). */
+const nf2 = new Intl.NumberFormat('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+export const prixFr = (eur: number) => (Number.isInteger(eur) ? new Intl.NumberFormat('fr-FR').format(eur) : nf2.format(eur))
 
 export const texteGuidage = (g: string) => g.split('+').map((x) => GUIDAGE[x] ?? x).join(' + ')
 
@@ -63,10 +91,14 @@ export function caracteristiques(r: RobotBase): { label: string; valeur: string 
 /** Nombre de caractéristiques sourcées (le guidage compte ; le câble, simple conséquence du guidage, non). */
 export const nbSourcees = (r: RobotBase) => (r.sources?.length ? caracteristiques(r).filter((c) => c.label !== 'Câble périphérique').length : 0)
 
-/** Ids de robots publiés dans un lot, dans l'ordre des lots. */
-export const idsPublies = (lots: Lot[] = LOTS) => lots.flatMap((l) => l.ids)
+/** Ids de robots publiés seuls dans un lot (hors versions passées dans une page de gamme), dans l'ordre des lots. */
+export const idsPublies = (lots: Lot[] = LOTS) => {
+  const enGamme = new Set(gammesPubliees(lots).flatMap((g) => g.ids))
+  return lots.flatMap((l) => l.ids).filter((id) => !enGamme.has(id))
+}
 
-export const lotDe = (id: string, lots: Lot[] = LOTS) => lots.find((l) => l.ids.includes(id)) ?? null
+/** Lot d'un robot seul, ou de la gamme qui le contient. */
+export const lotDe = (id: string, lots: Lot[] = LOTS) => lots.find((l) => l.ids.includes(id) || (l.gammes ?? []).some((g) => g.id === id || g.ids.includes(id))) ?? null
 
 /** La page peut-elle être indexée ? Sinon, la raison en clair (écrite dans le journal et en commentaire). */
 export function indexable(r: RobotBase, catalogue: RobotBase[]): { ok: boolean; raison: string | null } {
@@ -99,7 +131,7 @@ export function descriptionAvis(r: RobotBase): string {
     note !== null ? `note ${noteFr(note)}/10 sur la fiche officielle` : 'fiche officielle chiffrée',
     r.surface_m2 ? `${nf.format(r.surface_m2)} m²` : null,
     r.pente_pct ? `${r.pente_pct} % de pente` : null,
-    r.prix_eur ? `${nf.format(r.prix_eur)} € prix public` : null,
+    r.prix_eur ? `${prixFr(r.prix_eur)} € prix public` : null,
   ].filter(Boolean)
   return `${nomRobot(r)} : ${parts.join(', ')}. Radar face à ses rivaux, points forts, limites et alternatives, sans essai.`
 }
@@ -107,4 +139,21 @@ export function descriptionAvis(r: RobotBase): string {
 /** Dernière date utile de la page : relevé du prix, lecture des sources ou publication du lot. */
 export function dateModif(r: RobotBase, publie: string): string {
   return [publie, r.prix_lu_le ?? '', ...(r.sources ?? []).map((s) => s.lu_le)].filter(Boolean).sort().at(-1) as string
+}
+
+/** « Avis Kress EyePilot 4×4 RTKⁿ : 800 à 5 000 m² » ; 60 signes au plus, sans année. */
+export function titreGamme(nom: string, robots: RobotBase[]): string {
+  const s = robots.map((r) => r.surface_m2).filter((x): x is number => Boolean(x))
+  const fin = s.length ? (Math.min(...s) === Math.max(...s) ? `${nf.format(s[0])}\u00a0m²` : `${nf.format(Math.min(...s))} à ${nf.format(Math.max(...s))}\u00a0m²`) : `${robots.length} versions`
+  const t = `Avis ${nom} : ${fin}`
+  return t.length <= 60 ? t : `Avis ${nom}`.slice(0, 60)
+}
+
+export function descriptionGamme(nom: string, robots: RobotBase[]): string {
+  const avecPrix = robots.filter((r) => r.prix_eur)
+  const p = avecPrix.map((r) => r.prix_eur as number)
+  // Un seul prix connu sur plusieurs versions : il est attribué à sa version (Aspire R6V), jamais à toute la gamme.
+  const prix = !p.length ? '' : avecPrix.length === 1 && robots.length > 1 ? `, ${prixFr(p[0])} € prix public pour ${le(avecPrix[0].modele)}`
+    : Math.min(...p) === Math.max(...p) ? `, ${prixFr(p[0])} € prix public` : `, de ${prixFr(Math.min(...p))} à ${prixFr(Math.max(...p))} € prix public`
+  return `${nom} : ${robots.length} versions comparées${prix}. Note, radar face aux rivaux, limites et version à choisir selon le jardin, sans essai.`
 }

@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { caracteristiques, indexable, LOTS, MAX_PAR_LOT, nbSourcees, slugAvis, titreAvis, type RobotBase } from '@/lib/avis-base'
+import { au, caracteristiques, descriptionGamme, du, gammesPubliees, Le, le, idsPublies, indexable, LOTS, MAX_PAR_LOT, nbSourcees, redirectionsGammes, slugAvis, titreAvis, titreGamme, type RobotBase } from '@/lib/avis-base'
 import { forcesLimites, mauvaisChoix, questions } from '@/lib/avis-base-texte'
 import { getAllStandaloneArticles } from '@/lib/articles'
-import { avisBaseIndexables, BASE, slugsAvisBase } from '@/lib/server/avis-base'
+import { avisBaseIndexables, BASE, gammeDe, hrefRobot, slugsAvisBase } from '@/lib/server/avis-base'
+import { introGamme, questionsGamme } from '@/lib/avis-gamme-texte'
 
 const robot = (id: string) => BASE.find((r) => r.id === id) as RobotBase
 
@@ -11,7 +12,7 @@ describe('lots des avis de la base', () => {
     const tous = LOTS.flatMap((l) => l.ids)
     expect(new Set(tous).size).toBe(tous.length)
     for (const l of LOTS) {
-      expect(l.ids.length).toBeLessThanOrEqual(MAX_PAR_LOT)
+      expect(l.ids.length + (l.gammes?.length ?? 0)).toBeLessThanOrEqual(MAX_PAR_LOT)
       for (const id of l.ids) expect(robot(id), id).toBeTruthy()
     }
   })
@@ -24,7 +25,7 @@ describe('lots des avis de la base', () => {
       expect(bases.has(id), id).toBe(false)
       expect(slugs.has(slugAvis(id)), id).toBe(false)
     }
-    expect(slugsAvisBase().length).toBe(LOTS.flatMap((l) => l.ids).length)
+    expect(slugsAvisBase().length).toBe(idsPublies().length + gammesPubliees().length)
   })
 
   it('les lots 1 et 2 sont indexables en entier : 8 caractéristiques sourcées, une note, 2 rivaux', () => {
@@ -39,6 +40,40 @@ describe('lots des avis de la base', () => {
     const l1 = new Set(LOTS[0].ids)
     expect(LOTS[1].ids.filter((id) => l1.has(id))).toEqual([])
     expect(new Set(LOTS[1].ids).size).toBe(LOTS[1].ids.length)
+  })
+})
+
+describe('pages de gamme (propriétaire, 29/11/2026 : une page par gamme)', () => {
+  const gammes = gammesPubliees()
+  it('une version n’est que dans une gamme ; toutes les versions sont dans la base', () => {
+    const ids = gammes.flatMap((g) => g.ids)
+    expect(new Set(ids).size).toBe(ids.length)
+    for (const id of ids) expect(robot(id), id).toBeTruthy()
+  })
+  it('une version passée dans une gamme mène à la page de gamme sur son ancre, et son ancienne adresse y renvoie', () => {
+    for (const g of gammes) {
+      expect(gammeDe(slugAvis(g.id))?.robots.length, g.id).toBe(g.ids.length)
+      for (const id of g.ids) expect(hrefRobot(id)).toBe(`/avis-${g.id}#v=${id}`)
+      expect(slugsAvisBase()).not.toContain(slugAvis(g.ids[1]))
+    }
+    expect(redirectionsGammes()).toContainEqual({ source: '/avis-kress-kr285e', destination: '/avis-kress-eyepilot-4x4-rtk' })
+  })
+  it('lots 3 et 4 : chaque page de gamme est indexable, titre de 60 signes au plus, question « quelle version »', () => {
+    for (const g of gammes) {
+      const rs = g.ids.map(robot)
+      expect(indexable(rs[0], BASE).ok, g.id).toBe(true)
+      expect(titreGamme(g.nom, rs).length).toBeLessThanOrEqual(60)
+      expect(questionsGamme(g.nom, rs)[0].q).toBe(`Quelle version ${du(g.nom)} choisir ?`)
+    }
+    expect(avisBaseIndexables().map((x) => x.slug)).toContain('avis-mammotion-yuka')
+    expect(avisBaseIndexables().map((x) => x.slug)).toContain('avis-ecovacs-goat-a1600')
+    expect(redirectionsGammes()).toContainEqual({ source: '/avis-husqvarna-automower-405ve-nera', destination: '/avis-husqvarna-automower-410ve-nera' })
+  })
+  it('élision devant une voyelle, jamais devant un h aspiré ni un Y', () => {
+    expect(du('Ecovacs GOAT A1600')).toBe('de l’Ecovacs GOAT A1600')
+    expect(Le('Automower 305E')).toBe('L’Automower 305E')
+    expect(au('Husqvarna Automower 312V')).toBe('au Husqvarna Automower 312V')
+    expect(le('YUKA 1000')).toBe('le YUKA 1000')
   })
 })
 
@@ -82,5 +117,14 @@ describe('textes', () => {
       const texte = JSON.stringify([forces, limites, mauvaisChoix(r), questions(r, [])])
       expect(texte).not.toMatch(/testé|notre test|nous avons|j'ai|j’ai/i)
     }
+  })
+
+  it('lot 5 : un prix connu pour une seule version reste attaché à elle (Aspire R4 sans prix public)', () => {
+    const aspire = ['husqvarna-automower-aspire-r6v', 'husqvarna-automower-aspire-r4'].map(robot)
+    const plat = (t: string) => t.replace(/[\u00a0\u202f]/g, ' ')
+    const intro = plat(introGamme('Husqvarna Automower Aspire', aspire).join(' '))
+    expect(intro).toContain('1 099 € en prix public de la marque pour l’Automower Aspire R6V')
+    expect(intro).toContain('sans prix public pour l’autre')
+    expect(plat(descriptionGamme('Husqvarna Automower Aspire', aspire))).toContain('1 099 € prix public pour l’Automower Aspire R6V')
   })
 })

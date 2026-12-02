@@ -12,15 +12,20 @@ import { RadarFiche } from '@/components/v2/radar/RadarFiche'
 import { Alternatives, type Alternative } from '@/components/v2/gabarits/Alternatives'
 import { OffresMarchands, type OffreGabarit } from '@/components/v2/gabarits/BoutonMarchand'
 import { PhotoFiche } from '@/components/v2/gabarits/PhotoFiche'
+import { VariantesGamme } from '@/components/v2/gamme/VariantesGamme'
+import { introGamme } from '@/lib/avis-gamme-texte'
+import { nomRobot } from '@/lib/radar'
 import type { ProduitGabarit } from '@/components/v2/gabarits/types'
 import type { FicheNote } from '@/lib/fiche-note'
 import { dateFr } from '@/lib/fiche-note'
 import type { Ligne, Question } from '@/lib/avis-base-texte'
-import type { RobotBase } from '@/lib/avis-base'
+import { au, du, type RobotBase } from '@/lib/avis-base'
 import { niche } from '@/niche.config'
 
 export type DonneesAvis = {
   robot: RobotBase
+  /** Page de gamme : toutes les versions, la première porte la note (null pour un robot seul). */
+  gamme: { slug: string; nom: string; robots: RobotBase[] } | null
   titre: string
   publie: string
   modifie: string
@@ -64,15 +69,19 @@ function Liste({ id, titre, lignes }: { id: string; titre: string; lignes: Ligne
 export function AvisBase({ d }: { d: DonneesAvis }) {
   const r = d.robot
   const nom = d.fiche.nom
+  const g = d.gamme
+  const versions = g?.robots ?? [r]
   const author = { slug: niche.author.slug || 'auteur', name: niche.author.name || 'Auteur' }
   return (
     <main id="main-content" className="v2">
       <article className="wrap art">
-        <PageTitle title={`Avis ${nom}`} pose="lecture" crumbs={[{ href: '/', label: 'Accueil' }, { href: '/marques', label: 'Marques' }, ...(d.hrefMarque ? [{ href: d.hrefMarque, label: r.marque }, { label: `Avis ${r.modele}` }] : [{ label: `Avis ${r.marque}` }])]} />
+        <PageTitle title={`Avis ${g?.nom ?? nom}`} pose="lecture" crumbs={[{ href: '/', label: 'Accueil' }, { href: '/marques', label: 'Marques' }, ...(d.hrefMarque ? [{ href: d.hrefMarque, label: r.marque }, { label: g ? `Avis ${g.nom}` : `Avis ${r.modele}` }] : [{ label: `Avis ${r.marque}` }])]} />
         <AuthorByline authorSlug={author.slug} authorName={author.name} publishedAt={d.publie} updatedAt={d.modifie} />
+        {g ? <p>{introGamme(g.nom, g.robots).join(' ')}</p> : null}
         <PhotoFiche produit={d.photo} />
+        {g ? <VariantesGamme robots={g.robots} slug={g.slug} /> : null}
         <NoteFiche fiche={d.fiche} />
-        <JardinFiche robots={[{ id: r.id, nom, surface_m2: r.surface_m2, pente_pct: r.pente_pct }]} />
+        <JardinFiche robots={versions.map((x) => ({ id: x.id, nom: x.id === r.id ? nom : nomRobot(x), surface_m2: x.surface_m2, pente_pct: x.pente_pct }))} />
 
         <section className="art-sec" aria-labelledby="offres-titre">
           <h2 id="offres-titre" className="h-md">
@@ -81,7 +90,7 @@ export function AvisBase({ d }: { d: DonneesAvis }) {
           <OffresMarchands offres={d.offres} place="avis-base-offres" />
         </section>
 
-        <RadarFiche robots={[r]} />
+        <RadarFiche robots={versions} />
 
         <section className="g-sec" aria-labelledby="caracteristiques">
           <h2 id="caracteristiques" className="g-h2">
@@ -101,8 +110,8 @@ export function AvisBase({ d }: { d: DonneesAvis }) {
           </div>
         </section>
 
-        <Liste id="forces" titre={`Points forts du ${nom}, chiffres à l’appui`} lignes={d.forces} />
-        <Liste id="limites" titre={`Limites du ${nom}`} lignes={d.limites} />
+        <Liste id="forces" titre={`Points forts ${du(nom)}, chiffres à l’appui`} lignes={d.forces} />
+        <Liste id="limites" titre={`Limites ${du(nom)}`} lignes={d.limites} />
 
         {d.mauvais.length ? (
           <section className="art-sec" aria-labelledby="mauvais-choix">
@@ -117,7 +126,7 @@ export function AvisBase({ d }: { d: DonneesAvis }) {
           </section>
         ) : null}
 
-        <Alternatives items={d.alternatives} titre={`Alternatives au ${nom}`} />
+        <Alternatives items={d.alternatives} titre={`Alternatives ${au(nom)}`} />
 
         {r.sources?.length ? (
           <p className="g-note">

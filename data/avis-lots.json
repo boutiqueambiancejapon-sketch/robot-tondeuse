@@ -1,5 +1,5 @@
 {
-  "regle": "Pages « Avis » servies depuis data/robots-tondeuses.json (lib/avis-base.ts), publiées par lots de 10 au plus. Un robot qui a déjà un avis MDX (champ base) n'est jamais listé ici.",
+  "regle": "Pages « Avis » servies depuis data/robots-tondeuses.json (lib/avis-base.ts), publiées par lots de 10 au plus. Un robot qui a déjà un avis MDX (champ base) n'est jamais listé ici. Depuis le lot 3 (30/11/2026) : une page par gamme (champ gammes, /avis-<id de la gamme>, sélecteur #v=<version>) ; une version déjà publiée seule dans un lot précédent passe dans la page de gamme, son ancienne adresse renvoie vers elle (next.config.ts).",
   "lots": [
     {
       "n": 1,
@@ -31,6 +31,281 @@
         "gardena-smart-sileno-free-1200",
         "sunseeker-s4",
         "sunseeker-v3"
+      ]
+    },
+    {
+      "n": 3,
+      "publie_le": "2026-11-30",
+      "ids": [],
+      "gammes": [
+        {
+          "id": "husqvarna-automower-430v-nera",
+          "nom": "Husqvarna Automower 430V/450V NERA",
+          "ids": [
+            "husqvarna-automower-430v-nera",
+            "husqvarna-automower-450v-nera"
+          ]
+        },
+        {
+          "id": "kress-eyepilot-4x4-rtk",
+          "nom": "Kress EyePilot 4×4 RTKⁿ",
+          "ids": [
+            "kress-kr283e",
+            "kress-kr280ex",
+            "kress-kr281e",
+            "kress-kr285e"
+          ]
+        },
+        {
+          "id": "kress-eyepilot-rtk",
+          "nom": "Kress EyePilot RTKⁿ",
+          "ids": [
+            "kress-kr273e",
+            "kress-kr250e",
+            "kress-kr250es",
+            "kress-kr251e",
+            "kress-kr251es",
+            "kress-kr260e",
+            "kress-kr260es",
+            "kress-kr261e",
+            "kress-kr261es",
+            "kress-kr271e",
+            "kress-kr272e",
+            "kress-kr274e"
+          ]
+        },
+        {
+          "id": "kress-rtk",
+          "nom": "Kress RTKⁿ",
+          "ids": [
+            "kress-kr172e",
+            "kress-kr171e",
+            "kress-kr172ea",
+            "kress-kr174e"
+          ]
+        },
+        {
+          "id": "mammotion-luba-2-awd-x",
+          "nom": "Mammotion LUBA 2 AWD X",
+          "ids": [
+            "mammotion-luba-2-awd-5000x",
+            "mammotion-luba-2-awd-3000x"
+          ]
+        },
+        {
+          "id": "worx-landroid-vision-cloud-4wd",
+          "nom": "Worx Landroid Vision Cloud 4WD",
+          "ids": [
+            "worx-landroid-vision-cloud-4wd-2000-m2-wr342e",
+            "worx-landroid-vision-cloud-4wd-600-m2-wr340e",
+            "worx-landroid-vision-cloud-4wd-1000-m2-wr341e",
+            "worx-landroid-vision-cloud-4wd-4000-m2-wr344e"
+          ]
+        },
+        {
+          "id": "mova-lidax-ultra-awd",
+          "nom": "Mova LiDAX Ultra AWD",
+          "ids": [
+            "mova-lidax-ultra-1600-awd",
+            "mova-lidax-ultra-1000-awd",
+            "mova-lidax-ultra-2000-awd"
+          ]
+        },
+        {
+          "id": "mammotion-yuka",
+          "nom": "Mammotion YUKA",
+          "ids": [
+            "mammotion-yuka-2000",
+            "mammotion-yuka-1000",
+            "mammotion-yuka-3000"
+          ]
+        },
+        {
+          "id": "mammotion-luba-mini-2-awd",
+          "nom": "Mammotion LUBA Mini 2 AWD",
+          "ids": [
+            "mammotion-luba-mini-2-awd-1500",
+            "mammotion-luba-mini-2-awd-1000"
+          ]
+        },
+        {
+          "id": "stiga-serie-a",
+          "nom": "Stiga série A",
+          "ids": [
+            "stiga-a-25v",
+            "stiga-a-6v",
+            "stiga-a-8v",
+            "stiga-a-10v",
+            "stiga-a-15v",
+            "stiga-a-50v",
+            "stiga-a-100v",
+            "stiga-a-140v"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 4,
+      "publie_le": "2026-12-01",
+      "ids": [],
+      "gammes": [
+        {
+          "id": "husqvarna-automower-410ve-nera",
+          "nom": "Husqvarna Automower 305E à 410VE NERA",
+          "ids": [
+            "husqvarna-automower-410ve-nera",
+            "husqvarna-automower-405ve-nera",
+            "husqvarna-automower-310e-nera",
+            "husqvarna-automower-305e-nera"
+          ]
+        },
+        {
+          "id": "kress-kr136e",
+          "nom": "Kress Mission Mega",
+          "ids": [
+            "kress-kr136e",
+            "kress-kr133e"
+          ]
+        },
+        {
+          "id": "kress-mission",
+          "nom": "Kress Mission",
+          "ids": [
+            "kress-kr123e",
+            "kress-kr122e",
+            "kress-kr121e",
+            "kress-kr120e"
+          ]
+        },
+        {
+          "id": "ecovacs-goat-a1600",
+          "nom": "Ecovacs GOAT A1600",
+          "ids": [
+            "ecovacs-goat-a1600-lidar-pro",
+            "ecovacs-goat-a1600-rtk"
+          ]
+        },
+        {
+          "id": "mova-lidax-ultra",
+          "nom": "Mova LiDAX Ultra",
+          "ids": [
+            "mova-lidax-ultra-1600",
+            "mova-lidax-ultra-1200",
+            "mova-lidax-ultra-800"
+          ]
+        },
+        {
+          "id": "dreame-a2-3000",
+          "nom": "Dreame A2",
+          "ids": [
+            "dreame-a2-3000",
+            "dreame-a2-1200"
+          ]
+        },
+        {
+          "id": "husqvarna-automower-312v",
+          "nom": "Husqvarna Automower 308V/312V",
+          "ids": [
+            "husqvarna-automower-312v",
+            "husqvarna-automower-308v"
+          ]
+        },
+        {
+          "id": "gardena-smart-sileno-free-1200",
+          "nom": "Gardena smart SILENO free",
+          "ids": [
+            "gardena-smart-sileno-free-1200",
+            "gardena-smart-sileno-free-800",
+            "gardena-smart-sileno-free-650",
+            "gardena-smart-sileno-free-600"
+          ]
+        },
+        {
+          "id": "ecovacs-goat-o-rtk",
+          "nom": "Ecovacs GOAT O RTK",
+          "ids": [
+            "ecovacs-goat-o1200-rtk",
+            "ecovacs-goat-o800-rtk"
+          ]
+        },
+        {
+          "id": "gardena-smart-sileno-max",
+          "nom": "Gardena smart SILENO max",
+          "ids": [
+            "gardena-smart-sileno-max-1500",
+            "gardena-smart-sileno-max-1200",
+            "gardena-smart-sileno-max-1000",
+            "gardena-smart-sileno-max-800"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 5,
+      "publie_le": "2026-12-02",
+      "ids": [
+        "husqvarna-automower-315-mark-ii",
+        "husqvarna-automower-305",
+        "mova-600-kit",
+        "sunseeker-s3"
+      ],
+      "gammes": [
+        {
+          "id": "segway-navimow-i2-lidar",
+          "nom": "Segway Navimow i2 LiDAR",
+          "ids": [
+            "segway-navimow-i220-lidar-pro",
+            "segway-navimow-i210-lidar-pro",
+            "segway-navimow-i220-lidar",
+            "segway-navimow-i215-lidar",
+            "segway-navimow-i210-lidar",
+            "segway-navimow-i208-lidar"
+          ]
+        },
+        {
+          "id": "segway-navimow-i2-awd",
+          "nom": "Segway Navimow i2 AWD",
+          "ids": [
+            "segway-navimow-i210-awd",
+            "segway-navimow-i208-awd",
+            "segway-navimow-i206-awd",
+            "segway-navimow-i205-awd"
+          ]
+        },
+        {
+          "id": "worx-landroid-vision-ai-l1600-wr216e",
+          "nom": "Worx Landroid Vision AI",
+          "ids": [
+            "worx-landroid-vision-ai-l1600-wr216e",
+            "worx-landroid-vision-ai-l1300-wr213e",
+            "worx-landroid-vision-ai-m800-wr208e",
+            "worx-landroid-vision-ai-m600-wr206e"
+          ]
+        },
+        {
+          "id": "husqvarna-automower-aspire",
+          "nom": "Husqvarna Automower Aspire",
+          "ids": [
+            "husqvarna-automower-aspire-r6v",
+            "husqvarna-automower-aspire-r4"
+          ]
+        },
+        {
+          "id": "worx-landroid-l",
+          "nom": "Worx Landroid L",
+          "ids": [
+            "worx-landroid-l2000-wr155e",
+            "worx-landroid-l1000-wr147e-1"
+          ]
+        },
+        {
+          "id": "gardena-smart-sileno-sense",
+          "nom": "Gardena smart SILENO sense",
+          "ids": [
+            "gardena-smart-sileno-sense-600",
+            "gardena-smart-sileno-sense-400"
+          ]
+        }
       ]
     }
   ]

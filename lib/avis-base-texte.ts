@@ -4,7 +4,7 @@
  */
 import { noteFr, noteObjective } from './note-objective'
 import { AXES, nomRobot, serieRadar } from './radar'
-import { texteGuidage, type RobotBase } from './avis-base'
+import { au, le, Le, prixFr, texteGuidage, type RobotBase } from './avis-base'
 
 const nf = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 1 })
 const dateFr = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
@@ -61,28 +61,28 @@ export function questions(r: RobotBase, rivaux: RobotBase[]): Question[] {
   const note = noteObjective(r)
   const q: Question[] = []
   if (r.surface_m2)
-    q.push({ q: `Quelle surface le ${nom} peut-il tondre ?`, a: `${r.marque} annonce ${nf.format(r.surface_m2)} m²${r.zones_max ? `, en ${r.zones_max} zones au plus` : ''}. C’est un maximum en conditions favorables : sur un terrain découpé ou en pente, comptez moins.` })
+    q.push({ q: `Quelle surface ${le(nom)} peut-il tondre ?`, a: `${r.marque} annonce ${nf.format(r.surface_m2)} m²${r.zones_max ? `, en ${r.zones_max} zones au plus` : ''}. C’est un maximum en conditions favorables : sur un terrain découpé ou en pente, comptez moins.` })
   if (r.pente_pct)
-    q.push({ q: `Le ${nom} monte-t-il les pentes ?`, a: `La fiche officielle annonce ${r.pente_pct} %, soit environ ${degres(r.pente_pct)}°. Au-delà, le robot patine ou refuse la zone.` })
+    q.push({ q: `${Le(nom)} monte-t-il les pentes ?`, a: `La fiche officielle annonce ${r.pente_pct} %, soit environ ${degres(r.pente_pct)}°. Au-delà, le robot patine ou refuse la zone.` })
   q.push({
-    q: `Faut-il poser un câble périphérique pour le ${nom} ?`,
+    q: `Faut-il poser un câble périphérique pour ${le(nom)} ?`,
     a: r.guidage === 'fil' ? 'Oui : il suit un câble enterré ou agrafé autour de la pelouse.' : `Non. Il se repère par ${texteGuidage(r.guidage)} ; les bords et les zones interdites se tracent dans l’application.`,
   })
-  if (r.bruit_db) q.push({ q: `Le ${nom} est-il bruyant ?`, a: `${r.marque} annonce ${r.bruit_db} dB(A). La plupart des robots de la base annoncent entre 55 et 65 dB(A).` })
+  if (r.bruit_db) q.push({ q: `${Le(nom)} est-il bruyant ?`, a: `${r.marque} annonce ${r.bruit_db} dB(A). La plupart des robots de la base annoncent entre 55 et 65 dB(A).` })
   if (r.prix_eur && r.prix_lu_le)
-    q.push({ q: `Combien coûte le ${nom} ?`, a: `${nf.format(r.prix_eur)} € prix public de ${r.marque}, lu le ${dateFr(r.prix_lu_le)}. Les marchands le vendent parfois moins cher : les prix relevés sont datés en haut de la page.` })
+    q.push({ q: `Combien coûte ${le(nom)} ?`, a: `${prixFr(r.prix_eur)} € prix public de ${r.marque}, lu le ${dateFr(r.prix_lu_le)}. Les marchands le vendent parfois moins cher : les prix relevés sont datés en haut de la page.` })
   if (rivaux.length)
     q.push({
-      q: `Quels rivaux comparer au ${nom} ?`,
+      q: `Quels rivaux comparer ${au(nom)} ?`,
       a: rivaux
         .map((x) => {
           const n = noteObjective(x).note
-          return `${nomRobot(x)} (${n !== null ? `${noteFr(n)}/10` : 'non noté'}${x.prix_eur ? `, ${nf.format(x.prix_eur)} €` : ''})`
+          return `${nomRobot(x)} (${n !== null ? `${noteFr(n)}/10` : 'non noté'}${x.prix_eur ? `, ${prixFr(x.prix_eur)} €` : ''})`
         })
         .join(' et ') + ' : même famille de guidage, prix proche.',
     })
   q.push({
-    q: `Le site a-t-il essayé le ${nom} ?`,
+    q: `Le site a-t-il essayé ${le(nom)} ?`,
     a: `Non. La note${note.note !== null ? ` de ${noteFr(note.note)}/10` : ''} est calculée sur la fiche officielle de ${r.marque}, avec le même barème pour chaque robot (confiance ${note.confiance} %).`,
   })
   return q
