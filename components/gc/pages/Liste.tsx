@@ -27,14 +27,18 @@ export function ListeC({ titre, intro, regles = [], teinte = 'l1', items, avant,
         </div>
       </section>
       <section className="wrap sec">
-        <p className="sub">
-          {items.length} modèle{items.length > 1 ? 's' : ''}. {note}
-        </p>
-        <div className="cards">
-          {items.map((x, i) => (
-            <CarteC key={x.p.id} x={x} rang={x.rang && x.rang !== i + 1 ? `N° ${i + 1} ici · ${x.rang}${x.rang === 1 ? 'er' : 'e'} au classement` : undefined} />
-          ))}
-        </div>
+        {items.length > 0 && (
+          <>
+            <p className="sub">
+              {items.length} modèle{items.length > 1 ? 's' : ''}. {note}
+            </p>
+            <div className="cards">
+              {items.map((x, i) => (
+                <CarteC key={x.p.id} x={x} rang={x.rang && x.rang !== i + 1 ? `N° ${i + 1} ici · ${x.rang}${x.rang === 1 ? 'er' : 'e'} au classement` : undefined} />
+              ))}
+            </div>
+          </>
+        )}
         {avant}
         {sections.length > 0 && (
           <div className="prose">

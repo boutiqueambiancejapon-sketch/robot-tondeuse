@@ -10,6 +10,7 @@ import { produitA, produitsA } from '@/lib/ga/donnees'
 import { adresseMarqueC, marquesServiesC, reculsServis, slugsRacineC, usagesServis } from '@/lib/gc/donnees'
 import { AccueilC } from './pages/Accueil'
 import { FicheC } from './pages/Fiche'
+import { AutresC } from './pages/Autres'
 import { ClassementC, GuideC, MarqueC, MarquesIndexC, ReculC, UsageC } from './pages/Pages'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? `https://${niche.domain}`
@@ -33,12 +34,14 @@ export function racineC(slug: string): Page | null {
   if (slug === c.classement.slug) return { meta: meta(c.classement.titre, c.classement.description, chemin), page: <ClassementC c={c} f={f} /> }
   if (slug === c.guide.slug) return { meta: meta(c.guide.titre, c.guide.description, chemin), page: <GuideC c={c} /> }
   if (slug === c.indexMarques.slug) return { meta: meta(c.indexMarques.titre, c.indexMarques.description, chemin), page: <MarquesIndexC c={c} f={f} /> }
+  if (slug === c.autres.slug && (f.autresAmazon ?? []).length) return { meta: meta(c.autres.titre, c.autres.description, chemin), page: <AutresC c={c} f={f} /> }
   const u = usagesServis(c, f).find((x) => x.slug === slug)
   if (u) return { meta: meta(u.titre, u.description, chemin), page: <UsageC c={c} f={f} u={u} /> }
   const r = reculsServis(c, f).find((x) => x.slug === slug)
   if (r) return { meta: meta(r.titre, r.description, chemin), page: <ReculC c={c} f={f} r={r} /> }
   const m = marquesServiesC(c, f).find((x) => adresseMarqueC(c, x.id) === chemin)
-  if (m) return { meta: meta(`Vidéoprojecteur ${m.nom} : les modèles comparés`, `Les vidéoprojecteurs ${m.nom} notés sur 10 d’après les fiches officielles, taille d’image selon le recul, prix Amazon datés.`, chemin), page: <MarqueC c={c} f={f} id={m.id} /> }
+  if (m && m.notes) return { meta: meta(`Vidéoprojecteur ${m.nom} : les modèles comparés`, `Les vidéoprojecteurs ${m.nom} notés sur 10 d’après les fiches officielles, taille d’image selon le recul, prix Amazon datés.`, chemin), page: <MarqueC c={c} f={f} id={m.id} /> }
+  if (m) return { meta: meta(`Vidéoprojecteur ${m.nom} : les modèles sur Amazon`, `Les ${m.autres} vidéoprojecteurs ${m.nom} vendus sur Amazon.fr : photo, prix relevé chaque nuit, définition et format. Sans note tant que la fiche officielle n’est pas lue.`, chemin), page: <MarqueC c={c} f={f} id={m.id} /> }
   return null
 }
 

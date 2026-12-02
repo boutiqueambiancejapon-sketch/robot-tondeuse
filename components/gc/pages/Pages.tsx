@@ -3,15 +3,16 @@
  */
 import Link from 'next/link'
 import { classementA } from '@/lib/ga/donnees'
-import { adresseMarqueC, listeRecul, listeUsage, marquesServiesC, produitsMarqueC, valeursSalon } from '@/lib/gc/donnees'
+import { adresseMarqueC, autresMarqueC, listeRecul, listeUsage, marquesServiesC, produitsMarqueC, valeursSalon } from '@/lib/gc/donnees'
 import { imageA, metres } from '@/lib/gc/salon'
 import type { PageReculC, PageUsageC, SiteC } from '@/lib/gc/types'
 import type { FichesSite } from '@/niches/types'
+import { GrilleAutresC, LienAutresC } from './Autres'
 import { ListeC } from './Liste'
 
 export function ClassementC({ c, f }: { c: SiteC; f: FichesSite }) {
   const items = classementA(f)
-  return <ListeC titre={c.classement.titre} intro={c.classement.intro} items={items} note={c.noteMethode} />
+  return <ListeC titre={c.classement.titre} intro={c.classement.intro} items={items} note={c.noteMethode} avant={<LienAutresC c={c} f={f} />} />
 }
 
 export function UsageC({ c, f, u }: { c: SiteC; f: FichesSite; u: PageUsageC }) {
@@ -55,9 +56,11 @@ export function ReculC({ c, f, r }: { c: SiteC; f: FichesSite; r: PageReculC }) 
 }
 
 export function MarqueC({ c, f, id }: { c: SiteC; f: FichesSite; id: string }) {
-  const m = c.marques.find((x) => x.id === id)
+  const m = marquesServiesC(c, f).find((x) => x.id === id)
   if (!m) return null
-  return <ListeC titre={`Vidéoprojecteur ${m.nom} : les modèles comparés`} intro={m.intro} teinte="l4" items={produitsMarqueC(f, m.nom)} note={c.noteMethode} />
+  const autres = autresMarqueC(f, m.id)
+  const grille = autres.length ? <GrilleAutresC titre={m.notes ? `Autres modèles ${m.nom} sur Amazon` : `Les modèles ${m.nom} sur Amazon`} items={autres} /> : null
+  return <ListeC titre={m.notes ? `Vidéoprojecteur ${m.nom} : les modèles comparés` : `Vidéoprojecteur ${m.nom} : les modèles sur Amazon`} intro={m.intro} teinte="l4" items={produitsMarqueC(f, m.nom)} note={c.noteMethode} avant={grille} />
 }
 
 export function MarquesIndexC({ c, f }: { c: SiteC; f: FichesSite }) {
@@ -74,12 +77,12 @@ export function MarquesIndexC({ c, f }: { c: SiteC; f: FichesSite }) {
       </section>
       <section className="wrap sec marques">
         {marquesServiesC(c, f).map((m) => {
-          const n = produitsMarqueC(f, m.nom).length
+          const compte = [m.notes ? `${m.notes} noté${m.notes > 1 ? 's' : ''}` : '', m.autres ? `${m.autres} autre${m.autres > 1 ? 's' : ''} sur Amazon` : ''].filter(Boolean).join(', ')
           return (
             <Link key={m.id} className="card" href={adresseMarqueC(c, m.id)}>
               <b>{m.nom}</b>
               <span className="pr">
-                {n} modèle{n > 1 ? 's' : ''} · {m.intro}
+                {compte} · {m.intro}
               </span>
             </Link>
           )

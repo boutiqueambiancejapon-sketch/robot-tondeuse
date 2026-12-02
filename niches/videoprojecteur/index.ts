@@ -6,6 +6,7 @@
  * scripts/offres-niche.mjs videoprojecteur), deux fois par jour, ignorées au-delà de 3 jours (lib/offres-niche.ts).
  */
 import { avecAmazon, releveFrais, type ReleveAmazon } from '@/lib/ga/amazon'
+import { autresModeles, type ReleveAvecAutres } from '@/lib/gc/autres'
 import { avecOffres, type ReleveOffres } from '@/lib/offres-niche'
 import type { ProduitCatalogue, SiteNiche } from '../types'
 import releve from './amazon.json'
@@ -26,6 +27,6 @@ export const videoprojecteur: SiteNiche = {
   site,
   indexable: false,
   partenaires,
-  fiches: { catalogue, caracteristiques, bareme, collections },
+  fiches: { catalogue, caracteristiques, bareme, collections, autresAmazon: autresModeles(releve as ReleveAvecAutres, catalogue, maintenant) },
   gabaritC,
 }
