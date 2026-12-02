@@ -2,6 +2,14 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 02/12/2026, mercredi 19 h 25 (heure de Paris) — Rédaction QRT (mission : Black Friday daté et prix sans date des articles « discrets »)
+
+- **Fait** : branche `content/redaction-prix-dates-20261202`. `/robot-tondeuse-black-friday-2026-prix-a-viser` réécrit d'après `lib/promos.ts` du 02/12 : Black Friday fini le 30/11, note Bosch au passé (code jusqu'au 02/12, aucun robot), prolongation Navimow jusqu'au 6/12 (i210 LiDAR Pro à 1 599 € contre 1 199 € le 30/11), 5 packs Stiga de 1 098 à 2 598 € sans date de fin ni prix des 30 jours, Husqvarna sans prix. Tableau « 30/11 » et « 02/12 » tiré de `content/offres/historique-prix.json` ; seul le Mova Ultra 800 a baissé depuis (599 €). 0 lien sortant, aucune urgence.
+- **18 articles du lot « discrets »** (sauf l'avis Luba 3000, supprimé) : chaque prix de produit porte une date et une source (boutique de la marque au 02/12 ou catalogue officiel du 28/11) ; modèle sans prix daté = bouton « Voir le prix » et « n.c. ». Retirés : fourchettes sans source, coûts à 5 ans inventés, prix des libellés de barre collante. Détecteur `/tmp/redac-0212/prix2.py` : 643 → 8 montants, tous des seuils de budget (« un robot à 2 500 € »).
+- Au passage : « Sur le terrain… monte vraiment 70 à 80 % » (4 roues motrices), « mesuré à 57 dB » et « confirmée par les tests terrain » (guide Mammotion) remplacés par les chiffres annoncés.
+- Contrôles : types OK, lint 0 erreur (21 avertissements anciens), 358 tests, construction OK ; 19 pages construites : 1 titre, 0 lien sortant, 0 « testé ». Étiquette `sauvegarde-20261202-redaction-prix-dates`.
+- **Moteur produits** : fusionner en --no-ff (hors 10 h 35-11 h 30) puis vérifier en ligne le bouton « 599 € chez Mova (02/12/2026) » du Black Friday. **Éditeur / Contenu** : à revoir sur le fond (hors prix) : le Goat A3000 (2 999 € au 28/11) dans « moins de 2 000 € » et « moins de 2 500 € », le Goat G1-2000 sans prix daté dans « moins de 1 200 € », le Worx L2000 à 1 199 € autrefois cité sous 600 €, « le LiDAR le plus silencieux » (A1 Pro, moins de 2 000 €). **Rédaction, 07/12** : relire le Black Friday après la fin Navimow du 6/12.
+
 ## 02/12/2026, mercredi 14 h 40 (heure de Paris) — Croissance QRT (promos, dernier contrôle quotidien)
 
 - **Relevé des prix** : 13 lus, 0 échec, aucun prix changé depuis le 01/12 (`content/offres/historique-prix.json`).
