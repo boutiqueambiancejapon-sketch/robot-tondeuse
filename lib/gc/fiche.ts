@@ -111,6 +111,8 @@ export function texteFicheC(f: FichesSite, x: ProduitA): TexteFicheC {
 
   const faq: { q: string; r: string }[] = []
   faq.push({ q: `Le ${x.nom} est-il vendu sur Amazon ?`, r: `Oui, le bouton mène à la fiche Amazon exacte (ASIN ${x.p.asin}).${x.p.prix_eur && x.p.prix_lu_le ? ` ${euros(x.p.prix_eur)} au relevé du ${dateFr(x.p.prix_lu_le)}.` : ' Le prix s’affiche sur Amazon au clic.'}` })
+  const om = x.p.offres ?? []
+  if (om.length) faq.push({ q: `Où acheter le ${nom} au meilleur prix ?`, r: `${om.map((o) => `${o.marchand} : ${euros(o.prix)} au relevé du ${dateFr(o.date)}`).join(' ; ')}.${x.p.prix_eur && x.p.prix_lu_le ? ` Amazon : ${euros(x.p.prix_eur)} au relevé du ${dateFr(x.p.prix_lu_le)}.` : ''} Les prix changent souvent : celui du marchand au clic fait foi.` })
   faq.push({ q: `Combien de lumens annonce ${x.p.marque} ?`, r: lm ? `${nf(lm)} lumens ${c.lumens_norme ?? ''}, ${lignePreuveC(x)}.` : typeof c.lumens_sans_norme === 'number' ? `${nf(c.lumens_sans_norme)} lumens, sans norme de mesure citée (${lignePreuveC(x)}) : ce chiffre ne compte pas dans la note.` : 'La luminosité n’est pas publiée sur la fiche lue.' })
   const son = v('son_w')
   faq.push({ q: `Faut-il une barre de son avec le ${nom} ?`, r: son ? `${x.p.marque} annonce ${son} de haut-parleurs. ${typeof c.son_w === 'number' && c.son_w >= 30 ? 'Assez pour un salon ; une barre de son reste utile pour les films d’action.' : 'Pour un film ou un match dans un salon, une barre de son ou un ampli change beaucoup.'}` : `La puissance des haut-parleurs n’est pas publiée sur la fiche lue.` })

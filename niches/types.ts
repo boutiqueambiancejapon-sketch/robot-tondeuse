@@ -127,7 +127,16 @@ export type ProduitCatalogue = {
   versions?: VersionProduit[]
   /** Données d'exemple du site modèle : bandeau « exemple » sur la fiche, jamais en ligne. */
   exemple?: boolean
+  /** Offres Fnac et Cdiscount du flux Awin (lib/offres-niche.ts), relevé de moins de 3 jours. */
+  offres?: OffreMarchand[]
+  /** Qui fournit la photo quand ce n'est pas Amazon (« Fnac »…). */
+  imageSource?: string | null
+  /** Relevé Amazon frais sans prix et aucune offre marchand : « pas en vente en ce moment ». */
+  horsVente?: boolean
 }
+
+/** Offre d'un marchand du flux Awin : prix, lien partenaire (passé par /go/ à l'affichage), date du relevé. */
+export type OffreMarchand = { marchand: string; prix: number; url: string; date: string; nom?: string; detail?: string; image?: string | null }
 
 /** Version vendue d'une gamme : son ASIN, et prix et photo du dernier relevé Amazon. */
 export type VersionProduit = { asin: string; nom: string; detail?: string; prix?: number | null; image?: string | null; dispo?: string | null }

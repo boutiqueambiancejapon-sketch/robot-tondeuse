@@ -206,3 +206,14 @@
 .gc .marques{grid-template-columns:repeat(3,1fr)}
 .gc .tablew{padding:10px 22px}
 }
+/* Offres de plusieurs enseignes (flux Awin, 02/12/2026) : le nom de la carte porte le lien, étiré sur la carte ; les boutons passent au-dessus. */
+.gc .card{position:relative}
+.gc .card .lien{text-decoration:none}
+.gc .card .lien::after{content:'';position:absolute;inset:0;border-radius:var(--c-r)}
+.gc .card:has(.ens a:hover){box-shadow:0 0 0 1px var(--c-ligne)}
+.gc .ens{grid-column:1/-1;position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.gc .ens a{font-size:13px;font-weight:700;padding:6px 12px;border-radius:99px;background:var(--c-lavande);color:var(--c-nuit);text-decoration:none}
+.gc .ens a:first-child{background:var(--c-nuit);color:var(--c-blanc)}
+.gc .ens small{flex-basis:100%;font-size:12px;color:var(--c-doux)}
+.gc .sbox .ens{margin-top:0}
+.gc .sbox .ens a{font-size:14px;padding:9px 14px}

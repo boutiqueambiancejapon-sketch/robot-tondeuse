@@ -1,0 +1,19 @@
+{
+  "_note": "EAN vérifiés à la main dans le flux Awin (Fnac FR, Cdiscount FR) le 02/12/2026 : même marque, même modèle, même référence. Un modèle sans EAN ici est cherché par marque et modèle exact (scripts/offres-niche.mjs). Écartés exprès : Epson EH-LS650W et EH-LS800W (version blanche, pas la B), Samsung The Premiere LPU7 (pas la LPU7D), Xgimi MoGo 4 Laser « Collection Extérieure », Anker Capsule 3 (sans laser).",
+  "xgimi-mira": { "eans": ["6935670515186"] },
+  "xgimi-mira-pro": { "eans": ["6935670515308"] },
+  "xgimi-horizon-20-max": { "eans": ["6935670509895"] },
+  "xgimi-horizon-s-max": { "eans": ["6935670506054"] },
+  "xgimi-mogo-3-pro": { "eans": ["6935670505194"], "detail": "pack avec pied à batterie" },
+  "xgimi-mogo-4-laser": { "eans": ["6935670507495"] },
+  "samsung-the-freestyle-2": { "eans": ["8806094951240"] },
+  "nebula-capsule-3-laser": { "eans": ["0194644112257"], "alias": ["Anker"] },
+  "epson-eh-tw7100": { "eans": ["8715946670843"] },
+  "benq-w2720i": { "eans": ["4718755094507"] },
+  "benq-tk710": { "eans": ["4718755093548"] },
+  "benq-tk710sti": { "eans": ["4718755093555"] },
+  "benq-tk705i": { "eans": ["4718755096327"] },
+  "hisense-px3-pro": { "eans": ["6942351408262"] },
+  "hisense-c2-ultra": { "eans": ["6942351409405"] },
+  "valerion-visionmaster-pro2": { "eans": ["0850067089049"] }
+}

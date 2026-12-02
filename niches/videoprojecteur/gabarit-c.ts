@@ -21,13 +21,13 @@ export const gabaritC: SiteC = {
       { href: '/marques-videoprojecteur', label: 'Marques' },
       { href: '/mentions-legales', label: 'Mentions légales' },
     ],
-    texte: 'Liens Amazon partenaires : une commission peut nous être versée, sans surcoût pour vous. Aucune note ne dépend d’un partenaire. Aucun projecteur n’est essayé par le site : les chiffres viennent des fiches des fabricants, avec leur date de lecture.',
+    texte: 'Liens partenaires Amazon, Fnac et Cdiscount : une commission peut nous être versée, sans surcoût pour vous. Aucune note ne dépend d’un partenaire. Aucun projecteur n’est essayé par le site : les chiffres viennent des fiches des fabricants, avec leur date de lecture.',
   },
   accueil: {
     title: 'Quel vidéoprojecteur pour votre salon ?',
-    description: 'Le test du salon calcule la taille d’image de 20 vidéoprojecteurs selon votre recul, avec le rapport de projection publié. Note sur 10, prix Amazon datés.',
+    description: 'Le test du salon calcule la taille d’image de 20 vidéoprojecteurs selon votre recul, avec le rapport de projection publié. Note sur 10, meilleur prix daté entre Amazon et Fnac.',
     titre: 'Ce soir, on regarde quoi, et sur quelle taille d’écran ?',
-    texte: 'Dites-nous la pièce et l’usage : on calcule l’image possible avec les chiffres des fabricants, puis on vous montre les bons modèles et leur prix Amazon daté.',
+    texte: 'Dites-nous la pièce et l’usage : on calcule l’image possible avec les chiffres des fabricants, puis on vous montre les bons modèles et leur meilleur prix daté.',
     classementTitre: 'Le classement',
   },
   classement: {

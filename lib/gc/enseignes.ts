@@ -1,0 +1,18 @@
+/**
+ * lib/gc/enseignes.ts — boutons d'achat d'un produit : Amazon (si ASIN) et les marchands du flux Awin (lib/offres-niche.ts).
+ * À part de lib/offres-niche.ts : l'étiquette Amazon lit niche.config, qui charge les niches (import circulaire sinon).
+ */
+import { toGo } from '@/lib/go'
+import { enseignesMarchands, type Enseigne } from '@/lib/offres-niche'
+import { addAffiliateTag } from '@/lib/utils/affiliate'
+import type { ProduitCatalogue } from '@/niches/types'
+
+/** Amazon (si ASIN) et les marchands du flux, du moins cher au plus cher (Amazon d'abord à prix égal) ; Amazon sans prix en dernier. */
+export function enseignes(p: ProduitCatalogue): Enseigne[] {
+  const liste = enseignesMarchands(p)
+  if (p.asin) liste.push({ marchand: 'Amazon', prix: p.prix_eur, date: p.prix_eur ? p.prix_lu_le : null, go: toGo(addAffiliateTag(`https://www.amazon.fr/dp/${p.asin}`)) })
+  return liste.sort((a, b) => (a.prix ?? Infinity) - (b.prix ?? Infinity) || (a.marchand === 'Amazon' ? -1 : b.marchand === 'Amazon' ? 1 : 0))
+}
+
+/** Meilleur prix daté entre Amazon et les marchands, ou null. */
+export const meilleurPrix = (p: ProduitCatalogue): Enseigne | null => enseignes(p).find((e) => e.prix !== null) ?? null

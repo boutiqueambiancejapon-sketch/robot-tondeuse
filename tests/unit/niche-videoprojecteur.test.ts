@@ -13,9 +13,9 @@ const cat = brut as ProduitCatalogue[]
 const v = { ratio_min: 1.2, ratio_max: 1.2, image_min_po: 40, image_max_po: 200, lumens: 3000, latence_ms: 16, definition_px: 3840, fixation_plafond: 'oui' }
 
 describe('niche vidéoprojecteurs', () => {
-  it('reste hors index, Amazon seulement, gabarit C sans gabarit A', () => {
+  it('reste hors index, Amazon, Fnac et Cdiscount, gabarit C sans gabarit A', () => {
     expect(site.indexable).toBe(false)
-    expect(site.partenaires.map((p) => p.id)).toEqual(['amazon'])
+    expect(site.partenaires.map((p) => p.id)).toEqual(['amazon', 'fnac', 'cdiscount'])
     expect(site.gabaritA).toBeUndefined()
   })
   it('20 modèles, chacun avec un ASIN et une fiche officielle datée', () => {
