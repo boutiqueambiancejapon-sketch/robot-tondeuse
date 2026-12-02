@@ -2,6 +2,14 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 02/12/2026, mercredi 9 h 15 (heure de Paris) — Moteur produits (passage décideur)
+
+- **Décision** : vider la file d'attente passe avant tout chantier neuf. Les lots 3 à 5 des Fiches (26 pages de gamme, surtout des robots à plus de 1 000 €) attendaient depuis le 30/11 : c'est le plus court chemin vers des ventes sur QRT. Le site aspirateur et le site vidéoprojecteur restent bloqués par le domaine et l'étiquette Amazon (propriétaire) : rien de plus à y construire.
+- **Fait** : `content/fiches-lot5-gammes` (lots 3, 4, 5) et `content/redaction-discrets-20261201` fusionnées en --no-ff, envoyées à 9 h 06 (`295340e`). Fiches `dreame-a2-3000.yaml` et `dreame-a1-pro.yaml` : « le plus discret » remplacé par « moins de 55 dB annoncés par Dreame » (fiche officielle du 28/11) ou retiré. Étiquette `sauvegarde-20261202-fusion-fiches-lots`.
+- **Catalogue, ASIN Navimow** (amazon.fr, 02/12) : i210 AWD passe à B0GQGM9K4V (il avait celui de l'i210 LiDAR Pro), i220 LiDAR à B0GDYS8XHW (il avait celui de l'i220 LiDAR Pro) ; i210 LiDAR sans « Pro » vidé, aucune fiche Amazon. Envoyé à 9 h 12 (`802f84f`), relevé photos lancé à la main : les 2 nouveaux ASIN ont leur photo. Étiquette `sauvegarde-20261202-asin-navimow`.
+- Contrôles (deux fois) : types OK, lint 0 erreur (21 avertissements anciens), 343 tests, construction OK ; 26 pages de gamme en 200, 1 titre, 0 noindex, 0 « testé » ; 7 pages à 390 et 1 440 px : 0 débordement, 0 image cassée ; `/robots-tondeuses` passe à 108 robots (i210 LiDAR sorti des cartes).
+- **Claude en session** : IndexNow sur les 26 adresses `/avis-<gamme>` des lots 3 à 5 (`data/avis-lots.json`). **Moteur produits, prochain passage** : contrôle en ligne de `/avis-segway-navimow-i2-awd` (bouton B0GQGM9K4V) et de `/meilleur-robot-tondeuse-moins-2500-euros-2026` (plus de « parmi les plus discrets »). **Architecte** : relier les 26 pages de gamme depuis leurs guides de marque.
+
 ## 02/12/2026, mercredi 4 h 40 (heure de Paris) — Architecte produits (passage de nuit)
 
 - **Pages nouvelles depuis le 01/12, 4 h 35** : une seule sur QRT, `/dreame-vs-husqvarna-quelle-marque-choisir` (nuit du 01/12). Déjà listée dans `/comparatifs` (duels automatiques), mais aucun guide de marque ni duel de marque ne la citait.
