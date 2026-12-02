@@ -1,5 +1,5 @@
 {
-  "releve": "2026-12-01T20:10Z",
+  "releve": "2026-12-02T00:31Z",
   "produits": {
     "mammotion-luba-3-awd-5000": {
       "asin": "B0GR8MRCYC",
@@ -257,7 +257,7 @@
       "image": "https://m.media-amazon.com/images/I/41z1jtO6YnL._SL500_.jpg",
       "largeur": 500,
       "hauteur": 361,
-      "prix": 1127.12
+      "prix": 1125.64
     },
     "worx-landroid-vision-ai-s250-wr202e": {
       "asin": "B0D9YDV4RF",
@@ -465,14 +465,14 @@
       "image": "https://m.media-amazon.com/images/I/41uLtHNo+PL._SL500_.jpg",
       "largeur": 400,
       "hauteur": 500,
-      "prix": 1436.78
+      "prix": 1443.77
     },
     "ecovacs-goat-a3000-lidar-pro": {
       "asin": "B0GGYYQLXL",
       "image": "https://m.media-amazon.com/images/I/41-I+gdU+YL._SL500_.jpg",
       "largeur": 500,
       "hauteur": 500,
-      "prix": 5092.66
+      "prix": 6931.01
     },
     "ecovacs-goat-a3000-lidar": {
       "asin": "B0DRFY1BDV",
@@ -526,7 +526,7 @@
       "image": "https://m.media-amazon.com/images/I/41J6jurJ-9L._SL500_.jpg",
       "largeur": 500,
       "hauteur": 500,
-      "prix": 829
+      "prix": 1159.02
     },
     "ecovacs-goat-g1-800": {
       "asin": "B0CQRD78P7",
