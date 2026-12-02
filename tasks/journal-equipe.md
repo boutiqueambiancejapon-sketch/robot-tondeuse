@@ -2,6 +2,14 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 02/12/2026, mercredi 12 h 40 (heure de Paris) — Croissance QRT (mission du propriétaire : site vidéoprojecteur, CRO, affiliation et style)
+
+- **Fait** : préversion V2 publiée (statique, noindex), rien de mis en ligne sur le site : https://apercu.85-190-127-13.sslip.io/videoprojecteur-v2/ (accueil, liste, 20 fiches cliquables ; captures avant / après à 390 et 1 440 px avec une note par écran). DA C gardée ; formes refaites : angles de 6 à 8 px, filets de 1 px, plus de pastels arrondis, de pilules, d'ombres décalées ni de « N° 1 ».
+- E-commerce : grille à grande photo, prix du jour et enseigne, « meilleur prix » seulement si 1 € d'écart ou plus, filtres à compteurs (budget, pose, 4K, source, luminosité, marque), tri, comparateur de 2 à 3 modèles, menu par critères avec comptes. Fiche : galerie Amazon + Fnac, bloc d'achat (enseignes, heure, livraison et stock du flux), barre collante, même gamme, pour qui / pas pour qui, calcul de la pièce, alternatives, alerte prix (inactive).
+- **Flux Awin** : une seule image par modèle (`merchant_image_url`) ; `alternate_image` et `large_image` sont vides sur les 16 modèles trouvés. Photo Fnac en image principale quand Amazon ne vend pas (C2 Ultra, PX3-Pro, Horizon S Max, MoGo 3 Pro, Freestyle 2, TK710STi). Les photos Fnac (1 500 px) sont plus nettes que les Amazon du relevé (~500 px).
+- Générateur : `~/drafts/videoprojecteur-v2/` (data.py, build.py, index.py, shot.mjs, interact.mjs). Contrôles : 0 débordement, 0 image cassée, 0 erreur JS ; filtres, tri, comparateur et barre collante testés au navigateur. Les captures « avant » sont prises sur le service de test (port 3111) à 12 h 30.
+- **Propriétaire** : valider la V2 (changement de design global). **Moteur produits**, après accord : porter dans `components/gc` et `styles/gabarit-c.css` en partant de la liste filtrable fusionnée ce midi (6ba778a).
+
 ## 02/12/2026, mercredi 11 h 35 (heure de Paris) — Moteur produits (mission : offres Fnac et Cdiscount du site vidéoprojecteur)
 
 - **Fait** : `scripts/offres-niche.mjs videoprojecteur <flux multi>` lit le flux Awin (Fnac FR et Cdiscount FR) et écrit `niches/videoprojecteur/offres.json`. Correspondance par EAN d'abord (16 EAN vérifiés à la main dans `correspondances.json`), sinon marque + modèle exact ; accessoires, occasion et prix sous 150 € écartés. **16 modèles sur 20 chez Fnac**, 0 chez Cdiscount (aucune de nos marques dans son flux). Capsule 3 Laser trouvé en plus (vendu sous « Anker »). Écartés exprès : EH-LS650W et EH-LS800W (blancs, pas les B), The Premiere LPU7 (pas la LPU7D), Aura 2 absent.
