@@ -161,7 +161,7 @@ export const gabaritC: SiteC = {
     slug: 'videoprojecteurs-amazon',
     titre: 'Autres vidéoprojecteurs vendus sur Amazon',
     description: 'Les vidéoprojecteurs vendus sur Amazon.fr hors classement : photo, prix relevé chaque nuit, filtre par marque, prix, 4K ou Full HD, format et courte focale.',
-    intro: 'Le classement note 20 modèles d’après leur fiche officielle. Amazon.fr en vend bien plus : les voici, une fiche par modèle (les couleurs sont regroupées), avec la photo et le prix relevés cette nuit. Ils n’ont pas de note. Format, définition et focale viennent du titre Amazon, à vérifier sur la fiche du fabricant avant d’acheter : beaucoup de mini projecteurs à moins de 150 € écrivent « 4K » pour un signal accepté, pas pour l’image affichée.',
+    intro: 'Le classement note 20 modèles d’après leur fiche officielle. Amazon.fr en vend bien plus : les voici, une fiche par modèle (les couleurs sont regroupées), avec la photo et le prix relevés cette nuit. Ils n’ont pas de note. Format, définition et focale viennent du titre Amazon, à vérifier sur la fiche du fabricant avant d’acheter : beaucoup de mini projecteurs à moins de 150 € écrivent « 4K » pour un signal accepté, pas pour l’image affichée.',
   },
   prefixeMarque: '/videoprojecteur-',
   indexMarques: {

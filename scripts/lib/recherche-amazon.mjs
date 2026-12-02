@@ -2,12 +2,16 @@
 // Fonctions pures, testées dans tests/unit/recherche-amazon.test.ts. Seules les adresses des photos sont gardées.
 
 /** Ressources demandées à la recherche : titre, marque, catégorie, prix et photo dans la même réponse. */
-export const RESSOURCES_RECHERCHE = ['itemInfo.title', 'itemInfo.byLineInfo', 'offersV2.listings.price', 'images.primary.large', 'browseNodeInfo.browseNodes']
+export const RESSOURCES_RECHERCHE = ['itemInfo.title', 'itemInfo.byLineInfo', 'offersV2.listings.price', 'images.primary.large', 'browseNodeInfo.browseNodes', 'browseNodeInfo.websiteSalesRank']
 
 /** Une recherche est relancée au plus une fois par semaine (la photo et le prix, eux, sont relevés chaque nuit). */
 export const JOURS_ENTRE_RECHERCHES = 7
 
+/** Version du format de `autres` : une version plus récente que celle du fichier relance la recherche (v2 : rang des ventes). */
+export const VERSION_RECHERCHE = 2
+
 export function rechercheDue(autres, maintenant = Date.now(), jours = JOURS_ENTRE_RECHERCHES) {
+  if ((autres?.version ?? 1) < VERSION_RECHERCHE) return true
   const t = Date.parse(autres?.trouve ?? '')
   return !Number.isFinite(t) || maintenant - t > jours * 24 * 3600 * 1000
 }
@@ -45,6 +49,7 @@ export function lireRecherche(json, requete) {
     noeud: it?.browseNodeInfo?.browseNodes?.[0]?.displayName ?? null,
     image: it?.images?.primary?.large?.url ?? null,
     prix: it?.offersV2?.listings?.[0]?.price?.money?.amount ?? null,
+    rang: it?.browseNodeInfo?.websiteSalesRank?.salesRank ?? it?.browseNodeInfo?.browseNodes?.[0]?.salesRank ?? null,
     requete,
   }))
 }

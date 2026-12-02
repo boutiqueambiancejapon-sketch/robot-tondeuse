@@ -8,7 +8,7 @@
 // ensuite relevés chaque nuit avec ceux du catalogue (mêmes paquets de 10, mêmes pauses).
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { RESSOURCES, lireReponse, paquets } from './lib/photos-amazon.mjs'
-import { RESSOURCES_RECHERCHE, garderArticle, lireRecherche, rechercheDue } from './lib/recherche-amazon.mjs'
+import { RESSOURCES_RECHERCHE, VERSION_RECHERCHE, garderArticle, lireRecherche, rechercheDue } from './lib/recherche-amazon.mjs'
 
 const site = process.argv[2]
 if (!/^[a-z0-9-]+$/.test(site ?? '')) { console.error('Usage : node scripts/amazon-niche.mjs <site>'); process.exit(1) }
@@ -63,7 +63,7 @@ if (existsSync(RECHERCHE) && (process.env.RECHERCHE === '1' || rechercheDue(autr
   }
   if (trouves.size && refus <= appels / 4) {
     const date = new Date().toISOString().slice(0, 16) + 'Z'
-    autres = { trouve: date, modeles: [...trouves.values()].map((m) => ({ asin: m.asin, titre: m.titre, marque: m.marque, parent: m.parent, noeud: m.noeud, requete: m.requete })).sort((a, b) => a.asin.localeCompare(b.asin)) }
+    autres = { version: VERSION_RECHERCHE, trouve: date, modeles: [...trouves.values()].map((m) => ({ asin: m.asin, titre: m.titre, marque: m.marque, parent: m.parent, noeud: m.noeud, rang: m.rang, requete: m.requete })).sort((a, b) => a.asin.localeCompare(b.asin)) }
     console.log(`Recherche : ${trouves.size} modèles gardés (${appels} demandes, ${refus} refusées).`)
   } else console.error(`Recherche sans résultat (${appels} demandes, ${refus} refusées) : liste précédente gardée.`)
 }
