@@ -1,5 +1,5 @@
 {
- "releve": "2026-12-02T19:09Z",
+ "releve": "2026-12-02T23:07Z",
  "produits": {
   "benq-tk705i": {
    "fnac": {
@@ -15,7 +15,7 @@
   },
   "benq-tk710": {
    "fnac": {
-    "prix": 1437,
+    "prix": 1436.89,
     "url": "https://www.awin1.com/pclick.php?p=45438666852&a=1112904&m=12665",
     "nom": "Vidéoprojecteur Gaming et Home Cinéma BenQ TK710 4K UHD Blanc",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/76/90/8d/26054774/1505-1/tsp20261102113151/Videoprojecteur-Gaming-et-Home-Cinema-BenQ-TK710-4K-UHD-Blanc.jpg",
@@ -87,7 +87,7 @@
   },
   "nebula-capsule-3-laser": {
    "fnac": {
-    "prix": 665.27,
+    "prix": 758.06,
     "url": "https://www.awin1.com/pclick.php?p=45438602921&a=1112904&m=12665",
     "nom": "Vidéoprojecteur Anker Capsule 3 Laser Noir",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/c3/80/8d/26050755/1505-1/tsp20260831153710/Videoprojecteur-Anker-Capsule-3-Laser-Noir.jpg",
@@ -99,7 +99,7 @@
   },
   "samsung-the-freestyle-2": {
    "fnac": {
-    "prix": 481.11,
+    "prix": 479.09,
     "url": "https://www.awin1.com/pclick.php?p=45438618886&a=1112904&m=12665",
     "nom": "Vidéoprojecteur nomade Samsung The Freestyle 2nd Gen Smart TV SP-LFF3 Full HD Blanc",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/d3/9e/52/22191827/1505-1/tsp20261008194807/Videoprojecteur-nomade-Samsung-The-Freestyle-2nd-Gen-Smart-TV-SP-LFF3-Full-HD-Blanc.jpg",
@@ -164,19 +164,6 @@
     "nom": "Vidéoprojecteur Xgimi Mira Pro Laser Ultra HD 4K Beige",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/0a/eb/c8/29944586/1505-1/tsp20261120085640/Videoprojecteur-Xgimi-Mira-Pro-Laser-Ultra-HD-4K-Beige.jpg",
     "ean": "6935670515308",
-    "date": "2026-12-02",
-    "livraison": 0,
-    "stock": true
-   }
-  },
-  "xgimi-mogo-3-pro": {
-   "fnac": {
-    "prix": 579,
-    "url": "https://www.awin1.com/pclick.php?p=46829115868&a=1112904&m=12665",
-    "nom": "Pack Vidéoprojecteur portable Xgimi MoGo 3 Pro Beige + pied nomade avec batterie intégrée 20 000 mAh",
-    "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/69/e9/6e/24045929/1505-1/tsp20260620100948/Pack-Videoprojecteur-portable-Xgimi-MoGo-3-Pro-Beige-pied-nomade-avec-batterie-integree-20-000-mAh.jpg",
-    "detail": "pack avec pied à batterie",
-    "ean": "6935670505194",
     "date": "2026-12-02",
     "livraison": 0,
     "stock": true
