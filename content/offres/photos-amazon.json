@@ -1,5 +1,5 @@
 {
-  "releve": "2026-12-02T11:57Z",
+  "releve": "2026-12-02T20:10Z",
   "produits": {
     "mammotion-luba-3-awd-5000": {
       "asin": "B0GR8MRCYC",
@@ -214,7 +214,7 @@
       "image": "https://m.media-amazon.com/images/I/41owAi4TugL._SL500_.jpg",
       "largeur": 500,
       "hauteur": 500,
-      "prix": 956.64
+      "prix": 960.47
     },
     "worx-landroid-l1000-wr147e-1": {
       "asin": "B0913HV2SS",
@@ -234,7 +234,7 @@
       "image": "https://m.media-amazon.com/images/I/41vF3I50N7L._SL500_.jpg",
       "largeur": 500,
       "hauteur": 364,
-      "prix": 416.2
+      "prix": 416.17
     },
     "worx-landroid-vision-ai-l1300-wr213e": {
       "asin": "B0C4YRBKCY",
@@ -357,7 +357,7 @@
       "image": "https://m.media-amazon.com/images/I/314yDE9RcWL._SL500_.jpg",
       "largeur": 500,
       "hauteur": 378,
-      "prix": 703.37
+      "prix": 703.42
     },
     "gardena-smart-sileno-max-1000": {
       "asin": "B09M76JPSB",
@@ -371,14 +371,14 @@
       "image": "https://m.media-amazon.com/images/I/41t1mGYuDUL._SL500_.jpg",
       "largeur": 500,
       "hauteur": 386,
-      "prix": 697.04
+      "prix": 635.56
     },
     "gardena-smart-sileno-max-1500": {
       "asin": "B0DN24VR7F",
       "image": "https://m.media-amazon.com/images/I/41t1mGYuDUL._SL500_.jpg",
       "largeur": 500,
       "hauteur": 386,
-      "prix": 698.62
+      "prix": 694.06
     },
     "gardena-smart-sileno-max-800": {
       "asin": "B0DN25LKDQ",
@@ -457,7 +457,7 @@
       "image": "https://m.media-amazon.com/images/I/41uLtHNo+PL._SL500_.jpg",
       "largeur": 400,
       "hauteur": 500,
-      "prix": 1443.16
+      "prix": 1442.64
     },
     "ecovacs-goat-a3000-lidar-pro": {
       "asin": "B0GGYYQLXL",
@@ -491,7 +491,7 @@
       "image": "https://m.media-amazon.com/images/I/212DOVYRtFL._SL500_.jpg",
       "largeur": 500,
       "hauteur": 500,
-      "prix": 254.07
+      "prix": 259.25
     },
     "ecovacs-goat-o800-rtk": {
       "asin": "B0G57XY1TP",
@@ -531,7 +531,7 @@
       "image": "https://m.media-amazon.com/images/I/311Bdm1eQ3L._SL500_.jpg",
       "largeur": 500,
       "hauteur": 500,
-      "prix": 2747.57
+      "prix": 2747.88
     },
     "ecovacs-goat-gx-600": {
       "asin": "B0CWF8JLPL",
@@ -641,14 +641,14 @@
       "image": "https://m.media-amazon.com/images/I/31bZ6FdXHQL._SL500_.jpg",
       "largeur": 500,
       "hauteur": 500,
-      "prix": 698
+      "prix": 710.54
     },
     "mova-lidax-ultra-800": {
       "asin": "B0GK7Y75DP",
       "image": "https://m.media-amazon.com/images/I/31QHlzMleVL._SL500_.jpg",
       "largeur": 500,
       "hauteur": 500,
-      "prix": 848.99
+      "prix": 848
     },
     "mova-lidax-ultra-1200": {
       "asin": "B0GK7F95NY",
@@ -700,7 +700,7 @@
       "image": "https://m.media-amazon.com/images/I/41iMcE9BeNL._SL500_.jpg",
       "largeur": 500,
       "hauteur": 500,
-      "prix": 446.52
+      "prix": 449.22
     },
     "einhell-freelexo-cam-plus-600": {
       "asin": "B0DCBVRY89",
