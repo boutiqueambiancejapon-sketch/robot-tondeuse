@@ -1,5 +1,5 @@
 {
-  "releve": "2026-12-02T08:12Z",
+  "releve": "2026-12-02T11:34Z",
   "produits": {
     "mammotion-luba-3-awd-5000": {
       "asin": "B0GR8MRCYC",
@@ -234,7 +234,7 @@
       "image": "https://m.media-amazon.com/images/I/41vF3I50N7L._SL500_.jpg",
       "largeur": 500,
       "hauteur": 364,
-      "prix": 416.2
+      "prix": 416.17
     },
     "worx-landroid-vision-ai-l1300-wr213e": {
       "asin": "B0C4YRBKCY",
@@ -371,14 +371,14 @@
       "image": "https://m.media-amazon.com/images/I/41t1mGYuDUL._SL500_.jpg",
       "largeur": 500,
       "hauteur": 386,
-      "prix": 794.97
+      "prix": 697.04
     },
     "gardena-smart-sileno-max-1500": {
       "asin": "B0DN24VR7F",
       "image": "https://m.media-amazon.com/images/I/41t1mGYuDUL._SL500_.jpg",
       "largeur": 500,
       "hauteur": 386,
-      "prix": 794.99
+      "prix": 698.62
     },
     "gardena-smart-sileno-max-800": {
       "asin": "B0DN25LKDQ",
@@ -457,7 +457,7 @@
       "image": "https://m.media-amazon.com/images/I/41uLtHNo+PL._SL500_.jpg",
       "largeur": 400,
       "hauteur": 500,
-      "prix": 1436.19
+      "prix": 1443.18
     },
     "ecovacs-goat-a3000-lidar-pro": {
       "asin": "B0GGYYQLXL",
@@ -593,7 +593,7 @@
       "image": "https://m.media-amazon.com/images/I/31xxYNVQpRL._SL500_.jpg",
       "largeur": 500,
       "hauteur": 500,
-      "prix": 699
+      "prix": 709
     },
     "sunseeker-s5": {
       "asin": "B0G1YMMG3J",
@@ -621,7 +621,7 @@
       "image": "https://m.media-amazon.com/images/I/21ufySrur1L._SL500_.jpg",
       "largeur": 500,
       "hauteur": 500,
-      "prix": 1004.63
+      "prix": 1030.49
     },
     "mova-600-kit": {
       "asin": "B0DXFNG387",
@@ -700,7 +700,7 @@
       "image": "https://m.media-amazon.com/images/I/41iMcE9BeNL._SL500_.jpg",
       "largeur": 500,
       "hauteur": 500,
-      "prix": 449.95
+      "prix": 449.22
     },
     "einhell-freelexo-cam-plus-600": {
       "asin": "B0DCBVRY89",
