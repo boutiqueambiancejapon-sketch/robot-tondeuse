@@ -3,7 +3,7 @@
  * data/avis-lots.json, sans avis MDX (champ `base`), sans adresse déjà prise. Lit les articles : côté serveur seulement.
  */
 import { getAllStandaloneArticles } from '@/lib/articles'
-import { ancreVariante, dateModif, idsPublies, indexable, lotDe, PREFIXE, slugAvis, type RobotBase } from '@/lib/avis-base'
+import { ancreVariante, dateModif, gammesPubliees, idsPublies, indexable, lotDe, PREFIXE, slugAvis, type Gamme, type RobotBase } from '@/lib/avis-base'
 import { CATALOGUE } from '@/lib/radar-fiche'
 
 export const BASE = CATALOGUE as RobotBase[]
@@ -40,31 +40,58 @@ function robotsServis(): RobotBase[] {
     .filter((r): r is RobotBase => Boolean(r))
 }
 
-export const slugsAvisBase = () => robotsServis().map((r) => slugAvis(r.id))
+/** Page de gamme servie : ses versions de la base, sans celles qui ont un avis MDX ; la première porte la note. */
+export type GammeServie = Gamme & { publie_le: string; robots: RobotBase[] }
+function gammesServies(): GammeServie[] {
+  const mdx = avisMdx()
+  const slugs = new Set(getAllStandaloneArticles().map((a) => a.slug))
+  return gammesPubliees()
+    .filter((g) => !slugs.has(slugAvis(g.id)))
+    .map((g) => ({ ...g, robots: g.ids.filter((id) => !mdx.has(id)).map((id) => BASE.find((r) => r.id === id)).filter((r): r is RobotBase => Boolean(r)) }))
+    .filter((g) => g.robots.length > 0)
+}
 
-export const robotDe = (slug: string) => (slug.startsWith(PREFIXE) ? (robotsServis().find((r) => slugAvis(r.id) === slug) ?? null) : null)
+export const slugsAvisBase = () => [...robotsServis().map((r) => slugAvis(r.id)), ...gammesServies().map((g) => slugAvis(g.id))]
+
+export const gammeDe = (slug: string) => (slug.startsWith(PREFIXE) ? (gammesServies().find((g) => slugAvis(g.id) === slug) ?? null) : null)
+
+/** Robot d'une page : le robot seul, ou la version principale d'une page de gamme. */
+export const robotDe = (slug: string) =>
+  slug.startsWith(PREFIXE) ? (robotsServis().find((r) => slugAvis(r.id) === slug) ?? gammeDe(slug)?.robots[0] ?? null) : null
 export const estAvisBase = (slug: string) => robotDe(slug) !== null
 
 /** Adresses indexables (plan du site et IndexNow), avec leur date de mise à jour. */
 export function avisBaseIndexables(): { slug: string; modifie: string }[] {
-  return robotsServis()
+  const seuls = robotsServis()
     .filter((r) => indexable(r, BASE).ok)
     .map((r) => ({ slug: slugAvis(r.id), modifie: dateModif(r, lotDe(r.id)?.publie_le ?? '') }))
+  const gammes = gammesServies()
+    .filter((g) => indexable(g.robots[0], BASE).ok)
+    .map((g) => ({ slug: slugAvis(g.id), modifie: g.robots.map((r) => dateModif(r, g.publie_le)).sort().at(-1) as string }))
+  return [...seuls, ...gammes]
+}
+
+/** Adresse d'une version dans les pages générées : page seule, ou page de gamme sur son ancre (une gamme d'une version : sans ancre). */
+function adressesBase(): Map<string, string> {
+  const m = new Map<string, string>()
+  for (const r of robotsServis()) m.set(r.id, `/${slugAvis(r.id)}`)
+  for (const g of gammesServies()) for (const r of g.robots) m.set(r.id, `/${slugAvis(g.id)}${g.robots.length > 1 ? `#${ancreVariante(r.id)}` : ''}`)
+  return m
 }
 
 /** Adresse de la fiche d'un robot sur le site : avis MDX (sur la bonne version), sinon page de la base, sinon aucune. */
 export function hrefRobot(id: string): string | undefined {
   const mdx = avisMdx().get(id)
   if (mdx) return adresseMdx(id, mdx)
-  return slugsAvisBase().includes(slugAvis(id)) ? `/${slugAvis(id)}` : undefined
+  return adressesBase().get(id)
 }
 
 /** Même règle que hrefRobot pour toute une liste, en ne lisant les articles qu'une fois (page collection). */
 export function hrefsRobots(ids: string[]): Map<string, string | undefined> {
   const mdx = avisMdx()
-  const base = new Set(slugsAvisBase())
+  const base = adressesBase()
   return new Map(ids.map((id) => {
     const p = mdx.get(id)
-    return [id, p ? adresseMdx(id, p) : base.has(slugAvis(id)) ? `/${slugAvis(id)}` : undefined]
+    return [id, p ? adresseMdx(id, p) : base.get(id)]
   }))
 }

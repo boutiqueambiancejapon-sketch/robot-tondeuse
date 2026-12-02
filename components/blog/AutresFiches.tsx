@@ -6,7 +6,7 @@
 import Link from 'next/link'
 import { noteFr, noteObjective } from '@/lib/note-objective'
 import type { ProduitCite } from '@/lib/produits-cites'
-import { BASE, robotDe, slugsAvisBase } from '@/lib/server/avis-base'
+import { BASE, gammeDe, robotDe, slugsAvisBase } from '@/lib/server/avis-base'
 import { sourcePrix } from '@/lib/carte-marche-robots'
 import { robotCite } from './PodiumArticle'
 
@@ -38,7 +38,7 @@ export function AutresFiches({ produits, contenu }: { produits: ProduitCite[]; c
         {lignes.map(({ slug, r, n }) => (
           <li key={slug}>
             <Link href={`/${slug}`} className="lnk">
-              {r.marque} {r.modele}
+              {gammeDe(slug)?.nom ?? `${r.marque} ${r.modele}`}
             </Link>
             {' : '}
             {n.note !== null ? `${noteFr(n.note)}/10${n.confiance < 100 ? ' (provisoire)' : ''}` : 'sans note'}

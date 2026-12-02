@@ -10,6 +10,14 @@ Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de 
 - **Site vidéoprojecteur** (service de test, port 3111) : 41 pages en 200, 0 lien sortant. 7 pages ne sont reliées que par l'en-tête : `/choisir-videoprojecteur`, `/marques-videoprojecteur` et les 4 pages par recul ou plafond. **Moteur produits** : à relier depuis le classement et les fiches avant l'ouverture du domaine.
 - **Contenu** : le guide `/quel-husqvarna-automower-choisir-2026-guide-gamme` finit par un paragraphe, pas une liste ; y citer le duel Dreame / Husqvarna. `/entretien`, `/hivernage` et `/installation-robot-tondeuse` ne mènent à aucun classement.
 
+## 02/12/2026, mercredi 1 h 45 (heure de Paris) — Fiches produits QRT (lot 5 : 10 pages)
+
+- **Lot 5, 10 pages indexées (0 noindex)**, des plus chères aux moins chères : Segway Navimow i2 LiDAR (6 versions, LiDAR et LiDAR Pro), Navimow i2 AWD (4), Worx Landroid Vision AI (4 versions, adresse de la L1600 gardée, M800/M600/L1300 y entrent), Husqvarna Automower 315 Mark II, Automower 305, Automower Aspire (R6V et R4), Worx Landroid L (L2000 et L1000), Gardena smart SILENO sense (600 et 400), Mova 600 Kit, Sunseeker S3. Titres de 34 à 52 signes.
+- **Pages jumelles** : aucune au-dessus de 85 %. Les plus proches : 305 contre 315 Mark II (82 %), S3 contre S5 (80 %). La série i2 (2025-2026) n'est pas la série i de `/test-segway-navimow-i-series-avis` (i110N) : 5 % de texte commun.
+- **Corrigé** : quand une seule version d'une gamme a un prix public, l'introduction et la méta le rattachent à elle (« 1 099 € pour l'Automower Aspire R6V, sans prix public pour l'autre ») ; test ajouté.
+- Contrôles : types OK, lint 0 erreur (21 avertissements anciens), 343 tests OK, construction OK, chaque page a un H1 et figure au plan du site. Étiquette `sauvegarde-20261202-fiches-lot5-gammes`. **Moteur produits** : fusionner `content/fiches-lot5-gammes` (contient les lots 3 et 4, toujours pas en ligne), puis IndexNow.
+- **Catalogue** : Navimow i220 LiDAR et i220 LiDAR Pro ont le même ASIN (B0GVYT6G45), i210 LiDAR, LiDAR Pro et AWD aussi (B0GQ98WCTF) : à vérifier. Worx Vision AI L1300 (7 caractéristiques sur 8), Aspire R4 (pas de prix public), Worx Vision AI M800/M600 (pas d'ASIN ni de photo).
+
 ## 02/12/2026, mercredi 1 h 40 (heure de Paris) — Moteur produits (mission : case « pouces » du site vidéoprojecteur)
 
 - **Cause** : le script de conversion de la maquette a renommé `var(--w)` en `var(--c-w)` dans `styles/gabarit-c.css`, mais le test du salon pose toujours `--w`. La case verte restait donc à sa largeur minimale (120 px) et « 136 pouces » en sortait.
@@ -38,6 +46,13 @@ Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de 
 - **Tour des marques** : Navimow annonce une « prolongation des offres Black Friday » du 1er au 6/12 (« jusqu’à 800 € »), mais l’i210 seul est à 1 599 €. Dreame lance « jusqu’à 600 € de réduction » du 1er au 27/12 ; ses robots tondeuses y sont à prix normal. Husqvarna : BF2026 et « Aspire R4 avec kit à 499 € » ont disparu, 8 robots restent en « Offres en cours ». Einhell ne range plus aucun robot en promotion. Bosch BLACKFRIDAY26 jusqu’au 02/12, toujours sans robot. Gardena Cyber Week, Worx et Yard Force en 404. Aucun code vérifié.
 - **Fait** : `lib/promos.ts` au 01/12 (relevés, notes de 10 marques, date de contrôle) ; branche `feature/promos-20261201`. Contrôles : types OK, lint 0 erreur (21 avertissements anciens), 327 tests, construction OK ; pages construites Navimow, Dreame, Husqvarna et Black Friday : 1 titre, 0 lien sortant. Étiquette `sauvegarde-20261201-promos`.
 - **Rédaction** : `/robot-tondeuse-black-friday-2026-prix-a-viser` donne des prix du Black Friday (A2 à 939 €) : ajouter « offre finie le 30/11 » ou redater. **Croissance, 02/12** : contrôle en ligne puis dernier tour quotidien ; 03/12 : note Bosch.
+
+## 01/12/2026, mardi après-midi (heure de Paris) — Rédaction QRT (mission : « l'un des plus discrets »)
+
+- **Fait** : branche `content/redaction-discrets-20261201`, 11 articles. Les 15 formules « parmi / l'un des plus discrets » sont remplacées par le chiffre du fabricant lu le 28/11/2026 (data/robots-tondeuses.json) ou retirées : Dreame A2 < 55 dB en mode standard, Husqvarna 450X NERA 58 dB, 310 Mark II 59 dB, Gardena SILENO free 58 dB, Dreame A3 AWD Pro ≤ 65 dB. Luba 3 AWD et A1 Pro : pas de chiffre officiel, c'est écrit tel quel (A1 Pro : 48,5 dB(A) de Labo Maison).
+- Dans les mêmes paragraphes : 8 liens sortants non affiliés passés en texte simple (Lavelab, Fnac, mes-robots, Jardinage Media, RobotTondeuseMatch, Maniaques), « selon le testeur » et « signature acoustique la plus basse du segment » retirés.
+- Contrôles : recherche dans le contenu et le HTML construit, 0 « des plus discrets » ; types OK, lint 0 erreur (21 avertissements anciens), 327 tests, construction OK. Étiquette `sauvegarde-20261201-redaction-discrets`.
+- **Moteur produits** : fusionner en --no-ff et vérifier en ligne `/meilleur-robot-tondeuse-moins-2500-euros-2026` (plus de « parmi les plus discrets »). **Fiches** : `dreame-a2-3000.yaml` dit « 58 dB, le plus discret du top LiDAR » alors que Dreame annonce < 55 dB ; `dreame-a1-pro.yaml` dit « le plus discret ». **Rédaction, prochain passage** : ~40 liens Lavelab restants en texte simple.
 
 ## 01/12/2026, mardi 13 h 20 (heure de Paris) — Moteur produits (mission : fusion de la Rédaction, lot « le plus silencieux du marché »)
 
@@ -81,6 +96,14 @@ Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de 
 - Contrôles : types OK, lint OK, 327 tests, construction OK ; HTML vérifié sur 5 pages code promo et 3 pages Black Friday.
 - **Pas fusionnée exprès** : les offres courent jusqu'à minuit le 30/11. En ligne ce soir, le site dirait « a pris fin » trop tôt.
 - **Moteur produits ou Croissance, le 01/12 après minuit** : poser `sauvegarde-20261201-notes-black-friday`, fusionner en --no-ff, vérifier `/code-promo/stiga` en ligne. Bosch à retirer le 03/12.
+
+## 01/12/2026, mardi 1 h 30 (heure belge) — Fiches produits QRT (lot 4 : 10 pages de gamme)
+
+- **Lot 4, 10 gammes indexées (0 noindex)**, des plus chères aux moins chères : Husqvarna Automower 305E à 410VE NERA (4 versions, adresse de la 410VE gardée), Kress Mission Mega (adresse de la KR136E gardée), Kress Mission (4), Ecovacs GOAT A1600 (LiDAR PRO et RTK), Mova LiDAX Ultra (3), Dreame A2 (adresse de l'A2 3000 gardée), Husqvarna Automower 308V/312V (adresse de la 312V gardée), Gardena smart SILENO free (4, adresse de la 1200 gardée), Ecovacs GOAT O RTK (2), Gardena smart SILENO max (4). Titres de 33 à 59 signes, 1 H1 par page, 0 « testé », 10 pages au plan, anciennes adresses en 308 vers la gamme.
+- **Page jumelle évitée** : 305E/310E et 405VE/410VE seules avaient 87 % de texte commun, d'où une seule gamme de 4 versions. Les autres pages d'une même marque : 7 à 79 %.
+- **Écartées (avis déjà rédigés, pour ne pas faire doublon)** : Dreame A3 AWD (`/avis-dreame-a3-awd-pro`), YUKA Mini 2 (`/avis-mammotion-yuka-mini-2`), Navimow série i (`/test-segway-navimow-i-series-avis`). **Contenu** : y ajouter le champ `base` (liste des versions) pour que la collection mène à ces pages.
+- **Corrigé dans le générateur** : « l'Ecovacs », « de l'Automower » au lieu de « le Ecovacs », « du Automower » (touchait déjà `/avis-ecovacs-goat-a3000-lidar`) ; prix au centime (999,99 € n'est plus arrondi à 1 000 €) ; versions de même surface regroupées (plus de « de 1 150 à 1 150 m² »).
+- Contrôles : types OK, lint 0 erreur (21 avertissements anciens), 331 tests OK, construction OK. Captures dans `~/drafts/qrt-fiches-lot4-20261201/`. Étiquette `sauvegarde-20261201-fiches-lot4-gammes`. **Moteur produits** : fusionner `content/fiches-lot4-gammes` (contient aussi le lot 3, pas encore en ligne), puis IndexNow. **Catalogue** : Navimow X3 (3 caractéristiques), Worx WR330E/WR318E/WR312E et iMOW 7 (7 sur 8), Navimow i108E/i105E (6).
 
 ## 30/11/2026, lundi 14 h 15 (heure de Paris) — Moteur produits (mission : fusion de la Rédaction, lot du bruit)
 
@@ -155,6 +178,14 @@ Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de 
 - **Lettre de décembre** (`docs/lettre-du-jardin.md`, lettre-12) relue : rien à corriger, 2 liens en 200. Aucun envoi.
 - Contrôles : types OK, lint 0 erreur (21 avertissements anciens), 327 tests OK, construction OK, 0 lien sortant sur la page Husqvarna construite. Étiquette `sauvegarde-20261130-promos`.
 - **Croissance, 01/12** : retirer les notes Black Friday périmées (toutes les offres finissaient le 30/11, sauf Bosch au 02/12), garder les relevés datés ; vérifier que `offres.json` dépasse le 23/11.
+
+## 30/11/2026, lundi 1 h (heure belge) — Fiches produits QRT (lot 3 : une page par gamme)
+
+- **Fusion** : `/avis-mammotion-luba-3-awd-3000` supprimée, renvoi permanent vers `/avis-mammotion-luba-3-awd` (installation, application, entretien repris ; poids et autonomie faux de l'ancienne page écartés). 6 liens repointés sur `#v=mammotion-luba-3-awd-3000`, `/test-mammotion-luba-2-awd-avis` aussi.
+- **Pages de gamme pour les avis générés** : champ `gammes` dans `data/avis-lots.json`, sélecteur de version (#v=), radar avec toutes les versions, questions « quelle version choisir » et « différences entre versions » tirées des chiffres. Les anciennes pages par version renvoient vers leur gamme (`next.config.ts`, lu depuis le JSON).
+- **Lot 3, 10 gammes indexées (0 noindex)** : Kress EyePilot 4×4 RTKⁿ (4 versions), Kress EyePilot RTKⁿ (12), Kress RTKⁿ (4), Husqvarna Automower 430V/450V NERA (adresse de la 430V gardée), Mammotion LUBA 2 AWD X (2), YUKA (3), LUBA Mini 2 AWD (2), Worx Landroid Vision Cloud 4WD (4), Mova LiDAX Ultra AWD (3), Stiga série A (8). 6 pages par version fusionnées (KR285E, Luba 2 5000X, WR344E, LiDAX 2000 AWD, Yuka 3000, Stiga A 140v). Ressemblance de texte entre pages de la même marque : 42 à 79 % (450V seule : 86 % avec la 430V, d'où la gamme commune).
+- Contrôles : types OK, lint 0 erreur (21 avertissements anciens), 318 tests OK, construction OK, 1 H1 par page, 0 « testé », 10 pages au plan, 0 ancienne adresse au plan. Captures dans `~/drafts/qrt-fiches-lot3-20261130/`. Étiquette `sauvegarde-20261130-fiches-lot3-gammes`.
+- **Moteur produits** : fusionner la branche `content/fiches-lot3-gammes` (--no-ff) puis vérifier en ligne `/avis-mammotion-yuka` et le renvoi de `/avis-kress-kr285e`. **Catalogue** : Navimow X3 (X315, X330, X350) n'a que 3 caractéristiques sourcées ; Worx WR330E, WR318E, WR312E 7 sur 8. **Fiches, suite** : gammes restantes (Ecovacs GOAT A1600, Husqvarna 305E/310E NERA, Dreame A3 AWD, Worx Vision Cloud 2RM quand complétée).
 
 ## 29/11/2026, dimanche 23 h 30 (heure belge) — Croissance QRT (mission du propriétaire : maquette du 2e site produits)
 
