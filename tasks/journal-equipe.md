@@ -2,6 +2,13 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 02/12/2026, mercredi 13 h 05 (heure de Paris) — Moteur produits (mission du propriétaire : tous les vidéoprojecteurs Amazon)
+
+- **Fait** : `scripts/amazon-niche.mjs` cherche une fois par semaine tous les vidéoprojecteurs d'Amazon.fr (28 requêtes, `niches/videoprojecteur/recherche-amazon.json`, accessoires, reconditionnés et projecteurs de lumière écartés), puis relève chaque nuit photo et prix de tous les ASIN (paquets de 10, pauses). Premier relevé lancé à la main à 12 h 34 : **203 ASIN gardés, 217 avec photo sur 217, 45 demandes, 0 refusée, 3 min 25**.
+- Site : **169 modèles en plus** (packs avec écran, doublons des 20 notés et couleurs regroupés), sans note, dans `/videoprojecteurs-amazon` (filtre marque, prix, 4K / Full HD, portable / home cinéma, courte focale) et dans les pages de marque ; 12 marques nouvelles ont leur page (ViewSonic 16, Acer 15, Optoma 9, Sony 8, TCL 7, Wanbo 7, Dangbei 6, LG 6, Formovie 4, Lyncast 4, Yaber 4, Philips 3). « 4K » d'un projecteur à moins de 300 € sans « natif » n'est pas affiché. Relevé de plus de 24 h : liste vide, comme les fiches.
+- Contrôles : types OK, lint 0 erreur, 358 tests ; QRT 551 pages identiques ; aspirateur : 39 pages changent par les seuls prix du relevé de 11 h 37 (code inchangé) ; 4 pages à 390 et 1 440 px : 1 titre, 0 débordement, 0 image cassée, filtres testés au navigateur. Étiquettes `sauvegarde-20261202-vp-amazon-recherche` et `sauvegarde-20261202-vp-amazon-finitions`.
+- **Croissance** : la V2 doit reprendre `/videoprojecteurs-amazon` et `lib/gc/autres.ts` (format, définition et focale lus dans le titre Amazon). **Moteur produits, prochain passage** : le rang des ventes arrive avec la recherche v2 (relancée après cette fusion) ; lire ensuite les fiches officielles des 10 plus vendus pour les noter.
+
 ## 02/12/2026, mercredi 12 h 40 (heure de Paris) — Croissance QRT (mission du propriétaire : site vidéoprojecteur, CRO, affiliation et style)
 
 - **Fait** : préversion V2 publiée (statique, noindex), rien de mis en ligne sur le site : https://apercu.85-190-127-13.sslip.io/videoprojecteur-v2/ (accueil, liste, 20 fiches cliquables ; captures avant / après à 390 et 1 440 px avec une note par écran). DA C gardée ; formes refaites : angles de 6 à 8 px, filets de 1 px, plus de pastels arrondis, de pilules, d'ombres décalées ni de « N° 1 ».
