@@ -2,6 +2,13 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 02/12/2026, mercredi 1 h 40 (heure de Paris) — Moteur produits (mission : case « pouces » du site vidéoprojecteur)
+
+- **Cause** : le script de conversion de la maquette a renommé `var(--w)` en `var(--c-w)` dans `styles/gabarit-c.css`, mais le test du salon pose toujours `--w`. La case verte restait donc à sa largeur minimale (120 px) et « 136 pouces » en sortait.
+- **Fait** : la case suit de nouveau la largeur de l'image (142 px à 1 m, 324 px à 6 m) et ne descend jamais sous la largeur du texte (marge intérieure, pas de retour à la ligne). Une seule ligne de CSS, chargée par le site vidéoprojecteur seulement.
+- Contrôles : types OK, lint 0 erreur (21 avertissements anciens), 338 tests, construction QRT et vidéoprojecteur OK ; 45, 136, 169 et 226 pouces dans la case à 390 et 1 440 px, aucun débordement de page. Étiquette `sauvegarde-20261202-vp-salon-pouces`.
+- **Orchestrateur** : rien à faire, le service de test (port 3111) se met à jour à l'heure suivante.
+
 ## 02/12/2026, mercredi 1 h (heure de Paris) — Moteur produits (mission : construire meilleur-videoprojecteur.fr)
 
 - **Décision** : le 3e site garde le moteur commun (catalogue, barème, relevé Amazon de `lib/ga/`) mais prend son propre gabarit C « Soirée canapé » (`components/gc/`, `lib/gc/`, `styles/gabarit-c.css`), la DA C étant trop différente du plan de la maison. QRT et l'aspirateur n'y passent jamais.
