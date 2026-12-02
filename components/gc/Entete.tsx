@@ -1,7 +1,7 @@
 /** En-tête et pied du gabarit C (maquette C du 02/12/2026) : logo à Pop, navigation par usage, menu iPhone. */
 import Link from 'next/link'
 import type { FichesSite } from '@/niches/types'
-import { adresseMarqueC, listeRecul, listeUsage, marquesServiesC, produitsMarqueC, reculsServis, usagesServis } from '@/lib/gc/donnees'
+import { adresseMarqueC, listeRecul, listeUsage, marquesServiesC, reculsServis, usagesServis } from '@/lib/gc/donnees'
 import type { SiteC } from '@/lib/gc/types'
 import { MenuC, type GroupeMenuC } from './Menu'
 import { Pop } from './Pop'
@@ -13,7 +13,7 @@ function groupes(c: SiteC, f: FichesSite): GroupeMenuC[] {
     { titre: 'Choisir', liens: [{ href: `/${c.classement.slug}`, label: 'Le classement' }, { href: `/${c.guide.slug}`, label: 'Bien choisir' }, { href: '/#test', label: 'Le test du salon' }] },
     { titre: 'Par usage', liens: usagesServis(c, f).map((u) => ({ href: `/${u.slug}`, label: u.court, detail: modeles(listeUsage(f, u).length) })) },
     { titre: 'Par recul', liens: reculsServis(c, f).map((r) => ({ href: `/${r.slug}`, label: r.court, detail: modeles(listeRecul(f, r).length) })) },
-    { titre: 'Marques', liens: marquesServiesC(c, f).map((m) => ({ href: adresseMarqueC(c, m.id), label: m.nom, detail: modeles(produitsMarqueC(f, m.nom).length) })) },
+    { titre: 'Marques', liens: marquesServiesC(c, f).map((m) => ({ href: adresseMarqueC(c, m.id), label: m.nom, detail: modeles(m.notes + m.autres) })) },
   ]
 }
 

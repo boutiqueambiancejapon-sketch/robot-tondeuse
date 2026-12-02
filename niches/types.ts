@@ -185,6 +185,8 @@ export type FichesSite = {
   caracteristiques: Caracteristique[]
   bareme: Bareme
   collections: CollectionDef[]
+  /** Modèles vendus sur Amazon hors catalogue noté, avec photo fraîche (gabarit C, lib/gc/autres.ts). */
+  autresAmazon?: import('../lib/gc/autres').AutreModele[]
 }
 
 export type SiteNiche = {

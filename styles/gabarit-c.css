@@ -217,3 +217,19 @@
 .gc .ens small{flex-basis:100%;font-size:12px;color:var(--c-doux)}
 .gc .sbox .ens{margin-top:0}
 .gc .sbox .ens a{font-size:14px;padding:9px 14px}
+/* Autres modèles sur Amazon (02/12/2026) : photo à gauche, sans note ; filtre en cases au-dessus de la liste. */
+.gc .card.am{grid-template-columns:72px minmax(0,1fr);align-content:start}
+.gc .card.am .ph{grid-row:1/3}
+.gc .am-t{display:grid;gap:4px;min-width:0}
+.gc .am-t b{font-size:16px;overflow-wrap:anywhere}
+.gc .card.am .pr{grid-column:auto}
+.gc .filtre{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 16px}
+.gc .filtre label{display:grid;gap:4px;font-size:13px;font-weight:700;min-width:0}
+.gc .filtre input[type=search],.gc .filtre select{width:100%;min-width:0;padding:11px;border-radius:14px;border:0;background:var(--c-lavande);font:15px var(--c-corps);color:var(--c-nuit)}
+.gc .filtre .coche{display:flex;align-items:center;gap:8px;font-size:15px}
+.gc .filtre .coche input{width:20px;height:20px;accent-color:var(--c-tomate)}
+.gc .plus-am{margin-top:28px}
+@media (min-width:900px){
+.gc .filtre{grid-template-columns:1.4fr 1fr 1fr 1fr auto;align-items:end}
+.gc .cards.am-l{grid-template-columns:repeat(3,1fr)}
+}

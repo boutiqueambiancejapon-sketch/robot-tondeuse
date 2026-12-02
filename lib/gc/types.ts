@@ -54,5 +54,7 @@ export type SiteC = {
   marques: { id: string; nom: string; intro: string }[]
   prefixeMarque: string
   indexMarques: { slug: string; titre: string; description: string; intro: string }
+  /** Liste filtrable des modèles vendus sur Amazon hors classement (lib/gc/autres.ts), sans note. */
+  autres: { slug: string; titre: string; description: string; intro: string }
   noteMethode: string
 }

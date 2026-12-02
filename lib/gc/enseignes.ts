@@ -16,3 +16,6 @@ export function enseignes(p: ProduitCatalogue): Enseigne[] {
 
 /** Meilleur prix daté entre Amazon et les marchands, ou null. */
 export const meilleurPrix = (p: ProduitCatalogue): Enseigne | null => enseignes(p).find((e) => e.prix !== null) ?? null
+
+/** Bouton Amazon d'un modèle hors classement (lib/gc/autres.ts), par /go/. */
+export const goAmazon = (asin: string) => toGo(addAffiliateTag(`https://www.amazon.fr/dp/${asin}`))

@@ -1,0 +1,19 @@
+{
+ "note": "Recherche hebdomadaire des vidéoprojecteurs vendus sur Amazon.fr (scripts/amazon-niche.mjs, lib/recherche-amazon.mjs). Accessoires, reconditionnés, projecteurs de lumière et jouets écartés.",
+ "requetes": [
+  "XGIMI vidéoprojecteur", "Epson vidéoprojecteur", "BenQ vidéoprojecteur", "Hisense vidéoprojecteur laser", "Samsung Freestyle projecteur",
+  "Nebula Anker projecteur", "Valerion projecteur", "Sony vidéoprojecteur", "LG CineBeam projecteur", "Optoma vidéoprojecteur",
+  "Dangbei projecteur", "Philips projecteur GoPix NeoPix", "ViewSonic vidéoprojecteur", "Acer vidéoprojecteur", "Yaber projecteur",
+  "Wanbo projecteur", "Formovie projecteur", "Xiaomi projecteur", "TCL projecteur", "Emotn projecteur",
+  "vidéoprojecteur 4K", "vidéoprojecteur 4K laser", "vidéoprojecteur home cinéma", "vidéoprojecteur courte focale",
+  "vidéoprojecteur portable batterie", "mini vidéoprojecteur", "vidéoprojecteur Full HD 1080p", "vidéoprojecteur gaming"
+ ],
+ "pagesMarque": [1, 2],
+ "pagesGenerique": [1, 2, 3, 4, 5],
+ "garder": "vid[ée]o[- ]?projecteur|projecteur vid[ée]o|projector|beamer|pico[- ]?projecteur|projecteur (?:4k|1080p|full hd|hd|laser|portable|home|cin[ée]ma|wi-?fi|android|google|smart|mini|courte)",
+ "noeud": "vid[ée]oprojecteur",
+ "noeudExclu": "lampe|ampoule|support|[ée]cran|toile|accessoire|t[ée]l[ée]commande|c[aâ]ble|sac|housse|veilleuse|[ée]clairage|projecteurs? (?:ext[ée]rieur|led)|jouet|diapositive",
+ "exclure": "reconditionn|renewed|remis [àa] neuf|d'occasion|\\boccasion\\b|[ée]toil|galax|ciel [ée]toil|no[ëe]l|halloween|diapositiv|r[ée]troprojecteur|jouet|enfant|lampe torche|lampe de poche|\\bgobo\\b|\\blyre\\b|stroboscop|disco|projecteur (?:de chantier|ext[ée]rieur)|ip6[5-8]|pour (?:les )?(?:vid[ée]o)?projecteurs?\\b|for projector|replacement",
+ "accessoire": "t[ée]l[ée]commande|lampe|ampoule|support|fixation|[ée]cran|toile|c[aâ]ble|sacoche|\\bsac\\b|housse|[ée]tui|tr[ée]pied|filtre|lunettes|adaptateur|chargeur|batterie externe|bo[iî]tier de rangement",
+ "prixMin": 40
+}

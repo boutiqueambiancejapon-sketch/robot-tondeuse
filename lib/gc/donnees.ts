@@ -5,6 +5,7 @@
  */
 import { produitsA, type ProduitA } from '@/lib/ga/donnees'
 import type { FichesSite, ProduitCatalogue } from '@/niches/types'
+import { idMarque, marquesAutres, type AutreModele } from './autres'
 import { estUst, imageA, type ValeursSalon } from './salon'
 import type { PageReculC, PageUsageC, RegleC, SiteC } from './types'
 
@@ -59,7 +60,33 @@ export const listeRecul = (f: FichesSite, r: PageReculC) => produitsA(f).filter(
 
 export const adresseMarqueC = (c: SiteC, id: string) => `${c.prefixeMarque}${id}`
 export const produitsMarqueC = (f: FichesSite, nom: string) => produitsA(f).filter((x) => x.p.marque === nom)
-export const marquesServiesC = (c: SiteC, f: FichesSite) => c.marques.filter((m) => produitsMarqueC(f, m.nom).length > 0)
+
+/** Autres modèles sur Amazon d'une marque (lib/gc/autres.ts), sans note. */
+export const autresMarqueC = (f: FichesSite, id: string): AutreModele[] => (f.autresAmazon ?? []).filter((x) => x.marqueId === idMarque(id))
+/** Une marque absente du classement n'a sa page qu'avec 3 modèles ou plus sur Amazon. */
+export const MIN_AUTRES_MARQUE = 3
+
+export type MarqueServieC = { id: string; nom: string; intro: string; notes: number; autres: number; nouvelle: boolean }
+
+/** Marques servies : celles du site (au moins un modèle noté ou vendu sur Amazon), puis les marques trouvées sur Amazon. */
+export function marquesServiesC(c: SiteC, f: FichesSite): MarqueServieC[] {
+  const site = c.marques
+    .map((m) => ({ ...m, notes: produitsMarqueC(f, m.nom).length, autres: autresMarqueC(f, m.id).length, nouvelle: false }))
+    .filter((m) => m.notes + m.autres > 0)
+  const pris = new Set([...c.marques.map((m) => idMarque(m.id)), ...c.usages.map((u) => u.slug), ...c.reculs.map((r) => r.slug)])
+  const jour = (f.autresAmazon ?? [])[0]?.date
+  const nouvelles = marquesAutres(f.autresAmazon ?? [])
+    .filter((m) => m.n >= MIN_AUTRES_MARQUE && !pris.has(m.id) && !pris.has(adresseMarqueC(c, m.id).slice(1)))
+    .map((m) => ({
+      id: m.id,
+      nom: m.nom,
+      intro: `${m.n} vidéoprojecteurs ${m.nom} vendus sur Amazon.fr, avec leur photo et leur prix relevé le ${jour ? jour.split('-').reverse().join('/') : 'jour même'}. Aucun n’a de note : le site note un modèle seulement après avoir lu sa fiche officielle.`,
+      notes: 0,
+      autres: m.n,
+      nouvelle: true,
+    }))
+  return [...site, ...nouvelles]
+}
 
 /** Une page de liste ne s'ouvre qu'avec 3 modèles ou plus (sinon, ni adresse ni lien). */
 export const MIN_LISTE = 3
@@ -71,6 +98,7 @@ export function slugsRacineC(c: SiteC, f: FichesSite): string[] {
     c.classement.slug,
     c.guide.slug,
     c.indexMarques.slug,
+    ...((f.autresAmazon ?? []).length ? [c.autres.slug] : []),
     ...usagesServis(c, f).map((u) => u.slug),
     ...reculsServis(c, f).map((r) => r.slug),
     ...marquesServiesC(c, f).map((m) => adresseMarqueC(c, m.id).slice(1)),
