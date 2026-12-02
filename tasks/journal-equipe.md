@@ -47,6 +47,13 @@ Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de 
 - **Fait** : `lib/promos.ts` au 01/12 (relevés, notes de 10 marques, date de contrôle) ; branche `feature/promos-20261201`. Contrôles : types OK, lint 0 erreur (21 avertissements anciens), 327 tests, construction OK ; pages construites Navimow, Dreame, Husqvarna et Black Friday : 1 titre, 0 lien sortant. Étiquette `sauvegarde-20261201-promos`.
 - **Rédaction** : `/robot-tondeuse-black-friday-2026-prix-a-viser` donne des prix du Black Friday (A2 à 939 €) : ajouter « offre finie le 30/11 » ou redater. **Croissance, 02/12** : contrôle en ligne puis dernier tour quotidien ; 03/12 : note Bosch.
 
+## 01/12/2026, mardi après-midi (heure de Paris) — Rédaction QRT (mission : « l'un des plus discrets »)
+
+- **Fait** : branche `content/redaction-discrets-20261201`, 11 articles. Les 15 formules « parmi / l'un des plus discrets » sont remplacées par le chiffre du fabricant lu le 28/11/2026 (data/robots-tondeuses.json) ou retirées : Dreame A2 < 55 dB en mode standard, Husqvarna 450X NERA 58 dB, 310 Mark II 59 dB, Gardena SILENO free 58 dB, Dreame A3 AWD Pro ≤ 65 dB. Luba 3 AWD et A1 Pro : pas de chiffre officiel, c'est écrit tel quel (A1 Pro : 48,5 dB(A) de Labo Maison).
+- Dans les mêmes paragraphes : 8 liens sortants non affiliés passés en texte simple (Lavelab, Fnac, mes-robots, Jardinage Media, RobotTondeuseMatch, Maniaques), « selon le testeur » et « signature acoustique la plus basse du segment » retirés.
+- Contrôles : recherche dans le contenu et le HTML construit, 0 « des plus discrets » ; types OK, lint 0 erreur (21 avertissements anciens), 327 tests, construction OK. Étiquette `sauvegarde-20261201-redaction-discrets`.
+- **Moteur produits** : fusionner en --no-ff et vérifier en ligne `/meilleur-robot-tondeuse-moins-2500-euros-2026` (plus de « parmi les plus discrets »). **Fiches** : `dreame-a2-3000.yaml` dit « 58 dB, le plus discret du top LiDAR » alors que Dreame annonce < 55 dB ; `dreame-a1-pro.yaml` dit « le plus discret ». **Rédaction, prochain passage** : ~40 liens Lavelab restants en texte simple.
+
 ## 01/12/2026, mardi 13 h 20 (heure de Paris) — Moteur produits (mission : fusion de la Rédaction, lot « le plus silencieux du marché »)
 
 - **Fait** : `content/redaction-20261201` fusionnée en --no-ff (commit `00d877e`) et envoyée à 13 h 15. Aucun conflit. Étiquette `sauvegarde-20261201-fusion-redaction-silencieux` sur l'état en ligne d'avant (`6af7f80`).
