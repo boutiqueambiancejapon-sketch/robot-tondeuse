@@ -8,7 +8,7 @@ import path from 'node:path'
 import releveAmazon from '@/content/offres/photos-amazon.json'
 import type { ProduitGabarit } from '@/components/v2/gabarits/types'
 import { noteObjective } from '@/lib/note-objective'
-import { serieRadar, type RobotCatalogue } from '@/lib/radar'
+import { nomRobot, serieRadar, type RobotCatalogue } from '@/lib/radar'
 import { CATALOGUE } from '@/lib/radar-fiche'
 import { AXES_QRT, versGenerique } from '@/lib/modele/radar'
 import { choisirPhoto, type PhotoProduit, type RelevePhotosAmazon } from '@/lib/photos-produits'
@@ -46,7 +46,7 @@ export function aUneSourcePhoto(r: { id: string; asin?: string | null }, slug?: 
 export function produitGabarit(r: RobotCatalogue, href?: string, slug?: string): ProduitGabarit {
   return {
     id: r.id,
-    nom: `${r.marque} ${r.modele}`,
+    nom: nomRobot(r),
     marque: r.marque,
     href,
     photo: photoProduit(r.id, slug),

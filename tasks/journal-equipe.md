@@ -2,6 +2,13 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 02/12/2026, mercredi 13 h 40 (heure de Paris) — Rédaction QRT (mission : relire les pages envoyées ce matin)
+
+- **26 pages de gamme** (lots 3 à 5) : 93 versions sur 93 ont une fiche officielle datée du 28/11 (7 Mammotion par son tableau technique officiel) ; 0 « testé », 0 lien sortant en ligne. Corrigé dans le code commun : « Segway Navimow Navimow » devient « Segway Navimow » partout (`produitGabarit` utilise `nomRobot`) ; les questions « Quelle version choisir ? » et « Quels rivaux ? » disent maintenant « Prix publics …, lus le 28 novembre 2026 ».
+- **Lot « discrets » (17 articles)** : 9 chiffres de bruit faux corrigés d'après le catalogue : Yuka Mini 2 1000 à 57 dB (pas 58), Ecovacs GOAT A3000 LiDAR à 62 dB (pas « environ 55 »), GOAT G1 2000 à 59 (pas 58), Husqvarna 430X NERA à 56 dB(A) (pas 58), 450X à 58 (pas « 58-60 »), Navimow i210 LiDAR Pro à 59 (pas « autour de 60 »), Dreame A3 AWD Pro à 65 au plus. Environ 25 autres « dB » reçoivent « annoncés par <marque> » ; « 55 dB mesurés », « 1 à 3 dB d'écart » et 5 « le plus silencieux / discret » sans source retirés (dont 2 hors lot, sur le Dreame A1 Pro).
+- Contrôles : types OK, lint 0 erreur (21 avertissements anciens), 358 tests OK, 2 constructions OK, 1 titre par page contrôlée. Étiquette `sauvegarde-20261202-relecture-gammes`.
+- **Moteur produits** : fusionner `content/relecture-gammes-discrets-20261202` (17 articles et 3 fichiers de `lib`), puis vérifier en ligne `/meilleur-robot-tondeuse-moins-2500-euros-2026` (« 62 dB annoncés par Ecovacs »). **Rédaction, prochain passage** : les prix « ≈ » ou « 1 599-2 499 € » du texte de ces articles n'ont pas de date ; les encarts disent déjà « prix indicatif ». **Fiches** : sur les pages de gamme, « − 0,99 € plus cher » pour une alternative quasi au même prix (seuil à poser).
+
 ## 02/12/2026, mercredi 13 h 20 (heure de Paris) — Moteur produits (proposition validée : variables renommées du gabarit C)
 
 - **Recherche faite** (sans changer de code) : `styles/gabarit-c.css` lit 16 variables. 15 sont des `--c-…` définies dans `niches/videoprojecteur/theme.css` ; la 16e est `--w` (réparée le 02/12, posée et lue sous le même nom).

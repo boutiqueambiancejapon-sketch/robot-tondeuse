@@ -8,6 +8,11 @@ import { au, le, Le, prixFr, texteGuidage, type RobotBase } from './avis-base'
 
 const nf = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 1 })
 const dateFr = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+/** « Prix publics de la marque, lus le 28 novembre 2026. » : date du relevé le plus récent parmi les prix cités, sinon rien. */
+export function luLe(robots: Pick<RobotBase, 'prix_eur' | 'prix_lu_le'>[], de: string): string {
+  const d = robots.filter((x) => x.prix_eur).map((x) => x.prix_lu_le).filter((x): x is string => Boolean(x)).sort().at(-1)
+  return d ? ` Prix publics ${de}, lus le ${dateFr(d)}.` : ''
+}
 
 /** Pente en % → degrés (45 % ≈ 24°). */
 export const degres = (pct: number) => Math.round((Math.atan(pct / 100) * 180) / Math.PI)
@@ -79,7 +84,7 @@ export function questions(r: RobotBase, rivaux: RobotBase[]): Question[] {
           const n = noteObjective(x).note
           return `${nomRobot(x)} (${n !== null ? `${noteFr(n)}/10` : 'non noté'}${x.prix_eur ? `, ${prixFr(x.prix_eur)} €` : ''})`
         })
-        .join(' et ') + ' : même famille de guidage, prix proche.',
+        .join(' et ') + ' : même famille de guidage, prix proche.' + luLe(rivaux, 'des marques'),
     })
   q.push({
     q: `Le site a-t-il essayé ${le(nom)} ?`,

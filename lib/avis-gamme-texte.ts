@@ -3,7 +3,7 @@
  * version à choisir selon la surface, écarts entre versions. Tout vient des chiffres de data/robots-tondeuses.json.
  */
 import { du, le, Le, prixFr, texteGuidage, type RobotBase } from './avis-base'
-import type { Question } from './avis-base-texte'
+import { luLe, type Question } from './avis-base-texte'
 
 const nf = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 1 })
 const dateFr = (iso: string) => new Date(`${iso}T12:00:00Z`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
@@ -67,12 +67,12 @@ export function questionsGamme(nom: string, robots: RobotBase[]): Question[] {
       a: `${groupes
         .map((g, i) => `${i === 0 ? 'jusqu’à' : `de ${nf.format(surfaceConfort(groupes[i - 1].m2))} à`} ${nf.format(surfaceConfort(g.m2))} m² de pelouse, ${versions(g.rs)}`)
         .join(' ; ')
-        .replace(/^./, (c) => c.toUpperCase())}. On garde un quart de marge sous la surface annoncée, pour les semaines de forte pousse et les terrains découpés.`,
+        .replace(/^./, (c) => c.toUpperCase())}. On garde un quart de marge sous la surface annoncée, pour les semaines de forte pousse et les terrains découpés.${luLe(l, 'de la marque')}`,
     })
   else if (l.length > 1)
     q.push({
       q: `Quelle version ${du(nom)} choisir ?`,
-      a: `Les ${l.length} versions annoncent ${nf.format(groupes[0].m2)} m², soit environ ${nf.format(surfaceConfort(groupes[0].m2))} m² de pelouse avec un quart de marge : ${versions(l)}. ${diff.length ? `Le choix se fait sur ${diff.map((c) => c.label).join(' et ')}, détaillés à la question suivante.` : 'Seul le prix les sépare.'}`,
+      a: `Les ${l.length} versions annoncent ${nf.format(groupes[0].m2)} m², soit environ ${nf.format(surfaceConfort(groupes[0].m2))} m² de pelouse avec un quart de marge : ${versions(l)}. ${diff.length ? `Le choix se fait sur ${diff.map((c) => c.label).join(' et ')}, détaillés à la question suivante.` : 'Seul le prix les sépare.'}${luLe(l, 'de la marque')}`,
     })
   const { variables, val } = ecarts(l)
   if (variables.length)
