@@ -27,6 +27,8 @@ export const videoprojecteur: SiteNiche = {
   site,
   indexable: false,
   partenaires,
-  fiches: { catalogue, caracteristiques, bareme, collections, autresAmazon: autresModeles(releve as ReleveAvecAutres, catalogue, maintenant) },
+  fiches: { catalogue, caracteristiques, bareme, collections, autresAmazon: autresModeles(releve as ReleveAvecAutres, catalogue, maintenant),
+    heures: { Amazon: (releve as ReleveAmazon).releve, Fnac: (offres as ReleveOffres).releve, Cdiscount: (offres as ReleveOffres).releve },
+  },
   gabaritC,
 }

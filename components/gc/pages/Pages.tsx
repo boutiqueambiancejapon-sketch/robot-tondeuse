@@ -1,125 +1,139 @@
 /**
- * Pages du gabarit C : classement, usage, recul (avec le tableau des tailles d'image), marques et guide.
+ * Pages du gabarit C, boutique V2 : classement filtrable, usage, recul (tableau des tailles d'image), marques et guide.
  */
 import Link from 'next/link'
-import { classementA } from '@/lib/ga/donnees'
+import { produitsA, type ProduitA } from '@/lib/ga/donnees'
+import { carteAutre, carteProduit, donneesComparateur } from '@/lib/gc/cartes'
 import { adresseMarqueC, autresMarqueC, listeRecul, listeUsage, marquesServiesC, produitsMarqueC, valeursSalon } from '@/lib/gc/donnees'
 import { imageA, metres } from '@/lib/gc/salon'
 import type { PageReculC, PageUsageC, SiteC } from '@/lib/gc/types'
+import { BUDGETS, TYPES, slugMarque } from '@/lib/gc/v2'
 import type { FichesSite } from '@/niches/types'
-import { GrilleAutresC, LienAutresC } from './Autres'
-import { ListeC } from './Liste'
+import { Grille, ListeFiltrable } from '../Boutique'
+import { LienAutresC } from './Autres'
+import { PageListe, Sections, TeteListe } from './Liste'
+
+const majPrix = 'Prix du jour chez Amazon et la Fnac, avec l’heure du relevé. Liens partenaires.'
 
 export function ClassementC({ c, f }: { c: SiteC; f: FichesSite }) {
-  const items = classementA(f)
-  return <ListeC titre={c.classement.titre} intro={c.classement.intro} items={items} note={c.noteMethode} avant={<LienAutresC c={c} f={f} />} />
+  const items = produitsA(f)
+  const marques = [...new Set(items.map((x) => x.p.marque))].sort()
+  const groupes = [
+    { nom: 'budget', titre: 'Budget', items: BUDGETS },
+    { nom: 'type', titre: 'Où le poser', items: TYPES },
+    { nom: 'image', titre: 'Définition', items: [['4k', '4K'], ['hd', '1080p']] as [string, string][] },
+    { nom: 'lumiere', titre: 'Source de lumière', items: [['laser', 'Laser'], ['led', 'LED'], ['lampe', 'Lampe']] as [string, string][] },
+    { nom: 'lum', titre: 'Luminosité (norme ISO ou ANSI)', items: [['l2000', '2 000 lumens et plus'], ['l3000', '3 000 lumens et plus']] as [string, string][] },
+    { nom: 'marque', titre: 'Marque', items: marques.map((m) => [slugMarque(m), m] as [string, string]) },
+  ]
+  return (
+    <PageListe>
+      <TeteListe ariane="Tous les vidéoprojecteurs" titre={c.classement.titre} intro={`${c.classement.intro} Filtrez par recul, budget et lumière ; cochez 2 ou 3 modèles pour les comparer ligne à ligne.`} maj={majPrix} />
+      <ListeFiltrable cartes={items.map((x) => carteProduit(f, x))} groupes={groupes} tri="notes" comparer={donneesComparateur(f, items)} />
+      <LienAutresC c={c} f={f} />
+    </PageListe>
+  )
 }
 
-export function UsageC({ c, f, u }: { c: SiteC; f: FichesSite; u: PageUsageC }) {
-  const i = c.usages.indexOf(u)
-  return <ListeC titre={u.titre} intro={u.intro} regles={u.regles.map((r) => r.texte)} teinte={`l${(i % 4) + 1}`} items={listeUsage(f, u)} sections={u.sections} note={c.noteMethode} />
+function ListeSimple({ ariane, titre, intro, regles, items, f, avant, apres, sections = [] }: { ariane: string; titre: string; intro: string; regles?: string[]; items: ProduitA[]; f: FichesSite; avant?: React.ReactNode; apres?: React.ReactNode; sections?: { h2: string; p: string[] }[] }) {
+  return (
+    <PageListe>
+      <TeteListe ariane={ariane} titre={titre} intro={intro} regles={regles} maj={items.length ? `${items.length} modèle${items.length > 1 ? 's' : ''}. ${majPrix}` : undefined} />
+      {items.length > 0 && <Grille cartes={items.map((x) => carteProduit(f, x))} comparer={donneesComparateur(f, items)} />}
+      {avant}
+      {apres}
+      <Sections sections={sections} />
+    </PageListe>
+  )
 }
 
-export function ReculC({ c, f, r }: { c: SiteC; f: FichesSite; r: PageReculC }) {
+export function UsageC({ f, u }: { c: SiteC; f: FichesSite; u: PageUsageC }) {
+  return <ListeSimple ariane={u.court} titre={u.titre} intro={u.intro} regles={u.regles.map((r) => r.texte)} items={listeUsage(f, u)} f={f} sections={u.sections} />
+}
+
+export function ReculC({ f, r }: { c: SiteC; f: FichesSite; r: PageReculC }) {
   const items = listeRecul(f, r)
   const ust = r.pose === 'mur'
   const tableau = (
-    <div className="tablew">
+    <section className="sect">
       <h2>Taille d’image à chaque distance</h2>
-      <table className="reculs">
-        <thead>
-          <tr>
-            <th>Modèle</th>
-            {r.distances.map((d) => (
-              <th key={d}>{metres(d, ust ? 2 : d % 1 ? 1 : 0).replace(',0 m', ' m')}</th>
-            ))}
-          </tr>
-        </thead>
-        <tbody>
-          {items.map((x) => (
-            <tr key={x.p.id}>
-              <th>
-                <Link href={x.href}>{x.nom}</Link>
-              </th>
-              {r.distances.map((d) => {
-                const i = imageA(valeursSalon(x.p), d)
-                return <td key={d}>{i.statut === 'ok' ? `${i.image.pouces} po` : i.statut === 'loin' ? 'trop loin' : 'trop près'}</td>
-              })}
+      <div className="defile">
+        <table className="tableau">
+          <thead>
+            <tr>
+              <th>Modèle</th>
+              {r.distances.map((d) => (
+                <th key={d}>{metres(d, ust ? 2 : d % 1 ? 1 : 0).replace(',0 m', ' m')}</th>
+              ))}
             </tr>
-          ))}
-        </tbody>
-      </table>
-      <p className="note">Diagonale au plus grand angle, calculée avec le rapport de projection publié et bornée par la taille d’image maximale annoncée.</p>
-    </div>
+          </thead>
+          <tbody>
+            {items.map((x) => (
+              <tr key={x.p.id}>
+                <th scope="row">
+                  <Link href={x.href}>{x.nom}</Link>
+                </th>
+                {r.distances.map((d) => {
+                  const i = imageA(valeursSalon(x.p), d)
+                  return <td key={d}>{i.statut === 'ok' ? `${i.image.pouces} po` : i.statut === 'loin' ? 'trop loin' : 'trop près'}</td>
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="sources">Diagonale au plus grand angle, calculée avec le rapport de projection publié et bornée par la taille d’image maximale annoncée.</p>
+    </section>
   )
-  return <ListeC titre={r.titre} intro={r.intro} teinte={ust ? 'l2' : r.pose === 'plafond' ? 'l4' : 'l3'} items={items} avant={tableau} sections={r.sections} note={c.noteMethode} />
+  return <ListeSimple ariane={`Recul : ${r.court}`} titre={r.titre} intro={r.intro} items={items} f={f} avant={tableau} sections={r.sections} />
 }
 
 export function MarqueC({ c, f, id }: { c: SiteC; f: FichesSite; id: string }) {
   const m = marquesServiesC(c, f).find((x) => x.id === id)
   if (!m) return null
   const autres = autresMarqueC(f, m.id)
-  const grille = autres.length ? <GrilleAutresC titre={m.notes ? `Autres modèles ${m.nom} sur Amazon` : `Les modèles ${m.nom} sur Amazon`} items={autres} /> : null
-  return <ListeC titre={m.notes ? `Vidéoprojecteur ${m.nom} : les modèles comparés` : `Vidéoprojecteur ${m.nom} : les modèles sur Amazon`} intro={m.intro} teinte="l4" items={produitsMarqueC(f, m.nom)} note={c.noteMethode} avant={grille} />
+  const grille = autres.length ? (
+    <section className="sect">
+      <h2>{m.notes ? `Autres modèles ${m.nom} sur Amazon` : `Les modèles ${m.nom} sur Amazon`}</h2>
+      <p className="doux petit marge">
+        {autres.length} modèle{autres.length > 1 ? 's' : ''} sans note : photo et prix relevés sur Amazon.fr, fiche officielle pas encore lue.
+      </p>
+      <Grille cartes={autres.map((a) => carteAutre(f, a))} />
+    </section>
+  ) : null
+  return <ListeSimple ariane={m.nom} titre={m.notes ? `Vidéoprojecteur ${m.nom} : les modèles comparés` : `Vidéoprojecteur ${m.nom} : les modèles sur Amazon`} intro={m.intro} items={produitsMarqueC(f, m.nom)} f={f} apres={grille} />
 }
 
 export function MarquesIndexC({ c, f }: { c: SiteC; f: FichesSite }) {
   return (
-    <main id="main-content">
-      <section className="lhero l4">
-        <div className="wrap">
-          <p className="crumb">
-            <Link href="/">Accueil</Link> › Marques
-          </p>
-          <h1>{c.indexMarques.titre}</h1>
-          <p>{c.indexMarques.intro}</p>
-        </div>
-      </section>
-      <section className="wrap sec marques">
+    <PageListe>
+      <TeteListe ariane="Marques" titre={c.indexMarques.titre} intro={c.indexMarques.intro} />
+      <div className="marques">
         {marquesServiesC(c, f).map((m) => {
           const compte = [m.notes ? `${m.notes} noté${m.notes > 1 ? 's' : ''}` : '', m.autres ? `${m.autres} autre${m.autres > 1 ? 's' : ''} sur Amazon` : ''].filter(Boolean).join(', ')
           return (
-            <Link key={m.id} className="card" href={adresseMarqueC(c, m.id)}>
+            <Link key={m.id} className="marque-l" href={adresseMarqueC(c, m.id)}>
               <b>{m.nom}</b>
-              <span className="pr">
-                {compte} · {m.intro}
-              </span>
+              <span>{compte}</span>
             </Link>
           )
         })}
-      </section>
-    </main>
+      </div>
+    </PageListe>
   )
 }
 
 export function GuideC({ c }: { c: SiteC }) {
   const g = c.guide
   return (
-    <main id="main-content">
-      <section className="lhero">
-        <div className="wrap">
-          <p className="crumb">
-            <Link href="/">Accueil</Link> › Bien choisir
-          </p>
-          <h1>{g.titre}</h1>
-          <p>{g.intro}</p>
-        </div>
-      </section>
-      <div className="wrap sec prose">
-        {g.sections.map((s) => (
-          <section key={s.h2}>
-            <h2>{s.h2}</h2>
-            {s.p.map((p) => (
-              <p key={p.slice(0, 40)}>{p}</p>
-            ))}
-          </section>
-        ))}
-        <p>
-          <Link className="btn" href={`/${c.classement.slug}`}>
-            Voir le classement
-          </Link>
-        </p>
-      </div>
-    </main>
+    <PageListe>
+      <TeteListe ariane="Bien choisir" titre={g.titre} intro={g.intro} />
+      <Sections sections={g.sections} />
+      <p className="sect">
+        <Link className="btn btn-nuit" href={`/${c.classement.slug}`}>
+          Voir le classement
+        </Link>
+      </p>
+    </PageListe>
   )
 }

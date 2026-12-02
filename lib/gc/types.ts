@@ -48,6 +48,8 @@ export type SiteC = {
   pied: { liens: LienMenu[]; texte: string }
   accueil: { title: string; description: string; titre: string; texte: string; classementTitre: string }
   classement: { slug: string; titre: string; description: string; intro: string }
+  /** Modèles de la même gamme (ids du catalogue), montrés ensemble sur la fiche. */
+  gammes: string[][]
   usages: PageUsageC[]
   reculs: PageReculC[]
   guide: PageTexteC

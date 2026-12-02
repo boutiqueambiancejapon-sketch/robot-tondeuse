@@ -33,8 +33,8 @@ export function avecOffres(catalogue: ProduitCatalogue[], r: ReleveOffres, maint
 }
 
 /** Ligne d'achat affichée : marchand, prix (null : prix chez Amazon au clic), date, lien /go/. */
-export type Enseigne = { marchand: string; prix: number | null; date: string | null; go: string; detail?: string }
+export type Enseigne = { marchand: string; prix: number | null; date: string | null; go: string; detail?: string; livraison?: number | null; stock?: boolean | null }
 
 /** Fnac et Cdiscount seulement (la colonne d'achat ajoute Amazon selon la version choisie). */
 export const enseignesMarchands = (p: ProduitCatalogue): Enseigne[] =>
-  (p.offres ?? []).map((o) => ({ marchand: o.marchand, prix: o.prix, date: o.date, go: toGo(o.url), detail: o.detail }))
+  (p.offres ?? []).map((o) => ({ marchand: o.marchand, prix: o.prix, date: o.date, go: toGo(o.url), detail: o.detail, livraison: o.livraison ?? null, stock: o.stock ?? null }))

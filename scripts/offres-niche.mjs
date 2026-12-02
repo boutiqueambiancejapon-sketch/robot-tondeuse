@@ -92,7 +92,11 @@ for await (const brut of rl) {
   const meilleur = trouves[id]?.[marchand]
   if (meilleur && meilleur.prix <= prix) continue
   const image = row[tete.merchant_image_url] || row[tete.aw_image_url] || null
-  trouves[id] = { ...trouves[id], [marchand]: { prix, url: row[tete.aw_deep_link], nom: nom.slice(0, 140), image: image?.startsWith('https://') ? image : null, detail: corr[id]?.detail, ean: row[tete.ean] || null, date: jour } }
+  // Livraison : frais du flux (0 = offerte, vide = non indiquée) ; stock : « en stock » seulement si le flux le dit.
+  const frais = row[tete.delivery_cost] ?? ''
+  const livraison = frais === '' || isNaN(parseFloat(frais)) ? null : parseFloat(frais)
+  const stock = row[tete.in_stock] === '1' ? true : null
+  trouves[id] = { ...trouves[id], [marchand]: { prix, url: row[tete.aw_deep_link], nom: nom.slice(0, 140), image: image?.startsWith('https://') ? image : null, detail: corr[id]?.detail, ean: row[tete.ean] || null, date: jour, livraison, stock } }
 }
 
 const produits = Object.fromEntries(Object.keys(trouves).sort().map((id) => [id, trouves[id]]))
