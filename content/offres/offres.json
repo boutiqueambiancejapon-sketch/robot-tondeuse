@@ -105,7 +105,7 @@
   },
   "nom:ecovacs goat a3000 lidar": {
     "cdiscount": {
-      "prix": 2422.14,
+      "prix": 2421.84,
       "url": "https://www.awin1.com/pclick.php?p=46987237783&a=1112904&m=6948",
       "nom": "Tondeuse robotisée LiDAR - Ecovacs - GOAT A3000 LiDAR PRO - Surface recommandée 2500 à 3000 m²",
       "date": "2026-12-02"
@@ -135,6 +135,14 @@
       "date": "2026-12-02"
     }
   },
+  "nom:mammotion luba 3 awd 1500": {
+    "cdiscount": {
+      "prix": 1999,
+      "url": "https://www.awin1.com/pclick.php?p=45306806552&a=1112904&m=6948",
+      "nom": "MAMMOTION LUBA 3 AWD 1500 Robot Tondeuse sans Fil Périmétrique LiDAR 360° + Double caméra avec contrôle par IA 80% pentes",
+      "date": "2026-12-02"
+    }
+  },
   "nom:mammotion luba 3 awd 3000": {
     "cdiscount": {
       "prix": 2249,
@@ -153,9 +161,9 @@
   },
   "nom:mammotion luba mini 2 awd 1000": {
     "cdiscount": {
-      "prix": 1368,
-      "url": "https://www.awin1.com/pclick.php?p=45864977983&a=1112904&m=6948",
-      "nom": "Robot Tondeuse Mammotion LUBA mini 2 AWD 1000 Sans Fil Périphérique avec support de lavage pour jusquà 1000m² Pente 80%",
+      "prix": 1299,
+      "url": "https://www.awin1.com/pclick.php?p=45236603349&a=1112904&m=6948",
+      "nom": "MAMMOTION LUBA Mini 2 AWD 1000 Robot Tondeuse sans fil périphérique Vision IA à triple caméra + NetRTK Pentes 80% Jusqu’à 1000 m²",
       "date": "2026-12-02"
     }
   },
@@ -164,6 +172,14 @@
       "prix": 949,
       "url": "https://www.awin1.com/pclick.php?p=44047748686&a=1112904&m=6948",
       "nom": "MAMMOTION YUKA mini 2 1000 Robot Tondeuse sans Fil Périmétrique avec Garage Jusqu’à 1000 m² Navigation 360° LiDAR",
+      "date": "2026-12-02"
+    }
+  },
+  "nom:mova lidax ultra 800": {
+    "cdiscount": {
+      "prix": 699.99,
+      "url": "https://www.awin1.com/pclick.php?p=46177895714&a=1112904&m=6948",
+      "nom": "TONDEUSE ROBOT - MOVA - LiDAX Ultra 800 - LiDAR 3D 360° & Vision IA - Sans câble périphérique - Jusquà 800 m²",
       "date": "2026-12-02"
     }
   },
@@ -216,6 +232,12 @@
     }
   },
   "nom:sunseeker v1": {
+    "cdiscount": {
+      "prix": 499.99,
+      "url": "https://www.awin1.com/pclick.php?p=46729130651&a=1112904&m=6948",
+      "nom": "Robot tondeuse Sunseeker V1 300 M2 Noir",
+      "date": "2026-12-02"
+    },
     "fnac": {
       "prix": 499.99,
       "url": "https://www.awin1.com/pclick.php?p=45438828712&a=1112904&m=12665",
@@ -232,6 +254,12 @@
     }
   },
   "sunseeker-v1": {
+    "cdiscount": {
+      "prix": 499.99,
+      "url": "https://www.awin1.com/pclick.php?p=46729130651&a=1112904&m=6948",
+      "nom": "Robot tondeuse Sunseeker V1 300 M2 Noir",
+      "date": "2026-12-02"
+    },
     "fnac": {
       "prix": 499.99,
       "url": "https://www.awin1.com/pclick.php?p=45438828712&a=1112904&m=12665",
