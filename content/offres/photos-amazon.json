@@ -1,5 +1,5 @@
 {
-  "releve": "2026-12-02T11:34Z",
+  "releve": "2026-12-02T11:57Z",
   "produits": {
     "mammotion-luba-3-awd-5000": {
       "asin": "B0GR8MRCYC",
@@ -234,7 +234,7 @@
       "image": "https://m.media-amazon.com/images/I/41vF3I50N7L._SL500_.jpg",
       "largeur": 500,
       "hauteur": 364,
-      "prix": 416.17
+      "prix": 416.2
     },
     "worx-landroid-vision-ai-l1300-wr213e": {
       "asin": "B0C4YRBKCY",
@@ -296,7 +296,7 @@
       "image": "https://m.media-amazon.com/images/I/41qr5WeEmzL._SL500_.jpg",
       "largeur": 500,
       "hauteur": 500,
-      "prix": 1615.87
+      "prix": 1615.92
     },
     "worx-landroid-vision-cloud-300-m2-wr303e": {
       "asin": "B0GR5X9XVZ",
@@ -457,7 +457,7 @@
       "image": "https://m.media-amazon.com/images/I/41uLtHNo+PL._SL500_.jpg",
       "largeur": 400,
       "hauteur": 500,
-      "prix": 1443.18
+      "prix": 1443.16
     },
     "ecovacs-goat-a3000-lidar-pro": {
       "asin": "B0GGYYQLXL",
@@ -700,7 +700,7 @@
       "image": "https://m.media-amazon.com/images/I/41iMcE9BeNL._SL500_.jpg",
       "largeur": 500,
       "hauteur": 500,
-      "prix": 449.22
+      "prix": 446.52
     },
     "einhell-freelexo-cam-plus-600": {
       "asin": "B0DCBVRY89",
