@@ -123,35 +123,15 @@
       "largeur": 500,
       "hauteur": 500
     },
-    "segway-navimow-i210-awd": {
-      "asin": "B0GQ98WCTF",
-      "image": "https://m.media-amazon.com/images/I/410SfOcUPkL._SL500_.jpg",
-      "largeur": 500,
-      "hauteur": 500,
-      "prix": 1299
-    },
     "segway-navimow-i208-lidar": {
       "asin": "B0GDYQYLD4",
       "image": "https://m.media-amazon.com/images/I/415VJJVdpCL._SL500_.jpg",
       "largeur": 500,
       "hauteur": 500
     },
-    "segway-navimow-i210-lidar": {
-      "asin": "B0GQ98WCTF",
-      "image": "https://m.media-amazon.com/images/I/410SfOcUPkL._SL500_.jpg",
-      "largeur": 500,
-      "hauteur": 500,
-      "prix": 1299
-    },
     "segway-navimow-i215-lidar": {
       "asin": "B0GDYL779G",
       "image": "https://m.media-amazon.com/images/I/41FEW3B8tnL._SL500_.jpg",
-      "largeur": 500,
-      "hauteur": 500
-    },
-    "segway-navimow-i220-lidar": {
-      "asin": "B0GVYT6G45",
-      "image": "https://m.media-amazon.com/images/I/41JjQ86m4ZL._SL500_.jpg",
       "largeur": 500,
       "hauteur": 500
     },
