@@ -94,12 +94,12 @@ export type PromoRobot = {
 }
 
 /** Date du dernier contrôle de toutes les marques. */
-export const PROMOS_CHECKED_AT = '2026-12-01'
+export const PROMOS_CHECKED_AT = '2026-12-02'
 
 export const BLACK_FRIDAY = { year: 2026, date: '2026-11-27', cyberMonday: '2026-11-30' }
 
-/** Relevés du 01/12/2026 : fiches produit des boutiques officielles de Dreame, Mammotion, Mova, Navimow, Ecovacs et Gardena. */
-const DATE_RELEVES = '2026-12-01'
+/** Relevés du 02/12/2026 : fiches produit des boutiques officielles de Dreame, Mammotion, Mova, Navimow, Ecovacs et Gardena. */
+const DATE_RELEVES = '2026-12-02'
 const releve = (slug: string, url: string, price: number, reference?: number, cadeau?: string): PrixReleve => ({
   slug, url, price, checkedAt: DATE_RELEVES, ...(reference ? { reference } : {}), ...(cadeau ? { cadeau } : {}),
 })
@@ -123,9 +123,9 @@ const marque = (
 
 export const PROMO_BRANDS: PromoBrand[] = [
   marque('dreame', 'Dreame', {
-    texte: 'Le Black Friday de Dreame a pris fin le 30 novembre 2026. Sa page annonce depuis le 1er décembre une nouvelle opération, « jusqu’à 600 € de réduction » du 1er au 27 décembre. Ce jour-là, l’A1 Pro (1 099 €) et l’A3 AWD Pro 3500 (2 599 €) y sont à leur prix normal, et l’A2 reste en rupture.',
+    texte: 'Le Black Friday de Dreame a pris fin le 30 novembre 2026. Sa page d’offres annonce « jusqu’à 600 € de réduction » du 1er au 27 décembre, et 5 % de moins pour deux produits de sa sélection, 10 % pour trois. Le 2 décembre, l’A1 Pro (1 099 €) et l’A3 AWD Pro 3500 (2 599 €) restent à leur prix normal sur leur fiche, et l’A2 en rupture.',
     href: 'https://fr.dreametech.com/pages/black-friday',
-    source: 'la page d’offres et les fiches produit de Dreame, lues le 1er décembre 2026',
+    source: 'la page d’offres et les fiches produit de Dreame, lues le 2 décembre 2026',
   }, 'dreame', {
     releves: [
       releve('dreame-a1-pro', 'https://fr.dreametech.com/products/robot-tondeuse-dreame-a1-pro', 1099),
@@ -134,24 +134,24 @@ export const PROMO_BRANDS: PromoBrand[] = [
     ],
   }),
   marque('husqvarna', 'Husqvarna', {
-    texte: 'Le code BF2026 de Husqvarna a pris fin le 30 novembre 2026. Le 1er décembre, sa page « Offres en cours » range toujours huit robots tondeuses parmi ses offres, sans autre prix lisible chez nous, et l’offre « Aspire R4 avec kit » à 499 € n’apparaît plus. Husqvarna annonce aussi 10 % contre une inscription à sa lettre : nous n’avons pas vérifié si cette remise vaut pour un robot.',
+    texte: 'Le code BF2026 de Husqvarna a pris fin le 30 novembre 2026. Le 2 décembre, sa page « Offres en cours » range deux robots tondeuses, l’Aspire R6V et l’Aspire R4 avec kit d’installation, sans prix lisible chez nous. Husqvarna annonce aussi 10 % contre une inscription à sa lettre : nous n’avons pas vérifié si cette remise vaut pour un robot.',
     href: 'https://www.husqvarna.com/fr/offres-en-cours/',
-    source: 'la page « Offres en cours » et la page Aspire de Husqvarna, lues le 1er décembre 2026',
+    source: 'la page « Offres en cours » de Husqvarna, lue le 2 décembre 2026',
   }),
   marque('worx', 'Worx', undefined, 'worx', { checkedAt: '2026-11-28' }),
   marque('gardena', 'Gardena', {
-    texte: 'La « Cyber Week » de Gardena a pris fin le 30 novembre 2026. Le 1er décembre, sa boutique indique le Sileno sense 400 m² en rupture, à son prix normal.',
+    texte: 'La « Cyber Week » de Gardena a pris fin le 30 novembre 2026. Le 2 décembre, sa boutique indique toujours le Sileno sense 400 m² en rupture, à son prix normal.',
     href: 'https://www.gardena.com/fr/c/promo-jeux-concours/cyber-week',
-    source: 'la page « Cyber Week » de Gardena, lue le 24 novembre 2026, et la fiche du sense 400, relue le 1er décembre 2026',
+    source: 'la page « Cyber Week » de Gardena, lue le 24 novembre 2026, et la fiche du sense 400, relue le 2 décembre 2026',
   }, 'gardena', {
     releves: [
       releve('gardena-smart-sileno-sense-400', 'https://www.gardena.com/fr/outils-jardin/entretien-pelouses/tondeuses-robots/tondeuse-robot-smart-sileno-sense-400-m/970818050.html', 999.99),
     ],
   }),
   marque('segway-navimow', 'Segway Navimow', {
-    texte: 'Navimow annonce une « prolongation des offres Black Friday » du 1er au 6 décembre 2026, avec « jusqu’à 800 € de remise » et un « prix garanti pendant 30 jours ». Le 1er décembre, sa fiche affiche pourtant l’i210 LiDAR Pro seul à 1 599 €, contre 1 199 € le 30 novembre ; l’i105E reste à 699 €.',
+    texte: 'Navimow annonce une « prolongation des offres Black Friday » du 1er au 6 décembre 2026, avec « jusqu’à 800 € de remise » et un « prix garanti pendant 30 jours ». Le 2 décembre, sa fiche affiche l’i210 LiDAR Pro seul à 1 599 €, contre 1 199 € le 30 novembre ; l’i105E reste à 699 €.',
     href: 'https://fr.navimow.com/pages/black-friday',
-    source: 'la page Black Friday et les fiches produit de Navimow, lues le 1er décembre 2026',
+    source: 'la page Black Friday et les fiches produit de Navimow, lues le 2 décembre 2026',
   }, 'segway', {
     releves: [
       releve('segway-navimow-i105e', 'https://fr.navimow.com/products/navimow-i1-robot-lawn-mower', 699, 799),
@@ -159,9 +159,9 @@ export const PROMO_BRANDS: PromoBrand[] = [
     ],
   }),
   marque('mammotion', 'Mammotion', {
-    texte: 'Les offres Black Friday de Mammotion ont pris fin le 30 novembre 2026. Le 1er décembre, ses trois robots suivis coûtent 100 € de plus que la veille, et le Luba 3 AWD 5000 est en rupture.',
+    texte: 'Les offres Black Friday de Mammotion ont pris fin le 30 novembre 2026. Le 2 décembre, ses trois robots suivis coûtent toujours 100 € de plus que le 30 novembre, et le Luba 3 AWD 5000 reste en rupture. Sa boutique promet jusqu’à 50 € sur une première commande, sans montant précis pour un robot.',
     href: 'https://fr.mammotion.com/',
-    source: 'la boutique Mammotion, lue le 1er décembre 2026',
+    source: 'la boutique Mammotion, lue le 2 décembre 2026',
   }, 'mammotion', {
     releves: [
       releve('mammotion-luba-mini-2-awd-1000', 'https://fr.mammotion.com/products/robot-tondeuse-luba-mini-2-awd-1000', 1299, 1499),
@@ -170,28 +170,28 @@ export const PROMO_BRANDS: PromoBrand[] = [
     ],
   }),
   marque('stiga', 'Stiga', {
-    texte: 'Le Black Friday de Stiga a pris fin le 30 novembre 2026. Stiga promet toujours 10 % sur un premier achat contre une inscription à sa lettre, sans que nous ayons vérifié si cela vaut pour un robot.',
-    href: 'https://www.stiga.com/fr/black-friday',
-    source: 'la page Black Friday de Stiga, relue le 1er décembre 2026',
+    texte: 'Le Black Friday de Stiga a pris fin le 30 novembre 2026 : sa page ne répond plus le 2 décembre. Sa page « Robot promo » vend ce jour-là cinq packs robot A + couvercle de station à 100 € de moins que la somme affichée, de 1 098 € (A 6v) à 2 598 € (A 25v), en ligne seulement et sans date de fin. Nous n’avons pas relevé le prix des 30 jours précédents. Stiga promet aussi 10 % sur un premier achat contre une inscription à sa lettre.',
+    href: 'https://www.stiga.com/fr/robot-promo',
+    source: 'la page « Robot promo » de Stiga, lue le 2 décembre 2026',
   }),
   marque('bosch', 'Bosch', {
-    texte: 'Bosch publie le code BLACKFRIDAY26 du 13 novembre au 2 décembre 2026, pour une sélection d’outils 18 V. Aucun robot Indego ne figure parmi les outils affichés et nous n’avons pas essayé le code sur un robot.',
+    texte: 'Bosch publiait le code BLACKFRIDAY26, valable du 13 novembre au 2 décembre 2026, pour une sélection d’outils 18 V. Aucun robot Indego ne figurait parmi les outils affichés et nous n’avons pas essayé le code sur un robot.',
     href: 'https://www.bosch-diy.com/fr/fr/blackweekpromo',
-    source: 'la page « Semaines Black Friday » de Bosch, relue le 1er décembre 2026',
+    source: 'la page « Semaines Black Friday » de Bosch, relue le 2 décembre 2026',
   }),
   marque('ecovacs', 'Ecovacs', {
-    texte: 'Le Black Friday d’Ecovacs a pris fin le 30 novembre 2026. Le 1er décembre, le Goat A1600 LiDAR Pro revient à 1 499 € sur sa boutique, contre 799 € la veille.',
+    texte: 'Le Black Friday d’Ecovacs a pris fin le 30 novembre 2026. Le 2 décembre, le Goat A1600 LiDAR Pro est toujours à 1 499 € sur sa boutique, contre 799 € le 30 novembre. Le code affiché sur sa page promotions vise un robot lave-vitre, pas un robot tondeuse.',
     href: 'https://www.ecovacs.com/fr/shop/goat-robotic-lawn-mower',
-    source: 'la boutique Ecovacs, lue le 1er décembre 2026',
+    source: 'la boutique Ecovacs, lue le 2 décembre 2026',
   }, 'ecovacs', {
     releves: [
       releve('ecovacs-goat-a1600-lidar-pro', 'https://www.ecovacs.com/fr/shop/goat-robotic-lawn-mower/goat-a1600-lidar-pro', 1499),
     ],
   }),
   marque('mova', 'Mova', {
-    texte: 'Les offres Black Friday de Mova ont pris fin le 30 novembre 2026. Le 1er décembre, la même page devient « Meilleures offres » : le LiDAX Ultra 800 y est à 599 €, sans date de fin ni garage offert écrits, et le LiDAX Ultra 1200 revient à 1 099 €.',
+    texte: 'Les offres Black Friday de Mova ont pris fin le 30 novembre 2026. Le 2 décembre, sa page « Meilleures offres » affiche toujours le LiDAX Ultra 800 à 599 €, sans date de fin ni garage offert écrits ; le LiDAX Ultra 1200 est à 1 099 €.',
     href: 'https://fr.mova.tech/pages/offre-black-friday',
-    source: 'la page d’offres et la fiche LiDAX Ultra de Mova, lues le 1er décembre 2026',
+    source: 'la page d’offres et la fiche LiDAX Ultra de Mova, lues le 2 décembre 2026',
   }, 'mova', {
     releves: [
       releve('mova-viax-250', 'https://fr.mova.tech/products/robot-tondeuse-viax-250', 579),
@@ -200,16 +200,16 @@ export const PROMO_BRANDS: PromoBrand[] = [
     ],
   }),
   marque('einhell', 'Einhell', {
-    texte: 'La « Black Friday Week » d’Einhell n’apparaît plus le 1er décembre : sa page « Promotions » ne range plus aucun robot Freelexo. Le 30 novembre, elle affichait le Freelexo 1200 LCD BT à 299,95 €, le CAM 500 à 349,95 € et le Smart 750 à 599,95 €, tous trois « indisponibles à la vente sur le site ».',
+    texte: 'La « Black Friday Week » d’Einhell n’apparaît plus depuis le 1er décembre : le 2 décembre, sa page « Promotions » ne range toujours aucun robot Freelexo. Le 30 novembre, elle affichait le Freelexo 1200 LCD BT à 299,95 €, le CAM 500 à 349,95 € et le Smart 750 à 599,95 €, tous trois « indisponibles à la vente sur le site ».',
     href: 'https://www.einhell.fr/promotions/',
-    source: 'la page « Promotions » d’Einhell, lue le 30 novembre et le 1er décembre 2026',
+    source: 'la page « Promotions » d’Einhell, lue le 30 novembre et le 2 décembre 2026',
   }),
   marque('sunseeker', 'Sunseeker', {
-    texte: 'Le site français de Sunseeker ne vend pas en ligne : sa page « Où acheter » renvoie vers Amazon, Leroy Merlin, Castorama, Darty, Bricomarché, Brico Dépôt, ManoMano et Joybuy. Le 1er décembre, nous n’y avons lu ni code ni offre de la marque.',
+    texte: 'Le site français de Sunseeker ne vend pas en ligne : sa page « Où acheter » renvoie vers Amazon, Leroy Merlin, Castorama, Darty, Bricomarché, Brico Dépôt, ManoMano et Joybuy. Le 2 décembre, nous n’y avons lu ni code ni offre de la marque.',
     href: 'https://sunseekertech.com/fr/where-to-buy',
-    source: 'le site français de Sunseeker, lu le 1er décembre 2026',
+    source: 'le site français de Sunseeker, lu le 2 décembre 2026',
   }),
-  marque('yard-force', 'Yard Force', undefined, 'yard-force', { checkedAt: '2026-11-28' }),
+  marque('yard-force', 'Yard Force', undefined, 'yard-force', { checkedAt: '2026-12-02' }),
 ]
 
 export function getPromoBrand(slug: string): PromoBrand | undefined {

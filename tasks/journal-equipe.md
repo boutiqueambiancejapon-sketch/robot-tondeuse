@@ -2,6 +2,13 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 02/12/2026, mercredi 14 h 40 (heure de Paris) — Croissance QRT (promos, dernier contrôle quotidien)
+
+- **Relevé des prix** : 13 lus, 0 échec, aucun prix changé depuis le 01/12 (`content/offres/historique-prix.json`).
+- **Pages des marques relues** : Stiga vend 5 packs robot A + couvercle de station à 100 € de moins que la somme affichée (1 098 € à 2 598 €, sans date de fin, page « Robot promo ») ; sa page Black Friday est en 404. Husqvarna range de nouveau l'Aspire R6V et l'Aspire R4 dans « Offres en cours », sans prix lisible. Dreame ajoute 5 % pour 2 produits, 10 % pour 3. Navimow prolonge jusqu'au 6/12. Le code Ecovacs de la page promotions vise un lave-vitre. Aucun code vérifié pour un robot. Gardena (403) et Worx (404) non lus.
+- **Fait** : `lib/promos.ts` au 02/12 (11 notes, dates, source Stiga). Note Bosch écrite au passé : plus rien à retirer le 03/12. Types OK, lint 0 erreur, 358 tests, construction OK, 0 lien sortant sur les 28 pages promo construites. Étiquette `sauvegarde-20261202-promos`.
+- **Suite** : à partir du 03/12, contrôle une fois par semaine (prochain le 09/12) ; relire Navimow après le 6/12 et Dreame avant le 27/12. **Rédaction** : l'article `/robot-tondeuse-black-friday-2026-prix-a-viser` donne toujours des prix de Black Friday passés.
+
 ## 02/12/2026, mercredi 14 h 20 (heure de Paris) — Moteur produits (mission du propriétaire : appliquer la préversion V2 au site vidéoprojecteur)
 
 - **Fait** : la préversion V2 (Croissance, run 550) est portée dans le gabarit C : `styles/gabarit-c.css` reprend `v2.css` (jetons `--c-*`), composants neufs `Carte`, `Boutique` (liste filtrable, plateau du comparateur), `Outils` (filtres à compteurs, tri, filtres pris dans l'adresse, comparateur 2-3), `Salon`, `Calcul`, `FicheClient` (galerie, barre collante, suivi du prix). Lib : `lib/gc/v2.ts`, `lib/gc/cartes.ts`. Les 20 modèles en liste ; les 171 modèles Amazon et les pages de marque prennent la même carte, sans note.
