@@ -2,6 +2,13 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 02/12/2026, mercredi 13 h 20 (heure de Paris) — Moteur produits (proposition validée : variables renommées du gabarit C)
+
+- **Recherche faite** (sans changer de code) : `styles/gabarit-c.css` lit 16 variables. 15 sont des `--c-…` définies dans `niches/videoprojecteur/theme.css` ; la 16e est `--w` (réparée le 02/12, posée et lue sous le même nom).
+- Composants `components/gc` et `lib/gc` : une seule variable posée en ligne (`--w`, test du salon). Les couleurs lues par `Pop.tsx` et `Radar.tsx`, y compris par `var(--c-${…})` (blanc, crème-pop, maïs, menthe, nuit, tomate, tomate-c), existent toutes dans le thème.
+- **Résultat** : aucune autre variable cassée par le script de conversion.
+- **Dév, à l'avenir** : une variable posée en ligne par un composant du gabarit C doit garder le même nom dans `gabarit-c.css` (le script change `var(--x)` en `var(--c-x)`).
+
 ## 02/12/2026, mercredi 13 h 05 (heure de Paris) — Moteur produits (mission du propriétaire : tous les vidéoprojecteurs Amazon)
 
 - **Fait** : `scripts/amazon-niche.mjs` cherche une fois par semaine tous les vidéoprojecteurs d'Amazon.fr (28 requêtes, `niches/videoprojecteur/recherche-amazon.json`, accessoires, reconditionnés et projecteurs de lumière écartés), puis relève chaque nuit photo et prix de tous les ASIN (paquets de 10, pauses). Premier relevé lancé à la main à 12 h 34 : **203 ASIN gardés, 217 avec photo sur 217, 45 demandes, 0 refusée, 3 min 25**.
