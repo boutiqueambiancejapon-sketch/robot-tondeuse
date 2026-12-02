@@ -2,6 +2,14 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 02/12/2026, mercredi 1 h 45 (heure de Paris) — Fiches produits QRT (lot 5 : 10 pages)
+
+- **Lot 5, 10 pages indexées (0 noindex)**, des plus chères aux moins chères : Segway Navimow i2 LiDAR (6 versions, LiDAR et LiDAR Pro), Navimow i2 AWD (4), Worx Landroid Vision AI (4 versions, adresse de la L1600 gardée, M800/M600/L1300 y entrent), Husqvarna Automower 315 Mark II, Automower 305, Automower Aspire (R6V et R4), Worx Landroid L (L2000 et L1000), Gardena smart SILENO sense (600 et 400), Mova 600 Kit, Sunseeker S3. Titres de 34 à 52 signes.
+- **Pages jumelles** : aucune au-dessus de 85 %. Les plus proches : 305 contre 315 Mark II (82 %), S3 contre S5 (80 %). La série i2 (2025-2026) n'est pas la série i de `/test-segway-navimow-i-series-avis` (i110N) : 5 % de texte commun.
+- **Corrigé** : quand une seule version d'une gamme a un prix public, l'introduction et la méta le rattachent à elle (« 1 099 € pour l'Automower Aspire R6V, sans prix public pour l'autre ») ; test ajouté.
+- Contrôles : types OK, lint 0 erreur (21 avertissements anciens), 343 tests OK, construction OK, chaque page a un H1 et figure au plan du site. Étiquette `sauvegarde-20261202-fiches-lot5-gammes`. **Moteur produits** : fusionner `content/fiches-lot5-gammes` (contient les lots 3 et 4, toujours pas en ligne), puis IndexNow.
+- **Catalogue** : Navimow i220 LiDAR et i220 LiDAR Pro ont le même ASIN (B0GVYT6G45), i210 LiDAR, LiDAR Pro et AWD aussi (B0GQ98WCTF) : à vérifier. Worx Vision AI L1300 (7 caractéristiques sur 8), Aspire R4 (pas de prix public), Worx Vision AI M800/M600 (pas d'ASIN ni de photo).
+
 ## 02/12/2026, mercredi 1 h 40 (heure de Paris) — Moteur produits (mission : case « pouces » du site vidéoprojecteur)
 
 - **Cause** : le script de conversion de la maquette a renommé `var(--w)` en `var(--c-w)` dans `styles/gabarit-c.css`, mais le test du salon pose toujours `--w`. La case verte restait donc à sa largeur minimale (120 px) et « 136 pouces » en sortait.
