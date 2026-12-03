@@ -1,5 +1,5 @@
 {
- "releve": "2026-12-03T15:08Z",
+ "releve": "2026-12-03T19:08Z",
  "produits": {
   "benq-tk705i": {
    "fnac": {
@@ -15,7 +15,7 @@
   },
   "benq-tk710": {
    "fnac": {
-    "prix": 1436.34,
+    "prix": 1421.33,
     "url": "https://www.awin1.com/pclick.php?p=45438666852&a=1112904&m=12665",
     "nom": "Vidéoprojecteur Gaming et Home Cinéma BenQ TK710 4K UHD Blanc",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/76/90/8d/26054774/1505-1/tsp20261102113151/Videoprojecteur-Gaming-et-Home-Cinema-BenQ-TK710-4K-UHD-Blanc.jpg",
@@ -54,7 +54,7 @@
     "prix": 1149,
     "url": "https://www.awin1.com/pclick.php?p=45438676090&a=1112904&m=12665",
     "nom": "Vidéoprojecteur 3LCD Epson EH-TW7100 4K UHD Blanc",
-    "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/e2/31/c5/12923362/1505-1/tsp20261008120236/Videoprojecteur-3LCD-Epson-EH-TW7100-4K-UHD-Blanc.jpg",
+    "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/e2/31/c5/12923362/1505-1/tsp20261203082455/Videoprojecteur-3LCD-Epson-EH-TW7100-4K-UHD-Blanc.jpg",
     "ean": "8715946670843",
     "date": "2026-12-03",
     "livraison": 0,
@@ -87,19 +87,19 @@
   },
   "nebula-capsule-3-laser": {
    "fnac": {
-    "prix": 1192.44,
+    "prix": 758.06,
     "url": "https://www.awin1.com/pclick.php?p=45438602921&a=1112904&m=12665",
     "nom": "Vidéoprojecteur Anker Capsule 3 Laser Noir",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/c3/80/8d/26050755/1505-1/tsp20260831153710/Videoprojecteur-Anker-Capsule-3-Laser-Noir.jpg",
     "ean": "0194644112257",
     "date": "2026-12-03",
-    "livraison": 3.99,
+    "livraison": 0,
     "stock": true
    }
   },
   "samsung-the-freestyle-2": {
    "fnac": {
-    "prix": 472.02,
+    "prix": 468.99,
     "url": "https://www.awin1.com/pclick.php?p=45438618886&a=1112904&m=12665",
     "nom": "Vidéoprojecteur nomade Samsung The Freestyle 2nd Gen Smart TV SP-LFF3 Full HD Blanc",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/d3/9e/52/22191827/1505-1/tsp20261008194807/Videoprojecteur-nomade-Samsung-The-Freestyle-2nd-Gen-Smart-TV-SP-LFF3-Full-HD-Blanc.jpg",
