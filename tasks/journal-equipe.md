@@ -2,6 +2,13 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 03/12/2026, jeudi 4 h 45 (heure de Paris) — Architecte produits (passage de nuit)
+
+- **Pages nouvelles depuis le 02/12, 4 h 35** : l'avis MDX `/avis-husqvarna-automower-430x-nera` (minuit) et 26 avis de gamme (lots 3 à 5, fusion de 8 h). 43 avis indexables en tout.
+- **Fait** : l'avis 430X est cité par le classement général, le classement haut de gamme, ses 3 duels et 2 guides (gamme Husqvarna, 3 000 m²). Les guides de gamme Ecovacs, Mova, Segway Navimow et Dreame ont une liste « Les fiches de chaque modèle » (11 avis qu'ils ne citaient pas). **Bug corrigé** : `/avis-mammotion-yuka` manquait au bloc « autres robots » du classement général, car le lien `/avis-mammotion-yuka-mini-2` commence pareil (comparaison exacte dans `lib/lien-exact.ts`, test ajouté). 14 fichiers.
+- Contrôles : types OK, lint 0 erreur (21 avertissements anciens), 360 tests, construction OK ; 43 avis sur 43 reliés depuis un classement, 64 duels dans `/comparatifs`, 0 lien sortant non affilié, aucune nouvelle orpheline (les 18 connues sont des 308, plus `/quel-robot-tondeuse-du-jour-mai-2026`). Étiquette `sauvegarde-20261203-architecte-avis`.
+- **Rédaction** : le guide de gamme Husqvarna et le guide 3 000 m² donnent le kit EPOS à « 600 € » et le 430X en « flagship 2026 » ; l'avis du 02/12 dit 1 499 € (husqvarna.com) et « produit abandonné ». Le classement 3 000 m² cite aussi « 58 dB » sans source (la fiche dit 56 dB(A)). **Chef** : toujours la page de mai.
+
 ## 02/12/2026, mercredi 14 h 40 (heure de Paris) — Croissance QRT (promos, dernier contrôle quotidien)
 
 - **Relevé des prix** : 13 lus, 0 échec, aucun prix changé depuis le 01/12 (`content/offres/historique-prix.json`).

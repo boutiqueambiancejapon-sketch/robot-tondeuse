@@ -9,6 +9,7 @@ import type { ProduitCite } from '@/lib/produits-cites'
 import { BASE, gammeDe, robotDe, slugsAvisBase } from '@/lib/server/avis-base'
 import { sourcePrix } from '@/lib/carte-marche-robots'
 import { robotCite } from './PodiumArticle'
+import { citeDans } from '@/lib/lien-exact'
 
 /** Classement qui porte la liste : le classement général du site. */
 export const CLASSEMENT_GLOBAL = 'meilleur-robot-tondeuse-2026'
@@ -18,7 +19,7 @@ const nf = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 })
 export function AutresFiches({ produits, contenu }: { produits: ProduitCite[]; contenu: string }) {
   const cites = new Set(produits.map(robotCite).map((r) => r?.id))
   const lignes = slugsAvisBase()
-    .filter((slug) => !contenu.includes(`/${slug}`))
+    .filter((slug) => !citeDans(contenu, slug))
     .map((slug) => ({ slug, r: robotDe(slug) }))
     .filter((x): x is { slug: string; r: (typeof BASE)[number] } => Boolean(x.r) && !cites.has(x.r?.id))
     .map((x) => ({ ...x, n: noteObjective(x.r) }))
