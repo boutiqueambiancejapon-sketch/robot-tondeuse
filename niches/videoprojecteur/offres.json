@@ -1,15 +1,15 @@
 {
- "releve": "2026-12-03T07:10Z",
+ "releve": "2026-12-03T11:07Z",
  "produits": {
   "benq-tk705i": {
    "fnac": {
-    "prix": 1310.8,
-    "url": "https://www.awin1.com/pclick.php?p=45438504947&a=1112904&m=12665",
+    "prix": 1299,
+    "url": "https://www.awin1.com/pclick.php?p=45436121960&a=1112904&m=12665",
     "nom": "Vidéoprojecteur Lifestyle DLP BenQ TK705i 4K UHD Gris",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/27/dc/b7/28826663/1505-1/tsp20261008152356/Videoprojecteur-Lifestyle-DLP-BenQ-TK705i-4K-UHD-Gris.jpg",
     "ean": "4718755096327",
     "date": "2026-12-03",
-    "livraison": 4.99,
+    "livraison": 0,
     "stock": true
    }
   },
@@ -40,12 +40,12 @@
   "benq-w2720i": {
    "fnac": {
     "prix": 1699,
-    "url": "https://www.awin1.com/pclick.php?p=45438513809&a=1112904&m=12665",
+    "url": "https://www.awin1.com/pclick.php?p=45436121964&a=1112904&m=12665",
     "nom": "Vidéoprojecteur LED BenQ W2720i 4K UHD Noir",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/7a/90/8d/26054778/1505-1/tsp20260611070700/Videoprojecteur-LED-BenQ-W2720i-4K-UHD-Noir.jpg",
     "ean": "4718755094507",
     "date": "2026-12-03",
-    "livraison": 7.99,
+    "livraison": 0,
     "stock": true
    }
   },
