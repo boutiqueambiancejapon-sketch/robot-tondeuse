@@ -99,6 +99,8 @@ describe('textes', () => {
       expect(t.length, t).toBeLessThanOrEqual(60)
       expect(t.startsWith('Avis ')).toBe(true)
       expect(t).not.toMatch(/\(?\b20[2-3]\d\b\)?$|\(20\d\d\)/)
+      // « SILENO pro 500 m² : 500 m² » (lot 6) : la surface ne sort qu'une fois.
+      expect((t.match(/m²/g) ?? []).length, t).toBeLessThanOrEqual(1)
     }
   })
 
