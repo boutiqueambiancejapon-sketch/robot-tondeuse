@@ -23,10 +23,18 @@
       "date": "2026-12-03"
     }
   },
+  "nom:bosch indego m plus 700": {
+    "cdiscount": {
+      "prix": 1786.94,
+      "url": "https://www.awin1.com/pclick.php?p=47034980588&a=1112904&m=6948",
+      "nom": "Tondeuse robot - BOSCH - Indego M+ 700 - Autotractée - 700 m² - 3 lames",
+      "date": "2026-12-03"
+    }
+  },
   "nom:bosch indego s plus 500": {
     "cdiscount": {
       "prix": 635.98,
-      "url": "https://www.awin1.com/pclick.php?p=46409528885&a=1112904&m=6948",
+      "url": "https://www.awin1.com/pclick.php?p=46409474727&a=1112904&m=6948",
       "nom": "Tondeuse robot BOSCH - Indego S+ 500 - Tondeuse Robot - Sur batterie - Éjection Mulching",
       "date": "2026-12-03"
     }
@@ -34,7 +42,7 @@
   "nom:dolphin e35": {
     "cdiscount": {
       "prix": 999,
-      "url": "https://www.awin1.com/pclick.php?p=43113743546&a=1112904&m=6948",
+      "url": "https://www.awin1.com/pclick.php?p=35650326304&a=1112904&m=6948",
       "nom": "Robot de Piscine Maytronics Dolphin E35 - avec Swivel et Chariot Nettoyage fond parois ligne deau compatible tous revêtements",
       "date": "2026-12-03"
     }
@@ -106,7 +114,7 @@
   "nom:gardena sileno minimo 250": {
     "cdiscount": {
       "prix": 357.35,
-      "url": "https://www.awin1.com/pclick.php?p=47020291818&a=1112904&m=6948",
+      "url": "https://www.awin1.com/pclick.php?p=47020549974&a=1112904&m=6948",
       "nom": "GARDENA Tondeuse robot SILENO minimo 250 – Connexion Bluetooth® – Surface tonte max 250m² – Triple lames pivotantes (15201-26)",
       "date": "2026-12-03"
     }
@@ -162,7 +170,7 @@
   "nom:mova lidax ultra 1200": {
     "cdiscount": {
       "prix": 1099,
-      "url": "https://www.awin1.com/pclick.php?p=45056271826&a=1112904&m=6948",
+      "url": "https://www.awin1.com/pclick.php?p=45071528831&a=1112904&m=6948",
       "nom": "Robot tondeuse - MOVA - LiDAX Ultra 1200 - LiDAR 3D 360° - Sans fil périphérique - 1200 m²",
       "date": "2026-12-03"
     }
@@ -264,6 +272,14 @@
       "prix": 499.99,
       "url": "https://www.awin1.com/pclick.php?p=45438828712&a=1112904&m=12665",
       "nom": "Robot tondeuse Sunseeker V1 300 M2 Noir",
+      "date": "2026-12-03"
+    }
+  },
+  "worx-landroid-l2000-wr155e": {
+    "cdiscount": {
+      "prix": 1221.94,
+      "url": "https://www.awin1.com/pclick.php?p=46850053311&a=1112904&m=6948",
+      "nom": "WORX WR155E — Robot tondeuse",
       "date": "2026-12-03"
     }
   },
