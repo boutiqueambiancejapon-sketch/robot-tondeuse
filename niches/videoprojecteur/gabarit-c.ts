@@ -194,7 +194,7 @@ export const gabaritC: SiteC = {
           'Epson, BenQ, Optoma, ViewSonic et Acer viennent du projecteur de bureau et de salle de cours. Epson utilise trois panneaux LCD, les autres une puce DLP. Leurs modèles de salon se posent au fond de la pièce ou se fixent au plafond.',
           'XGIMI, Dangbei, Formovie, Wanbo et Yaber vendent des projecteurs connectés, avec les applications de streaming intégrées, du petit modèle sur batterie à l’ultra courte focale.',
           'Samsung, LG et Hisense viennent de la télévision et reprennent le système de leurs téléviseurs : Tizen chez Samsung, webOS chez LG, VIDAA chez Hisense.',
-          'La marque ne fait pas la note. Chez XGIMI, plus de 6 points séparent le mieux noté du moins bien noté.',
+          'La marque ne fait pas la note. Chez XGIMI, plus de 6 points séparent le mieux noté du moins bien noté, parce que la gamme va du petit portable à 450 lumens au projecteur de salon à 5 700 lumens.',
         ],
       },
     ],
