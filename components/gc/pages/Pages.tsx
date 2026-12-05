@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { produitsA, type ProduitA } from '@/lib/ga/donnees'
 import { carteAutre, carteProduit, donneesComparateur } from '@/lib/gc/cartes'
 import { adresseMarqueC, autresMarqueC, listeRecul, listeUsage, marquesServiesC, produitsMarqueC, valeursSalon } from '@/lib/gc/donnees'
+import { sectionsIndexMarques, sectionsMarque } from '@/lib/gc/marque-texte'
 import { imageA, metres } from '@/lib/gc/salon'
 import type { PageReculC, PageUsageC, SiteC } from '@/lib/gc/types'
 import { BUDGETS, TYPES, slugMarque } from '@/lib/gc/v2'
@@ -101,7 +102,7 @@ export function MarqueC({ c, f, id }: { c: SiteC; f: FichesSite; id: string }) {
       <Grille cartes={autres.map((a) => carteAutre(f, a))} />
     </section>
   ) : null
-  return <ListeSimple ariane={m.nom} titre={m.notes ? `Vidéoprojecteur ${m.nom} : les modèles comparés` : `Vidéoprojecteur ${m.nom} : les modèles sur Amazon`} intro={m.intro} items={produitsMarqueC(f, m.nom)} f={f} apres={grille} />
+  return <ListeSimple ariane={m.nom} titre={m.notes ? `Vidéoprojecteur ${m.nom} : les modèles comparés` : `Vidéoprojecteur ${m.nom} : les modèles sur Amazon`} intro={m.intro} items={produitsMarqueC(f, m.nom)} f={f} apres={grille} sections={sectionsMarque(f, m.nom, produitsMarqueC(f, m.nom), autres, produitsA(f).length)} />
 }
 
 export function MarquesIndexC({ c, f }: { c: SiteC; f: FichesSite }) {
@@ -119,6 +120,7 @@ export function MarquesIndexC({ c, f }: { c: SiteC; f: FichesSite }) {
           )
         })}
       </div>
+      <Sections sections={sectionsIndexMarques(f, marquesServiesC(c, f).map((m) => ({ nom: m.nom, notes: produitsMarqueC(f, m.nom), autres: autresMarqueC(f, m.id) })))} />
     </PageListe>
   )
 }

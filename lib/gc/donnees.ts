@@ -104,3 +104,6 @@ export function slugsRacineC(c: SiteC, f: FichesSite): string[] {
     ...marquesServiesC(c, f).map((m) => adresseMarqueC(c, m.id).slice(1)),
   ]
 }
+
+/** Pages marque sans modèle noté : hors plan du site et en noindex (règle des 500 mots du moteur, 05/12/2026). */
+export const marquesMincesC = (c: SiteC, f: FichesSite) => marquesServiesC(c, f).filter((m) => !m.notes).map((m) => adresseMarqueC(c, m.id).slice(1))
