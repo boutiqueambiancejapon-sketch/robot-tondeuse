@@ -11,7 +11,7 @@ const { _resetFiltre } = await import('@/lib/go-filtre')
 
 function call(robot: string, marchand: string) {
   _resetFiltre()
-  return GET(new Request(`http://localhost/go/${robot}/${marchand}`, { headers: { 'user-agent': 'Mozilla/5.0 (iPhone)', 'accept-language': 'fr-FR' } }), {
+  return GET(new Request(`http://localhost/go/${robot}/${marchand}`, { headers: { 'user-agent': 'Mozilla/5.0 (iPhone)', 'accept-language': 'fr-FR', 'sec-fetch-mode': 'navigate', 'sec-fetch-site': 'same-origin' } }), {
     params: Promise.resolve({ robot, marchand }),
   })
 }
