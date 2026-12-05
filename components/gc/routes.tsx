@@ -7,7 +7,7 @@ import type { Metadata } from 'next'
 import { niche } from '@/niche.config'
 import { siteActif } from '@/niches'
 import { produitA, produitsA } from '@/lib/ga/donnees'
-import { adresseMarqueC, marquesServiesC, reculsServis, slugsRacineC, usagesServis } from '@/lib/gc/donnees'
+import { adresseMarqueC, marquesMincesC, marquesServiesC, reculsServis, slugsRacineC, usagesServis } from '@/lib/gc/donnees'
 import { AccueilC } from './pages/Accueil'
 import { FicheC } from './pages/Fiche'
 import { AutresC } from './pages/Autres'
@@ -41,7 +41,8 @@ export function racineC(slug: string): Page | null {
   if (r) return { meta: meta(r.titre, r.description, chemin), page: <ReculC c={c} f={f} r={r} /> }
   const m = marquesServiesC(c, f).find((x) => adresseMarqueC(c, x.id) === chemin)
   if (m && m.notes) return { meta: meta(`Vidéoprojecteur ${m.nom} : les modèles comparés`, `Les vidéoprojecteurs ${m.nom} notés sur 10 d’après les fiches officielles, taille d’image selon le recul, prix Amazon datés.`, chemin), page: <MarqueC c={c} f={f} id={m.id} /> }
-  if (m) return { meta: meta(`Vidéoprojecteur ${m.nom} : les modèles sur Amazon`, `Les ${m.autres} vidéoprojecteurs ${m.nom} vendus sur Amazon.fr : photo, prix relevé chaque nuit, définition et format. Sans note tant que la fiche officielle n’est pas lue.`, chemin), page: <MarqueC c={c} f={f} id={m.id} /> }
+  // Marque sans modèle noté : page utile au visiteur, mais trop mince pour Google (règle des 500 mots, 05/12/2026).
+  if (m) return { meta: { ...meta(`Vidéoprojecteur ${m.nom} : les modèles sur Amazon`, `Les ${m.autres} vidéoprojecteurs ${m.nom} vendus sur Amazon.fr : photo, prix relevé chaque nuit, définition et format. Sans note tant que la fiche officielle n’est pas lue.`, chemin), robots: { index: false, follow: true } }, page: <MarqueC c={c} f={f} id={m.id} /> }
   return null
 }
 
@@ -75,4 +76,4 @@ export function produitPageC(categorie: string, id: string): Page | null {
 
 /** Plan du site du gabarit C (jamais servi tant que le site n'est pas indexable). */
 export const urlsSitemapC = () =>
-  gabaritC ? ['/', ...slugsRacineGC().map((s) => `/${s}`), ...pairesProduitC().map((p) => `/${p.article}/${p.produit}`)].map((u) => `${SITE_URL}${u === '/' ? '' : u}`) : []
+  gabaritC ? ['/', ...slugsRacineGC().filter((s) => !marquesMincesC(gabaritC!.c, gabaritC!.f).includes(s)).map((s) => `/${s}`), ...pairesProduitC().map((p) => `/${p.article}/${p.produit}`)].map((u) => `${SITE_URL}${u === '/' ? '' : u}`) : []
