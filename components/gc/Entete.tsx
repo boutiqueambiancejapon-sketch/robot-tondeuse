@@ -8,7 +8,7 @@ import type { FichesSite } from '@/niches/types'
 import { produitsA } from '@/lib/ga/donnees'
 import { adresseMarqueC, marquesServiesC, reculsServis, usagesServis } from '@/lib/gc/donnees'
 import type { SiteC } from '@/lib/gc/types'
-import { BUDGETS, TYPES, budget, est4k, heureFr, jourFr, lumiereV2, lumsV2, prixV2, typesV2 } from '@/lib/gc/v2'
+import { BUDGETS, TYPES, budget, est4k, lumiereV2, lumsV2, prixV2, typesV2 } from '@/lib/gc/v2'
 import { Criteres } from './Criteres'
 import { Pop } from './Pop'
 
@@ -77,31 +77,5 @@ export function EnteteC({ c, f }: { c: SiteC; f: FichesSite }) {
         </Criteres>
       </div>
     </header>
-  )
-}
-
-export function PiedC({ c, f }: { c: SiteC; f: FichesSite }) {
-  const h = f.heures ?? {}
-  const rel = Object.entries(h)
-    .filter(([m]) => m !== 'Cdiscount')
-    .map(([m, iso]) => `${m} le ${jourFr(iso)} à ${heureFr(iso)}`)
-  return (
-    <footer className="pied">
-      <div className="wrap">
-        <nav aria-label="Pied de page">
-          {c.pied.liens.map((l) => (
-            <Link key={l.href} href={l.href}>
-              {l.label}
-            </Link>
-          ))}
-        </nav>
-        <p>
-          <strong>Liens partenaires.</strong> {c.pied.texte}
-        </p>
-        <p>
-          {rel.length ? `Derniers relevés de prix : ${rel.join(', ')} ; ils changent souvent. ` : ''}Aucun modèle n’a été essayé par le site : les chiffres viennent des fiches des fabricants.
-        </p>
-      </div>
-    </footer>
   )
 }

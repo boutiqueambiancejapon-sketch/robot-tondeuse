@@ -282,3 +282,13 @@
 @media (min-width:1024px){
 .gc .marques{grid-template-columns:repeat(3,1fr)}
 }
+/* Pied aligné sur le moteur (05/12/2026) : logo, trois colonnes de liens, mentions en bas. */
+.gc .pied .logo{margin-bottom: 18px; color: var(--c-blanc);}
+.gc .pied-cols{display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin-bottom: 20px;}
+.gc .pied-cols nav{display: block; margin: 0;}
+.gc .pied-cols h2{font-weight: 600; font-size: 12px; line-height: 1.2; letter-spacing: .08em; text-transform: uppercase; color: var(--c-sur-nuit); margin-bottom: 8px;}
+.gc .pied-cols ul{display: grid; gap: 8px;}
+.gc .pied-cols a{color: var(--c-blanc); text-decoration: none;}
+.gc .pied-cols a:hover, .gc .pied-legal a:hover{text-decoration: underline;}
+.gc .pied-legal{display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 16px;}
+.gc .pied-legal a{color: var(--c-sur-nuit);}
