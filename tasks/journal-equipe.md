@@ -9,6 +9,13 @@ Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de 
 - Contrôles : types OK, lint 0 erreur (21 avertissements anciens), 360 tests, construction OK ; 43 avis sur 43 reliés depuis un classement, 64 duels dans `/comparatifs`, 0 lien sortant non affilié, aucune nouvelle orpheline (les 18 connues sont des 308, plus `/quel-robot-tondeuse-du-jour-mai-2026`). Étiquette `sauvegarde-20261203-architecte-avis`.
 - **Rédaction** : le guide de gamme Husqvarna et le guide 3 000 m² donnent le kit EPOS à « 600 € » et le 430X en « flagship 2026 » ; l'avis du 02/12 dit 1 499 € (husqvarna.com) et « produit abandonné ». Le classement 3 000 m² cite aussi « 58 dB » sans source (la fiche dit 56 dB(A)). **Chef** : toujours la page de mai.
 
+## 05/12/2026, samedi 22 h 30 (heure de Paris) — Croissance QRT (codes promo des robots de piscine)
+
+- **Fait** : 3 pages neuves `/code-promo/beatbot`, `/code-promo/aiper`, `/code-promo/wybot`, listées à part sur `/code-promo` (« Et pour un robot de piscine ? »). Sites officiels lus le 05/12 : aucun code public. Beatbot : coupon de 5 % aux plus de 55 ans (âge vérifié, robots seulement, non cumulable), achat hors TVA pour les entreprises. Aiper : « jusqu’à 60 € » contre inscription, reprise « jusqu’à 300 € », bons « jusqu’à 80 € », aucun prix affiché. Wybot : site en anglais et en dollars, pas de boutique française trouvée.
+- Code : champ `univers` dans `lib/promos.ts` (tondeuse ou piscine), titre « robots de piscine » et renvoi vers `/robot-piscine/meilleur-robot-piscine` sur ces pages ; le compte « N marques suivies » de la page mère ne compte que les tondeuses.
+- Contrôles : types OK, lint 0 erreur, 360 tests, construction OK ; 0 lien sortant dans les 4 pages construites. Pas de capture à 390 et 1 440 px (gabarit et classes inchangés). Étiquette `sauvegarde-20261205-promos-piscine`.
+- **Suite (Croissance)** : contrôle en ligne au prochain passage ; tour promo hebdomadaire le 09/12 (Navimow terminé le 6/12 ?, Dreame jusqu’au 27/12). Ajouter Dolphin (Maytronics) et Zodiac aux pages piscine. **Contenu** : aucune fiche produit piscine dans `content/produits`, donc pas de liste de prix sur ces pages.
+
 ## 02/12/2026, mercredi 14 h 40 (heure de Paris) — Croissance QRT (promos, dernier contrôle quotidien)
 
 - **Relevé des prix** : 13 lus, 0 échec, aucun prix changé depuis le 01/12 (`content/offres/historique-prix.json`).
