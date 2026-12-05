@@ -7,7 +7,7 @@ import Link from 'next/link'
 import { niche } from '@/niche.config'
 import { DEFAULT_OG_IMAGES } from '@/lib/og/default'
 import { PageTitle } from '@/components/v2/PageTitle'
-import { PROMO_BRANDS, PROMOS_CHECKED_AT, dateFr, getBrandRobots, getPromoBrand } from '@/lib/promos'
+import { PROMO_BRANDS, PROMO_PISCINE, PROMO_TONDEUSES, PROMOS_CHECKED_AT, dateFr, getBrandRobots, getPromoBrand } from '@/lib/promos'
 import { Faq } from '@/components/promos/Faq'
 import { JsonLd } from '@/components/promos/JsonLd'
 import { Alerte } from '@/components/promos/Alerte'
@@ -21,7 +21,7 @@ const DATE = dateFr(PROMOS_CHECKED_AT)
 const TOTAL = PROMO_BRANDS.reduce((n, b) => n + b.codes.length, 0)
 const TITLE = 'Code promo robot tondeuse : coupons vérifiés par marque'
 const DESC = TOTAL === 0
-  ? `Code promo, coupon ou bon de réduction pour un robot tondeuse : aucun code vérifié au ${DATE}. Les ${PROMO_BRANDS.length} marques suivies, les prix chez les marchands et les faux coupons à écarter.`
+  ? `Code promo, coupon ou bon de réduction pour un robot tondeuse : aucun code vérifié au ${DATE}. Les ${PROMO_TONDEUSES.length} marques suivies, les prix chez les marchands et les faux coupons à écarter.`
   : `Code promo, coupon ou bon de réduction pour un robot tondeuse : ${TOTAL} code${TOTAL > 1 ? 's' : ''} contrôlé${TOTAL > 1 ? 's' : ''} au ${DATE}, marque par marque, et les faux coupons à écarter.`
 const FAQ = faqCodePromo()
 
@@ -58,7 +58,7 @@ export default function CodePromoPage() {
         <div className="tldr">
           <p>
             {TOTAL === 0
-              ? `Aucun code promo vérifié pour un robot tondeuse au ${DATE}, sur les ${PROMO_BRANDS.length} marques que nous suivons.`
+              ? `Aucun code promo vérifié pour un robot tondeuse au ${DATE}, sur les ${PROMO_TONDEUSES.length} marques que nous suivons.`
               : `${TOTAL} code${TOTAL > 1 ? 's' : ''} promo vérifié${TOTAL > 1 ? 's' : ''} au ${DATE}. Le détail figure sur la page de chaque marque.`}
           </p>
         </div>
@@ -70,7 +70,17 @@ export default function CodePromoPage() {
               Nous ne publions un code, un coupon ou un bon de réduction que s’il vient de la marque ou d’un marchand, et que nous avons pu le saisir dans un panier pour voir le total baisser. {TOTAL === 0 ? `Au ${DATE}, aucun n’a passé ce contrôle.` : `Au ${DATE}, ${TOTAL} l’${TOTAL > 1 ? 'ont' : 'a'} passé.`} Chaque marque a sa page, avec la date du dernier contrôle.
             </p>
           </div>
-          <MarquesListe lignes={PROMO_BRANDS.map((b) => ({ href: `${PATH}/${b.slug}`, label: b.label, detail: etat(b.slug) }))} />
+          <MarquesListe lignes={PROMO_TONDEUSES.map((b) => ({ href: `${PATH}/${b.slug}`, label: b.label, detail: etat(b.slug) }))} />
+        </section>
+
+        <section className="sec stack-lg" aria-labelledby="piscine">
+          <div className="prose">
+            <h2 id="piscine">Et pour un robot de piscine ?</h2>
+            <p>
+              Même contrôle pour les marques de robots de piscine. Le classement des <Link className="lnk" href="/robot-piscine/meilleur-robot-piscine">meilleurs robots de piscine</Link> donne les prix relevés modèle par modèle.
+            </p>
+          </div>
+          <MarquesListe lignes={PROMO_PISCINE.map((b) => ({ href: `${PATH}/${b.slug}`, label: b.label, detail: etat(b.slug) }))} />
         </section>
 
         <div className="stack-lg promo-blocs">
