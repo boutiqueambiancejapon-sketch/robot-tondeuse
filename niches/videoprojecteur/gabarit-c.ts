@@ -91,6 +91,7 @@ export const gabaritC: SiteC = {
       intro: 'Avec un rapport de projection de 1,2:1, il faut 2,1 m de recul pour 80 pouces. Une courte focale fait la même image à moins de 1,5 m ; une ultra courte focale se pose sur le meuble télé, à quelques centimètres du mur.',
       regles: [{ champ: 'ratio_min', max: 0.8, texte: 'rapport de projection de 0,8:1 ou moins' }],
       sections: [
+        { h2: 'Courte ou ultra courte focale : quelle différence ?', p: ['Une courte focale a un rapport de projection de 0,5 à 0,8:1 environ. Elle se pose sur une table basse, à un peu plus d’un mètre du mur pour 80 pouces. Une ultra courte focale descend sous 0,4:1 et se pose sur le meuble télé, collée au mur.', 'Avec une courte focale, quelqu’un qui passe devant l’écran coupe encore le faisceau. Avec une ultra courte focale, jamais.'] },
         { h2: 'Ultra courte focale : quel mur faut-il ?', p: ['Le faisceau arrive presque à plat sur le mur : la moindre bosse se voit dans l’image. Un mur lisse ou un écran tendu évite les déformations.'] },
         { h2: 'Pour qui l’ultra courte focale est-elle un mauvais choix ?', p: ['Si le meuble télé n’est pas face au canapé ou si le mur est bosselé. Une courte focale comme le BenQ TK710STi (0,69 à 0,83:1) se pose alors sur une table basse, à 1,2 m du mur environ pour 80 pouces.'] },
       ],
@@ -106,7 +107,7 @@ export const gabaritC: SiteC = {
       distances: [0.3, 0.4, 0.5, 0.6],
       decide: [0.3, 0.4, 0.5],
       pose: 'mur',
-      sections: [{ h2: 'D’où se mesure la distance ?', p: ['Les marques comptent le plus souvent depuis l’objectif ou l’arrière du boîtier. Quelques centimètres changent la taille d’image d’une ultra courte focale : vérifiez le schéma d’installation de la notice avant de choisir un meuble.'] }],
+      sections: [{ h2: 'Faut-il un meuble spécial pour une ultra courte focale ?', p: ['Le projecteur se pose sur le meuble télé, objectif tourné vers le mur. Le plateau doit être assez profond pour le boîtier (le Samsung The Premiere LPU7D pèse 9,2 kg) et une prise doit être à portée de câble.', 'Le bas de l’image commence juste au-dessus du projecteur : plus le meuble est haut, plus l’image monte sur le mur. La barre de son se place sur le côté ou au mur, jamais devant l’objectif.'] }, { h2: 'D’où se mesure la distance ?', p: ['Les marques comptent le plus souvent depuis l’objectif ou l’arrière du boîtier. Quelques centimètres changent la taille d’image d’une ultra courte focale : vérifiez le schéma d’installation de la notice avant de choisir un meuble.'] }],
     },
     {
       slug: 'videoprojecteur-2-3-metres',
@@ -152,6 +153,11 @@ export const gabaritC: SiteC = {
       { h2: 'Combien de lumens selon la pièce ?', p: ['La règle du site compte 150 lumens par m² d’image dans une pièce noire, 300 en pénombre et 600 en plein jour. Pour 100 pouces, cela fait 500, 800 et 1 700 lumens.', 'Ne comparez que des lumens mesurés selon une norme (ISO 21118 ou ANSI). Un « 9 000 lumens » sans norme sur un mini-projecteur à 60 € ne veut rien dire.'] },
       { h2: 'Table, plafond ou meuble télé ?', p: ['Sur une table au fond de la pièce, tous les modèles classiques conviennent. Au plafond, il faut une fixation prévue par la marque. Contre le mur, seule une ultra courte focale fait une grande image.'] },
       { h2: 'Quelle latence pour jouer ?', p: ['20 ms ou moins en mode Jeu, à la définition de votre console. BenQ annonce 16,7 ms en 4K 60 Hz sur le TK710, Valerion 15 ms sur le VisionMaster Pro2.'] },
+      { h2: 'Quelle taille d’image pour la distance du canapé ?', p: ['Pour un film, l’image doit remplir 30 à 40 degrés de votre champ de vision. Assis à 3 m, cela donne une image de 1,6 à 2,2 m de large, soit 73 à 99 pouces. À 4 m, on passe à 97 à 131 pouces.', 'Plus petit, on regarde une télé posée loin. Plus grand, on tourne la tête pour suivre les sous-titres.'] },
+      { h2: 'Laser, LED ou lampe : laquelle choisir ?', p: ['Une lampe s’use : sa luminosité baisse avec les heures et il faut la remplacer, avec une pièce de rechange vendue par la marque. Un laser ou des LED durent en général toute la vie du projecteur dans un salon, et s’allument sans temps de chauffe.', 'Le triple laser (rouge, vert et bleu séparés) couvre plus de couleurs qu’un laser simple, qui passe par une roue de phosphore. La source figure sur chaque fiche.'] },
+      { h2: 'Un mur blanc suffit-il ?', p: ['Dans le noir, un mur blanc mat et lisse donne déjà une belle image avec un projecteur posé au fond de la pièce. Une toile ajoute un blanc régulier et des bords nets.', 'Dans un salon clair avec une ultra courte focale, un écran anti-lumière ambiante renvoie la lumière du projecteur vers le canapé et absorbe celle des fenêtres. Le noir redevient noir en plein après-midi.'] },
+      { h2: 'Faut-il ajouter une barre de son ?', p: ['Les haut-parleurs intégrés vont de quelques watts sur un portable à 30 W sur le Samsung The Premiere LPU7D. Pour un film d’action, une barre de son branchée en HDMI ARC ou eARC change la soirée, si le projecteur a cette prise : elle est indiquée sur la fiche du fabricant.'] },
+      { h2: 'Que veut dire « 4K par décalage de pixels » ?', p: ['La plupart des projecteurs 4K grand public ont une puce 1080p dont l’image bouge très vite, quatre fois par image, pour afficher les 8,3 millions de points de la 4K. Vu du canapé sur 100 pouces, l’écart avec une 4K native reste faible. L’écart de prix, lui, se compte en milliers d’euros.'] },
       { h2: 'Quel piège éviter sur Amazon ?', p: ['« 4K supporté » veut dire que le projecteur accepte un signal 4K, puis l’affiche en 1080p ou moins. N’achetez pas un modèle qui ne publie ni sa définition native ni ses lumens normés.'] },
     ],
   },
@@ -162,7 +168,12 @@ export const gabaritC: SiteC = {
     { id: 'hisense', nom: 'Hisense', intro: 'Hisense vend des projecteurs laser sous VIDAA : PX3-Pro en ultra courte focale, C2 Ultra sur pied orientable.' },
     { id: 'samsung', nom: 'Samsung', intro: 'Samsung vend The Premiere (ultra courte focale) et The Freestyle (portable orientable), sous Tizen comme ses téléviseurs.' },
     { id: 'nebula', nom: 'Nebula', intro: 'Nebula (groupe Anker) vend des portables à batterie, dont le Capsule 3 Laser.' },
-    { id: 'valerion', nom: 'Valerion', intro: 'Valerion vend des projecteurs triple laser 4K avec zoom optique, dont le VisionMaster Pro2.' },
+    {
+      id: 'valerion',
+      nom: 'Valerion',
+      intro: 'Valerion vend des projecteurs triple laser 4K avec zoom optique, dont le VisionMaster Pro2.',
+      texte: [{ h2: 'Le Valerion VisionMaster Pro2 est-il fait pour jouer ?', p: ['Valerion annonce 4 ms de latence en 1080p à 240 Hz, 8 ms à 120 Hz et 15 ms en 4K à 60 Hz. Sur une console en 4K, comptez donc 15 ms : moins que les 20 ms du filtre « Jeux » du site.', 'Son zoom optique (rapport de 0,9 à 1,5:1) laisse le choix de la place : 100 pouces entre 2 m et 3,3 m du mur, sur une étagère ou au plafond.'] }],
+    },
   ],
   autres: {
     slug: 'videoprojecteurs-amazon',
@@ -176,6 +187,17 @@ export const gabaritC: SiteC = {
     titre: 'Marques de vidéoprojecteurs comparées',
     description: 'XGIMI, Epson, BenQ, Hisense, Samsung, Nebula, Valerion : les modèles comparés sur leurs fiches officielles.',
     intro: 'Chaque marque publie ses chiffres à sa façon : lumens ISO ou ANSI, latence à 60 ou 240 Hz. Les pages marque rangent leurs modèles par la même note sur 10.',
+    sections: [
+      {
+        h2: 'Quelle marque fait quel genre de vidéoprojecteur ?',
+        p: [
+          'Epson, BenQ, Optoma, ViewSonic et Acer viennent du projecteur de bureau et de salle de cours. Epson utilise trois panneaux LCD, les autres une puce DLP. Leurs modèles de salon se posent au fond de la pièce ou se fixent au plafond.',
+          'XGIMI, Dangbei, Formovie, Wanbo et Yaber vendent des projecteurs connectés, avec les applications de streaming intégrées, du petit modèle sur batterie à l’ultra courte focale.',
+          'Samsung, LG et Hisense viennent de la télévision et reprennent le système de leurs téléviseurs : Tizen chez Samsung, webOS chez LG, VIDAA chez Hisense.',
+          'La marque ne fait pas la note. Chez XGIMI, plus de 6 points séparent le mieux noté du moins bien noté.',
+        ],
+      },
+    ],
   },
   noteMethode: 'Note sur 10 tirée des fiches des fabricants. Aucun projecteur n’a été essayé par le site.',
 }

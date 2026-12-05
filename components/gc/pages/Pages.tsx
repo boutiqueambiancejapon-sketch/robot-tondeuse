@@ -102,7 +102,7 @@ export function MarqueC({ c, f, id }: { c: SiteC; f: FichesSite; id: string }) {
       <Grille cartes={autres.map((a) => carteAutre(f, a))} />
     </section>
   ) : null
-  return <ListeSimple ariane={m.nom} titre={m.notes ? `Vidéoprojecteur ${m.nom} : les modèles comparés` : `Vidéoprojecteur ${m.nom} : les modèles sur Amazon`} intro={m.intro} items={produitsMarqueC(f, m.nom)} f={f} apres={grille} sections={sectionsMarque(f, m.nom, produitsMarqueC(f, m.nom), autres, produitsA(f).length)} />
+  return <ListeSimple ariane={m.nom} titre={m.notes ? `Vidéoprojecteur ${m.nom} : les modèles comparés` : `Vidéoprojecteur ${m.nom} : les modèles sur Amazon`} intro={m.intro} items={produitsMarqueC(f, m.nom)} f={f} apres={grille} sections={[...(m.texte ?? []), ...sectionsMarque(f, m.nom, produitsMarqueC(f, m.nom), autres, produitsA(f).length)]} />
 }
 
 export function MarquesIndexC({ c, f }: { c: SiteC; f: FichesSite }) {
@@ -120,6 +120,7 @@ export function MarquesIndexC({ c, f }: { c: SiteC; f: FichesSite }) {
           )
         })}
       </div>
+      <Sections sections={c.indexMarques.sections ?? []} />
       <Sections sections={sectionsIndexMarques(f, marquesServiesC(c, f).map((m) => ({ nom: m.nom, notes: produitsMarqueC(f, m.nom), autres: autresMarqueC(f, m.id) })))} />
     </PageListe>
   )
