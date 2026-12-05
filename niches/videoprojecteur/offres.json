@@ -1,9 +1,9 @@
 {
- "releve": "2026-12-05T03:06Z",
+ "releve": "2026-12-05T07:07Z",
  "produits": {
   "benq-tk705i": {
    "fnac": {
-    "prix": 1289.26,
+    "prix": 1289.09,
     "url": "https://www.awin1.com/pclick.php?p=45438504947&a=1112904&m=12665",
     "nom": "Vidéoprojecteur Lifestyle DLP BenQ TK705i 4K UHD Gris",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/27/dc/b7/28826663/1505-1/tsp20261008152356/Videoprojecteur-Lifestyle-DLP-BenQ-TK705i-4K-UHD-Gris.jpg",
@@ -15,7 +15,7 @@
   },
   "benq-tk710": {
    "fnac": {
-    "prix": 1421.33,
+    "prix": 1423.16,
     "url": "https://www.awin1.com/pclick.php?p=45438666852&a=1112904&m=12665",
     "nom": "Vidéoprojecteur Gaming et Home Cinéma BenQ TK710 4K UHD Blanc",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/76/90/8d/26054774/1505-1/tsp20261102113151/Videoprojecteur-Gaming-et-Home-Cinema-BenQ-TK710-4K-UHD-Blanc.jpg",
@@ -27,7 +27,7 @@
   },
   "benq-tk710sti": {
    "fnac": {
-    "prix": 1612.86,
+    "prix": 1698.99,
     "url": "https://www.awin1.com/pclick.php?p=45438552750&a=1112904&m=12665",
     "nom": "Vidéoprojecteur Gaming et Home Cinéma BenQ TK710STi 4K UHD Blanc",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/77/90/8d/26054775/1505-1/tsp20261102113151/Videoprojecteur-Gaming-et-Home-Cinema-BenQ-TK710STi-4K-UHD-Blanc.jpg",
@@ -40,12 +40,12 @@
   "benq-w2720i": {
    "fnac": {
     "prix": 1699,
-    "url": "https://www.awin1.com/pclick.php?p=45438513809&a=1112904&m=12665",
+    "url": "https://www.awin1.com/pclick.php?p=45436121964&a=1112904&m=12665",
     "nom": "Vidéoprojecteur LED BenQ W2720i 4K UHD Noir",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/7a/90/8d/26054778/1505-1/tsp20260611070700/Videoprojecteur-LED-BenQ-W2720i-4K-UHD-Noir.jpg",
     "ean": "4718755094507",
     "date": "2026-12-05",
-    "livraison": 7.99,
+    "livraison": 0,
     "stock": true
    }
   },
@@ -99,7 +99,7 @@
   },
   "samsung-the-freestyle-2": {
    "fnac": {
-    "prix": 482.15,
+    "prix": 483.03,
     "url": "https://www.awin1.com/pclick.php?p=45438618886&a=1112904&m=12665",
     "nom": "Vidéoprojecteur nomade Samsung The Freestyle 2nd Gen Smart TV SP-LFF3 Full HD Blanc",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/d3/9e/52/22191827/1505-1/tsp20261008194807/Videoprojecteur-nomade-Samsung-The-Freestyle-2nd-Gen-Smart-TV-SP-LFF3-Full-HD-Blanc.jpg",
@@ -126,7 +126,7 @@
     "prix": 1990,
     "url": "https://www.awin1.com/pclick.php?p=45438717171&a=1112904&m=12665",
     "nom": "Vidéoprojecteur Xgimi Horizon 20 Max Gris et Noir",
-    "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/91/b6/b7/28817041/1505-1/tsp20261117185433/Videoprojecteur-Xgimi-Horizon-20-Max-Gris-et-Noir.jpg",
+    "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/91/b6/b7/28817041/1505-1/tsp20261204174130/Videoprojecteur-Xgimi-Horizon-20-Max-Gris-et-Noir.jpg",
     "ean": "6935670509895",
     "date": "2026-12-05",
     "livraison": 0,
