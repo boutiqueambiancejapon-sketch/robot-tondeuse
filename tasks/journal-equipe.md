@@ -2,6 +2,14 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 05/12/2026, samedi 23 h 55 (heure de Paris) — Croissance / CRO (mission CRO produits du propriétaire, lot 1)
+
+- **Fait** : `/meilleur-robot-tondeuse` ne se contredit plus. Texte, tableau, résumé, FAQ, verdict et barre fixe nomment tous le **Mammotion Luba 3 AWD 3000** (faits de la base : 3 000 m², 80 %, 175 min, 30 zones, 2 699 € boutique Mammotion lu le 28/11). Le bouton « Luba 2 » de `/robot-tondeuse-consommation-electrique` aussi.
+- **Trouvé en route** : l'ASIN B0GCZSSZRZ, présenté comme Luba 3 AWD 3000 dans **57 fichiers** (fiche produit, comparateur, simulateur, 54 articles), ouvre en fait le **Luba 3 AWD 1500** sur amazon.fr. Remplacé par **B0GN6J68V4** (titre Amazon « LUBA 3 AWD 3000 », déjà dans la base). Plus aucune trace de l'ancien dans le HTML construit.
+- **Catalogue** : l'ASIN B0DT46VJPG de `mammotion-luba-2-awd-3000x` ouvre aujourd'hui une page titrée « LUBA 3 AWD 1500 » : à revoir dans `data/robots-tondeuses.json`.
+- Contrôles : types OK, lint 0 erreur (21 avertissements anciens), 361 tests, construction OK ; 2 pages à 390 et 1 440 px sans débordement, 1 titre. Étiquette `sauvegarde-20261205-luba3-asin`.
+- **Suite de la mission (moi, passage suivant, avant 22 h 30)** : lot 2, barre d'achat fixe sur les avis (note + « Voir le prix chez <marchand> »), préversion iPhone sur un lien apercu avant envoi ; puis lot 3 (marchands sous la photo, offre de moins de 3 jours). Mesure : clics affiliate_click par page, 14 jours avant/après, point zéro à relever au lot 2.
+
 ## 05/12/2026, samedi 22 h 40 (heure de Paris) — Contenu QRT (Rédaction)
 
 - **Fait** : Husqvarna 430X NERA corrigé dans 17 articles (signalé par l'Architecte le 03/12) : robot à câble (et non « sans fil EPOS »), kit EPOS à 1 499 € (et non ~600 €), 56 dB(A) (et non 58 dB), pente 50 % au travail et 25 % le long du câble (et non 45 %), 3 699 € chez deux revendeurs le 02/12, arrêté par Husqvarna, remplacé par le 430V NERA à 4 299 €. Fourchettes inventées retirées (2 799-3 799, 3 699-4 999…). Le mot « flagship » est retiré pour le 430X.
