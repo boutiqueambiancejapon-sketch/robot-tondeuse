@@ -63,7 +63,8 @@
 .gc .salon h1{font: 30px/1.1 var(--c-titre); letter-spacing: 0; max-width: 16ch;}
 .gc .salon .chapo{color: var(--c-sur-nuit);}
 .gc .scene{position: relative;}
-.gc .scene svg{width: 100%; height: auto; display: block;}
+.gc .scene img{width: 100%; height: auto; display: block; border-radius: var(--c-r);}
+.gc .scene svg{position: absolute; inset: 0; width: 100%; height: 100%; display: block;}
 .gc .reglage{display: grid; gap: 10px; margin-top: 4px;}
 .gc .reglage label{font-weight: 600; font-size: 15px; display: flex; justify-content: space-between;}
 .gc .reglage output{color: var(--c-mais); font-variant-numeric: tabular-nums;}
