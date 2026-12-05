@@ -1,6 +1,6 @@
 /**
- * Menu et pied de page de secours de Meilleur Vidéoprojecteur (alias @site-actif/menu). Le gabarit C a son propre
- * en-tête (niches/videoprojecteur/gabarit-c.ts) : ces listes ne servent qu'aux anciens composants communs.
+ * Menu de secours et liens du pied de page de Meilleur Vidéoprojecteur (alias @site-actif/menu). Le gabarit C a son propre
+ * en-tête ; son pied (components/gc/Pied.tsx) lit FOOTER_V2, comme le pied commun du moteur.
  */
 import type { LienMenu, MenuGroup, PiedDePage } from '../types'
 
@@ -15,7 +15,13 @@ export const MENU_V2: MenuGroup[] = [
 ]
 
 export const FOOTER_V2: LienMenu[] = [
-  { href: '/meilleur-videoprojecteur', label: 'Classement' },
+  { href: '/meilleur-videoprojecteur', label: 'Le classement' },
+  { href: '/meilleur-videoprojecteur#type=ust', label: 'Ultra courte focale' },
+  { href: '/meilleur-videoprojecteur#type=portable', label: 'Portables' },
+  { href: '/meilleur-videoprojecteur#image=4k', label: '4K' },
+  { href: '/videoprojecteurs-amazon', label: 'Tous les modèles vendus sur Amazon' },
+  { href: '/choisir-videoprojecteur', label: 'Bien choisir' },
+  { href: '/marques-videoprojecteur', label: 'Toutes les marques' },
   { href: '/mentions-legales', label: 'Mentions légales' },
   { href: '/confidentialite', label: 'Confidentialité' },
 ]

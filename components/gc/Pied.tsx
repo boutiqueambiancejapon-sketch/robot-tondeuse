@@ -1,0 +1,73 @@
+/**
+ * Pied de page du gabarit C, aligné sur le moteur (propriétaire, 05/12/2026 : « on a créé un moteur, c'est pas pour
+ * rien »). Liens principaux et légaux : FOOTER_V2 du site (niches/<site>/menu.ts), comme le pied commun. Colonnes
+ * « Par usage », « Par recul » et « Marques » : calculées depuis le catalogue, comme le panneau « Choisir par critère ».
+ */
+import Link from 'next/link'
+import type { FichesSite } from '@/niches/types'
+import { FOOTER_V2 } from '@site-actif/menu'
+import { adresseMarqueC, marquesServiesC, reculsServis, usagesServis } from '@/lib/gc/donnees'
+import type { SiteC } from '@/lib/gc/types'
+import { heureFr, jourFr } from '@/lib/gc/v2'
+import { Pop } from './Pop'
+
+const MAX_MARQUES = 8
+
+function Colonne({ titre, liens }: { titre: string; liens: { href: string; label: string }[] }) {
+  if (!liens.length) return null
+  return (
+    <nav aria-label={titre}>
+      <h2>{titre}</h2>
+      <ul>
+        {liens.map((l) => (
+          <li key={l.href}>
+            <Link href={l.href}>{l.label}</Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  )
+}
+
+export function PiedC({ c, f }: { c: SiteC; f: FichesSite }) {
+  const rel = Object.entries(f.heures ?? {})
+    .filter(([m]) => m !== 'Cdiscount')
+    .map(([m, iso]) => `${m} le ${jourFr(iso)} à ${heureFr(iso)}`)
+  const usages = [...usagesServis(c, f).map((u) => ({ href: `/${u.slug}`, label: u.court })), ...reculsServis(c, f).map((r) => ({ href: `/${r.slug}`, label: `Recul : ${r.court}` }))]
+  const marques = marquesServiesC(c, f)
+    .filter((m) => m.notes)
+    .sort((a, b) => b.notes - a.notes)
+    .slice(0, MAX_MARQUES)
+    .map((m) => ({ href: adresseMarqueC(c, m.id), label: m.nom }))
+  return (
+    <footer className="pied">
+      <div className="wrap">
+        <Link className="logo" href="/">
+          <Pop />
+          <span>
+            {c.logo[0]}
+            <b>{c.logo[1]}</b>
+          </span>
+        </Link>
+        <div className="pied-cols">
+          <Colonne titre="Choisir" liens={FOOTER_V2.filter((l) => !/mentions|confidentialit/.test(l.href))} />
+          <Colonne titre="Par usage et par recul" liens={usages} />
+          <Colonne titre="Marques" liens={marques} />
+        </div>
+        <p>
+          <strong>Liens partenaires.</strong> {c.pied.texte}
+        </p>
+        <p>
+          {rel.length ? `Derniers relevés de prix : ${rel.join(', ')} ; ils changent souvent. ` : ''}Aucun modèle n’a été essayé par le site : les chiffres viennent des fiches des fabricants.
+        </p>
+        <nav className="pied-legal" aria-label="Informations légales">
+          {FOOTER_V2.filter((l) => /mentions|confidentialit/.test(l.href)).map((l) => (
+            <Link key={l.href} href={l.href}>
+              {l.label}
+            </Link>
+          ))}
+        </nav>
+      </div>
+    </footer>
+  )
+}
