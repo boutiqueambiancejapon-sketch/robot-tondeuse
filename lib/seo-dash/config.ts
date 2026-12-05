@@ -96,12 +96,15 @@ export const SITE: SiteConfig = {
   linkHubs: ['/blog', '/comparatifs', '/comparer', '/marques', '/code-promo', '/black-friday-robot-tondeuse', '/deals', '/robot-piscine'],
   auditSkip: /^\/(api|_next|dashboard|admin|go)(\/|$)|\.(png|jpe?g|webp|avif|svg|pdf|xml|txt|ico|json|js|css|webmanifest)$/i,
   sites: [
+    // Connexion unique (05/12/2026) : chaque site s'ouvre par le tableau de bord de Toutou, déjà connecté (lib/server/login/sso.ts).
     { key: 'toutou', label: 'Toutou Gourmet', url: 'https://dashboard.toutou-gourmet.com/tableau-de-bord' },
-    { key: 'aj', label: 'Ambiance Japon', url: 'https://ambiance-japon.com/dashboard' },
-    { key: 'miami', label: 'Miami with Neko', url: 'https://miamiwithneko.com/dashboard' },
-    { key: 'belgium', label: 'Travel to Belgium', url: 'https://travel-to-belgium.com/dashboard' },
-    { key: 'qrt', label: 'Quel Robot Tondeuse', url: 'https://quel-robot-tondeuse.com/dashboard' },
-    { key: '10min', label: '10minlanguages', url: 'https://10minlanguages.com/dashboard' },
+    { key: 'aj', label: 'Ambiance Japon', url: 'https://dashboard.toutou-gourmet.com/tableau-de-bord/connexion/vers?site=aj' },
+    { key: 'miami', label: 'Miami with Neko', url: 'https://dashboard.toutou-gourmet.com/tableau-de-bord/connexion/vers?site=miami' },
+    { key: 'belgium', label: 'Travel to Belgium', url: 'https://dashboard.toutou-gourmet.com/tableau-de-bord/connexion/vers?site=belgium' },
+    { key: 'newyork', label: 'NYC with Neko', url: 'https://dashboard.toutou-gourmet.com/tableau-de-bord/connexion/vers?site=newyork' },
+    { key: 'qrt', label: 'Quel Robot Tondeuse', url: 'https://dashboard.toutou-gourmet.com/tableau-de-bord/connexion/vers?site=qrt' },
+    { key: 'videoprojecteur', label: 'Meilleur Vidéoprojecteur', url: 'https://dashboard.toutou-gourmet.com/tableau-de-bord/connexion/vers?site=videoprojecteur' },
+    { key: '10min', label: '10minlanguages', url: 'https://dashboard.toutou-gourmet.com/tableau-de-bord/connexion/vers?site=10min' },
   ],
 }
 
