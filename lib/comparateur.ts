@@ -170,7 +170,7 @@ export const COMPARATEURS: Record<string, ProduitComparateur> = {
         nom: 'LUBA 3 AWD 3000',
         prix: 2699,
         nouveaute: true,
-        amazonUrl: 'https://www.amazon.fr/dp/B0GCZSSZRZ',
+        amazonUrl: 'https://www.amazon.fr/dp/B0GN6J68V4',
         specs: {
           surface: '3000 m²',
           pente: '80%',
