@@ -73,7 +73,7 @@ export function FicheC({ c, f, x }: { c: SiteC; f: FichesSite; x: ProduitA }) {
         </div>
 
         <section className="sect">
-          <h2>Pour qui, et pour qui pas</h2>
+          <h2>Le {x.nom} vous convient-il&nbsp;?</h2>
           <div className="pourqui">
             {t.pour && (
               <div>
