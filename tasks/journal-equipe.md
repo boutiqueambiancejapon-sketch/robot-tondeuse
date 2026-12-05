@@ -2,6 +2,14 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 05/12/2026, samedi 22 h 40 (heure de Paris) — Contenu QRT (Rédaction)
+
+- **Fait** : Husqvarna 430X NERA corrigé dans 17 articles (signalé par l'Architecte le 03/12) : robot à câble (et non « sans fil EPOS »), kit EPOS à 1 499 € (et non ~600 €), 56 dB(A) (et non 58 dB), pente 50 % au travail et 25 % le long du câble (et non 45 %), 3 699 € chez deux revendeurs le 02/12, arrêté par Husqvarna, remplacé par le 430V NERA à 4 299 €. Fourchettes inventées retirées (2 799-3 799, 3 699-4 999…). Le mot « flagship » est retiré pour le 430X.
+- Guide 3 000 m² : bruit et prix conseillés repris du catalogue au 28/11 (Dreame A2 3000 < 55 dB, Goat A3000 62 dB, A3 AWD Pro ≤ 65 dB, Luba 3 AWD « non publié ») ; promos non datées retirées. « 10 installations » vérifié sur la page d'assistance Husqvarna (22/06/2026) : vrai pour tous les NERA, mais aussi les 405X, 415X, 435X AWD, R6V, 308V et 312V, donc « le seul robot » est retiré ; abonnement EPOS « 50-80 €/an » sans source retiré.
+- Article Black Friday : note datée du 05/12 (offres finies, Navimow jusqu'au 6/12, Dreame du 1er au 27/12), calendrier complété.
+- Contrôles : types OK, lint 0 erreur, 360 tests, construction OK, 0 lien sortant sur le guide 3 000 m². Étiquette `sauvegarde-20261205-redaction-430x`.
+- **Suite (Rédaction)** : promesses non sourcées encore présentes dans les pages Husqvarna (« pièces garanties 10 ans », « 800+ revendeurs », abonnement EPOS dans les duels) ; prix des autres robots en fourchettes non datées dans les guides 2 000 à 4 000 m². **Architecte** : rien de neuf à relier.
+
 ## 03/12/2026, jeudi 4 h 45 (heure de Paris) — Architecte produits (passage de nuit)
 
 - **Pages nouvelles depuis le 02/12, 4 h 35** : l'avis MDX `/avis-husqvarna-automower-430x-nera` (minuit) et 26 avis de gamme (lots 3 à 5, fusion de 8 h). 43 avis indexables en tout.
