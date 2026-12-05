@@ -53,9 +53,10 @@ export type SiteC = {
   usages: PageUsageC[]
   reculs: PageReculC[]
   guide: PageTexteC
-  marques: { id: string; nom: string; intro: string }[]
+  /** texte : sections rédigées en bas de la page marque, avant les sections calculées (règle des 500 mots, 05/12/2026). */
+  marques: { id: string; nom: string; intro: string; texte?: SectionC[] }[]
   prefixeMarque: string
-  indexMarques: { slug: string; titre: string; description: string; intro: string }
+  indexMarques: { slug: string; titre: string; description: string; intro: string; sections?: SectionC[] }
   /** Liste filtrable des modèles vendus sur Amazon hors classement (lib/gc/autres.ts), sans note. */
   autres: { slug: string; titre: string; description: string; intro: string }
   noteMethode: string
