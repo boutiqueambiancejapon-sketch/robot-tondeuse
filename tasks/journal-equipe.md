@@ -2,6 +2,14 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 06/12/2026, dimanche 19 h (heure de Paris) — CRO, marketing et design (mission du propriétaire : alertes et outils e-mail, étape 2, reprise après la coupure de 13 h 45)
+
+- **Reprise** : l'étape 1 (alerte prix, baisses de prix, tableau de bord) était déjà en ligne (`714d068`) ; vérifié ce soir : pages en 200, formulaires bien masqués (envoi pas encore ouvert).
+- **Fait, moteur (aucun code de niche)** : outil « Recevoir ce comparatif par e-mail ». Sous chaque classement et hub des 3 sites, un seul formulaire et un choix : le comparatif une fois (les 10 modèles les mieux notés de la rubrique, prix du jour, enseigne, date, liens fiche et `/go/` suivis `utm_source=comparatif`), ou les vraies baisses de prix. Le comparatif part juste après le clic de confirmation, une seule fois ; l'adresse est alors effacée (comme pour l'alerte prix, désormais). Page de retour `/alerte?etat=comparatif`, politique de confidentialité et carte du tableau de bord à jour.
+- Contrôles : types OK, lint OK, 543 tests (2 nouveaux), 3 constructions OK ; préversion locale vidéoprojecteur alertes allumées : 0 débordement à 390 et 1 440 px, cible inconnue refusée (400). Étiquette `sauvegarde-20261206-comparatif-email`.
+- **Pas fait** : le comparatif en PDF (un e-mail suffit et ne demande aucun outil de plus) ; « résultat du choix par critère par e-mail » (à brancher sur les filtres des gabarits A et C : prochain passage CRO). Dates officielles des soldes d'hiver 2027 pas encore dans `lib/alertes/evenements.ts`.
+- **Claude en session** : inchangé depuis l'étape 1 (jeton et timer de 21 h 40 UTC, puis `ALERTES_ENVOI=1` après accord du propriétaire). **Moteur produits** : rien à intégrer, tout est dans le moteur.
+
 ## 06/12/2026, dimanche 18 h 45 (heure de Paris) — Architecte produits (mission moteur budgets, reprise après la coupure de 11 h 20)
 
 - **Reprise** : le travail du 1er passage (moteur des hubs par budget, matrice d'intentions) était déjà en ligne par la fusion `df2c9a7`. Ce passage ajoute la **règle anti-doublon** du propriétaire dans `lib/budgets.ts` (`departagerJumeaux`) : deux paliers qui listent exactement les mêmes modèles notés ne s'indexent pas tous les deux. Garde : le plus cherché (champ facultatif `volume` du palier, Semrush), sinon le plafond le plus rond (1 000 avant 800), sinon le plus haut. L'autre passe en noindex, sort du menu, du pied et du plan du site, et revient seul quand le catalogue sépare les deux listes.

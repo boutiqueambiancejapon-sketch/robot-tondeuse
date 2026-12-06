@@ -11,7 +11,7 @@ import { siteActif } from '@/niches'
 
 export async function AlertesCard() {
   const c = await chiffres(siteActif.id, 30).catch(() => null)
-  const envoisDe = (outil: string) => (outil === 'alerte-prix' ? (c?.envois.alerte ?? 0) : outil === 'offres-flash' ? (c?.envois['flash-email'] ?? 0) : 0)
+  const envoisDe = (outil: string) => (outil === 'alerte-prix' ? (c?.envois.alerte ?? 0) : outil === 'offres-flash' ? (c?.envois['flash-email'] ?? 0) : (c?.envois[outil] ?? 0))
   return (
     <Card title="Alertes e-mail, 30 jours" note={alertesOuvertes() ? 'formulaires en ligne' : 'formulaires masqués : envoi pas encore ouvert'}>
       {!c || c.inscriptions.length === 0 ? (

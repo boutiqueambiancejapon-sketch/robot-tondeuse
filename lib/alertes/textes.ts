@@ -77,3 +77,28 @@ export function emailOffresFlash(
   const n = p.offres.length
   return { sujet: n === 1 ? `${p.offres[0].nom} : −${Math.round((1 - p.offres[0].prix / p.offres[0].reference) * 100)} %` : `${n} baisses de prix sur ${p.rubrique}`, html, texte }
 }
+
+export function quoiComparatif(rubrique: string): string {
+  return `recevoir une seule fois le comparatif de ${rubrique} (notes, prix du jour et liens), sans abonnement`
+}
+
+/** Comparatif par e-mail : envoyé une fois, juste après la confirmation ; rien d'autre ne suit. */
+export function emailComparatif(
+  e: EmailSite,
+  p: { rubrique: string; modeles: { nom: string; note: number; prix: number; marchand: string; date: string; urlOffre: string; urlFiche: string }[]; urlClassement: string },
+): Email {
+  const note = (n: number) => new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 1 }).format(n)
+  const lignes = p.modeles.map((m, i) => `${i + 1}. ${m.nom} : note ${note(m.note)}/10, ${eur(m.prix)} chez ${m.marchand} le ${jourFr(m.date)}. Offre : ${m.urlOffre} · Fiche : ${m.urlFiche}`)
+  const { html, texte } = corps(
+    e,
+    [
+      `Bonjour,`,
+      `Voici le comparatif demandé : ${p.rubrique}, rangés par note sur 10 (barème public du site), avec le meilleur prix relevé.`,
+      ...lignes,
+      `Les prix changent souvent : vérifiez le montant affiché chez le marchand avant de payer. Le classement complet, mis à jour chaque jour : ${p.urlClassement}`,
+    ],
+    null,
+    [`Cet e-mail ne part qu’une fois : vous n’êtes inscrit à rien. Les liens « Offre » sont des liens partenaires : le site touche une commission si vous achetez, sans changer votre prix.`],
+  )
+  return { sujet: `Votre comparatif : ${p.modeles.length} ${e.produits} notés par ${e.expediteur}`, html, texte }
+}

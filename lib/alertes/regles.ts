@@ -9,14 +9,14 @@
  */
 
 /** Outils qui recueillent une adresse e-mail. Le nom sert de « source » dans le tableau de bord. */
-export const OUTILS = ['alerte-prix', 'offres-flash', 'lettre', 'comparatif-pdf', 'choix-criteres'] as const
+export const OUTILS = ['alerte-prix', 'offres-flash', 'lettre', 'comparatif', 'choix-criteres'] as const
 export type Outil = (typeof OUTILS)[number]
 
 export const LIBELLES_OUTILS: Record<Outil, string> = {
   'alerte-prix': 'Alerte prix',
   'offres-flash': 'Offres flash',
   lettre: 'Lettre du site',
-  'comparatif-pdf': 'Comparatif en PDF',
+  comparatif: 'Comparatif par e-mail',
   'choix-criteres': 'Résultat du choix par e-mail',
 }
 
@@ -88,3 +88,17 @@ export function retenirOffre(b: { baisse: number } | null, evenement: Evenement 
 
 /** Un même modèle n'est pas signalé deux fois en offre flash à moins de 7 jours d'écart. */
 export const DELAI_FLASH_JOURS = 7
+
+/** Nombre de modèles du comparatif envoyé par e-mail. */
+export const TAILLE_COMPARATIF = 10
+
+/**
+ * Modèles du comparatif par e-mail : notés et avec un prix du jour, de la rubrique demandée (« tout » = tout le site),
+ * rangés par note puis par prix. Même ordre que le classement du site : l'e-mail ne dit rien que la page ne dise pas.
+ */
+export function choisirComparatif<T extends { note: number | null; categorie: string; meilleur: { prix: number } | null }>(produits: T[], cible: string, n = TAILLE_COMPARATIF): T[] {
+  return produits
+    .filter((p) => p.note !== null && p.meilleur !== null && (cible === 'tout' || p.categorie === cible))
+    .sort((a, b) => (b.note as number) - (a.note as number) || (a.meilleur as { prix: number }).prix - (b.meilleur as { prix: number }).prix)
+    .slice(0, n)
+}

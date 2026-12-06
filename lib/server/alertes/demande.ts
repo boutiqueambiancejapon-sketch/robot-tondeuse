@@ -3,7 +3,7 @@ import 'server-only'
  * Lecture d'une demande d'alerte (POST /api/alerte) : outil, cible connue du site, seuil possible. Rien d'autre n'est gardé.
  */
 import { estOutil, seuilDe, type ChoixSeuil, type Outil } from '@/lib/alertes/regles'
-import { quoiAlertePrix, quoiOffresFlash } from '@/lib/alertes/textes'
+import { quoiAlertePrix, quoiComparatif, quoiOffresFlash } from '@/lib/alertes/textes'
 import { isValidEmail } from '@/lib/newsletter/brevo'
 import { siteActif } from '@/niches'
 import { produitAlerte, produitsAlerte } from './produits'
@@ -35,6 +35,11 @@ export function lireDemande(d: Record<string, unknown>): DemandeLue | 'invalide'
     const r = rubriques().find((x) => x.id === cible)
     if (!r) return 'cible'
     return { outil: 'offres-flash', cible, choix: null, seuil: null, prixDepart: null, email, lettre, quoi: quoiOffresFlash(r.nom) }
+  }
+  if (d.outil === 'comparatif') {
+    const r = rubriques().find((x) => x.id === cible)
+    if (!r) return 'cible'
+    return { outil: 'comparatif', cible, choix: null, seuil: null, prixDepart: null, email, lettre, quoi: quoiComparatif(r.nom) }
   }
   return 'cible'
 }

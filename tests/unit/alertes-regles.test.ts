@@ -76,3 +76,21 @@ describe('e-mails et réglages par site', () => {
     expect(SCHEMA_ALERTES).toBe(readFileSync('db/alertes.sql', 'utf8'))
   })
 })
+
+describe('comparatif par e-mail', () => {
+  it('garde les modèles notés avec un prix, de la rubrique, par note puis prix', async () => {
+    const { choisirComparatif } = await import('@/lib/alertes/regles')
+    const p = (id: string, note: number | null, prix: number | null, categorie = 'a') => ({ id, note, categorie, meilleur: prix === null ? null : { prix } })
+    const liste = [p('x', 8, 900), p('y', 9, 1200), p('z', 8, 700), p('sans-note', null, 100), p('sans-prix', 9.5, null), p('autre', 9.9, 500, 'b')]
+    expect(choisirComparatif(liste, 'a').map((x) => x.id)).toEqual(['y', 'z', 'x'])
+    expect(choisirComparatif(liste, 'tout', 2).map((x) => x.id)).toEqual(['autre', 'y'])
+  })
+  it('e-mail sans abonnement ni « testé »', async () => {
+    const { emailComparatif } = await import('@/lib/alertes/textes')
+    const m = emailComparatif(SITES.videoprojecteur.email, { rubrique: 'les robots notés', modeles: [{ nom: 'Robot A', note: 8.4, prix: 1299, marchand: 'Amazon', date: '2026-12-06', urlOffre: 'https://x/go/a', urlFiche: 'https://x/a' }], urlClassement: 'https://x/' })
+    expect(m.texte).toContain('8,4/10')
+    expect(m.texte).toContain('06/12/2026')
+    expect(m.texte).toMatch(/ne part qu’une fois/)
+    expect(m.html + m.texte).not.toMatch(/testé|notre test/i)
+  })
+})
