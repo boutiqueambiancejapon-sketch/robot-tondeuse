@@ -4,6 +4,7 @@
  * prix du jour. L'ancre #alerte-prix sert au lien de la barre d'achat.
  */
 import { AlerteForm } from './AlerteForm'
+import { TAILLE_COMPARATIF } from '@/lib/alertes/regles'
 import { alertesOuvertes } from '@/lib/server/alertes/envoi'
 import { produitAlerte } from '@/lib/server/alertes/produits'
 import { siteActif } from '@/niches'
@@ -27,17 +28,20 @@ export function AlertePrix({ id }: { id: string }) {
   )
 }
 
-/** Offres flash d'une rubrique (« tout » par défaut) : sous un classement ou un hub. */
+/**
+ * Sous un classement ou un hub : un seul formulaire, deux choix. Le comparatif par e-mail (une fois, sans abonnement)
+ * ou les vraies baisses de prix d'une rubrique (« tout » par défaut).
+ */
 export function OffresFlash({ cible = 'tout' }: { cible?: string }) {
   if (!alertesOuvertes()) return null
   const e = siteActif.email
   return (
     <section className="alerte" id="offres-flash" aria-labelledby="offres-flash-titre">
-      <h2 id="offres-flash-titre">Recevoir les vraies baisses de prix</h2>
+      <h2 id="offres-flash-titre">Recevoir ce comparatif par e-mail</h2>
       <p>
-        Un e-mail seulement quand un {e.produit} noté ici baisse d’au moins 15&nbsp;% par rapport à son prix des 30 derniers jours, ou pendant les grandes promotions (Black Friday, soldes, French Days, Prime Day). Aucune autre publicité.
+        Les {TAILLE_COMPARATIF} {e.produits} les mieux notés, avec leur prix du jour, dans votre boîte. Ou bien un e-mail seulement quand un {e.produit} noté ici baisse d’au moins 15&nbsp;% sur 30 jours, ou pendant les grandes promotions (Black Friday, soldes, French Days, Prime Day). Aucune autre publicité.
       </p>
-      <AlerteForm outil="offres-flash" cible={cible} site={e.expediteur} lettre={e.lettre} bouton="M’inscrire aux baisses de prix" />
+      <AlerteForm outil="comparatif" outils={['comparatif', 'offres-flash']} cible={cible} site={e.expediteur} lettre={e.lettre} bouton="Recevoir par e-mail" />
     </section>
   )
 }

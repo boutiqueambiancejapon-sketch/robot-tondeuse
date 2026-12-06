@@ -1,7 +1,7 @@
 /**
  * /confidentialite — Politique de confidentialité.
  * Mise à jour le 14/11/2026 (lot 2, G3) : lettre du jardin (Brevo), comptage sans cookie, journaux.
- * Mise à jour le 06/12/2026 : lettre propre au site (niches/<site>/email.ts), alertes prix et baisses de prix.
+ * Mise à jour le 06/12/2026 : lettre propre au site (niches/<site>/email.ts), alertes prix, baisses de prix et comparatif par e-mail.
  * Mise à jour le 21/11/2026 : tableau de bord (base qrt, code visiteur du jour, pays, gestes comptés, durées).
  * Responsable : Mathias Cetani (donné par le propriétaire le 15/11/2026).
  * E-mail : ne poser bonjour@quel-robot-tondeuse.com que lorsque la réception est confirmée.
@@ -92,10 +92,11 @@ export default function ConfidentialitePage() {
           ) : null}
 
           {alertesOuvertes() ? (
-            <Bloc titre="Alertes prix et baisses de prix par e-mail">
+            <Bloc titre="Alertes prix, baisses de prix et comparatif par e-mail">
               <p>
                 Si vous créez une alerte (prix d’un {e.produit}, ou baisses de
-                prix sur les {e.produits} notés), nous enregistrons votre
+                prix sur les {e.produits} notés) ou demandez le comparatif par
+                e-mail, nous enregistrons votre
                 adresse e-mail, l’alerte choisie (le produit et le seuil, ou la
                 rubrique), la date et la page de la demande. Rien d’autre.
               </p>
@@ -108,7 +109,9 @@ export default function ConfidentialitePage() {
                 </li>
                 <li>
                   Usage : vous envoyer l’alerte demandée, et rien d’autre. Une
-                  alerte prix part une seule fois, puis s’arrête. Les baisses de
+                  alerte prix part une seule fois, puis s’arrête. Le comparatif
+                  part une seule fois, juste après votre confirmation, puis
+                  votre adresse est effacée. Les baisses de
                   prix partent seulement quand un modèle noté baisse d’au moins
                   15&nbsp;% ou pendant les grandes promotions. La case de{" "}
                   {e.lettre ?? "la lettre du site"}, quand elle existe, est

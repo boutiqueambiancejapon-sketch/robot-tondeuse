@@ -53,9 +53,9 @@ export async function enregistrer(d: Demande): Promise<string | null> {
   return jeton
 }
 
-export type Abonnement = { id: number; site: string; outil: Outil; cible: string; choix: ChoixSeuil | null; seuil: number | null; email: string | null; jeton: string; lettre: boolean; confirme_le: Date | null; desinscrit_le: Date | null }
+export type Abonnement = { id: number; site: string; outil: Outil; cible: string; choix: ChoixSeuil | null; seuil: number | null; email: string | null; jeton: string; page: string | null; lettre: boolean; confirme_le: Date | null; desinscrit_le: Date | null }
 
-const COLONNES = 'id, site, outil, cible, choix, seuil::float8 AS seuil, email, jeton, lettre, confirme_le, desinscrit_le'
+const COLONNES = 'id, site, outil, cible, choix, seuil::float8 AS seuil, email, jeton, page, lettre, confirme_le, desinscrit_le'
 
 export async function parJeton(jeton: string): Promise<Abonnement | null> {
   const pool = getPool()
@@ -91,12 +91,13 @@ export async function actives(site: string, outil: Outil): Promise<Abonnement[]>
   return r.rows
 }
 
-/** Marque un e-mail parti. Pour l'alerte prix, envoye_le rend l'alerte définitive (« une fois »). */
-export async function noterEnvoi(site: string, type: 'confirmation' | 'alerte' | 'flash' | 'flash-email', a: Pick<Abonnement, 'id' | 'outil' | 'cible'>): Promise<void> {
+/** Marque un e-mail parti. Pour l'alerte prix et le comparatif, envoye_le rend l'envoi définitif (« une fois »). */
+export async function noterEnvoi(site: string, type: 'confirmation' | 'alerte' | 'flash' | 'flash-email' | 'comparatif', a: Pick<Abonnement, 'id' | 'outil' | 'cible'>): Promise<void> {
   const pool = getPool()
   if (!pool) return
   await pool.query(`INSERT INTO alertes.envois (site, type, outil, cible, abonnement) VALUES ($1,$2,$3,$4,$5)`, [site, type, a.outil, a.cible, a.id || null])
-  if (type === 'alerte') await pool.query(`UPDATE alertes.abonnements SET envoye_le=now() WHERE id=$1`, [a.id])
+  // Alerte prix et comparatif ne partent qu'une fois : l'adresse est effacée dès l'envoi (plus rien à lui écrire).
+  if (type === 'alerte' || type === 'comparatif') await pool.query(`UPDATE alertes.abonnements SET envoye_le=now(), email=NULL WHERE id=$1`, [a.id])
 }
 
 /** Dernier signalement flash d'un produit sur un site (jours), pour ne pas le répéter avant 7 jours. */

@@ -20,6 +20,9 @@ export function alertesOuvertes(): boolean {
 /** Adresse publique du site, pour les liens des e-mails. */
 export const urlSite = () => process.env.NEXT_PUBLIC_SITE_URL ?? `https://${siteActif.site.domain}`
 
+/** Lien d'un e-mail vers le site (fiche, classement ou /go/), marqué pour compter les clics par outil. */
+export const suivi = (chemin: string, source: string) => `${urlSite()}${chemin}${chemin.includes('?') ? '&' : '?'}utm_source=${source}&utm_medium=email`
+
 /** Envoie un e-mail ; true si Brevo l'accepte. `stop` : lien de désinscription en un clic (en-tête List-Unsubscribe). */
 export async function envoyer(a: string, m: Email, tag: string, stop: string | null): Promise<boolean> {
   const key = process.env.BREVO_API_KEY

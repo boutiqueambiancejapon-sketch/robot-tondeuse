@@ -9,6 +9,8 @@ export const metadata: Metadata = { title: { absolute: `Votre alerte | ${niche.s
 
 const ETATS: Record<string, { titre: string; texte: string }> = {
   confirmee: { titre: 'Alerte activée', texte: 'C’est confirmé. Vous recevrez un e-mail seulement quand la condition demandée sera remplie. Chaque e-mail porte un lien pour arrêter l’alerte.' },
+  comparatif: { titre: 'Comparatif envoyé', texte: 'C’est parti : le comparatif arrive dans votre boîte d’ici quelques minutes. Vous n’êtes inscrit à rien et votre adresse a déjà été effacée de notre liste d’alertes.' },
+  erreur: { titre: 'Envoi en échec', texte: 'Votre demande est confirmée, mais l’e-mail n’est pas parti. Réessayez depuis le classement dans quelques minutes.' },
   deja: { titre: 'Alerte déjà active', texte: 'Cette alerte était déjà confirmée : rien à faire de plus.' },
   arretee: { titre: 'Alerte arrêtée', texte: 'C’est fait : vous ne recevrez plus rien pour cette alerte, et votre adresse a été effacée de notre liste d’alertes.' },
   invalide: { titre: 'Lien périmé', texte: 'Ce lien ne correspond à aucune alerte en cours. Une demande non confirmée est effacée au bout de 7 jours : vous pouvez en refaire une depuis la fiche du produit.' },

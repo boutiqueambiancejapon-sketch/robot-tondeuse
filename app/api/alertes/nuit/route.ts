@@ -13,7 +13,7 @@ import { baisseFlash, DELAI_FLASH_JOURS, doitAlerter, evenementDuJour, retenirOf
 import { emailAlertePrix, emailOffresFlash } from '@/lib/alertes/textes'
 import { actives, basePrete, dernierFlash, historique, menage, noterEnvoi, noterPrix } from '@/lib/server/alertes/base'
 import { rubriques } from '@/lib/server/alertes/demande'
-import { alertesOuvertes, envoyer, urlSite } from '@/lib/server/alertes/envoi'
+import { alertesOuvertes, envoyer, suivi, urlSite } from '@/lib/server/alertes/envoi'
 import { produitAlerte, produitsAlerte } from '@/lib/server/alertes/produits'
 import { siteActif } from '@/niches'
 
@@ -26,8 +26,6 @@ function autorise(request: Request): boolean {
   if (attendu.length < 24 || recu.length !== attendu.length) return false
   return timingSafeEqual(Buffer.from(recu), Buffer.from(attendu))
 }
-
-const suivi = (chemin: string, source: string) => `${urlSite()}${chemin}${chemin.includes('?') ? '&' : '?'}utm_source=${source}&utm_medium=email`
 
 export async function POST(request: Request) {
   if (!autorise(request)) return new NextResponse('Refusé', { status: 403 })
