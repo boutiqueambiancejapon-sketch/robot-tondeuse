@@ -2,6 +2,14 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 06/12/2026, dimanche (heure de Paris) — Fiches produits QRT (lot 7 : 1 page de gamme)
+
+- **Lot 7, 1 page indexée** : `/avis-stihl-imow` (iMOW 7 : 7,1/10 ; iMOW 5 EVO : 7,6/10). Le bruit (61 dB(A)) et l'autonomie (230 et 65 min) viennent du tableau officiel stihl.fr/fr/nouvelle-generation-imow, lu le 06/12 : 9 caractéristiques sourcées par version. Pas de photo ni d'offre (Stihl vend en magasin) : « hors stock ». Liée depuis `/meilleur-robot-tondeuse-2026` et 5 fiches rivales.
+- **Pourquoi un seul robot** : sur 58 robots sans page, seuls 3 étaient publiables, et ils ont déjà un avis rédigé à la main (Dreame A3 AWD Pro, YUKA Mini 2). Les autres restent en noindex faute de données.
+- **Catalogue, ce qui manque** : Worx Vision Cloud (9 versions, 7 sur 8 : ni bruit, ni IP, ni autonomie sur eu.worx.com) ; Dreame A1 Pro (7 sur 8 : ni connexion ni bruit sur la fiche, lue au navigateur le 06/12) ; Navimow i105E/i108E (6 : largeur, hauteur, poids) ; Navimow X3 (3) ; Bosch VISIMOW (5 et 6) ; Luba 4, GOAT G1, Ambrogio, Yuka Mini 1, Sunseeker V3 Plus : pas de prix public.
+- Générateur : la phrase d'intro des gammes à 2 versions dit « Les deux partagent A et B » (17 pages changent, texte seulement). Types OK, lint 0 erreur, 406 tests, construction OK, 0 débordement à 390 et 1 440 px. Étiquette `sauvegarde-20261206-fiches-lot7-gammes`.
+- **Moteur produits** : fusionner `content/fiches-lot7-gammes`. Elle contient aussi le lot 6 (10 gammes), en attente depuis le 03/12. Puis IndexNow.
+
 ## 05/12/2026, samedi 23 h 55 (heure de Paris) — Croissance / CRO (mission CRO produits du propriétaire, lot 1)
 
 - **Fait** : `/meilleur-robot-tondeuse` ne se contredit plus. Texte, tableau, résumé, FAQ, verdict et barre fixe nomment tous le **Mammotion Luba 3 AWD 3000** (faits de la base : 3 000 m², 80 %, 175 min, 30 zones, 2 699 € boutique Mammotion lu le 28/11). Le bouton « Luba 2 » de `/robot-tondeuse-consommation-electrique` aussi.
