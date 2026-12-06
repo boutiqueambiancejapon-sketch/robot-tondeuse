@@ -228,6 +228,16 @@ export const PROMO_BRANDS: PromoBrand[] = [
     href: 'https://www.wybotpool.com/',
     source: 'le site officiel de Wybot, lu le 5 décembre 2026',
   }, 'wybot', { checkedAt: '2026-12-05', univers: 'piscine' }),
+  marque('dolphin', 'Dolphin', {
+    texte: 'Le 6 décembre 2026, la boutique en ligne de Maytronics, qui fabrique les robots Dolphin, n’affiche aucun code. Elle vend le S400 à 999 €, l’Explorer E70 à 1 399 €, le Liberty 100 et le Pool Up à 479 €, avec la livraison offerte pour un robot. Elle affiche à côté un prix plus élevé, sans date de fin : nous n’avons pas pu vérifier ce prix d’avant. Les deux offres de bon d’achat chez les revendeurs (jusqu’à 130 € sur les gammes S, M et Zenit, jusqu’à 100 € sur les gammes EON et Liberty) ont pris fin le 31 mai et le 31 août 2026.',
+    href: 'https://www.maytronics.com/fr-fr/shop.html',
+    source: 'la boutique en ligne de Maytronics et ses deux pages « Offre bon d’achat », lues le 6 décembre 2026',
+  }, 'dolphin', { checkedAt: '2026-12-06', univers: 'piscine' }),
+  marque('zodiac', 'Zodiac', {
+    texte: 'Le 6 décembre 2026, le site français de Zodiac ne vend pas en ligne et n’affiche aucun prix : il renvoie vers ses revendeurs. Sa page « Promos » ne liste aucune offre ce jour-là, et nous n’y avons lu aucun code.',
+    href: 'https://www.zodiac-poolcare.fr/promotions',
+    source: 'le site français de Zodiac (pages « Promos » et « Robots de piscine sans fil »), lu le 6 décembre 2026',
+  }, 'zodiac', { checkedAt: '2026-12-06', univers: 'piscine' }),
 ]
 
 /** Marques de robots tondeuses (page mère, compte des marques suivies). */
