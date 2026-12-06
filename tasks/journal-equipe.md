@@ -2,6 +2,13 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 06/12/2026, dimanche 4 h 40 (heure de Paris) — Architecte produits (passage de nuit)
+
+- **Page nouvelle depuis le 03/12, 4 h 45** : 1 seule sur QRT, le guide `/quel-tracteur-tondeuse-pour-2000m2` (publié à minuit). Personne ne le citait à la main.
+- **Fait** : il est au menu (onglet Autoportées, « Pour 2 000 m² ») et cité par 6 pages : classement tracteurs, guide « bien choisir son tracteur », « robot ou tracteur », guides tracteur 3 000 et 5 000 m², guide robot 2 000 m². 77 pages construites mènent à lui.
+- Contrôles : types OK, lint 0 erreur (21 avertissements anciens), 422 tests, construction OK ; 43 avis sur 43 reliés depuis un classement, 64 duels dans `/comparatifs`, 0 lien sortant non affilié, aucune nouvelle orpheline (les 18 connues sont des 308, plus la page de mai). Étiquette `sauvegarde-20261206-archi-tracteur-2000`.
+- **Rédaction** : le guide tracteur 2 000 m² n'a pas d'image de couverture (`featureImage` vide, comme 75 autres articles) ; le guide robot 2 000 m² donne encore le 430X NERA à 3 699 € en « premium SAV France » et « 48,5 dB(A) relevés par Labo Maison » sans lien vers la source : à relire avec la correction 430X du 05/12. **Chef** : toujours la page de mai.
+
 ## 06/12/2026, dimanche 2 h (heure de Paris) — Architecte produits (mission du propriétaire : SEO de Meilleur Vidéoprojecteur)
 
 - **Fait, lot 1** : 5 vraies pages hub par le modèle `Hub.tsx`, à la place des filtres `#…` : `/videoprojecteur-4k` (16 modèles, remplace `/videoprojecteur-films`, redirigée en 308), `/videoprojecteur-ultra-courte-focale` (remplace `/videoprojecteur-moins-de-1-metre`, 308, tableau des distances gardé), `/videoprojecteur-portable` (3 notés + 68 sur Amazon), `/videoprojecteur-laser` (15), `/videoprojecteur-pas-cher` (3 notés sous 800 € + 124 sur Amazon). « Petit salon » retitré « moins de 1,5 m de recul » pour ne plus viser « ultra courte focale ». Moteur : règles calculées `@prix`, `@type`, `@lumiere`, champ `ancre` (menu, critères et curseur de l'accueil mènent à la page quand elle existe), grille Amazon sous la liste (`AmazonHub.tsx`), redirections par site dans `next.config.ts`. Titre « match » ramené à 54 caractères.
