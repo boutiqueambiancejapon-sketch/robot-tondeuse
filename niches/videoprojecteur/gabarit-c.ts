@@ -279,14 +279,14 @@ export const gabaritC: SiteC = {
     ],
   },
   guides: {
-    titre: 'Guides du vidéoprojecteur, rangés par thème',
-    description: 'Installer, comprendre, comparer, usages : les guides de Meilleur Vidéoprojecteur rangés par thème, avec les chiffres des fiches officielles.',
-    intro: 'Chaque guide part des fiches publiées par les fabricants : lumens mesurés selon une norme, rapport de projection, latence. Ils sont rangés par thème, du vocabulaire des fiches aux réglages une fois chez vous.',
+    titre: 'Conseils pour choisir et installer son vidéoprojecteur',
+    description: 'Quel vidéoprojecteur choisir, à quelle distance le poser, mur ou toile, lumens ANSI ou ISO : nos guides et comparatifs, chiffres des fabricants à l’appui.',
+    intro: 'Quelle taille d’image à 3 m, comment fixer le projecteur au plafond, que valent les lumens annoncés sur Amazon : on répond avec les chiffres publiés par les fabricants.',
     themes: [
       {
         slug: 'choisir',
         nom: 'Choisir',
-        titre: 'Choisir un vidéoprojecteur pour un besoin précis',
+        titre: 'Quel vidéoprojecteur choisir ?',
         description: 'Des sélections courtes pour un besoin que les classements du site ne couvrent pas, avec un lien vers le classement qui va avec.',
         intro: [
           'Ces guides répondent à un besoin précis qu’aucun classement du site ne couvre encore. Pour un vidéoprojecteur 4K, portable, laser ou à moins de 800 €, la bonne page reste le classement de cette famille : il est trié par note et mis à jour au prix du jour.',
@@ -296,7 +296,7 @@ export const gabaritC: SiteC = {
       {
         slug: 'installer',
         nom: 'Installer',
-        titre: 'Installer un vidéoprojecteur : recul, plafond, écran, réglages',
+        titre: 'Installer son vidéoprojecteur',
         description: 'Distance au mur, fixation au plafond, mur ou toile, réglages et son : les guides pour installer un vidéoprojecteur chez vous, avec les mesures.',
         intro: [
           'Un vidéoprojecteur bien choisi déçoit s’il est mal placé. Le recul fixe la taille de l’image, la surface fixe le contraste, et une fixation au plafond se prépare avant de percer.',
@@ -306,7 +306,7 @@ export const gabaritC: SiteC = {
       {
         slug: 'comprendre',
         nom: 'Comprendre',
-        titre: 'Vocabulaire du vidéoprojecteur : lumens, focale, 4K, laser',
+        titre: 'Lire la fiche technique d’un vidéoprojecteur',
         description: 'Lumens ANSI et ISO, rapport de projection, DLP et LCD, laser et LED, décalage de pixels, HDR, keystone : les mots des fiches expliqués avec des chiffres.',
         intro: [
           'Les fiches de vidéoprojecteurs mélangent les unités et les noms de marque. Un « 4K » peut être une image affichée ou un signal accepté, et deux chiffres de lumens ne se comparent que s’ils suivent la même norme.',
@@ -316,7 +316,7 @@ export const gabaritC: SiteC = {
       {
         slug: 'comparer',
         nom: 'Comparer',
-        titre: 'Comparatifs de vidéoprojecteurs, modèle contre modèle',
+        titre: 'Comparatifs vidéoprojecteur',
         description: 'Duels entre deux vidéoprojecteurs notés et comparaisons de technologies : tableau côte à côte, notes, prix du jour et verdict selon la pièce.',
         intro: [
           'Les duels opposent deux modèles du classement, ceux que les acheteurs mettent face à face avant de payer. Le tableau reprend les fiches officielles ligne à ligne, la note vient du même barème que le classement, et le verdict change selon la lumière de la pièce, le recul et l’usage.',
@@ -327,7 +327,7 @@ export const gabaritC: SiteC = {
       {
         slug: 'usages',
         nom: 'Usages',
-        titre: 'Vidéoprojecteur pour jouer, le foot, la chambre ou le jardin',
+        titre: 'Un vidéoprojecteur pour jouer, le foot ou le jardin',
         description: 'Jeux vidéo, match en journée, chambre, soirée dehors : ce que demande chaque usage en lumens, en latence et en taille d’image.',
         intro: [
           'Un match à 15 h, une partie en ligne et un film dans le jardin ne demandent pas le même projecteur. Le premier veut des lumens, la deuxième une latence courte, le troisième une batterie.',
