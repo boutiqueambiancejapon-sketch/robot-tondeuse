@@ -370,6 +370,21 @@
           ]
         }
       ]
+    },
+    {
+      "n": 7,
+      "publie_le": "2026-12-06",
+      "ids": [],
+      "gammes": [
+        {
+          "id": "stihl-imow",
+          "nom": "Stihl iMOW",
+          "ids": [
+            "stihl-imow-7",
+            "stihl-imow-5-evo"
+          ]
+        }
+      ]
     }
   ]
 }

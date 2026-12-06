@@ -6752,13 +6752,13 @@
       "bluetooth",
       "4g"
     ],
-    "bruit_db": null,
+    "bruit_db": 61,
     "largeur_coupe_cm": 28,
     "hauteur_coupe_mm": [
       20,
       60
     ],
-    "autonomie_min": null,
+    "autonomie_min": 65,
     "zones_max": null,
     "ip": null,
     "poids_kg": 14.8,
@@ -6771,7 +6771,12 @@
       {
         "url": "https://www.stihl.fr/fr/p/robots-de-tonte-imow-5-evo-164692",
         "lu_le": "2026-11-28",
-        "note": "fiche officielle Stihl FR : « pelouses jusqu'à 1 500 m² et pentes jusqu'à 45 % », fil périmétrique, « WIFI, Bluetooth® et 4G » (4G intégrée), caractéristiques techniques : poids 14,8 kg, largeur 28 cm, hauteur 20-60 mm (réglage électrique) ; bruit, IP, autonomie et zones non publiés"
+        "note": "fiche officielle Stihl FR : « pelouses jusqu'à 1 500 m² et pentes jusqu'à 45 % », fil périmétrique, « WIFI, Bluetooth® et 4G » (4G intégrée), caractéristiques techniques : poids 14,8 kg, largeur 28 cm, hauteur 20-60 mm (réglage électrique) ; IP et zones non publiés (bruit et autonomie : tableau de comparaison)"
+      },
+      {
+        "url": "https://www.stihl.fr/fr/nouvelle-generation-imow",
+        "lu_le": "2026-12-06",
+        "note": "tableau officiel « Comparaison des modèles » Stihl FR : niveau de puissance sonore 61 dB(A) (pression 48 dB(A)), temps de tonte par charge 65 min à 100 % de batterie"
       }
     ]
   },
@@ -6788,13 +6793,13 @@
       "wifi",
       "bluetooth"
     ],
-    "bruit_db": null,
+    "bruit_db": 61,
     "largeur_coupe_cm": 28,
     "hauteur_coupe_mm": [
       20,
       60
     ],
-    "autonomie_min": null,
+    "autonomie_min": 230,
     "zones_max": null,
     "ip": null,
     "poids_kg": 15,
@@ -6807,7 +6812,12 @@
       {
         "url": "https://www.stihl.fr/fr/p/robots-de-tonte-imow-7-164512",
         "lu_le": "2026-11-28",
-        "note": "fiche officielle Stihl FR : « pelouses jusqu'à 5.000 m² et pentes jusqu'à 40 % », fil périmétrique, Wi-Fi et Bluetooth (4G réservée aux modèles EVO), caractéristiques techniques : poids 15 kg, largeur 28 cm, hauteur 20-60 mm ; bruit, IP, autonomie et zones non publiés"
+        "note": "fiche officielle Stihl FR : « pelouses jusqu'à 5.000 m² et pentes jusqu'à 40 % », fil périmétrique, Wi-Fi et Bluetooth (4G réservée aux modèles EVO), caractéristiques techniques : poids 15 kg, largeur 28 cm, hauteur 20-60 mm ; IP et zones non publiés (bruit et autonomie : tableau de comparaison)"
+      },
+      {
+        "url": "https://www.stihl.fr/fr/nouvelle-generation-imow",
+        "lu_le": "2026-12-06",
+        "note": "tableau officiel « Comparaison des modèles » Stihl FR : niveau de puissance sonore 61 dB(A) (pression 48 dB(A)), temps de tonte par charge 230 min à 100 % de batterie"
       }
     ]
   },
