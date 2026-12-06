@@ -84,6 +84,8 @@ const nextConfig: NextConfig = {
     { source: '/quel-robot-tondeuse-pour-mon-jardin', destination: '/quiz', permanent: true },
     // Page de 309 mots, en doublon du guide complet (règle « page ou section », propriétaire 29/11/2026).
     { source: '/robot-tondeuse-terrain-complexe', destination: '/robot-tondeuse-terrain-complexe-pentes-obstacles', permanent: true },
+    // Doublon « 2 000 m² » de mai (même intention) fusionné dans le guide mis à jour le 06/12/2026.
+    { source: '/robot-tondeuse-2000m2', destination: '/quel-robot-tondeuse-pour-2000m2-guide-achat', permanent: true },
     // Adresses « /test-… » : le site n'essaie pas les robots, elles passent en « /avis-… » (une par passage).
     { source: '/test-mammotion-yuka-mini-2-avis', destination: '/avis-mammotion-yuka-mini-2', permanent: true },
     { source: '/test-husqvarna-automower-450x-nera-avis', destination: '/avis-husqvarna-automower-450x-nera', permanent: true },

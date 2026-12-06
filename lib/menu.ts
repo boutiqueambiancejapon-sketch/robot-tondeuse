@@ -73,7 +73,7 @@ export const MAIN_MENU: MenuEntry[] = [
           { href: '/robot-tondeuse-petit-jardin', label: 'Petit jardin (< 500 m²)' },
           { href: '/quel-robot-tondeuse-jardin-500-1000-m2-moyen', label: '500 m²' },
           { href: '/robot-tondeuse-1000m2', label: '1 000 m²' },
-          { href: '/robot-tondeuse-2000m2', label: '2 000 m²' },
+          { href: '/quel-robot-tondeuse-pour-2000m2-guide-achat', label: '2 000 m²' },
           { href: '/quel-robot-tondeuse-pour-3000m2-grand-domaine-2026', label: 'Grande surface (> 3 000 m²)' },
         ],
       },
