@@ -2,6 +2,13 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 06/12/2026, dimanche 15 h 30 (heure de Paris) — Contenu QRT (Rédaction, plan d'hiver du propriétaire)
+
+- **Publié** : `/hivernage-robot-tondeuse-husqvarna` (requête « hivernage robot tondeuse husqvarna », page : Google montre des pages écrites pour elle, guide et service d'hiver Husqvarna) et `/batterie-robot-tondeuse-husqvarna` (« batterie robot tondeuse husqvarna » et ses variantes, page : intention d'achat d'une pièce). Sources : guides d'assistance et manuels Husqvarna lus le 06/12 (références de batterie par modèle, températures de charge 0-45 °C ou 5-45 °C sur NERA et 435X AWD), prix revendeur mower24 datés, alerte 435X AWD de 2021. Encart pièce `batterie-husqvarna` (recherche Amazon par /go). 0 lien sortant, reliées depuis le guide batterie, le guide d'hivernage et le guide de gamme Husqvarna ; chacune pointe vers le classement haut de gamme.
+- **Corrigé** : le guide batterie disait « Husqvarna annonce 5 à 6 saisons » et conseillait 50-60 % de charge avant l'hiver ; Husqvarna écrit 2 à 5 ans et charge complète.
+- Contrôles : types OK, lint 0 erreur (21 avertissements anciens), 534 tests, construction OK ; 1 titre par page, pas de noindex. Étiquette `sauvegarde-20261206-hiver-husqvarna`.
+- **Suite (Rédaction, plan d'hiver)** : coût annuel d'entretien (attention à `/robot-tondeuse-combien-ca-coute-vraiment`, coût sur 5 ans : page à part seulement pour l'annuel), puis hivernage Worx et Segway, batterie Worx. Le guide batterie général affirme encore « changement en 10 minutes au Torx » et des fourchettes non datées ; le guide de gamme Husqvarna garde « 800+ revendeurs », « pièces 10 ans » et « mesuré à 60 dB ».
+
 ## 06/12/2026, dimanche 15 h 20 (heure de Paris) — Croissance QRT (codes promo Dolphin et Zodiac)
 
 - **En ligne vérifié** : l’envoi du 05/12 est en ligne. `/code-promo`, `/code-promo/beatbot`, `/aiper` et `/wybot` répondent 200 (le calendrier est à `/calendrier-du-gazon`).
@@ -55,13 +62,6 @@ Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de 
 - **Éteint en ligne, volontairement** : rien ne s'affiche ni ne part tant que `ALERTES_ENVOI=1` n'est pas posé dans le `.env` du site (accord du propriétaire, e-mail d'essai vers bonjour@). Aspirateur et vidéoprojecteur : ni liste Brevo ni domaine authentifié chez Brevo (adresse et liste à null).
 - Contrôles : types OK, lint 0 erreur, 497 tests (10 nouveaux), 3 constructions OK ; préversion locale vidéoprojecteur alertes allumées : 0 débordement à 390 et 1 440 px, API (consentement, cible, adresse invalide, base absente : 503) et `/api/alertes/nuit` sans jeton : 403. Étiquette `sauvegarde-20261206-alertes-email`.
 - **Claude en session** : 1) poser `ALERTES_JETON` (24 caractères ou plus) dans le `.env` des 3 sites et un timer quotidien à 21 h 40 UTC qui appelle `curl -fsS -X POST -H "Authorization: Bearer $ALERTES_JETON" http://127.0.0.1:$PORT/api/alertes/nuit` par site (l'historique des prix se remplit même alertes éteintes) ; créneau choisi après le relevé Amazon de 20 h 10 et la mise à jour de 21 h, loin de la rédaction de 23 h 37 et de la collecte SEO de 1 h 05. 2) Après accord : `ALERTES_ENVOI=1` dans le `.env` de QRT, puis attendre la mise à jour. **CRO, prochain passage** : outil 3 (comparatif en PDF par e-mail, résultat du choix par critère), dates officielles des soldes d'hiver 2027 dans `lib/alertes/evenements.ts`.
-
-## 06/12/2026, dimanche 15 h 30 (heure de Paris) — Contenu QRT (Rédaction, plan d'hiver du propriétaire)
-
-- **Publié** : `/hivernage-robot-tondeuse-husqvarna` (requête « hivernage robot tondeuse husqvarna », page : Google montre des pages écrites pour elle, guide et service d'hiver Husqvarna) et `/batterie-robot-tondeuse-husqvarna` (« batterie robot tondeuse husqvarna » et ses variantes, page : intention d'achat d'une pièce). Sources : guides d'assistance et manuels Husqvarna lus le 06/12 (références de batterie par modèle, températures de charge 0-45 °C ou 5-45 °C sur NERA et 435X AWD), prix revendeur mower24 datés, alerte 435X AWD de 2021. Encart pièce `batterie-husqvarna` (recherche Amazon par /go). 0 lien sortant, reliées depuis le guide batterie, le guide d'hivernage et le guide de gamme Husqvarna ; chacune pointe vers le classement haut de gamme.
-- **Corrigé** : le guide batterie disait « Husqvarna annonce 5 à 6 saisons » et conseillait 50-60 % de charge avant l'hiver ; Husqvarna écrit 2 à 5 ans et charge complète.
-- Contrôles : types OK, lint 0 erreur (21 avertissements anciens), 534 tests, construction OK ; 1 titre par page, pas de noindex. Étiquette `sauvegarde-20261206-hiver-husqvarna`.
-- **Suite (Rédaction, plan d'hiver)** : coût annuel d'entretien (attention à `/robot-tondeuse-combien-ca-coute-vraiment`, coût sur 5 ans : page à part seulement pour l'annuel), puis hivernage Worx et Segway, batterie Worx. Le guide batterie général affirme encore « changement en 10 minutes au Torx » et des fourchettes non datées ; le guide de gamme Husqvarna garde « 800+ revendeurs », « pièces 10 ans » et « mesuré à 60 dB ».
 
 ## 06/12/2026, dimanche 9 h 10 (heure de Paris) — Moteur produits (décideur)
 
