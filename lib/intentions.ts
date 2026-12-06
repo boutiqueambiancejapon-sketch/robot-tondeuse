@@ -10,6 +10,7 @@ import { budgetsA } from '@/lib/ga/budgets'
 import { produitsA } from '@/lib/ga/donnees'
 import { adresseMarqueC, budgetIndexable, budgetsServis, hubsBudgetC, marquesServiesC, reculsServis, slugsRacineC, usagesServis } from '@/lib/gc/donnees'
 import { adresseDuel, duelsServis as duelsC } from '@/lib/gc/duels'
+import { pagePrixC } from '@/lib/gc/prix'
 import type { SiteNiche } from '@/niches/types'
 
 type Page = { adresse: string; servie: boolean }
@@ -27,6 +28,8 @@ export type EntitesNiche = {
   usages: (Page & { libelle: string; famille: 'persona' | 'caracteristique' })[]
   caracteristiques: string[]
   duels: (Page & { a: string; b: string })[]
+  /** Page « prix d'un … » (lib/prix.ts), si le gabarit la sert. */
+  prix?: Page & { indexable: boolean; requetes: string[] }
 }
 
 export function entitesNiche(s: SiteNiche): EntitesNiche | null {
@@ -49,6 +52,7 @@ export function entitesNiche(s: SiteNiche): EntitesNiche | null {
       usages: usages.map((u) => ({ libelle: (u.sujet ?? u.court).toLowerCase(), famille: (u.sujet ?? '').startsWith('pour') ? 'persona' : 'caracteristique', adresse: `/${u.slug}`, servie: racine.has(u.slug) })),
       caracteristiques,
       duels: duelsC(c, f).map((d) => ({ a: d.a.nom, b: d.b.nom, adresse: adresseDuel(d.d), servie: true })),
+      ...((px) => (px ? { prix: { adresse: `/${px.slug}`, servie: px.modeles.length > 0, indexable: px.indexable, requetes: px.requetes } } : {}))(pagePrixC(c, f)),
     }
   }
   if (s.gabaritA) {

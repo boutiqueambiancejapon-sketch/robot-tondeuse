@@ -4,6 +4,7 @@
  * (catalogue, barème, relevé Amazon) ; le site fournit ses textes et ses règles (niches/<site>/gabarit-c.ts).
  */
 import type { BudgetsNiche } from '@/lib/budgets'
+import type { MesurePrix, PrixNiche } from '@/lib/prix'
 import type { LienMenu } from '@/niches/types'
 
 /**
@@ -90,6 +91,12 @@ export type SiteC = {
   noteMethode: string
   /** Page /guides (index par thème des articles de niches/<site>/articles) ; textes par défaut sinon (components/gc/routes.tsx). */
   guides?: { titre: string; description: string; intro: string; themes?: ThemeGuidesC[] }
+  /**
+   * Page « Prix d'un <produit> » (lib/prix.ts, propriétaire 06/12/2026) : types comparés (hubs d'usage existants, repris
+   * avec leur règle) et mesures d'une tranche de prix à l'autre (médiane d'un champ, ou part des modèles qui tiennent
+   * une règle). Texte calculé ; `sections` et `faq` rédigées s'ajoutent.
+   */
+  prix?: PrixNiche & { types: { usage: string; nom: string }[]; mesures: (Omit<MesurePrix, 'champ'> & { champ?: string; regle?: RegleC })[] }
   /** Duels X vs Y servis à /comparatif/<a>-vs-<b> (lib/gc/duels.ts) : paires réellement cherchées, modèles notés seulement. */
   duels?: DuelC[]
 }

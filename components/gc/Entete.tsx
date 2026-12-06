@@ -6,6 +6,7 @@
 import Link from 'next/link'
 import type { FichesSite } from '@/niches/types'
 import { produitsA } from '@/lib/ga/donnees'
+import { pagePrixC } from '@/lib/gc/prix'
 import { adresseFiltreC, adresseMarqueC, budgetsIndexables, marquesServiesC, notesUsage, reculsServis, usagesServis } from '@/lib/gc/donnees'
 import type { SiteC } from '@/lib/gc/types'
 import { BUDGETS, TYPES, budget, est4k, lumiereV2, lumsV2, prixV2, typesV2 } from '@/lib/gc/v2'
@@ -19,6 +20,7 @@ export function groupesCriteres(c: SiteC, f: FichesSite, avecGuides = true): Gro
   const xs = produitsA(f)
   // Filtre remplacé par une vraie page (hub « type=ust » → /videoprojecteur-ultra-courte-focale) : le lien y mène.
   const a = (ancre: string) => adresseFiltreC(c, f, ancre)
+  const prix = pagePrixC(c, f)
   const n = (t: (p: (typeof xs)[number]) => boolean) => xs.filter(t).length
   const g: GroupeCritere[] = [
     { titre: 'Où le poser', liens: TYPES.map(([k, l]) => ({ href: a(`type=${k}`), label: l, n: n((x) => typesV2(x.p).includes(k)) })) },
@@ -26,9 +28,13 @@ export function groupesCriteres(c: SiteC, f: FichesSite, avecGuides = true): Gro
     // filtre par tranche reste dans la grille de chaque hub. Sans hub budget (autres sites), les tranches du filtre.
     {
       titre: 'Budget',
-      liens: budgetsIndexables(c, f).length
-        ? budgetsIndexables(c, f).map((u) => ({ href: `/${u.slug}`, label: u.court, n: notesUsage(f, u).length }))
-        : BUDGETS.map(([k, l]) => ({ href: a(`budget=${k}`), label: l, n: n((x) => budget(prixV2(f, x.p)) === k) })),
+      liens: [
+        ...(budgetsIndexables(c, f).length
+          ? budgetsIndexables(c, f).map((u) => ({ href: `/${u.slug}`, label: u.court, n: notesUsage(f, u).length }))
+          : BUDGETS.map(([k, l]) => ({ href: a(`budget=${k}`), label: l, n: n((x) => budget(prixV2(f, x.p)) === k) }))),
+        // Page « prix d'un … » (lib/prix.ts), seulement quand elle s'indexe.
+        ...(prix?.indexable ? [{ href: `/${prix.slug}`, label: 'Les prix, type par type', n: prix.modeles.length }] : []),
+      ],
     },
     {
       titre: 'Image et lumière',

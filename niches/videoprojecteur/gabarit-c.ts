@@ -171,6 +171,34 @@ export const gabaritC: SiteC = {
       ],
     },
   ],
+  // Page « Prix d'un vidéoprojecteur » (lib/prix.ts, propriétaire 06/12/2026) : fourchettes, prix médians et tranches
+  // calculés depuis le catalogue et le relevé du jour. Une seule intention : « prix », pas « pas cher » (hubs budget).
+  prix: {
+    requetes: ['prix d’un vidéoprojecteur', 'prix du vidéoprojecteur', 'prix vidéoprojecteurs', 'vidéoprojecteur prix', 'prix vidéoprojecteur', 'combien coûte un vidéoprojecteur'],
+    types: [
+      { usage: 'videoprojecteur-portable', nom: 'portable' },
+      { usage: 'videoprojecteur-4k', nom: '4K' },
+      { usage: 'videoprojecteur-laser', nom: 'laser' },
+      { usage: 'videoprojecteur-ultra-courte-focale', nom: 'ultra courte focale' },
+    ],
+    mesures: [
+      { champ: 'lumens', titre: 'la luminosité médiane (ISO ou ANSI)', mode: 'mediane', unite: 'lumens' },
+      { regle: { champ: 'definition_px', min: 3840, texte: '4K' }, titre: 'la part de modèles en 4K', mode: 'part' },
+      { regle: { champ: '@lumiere', egal: 'laser', texte: 'laser' }, titre: 'la part de modèles laser', mode: 'part' },
+    ],
+    sections: [
+      { h2: 'Que faut-il prévoir en plus du projecteur ?', p: [
+        'Un écran ou une toile si le mur n’est ni lisse ni blanc mat : un crépi ou une peinture satinée brouille l’image bien avant la définition du projecteur.',
+        'Un support de plafond pour un modèle de salon fixé en hauteur. La fiche de chaque modèle indique si la marque prévoit la fixation au plafond.',
+        'Un câble HDMI certifié 18 Gbit/s ou plus pour une console ou un lecteur en 4K à 60 images par seconde.',
+        'Une lampe de rechange, un jour, pour un modèle à lampe comme l’Epson EH-TW7100 : sa luminosité baisse avec les heures. Une source laser ou LED ne se remplace pas.',
+      ] },
+      { h2: 'Pourquoi un 4K laser coûte-t-il plus cher qu’un 1080p à LED ?', p: [
+        'Le prix suit d’abord la lumière. En décembre 2026, tous les modèles du site qui annoncent plus de 3 000 lumens ISO ou ANSI ont une source laser, seule ou avec des LED.',
+        'Le tableau des tranches donne, pour chaque tranche de prix, la luminosité médiane et la part de modèles 4K et laser, recalculées à chaque relevé.',
+      ] },
+    ],
+  },
   // Hubs par budget générés par le moteur (lib/budgets.ts, propriétaire 06/12/2026) : tous les paliers naturels de la
   // niche, plus ceux déclarés ici pour garder une adresse ou ajouter du texte rédigé (complément du texte calculé).
   // Chiffres rédigés : catalogue.json, relevés Amazon du 05/12 et Fnac du 06/12/2026 ; à relire au prochain trimestre.

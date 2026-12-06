@@ -715,14 +715,14 @@
    "adresse": "/prix-videoprojecteur",
    "type": "hub",
    "famille": "prix",
-   "statut": "a-produire"
+   "statut": "servie"
   },
   {
    "requete": "combien coûte un vidéoprojecteur",
    "adresse": "/prix-videoprojecteur",
    "type": "hub",
    "famille": "prix",
-   "statut": "a-produire"
+   "statut": "servie"
   },
   {
    "requete": "promo vidéoprojecteur",
@@ -1990,6 +1990,34 @@
    "type": "article",
    "famille": "probleme",
    "statut": "a-produire"
+  },
+  {
+   "requete": "prix d’un vidéoprojecteur",
+   "adresse": "/prix-videoprojecteur",
+   "type": "hub",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix du vidéoprojecteur",
+   "adresse": "/prix-videoprojecteur",
+   "type": "hub",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix vidéoprojecteurs",
+   "adresse": "/prix-videoprojecteur",
+   "type": "hub",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "vidéoprojecteur prix",
+   "adresse": "/prix-videoprojecteur",
+   "type": "hub",
+   "famille": "prix",
+   "statut": "servie"
   }
  ]
 }

@@ -18,6 +18,8 @@ import { GuideArticleC, GuidesIndexC, ThemeC } from './pages/Guide'
 import { COMPARATIF, adresseDuel, duelsServis, slugDuel, texteDuel } from '@/lib/gc/duels'
 import { themeDe, themesServis, type LienTheme } from '@/lib/gc/themes'
 import { DuelC } from './pages/Duel'
+import { PrixC } from './pages/Prix'
+import { pagePrixC } from '@/lib/gc/prix'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? `https://${niche.domain}`
 export const gabaritC = siteActif.gabaritC && siteActif.fiches ? { c: siteActif.gabaritC, f: siteActif.fiches } : null
@@ -52,7 +54,10 @@ const liensDuels = (): LienTheme[] => duelsC().map((t) => ({ href: adresseDuel(t
 export const themesC = () => (gabaritC ? themesServis(gabaritC.c, guidesC(), liensDuels(), photoC) : [])
 const jourDuel = () => (gabaritC ? Object.values(gabaritC.f.heures ?? {}).filter(Boolean).sort().pop()?.slice(0, 10) ?? new Date().toISOString().slice(0, 10) : '')
 
-export const slugsRacineGC = () => (gabaritC ? [...slugsRacineC(gabaritC.c, gabaritC.f), ...(guidesC().length ? [GUIDES] : [])] : [])
+/** Page « prix d'un <produit> » (lib/prix.ts) : servie dès qu'un modèle noté a un prix ; noindex sous 5. */
+const prixC = () => (gabaritC ? pagePrixC(gabaritC.c, gabaritC.f) : null)
+const prixServi = () => (prixC()?.modeles.length ? prixC() : null)
+export const slugsRacineGC = () => (gabaritC ? [...slugsRacineC(gabaritC.c, gabaritC.f), ...(prixServi() ? [prixServi()!.slug] : []), ...(guidesC().length ? [GUIDES] : [])] : [])
 
 function indexGuidesC(): Page | null {
   const guides = guidesC()
@@ -106,6 +111,11 @@ export function racineC(slug: string): Page | null {
   const { c, f } = gabaritC
   const chemin = `/${slug}`
   if (slug === GUIDES) return indexGuidesC()
+  const px = prixServi()
+  if (px && slug === px.slug) {
+    const m = meta(px.titre, px.description, chemin)
+    return { meta: px.indexable ? m : { ...m, robots: { index: false, follow: true } }, page: <PrixC c={c} f={f} p={px} /> }
+  }
   if (slug === c.classement.slug) return { meta: meta(c.classement.titre, c.classement.description, chemin), page: <ClassementC c={c} f={f} /> }
   if (slug === c.guide.slug) return { meta: meta(c.guide.titre, c.guide.description, chemin), page: <GuideC c={c} /> }
   if (slug === c.indexMarques.slug) return { meta: meta(c.indexMarques.titre, c.indexMarques.description, chemin), page: <MarquesIndexC c={c} f={f} /> }
@@ -171,5 +181,5 @@ const mincesC = () => [...themesC().filter((t) => !t.indexable).map((t) => `/${G
 /** Plan du site du gabarit C (jamais servi tant que le site n'est pas indexable). */
 export const urlsSitemapC = () => {
   const minces = new Set(mincesC())
-  return gabaritC ? ['/', ...slugsRacineGC().filter((s) => !marquesMincesC(gabaritC!.c, gabaritC!.f).includes(s) && !budgetsMincesC(gabaritC!.c, gabaritC!.f).includes(s) && (s !== GUIDES || guidesC().length >= MIN_GUIDES_INDEX)).map((s) => `/${s}`), ...pairesProduitC().map((p) => `/${p.article}/${p.produit}`).filter((u) => !minces.has(u))].map((u) => `${SITE_URL}${u === '/' ? '' : u}`) : []
+  return gabaritC ? ['/', ...slugsRacineGC().filter((s) => !marquesMincesC(gabaritC!.c, gabaritC!.f).includes(s) && !budgetsMincesC(gabaritC!.c, gabaritC!.f).includes(s) && (s !== prixServi()?.slug || prixServi()!.indexable) && (s !== GUIDES || guidesC().length >= MIN_GUIDES_INDEX)).map((s) => `/${s}`), ...pairesProduitC().map((p) => `/${p.article}/${p.produit}`).filter((u) => !minces.has(u))].map((u) => `${SITE_URL}${u === '/' ? '' : u}`) : []
 }

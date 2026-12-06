@@ -40,7 +40,8 @@ export function matrice(e, mc = {}) {
   const pasCher = e.paliers.find((p) => p.indexable)
   if (pasCher) add('budget', 'hub', pasCher, `${un} pas cher`, `meilleur ${un} pas cher`)
   // Prix et promo : pages communes du moteur, à produire
-  add('prix', 'hub', aFaire(`/prix-${slug}`), `prix ${un}`, `combien coûte un ${un}`)
+  if (e.prix) add('prix', 'hub', e.prix, ...new Set([...e.prix.requetes, `prix ${un}`, `combien coûte un ${un}`]))
+  else add('prix', 'hub', aFaire(`/prix-${slug}`), `prix ${un}`, `combien coûte un ${un}`)
   add('promo', 'hub', aFaire(`/promo-${slug}`), `promo ${un}`, `${un} black friday`, `${un} soldes`)
   // Marques et modèles
   for (const m of e.marques) {

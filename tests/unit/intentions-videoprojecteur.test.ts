@@ -2,6 +2,7 @@
  * Zéro cannibalisation (propriétaire, 06/12/2026) : niches/videoprojecteur/intentions.json attribue chaque requête cible
  * à UNE seule adresse, et chaque adresse existe. Plus les règles du blog à thèmes et des duels.
  */
+import { pagePrixC } from '@/lib/gc/prix'
 import { describe, expect, it } from 'vitest'
 import fs from 'fs'
 import path from 'path'
@@ -47,6 +48,7 @@ describe('carte des intentions de Meilleur Vidéoprojecteur', () => {
       ...guides.map((g) => `/guides/${g.slug}`),
       ...duelsServis(c, f).map((s) => adresseDuel(s.d)),
       ...c.marques.map((m) => adresseMarqueC(c, m.id)),
+      ...(pagePrixC(c, f)?.modeles.length ? [`/${pagePrixC(c, f)!.slug}`] : []),
     ])
     // Un duel peut sortir du site la nuit où un de ses modèles perd sa note (prix plus relevé) : il doit alors viser deux modèles du catalogue.
     const ids = new Set(f.catalogue.map((p) => p.id))
