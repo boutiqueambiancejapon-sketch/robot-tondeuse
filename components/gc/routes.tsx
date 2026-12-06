@@ -46,9 +46,10 @@ export const guidesC = () => (gabaritC ? guidesDe(dossierGuides(siteActif.id)) :
 /** Duels servis (paires du site, deux modèles notés) et leur texte calculé. */
 let duelsMemo: ReturnType<typeof texteDuel>[] | null = null
 export const duelsC = () => (duelsMemo ??= gabaritC ? duelsServis(gabaritC.c, gabaritC.f).map((s) => texteDuel(gabaritC!.f, s)) : [])
-const liensDuels = (): LienTheme[] => duelsC().map((t) => ({ href: adresseDuel(t.d), titre: t.h1, description: t.description }))
+const photoC = (id: string) => (gabaritC ? produitA(gabaritC.f, id)?.p.image ?? null : null)
+const liensDuels = (): LienTheme[] => duelsC().map((t) => ({ href: adresseDuel(t.d), titre: t.h1, description: t.description, date: jourDuel(), images: [t.a.p.image, t.b.p.image].filter((i): i is string => Boolean(i)) }))
 /** Thèmes du blog qui ont au moins un article (ou un duel pour « Comparer »). */
-export const themesC = () => (gabaritC ? themesServis(gabaritC.c, guidesC(), liensDuels()) : [])
+export const themesC = () => (gabaritC ? themesServis(gabaritC.c, guidesC(), liensDuels(), photoC) : [])
 const jourDuel = () => (gabaritC ? Object.values(gabaritC.f.heures ?? {}).filter(Boolean).sort().pop()?.slice(0, 10) ?? new Date().toISOString().slice(0, 10) : '')
 
 export const slugsRacineGC = () => (gabaritC ? [...slugsRacineC(gabaritC.c, gabaritC.f), ...(guidesC().length ? [GUIDES] : [])] : [])
@@ -67,7 +68,7 @@ function themePageC(slug: string): Page | null {
   const s = themesC().find((x) => x.t.slug === slug)
   if (!s) return null
   const m = meta(s.t.titre, s.t.description, `/${GUIDES}/${slug}`)
-  return { meta: s.indexable ? m : { ...m, robots: { index: false, follow: true } }, page: <ThemeC s={s} siteUrl={SITE_URL} /> }
+  return { meta: s.indexable ? m : { ...m, robots: { index: false, follow: true } }, page: <ThemeC s={s} siteUrl={SITE_URL} tous={themesC()} /> }
 }
 
 /** /comparatif/<a>-vs-<b> : duel calculé ; noindex sous 500 mots. */

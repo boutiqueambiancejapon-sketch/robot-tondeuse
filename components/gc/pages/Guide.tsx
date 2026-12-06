@@ -12,7 +12,8 @@ import { corpsGuide } from '../guide-mdx'
 import { BarreAchatGuide, CarteAchatGuide } from './GuideAchat'
 import type { ThemeServi } from '@/lib/gc/themes'
 import type { ThemeGuidesC } from '@/lib/gc/types'
-import { EnBrefGuide, FaqGuide, ListeGuides, ListeLiens, SommaireCote, SommaireHaut } from './GuideParties'
+import { EnBrefGuide, FaqGuide, ListeGuides, SommaireCote, SommaireHaut } from './GuideParties'
+import { Bento, CarteMag, Derniers, RangeeTheme, recents, Rubriques } from '../Magazine'
 
 type Props = { f: FichesSite; g: Guide; content: string; tous: Guide[]; siteUrl: string; siteName: string; theme: ThemeGuidesC | null }
 
@@ -70,12 +71,13 @@ export async function GuideArticleC({ f, g, content, tous, siteUrl, siteName, th
   )
 }
 
-/** /guides : un bloc par thème (titre lié à /guides/<theme>, première phrase de l'intro, liste), puis les guides sans thème. */
+/** /guides : magazine (06/12/2026) : rubriques, à la une en bento, une rangée par rubrique, derniers articles. */
 export function GuidesIndexC({ guides, themes, titre, intro }: { guides: Guide[]; themes: ThemeServi[]; titre: string; intro: string }) {
   const sansTheme = guides.filter((g) => !themes.some((t) => t.t.slug === g.theme))
+  const tous = themes.flatMap((x) => x.items)
   return (
     <main id="main-content">
-      <div className="wrap liste">
+      <div className="wrap liste mag">
         <nav className="ariane" aria-label="Fil d’Ariane">
           <Link href="/">Accueil</Link> / Guides
         </nav>
@@ -83,15 +85,12 @@ export function GuidesIndexC({ guides, themes, titre, intro }: { guides: Guide[]
           <h1>{titre}</h1>
           <p className="chapo">{intro}</p>
         </header>
-        {themes.map(({ t, items }) => (
-          <section key={t.slug} className="g-theme">
-            <h2>
-              <Link href={`/${GUIDES}/${t.slug}`}>{t.nom}</Link>
-            </h2>
-            <p>{t.intro[0]}</p>
-            <ListeLiens items={items} />
-          </section>
+        <Rubriques themes={themes} />
+        <Bento items={recents(tous.filter((x) => !x.duel)).concat(recents(tous.filter((x) => x.duel)))} />
+        {themes.map((x) => (
+          <RangeeTheme key={x.t.slug} s={x} />
         ))}
+        <Derniers items={tous} />
         {sansTheme.length > 0 && <ListeGuides guides={sansTheme} />}
       </div>
     </main>
@@ -99,7 +98,7 @@ export function GuidesIndexC({ guides, themes, titre, intro }: { guides: Guide[]
 }
 
 /** /guides/<theme> : intro du thème et liste de ses articles (et des duels pour « Comparer »). */
-export function ThemeC({ s, siteUrl }: { s: ThemeServi; siteUrl: string }) {
+export function ThemeC({ s, siteUrl, tous = [] }: { s: ThemeServi; siteUrl: string; tous?: ThemeServi[] }) {
   const url = `${siteUrl}/${GUIDES}/${s.t.slug}`
   const jsonLd = [
     { '@context': 'https://schema.org', '@type': 'CollectionPage', name: s.t.titre, description: s.t.description, url, inLanguage: 'fr-FR', mainEntity: { '@type': 'ItemList', itemListElement: s.items.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.titre, url: `${siteUrl}${x.href}` })) } },
@@ -116,13 +115,21 @@ export function ThemeC({ s, siteUrl }: { s: ThemeServi; siteUrl: string }) {
           <h1>{s.t.titre}</h1>
           <p className="chapo">{s.t.intro[0]}</p>
         </header>
-        {/* Suite de l'intro hors du header : comptée par la règle des 500 mots comme le texte du corps. */}
+        {tous.length ? <Rubriques themes={tous} actif={s.t.slug} /> : null}
+        <Bento items={recents(s.items)} />
+        {s.items.length > 5 ? (
+          <div className="mag-grille">
+            {recents(s.items).slice(5).map((it) => (
+              <CarteMag key={it.href} it={it} taille="moyenne" />
+            ))}
+          </div>
+        ) : null}
+        {/* Suite de l'intro sous les cartes : comptée par la règle des 500 mots comme le texte du corps. */}
         <div className="prose">
           {s.t.intro.slice(1).map((p) => (
             <p key={p.slice(0, 40)}>{p}</p>
           ))}
         </div>
-        <ListeLiens items={s.items} />
       </div>
     </main>
   )
