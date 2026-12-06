@@ -1,0 +1,637 @@
+[
+ {
+  "id": "lumene-coliseum-uhd-4k-240c",
+  "marque": "Lumene",
+  "modele": "Coliseum UHD 4K 240C (16:9)",
+  "categorie": "ecrans",
+  "caracteristiques": {
+   "type": "motorisé",
+   "diagonale_po": 106,
+   "format": "16:9",
+   "largeur_image_cm": 234,
+   "hauteur_image_cm": 132,
+   "gain": 1.0,
+   "alr": "non",
+   "toile": "UHD 4K (dos noir, tensionnée)",
+   "angle_vision_deg": 160,
+   "bord_noir_haut_cm": null,
+   "telecommande": "oui",
+   "declencheur_12v": "oui",
+   "exterieur": "non",
+   "garantie_ans": 2,
+   "poids_kg": null,
+   "anti_lumiere": 0,
+   "motorise": 1,
+   "prix_public_eur": 1929
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": "B07QNYYFSQ",
+  "lienMarchand": null,
+  "sources": [
+   {
+    "label": "Fiche officielle Lumene",
+    "url": "https://www.lumene-screens.com/product-page/ecran-motorisé-mur-et-plafond",
+    "lu_le": "2026-12-06"
+   }
+  ]
+ },
+ {
+  "id": "lumene-plazza-hd-240c",
+  "marque": "Lumene",
+  "modele": "Plazza HD 240C (16:9)",
+  "categorie": "ecrans",
+  "caracteristiques": {
+   "type": "manuel",
+   "diagonale_po": 106,
+   "format": "16:9",
+   "largeur_image_cm": 234,
+   "hauteur_image_cm": 132,
+   "gain": 1.0,
+   "alr": "non",
+   "toile": "Toile HD (blanc mat, dos noir occultant)",
+   "angle_vision_deg": 160,
+   "bord_noir_haut_cm": null,
+   "telecommande": "non",
+   "declencheur_12v": "non",
+   "exterieur": "non",
+   "garantie_ans": 2,
+   "poids_kg": null,
+   "anti_lumiere": 0,
+   "motorise": 0,
+   "prix_public_eur": 289
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": "B07KGC36PT",
+  "lienMarchand": null,
+  "sources": [
+   {
+    "label": "Fiche officielle Lumene",
+    "url": "https://www.lumene-screens.com/product-page/écrans-manuels",
+    "lu_le": "2026-12-06"
+   }
+  ],
+  "remarque": "Prix de la variante « remontée en douceur : Non » (= Plazza HD, seule gamme sans remontée douce et seule à exister en 1:1) ; la variante « Oui » (Capitol HD 240C) est à 449 €."
+ },
+ {
+  "id": "lumene-movie-palace-uhd-4k-240c",
+  "marque": "Lumene",
+  "modele": "Movie Palace UHD 4K 240C (16:9)",
+  "categorie": "ecrans",
+  "caracteristiques": {
+   "type": "cadre fixe",
+   "diagonale_po": 106,
+   "format": "16:9",
+   "largeur_image_cm": 234,
+   "hauteur_image_cm": 132,
+   "gain": 1.0,
+   "alr": "non",
+   "toile": "UHD 4K",
+   "angle_vision_deg": 160,
+   "bord_noir_haut_cm": 8,
+   "telecommande": "non",
+   "declencheur_12v": "non",
+   "exterieur": "non",
+   "garantie_ans": 2,
+   "poids_kg": null,
+   "anti_lumiere": 0,
+   "motorise": 0,
+   "prix_public_eur": 929
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": null,
+  "lienMarchand": null,
+  "sources": [
+   {
+    "label": "Fiche officielle Lumene",
+    "url": "https://www.lumene-screens.com/product-page/écran-cadre-fixe-movie-palace",
+    "lu_le": "2026-12-06"
+   }
+  ],
+  "remarque": "bord_noir_haut_cm = largeur du cadre velours noir (80 mm sur tout le pourtour jusqu'au 350C)."
+ },
+ {
+  "id": "lumene-movie-palace-extra-bright-ust-240c",
+  "marque": "Lumene",
+  "modele": "Movie Palace Extra Bright UST 240C (16:9)",
+  "categorie": "ecrans",
+  "caracteristiques": {
+   "type": "cadre fixe",
+   "diagonale_po": 100,
+   "format": "16:9",
+   "largeur_image_cm": 221,
+   "hauteur_image_cm": 125,
+   "gain": 0.5,
+   "alr": "ALR ultra courte focale (CLR/lamelles)",
+   "toile": "Extra Bright UST (ALR ultra-courte focale, rejet ≥ 88 % de la lumière du plafond)",
+   "angle_vision_deg": 140,
+   "bord_noir_haut_cm": null,
+   "telecommande": "non",
+   "declencheur_12v": "non",
+   "exterieur": "non",
+   "garantie_ans": 2,
+   "poids_kg": null,
+   "anti_lumiere": 1,
+   "motorise": 0,
+   "prix_public_eur": 1669
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": null,
+  "lienMarchand": null,
+  "sources": [
+   {
+    "label": "Fiche officielle Lumene",
+    "url": "https://www.lumene-screens.com/product-page/écran-cadre-fixe-movie-palace",
+    "lu_le": "2026-12-06"
+   }
+  ]
+ },
+ {
+  "id": "lumene-eden-extra-bright-ust-240c",
+  "marque": "Lumene",
+  "modele": "Eden Extra Bright UST 240C (16:9)",
+  "categorie": "ecrans",
+  "caracteristiques": {
+   "type": "sol motorisé",
+   "diagonale_po": 100,
+   "format": "16:9",
+   "largeur_image_cm": 221,
+   "hauteur_image_cm": 125,
+   "gain": 0.5,
+   "alr": "ALR ultra courte focale (CLR/lamelles)",
+   "toile": "Extra Bright UST (ALR ultra-courte focale, rejet ≥ 88 % de la lumière du plafond)",
+   "angle_vision_deg": 140,
+   "bord_noir_haut_cm": null,
+   "telecommande": "oui",
+   "declencheur_12v": null,
+   "exterieur": "non",
+   "garantie_ans": 2,
+   "poids_kg": null,
+   "anti_lumiere": 1,
+   "motorise": 1,
+   "prix_public_eur": 2699
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": null,
+  "lienMarchand": null,
+  "sources": [
+   {
+    "label": "Fiche officielle Lumene",
+    "url": "https://www.lumene-screens.com/product-page/écrans-motorisés-de-sol-eden",
+    "lu_le": "2026-12-06"
+   }
+  ]
+ },
+ {
+  "id": "lumene-arcadia-200c",
+  "marque": "Lumene",
+  "modele": "Arcadia 200C (16:9)",
+  "categorie": "ecrans",
+  "caracteristiques": {
+   "type": "sur pied",
+   "diagonale_po": 92,
+   "format": "16:9",
+   "largeur_image_cm": 203,
+   "hauteur_image_cm": 115,
+   "gain": 1.0,
+   "alr": "non",
+   "toile": "Toile HD (dos noir occultant)",
+   "angle_vision_deg": 160,
+   "bord_noir_haut_cm": null,
+   "telecommande": "non",
+   "declencheur_12v": "non",
+   "exterieur": "non",
+   "garantie_ans": 2,
+   "poids_kg": null,
+   "anti_lumiere": 0,
+   "motorise": 0,
+   "prix_public_eur": 279
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": null,
+  "lienMarchand": null,
+  "sources": [
+   {
+    "label": "Fiche officielle Lumene",
+    "url": "https://www.lumene-screens.com/product-page/écran-mobile-sur-trépied-arcadia",
+    "lu_le": "2026-12-06"
+   }
+  ]
+ },
+ {
+  "id": "celexon-homecinema-motorise-99",
+  "marque": "Celexon",
+  "modele": "Écran de projection motorisé celexon HomeCinema 99\" (220 x 124 cm, 16:9, réf. 1090120)",
+  "categorie": "ecrans",
+  "caracteristiques": {
+   "type": "motorisé",
+   "diagonale_po": 99,
+   "format": "16:9",
+   "largeur_image_cm": 214,
+   "hauteur_image_cm": 120,
+   "gain": 1.2,
+   "alr": "non",
+   "toile": "Blanc mat fibre de verre",
+   "angle_vision_deg": null,
+   "bord_noir_haut_cm": 25,
+   "telecommande": "oui",
+   "declencheur_12v": null,
+   "exterieur": "non",
+   "garantie_ans": 2,
+   "poids_kg": 14.0,
+   "anti_lumiere": 0,
+   "motorise": 1,
+   "prix_public_eur": 369.99
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": null,
+  "lienMarchand": null,
+  "sources": [
+   {
+    "label": "Fiche officielle Celexon",
+    "url": "https://celexon.com/fr-fr/products/ecran-de-projection-motorise-celexon-homecinema.json",
+    "lu_le": "2026-12-06"
+   },
+   {
+    "label": "Fiche officielle Celexon",
+    "url": "https://celexon.com/fr-fr/products/ecran-de-projection-motorise-celexon-homecinema?variant=55171763962237",
+    "lu_le": "2026-12-06"
+   }
+  ],
+  "remarque": "La page HTML fr-fr redirige (géolocalisation) vers celexon.com/nl-nl : tableau technique lu en néerlandais ; prix et intitulé lus sur le JSON fr-fr. Télécommande IR et interrupteur fournis (texte de la fiche)."
+ },
+ {
+  "id": "celexon-clr-homecinema-ust-cadre-v2-100",
+  "marque": "Celexon",
+  "modele": "Écran de projection sur cadre celexon HomeCinema à Haut Contraste V2.0 - CLR UST 100\" (réf. 1000027204)",
+  "categorie": "ecrans",
+  "caracteristiques": {
+   "type": "cadre fixe",
+   "diagonale_po": 100,
+   "format": "16:9",
+   "largeur_image_cm": 221.4,
+   "hauteur_image_cm": 124.5,
+   "gain": 0.5,
+   "alr": "ALR ultra courte focale (CLR/lamelles)",
+   "toile": "Grille noire celexon CLR UST (PET/TPU multicouche à lamelles)",
+   "angle_vision_deg": 170,
+   "bord_noir_haut_cm": null,
+   "telecommande": "non",
+   "declencheur_12v": "non",
+   "exterieur": "non",
+   "garantie_ans": 2,
+   "poids_kg": 15.0,
+   "anti_lumiere": 1,
+   "motorise": 0,
+   "prix_public_eur": 1199
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": null,
+  "lienMarchand": null,
+  "sources": [
+   {
+    "label": "Fiche officielle Celexon",
+    "url": "https://celexon.com/fr-fr/products/ecran-de-projection-sur-cadre-celexon-homecinema-a-haut-contraste-v2-0-clr-ust.json",
+    "lu_le": "2026-12-06"
+   },
+   {
+    "label": "Fiche officielle Celexon",
+    "url": "https://celexon.com/fr-fr/products/ecran-de-projection-sur-cadre-celexon-homecinema-a-haut-contraste-v2-0-clr-ust?variant=55172246503805",
+    "lu_le": "2026-12-06"
+   }
+  ],
+  "remarque": "Tableau technique servi en néerlandais (redirection géographique vers /nl-nl). Poids officiel identique (15,0 kg) pour 92\" et 100\"."
+ },
+ {
+  "id": "celexon-economy-inf-100",
+  "marque": "Celexon",
+  "modele": "celexon Écran de projection gonflable d'extérieur Economy INF 100\" (réf. 1000037100)",
+  "categorie": "ecrans",
+  "caracteristiques": {
+   "type": "gonflable",
+   "diagonale_po": 100,
+   "format": "16:9",
+   "largeur_image_cm": 222,
+   "hauteur_image_cm": 125,
+   "gain": 1.0,
+   "alr": "non",
+   "toile": null,
+   "angle_vision_deg": 140,
+   "bord_noir_haut_cm": null,
+   "telecommande": null,
+   "declencheur_12v": null,
+   "exterieur": "oui",
+   "garantie_ans": 2,
+   "poids_kg": 7.0,
+   "anti_lumiere": 0,
+   "motorise": 0,
+   "prix_public_eur": 249
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": null,
+  "lienMarchand": null,
+  "sources": [
+   {
+    "label": "Fiche officielle Celexon",
+    "url": "https://celexon.com/fr-fr/products/celexon-ecran-de-projection-gonflable-dexterieur-economy-inf.json",
+    "lu_le": "2026-12-06"
+   },
+   {
+    "label": "Fiche officielle Celexon",
+    "url": "https://celexon.com/fr-fr/products/celexon-ecran-de-projection-gonflable-dexterieur-economy-inf?variant=57998480966013",
+    "lu_le": "2026-12-06"
+   }
+  ],
+  "remarque": "Tableau technique servi en néerlandais (redirection géographique vers /nl-nl)."
+ },
+ {
+  "id": "elite-screens-aeon-clr3-100",
+  "marque": "Elite Screens",
+  "modele": "AEON Free CLR3 100\" 16:9 (AR100H-CLR3)",
+  "categorie": "ecrans",
+  "caracteristiques": {
+   "type": "cadre fixe",
+   "diagonale_po": 100,
+   "format": "16:9",
+   "largeur_image_cm": 222,
+   "hauteur_image_cm": 125,
+   "gain": 0.8,
+   "alr": "ALR ultra courte focale (CLR/lamelles)",
+   "toile": "StarBright CLR®3",
+   "angle_vision_deg": 170,
+   "bord_noir_haut_cm": null,
+   "telecommande": "non",
+   "declencheur_12v": "non",
+   "exterieur": "non",
+   "garantie_ans": 2,
+   "poids_kg": 16.5,
+   "anti_lumiere": 1,
+   "motorise": 0,
+   "prix_public_eur": 899
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": "B0BPSWFS4P",
+  "lienMarchand": null,
+  "sources": [
+   {
+    "label": "Fiche officielle Elite Screens (Elite Screens Europe)",
+    "url": "https://fr.elitescreens.eu/products/aeon-edge-free-fixed-frame-projection-screens?variant=44810568630538",
+    "lu_le": "2026-12-06"
+   }
+  ],
+  "remarque": "Affiché « En rupture de stock » le 2026-12-06. Angle de vision lu dans le comparatif de la page (Aeon CLR3 : 170)."
+ },
+ {
+  "id": "elite-screens-yard-master-2-cinewhite-100",
+  "marque": "Elite Screens",
+  "modele": "Yard Master 2 CineWhite 100\" 16:9 (OMS100H2)",
+  "categorie": "ecrans",
+  "caracteristiques": {
+   "type": "portable",
+   "diagonale_po": 100,
+   "format": "16:9",
+   "largeur_image_cm": 221.5,
+   "hauteur_image_cm": 124.5,
+   "gain": 1.1,
+   "alr": "non",
+   "toile": "CineWhite (PVC multicouche)",
+   "angle_vision_deg": 180,
+   "bord_noir_haut_cm": null,
+   "telecommande": "non",
+   "declencheur_12v": "non",
+   "exterieur": "oui",
+   "garantie_ans": 2,
+   "poids_kg": 11.2,
+   "anti_lumiere": 0,
+   "motorise": 0,
+   "prix_public_eur": 299
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": "B00MAPCZGA",
+  "lienMarchand": null,
+  "sources": [
+   {
+    "label": "Fiche officielle Elite Screens (Elite Screens Europe)",
+    "url": "https://fr.elitescreens.eu/products/yard-master-2-mobile-outdoor-leinwand?variant=43533145407754",
+    "lu_le": "2026-12-06"
+   }
+  ],
+  "remarque": "Affiché « En rupture de stock » le 2026-12-06. Angle lu dans le comparatif de la page (Yard Master CineWhite : 180)."
+ },
+ {
+  "id": "vividstorm-s-pro-100",
+  "marque": "Vividstorm",
+  "modele": "VIVIDSTORM S PRO 100\" noir non perforé (VSDSTUST100H)",
+  "categorie": "ecrans",
+  "caracteristiques": {
+   "type": "sol motorisé",
+   "diagonale_po": 100,
+   "format": null,
+   "largeur_image_cm": null,
+   "hauteur_image_cm": null,
+   "gain": 0.6,
+   "alr": "ALR ultra courte focale (CLR/lamelles)",
+   "toile": "ALR UST lenticulaire noir/blanc (lamelles), tensionnée",
+   "angle_vision_deg": 170,
+   "bord_noir_haut_cm": null,
+   "telecommande": "oui",
+   "declencheur_12v": null,
+   "exterieur": "non",
+   "garantie_ans": null,
+   "poids_kg": null,
+   "anti_lumiere": 1,
+   "motorise": 1,
+   "prix_public_eur": null
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": null,
+  "lienMarchand": null,
+  "sources": [
+   {
+    "label": "Fiche officielle Vividstorm",
+    "url": "https://vividstormscreen.com/fr/products/vividstorm-s-pro-motorized-tension-floor-rising-ust-alr-projector-screen?variant=34087705215116",
+    "lu_le": "2026-12-06"
+   }
+  ],
+  "remarque": "Prix affiché uniquement en USD (1962 USD, port inclus, taxes non comprises) depuis notre connexion : pas de prix EUR publié. Déclencheur : « Projector Trigger Dongle » sans mention de 12 V. Garantie affichée « 2-5-Year » (non précisée). Format et dimensions d'image non publiés en texte (guide des tailles en image uniquement)."
+ },
+ {
+  "id": "kimex-041-3414",
+  "marque": "Kimex",
+  "modele": "Écran de projection manuel 2,20 x 1,24 m - Format 16:9 (041-3414)",
+  "categorie": "ecrans",
+  "caracteristiques": {
+   "type": "manuel",
+   "diagonale_po": 99.4,
+   "format": "16:9",
+   "largeur_image_cm": 220,
+   "hauteur_image_cm": 124,
+   "gain": 1.05,
+   "alr": "non",
+   "toile": "MWE blanc mat (bords noirs 4 cm, dos noir occultant)",
+   "angle_vision_deg": 165,
+   "bord_noir_haut_cm": 70,
+   "telecommande": "non",
+   "declencheur_12v": "non",
+   "exterieur": "non",
+   "garantie_ans": 3,
+   "poids_kg": 9,
+   "anti_lumiere": 0,
+   "motorise": 0,
+   "prix_public_eur": 187
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": "B004YKTZB2",
+  "lienMarchand": null,
+  "sources": [
+   {
+    "label": "Fiche officielle Kimex",
+    "url": "https://kimex.com/fr-fr/videoprojection/ecrans-projection/ecran-de-projection-manuel-2-20-x-1-24m-format-16-041--3414",
+    "lu_le": "2026-12-06"
+   }
+  ],
+  "remarque": "Diagonale non publiée en pouces : calculée depuis 220 x 124 cm. bord_noir_haut_cm = extradrop réglable de 70 cm. Article en précommande le 2026-12-06."
+ },
+ {
+  "id": "xgimi-ecran-ust-alr-100",
+  "marque": "XGIMI",
+  "modele": "Écran UST ALR XGIMI 100 po.",
+  "categorie": "ecrans",
+  "caracteristiques": {
+   "type": "cadre fixe",
+   "diagonale_po": 100,
+   "format": "16:9",
+   "largeur_image_cm": 221.4,
+   "hauteur_image_cm": 124.5,
+   "gain": 1.4,
+   "alr": "ALR ultra courte focale (CLR/lamelles)",
+   "toile": "PET (cadre alliage d'aluminium)",
+   "angle_vision_deg": null,
+   "bord_noir_haut_cm": null,
+   "telecommande": "non",
+   "declencheur_12v": "non",
+   "exterieur": "non",
+   "garantie_ans": 2,
+   "poids_kg": 14,
+   "anti_lumiere": 1,
+   "motorise": 0,
+   "prix_public_eur": 1499
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": null,
+  "lienMarchand": null,
+  "sources": [
+   {
+    "label": "Fiche officielle XGIMI",
+    "url": "https://fr.xgimi.com/products/xgimi-100-ust-alr-screen",
+    "lu_le": "2026-12-06"
+   }
+  ],
+  "remarque": "Gain publié sous la forme « gain de luminosité de 1,4x ». Format 16:9 déduit de la taille de projection 2214 x 1245 mm. Garantie = « Garantie sans souci de 24 mois » du site. Affiché « Non disponible » le 2026-12-06. Candidat Amazon B0DJQSSXNM (« Xgimi ALR 100\" Projection Screen for Ultra Short Throw ») non retenu : fiche ambiguë (peut-être un pack)."
+ },
+ {
+  "id": "oray-alr-serie-1-221",
+  "marque": "Oray",
+  "modele": "ALR Série 1, base 221 cm (16:9)",
+  "categorie": "ecrans",
+  "caracteristiques": {
+   "type": "cadre fixe",
+   "diagonale_po": 99.8,
+   "format": "16:9",
+   "largeur_image_cm": 221,
+   "hauteur_image_cm": null,
+   "gain": 1.5,
+   "alr": "ALR ultra courte focale (CLR/lamelles)",
+   "toile": "Toile grise ALR",
+   "angle_vision_deg": null,
+   "bord_noir_haut_cm": null,
+   "telecommande": "non",
+   "declencheur_12v": "non",
+   "exterieur": "non",
+   "garantie_ans": null,
+   "poids_kg": null,
+   "anti_lumiere": 1,
+   "motorise": 0,
+   "prix_public_eur": null
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": null,
+  "lienMarchand": null,
+  "sources": [
+   {
+    "label": "Fiche officielle Oray",
+    "url": "https://oray.fr/alr-serie-1/",
+    "lu_le": "2026-12-06"
+   }
+  ],
+  "remarque": "Oray ne publie ni diagonale, ni hauteur, ni prix : diagonale calculée depuis la base de 221 cm en 16:9. Cadre noir de 1 cm. Fiche présentée comme écran pour projection ultra-courte focale."
+ },
+ {
+  "id": "epson-elpsc35-100",
+  "marque": "Epson",
+  "modele": "ELPSC35 - Écran de projection ALR 100 pouces (V12H002AD0)",
+  "categorie": "ecrans",
+  "caracteristiques": {
+   "type": "cadre fixe",
+   "diagonale_po": 100,
+   "format": null,
+   "largeur_image_cm": null,
+   "hauteur_image_cm": null,
+   "gain": null,
+   "alr": "ALR ultra courte focale (CLR/lamelles)",
+   "toile": null,
+   "angle_vision_deg": null,
+   "bord_noir_haut_cm": null,
+   "telecommande": "non",
+   "declencheur_12v": "non",
+   "exterieur": "non",
+   "garantie_ans": null,
+   "poids_kg": null,
+   "anti_lumiere": 1,
+   "motorise": 0,
+   "prix_public_eur": 852.92
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": "B08P5Q58C2",
+  "lienMarchand": null,
+  "sources": [
+   {
+    "label": "Fiche officielle Epson",
+    "url": "https://www.epson.fr/fr_FR/produits/accessoires/standard/laser-tv-100%22-alr-screen---elpsc35/p/30398",
+    "lu_le": "2026-12-06"
+   }
+  ],
+  "remarque": "La page epson.fr ne livre pas l'onglet de caractéristiques techniques (gain, dimensions, poids, garantie absents du HTML). Écran ALR à cadre fixe conçu pour les projecteurs laser Epson ultra-courte focale (texte officiel)."
+ }
+]
