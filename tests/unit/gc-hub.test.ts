@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { produitsA, type ProduitA } from '@/lib/ga/donnees'
-import { adresseFiltreC, autresHub, budgetsIndexables, listeRecul, listeUsage, marquesServiesC, produitsMarqueC, reculsServis, tientRegleC, usagesServis } from '@/lib/gc/donnees'
+import { adresseFiltreC, autresHub, budgetsIndexables, hubsBudgetC, listeRecul, listeUsage, marquesServiesC, produitsMarqueC, reculsServis, tientRegleC, usagesServis } from '@/lib/gc/donnees'
 import { est4k, lumiereV2, prixV2, typesV2 } from '@/lib/gc/v2'
 import { faqHub, groupesHub } from '@/lib/gc/hub'
 import { videoprojecteur } from '@/niches/videoprojecteur'
@@ -27,7 +27,7 @@ describe('hubs du gabarit C : filtres et FAQ', () => {
 })
 
 describe('hubs vidéoprojecteur du 06/12/2026 : vraies pages à la place des filtres #…', () => {
-  const usage = (slug: string) => c.usages.find((u) => u.slug === slug)!
+  const usage = (slug: string) => [...c.usages, ...hubsBudgetC(c, f)].find((u) => u.slug === slug)!
   it('4K, portable, laser et moins de 800 € : règles calculées tenues par chaque modèle', () => {
     for (const x of listeUsage(f, usage('videoprojecteur-4k'))) expect(est4k(x.p)).toBe(true)
     for (const x of listeUsage(f, usage('videoprojecteur-portable'))) expect(typesV2(x.p)).toContain('portable')
@@ -41,7 +41,7 @@ describe('hubs vidéoprojecteur du 06/12/2026 : vraies pages à la place des fil
   })
   it('une ancre de filtre mène à sa page servie, sinon reste une ancre de la liste', () => {
     const servis = new Set([...usagesServis(c, f), ...budgetsIndexables(c, f), ...reculsServis(c, f)].map((x) => x.ancre).filter(Boolean))
-    for (const a of ['type=ust', 'type=portable', 'image=4k', 'lumiere=laser', 'budget=b1', 'type=cf']) expect(adresseFiltreC(c, f, a)).toBe(servis.has(a) ? `/${[...c.usages, ...c.reculs].find((x) => x.ancre === a)!.slug}` : `/meilleur-videoprojecteur#${a}`)
+    for (const a of ['type=ust', 'type=portable', 'image=4k', 'lumiere=laser', 'budget=b1', 'type=cf']) expect(adresseFiltreC(c, f, a)).toBe(servis.has(a) ? `/${[...c.usages, ...hubsBudgetC(c, f), ...c.reculs].find((x) => x.ancre === a)!.slug}` : `/meilleur-videoprojecteur#${a}`)
     expect(adresseFiltreC(c, f, 'lum=l3000')).toBe('/meilleur-videoprojecteur#lum=l3000')
   })
   it('une ancre par page, un titre de 60 caractères au plus, aucune adresse en double', () => {

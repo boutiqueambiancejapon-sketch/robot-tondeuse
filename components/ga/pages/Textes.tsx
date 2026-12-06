@@ -1,6 +1,7 @@
 /** Hub « robots laveurs » et guide « choisir » du gabarit A : texte court du dossier du site + listes calculées. */
 import Link from 'next/link'
 import { collectionsA } from '@/lib/ga/adresses'
+import { budgetsIndexablesA } from '@/lib/ga/budgets'
 import { produitsA } from '@/lib/ga/donnees'
 import type { PageTexte, SiteA } from '@/lib/ga/types'
 import type { FichesSite } from '@/niches/types'
@@ -66,6 +67,11 @@ export function GuideA({ a, f }: { a: SiteA; f: FichesSite }) {
           {a.classements.map((c) => (
             <li key={c.slug}>
               <Link href={`/${c.slug}`}>{c.titre.split(' : ')[0]}</Link>
+            </li>
+          ))}
+          {budgetsIndexablesA(a, f).map((h) => (
+            <li key={h.slug}>
+              <Link href={`/${h.slug}`}>{h.titre.split(' : ')[0]}</Link>
             </li>
           ))}
         </ul>

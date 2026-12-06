@@ -7,6 +7,8 @@ import { produitsA, type ProduitA } from '@/lib/ga/donnees'
 import type { FichesSite, ProduitCatalogue } from '@/niches/types'
 import { idMarque, marquesAutres, type AutreModele } from './autres'
 import { estUst, imageA, type ValeursSalon } from './salon'
+import { hubsBudget, type ModeleBudget } from '@/lib/budgets'
+import { euros } from '@/lib/ga/format'
 import type { AmazonHubC, PageReculC, PageUsageC, RegleC, SectionC, SiteC } from './types'
 import { lumiereV2, prixV2, typesV2 } from './v2'
 
@@ -97,7 +99,7 @@ export function marquesServiesC(c: SiteC, f: FichesSite): MarqueServieC[] {
   const site = c.marques
     .map((m) => ({ ...m, notes: produitsMarqueC(f, m.nom).length, autres: autresMarqueC(f, m.id).length, nouvelle: false }))
     .filter((m) => m.notes + m.autres > 0)
-  const pris = new Set([...c.marques.map((m) => idMarque(m.id)), ...c.usages.map((u) => u.slug), ...c.reculs.map((r) => r.slug)])
+  const pris = new Set([...c.marques.map((m) => idMarque(m.id)), ...c.usages.map((u) => u.slug), ...hubsBudgetC(c, f).map((u) => u.slug), ...c.reculs.map((r) => r.slug)])
   const jour = (f.autresAmazon ?? [])[0]?.date
   const nouvelles = marquesAutres(f.autresAmazon ?? [])
     .filter((m) => m.n >= MIN_AUTRES_MARQUE && !pris.has(m.id) && !pris.has(adresseMarqueC(c, m.id).slice(1)))
@@ -114,22 +116,51 @@ export function marquesServiesC(c: SiteC, f: FichesSite): MarqueServieC[] {
 
 /** Une page de liste ne s'ouvre qu'avec 3 modèles ou plus (sinon, ni adresse ni lien). */
 export const MIN_LISTE = 3
-export const usagesServis = (c: SiteC, f: FichesSite) => c.usages.filter((u) => u.budget === undefined && listeUsage(f, u).length >= MIN_LISTE)
+export const usagesServis = (c: SiteC, f: FichesSite) => c.usages.filter((u) => listeUsage(f, u).length >= MIN_LISTE)
 
 // ── Hubs par budget (propriétaire, 06/12/2026 : une page par palier « moins de X € ») ─────────────────────────────
 /** Modèles notés d'un hub : c'est ce nombre qui décide de l'indexation d'un palier. */
 export const notesUsage = (f: FichesSite, u: PageUsageC) => listeUsage(f, u).filter((x) => x.note.note !== null)
 /** Paliers servis, du moins cher au plus cher : au moins un modèle de la liste ou un modèle Amazon à montrer. */
-// Calcul repris sur chaque page (menu, pied, fiche) : gardé une fois par site et par relevé.
+// Les paliers ne s'écrivent plus à la main (propriétaire, 06/12/2026) : lib/budgets.ts les génère depuis `c.budgets`
+// et le catalogue ; ici, chaque hub devient une page d'usage (règle @prix, bloc Amazon du palier). Calcul repris sur
+// chaque page (menu, pied, fiche) : gardé une fois par site et par relevé.
 const memoBudgets = new WeakMap<FichesSite, WeakMap<SiteC, { servis: PageUsageC[]; notes: Map<string, number> }>>()
+const TEXTE_AMAZON = 'Ils n’ont pas de note : le site n’a pas encore lu leur fiche officielle. Vérifiez les chiffres sur la fiche du fabricant avant d’acheter.'
+
+/** Hubs par budget générés pour un site du gabarit C, du moins cher au plus cher (servis ou non). */
+export function hubsBudgetC(c: SiteC, f: FichesSite): PageUsageC[] {
+  const b = c.budgets
+  if (!b) return []
+  const modeles: ModeleBudget[] = produitsA(f).map((x) => ({ id: x.p.id, nom: x.nom, note: x.note.note, prix: prixV2(f, x.p), valeurs: x.p.caracteristiques }))
+  const autres: ModeleBudget[] = (f.autresAmazon ?? []).map((x) => ({ id: x.asin, nom: x.nom, note: null, prix: x.prix, valeurs: {} }))
+  return hubsBudget(b, modeles, autres, f.heures?.Amazon ?? null, false).map((h): PageUsageC => {
+    const X = euros(h.max)
+    const filtre = h.max < 800
+    return {
+      slug: h.slug,
+      budget: h.max,
+      court: h.court,
+      sujet: `à moins de ${X}`,
+      tuile: h.tuile,
+      titre: h.titre,
+      description: h.description,
+      intro: h.intro,
+      ...(h.ancre !== undefined ? { ancre: h.ancre } : {}),
+      regles: [{ champ: '@prix', max: h.max - 0.01, texte: `prix du jour sous ${X}, au dernier relevé` }],
+      amazon: { prixSous: h.max, titre: `Les autres ${b.des} à moins de ${X} sur Amazon`, texte: b.texteAmazon ?? TEXTE_AMAZON, ancre: filtre ? 'budget=b1' : '', ...(h.max !== 800 ? { lien: filtre ? 'Voir les modèles Amazon jusqu’à 800 €' : 'Voir tous les modèles vendus sur Amazon' } : {}) },
+      sections: h.sections,
+      faq: h.faq,
+    }
+  })
+}
+
 function budgetsDe(c: SiteC, f: FichesSite) {
   const parSite = memoBudgets.get(f) ?? new WeakMap()
   memoBudgets.set(f, parSite)
   let m = parSite.get(c)
   if (!m) {
-    const servis = c.usages
-      .filter((u) => u.budget !== undefined && (listeUsage(f, u).length > 0 || (u.amazon !== undefined && autresHub(f, u.amazon).length > 0)))
-      .sort((a, b) => a.budget! - b.budget!)
+    const servis = hubsBudgetC(c, f).filter((u) => listeUsage(f, u).length > 0 || (u.amazon !== undefined && autresHub(f, u.amazon).length > 0))
     m = { servis, notes: new Map(servis.map((u) => [u.slug, notesUsage(f, u).length])) }
     parSite.set(c, m)
   }

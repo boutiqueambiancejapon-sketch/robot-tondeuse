@@ -1,5 +1,5 @@
 {
- "_lire": "Une requête cible = une seule adresse (propriétaire, 06/12/2026). Un hub garde sa requête ; un top X d'article ne vise qu'une intention qu'aucun hub ne couvre et renvoie vers le hub. Duels : paires vues dans les suggestions Google le 06/12/2026, deux modèles notés. Test : tests/unit/intentions-videoprojecteur.test.ts. Budgets (06/12/2026) : un hub par palier (200, 300, 500, 800, 1 000, 1 500, 2 000 €), volumes Semrush du 06/12 et suggestions Google du 06/12 (1 500 et 2 000 € : suggestions seulement) ; un palier sous 3 modèles notés reste en noindex.",
+ "_lire": "Une requête cible = une seule adresse (propriétaire, 06/12/2026). Lignes à la main : choix rédigés, gardés. Lignes avec « famille » : matrice du moteur (scripts/mots-cles/intentions.mjs, familles × entités de la niche) ; statut « a-produire » = page à écrire, « noindex » = page servie sous le seuil. Paliers de prix : adresse du moteur (lib/budgets.ts). Semrush : seulement pour ordonner les priorités.",
  "maj": "2026-12-06",
  "intentions": [
   {
@@ -69,7 +69,7 @@
   },
   {
    "requete": "vidéoprojecteur pas cher",
-   "adresse": "/videoprojecteur-pas-cher",
+   "adresse": "/videoprojecteur-moins-de-300-euros",
    "type": "hub"
   },
   {
@@ -99,12 +99,12 @@
   },
   {
    "requete": "meilleur vidéoprojecteur moins de 100 euros",
-   "adresse": "/videoprojecteur-moins-de-200-euros",
+   "adresse": "/videoprojecteur-moins-de-100-euros",
    "type": "hub"
   },
   {
    "requete": "vidéoprojecteur moins de 100 euros",
-   "adresse": "/videoprojecteur-moins-de-200-euros",
+   "adresse": "/videoprojecteur-moins-de-100-euros",
    "type": "hub"
   },
   {
@@ -144,7 +144,7 @@
   },
   {
    "requete": "meilleur vidéoprojecteur pas cher",
-   "adresse": "/videoprojecteur-pas-cher",
+   "adresse": "/videoprojecteur-moins-de-300-euros",
    "type": "hub"
   },
   {
@@ -695,6 +695,1329 @@
    "requete": "xgimi horizon 20 avis",
    "adresse": "/videoprojecteurs/xgimi-horizon-20",
    "type": "fiche"
+  },
+  {
+   "requete": "vidéoprojecteur moins de 800 euros",
+   "adresse": "/videoprojecteur-pas-cher",
+   "type": "hub",
+   "famille": "budget",
+   "statut": "servie"
+  },
+  {
+   "requete": "vidéoprojecteur moins de 2000 euros",
+   "adresse": "/videoprojecteur-moins-de-2000-euros",
+   "type": "hub",
+   "famille": "budget",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix vidéoprojecteur",
+   "adresse": "/prix-videoprojecteur",
+   "type": "hub",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "combien coûte un vidéoprojecteur",
+   "adresse": "/prix-videoprojecteur",
+   "type": "hub",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "promo vidéoprojecteur",
+   "adresse": "/promo-videoprojecteur",
+   "type": "hub",
+   "famille": "promo",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "vidéoprojecteur black friday",
+   "adresse": "/promo-videoprojecteur",
+   "type": "hub",
+   "famille": "promo",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "vidéoprojecteur soldes",
+   "adresse": "/promo-videoprojecteur",
+   "type": "hub",
+   "famille": "promo",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "meilleur vidéoprojecteur XGIMI",
+   "adresse": "/videoprojecteur-xgimi",
+   "type": "marque",
+   "famille": "marque",
+   "statut": "servie"
+  },
+  {
+   "requete": "avis vidéoprojecteur XGIMI",
+   "adresse": "/videoprojecteur-xgimi",
+   "type": "marque",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "meilleur vidéoprojecteur Epson",
+   "adresse": "/videoprojecteur-epson",
+   "type": "marque",
+   "famille": "marque",
+   "statut": "servie"
+  },
+  {
+   "requete": "avis vidéoprojecteur Epson",
+   "adresse": "/videoprojecteur-epson",
+   "type": "marque",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "meilleur vidéoprojecteur BenQ",
+   "adresse": "/videoprojecteur-benq",
+   "type": "marque",
+   "famille": "marque",
+   "statut": "servie"
+  },
+  {
+   "requete": "avis vidéoprojecteur BenQ",
+   "adresse": "/videoprojecteur-benq",
+   "type": "marque",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "meilleur vidéoprojecteur Hisense",
+   "adresse": "/videoprojecteur-hisense",
+   "type": "marque",
+   "famille": "marque",
+   "statut": "servie"
+  },
+  {
+   "requete": "avis vidéoprojecteur Hisense",
+   "adresse": "/videoprojecteur-hisense",
+   "type": "marque",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "meilleur vidéoprojecteur Samsung",
+   "adresse": "/videoprojecteur-samsung",
+   "type": "marque",
+   "famille": "marque",
+   "statut": "servie"
+  },
+  {
+   "requete": "avis vidéoprojecteur Samsung",
+   "adresse": "/videoprojecteur-samsung",
+   "type": "marque",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "meilleur vidéoprojecteur TCL",
+   "adresse": "/videoprojecteur-tcl",
+   "type": "marque",
+   "famille": "marque",
+   "statut": "servie"
+  },
+  {
+   "requete": "avis vidéoprojecteur TCL",
+   "adresse": "/videoprojecteur-tcl",
+   "type": "marque",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "meilleur vidéoprojecteur Nebula",
+   "adresse": "/videoprojecteur-nebula",
+   "type": "marque",
+   "famille": "marque",
+   "statut": "servie"
+  },
+  {
+   "requete": "avis vidéoprojecteur Nebula",
+   "adresse": "/videoprojecteur-nebula",
+   "type": "marque",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "meilleur vidéoprojecteur Valerion",
+   "adresse": "/videoprojecteur-valerion",
+   "type": "marque",
+   "famille": "marque",
+   "statut": "servie"
+  },
+  {
+   "requete": "avis vidéoprojecteur Valerion",
+   "adresse": "/videoprojecteur-valerion",
+   "type": "marque",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "vidéoprojecteur Acer",
+   "adresse": "/videoprojecteur-acer",
+   "type": "marque",
+   "famille": "marque",
+   "statut": "servie"
+  },
+  {
+   "requete": "meilleur vidéoprojecteur Acer",
+   "adresse": "/videoprojecteur-acer",
+   "type": "marque",
+   "famille": "marque",
+   "statut": "servie"
+  },
+  {
+   "requete": "avis vidéoprojecteur Acer",
+   "adresse": "/videoprojecteur-acer",
+   "type": "marque",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "vidéoprojecteur ViewSonic",
+   "adresse": "/videoprojecteur-viewsonic",
+   "type": "marque",
+   "famille": "marque",
+   "statut": "servie"
+  },
+  {
+   "requete": "meilleur vidéoprojecteur ViewSonic",
+   "adresse": "/videoprojecteur-viewsonic",
+   "type": "marque",
+   "famille": "marque",
+   "statut": "servie"
+  },
+  {
+   "requete": "avis vidéoprojecteur ViewSonic",
+   "adresse": "/videoprojecteur-viewsonic",
+   "type": "marque",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "vidéoprojecteur Optoma",
+   "adresse": "/videoprojecteur-optoma",
+   "type": "marque",
+   "famille": "marque",
+   "statut": "servie"
+  },
+  {
+   "requete": "meilleur vidéoprojecteur Optoma",
+   "adresse": "/videoprojecteur-optoma",
+   "type": "marque",
+   "famille": "marque",
+   "statut": "servie"
+  },
+  {
+   "requete": "avis vidéoprojecteur Optoma",
+   "adresse": "/videoprojecteur-optoma",
+   "type": "marque",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "vidéoprojecteur Sony",
+   "adresse": "/videoprojecteur-sony",
+   "type": "marque",
+   "famille": "marque",
+   "statut": "servie"
+  },
+  {
+   "requete": "meilleur vidéoprojecteur Sony",
+   "adresse": "/videoprojecteur-sony",
+   "type": "marque",
+   "famille": "marque",
+   "statut": "servie"
+  },
+  {
+   "requete": "avis vidéoprojecteur Sony",
+   "adresse": "/videoprojecteur-sony",
+   "type": "marque",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "vidéoprojecteur Wanbo",
+   "adresse": "/videoprojecteur-wanbo",
+   "type": "marque",
+   "famille": "marque",
+   "statut": "servie"
+  },
+  {
+   "requete": "meilleur vidéoprojecteur Wanbo",
+   "adresse": "/videoprojecteur-wanbo",
+   "type": "marque",
+   "famille": "marque",
+   "statut": "servie"
+  },
+  {
+   "requete": "avis vidéoprojecteur Wanbo",
+   "adresse": "/videoprojecteur-wanbo",
+   "type": "marque",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "vidéoprojecteur Dangbei",
+   "adresse": "/videoprojecteur-dangbei",
+   "type": "marque",
+   "famille": "marque",
+   "statut": "servie"
+  },
+  {
+   "requete": "meilleur vidéoprojecteur Dangbei",
+   "adresse": "/videoprojecteur-dangbei",
+   "type": "marque",
+   "famille": "marque",
+   "statut": "servie"
+  },
+  {
+   "requete": "avis vidéoprojecteur Dangbei",
+   "adresse": "/videoprojecteur-dangbei",
+   "type": "marque",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "vidéoprojecteur LG",
+   "adresse": "/videoprojecteur-lg",
+   "type": "marque",
+   "famille": "marque",
+   "statut": "servie"
+  },
+  {
+   "requete": "meilleur vidéoprojecteur LG",
+   "adresse": "/videoprojecteur-lg",
+   "type": "marque",
+   "famille": "marque",
+   "statut": "servie"
+  },
+  {
+   "requete": "avis vidéoprojecteur LG",
+   "adresse": "/videoprojecteur-lg",
+   "type": "marque",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "vidéoprojecteur Formovie",
+   "adresse": "/videoprojecteur-formovie",
+   "type": "marque",
+   "famille": "marque",
+   "statut": "servie"
+  },
+  {
+   "requete": "meilleur vidéoprojecteur Formovie",
+   "adresse": "/videoprojecteur-formovie",
+   "type": "marque",
+   "famille": "marque",
+   "statut": "servie"
+  },
+  {
+   "requete": "avis vidéoprojecteur Formovie",
+   "adresse": "/videoprojecteur-formovie",
+   "type": "marque",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "vidéoprojecteur Lyncast",
+   "adresse": "/videoprojecteur-lyncast",
+   "type": "marque",
+   "famille": "marque",
+   "statut": "servie"
+  },
+  {
+   "requete": "meilleur vidéoprojecteur Lyncast",
+   "adresse": "/videoprojecteur-lyncast",
+   "type": "marque",
+   "famille": "marque",
+   "statut": "servie"
+  },
+  {
+   "requete": "avis vidéoprojecteur Lyncast",
+   "adresse": "/videoprojecteur-lyncast",
+   "type": "marque",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "vidéoprojecteur Yaber",
+   "adresse": "/videoprojecteur-yaber",
+   "type": "marque",
+   "famille": "marque",
+   "statut": "servie"
+  },
+  {
+   "requete": "meilleur vidéoprojecteur Yaber",
+   "adresse": "/videoprojecteur-yaber",
+   "type": "marque",
+   "famille": "marque",
+   "statut": "servie"
+  },
+  {
+   "requete": "avis vidéoprojecteur Yaber",
+   "adresse": "/videoprojecteur-yaber",
+   "type": "marque",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "vidéoprojecteur JMGO",
+   "adresse": "/videoprojecteur-jmgo",
+   "type": "marque",
+   "famille": "marque",
+   "statut": "servie"
+  },
+  {
+   "requete": "meilleur vidéoprojecteur JMGO",
+   "adresse": "/videoprojecteur-jmgo",
+   "type": "marque",
+   "famille": "marque",
+   "statut": "servie"
+  },
+  {
+   "requete": "avis vidéoprojecteur JMGO",
+   "adresse": "/videoprojecteur-jmgo",
+   "type": "marque",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "vidéoprojecteur Philips",
+   "adresse": "/videoprojecteur-philips",
+   "type": "marque",
+   "famille": "marque",
+   "statut": "servie"
+  },
+  {
+   "requete": "meilleur vidéoprojecteur Philips",
+   "adresse": "/videoprojecteur-philips",
+   "type": "marque",
+   "famille": "marque",
+   "statut": "servie"
+  },
+  {
+   "requete": "avis vidéoprojecteur Philips",
+   "adresse": "/videoprojecteur-philips",
+   "type": "marque",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix BenQ TK705i",
+   "adresse": "/videoprojecteurs/benq-tk705i",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "alternative au BenQ TK705i",
+   "adresse": "/alternative-benq-tk705i",
+   "type": "article",
+   "famille": "alternative",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "prix XGIMI Mira Pro",
+   "adresse": "/videoprojecteurs/xgimi-mira-pro",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "alternative au XGIMI Mira Pro",
+   "adresse": "/alternative-xgimi-mira-pro",
+   "type": "article",
+   "famille": "alternative",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "prix XGIMI Horizon 20",
+   "adresse": "/videoprojecteurs/xgimi-horizon-20",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "alternative au XGIMI Horizon 20",
+   "adresse": "/alternative-xgimi-horizon-20",
+   "type": "article",
+   "famille": "alternative",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "prix XGIMI Horizon 20 Max",
+   "adresse": "/videoprojecteurs/xgimi-horizon-20-max",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "alternative au XGIMI Horizon 20 Max",
+   "adresse": "/alternative-xgimi-horizon-20-max",
+   "type": "article",
+   "famille": "alternative",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "prix XGIMI Mira",
+   "adresse": "/videoprojecteurs/xgimi-mira",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "alternative au XGIMI Mira",
+   "adresse": "/alternative-xgimi-mira",
+   "type": "article",
+   "famille": "alternative",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "prix XGIMI Horizon S Max",
+   "adresse": "/videoprojecteurs/xgimi-horizon-s-max",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "alternative au XGIMI Horizon S Max",
+   "adresse": "/alternative-xgimi-horizon-s-max",
+   "type": "article",
+   "famille": "alternative",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "prix BenQ TK710STi",
+   "adresse": "/videoprojecteurs/benq-tk710sti",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "alternative au BenQ TK710STi",
+   "adresse": "/alternative-benq-tk710sti",
+   "type": "article",
+   "famille": "alternative",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "prix BenQ TK710",
+   "adresse": "/videoprojecteurs/benq-tk710",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "alternative au BenQ TK710",
+   "adresse": "/alternative-benq-tk710",
+   "type": "article",
+   "famille": "alternative",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "prix BenQ W2720i",
+   "adresse": "/videoprojecteurs/benq-w2720i",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "alternative au BenQ W2720i",
+   "adresse": "/alternative-benq-w2720i",
+   "type": "article",
+   "famille": "alternative",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "prix Epson EH-LS650B",
+   "adresse": "/videoprojecteurs/epson-eh-ls650b",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "alternative à l’Epson EH-LS650B",
+   "adresse": "/alternative-epson-eh-ls650b",
+   "type": "article",
+   "famille": "alternative",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "prix Valerion VisionMaster Pro2",
+   "adresse": "/videoprojecteurs/valerion-visionmaster-pro2",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "alternative au Valerion VisionMaster Pro2",
+   "adresse": "/alternative-valerion-visionmaster-pro2",
+   "type": "article",
+   "famille": "alternative",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "prix Epson EH-LS800B",
+   "adresse": "/videoprojecteurs/epson-eh-ls800b",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "alternative à l’Epson EH-LS800B",
+   "adresse": "/alternative-epson-eh-ls800b",
+   "type": "article",
+   "famille": "alternative",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "prix Samsung The Premiere LPU7D",
+   "adresse": "/videoprojecteurs/samsung-the-premiere-lpu7d",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "alternative au Samsung The Premiere LPU7D",
+   "adresse": "/alternative-samsung-the-premiere-lpu7d",
+   "type": "article",
+   "famille": "alternative",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "prix Epson EH-TW7100",
+   "adresse": "/videoprojecteurs/epson-eh-tw7100",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "alternative à l’Epson EH-TW7100",
+   "adresse": "/alternative-epson-eh-tw7100",
+   "type": "article",
+   "famille": "alternative",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "prix Hisense PX3-Pro",
+   "adresse": "/videoprojecteurs/hisense-px3-pro",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "alternative à l’Hisense PX3-Pro",
+   "adresse": "/alternative-hisense-px3-pro",
+   "type": "article",
+   "famille": "alternative",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "prix XGIMI Aura 2",
+   "adresse": "/videoprojecteurs/xgimi-aura-2",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "alternative au XGIMI Aura 2",
+   "adresse": "/alternative-xgimi-aura-2",
+   "type": "article",
+   "famille": "alternative",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "prix Hisense C2 Ultra",
+   "adresse": "/videoprojecteurs/hisense-c2-ultra",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "alternative à l’Hisense C2 Ultra",
+   "adresse": "/alternative-hisense-c2-ultra",
+   "type": "article",
+   "famille": "alternative",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "prix TCL A1s",
+   "adresse": "/videoprojecteurs/tcl-a1s",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "alternative au TCL A1s",
+   "adresse": "/alternative-tcl-a1s",
+   "type": "article",
+   "famille": "alternative",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "prix XGIMI MoGo 2 Pro",
+   "adresse": "/videoprojecteurs/xgimi-mogo-2-pro",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "alternative au XGIMI MoGo 2 Pro",
+   "adresse": "/alternative-xgimi-mogo-2-pro",
+   "type": "article",
+   "famille": "alternative",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "prix XGIMI MoGo 4 Laser",
+   "adresse": "/videoprojecteurs/xgimi-mogo-4-laser",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "alternative au XGIMI MoGo 4 Laser",
+   "adresse": "/alternative-xgimi-mogo-4-laser",
+   "type": "article",
+   "famille": "alternative",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "prix XGIMI Vibe One",
+   "adresse": "/videoprojecteurs/xgimi-vibe-one",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "alternative au XGIMI Vibe One",
+   "adresse": "/alternative-xgimi-vibe-one",
+   "type": "article",
+   "famille": "alternative",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "prix TCL C1",
+   "adresse": "/videoprojecteurs/tcl-c1",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "alternative au TCL C1",
+   "adresse": "/alternative-tcl-c1",
+   "type": "article",
+   "famille": "alternative",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "prix Nebula Capsule 3 Laser",
+   "adresse": "/videoprojecteurs/nebula-capsule-3-laser",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "alternative au Nebula Capsule 3 Laser",
+   "adresse": "/alternative-nebula-capsule-3-laser",
+   "type": "article",
+   "famille": "alternative",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "prix XGIMI MoGo 3 Pro",
+   "adresse": "/videoprojecteurs/xgimi-mogo-3-pro",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "alternative au XGIMI MoGo 3 Pro",
+   "adresse": "/alternative-xgimi-mogo-3-pro",
+   "type": "article",
+   "famille": "alternative",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "prix Samsung The Freestyle 2",
+   "adresse": "/videoprojecteurs/samsung-the-freestyle-2",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "XGIMI Aura 2 ou Hisense PX3-Pro",
+   "adresse": "/comparatif/xgimi-aura-2-vs-hisense-px3-pro",
+   "type": "duel",
+   "famille": "alternative",
+   "statut": "servie"
+  },
+  {
+   "requete": "XGIMI Mira Pro vs XGIMI Aura 2",
+   "adresse": "/comparatif/xgimi-mira-pro-vs-xgimi-aura-2",
+   "type": "duel",
+   "famille": "alternative",
+   "statut": "servie"
+  },
+  {
+   "requete": "XGIMI Mira Pro ou XGIMI Aura 2",
+   "adresse": "/comparatif/xgimi-mira-pro-vs-xgimi-aura-2",
+   "type": "duel",
+   "famille": "alternative",
+   "statut": "servie"
+  },
+  {
+   "requete": "Nebula Capsule 3 Laser ou XGIMI MoGo 4 Laser",
+   "adresse": "/comparatif/nebula-capsule-3-laser-vs-xgimi-mogo-4-laser",
+   "type": "duel",
+   "famille": "alternative",
+   "statut": "servie"
+  },
+  {
+   "requete": "Hisense C2 Ultra ou XGIMI Horizon 20 Max",
+   "adresse": "/comparatif/hisense-c2-ultra-vs-xgimi-horizon-20-max",
+   "type": "duel",
+   "famille": "alternative",
+   "statut": "servie"
+  },
+  {
+   "requete": "Valerion VisionMaster Pro2 vs XGIMI Horizon 20 Max",
+   "adresse": "/comparatif/valerion-visionmaster-pro2-vs-xgimi-horizon-20-max",
+   "type": "duel",
+   "famille": "alternative",
+   "statut": "servie"
+  },
+  {
+   "requete": "Valerion VisionMaster Pro2 ou XGIMI Horizon 20 Max",
+   "adresse": "/comparatif/valerion-visionmaster-pro2-vs-xgimi-horizon-20-max",
+   "type": "duel",
+   "famille": "alternative",
+   "statut": "servie"
+  },
+  {
+   "requete": "BenQ TK710 vs BenQ W2720i",
+   "adresse": "/comparatif/benq-tk710-vs-benq-w2720i",
+   "type": "duel",
+   "famille": "alternative",
+   "statut": "servie"
+  },
+  {
+   "requete": "BenQ TK710 ou BenQ W2720i",
+   "adresse": "/comparatif/benq-tk710-vs-benq-w2720i",
+   "type": "duel",
+   "famille": "alternative",
+   "statut": "servie"
+  },
+  {
+   "requete": "BenQ TK710 vs Epson EH-TW7100",
+   "adresse": "/comparatif/benq-tk710-vs-epson-eh-tw7100",
+   "type": "duel",
+   "famille": "alternative",
+   "statut": "servie"
+  },
+  {
+   "requete": "BenQ TK710 ou Epson EH-TW7100",
+   "adresse": "/comparatif/benq-tk710-vs-epson-eh-tw7100",
+   "type": "duel",
+   "famille": "alternative",
+   "statut": "servie"
+  },
+  {
+   "requete": "XGIMI Horizon S Max vs XGIMI Horizon 20",
+   "adresse": "/comparatif/xgimi-horizon-s-max-vs-xgimi-horizon-20",
+   "type": "duel",
+   "famille": "alternative",
+   "statut": "servie"
+  },
+  {
+   "requete": "XGIMI Horizon S Max ou XGIMI Horizon 20",
+   "adresse": "/comparatif/xgimi-horizon-s-max-vs-xgimi-horizon-20",
+   "type": "duel",
+   "famille": "alternative",
+   "statut": "servie"
+  },
+  {
+   "requete": "TCL C1 ou XGIMI Vibe One",
+   "adresse": "/comparatif/tcl-c1-vs-xgimi-vibe-one",
+   "type": "duel",
+   "famille": "alternative",
+   "statut": "servie"
+  },
+  {
+   "requete": "Epson EH-LS800B vs Hisense PX3-Pro",
+   "adresse": "/comparatif/epson-eh-ls800b-vs-hisense-px3-pro",
+   "type": "duel",
+   "famille": "alternative",
+   "statut": "servie"
+  },
+  {
+   "requete": "Epson EH-LS800B ou Hisense PX3-Pro",
+   "adresse": "/comparatif/epson-eh-ls800b-vs-hisense-px3-pro",
+   "type": "duel",
+   "famille": "alternative",
+   "statut": "servie"
+  },
+  {
+   "requete": "TCL C1 vs TCL A1s",
+   "adresse": "/comparatif/tcl-c1-vs-tcl-a1s",
+   "type": "duel",
+   "famille": "alternative",
+   "statut": "servie"
+  },
+  {
+   "requete": "TCL C1 ou TCL A1s",
+   "adresse": "/comparatif/tcl-c1-vs-tcl-a1s",
+   "type": "duel",
+   "famille": "alternative",
+   "statut": "servie"
+  },
+  {
+   "requete": "meilleur vidéoprojecteur à emporter",
+   "adresse": "/videoprojecteur-portable",
+   "type": "hub",
+   "famille": "caracteristique",
+   "statut": "servie"
+  },
+  {
+   "requete": "vidéoprojecteur à emporter",
+   "adresse": "/videoprojecteur-portable",
+   "type": "hub",
+   "famille": "caracteristique",
+   "statut": "servie"
+  },
+  {
+   "requete": "meilleur vidéoprojecteur pour regarder le sport",
+   "adresse": "/videoprojecteur-match",
+   "type": "hub",
+   "famille": "persona",
+   "statut": "servie"
+  },
+  {
+   "requete": "vidéoprojecteur pour regarder le sport",
+   "adresse": "/videoprojecteur-match",
+   "type": "hub",
+   "famille": "persona",
+   "statut": "servie"
+  },
+  {
+   "requete": "vidéoprojecteur pour jouer",
+   "adresse": "/videoprojecteur-gaming",
+   "type": "hub",
+   "famille": "persona",
+   "statut": "servie"
+  },
+  {
+   "requete": "meilleur vidéoprojecteur pour un petit salon",
+   "adresse": "/videoprojecteur-courte-focale",
+   "type": "hub",
+   "famille": "persona",
+   "statut": "servie"
+  },
+  {
+   "requete": "vidéoprojecteur pour un petit salon",
+   "adresse": "/videoprojecteur-courte-focale",
+   "type": "hub",
+   "famille": "persona",
+   "statut": "servie"
+  },
+  {
+   "requete": "meilleur vidéoprojecteur avec 2 à 3 m de recul",
+   "adresse": "/videoprojecteur-2-3-metres",
+   "type": "hub",
+   "famille": "caracteristique",
+   "statut": "servie"
+  },
+  {
+   "requete": "vidéoprojecteur avec 2 à 3 m de recul",
+   "adresse": "/videoprojecteur-2-3-metres",
+   "type": "hub",
+   "famille": "caracteristique",
+   "statut": "servie"
+  },
+  {
+   "requete": "meilleur vidéoprojecteur avec 3 à 5 m de recul",
+   "adresse": "/videoprojecteur-3-5-metres",
+   "type": "hub",
+   "famille": "caracteristique",
+   "statut": "servie"
+  },
+  {
+   "requete": "vidéoprojecteur avec 3 à 5 m de recul",
+   "adresse": "/videoprojecteur-3-5-metres",
+   "type": "hub",
+   "famille": "caracteristique",
+   "statut": "servie"
+  },
+  {
+   "requete": "meilleur vidéoprojecteur à fixer au plafond",
+   "adresse": "/videoprojecteur-plafond",
+   "type": "hub",
+   "famille": "caracteristique",
+   "statut": "servie"
+  },
+  {
+   "requete": "écran vidéoprojecteur",
+   "adresse": "/guides/mur-ou-ecran-videoprojecteur",
+   "type": "article",
+   "famille": "accessoire",
+   "statut": "servie"
+  },
+  {
+   "requete": "écran pour vidéoprojecteur",
+   "adresse": "/guides/mur-ou-ecran-videoprojecteur",
+   "type": "article",
+   "famille": "accessoire",
+   "statut": "servie"
+  },
+  {
+   "requete": "toile vidéoprojecteur",
+   "adresse": "/guides/mur-ou-ecran-videoprojecteur",
+   "type": "article",
+   "famille": "accessoire",
+   "statut": "servie"
+  },
+  {
+   "requete": "toile pour vidéoprojecteur",
+   "adresse": "/guides/mur-ou-ecran-videoprojecteur",
+   "type": "article",
+   "famille": "accessoire",
+   "statut": "servie"
+  },
+  {
+   "requete": "support vidéoprojecteur",
+   "adresse": "/guides/support-videoprojecteur",
+   "type": "article",
+   "famille": "accessoire",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "support pour vidéoprojecteur",
+   "adresse": "/guides/support-videoprojecteur",
+   "type": "article",
+   "famille": "accessoire",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "lampe vidéoprojecteur",
+   "adresse": "/guides/lampe-videoprojecteur",
+   "type": "article",
+   "famille": "accessoire",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "lampe pour vidéoprojecteur",
+   "adresse": "/guides/lampe-videoprojecteur",
+   "type": "article",
+   "famille": "accessoire",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "ampoule vidéoprojecteur",
+   "adresse": "/guides/ampoule-videoprojecteur",
+   "type": "article",
+   "famille": "accessoire",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "ampoule pour vidéoprojecteur",
+   "adresse": "/guides/ampoule-videoprojecteur",
+   "type": "article",
+   "famille": "accessoire",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "télécommande vidéoprojecteur",
+   "adresse": "/guides/telecommande-videoprojecteur",
+   "type": "article",
+   "famille": "accessoire",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "télécommande pour vidéoprojecteur",
+   "adresse": "/guides/telecommande-videoprojecteur",
+   "type": "article",
+   "famille": "accessoire",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "meuble vidéoprojecteur",
+   "adresse": "/guides/meuble-videoprojecteur",
+   "type": "article",
+   "famille": "accessoire",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "meuble pour vidéoprojecteur",
+   "adresse": "/guides/meuble-videoprojecteur",
+   "type": "article",
+   "famille": "accessoire",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "cable vidéoprojecteur",
+   "adresse": "/guides/cable-videoprojecteur",
+   "type": "article",
+   "famille": "accessoire",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "cable pour vidéoprojecteur",
+   "adresse": "/guides/cable-videoprojecteur",
+   "type": "article",
+   "famille": "accessoire",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "hdmi vidéoprojecteur",
+   "adresse": "/guides/hdmi-videoprojecteur",
+   "type": "article",
+   "famille": "accessoire",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "hdmi pour vidéoprojecteur",
+   "adresse": "/guides/hdmi-videoprojecteur",
+   "type": "article",
+   "famille": "accessoire",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "trépied vidéoprojecteur",
+   "adresse": "/guides/trepied-videoprojecteur",
+   "type": "article",
+   "famille": "accessoire",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "trépied pour vidéoprojecteur",
+   "adresse": "/guides/trepied-videoprojecteur",
+   "type": "article",
+   "famille": "accessoire",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "pied vidéoprojecteur",
+   "adresse": "/guides/pied-videoprojecteur",
+   "type": "article",
+   "famille": "accessoire",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "pied pour vidéoprojecteur",
+   "adresse": "/guides/pied-videoprojecteur",
+   "type": "article",
+   "famille": "accessoire",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "sacoche vidéoprojecteur",
+   "adresse": "/guides/sacoche-videoprojecteur",
+   "type": "article",
+   "famille": "accessoire",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "sacoche pour vidéoprojecteur",
+   "adresse": "/guides/sacoche-videoprojecteur",
+   "type": "article",
+   "famille": "accessoire",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "housse vidéoprojecteur",
+   "adresse": "/guides/housse-videoprojecteur",
+   "type": "article",
+   "famille": "accessoire",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "housse pour vidéoprojecteur",
+   "adresse": "/guides/housse-videoprojecteur",
+   "type": "article",
+   "famille": "accessoire",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "lunettes vidéoprojecteur",
+   "adresse": "/guides/lunettes-videoprojecteur",
+   "type": "article",
+   "famille": "accessoire",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "lunettes pour vidéoprojecteur",
+   "adresse": "/guides/lunettes-videoprojecteur",
+   "type": "article",
+   "famille": "accessoire",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "enceinte vidéoprojecteur",
+   "adresse": "/guides/enceinte-videoprojecteur",
+   "type": "article",
+   "famille": "accessoire",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "enceinte pour vidéoprojecteur",
+   "adresse": "/guides/enceinte-videoprojecteur",
+   "type": "article",
+   "famille": "accessoire",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "barre de son vidéoprojecteur",
+   "adresse": "/guides/barre-de-son-videoprojecteur",
+   "type": "article",
+   "famille": "accessoire",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "barre de son pour vidéoprojecteur",
+   "adresse": "/guides/barre-de-son-videoprojecteur",
+   "type": "article",
+   "famille": "accessoire",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "chromecast vidéoprojecteur",
+   "adresse": "/guides/chromecast-videoprojecteur",
+   "type": "article",
+   "famille": "accessoire",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "chromecast pour vidéoprojecteur",
+   "adresse": "/guides/chromecast-videoprojecteur",
+   "type": "article",
+   "famille": "accessoire",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "fire tv vidéoprojecteur",
+   "adresse": "/guides/fire-tv-videoprojecteur",
+   "type": "article",
+   "famille": "accessoire",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "fire tv pour vidéoprojecteur",
+   "adresse": "/guides/fire-tv-videoprojecteur",
+   "type": "article",
+   "famille": "accessoire",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "luminosité vidéoprojecteur",
+   "adresse": "/guides/luminosite-videoprojecteur",
+   "type": "article",
+   "famille": "definition",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "image la plus petite vidéoprojecteur",
+   "adresse": "/guides/image-la-plus-petite-videoprojecteur",
+   "type": "article",
+   "famille": "definition",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "image la plus grande vidéoprojecteur",
+   "adresse": "/guides/image-la-plus-grande-videoprojecteur",
+   "type": "article",
+   "famille": "definition",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "latence en jeu vidéoprojecteur",
+   "adresse": "/guides/latence-en-jeu-videoprojecteur",
+   "type": "article",
+   "famille": "definition",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "haut-parleurs vidéoprojecteur",
+   "adresse": "/guides/haut-parleurs-videoprojecteur",
+   "type": "article",
+   "famille": "definition",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "bruit vidéoprojecteur",
+   "adresse": "/guides/bruit-videoprojecteur",
+   "type": "article",
+   "famille": "definition",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "poids vidéoprojecteur",
+   "adresse": "/guides/poids-videoprojecteur",
+   "type": "article",
+   "famille": "definition",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "comment installer un vidéoprojecteur",
+   "adresse": "/guides/installer-videoprojecteur",
+   "type": "article",
+   "famille": "probleme",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "comment entretenir un vidéoprojecteur",
+   "adresse": "/guides/entretenir-videoprojecteur",
+   "type": "article",
+   "famille": "probleme",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "comment nettoyer un vidéoprojecteur",
+   "adresse": "/guides/entretenir-videoprojecteur",
+   "type": "article",
+   "famille": "probleme",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "vidéoprojecteur ne s’allume pas",
+   "adresse": "/guides/videoprojecteur-ne-s-allume-pas",
+   "type": "article",
+   "famille": "probleme",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "prix d’un vidéoprojecteur",
+   "adresse": "/prix-videoprojecteur",
+   "type": "hub",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix du vidéoprojecteur",
+   "adresse": "/prix-videoprojecteur",
+   "type": "hub",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix vidéoprojecteurs",
+   "adresse": "/prix-videoprojecteur",
+   "type": "hub",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "vidéoprojecteur prix",
+   "adresse": "/prix-videoprojecteur",
+   "type": "hub",
+   "famille": "prix",
+   "statut": "servie"
   }
  ]
 }

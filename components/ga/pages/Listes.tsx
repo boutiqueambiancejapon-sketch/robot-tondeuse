@@ -25,6 +25,27 @@ function Tete({ crumb, titre, intro, sous }: { crumb: string; titre: string; int
   )
 }
 
+/** Liste notée (rang, photo, nom, chiffres, prix, note) : classements et hubs par budget. */
+export function ListeNotee({ items, local = false }: { items: ProduitA[]; local?: boolean }) {
+  return (
+    <ol className="liste">
+      {items.map((x, i) => (
+        <li key={x.p.id}>
+          <Link href={x.href} className="ligne">
+            <span className="rank">{local ? i + 1 : x.rang}</span>
+            <PhotoA src={x.p.image} nom={x.nom} marque={x.p.marque} taille={72} />
+            <span className="carte-txt">
+              <b>{x.nom}</b>
+              <span className="meta">{[x.meta, x.p.prix_eur ? euros(x.p.prix_eur) : null].filter(Boolean).join(' · ')}</span>
+            </span>
+            <NoteA note={x.note.note} />
+          </Link>
+        </li>
+      ))}
+    </ol>
+  )
+}
+
 export function ClassementA({ a, f, c }: { a: SiteA; f: FichesSite; c: SiteA['classements'][number] }) {
   const items = classementA(f, c.prixMax)
   const releve = dateReleveA(f)
@@ -32,21 +53,7 @@ export function ClassementA({ a, f, c }: { a: SiteA; f: FichesSite; c: SiteA['cl
     <main className="wrap" id="main-content">
       <Tete crumb="Classement" titre={c.titre} intro={c.intro} sous={`${items.length} robots notés${releve ? ` · prix Amazon du ${dateFr(releve)}` : ''}`} />
       <PodiumA items={items} />
-      <ol className="liste">
-        {items.map((x) => (
-          <li key={x.p.id}>
-            <Link href={x.href} className="ligne">
-              <span className="rank">{x.rang}</span>
-              <PhotoA src={x.p.image} nom={x.nom} marque={x.p.marque} taille={72} />
-              <span className="carte-txt">
-                <b>{x.nom}</b>
-                <span className="meta">{[x.meta, x.p.prix_eur ? euros(x.p.prix_eur) : null].filter(Boolean).join(' · ')}</span>
-              </span>
-              <NoteA note={x.note.note} />
-            </Link>
-          </li>
-        ))}
-      </ol>
+      <ListeNotee items={items} />
       <p className="sub">{a.noteMethode}</p>
     </main>
   )

@@ -3,6 +3,8 @@
  * Vidéoprojecteur ; maquette /var/www/toutou-maquettes/apercu/videoprojecteur/c/). Même moteur que le gabarit A
  * (catalogue, barème, relevé Amazon) ; le site fournit ses textes et ses règles (niches/<site>/gabarit-c.ts).
  */
+import type { BudgetsNiche } from '@/lib/budgets'
+import type { MesurePrix, PrixNiche } from '@/lib/prix'
 import type { LienMenu } from '@/niches/types'
 
 /**
@@ -36,8 +38,9 @@ export type PageUsageC = {
   ancre?: string
   amazon?: AmazonHubC
   /**
-   * Hub par budget (« moins de 500 € », propriétaire 06/12/2026) : palier en euros. Servi dès qu'il a un modèle à
-   * montrer ; noindex et hors plan du site sous 3 modèles notés ; rangé dans la colonne « Budget » du menu et du pied.
+   * Hub par budget (« moins de 500 € », propriétaire 06/12/2026) : palier en euros. Jamais écrit à la main : la page est
+   * générée depuis `SiteC.budgets` (lib/budgets.ts). Servie dès qu'elle a un modèle à montrer ; noindex et hors plan du
+   * site sous 3 modèles notés ; rangée dans la colonne « Budget » du menu et du pied.
    */
   budget?: number
 }
@@ -75,6 +78,8 @@ export type SiteC = {
   /** Modèles de la même gamme (ids du catalogue), montrés ensemble sur la fiche. */
   gammes: string[][]
   usages: PageUsageC[]
+  /** Hubs par budget : produit, caractéristiques comparées, paliers déclarés (adresse gardée, texte en complément). */
+  budgets?: BudgetsNiche
   reculs: PageReculC[]
   guide: PageTexteC
   /** texte : sections rédigées en bas de la page marque, avant les sections calculées (règle des 500 mots, 05/12/2026). */
@@ -86,6 +91,12 @@ export type SiteC = {
   noteMethode: string
   /** Page /guides (index par thème des articles de niches/<site>/articles) ; textes par défaut sinon (components/gc/routes.tsx). */
   guides?: { titre: string; description: string; intro: string; themes?: ThemeGuidesC[] }
+  /**
+   * Page « Prix d'un <produit> » (lib/prix.ts, propriétaire 06/12/2026) : types comparés (hubs d'usage existants, repris
+   * avec leur règle) et mesures d'une tranche de prix à l'autre (médiane d'un champ, ou part des modèles qui tiennent
+   * une règle). Texte calculé ; `sections` et `faq` rédigées s'ajoutent.
+   */
+  prix?: PrixNiche & { types: { usage: string; nom: string }[]; mesures: (Omit<MesurePrix, 'champ'> & { champ?: string; regle?: RegleC })[] }
   /** Duels X vs Y servis à /comparatif/<a>-vs-<b> (lib/gc/duels.ts) : paires réellement cherchées, modèles notés seulement. */
   duels?: DuelC[]
 }

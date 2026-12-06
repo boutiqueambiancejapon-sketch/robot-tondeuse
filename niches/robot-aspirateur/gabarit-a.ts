@@ -72,8 +72,19 @@ export const gabaritA: SiteA = {
   },
   classements: [
     { slug: 'meilleur-robot-aspirateur', titre: 'Meilleur robot aspirateur laveur : le classement', description: 'Les robots aspirateurs laveurs du site classés par note sur 10, calculée sur les fiches des marques. Prix Amazon datés.', intro: 'Note sur 10 tirée des fiches officielles : aspiration, autonomie, eau chaude, relevage de la serpillière, seuils, bruit et prix. Un critère non publié ne compte ni pour ni contre.' },
-    { slug: 'meilleur-robot-aspirateur-moins-500-euros', titre: 'Robot aspirateur laveur à moins de 500 € : le classement', description: 'Les robots aspirateurs laveurs notés et vendus moins de 500 € sur Amazon au dernier relevé.', intro: 'Seuls les robots vendus 500 € ou moins sur Amazon au dernier relevé entrent ici. Le prix bouge chaque jour : la date est sous chaque prix.', prixMax: 500 },
   ],
+  // Hubs par budget générés par le moteur (lib/budgets.ts, 06/12/2026) : aucun texte propre à la niche, seulement le
+  // produit et les chiffres comparés. Le palier de 500 € garde l'adresse de l'ancien classement.
+  budgets: {
+    un: 'robot aspirateur',
+    des: 'robots aspirateurs',
+    slug: 'robot-aspirateur',
+    atouts: [
+      { champ: 'aspiration_pa', titre: 'l’aspiration la plus forte', unite: 'Pa' },
+      { champ: 'hauteur_mm', titre: 'la hauteur la plus basse', unite: 'mm', sens: 'moins' },
+    ],
+    paliers: [{ max: 500, slug: 'meilleur-robot-aspirateur-moins-500-euros' }],
+  },
   logement: [
     { id: 'surface', label: 'Surface', reponses: [
       { id: 'petite', label: 'Moins de 60 m²' },

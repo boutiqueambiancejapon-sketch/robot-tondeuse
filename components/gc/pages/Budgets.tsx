@@ -1,5 +1,5 @@
 /**
- * Maillage des hubs par budget (propriétaire, 06/12/2026) : bloc « Autres vidéoprojecteurs à moins de X € » de la
+ * Maillage des hubs par budget (propriétaire, 06/12/2026) : bloc « Autres <produits> à moins de X € » de la
  * fiche (palier indexable juste au-dessus du prix du jour) et liste des paliers sous le classement et sur chaque hub.
  */
 import Link from 'next/link'
@@ -7,7 +7,8 @@ import { euros } from '@/lib/ga/format'
 import type { ProduitA } from '@/lib/ga/donnees'
 import { budgetAuDessus, budgetsIndexables, budgetsServis, notesUsage } from '@/lib/gc/donnees'
 import type { SiteC } from '@/lib/gc/types'
-import { lumTxt, prixV2 } from '@/lib/gc/v2'
+import { prixV2 } from '@/lib/gc/v2'
+import { valeurAtout } from '@/lib/budgets'
 import { noteFr } from '@/lib/note-objective'
 import type { FichesSite } from '@/niches/types'
 import { Mini } from './Mini'
@@ -23,7 +24,7 @@ export function BudgetFiche({ c, f, x }: { c: SiteC; f: FichesSite; x: ProduitA 
     <section className="sect">
       <h2>{`Autres ${c.produit[1]} à moins de ${euros(u.budget!)}`}</h2>
       {top.map((y) => (
-        <Mini key={y.p.id} f={f} y={y} motif={`${noteFr(y.note.note!)}/10 · ${lumTxt(y.p)}`} />
+        <Mini key={y.p.id} f={f} y={y} motif={[`${noteFr(y.note.note!)}/10`, ...(c.budgets?.atouts ?? []).slice(0, 1).map((a) => valeurAtout(a, { id: y.p.id, nom: y.nom, note: y.note.note, prix: null, valeurs: y.p.caracteristiques }))].filter(Boolean).join(' · ')} />
       ))}
       <p className="marge">
         <Link className="btn btn-ligne" href={`/${u.slug}`}>

@@ -1,5 +1,5 @@
 {
   "tete": ["robot aspirateur", "aspirateur robot", "robot laveur", "robot aspirateur laveur", "robot menager"],
   "marques": ["roborock", "dreame", "ecovacs", "deebot", "irobot", "roomba", "xiaomi", "eufy", "narwal", "dyson", "rowenta", "samsung", "lefant", "proscenic", "neato", "shark", "tefal", "mova", "switchbot", "yeedi", "ilife", "conga", "cecotec", "lydsto", "midea", "philips"],
-  "accessoires": ["brosse", "filtre", "sac", "serpillere", "mop", "batterie", "station", "pieces", "kit", "rouleau"]
+  "accessoires": ["brosse", "filtre", "sac", "serpilliere", "mop", "batterie", "station", "pieces", "kit", "rouleau"]
 }

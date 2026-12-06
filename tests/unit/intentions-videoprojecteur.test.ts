@@ -2,6 +2,7 @@
  * Zéro cannibalisation (propriétaire, 06/12/2026) : niches/videoprojecteur/intentions.json attribue chaque requête cible
  * à UNE seule adresse, et chaque adresse existe. Plus les règles du blog à thèmes et des duels.
  */
+import { pagePrixC } from '@/lib/gc/prix'
 import { describe, expect, it } from 'vitest'
 import fs from 'fs'
 import path from 'path'
@@ -19,7 +20,7 @@ const f = site.fiches!
 const c = site.gabaritC!
 const dossier = path.join(process.cwd(), 'niches', 'videoprojecteur', 'articles')
 const guides = guidesDe(dossier)
-type Intention = { requete: string; adresse: string; type: string; paire?: string[] }
+type Intention = { requete: string; adresse: string; type: string; paire?: string[]; famille?: string; statut?: string }
 const liste = intentions.intentions as Intention[]
 /** Requête normalisée : minuscules, sans accents ni ponctuation, espaces simples. */
 const norme = (q: string) => q.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim()
@@ -47,11 +48,13 @@ describe('carte des intentions de Meilleur Vidéoprojecteur', () => {
       ...guides.map((g) => `/guides/${g.slug}`),
       ...duelsServis(c, f).map((s) => adresseDuel(s.d)),
       ...c.marques.map((m) => adresseMarqueC(c, m.id)),
+      ...(pagePrixC(c, f)?.modeles.length ? [`/${pagePrixC(c, f)!.slug}`] : []),
     ])
     // Un duel peut sortir du site la nuit où un de ses modèles perd sa note (prix plus relevé) : il doit alors viser deux modèles du catalogue.
     const ids = new Set(f.catalogue.map((p) => p.id))
     for (const i of liste) if (i.type === 'duel' && !servies.has(i.adresse)) expect(i.paire?.every((x) => ids.has(x))).toBe(true)
-    for (const i of liste) if (i.type !== 'duel') expect(servies, i.adresse).toContain(i.adresse)
+    // Une ligne « a-produire » de la matrice (scripts/mots-cles/intentions.mjs) vise une page qui reste à écrire.
+    for (const i of liste) if (i.type !== 'duel' && i.statut !== 'a-produire') expect(servies, i.adresse).toContain(i.adresse)
   })
   it('chaque guide publié vise au moins une requête', () => {
     const visees = new Set(liste.map((i) => i.adresse))

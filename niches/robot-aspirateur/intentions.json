@@ -1,0 +1,1063 @@
+{
+ "_lire": "Une requête cible = une seule adresse (propriétaire, 06/12/2026). Lignes à la main : choix rédigés, gardés. Lignes avec « famille » : matrice du moteur (scripts/mots-cles/intentions.mjs, familles × entités de la niche) ; statut « a-produire » = page à écrire, « noindex » = page servie sous le seuil. Paliers de prix : adresse du moteur (lib/budgets.ts). Semrush : seulement pour ordonner les priorités.",
+ "maj": "2026-12-06",
+ "intentions": [
+  {
+   "requete": "meilleur robot aspirateur",
+   "adresse": "/meilleur-robot-aspirateur",
+   "type": "classement",
+   "famille": "meilleur",
+   "statut": "servie"
+  },
+  {
+   "requete": "comparatif robot aspirateur",
+   "adresse": "/meilleur-robot-aspirateur",
+   "type": "classement",
+   "famille": "meilleur",
+   "statut": "servie"
+  },
+  {
+   "requete": "classement robot aspirateur",
+   "adresse": "/meilleur-robot-aspirateur",
+   "type": "classement",
+   "famille": "meilleur",
+   "statut": "servie"
+  },
+  {
+   "requete": "quel robot aspirateur choisir",
+   "adresse": "/choisir-robot-aspirateur",
+   "type": "pilier",
+   "famille": "meilleur",
+   "statut": "servie"
+  },
+  {
+   "requete": "comment choisir un robot aspirateur",
+   "adresse": "/choisir-robot-aspirateur",
+   "type": "pilier",
+   "famille": "meilleur",
+   "statut": "servie"
+  },
+  {
+   "requete": "meilleur robot aspirateur moins de 500 euros",
+   "adresse": "/meilleur-robot-aspirateur-moins-500-euros",
+   "type": "hub",
+   "famille": "budget",
+   "statut": "servie"
+  },
+  {
+   "requete": "robot aspirateur moins de 500 euros",
+   "adresse": "/meilleur-robot-aspirateur-moins-500-euros",
+   "type": "hub",
+   "famille": "budget",
+   "statut": "servie"
+  },
+  {
+   "requete": "meilleur robot aspirateur moins de 800 euros",
+   "adresse": "/robot-aspirateur-moins-de-800-euros",
+   "type": "hub",
+   "famille": "budget",
+   "statut": "servie"
+  },
+  {
+   "requete": "robot aspirateur moins de 800 euros",
+   "adresse": "/robot-aspirateur-moins-de-800-euros",
+   "type": "hub",
+   "famille": "budget",
+   "statut": "servie"
+  },
+  {
+   "requete": "meilleur robot aspirateur moins de 1000 euros",
+   "adresse": "/robot-aspirateur-moins-de-1000-euros",
+   "type": "hub",
+   "famille": "budget",
+   "statut": "servie"
+  },
+  {
+   "requete": "robot aspirateur moins de 1000 euros",
+   "adresse": "/robot-aspirateur-moins-de-1000-euros",
+   "type": "hub",
+   "famille": "budget",
+   "statut": "servie"
+  },
+  {
+   "requete": "robot aspirateur pas cher",
+   "adresse": "/meilleur-robot-aspirateur-moins-500-euros",
+   "type": "hub",
+   "famille": "budget",
+   "statut": "servie"
+  },
+  {
+   "requete": "meilleur robot aspirateur pas cher",
+   "adresse": "/meilleur-robot-aspirateur-moins-500-euros",
+   "type": "hub",
+   "famille": "budget",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix robot aspirateur",
+   "adresse": "/prix-robot-aspirateur",
+   "type": "hub",
+   "famille": "prix",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "combien coûte un robot aspirateur",
+   "adresse": "/prix-robot-aspirateur",
+   "type": "hub",
+   "famille": "prix",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "promo robot aspirateur",
+   "adresse": "/promo-robot-aspirateur",
+   "type": "hub",
+   "famille": "promo",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "robot aspirateur black friday",
+   "adresse": "/promo-robot-aspirateur",
+   "type": "hub",
+   "famille": "promo",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "robot aspirateur soldes",
+   "adresse": "/promo-robot-aspirateur",
+   "type": "hub",
+   "famille": "promo",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "robot aspirateur Roborock",
+   "adresse": "/robot-aspirateur-roborock",
+   "type": "marque",
+   "famille": "marque",
+   "statut": "servie"
+  },
+  {
+   "requete": "meilleur robot aspirateur Roborock",
+   "adresse": "/robot-aspirateur-roborock",
+   "type": "marque",
+   "famille": "marque",
+   "statut": "servie"
+  },
+  {
+   "requete": "avis robot aspirateur Roborock",
+   "adresse": "/robot-aspirateur-roborock",
+   "type": "marque",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "robot aspirateur Dreame",
+   "adresse": "/robot-aspirateur-dreame",
+   "type": "marque",
+   "famille": "marque",
+   "statut": "servie"
+  },
+  {
+   "requete": "meilleur robot aspirateur Dreame",
+   "adresse": "/robot-aspirateur-dreame",
+   "type": "marque",
+   "famille": "marque",
+   "statut": "servie"
+  },
+  {
+   "requete": "avis robot aspirateur Dreame",
+   "adresse": "/robot-aspirateur-dreame",
+   "type": "marque",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "robot aspirateur Ecovacs",
+   "adresse": "/robot-aspirateur-ecovacs",
+   "type": "marque",
+   "famille": "marque",
+   "statut": "servie"
+  },
+  {
+   "requete": "meilleur robot aspirateur Ecovacs",
+   "adresse": "/robot-aspirateur-ecovacs",
+   "type": "marque",
+   "famille": "marque",
+   "statut": "servie"
+  },
+  {
+   "requete": "avis robot aspirateur Ecovacs",
+   "adresse": "/robot-aspirateur-ecovacs",
+   "type": "marque",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "robot aspirateur Mova",
+   "adresse": "/robot-aspirateur-mova",
+   "type": "marque",
+   "famille": "marque",
+   "statut": "servie"
+  },
+  {
+   "requete": "meilleur robot aspirateur Mova",
+   "adresse": "/robot-aspirateur-mova",
+   "type": "marque",
+   "famille": "marque",
+   "statut": "servie"
+  },
+  {
+   "requete": "avis robot aspirateur Mova",
+   "adresse": "/robot-aspirateur-mova",
+   "type": "marque",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "robot aspirateur iRobot",
+   "adresse": "/robot-aspirateur-irobot",
+   "type": "marque",
+   "famille": "marque",
+   "statut": "servie"
+  },
+  {
+   "requete": "meilleur robot aspirateur iRobot",
+   "adresse": "/robot-aspirateur-irobot",
+   "type": "marque",
+   "famille": "marque",
+   "statut": "servie"
+  },
+  {
+   "requete": "avis robot aspirateur iRobot",
+   "adresse": "/robot-aspirateur-irobot",
+   "type": "marque",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "robot aspirateur Eufy",
+   "adresse": "/robot-aspirateur-eufy",
+   "type": "marque",
+   "famille": "marque",
+   "statut": "servie"
+  },
+  {
+   "requete": "meilleur robot aspirateur Eufy",
+   "adresse": "/robot-aspirateur-eufy",
+   "type": "marque",
+   "famille": "marque",
+   "statut": "servie"
+  },
+  {
+   "requete": "avis robot aspirateur Eufy",
+   "adresse": "/robot-aspirateur-eufy",
+   "type": "marque",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "Roborock Saros 20 avis",
+   "adresse": "/robots-aspirateurs/roborock-saros-20",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Roborock Saros 20",
+   "adresse": "/robots-aspirateurs/roborock-saros-20",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "alternative au Roborock Saros 20",
+   "adresse": "/alternative-roborock-saros-20",
+   "type": "article",
+   "famille": "alternative",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "Mova Mobius 60 avis",
+   "adresse": "/robots-aspirateurs/mova-mobius-60",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mova Mobius 60",
+   "adresse": "/robots-aspirateurs/mova-mobius-60",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "alternative au Mova Mobius 60",
+   "adresse": "/alternative-mova-mobius-60",
+   "type": "article",
+   "famille": "alternative",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "Narwal Flow 2 avis",
+   "adresse": "/robots-aspirateurs/narwal-flow-2",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Narwal Flow 2",
+   "adresse": "/robots-aspirateurs/narwal-flow-2",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "alternative au Narwal Flow 2",
+   "adresse": "/alternative-narwal-flow-2",
+   "type": "article",
+   "famille": "alternative",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "Roborock Qrevo Curv 2 avis",
+   "adresse": "/robots-aspirateurs/roborock-qrevo-curv-2",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Roborock Qrevo Curv 2",
+   "adresse": "/robots-aspirateurs/roborock-qrevo-curv-2",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "alternative au Roborock Qrevo Curv 2",
+   "adresse": "/alternative-roborock-qrevo-curv-2",
+   "type": "article",
+   "famille": "alternative",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "Mova S70 Ultra Roller avis",
+   "adresse": "/robots-aspirateurs/mova-s70-ultra-roller",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mova S70 Ultra Roller",
+   "adresse": "/robots-aspirateurs/mova-s70-ultra-roller",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "alternative au Mova S70 Ultra Roller",
+   "adresse": "/alternative-mova-s70-ultra-roller",
+   "type": "article",
+   "famille": "alternative",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "iRobot Roomba Plus 675 Combo avis",
+   "adresse": "/robots-aspirateurs/irobot-roomba-plus-675-combo",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix iRobot Roomba Plus 675 Combo",
+   "adresse": "/robots-aspirateurs/irobot-roomba-plus-675-combo",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "alternative à l’iRobot Roomba Plus 675 Combo",
+   "adresse": "/alternative-irobot-roomba-plus-675-combo",
+   "type": "article",
+   "famille": "alternative",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "Ecovacs Deebot T90 Omni avis",
+   "adresse": "/robots-aspirateurs/ecovacs-deebot-t90-omni",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Ecovacs Deebot T90 Omni",
+   "adresse": "/robots-aspirateurs/ecovacs-deebot-t90-omni",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "alternative à l’Ecovacs Deebot T90 Omni",
+   "adresse": "/alternative-ecovacs-deebot-t90-omni",
+   "type": "article",
+   "famille": "alternative",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "Roborock Qrevo Edge avis",
+   "adresse": "/robots-aspirateurs/roborock-qrevo-edge",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Roborock Qrevo Edge",
+   "adresse": "/robots-aspirateurs/roborock-qrevo-edge",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "alternative au Roborock Qrevo Edge",
+   "adresse": "/alternative-roborock-qrevo-edge",
+   "type": "article",
+   "famille": "alternative",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "iRobot Roomba Plus 515 Combo avis",
+   "adresse": "/robots-aspirateurs/irobot-roomba-plus-515-combo",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix iRobot Roomba Plus 515 Combo",
+   "adresse": "/robots-aspirateurs/irobot-roomba-plus-515-combo",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "alternative à l’iRobot Roomba Plus 515 Combo",
+   "adresse": "/alternative-irobot-roomba-plus-515-combo",
+   "type": "article",
+   "famille": "alternative",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "Ecovacs Deebot T50 Pro Omni Gen3 avis",
+   "adresse": "/robots-aspirateurs/ecovacs-deebot-t50-pro-omni-gen3",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Ecovacs Deebot T50 Pro Omni Gen3",
+   "adresse": "/robots-aspirateurs/ecovacs-deebot-t50-pro-omni-gen3",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "alternative à l’Ecovacs Deebot T50 Pro Omni Gen3",
+   "adresse": "/alternative-ecovacs-deebot-t50-pro-omni-gen3",
+   "type": "article",
+   "famille": "alternative",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "Ecovacs Deebot X12 avis",
+   "adresse": "/robots-aspirateurs/ecovacs-deebot-x12",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Ecovacs Deebot X12",
+   "adresse": "/robots-aspirateurs/ecovacs-deebot-x12",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "alternative à l’Ecovacs Deebot X12",
+   "adresse": "/alternative-ecovacs-deebot-x12",
+   "type": "article",
+   "famille": "alternative",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "Ecovacs Deebot T80S Omni avis",
+   "adresse": "/robots-aspirateurs/ecovacs-deebot-t80s-omni",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Ecovacs Deebot T80S Omni",
+   "adresse": "/robots-aspirateurs/ecovacs-deebot-t80s-omni",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "alternative à l’Ecovacs Deebot T80S Omni",
+   "adresse": "/alternative-ecovacs-deebot-t80s-omni",
+   "type": "article",
+   "famille": "alternative",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "Roborock Saros Z70 avis",
+   "adresse": "/robots-aspirateurs/roborock-saros-z70",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Roborock Saros Z70",
+   "adresse": "/robots-aspirateurs/roborock-saros-z70",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "alternative au Roborock Saros Z70",
+   "adresse": "/alternative-roborock-saros-z70",
+   "type": "article",
+   "famille": "alternative",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "iRobot Roomba Combo 2 Essential avis",
+   "adresse": "/robots-aspirateurs/irobot-roomba-combo-2-essential",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix iRobot Roomba Combo 2 Essential",
+   "adresse": "/robots-aspirateurs/irobot-roomba-combo-2-essential",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Dreame L10s Ultra Gen 2 avis",
+   "adresse": "/robots-aspirateurs/dreame-l10s-ultra-gen-2",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Dreame L10s Ultra Gen 2",
+   "adresse": "/robots-aspirateurs/dreame-l10s-ultra-gen-2",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Roborock Q10 S5+ avis",
+   "adresse": "/robots-aspirateurs/roborock-q10-s5-plus",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Roborock Q10 S5+",
+   "adresse": "/robots-aspirateurs/roborock-q10-s5-plus",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Eufy Omni E25 avis",
+   "adresse": "/robots-aspirateurs/eufy-omni-e25",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Eufy Omni E25",
+   "adresse": "/robots-aspirateurs/eufy-omni-e25",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mova Z60 Ultra Roller avis",
+   "adresse": "/robots-aspirateurs/mova-z60-ultra-roller",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mova Z60 Ultra Roller",
+   "adresse": "/robots-aspirateurs/mova-z60-ultra-roller",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Dreame Aqua20 Pro Ultra Roller avis",
+   "adresse": "/robots-aspirateurs/dreame-aqua20-pro-ultra-roller",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Dreame Aqua20 Pro Ultra Roller",
+   "adresse": "/robots-aspirateurs/dreame-aqua20-pro-ultra-roller",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Eufy Omni C20 avis",
+   "adresse": "/robots-aspirateurs/eufy-omni-c20",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Eufy Omni C20",
+   "adresse": "/robots-aspirateurs/eufy-omni-c20",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Roborock Saros 20 vs Narwal Flow 2",
+   "adresse": "/roborock-saros-20-vs-narwal-flow-2",
+   "type": "duel",
+   "famille": "alternative",
+   "statut": "servie"
+  },
+  {
+   "requete": "Roborock Saros 20 ou Narwal Flow 2",
+   "adresse": "/roborock-saros-20-vs-narwal-flow-2",
+   "type": "duel",
+   "famille": "alternative",
+   "statut": "servie"
+  },
+  {
+   "requete": "Roborock Qrevo Curv 2 vs Ecovacs Deebot T90 Omni",
+   "adresse": "/roborock-qrevo-curv-2-vs-ecovacs-deebot-t90-omni",
+   "type": "duel",
+   "famille": "alternative",
+   "statut": "servie"
+  },
+  {
+   "requete": "Roborock Qrevo Curv 2 ou Ecovacs Deebot T90 Omni",
+   "adresse": "/roborock-qrevo-curv-2-vs-ecovacs-deebot-t90-omni",
+   "type": "duel",
+   "famille": "alternative",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mova S70 Ultra Roller vs Ecovacs Deebot X12",
+   "adresse": "/mova-s70-ultra-roller-vs-ecovacs-deebot-x12",
+   "type": "duel",
+   "famille": "alternative",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mova S70 Ultra Roller ou Ecovacs Deebot X12",
+   "adresse": "/mova-s70-ultra-roller-vs-ecovacs-deebot-x12",
+   "type": "duel",
+   "famille": "alternative",
+   "statut": "servie"
+  },
+  {
+   "requete": "Ecovacs Deebot T80S Omni vs Ecovacs Deebot T50 Pro Omni Gen3",
+   "adresse": "/ecovacs-deebot-t80s-omni-vs-ecovacs-deebot-t50-pro-omni-gen3",
+   "type": "duel",
+   "famille": "alternative",
+   "statut": "servie"
+  },
+  {
+   "requete": "Ecovacs Deebot T80S Omni ou Ecovacs Deebot T50 Pro Omni Gen3",
+   "adresse": "/ecovacs-deebot-t80s-omni-vs-ecovacs-deebot-t50-pro-omni-gen3",
+   "type": "duel",
+   "famille": "alternative",
+   "statut": "servie"
+  },
+  {
+   "requete": "iRobot Roomba Plus 675 Combo vs Eufy Omni E25",
+   "adresse": "/irobot-roomba-plus-675-combo-vs-eufy-omni-e25",
+   "type": "duel",
+   "famille": "alternative",
+   "statut": "servie"
+  },
+  {
+   "requete": "iRobot Roomba Plus 675 Combo ou Eufy Omni E25",
+   "adresse": "/irobot-roomba-plus-675-combo-vs-eufy-omni-e25",
+   "type": "duel",
+   "famille": "alternative",
+   "statut": "servie"
+  },
+  {
+   "requete": "Eufy Omni C20 vs iRobot Roomba Plus 515 Combo",
+   "adresse": "/eufy-omni-c20-vs-irobot-roomba-plus-515-combo",
+   "type": "duel",
+   "famille": "alternative",
+   "statut": "servie"
+  },
+  {
+   "requete": "Eufy Omni C20 ou iRobot Roomba Plus 515 Combo",
+   "adresse": "/eufy-omni-c20-vs-irobot-roomba-plus-515-combo",
+   "type": "duel",
+   "famille": "alternative",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mova Z60 Ultra Roller vs Mova Mobius 60",
+   "adresse": "/mova-z60-ultra-roller-vs-mova-mobius-60",
+   "type": "duel",
+   "famille": "alternative",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mova Z60 Ultra Roller ou Mova Mobius 60",
+   "adresse": "/mova-z60-ultra-roller-vs-mova-mobius-60",
+   "type": "duel",
+   "famille": "alternative",
+   "statut": "servie"
+  },
+  {
+   "requete": "Dreame L10s Ultra Gen 2 vs Roborock Q10 S5+",
+   "adresse": "/dreame-l10s-ultra-gen-2-vs-roborock-q10-s5-plus",
+   "type": "duel",
+   "famille": "alternative",
+   "statut": "servie"
+  },
+  {
+   "requete": "Dreame L10s Ultra Gen 2 ou Roborock Q10 S5+",
+   "adresse": "/dreame-l10s-ultra-gen-2-vs-roborock-q10-s5-plus",
+   "type": "duel",
+   "famille": "alternative",
+   "statut": "servie"
+  },
+  {
+   "requete": "meilleur robot aspirateur poils d’animaux : 20 000 pa ou plus",
+   "adresse": "/robots-aspirateurs/animaux",
+   "type": "hub",
+   "famille": "caracteristique",
+   "statut": "servie"
+  },
+  {
+   "requete": "robot aspirateur poils d’animaux : 20 000 pa ou plus",
+   "adresse": "/robots-aspirateurs/animaux",
+   "type": "hub",
+   "famille": "caracteristique",
+   "statut": "servie"
+  },
+  {
+   "requete": "meilleur robot aspirateur serpillière lavée à 75 °c ou plus",
+   "adresse": "/robots-aspirateurs/eau-chaude",
+   "type": "hub",
+   "famille": "caracteristique",
+   "statut": "servie"
+  },
+  {
+   "requete": "robot aspirateur serpillière lavée à 75 °c ou plus",
+   "adresse": "/robots-aspirateurs/eau-chaude",
+   "type": "hub",
+   "famille": "caracteristique",
+   "statut": "servie"
+  },
+  {
+   "requete": "meilleur robot aspirateur moins de 500 €",
+   "adresse": "/robots-aspirateurs/moins-de-500-euros",
+   "type": "hub",
+   "famille": "caracteristique",
+   "statut": "servie"
+  },
+  {
+   "requete": "robot aspirateur moins de 500 €",
+   "adresse": "/robots-aspirateurs/moins-de-500-euros",
+   "type": "hub",
+   "famille": "caracteristique",
+   "statut": "servie"
+  },
+  {
+   "requete": "meilleur robot aspirateur 9,5 cm de haut ou moins",
+   "adresse": "/robots-aspirateurs/extra-plats",
+   "type": "hub",
+   "famille": "caracteristique",
+   "statut": "servie"
+  },
+  {
+   "requete": "robot aspirateur 9,5 cm de haut ou moins",
+   "adresse": "/robots-aspirateurs/extra-plats",
+   "type": "hub",
+   "famille": "caracteristique",
+   "statut": "servie"
+  },
+  {
+   "requete": "meilleur robot aspirateur franchit 2 cm ou plus",
+   "adresse": "/robots-aspirateurs/seuils-2-cm",
+   "type": "hub",
+   "famille": "caracteristique",
+   "statut": "servie"
+  },
+  {
+   "requete": "robot aspirateur franchit 2 cm ou plus",
+   "adresse": "/robots-aspirateurs/seuils-2-cm",
+   "type": "hub",
+   "famille": "caracteristique",
+   "statut": "servie"
+  },
+  {
+   "requete": "meilleur robot aspirateur 25 000 pa ou plus",
+   "adresse": "/robots-aspirateurs/aspiration-25000-pa",
+   "type": "hub",
+   "famille": "caracteristique",
+   "statut": "servie"
+  },
+  {
+   "requete": "robot aspirateur 25 000 pa ou plus",
+   "adresse": "/robots-aspirateurs/aspiration-25000-pa",
+   "type": "hub",
+   "famille": "caracteristique",
+   "statut": "servie"
+  },
+  {
+   "requete": "brosse robot aspirateur",
+   "adresse": "/guides/brosse-robot-aspirateur",
+   "type": "article",
+   "famille": "accessoire",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "brosse pour robot aspirateur",
+   "adresse": "/guides/brosse-robot-aspirateur",
+   "type": "article",
+   "famille": "accessoire",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "filtre robot aspirateur",
+   "adresse": "/guides/filtre-robot-aspirateur",
+   "type": "article",
+   "famille": "accessoire",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "filtre pour robot aspirateur",
+   "adresse": "/guides/filtre-robot-aspirateur",
+   "type": "article",
+   "famille": "accessoire",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "sac robot aspirateur",
+   "adresse": "/guides/sac-robot-aspirateur",
+   "type": "article",
+   "famille": "accessoire",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "sac pour robot aspirateur",
+   "adresse": "/guides/sac-robot-aspirateur",
+   "type": "article",
+   "famille": "accessoire",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "serpillière robot aspirateur",
+   "adresse": "/guides/serpilliere-robot-aspirateur",
+   "type": "article",
+   "famille": "accessoire",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "serpillière pour robot aspirateur",
+   "adresse": "/guides/serpilliere-robot-aspirateur",
+   "type": "article",
+   "famille": "accessoire",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "mop robot aspirateur",
+   "adresse": "/guides/mop-robot-aspirateur",
+   "type": "article",
+   "famille": "accessoire",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "mop pour robot aspirateur",
+   "adresse": "/guides/mop-robot-aspirateur",
+   "type": "article",
+   "famille": "accessoire",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "batterie robot aspirateur",
+   "adresse": "/guides/batterie-robot-aspirateur",
+   "type": "article",
+   "famille": "accessoire",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "batterie pour robot aspirateur",
+   "adresse": "/guides/batterie-robot-aspirateur",
+   "type": "article",
+   "famille": "accessoire",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "station robot aspirateur",
+   "adresse": "/guides/station-robot-aspirateur",
+   "type": "article",
+   "famille": "accessoire",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "station pour robot aspirateur",
+   "adresse": "/guides/station-robot-aspirateur",
+   "type": "article",
+   "famille": "accessoire",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "pièces robot aspirateur",
+   "adresse": "/guides/pieces-robot-aspirateur",
+   "type": "article",
+   "famille": "accessoire",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "pièces pour robot aspirateur",
+   "adresse": "/guides/pieces-robot-aspirateur",
+   "type": "article",
+   "famille": "accessoire",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "kit robot aspirateur",
+   "adresse": "/guides/kit-robot-aspirateur",
+   "type": "article",
+   "famille": "accessoire",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "kit pour robot aspirateur",
+   "adresse": "/guides/kit-robot-aspirateur",
+   "type": "article",
+   "famille": "accessoire",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "rouleau robot aspirateur",
+   "adresse": "/guides/rouleau-robot-aspirateur",
+   "type": "article",
+   "famille": "accessoire",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "rouleau pour robot aspirateur",
+   "adresse": "/guides/rouleau-robot-aspirateur",
+   "type": "article",
+   "famille": "accessoire",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "aspiration robot aspirateur",
+   "adresse": "/guides/aspiration-robot-aspirateur",
+   "type": "article",
+   "famille": "definition",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "autonomie robot aspirateur",
+   "adresse": "/guides/autonomie-robot-aspirateur",
+   "type": "article",
+   "famille": "definition",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "lavage de la serpillière à l’eau chaude robot aspirateur",
+   "adresse": "/guides/lavage-de-la-serpilliere-a-l-eau-chaude-robot-aspirateur",
+   "type": "article",
+   "famille": "definition",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "séchage à l’air chaud robot aspirateur",
+   "adresse": "/guides/sechage-a-l-air-chaud-robot-aspirateur",
+   "type": "article",
+   "famille": "definition",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "serpillière relevée sur les tapis robot aspirateur",
+   "adresse": "/guides/serpilliere-relevee-sur-les-tapis-robot-aspirateur",
+   "type": "article",
+   "famille": "definition",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "seuil franchi robot aspirateur",
+   "adresse": "/guides/seuil-franchi-robot-aspirateur",
+   "type": "article",
+   "famille": "definition",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "hauteur du robot robot aspirateur",
+   "adresse": "/guides/hauteur-du-robot-robot-aspirateur",
+   "type": "article",
+   "famille": "definition",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "bruit robot aspirateur",
+   "adresse": "/guides/bruit-robot-aspirateur",
+   "type": "article",
+   "famille": "definition",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "réservoir d’eau propre de la station robot aspirateur",
+   "adresse": "/guides/reservoir-d-eau-propre-de-la-station-robot-aspirateur",
+   "type": "article",
+   "famille": "definition",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "réservoir d’eau sale de la station robot aspirateur",
+   "adresse": "/guides/reservoir-d-eau-sale-de-la-station-robot-aspirateur",
+   "type": "article",
+   "famille": "definition",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "comment installer un robot aspirateur",
+   "adresse": "/guides/installer-robot-aspirateur",
+   "type": "article",
+   "famille": "probleme",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "comment entretenir un robot aspirateur",
+   "adresse": "/guides/entretenir-robot-aspirateur",
+   "type": "article",
+   "famille": "probleme",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "comment nettoyer un robot aspirateur",
+   "adresse": "/guides/entretenir-robot-aspirateur",
+   "type": "article",
+   "famille": "probleme",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "robot aspirateur ne s’allume pas",
+   "adresse": "/guides/robot-aspirateur-ne-s-allume-pas",
+   "type": "article",
+   "famille": "probleme",
+   "statut": "a-produire"
+  }
+ ]
+}
