@@ -4,7 +4,7 @@ import { GET } from '@/app/go/[robot]/[marchand]/route'
 import { goTarget } from '@/lib/go'
 import { _resetFiltre } from '@/lib/go-filtre'
 
-const go = (robot: string) => (_resetFiltre(), GET(new Request('https://quel-robot-tondeuse.com/go/x', { headers: { 'user-agent': 'Mozilla/5.0 (iPhone)', 'accept-language': 'fr-FR' } }), { params: Promise.resolve({ robot, marchand: 'amazon' }) }))
+const go = (robot: string) => (_resetFiltre(), GET(new Request('https://quel-robot-tondeuse.com/go/x', { headers: { 'user-agent': 'Mozilla/5.0 (iPhone)', 'accept-language': 'fr-FR', 'sec-fetch-mode': 'navigate', 'sec-fetch-site': 'same-origin' } }), { params: Promise.resolve({ robot, marchand: 'amazon' }) }))
 
 describe('liens Amazon', () => {
   it('garde la fiche Amazon, comptée par /go/', () => {

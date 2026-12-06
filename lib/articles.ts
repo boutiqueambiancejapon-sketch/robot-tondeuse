@@ -37,24 +37,42 @@ export type StandaloneArticleMeta = {
   draft?: boolean
   /** Id (ou ids d'une même gamme, le principal en premier) de data/robots-tondeuses.json, posé à la main. */
   base?: string | string[]
+  /** Guides du gabarit C : chapô court sous le H1 (sinon la description). */
+  chapo?: string
+  /** Guides du gabarit C : ids des fiches du catalogue de la niche citées ; le mieux noté est poussé à l'achat. */
+  produits?: string[]
 }
 
 function withPageType(meta: StandaloneArticleMeta): StandaloneArticleMeta {
   return { ...meta, pageType: getPageType(meta) }
 }
 
-export function getAllStandaloneArticles(): StandaloneArticleMeta[] {
-  if (!fs.existsSync(ARTICLES_DIR)) return []
-  const files = fs.readdirSync(ARTICLES_DIR).filter((f) => f.endsWith('.mdx'))
+/** Articles d'un dossier (content/articles pour QRT, niches/<site>/articles pour le gabarit C), brouillons exclus, du plus récent au plus ancien. */
+export function lireArticles(dossier: string): StandaloneArticleMeta[] {
+  if (!fs.existsSync(dossier)) return []
+  const files = fs.readdirSync(dossier).filter((f) => f.endsWith('.mdx'))
   return files
     .map((file) => {
       const slug = file.replace(/\.mdx$/, '')
-      const raw = fs.readFileSync(path.join(ARTICLES_DIR, file), 'utf-8')
+      const raw = fs.readFileSync(path.join(dossier, file), 'utf-8')
       const { data } = matter(raw)
       return withPageType({ slug, ...data } as StandaloneArticleMeta)
     })
     .filter((a) => !a.draft)
     .sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime())
+}
+
+export function lireArticle(dossier: string, slug: string): { meta: StandaloneArticleMeta; content: string } | null {
+  if (!/^[a-z0-9-]+$/.test(slug)) return null
+  const filePath = path.join(dossier, `${slug}.mdx`)
+  if (!fs.existsSync(filePath)) return null
+  const raw = fs.readFileSync(filePath, 'utf-8')
+  const { data, content } = matter(raw)
+  return { meta: withPageType({ slug, ...data } as StandaloneArticleMeta), content }
+}
+
+export function getAllStandaloneArticles(): StandaloneArticleMeta[] {
+  return lireArticles(ARTICLES_DIR)
 }
 
 export function getStandaloneArticle(slug: string): { meta: StandaloneArticleMeta; content: string } | null {

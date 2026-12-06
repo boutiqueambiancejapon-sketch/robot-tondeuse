@@ -1,7 +1,7 @@
 /**
  * Meilleur Vidéoprojecteur, 3e site du moteur (mission du propriétaire du 02/12/2026 ; étude GO dans
- * tasks/etude-niche-videoprojecteur.md). Gabarit C « Soirée canapé » (DA choisie le 02/12/2026). Jamais indexé avant
- * l'ouverture. Prix et photos : relevé Amazon de nuit (amazon.json, scripts/amazon-niche.mjs videoprojecteur), ignoré
+ * tasks/etude-niche-videoprojecteur.md). Gabarit C « Soirée canapé » (DA choisie le 02/12/2026). Ouvert à Google le
+ * 05/12/2026. Prix et photos : relevé Amazon de nuit (amazon.json, scripts/amazon-niche.mjs videoprojecteur), ignoré
  * au-delà de 24 heures (lib/ga/amazon.ts). Offres Fnac et Cdiscount : flux Awin (offres.json,
  * scripts/offres-niche.mjs videoprojecteur), deux fois par jour, ignorées au-delà de 3 jours (lib/offres-niche.ts).
  */
@@ -25,7 +25,7 @@ const catalogue: ProduitCatalogue[] = avecOffres(avecAmazon(brut as ProduitCatal
 export const videoprojecteur: SiteNiche = {
   id: 'videoprojecteur',
   site,
-  indexable: false,
+  indexable: true, // ouverture à Google le 05/12/2026 (propriétaire), domaine meilleur-videoprojecteur.fr
   partenaires,
   fiches: { catalogue, caracteristiques, bareme, collections, autresAmazon: autresModeles(releve as ReleveAvecAutres, catalogue, maintenant),
     heures: { Amazon: (releve as ReleveAmazon).releve, Fnac: (offres as ReleveOffres).releve, Cdiscount: (offres as ReleveOffres).releve },

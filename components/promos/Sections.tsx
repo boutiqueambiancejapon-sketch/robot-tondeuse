@@ -40,7 +40,18 @@ export function FauxCoupons({ marque }: { marque?: string }) {
 }
 
 /** « Quand les robots tondeuses sont-ils les moins chers ? » : termes généraux, plus la note de la marque si le site en a une. */
-export function QuandBaisse({ marque, note }: { marque?: string; note?: PromoNote }) {
+export function QuandBaisse({ marque, note, piscine = false }: { marque?: string; note?: PromoNote; piscine?: boolean }) {
+  if (piscine && marque) {
+    return (
+      <section className="prose" aria-labelledby="quand-baisse">
+        <h2 id="quand-baisse">Les offres {marque} du moment sont-elles de vraies baisses ?</h2>
+        {note ? <NoteMarque note={note} /> : null}
+        <p>
+          Une remise réservée (âge, entreprise, inscription) ne dit rien du prix de départ. Avant d’acheter, comparez le prix du jour avec celui d’Amazon ou d’un magasin de piscine pour le même modèle.
+        </p>
+      </section>
+    )
+  }
   return (
     <section className="prose" aria-labelledby="quand-baisse">
       <h2 id="quand-baisse">Quand les robots tondeuses {marque ? `${marque} ` : ''}sont-ils les moins chers ?</h2>
@@ -52,16 +63,7 @@ export function QuandBaisse({ marque, note }: { marque?: string; note?: PromoNot
           Les robots sans fil baissent plus que les modèles à câble. Leurs gammes sont renouvelées chaque année, et l’annonce des nouveautés début septembre fait descendre le prix de la génération qu’elles remplacent.
         </p>
       )}
-      {marque && note ? (
-        <p>
-          {note.texte} Source :{' '}
-          {note.href.startsWith('http') ? (
-            <span className="src-txt">{note.source}</span>
-          ) : (
-            <Link className="lnk" href={note.href}>{note.source}</Link>
-          )}.
-        </p>
-      ) : null}
+      {marque && note ? <NoteMarque note={note} /> : null}
       {marque && !note ? <p>Nous n’avons pas d’historique de prix propre à {marque} à publier.</p> : null}
       <p>
         Le Black Friday ne donne pas toujours le prix le plus bas de l’année. Avant d’acheter en novembre, cherchez le plus bas prix déjà vu pour le même modèle et comparez. Notre dossier{' '}
@@ -69,6 +71,20 @@ export function QuandBaisse({ marque, note }: { marque?: string; note?: PromoNot
         <Link className="lnk" href={SUIVI}>suivi du Black Friday 2026</Link> les prix relevés modèle par modèle.
       </p>
     </section>
+  )
+}
+
+/** Note de la marque et sa source : une page externe est citée en texte, jamais en lien. */
+function NoteMarque({ note }: { note: PromoNote }) {
+  return (
+    <p>
+      {note.texte} Source :{' '}
+      {note.href.startsWith('http') ? (
+        <span className="src-txt">{note.source}</span>
+      ) : (
+        <Link className="lnk" href={note.href}>{note.source}</Link>
+      )}.
+    </p>
   )
 }
 

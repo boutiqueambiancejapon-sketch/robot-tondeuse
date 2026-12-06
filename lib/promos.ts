@@ -77,6 +77,8 @@ export type PromoBrand = {
   annonces: CodeAnnonce[]
   checkedAt: string
   note?: PromoNote
+  /** Robots tondeuses ou robots de piscine : change le titre des sections et la page de repli. */
+  univers: 'tondeuse' | 'piscine'
 }
 
 export type PromoRobot = {
@@ -112,9 +114,10 @@ const marque = (
   label: string,
   note?: PromoNote,
   categorie = slug,
-  suivi: { checkedAt?: string; releves?: PrixReleve[]; annonces?: CodeAnnonce[] } = {},
+  suivi: { checkedAt?: string; releves?: PrixReleve[]; annonces?: CodeAnnonce[]; univers?: 'piscine' } = {},
 ): PromoBrand => ({
   slug, label, categorie, codes: [], offers: [],
+  univers: suivi.univers ?? 'tondeuse',
   releves: suivi.releves ?? [],
   annonces: (suivi.annonces ?? []).filter((a) => a.jusquau >= aujourdhui()),
   checkedAt: suivi.checkedAt ?? PROMOS_CHECKED_AT,
@@ -210,7 +213,27 @@ export const PROMO_BRANDS: PromoBrand[] = [
     source: 'le site français de Sunseeker, lu le 2 décembre 2026',
   }),
   marque('yard-force', 'Yard Force', undefined, 'yard-force', { checkedAt: '2026-12-02' }),
+  marque('beatbot', 'Beatbot', {
+    texte: 'Le 5 décembre 2026, la boutique française de Beatbot n’affiche aucun code public. Elle donne un coupon de 5 % aux plus de 55 ans, après vérification de l’âge : il vaut pour un robot, pas pour les accessoires, et ne se cumule pas avec une autre promotion. Une entreprise qui a un numéro de TVA peut acheter hors taxe, soit 17 % de moins sur le prix payé selon Beatbot. Le quiz de sa page d’accueil promet un « code surprise » : nous ne l’avons pas joué.',
+    href: 'https://fr.beatbot.com/pages/beabot-pool-robot-senior-discount',
+    source: 'la boutique française de Beatbot (pages « Remise exclusive pour seniors » et « Offre d’exonération fiscale »), lue le 5 décembre 2026',
+  }, 'beatbot', { checkedAt: '2026-12-05', univers: 'piscine' }),
+  marque('aiper', 'Aiper', {
+    texte: 'Le 5 décembre 2026, le site français d’Aiper n’affiche ni code ni prix sur les fiches lues. Il promet « jusqu’à 60 € de réduction » sur un premier achat contre une inscription à sa lettre, « jusqu’à 300 € » pour la reprise d’un ancien appareil et des bons « jusqu’à 80 € » avec ses points de fidélité. Aucune de ces remises n’est chiffrée pour un robot précis.',
+    href: 'https://aiper.com/fr/where-to-buy',
+    source: 'le site français d’Aiper (accueil, « Où acheter » et fiche du Scuba X1 Pro Max), lu le 5 décembre 2026',
+  }, 'aiper', { checkedAt: '2026-12-05', univers: 'piscine' }),
+  marque('wybot', 'Wybot', {
+    texte: 'Le 5 décembre 2026, nous n’avons trouvé aucune boutique française de Wybot. Son site officiel, wybotpool.com, est en anglais avec des prix en dollars, et sa « Holiday Season Sale » vise les acheteurs américains. Nous n’y avons lu aucun code valable pour la France.',
+    href: 'https://www.wybotpool.com/',
+    source: 'le site officiel de Wybot, lu le 5 décembre 2026',
+  }, 'wybot', { checkedAt: '2026-12-05', univers: 'piscine' }),
 ]
+
+/** Marques de robots tondeuses (page mère, compte des marques suivies). */
+export const PROMO_TONDEUSES = PROMO_BRANDS.filter((b) => b.univers === 'tondeuse')
+/** Marques de robots de piscine, listées à part sur la page mère. */
+export const PROMO_PISCINE = PROMO_BRANDS.filter((b) => b.univers === 'piscine')
 
 export function getPromoBrand(slug: string): PromoBrand | undefined {
   return PROMO_BRANDS.find((b) => b.slug === slug)

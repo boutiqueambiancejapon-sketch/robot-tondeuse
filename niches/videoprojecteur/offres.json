@@ -1,38 +1,38 @@
 {
- "releve": "2026-12-02T23:07Z",
+ "releve": "2026-12-05T23:09Z",
  "produits": {
   "benq-tk705i": {
    "fnac": {
-    "prix": 1299,
-    "url": "https://www.awin1.com/pclick.php?p=45436121960&a=1112904&m=12665",
+    "prix": 1288.43,
+    "url": "https://www.awin1.com/pclick.php?p=45438504947&a=1112904&m=12665",
     "nom": "Vidéoprojecteur Lifestyle DLP BenQ TK705i 4K UHD Gris",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/27/dc/b7/28826663/1505-1/tsp20261008152356/Videoprojecteur-Lifestyle-DLP-BenQ-TK705i-4K-UHD-Gris.jpg",
     "ean": "4718755096327",
-    "date": "2026-12-02",
+    "date": "2026-12-05",
     "livraison": 0,
     "stock": true
    }
   },
   "benq-tk710": {
    "fnac": {
-    "prix": 1436.89,
+    "prix": 1421.33,
     "url": "https://www.awin1.com/pclick.php?p=45438666852&a=1112904&m=12665",
     "nom": "Vidéoprojecteur Gaming et Home Cinéma BenQ TK710 4K UHD Blanc",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/76/90/8d/26054774/1505-1/tsp20261102113151/Videoprojecteur-Gaming-et-Home-Cinema-BenQ-TK710-4K-UHD-Blanc.jpg",
     "ean": "4718755093548",
-    "date": "2026-12-02",
+    "date": "2026-12-05",
     "livraison": 0,
     "stock": true
    }
   },
   "benq-tk710sti": {
    "fnac": {
-    "prix": 1667.74,
+    "prix": 1698.99,
     "url": "https://www.awin1.com/pclick.php?p=45438552750&a=1112904&m=12665",
     "nom": "Vidéoprojecteur Gaming et Home Cinéma BenQ TK710STi 4K UHD Blanc",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/77/90/8d/26054775/1505-1/tsp20261102113151/Videoprojecteur-Gaming-et-Home-Cinema-BenQ-TK710STi-4K-UHD-Blanc.jpg",
     "ean": "4718755093555",
-    "date": "2026-12-02",
+    "date": "2026-12-05",
     "livraison": 0,
     "stock": true
    }
@@ -40,12 +40,12 @@
   "benq-w2720i": {
    "fnac": {
     "prix": 1699,
-    "url": "https://www.awin1.com/pclick.php?p=45438513809&a=1112904&m=12665",
+    "url": "https://www.awin1.com/pclick.php?p=45436121964&a=1112904&m=12665",
     "nom": "Vidéoprojecteur LED BenQ W2720i 4K UHD Noir",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/7a/90/8d/26054778/1505-1/tsp20260611070700/Videoprojecteur-LED-BenQ-W2720i-4K-UHD-Noir.jpg",
     "ean": "4718755094507",
-    "date": "2026-12-02",
-    "livraison": 7.99,
+    "date": "2026-12-05",
+    "livraison": 0,
     "stock": true
    }
   },
@@ -54,33 +54,33 @@
     "prix": 1149,
     "url": "https://www.awin1.com/pclick.php?p=45438676090&a=1112904&m=12665",
     "nom": "Vidéoprojecteur 3LCD Epson EH-TW7100 4K UHD Blanc",
-    "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/e2/31/c5/12923362/1505-1/tsp20261008120236/Videoprojecteur-3LCD-Epson-EH-TW7100-4K-UHD-Blanc.jpg",
+    "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/e2/31/c5/12923362/1505-1/tsp20261203082455/Videoprojecteur-3LCD-Epson-EH-TW7100-4K-UHD-Blanc.jpg",
     "ean": "8715946670843",
-    "date": "2026-12-02",
+    "date": "2026-12-05",
     "livraison": 0,
     "stock": true
    }
   },
   "hisense-c2-ultra": {
    "fnac": {
-    "prix": 1575,
+    "prix": 1513.69,
     "url": "https://www.awin1.com/pclick.php?p=45438681984&a=1112904&m=12665",
     "nom": "Vidéoprojecteur Hisense Laser C2 Ultra 4K UHD",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/1d/64/9d/27091997/1505-1/tsp20261110172705/Videoprojecteur-Hisense-Laser-C2-Ultra-4K-UHD.jpg",
     "ean": "6942351409405",
-    "date": "2026-12-02",
+    "date": "2026-12-05",
     "livraison": 0,
     "stock": true
    }
   },
   "hisense-px3-pro": {
    "fnac": {
-    "prix": 2290,
+    "prix": 1950.68,
     "url": "https://www.awin1.com/pclick.php?p=45438609626&a=1112904&m=12665",
     "nom": "Vidéoprojecteur Hisense Laser Cinéma PX3-PRO 4K UHD Gris",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/dd/07/6e/23988189/1505-1/tsp20261110172705/Videoprojecteur-Hisense-Laser-Cinema-PX3-PRO-4K-UHD-Gris.jpg",
     "ean": "6942351408262",
-    "date": "2026-12-02",
+    "date": "2026-12-05",
     "livraison": 0,
     "stock": true
    }
@@ -92,19 +92,19 @@
     "nom": "Vidéoprojecteur Anker Capsule 3 Laser Noir",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/c3/80/8d/26050755/1505-1/tsp20260831153710/Videoprojecteur-Anker-Capsule-3-Laser-Noir.jpg",
     "ean": "0194644112257",
-    "date": "2026-12-02",
+    "date": "2026-12-05",
     "livraison": 0,
     "stock": true
    }
   },
   "samsung-the-freestyle-2": {
    "fnac": {
-    "prix": 479.09,
-    "url": "https://www.awin1.com/pclick.php?p=45438618886&a=1112904&m=12665",
+    "prix": 499.99,
+    "url": "https://www.awin1.com/pclick.php?p=45436187412&a=1112904&m=12665",
     "nom": "Vidéoprojecteur nomade Samsung The Freestyle 2nd Gen Smart TV SP-LFF3 Full HD Blanc",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/d3/9e/52/22191827/1505-1/tsp20261008194807/Videoprojecteur-nomade-Samsung-The-Freestyle-2nd-Gen-Smart-TV-SP-LFF3-Full-HD-Blanc.jpg",
     "ean": "8806094951240",
-    "date": "2026-12-02",
+    "date": "2026-12-05",
     "livraison": 0,
     "stock": true
    }
@@ -116,7 +116,7 @@
     "nom": "Vidéoprojecteur Valerion VisionMaster Pro 2 Noir",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/ea/bb/ac/28097514/1505-1.jpg",
     "ean": "0850067089049",
-    "date": "2026-12-02",
+    "date": "2026-12-05",
     "livraison": 0,
     "stock": true
    }
@@ -126,9 +126,9 @@
     "prix": 1990,
     "url": "https://www.awin1.com/pclick.php?p=45438717171&a=1112904&m=12665",
     "nom": "Vidéoprojecteur Xgimi Horizon 20 Max Gris et Noir",
-    "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/91/b6/b7/28817041/1505-1/tsp20261117185433/Videoprojecteur-Xgimi-Horizon-20-Max-Gris-et-Noir.jpg",
+    "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/91/b6/b7/28817041/1505-1/tsp20261204174130/Videoprojecteur-Xgimi-Horizon-20-Max-Gris-et-Noir.jpg",
     "ean": "6935670509895",
-    "date": "2026-12-02",
+    "date": "2026-12-05",
     "livraison": 0,
     "stock": true
    }
@@ -140,7 +140,7 @@
     "nom": "Vidéoprojecteur Xgimi Horizon S Max 4K UHD Blanc",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/fa/bd/9d/27115002/1505-1/tsp20261008195302/Videoprojecteur-Xgimi-Horizon-S-Max-4K-UHD-Blanc.jpg",
     "ean": "6935670506054",
-    "date": "2026-12-02",
+    "date": "2026-12-05",
     "livraison": 6.99,
     "stock": true
    }
@@ -152,7 +152,7 @@
     "nom": "Vidéoprojecteur Xgimi Mira Laser 4K Gris",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/44/14/c6/29758532/1505-1/tsp20261117191337/Videoprojecteur-Xgimi-Mira-Laser-4K-Gris.jpg",
     "ean": "6935670515186",
-    "date": "2026-12-02",
+    "date": "2026-12-05",
     "livraison": 0,
     "stock": true
    }
@@ -164,7 +164,7 @@
     "nom": "Vidéoprojecteur Xgimi Mira Pro Laser Ultra HD 4K Beige",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/0a/eb/c8/29944586/1505-1/tsp20261120085640/Videoprojecteur-Xgimi-Mira-Pro-Laser-Ultra-HD-4K-Beige.jpg",
     "ean": "6935670515308",
-    "date": "2026-12-02",
+    "date": "2026-12-05",
     "livraison": 0,
     "stock": true
    }
@@ -176,7 +176,7 @@
     "nom": "Vidéoprojecteur Xgimi MoGo 4 Laser Full HD Gris",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/34/41/b0/28328244/1505-1/tsp20261117184655/Videoprojecteur-Xgimi-MoGo-4-Laser-Full-HD-Gris.jpg",
     "ean": "6935670507495",
-    "date": "2026-12-02",
+    "date": "2026-12-05",
     "livraison": 0,
     "stock": true
    }

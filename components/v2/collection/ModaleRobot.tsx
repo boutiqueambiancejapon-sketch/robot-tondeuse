@@ -69,8 +69,8 @@ function Contenu({ r, d }: { r: DetailRobot; d: DonneesCollectionRobots }) {
         ))}
       </dl>
       {r.source ? <p className="g-note">Source : {r.source}.</p> : null}
-      <Liste titre="Pour qui" lignes={r.pourQui} />
-      <Liste titre="Pas pour qui" lignes={r.pasPourQui} />
+      <Liste titre="Bon choix si" lignes={r.pourQui} />
+      <Liste titre="Mauvais choix si" lignes={r.pasPourQui} />
       <div className="cr-feuille__achat">
         {r.achat ? (
           <>

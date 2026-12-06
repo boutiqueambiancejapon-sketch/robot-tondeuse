@@ -7,11 +7,13 @@ import type { Metadata } from 'next'
 import { niche } from '@/niche.config'
 import { siteActif } from '@/niches'
 import { produitA, produitsA } from '@/lib/ga/donnees'
-import { adresseMarqueC, marquesServiesC, reculsServis, slugsRacineC, usagesServis } from '@/lib/gc/donnees'
+import { adresseMarqueC, marquesMincesC, marquesServiesC, reculsServis, slugsRacineC, usagesServis } from '@/lib/gc/donnees'
 import { AccueilC } from './pages/Accueil'
 import { FicheC } from './pages/Fiche'
 import { AutresC } from './pages/Autres'
 import { ClassementC, GuideC, MarqueC, MarquesIndexC, ReculC, UsageC } from './pages/Pages'
+import { GUIDES, dossierGuides, guideDe, guidesDe } from '@/lib/gc/guides'
+import { GuideArticleC, GuidesIndexC } from './pages/Guide'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? `https://${niche.domain}`
 export const gabaritC = siteActif.gabaritC && siteActif.fiches ? { c: siteActif.gabaritC, f: siteActif.fiches } : null
@@ -25,12 +27,40 @@ const meta = (titre: string, description: string, chemin: string): Metadata => (
 
 export const metaAccueilC = (): Metadata | null => (gabaritC ? meta(gabaritC.c.accueil.title, gabaritC.c.accueil.description, '/') : null)
 export const accueilC = () => (gabaritC ? <AccueilC c={gabaritC.c} f={gabaritC.f} /> : null)
-export const slugsRacineGC = () => (gabaritC ? slugsRacineC(gabaritC.c, gabaritC.f) : [])
+
+/** Guides du site (niches/<site>/articles) : /guides et le plan du site seulement s'il y en a au moins un. */
+export const guidesC = () => (gabaritC ? guidesDe(dossierGuides(siteActif.id)) : [])
+export const slugsRacineGC = () => (gabaritC ? [...slugsRacineC(gabaritC.c, gabaritC.f), ...(guidesC().length ? [GUIDES] : [])] : [])
+
+function indexGuidesC(): Page | null {
+  const guides = guidesC()
+  if (!gabaritC || !guides.length) return null
+  const g = gabaritC.c.guides ?? { titre: 'Tous les guides', description: `Les guides de ${niche.siteName}, du plus récent au plus ancien.`, intro: `Les guides de ${niche.siteName}, du plus récent au plus ancien.` }
+  return { meta: meta(g.titre, g.description, `/${GUIDES}`), page: <GuidesIndexC guides={guides} titre={g.titre} intro={g.intro} /> }
+}
+
+function guidePageC(slug: string): Page | null {
+  if (!gabaritC) return null
+  const data = guideDe(dossierGuides(siteActif.id), slug)
+  if (!data || data.meta.draft) return null
+  const g = data.meta
+  const url = `${SITE_URL}/${GUIDES}/${slug}`
+  return {
+    meta: {
+      title: { absolute: g.seoTitle ?? `${g.title} | ${niche.siteName}` },
+      description: g.description,
+      alternates: { canonical: url },
+      openGraph: { title: g.title, description: g.description, url, siteName: niche.siteName, type: 'article', publishedTime: g.publishedAt, modifiedTime: g.updatedAt ?? g.publishedAt },
+    },
+    page: <GuideArticleC f={gabaritC.f} g={g} content={data.content} tous={guidesC()} siteUrl={SITE_URL} siteName={niche.siteName} />,
+  }
+}
 
 export function racineC(slug: string): Page | null {
   if (!gabaritC) return null
   const { c, f } = gabaritC
   const chemin = `/${slug}`
+  if (slug === GUIDES) return indexGuidesC()
   if (slug === c.classement.slug) return { meta: meta(c.classement.titre, c.classement.description, chemin), page: <ClassementC c={c} f={f} /> }
   if (slug === c.guide.slug) return { meta: meta(c.guide.titre, c.guide.description, chemin), page: <GuideC c={c} /> }
   if (slug === c.indexMarques.slug) return { meta: meta(c.indexMarques.titre, c.indexMarques.description, chemin), page: <MarquesIndexC c={c} f={f} /> }
@@ -41,14 +71,16 @@ export function racineC(slug: string): Page | null {
   if (r) return { meta: meta(r.titre, r.description, chemin), page: <ReculC c={c} f={f} r={r} /> }
   const m = marquesServiesC(c, f).find((x) => adresseMarqueC(c, x.id) === chemin)
   if (m && m.notes) return { meta: meta(`Vidéoprojecteur ${m.nom} : les modèles comparés`, `Les vidéoprojecteurs ${m.nom} notés sur 10 d’après les fiches officielles, taille d’image selon le recul, prix Amazon datés.`, chemin), page: <MarqueC c={c} f={f} id={m.id} /> }
-  if (m) return { meta: meta(`Vidéoprojecteur ${m.nom} : les modèles sur Amazon`, `Les ${m.autres} vidéoprojecteurs ${m.nom} vendus sur Amazon.fr : photo, prix relevé chaque nuit, définition et format. Sans note tant que la fiche officielle n’est pas lue.`, chemin), page: <MarqueC c={c} f={f} id={m.id} /> }
+  // Marque sans modèle noté : page utile au visiteur, mais trop mince pour Google (règle des 500 mots, 05/12/2026).
+  if (m) return { meta: { ...meta(`Vidéoprojecteur ${m.nom} : les modèles sur Amazon`, `Les ${m.autres} vidéoprojecteurs ${m.nom} vendus sur Amazon.fr : photo, prix relevé chaque nuit, définition et format. Sans note tant que la fiche officielle n’est pas lue.`, chemin), robots: { index: false, follow: true } }, page: <MarqueC c={c} f={f} id={m.id} /> }
   return null
 }
 
-export const pairesProduitC = () => (gabaritC ? produitsA(gabaritC.f).map((x) => ({ article: x.p.categorie, produit: x.p.id })) : [])
+export const pairesProduitC = () => (gabaritC ? [...produitsA(gabaritC.f).map((x) => ({ article: x.p.categorie, produit: x.p.id })), ...guidesC().map((g) => ({ article: GUIDES, produit: g.slug }))] : [])
 
 export function produitPageC(categorie: string, id: string): Page | null {
   if (!gabaritC) return null
+  if (categorie === GUIDES) return guidePageC(id)
   const { c, f } = gabaritC
   const x = produitA(f, id)
   if (!x || x.p.categorie !== categorie) return null
@@ -75,4 +107,4 @@ export function produitPageC(categorie: string, id: string): Page | null {
 
 /** Plan du site du gabarit C (jamais servi tant que le site n'est pas indexable). */
 export const urlsSitemapC = () =>
-  gabaritC ? ['/', ...slugsRacineGC().map((s) => `/${s}`), ...pairesProduitC().map((p) => `/${p.article}/${p.produit}`)].map((u) => `${SITE_URL}${u === '/' ? '' : u}`) : []
+  gabaritC ? ['/', ...slugsRacineGC().filter((s) => !marquesMincesC(gabaritC!.c, gabaritC!.f).includes(s)).map((s) => `/${s}`), ...pairesProduitC().map((p) => `/${p.article}/${p.produit}`)].map((u) => `${SITE_URL}${u === '/' ? '' : u}`) : []

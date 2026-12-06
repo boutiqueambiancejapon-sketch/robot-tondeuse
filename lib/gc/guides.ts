@@ -1,0 +1,92 @@
+/**
+ * lib/gc/guides.ts — guides (articles de blog) des sites du gabarit C, servis à /guides et /guides/<slug>.
+ * Un dossier par site : niches/<site>/articles/*.mdx, même frontmatter que content/articles (articles de QRT, jamais
+ * lus ici). Champs en plus : `chapo` (sous le H1) et `produits` (ids du catalogue cités, le mieux noté est poussé).
+ * Server-side uniquement (fs).
+ */
+import path from 'path'
+import { lireArticle, lireArticles, type StandaloneArticleMeta } from '@/lib/articles'
+import { produitsA, type ProduitA } from '@/lib/ga/donnees'
+import { avecPrix, offresV2, type OffreV2 } from '@/lib/gc/v2'
+import type { FichesSite } from '@/niches/types'
+
+/** Premier segment des adresses : /guides et /guides/<slug>. */
+export const GUIDES = 'guides'
+
+export type Guide = StandaloneArticleMeta
+
+export const dossierGuides = (site: string) => path.join(process.cwd(), 'niches', site, 'articles')
+/** Date du frontmatter en AAAA-MM-JJ, même écrite sans guillemets (YAML la lit alors comme une date). */
+const jour = (v: unknown) => (v instanceof Date ? v.toISOString().slice(0, 10) : typeof v === 'string' ? v : '')
+const dates = (g: Guide): Guide => ({ ...g, publishedAt: jour(g.publishedAt), ...(g.updatedAt ? { updatedAt: jour(g.updatedAt) } : {}) })
+
+export const guidesDe = (dossier: string): Guide[] => lireArticles(dossier).map(dates)
+export function guideDe(dossier: string, slug: string): { meta: Guide; content: string } | null {
+  const g = lireArticle(dossier, slug)
+  return g ? { meta: dates(g.meta), content: g.content } : null
+}
+
+/** Texte affiché d'une réponse de FAQ, repris tel quel dans le JSON-LD : gras et liens Markdown retirés. */
+export const texteFaq = (s: string) =>
+  s
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/(\*\*|__)(.+?)\1/g, '$2')
+    .trim()
+
+/** Trois guides liés : les plus récents du site, hors celui de la page. */
+export const guidesLies = (tous: Guide[], slug: string, n = 3) => tous.filter((g) => g.slug !== slug).slice(0, n)
+
+/** Produit poussé par la barre d'achat : le mieux noté des produits cités (frontmatter `produits`), à défaut le n°1 du classement ; toujours avec un prix relevé. */
+export function produitPousse(f: FichesSite, ids: string[] = []): { x: ProduitA; offre: OffreV2 } | null {
+  const tous = produitsA(f)
+  const cites = tous.filter((x) => ids.includes(x.p.id))
+  for (const liste of cites.length ? [cites, tous] : [tous]) {
+    for (const x of liste) {
+      if (x.note.note === null) continue
+      const offre = avecPrix(offresV2(f, x.p))[0]
+      if (offre) return { x, offre }
+    }
+  }
+  return null
+}
+
+type Contexte = { siteUrl: string; siteName: string; image?: string }
+
+/** JSON-LD de la page : Article, BreadcrumbList et FAQPage (questions et réponses identiques au texte affiché). */
+export function jsonLdGuide(g: Guide, { siteUrl, siteName, image }: Contexte): Record<string, unknown>[] {
+  const url = `${siteUrl}/${GUIDES}/${g.slug}`
+  const editeur = { '@type': 'Organization', name: siteName, url: siteUrl }
+  const img = image ?? g.featureImage
+  const article = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: g.h1 ?? g.title,
+    description: g.description,
+    datePublished: g.publishedAt,
+    dateModified: g.updatedAt ?? g.publishedAt,
+    author: editeur,
+    publisher: editeur,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+    url,
+    inLanguage: 'fr-FR',
+    ...(img ? { image: img.startsWith('/') ? `${siteUrl}${img}` : img } : {}),
+  }
+  const ariane = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Accueil', item: siteUrl },
+      { '@type': 'ListItem', position: 2, name: 'Guides', item: `${siteUrl}/${GUIDES}` },
+      { '@type': 'ListItem', position: 3, name: g.h1 ?? g.title, item: url },
+    ],
+  }
+  const faq = (g.faq ?? []).filter((x) => x.q && x.a)
+  const faqPage = faq.length
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: faq.map((x) => ({ '@type': 'Question', name: texteFaq(x.q), acceptedAnswer: { '@type': 'Answer', text: texteFaq(x.a) } })),
+      }
+    : null
+  return faqPage ? [article, ariane, faqPage] : [article, ariane]
+}

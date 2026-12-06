@@ -23,7 +23,7 @@ export const ROBOTS: Robot[] = [
   { nom: 'LUBA Mini AWD LiDAR', marque: 'Mammotion', surfaceMax: 1500, penteMax: '80%', prix: 1699, bruit: '55 dB', sansFil: true, url: 'https://www.amazon.fr/dp/B0FCFRC4HP', badge: 'Pentes extrêmes' },
   { nom: 'LUBA Mini 2 AWD 1000', marque: 'Mammotion', surfaceMax: 1000, penteMax: '80%', prix: 1799, bruit: '55 dB', sansFil: true, url: 'https://www.amazon.fr/dp/B0GJ5T8DRC' },
   { nom: 'LUBA 3 AWD 1500', marque: 'Mammotion', surfaceMax: 1500, penteMax: '80%', prix: 2299, bruit: '55 dB', sansFil: true, url: 'https://www.amazon.fr/dp/B0GHMGVHWN' },
-  { nom: 'LUBA 3 AWD 3000', marque: 'Mammotion', surfaceMax: 3000, penteMax: '80%', prix: 2699, bruit: '55 dB', sansFil: true, url: 'https://www.amazon.fr/dp/B0GCZSSZRZ' },
+  { nom: 'LUBA 3 AWD 3000', marque: 'Mammotion', surfaceMax: 3000, penteMax: '80%', prix: 2699, bruit: '55 dB', sansFil: true, url: 'https://www.amazon.fr/dp/B0GN6J68V4' },
   // Husqvarna
   { nom: 'Automower Aspire R4', marque: 'Husqvarna', surfaceMax: 400, penteMax: '40%', prix: 699, bruit: '59 dB', sansFil: false, url: 'https://www.amazon.fr/dp/B0D9BRY75Y' },
   { nom: 'Automower 310 Mark II', marque: 'Husqvarna', surfaceMax: 1000, penteMax: '40%', prix: 1173, bruit: '58 dB', sansFil: false, url: 'https://www.amazon.fr/dp/B0BWKF1VWS', badge: 'Valeur sûre' },

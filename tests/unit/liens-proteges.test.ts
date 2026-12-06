@@ -5,7 +5,10 @@ import { GET } from '@/app/go/[robot]/route'
 import { merchantOf } from '@/lib/dashboard/events'
 
 const AWIN = 'https://www.awin1.com/pclick.php?p=42&a=1&m=6948'
-const humain = { 'user-agent': 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0) Safari/604.1', 'accept-language': 'fr-FR,fr;q=0.9' }
+const humain = {
+  'user-agent': 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0) Safari/604.1', 'accept-language': 'fr-FR,fr;q=0.9',
+  'sec-fetch-mode': 'navigate', 'sec-fetch-site': 'same-origin', referer: 'https://quel-robot-tondeuse.com/meilleur-robot-tondeuse',
+}
 const req = (headers: Record<string, string>) => new Request('https://quel-robot-tondeuse.com/go/x', { headers })
 const go = (t: string, headers: Record<string, string> = humain) => GET(req(headers), { params: Promise.resolve({ robot: t }) })
 
@@ -39,7 +42,7 @@ describe('GET /go/<jeton>', () => {
     _resetFiltre()
     const r = await go(toGo(AWIN).slice(4))
     expect(r.status).toBe(302)
-    expect(r.headers.get('location')).toBe(AWIN)
+    expect(r.headers.get('location')).toBe(`${AWIN}&clickref=meilleur-robot-tondeuse`)
     expect(r.headers.get('cache-control')).toBe('no-store')
     expect(r.headers.get('x-robots-tag')).toContain('noindex')
   })
@@ -50,6 +53,20 @@ describe('GET /go/<jeton>', () => {
     expect((await go(t, { 'user-agent': 'curl/8.5.0', 'accept-language': 'fr' })).status).toBe(403)
     expect((await go(t, { 'user-agent': humain['user-agent'] })).status).toBe(403)
     expect((await go(t, { ...humain, 'sec-purpose': 'prefetch' })).status).toBe(204)
+  })
+  it('robots du 05/12 : sans Sec-Fetch-Mode, vieux Chrome, autre site en Referer : 403 ; ouvert hors de nos pages : page à cliquer', async () => {
+    _resetFiltre()
+    const t = toGo(AWIN).slice(4)
+    const { 'sec-fetch-mode': _m, ...sansMode } = humain
+    expect((await go(t, sansMode)).status).toBe(403)
+    expect((await go(t, { ...humain, 'user-agent': 'Mozilla/5.0 (Windows NT 10.0) Chrome/90.0.0.0 Safari/537.36' })).status).toBe(403)
+    expect((await go(t, { ...humain, referer: 'https://evil.example/' })).status).toBe(403)
+    const direct = await go(t, { ...humain, 'sec-fetch-site': 'none' })
+    expect(direct.status).toBe(403)
+    expect(await direct.text()).toContain(`href="/go/x"`)
+    expect(direct.headers.get('location')).toBeNull()
+    const { referer: _r, ...sansReferer } = humain
+    expect((await go(t, sansReferer)).status).toBe(302)
   })
   it('jeton inconnu : 404', async () => {
     expect((await go('aaaaaaaaaaaaaaaaaaaa')).status).toBe(404)

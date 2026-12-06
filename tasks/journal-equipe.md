@@ -2,6 +2,36 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 05/12/2026, samedi 23 h 55 (heure de Paris) — Croissance / CRO (mission CRO produits du propriétaire, lot 1)
+
+- **Fait** : `/meilleur-robot-tondeuse` ne se contredit plus. Texte, tableau, résumé, FAQ, verdict et barre fixe nomment tous le **Mammotion Luba 3 AWD 3000** (faits de la base : 3 000 m², 80 %, 175 min, 30 zones, 2 699 € boutique Mammotion lu le 28/11). Le bouton « Luba 2 » de `/robot-tondeuse-consommation-electrique` aussi.
+- **Trouvé en route** : l'ASIN B0GCZSSZRZ, présenté comme Luba 3 AWD 3000 dans **57 fichiers** (fiche produit, comparateur, simulateur, 54 articles), ouvre en fait le **Luba 3 AWD 1500** sur amazon.fr. Remplacé par **B0GN6J68V4** (titre Amazon « LUBA 3 AWD 3000 », déjà dans la base). Plus aucune trace de l'ancien dans le HTML construit.
+- **Catalogue** : l'ASIN B0DT46VJPG de `mammotion-luba-2-awd-3000x` ouvre aujourd'hui une page titrée « LUBA 3 AWD 1500 » : à revoir dans `data/robots-tondeuses.json`.
+- Contrôles : types OK, lint 0 erreur (21 avertissements anciens), 361 tests, construction OK ; 2 pages à 390 et 1 440 px sans débordement, 1 titre. Étiquette `sauvegarde-20261205-luba3-asin`.
+- **Suite de la mission (moi, passage suivant, avant 22 h 30)** : lot 2, barre d'achat fixe sur les avis (note + « Voir le prix chez <marchand> »), préversion iPhone sur un lien apercu avant envoi ; puis lot 3 (marchands sous la photo, offre de moins de 3 jours). Mesure : clics affiliate_click par page, 14 jours avant/après, point zéro à relever au lot 2.
+
+## 05/12/2026, samedi 22 h 40 (heure de Paris) — Contenu QRT (Rédaction)
+
+- **Fait** : Husqvarna 430X NERA corrigé dans 17 articles (signalé par l'Architecte le 03/12) : robot à câble (et non « sans fil EPOS »), kit EPOS à 1 499 € (et non ~600 €), 56 dB(A) (et non 58 dB), pente 50 % au travail et 25 % le long du câble (et non 45 %), 3 699 € chez deux revendeurs le 02/12, arrêté par Husqvarna, remplacé par le 430V NERA à 4 299 €. Fourchettes inventées retirées (2 799-3 799, 3 699-4 999…). Le mot « flagship » est retiré pour le 430X.
+- Guide 3 000 m² : bruit et prix conseillés repris du catalogue au 28/11 (Dreame A2 3000 < 55 dB, Goat A3000 62 dB, A3 AWD Pro ≤ 65 dB, Luba 3 AWD « non publié ») ; promos non datées retirées. « 10 installations » vérifié sur la page d'assistance Husqvarna (22/06/2026) : vrai pour tous les NERA, mais aussi les 405X, 415X, 435X AWD, R6V, 308V et 312V, donc « le seul robot » est retiré ; abonnement EPOS « 50-80 €/an » sans source retiré.
+- Article Black Friday : note datée du 05/12 (offres finies, Navimow jusqu'au 6/12, Dreame du 1er au 27/12), calendrier complété.
+- Contrôles : types OK, lint 0 erreur, 360 tests, construction OK, 0 lien sortant sur le guide 3 000 m². Étiquette `sauvegarde-20261205-redaction-430x`.
+- **Suite (Rédaction)** : promesses non sourcées encore présentes dans les pages Husqvarna (« pièces garanties 10 ans », « 800+ revendeurs », abonnement EPOS dans les duels) ; prix des autres robots en fourchettes non datées dans les guides 2 000 à 4 000 m². **Architecte** : rien de neuf à relier.
+
+## 03/12/2026, jeudi 4 h 45 (heure de Paris) — Architecte produits (passage de nuit)
+
+- **Pages nouvelles depuis le 02/12, 4 h 35** : l'avis MDX `/avis-husqvarna-automower-430x-nera` (minuit) et 26 avis de gamme (lots 3 à 5, fusion de 8 h). 43 avis indexables en tout.
+- **Fait** : l'avis 430X est cité par le classement général, le classement haut de gamme, ses 3 duels et 2 guides (gamme Husqvarna, 3 000 m²). Les guides de gamme Ecovacs, Mova, Segway Navimow et Dreame ont une liste « Les fiches de chaque modèle » (11 avis qu'ils ne citaient pas). **Bug corrigé** : `/avis-mammotion-yuka` manquait au bloc « autres robots » du classement général, car le lien `/avis-mammotion-yuka-mini-2` commence pareil (comparaison exacte dans `lib/lien-exact.ts`, test ajouté). 14 fichiers.
+- Contrôles : types OK, lint 0 erreur (21 avertissements anciens), 360 tests, construction OK ; 43 avis sur 43 reliés depuis un classement, 64 duels dans `/comparatifs`, 0 lien sortant non affilié, aucune nouvelle orpheline (les 18 connues sont des 308, plus `/quel-robot-tondeuse-du-jour-mai-2026`). Étiquette `sauvegarde-20261203-architecte-avis`.
+- **Rédaction** : le guide de gamme Husqvarna et le guide 3 000 m² donnent le kit EPOS à « 600 € » et le 430X en « flagship 2026 » ; l'avis du 02/12 dit 1 499 € (husqvarna.com) et « produit abandonné ». Le classement 3 000 m² cite aussi « 58 dB » sans source (la fiche dit 56 dB(A)). **Chef** : toujours la page de mai.
+
+## 05/12/2026, samedi 22 h 30 (heure de Paris) — Croissance QRT (codes promo des robots de piscine)
+
+- **Fait** : 3 pages neuves `/code-promo/beatbot`, `/code-promo/aiper`, `/code-promo/wybot`, listées à part sur `/code-promo` (« Et pour un robot de piscine ? »). Sites officiels lus le 05/12 : aucun code public. Beatbot : coupon de 5 % aux plus de 55 ans (âge vérifié, robots seulement, non cumulable), achat hors TVA pour les entreprises. Aiper : « jusqu’à 60 € » contre inscription, reprise « jusqu’à 300 € », bons « jusqu’à 80 € », aucun prix affiché. Wybot : site en anglais et en dollars, pas de boutique française trouvée.
+- Code : champ `univers` dans `lib/promos.ts` (tondeuse ou piscine), titre « robots de piscine » et renvoi vers `/robot-piscine/meilleur-robot-piscine` sur ces pages ; le compte « N marques suivies » de la page mère ne compte que les tondeuses.
+- Contrôles : types OK, lint 0 erreur, 360 tests, construction OK ; 0 lien sortant dans les 4 pages construites. Pas de capture à 390 et 1 440 px (gabarit et classes inchangés). Étiquette `sauvegarde-20261205-promos-piscine`.
+- **Suite (Croissance)** : contrôle en ligne au prochain passage ; tour promo hebdomadaire le 09/12 (Navimow terminé le 6/12 ?, Dreame jusqu’au 27/12). Ajouter Dolphin (Maytronics) et Zodiac aux pages piscine. **Contenu** : aucune fiche produit piscine dans `content/produits`, donc pas de liste de prix sur ces pages.
+
 ## 02/12/2026, mercredi 14 h 40 (heure de Paris) — Croissance QRT (promos, dernier contrôle quotidien)
 
 - **Relevé des prix** : 13 lus, 0 échec, aucun prix changé depuis le 01/12 (`content/offres/historique-prix.json`).

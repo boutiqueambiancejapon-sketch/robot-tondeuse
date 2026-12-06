@@ -57,6 +57,7 @@ export default async function CodePromoMarquePage({ params }: { params: Params }
   const robots = getBrandRobots(brand)
   const faq = faqCodePromo(m)
   const path = `/code-promo/${brand.slug}`
+  const piscine = brand.univers === 'piscine'
 
   return (
     <main id="main-content" className="v2">
@@ -111,9 +112,13 @@ export default async function CodePromoMarquePage({ params }: { params: Params }
           </section>
 
           <section aria-labelledby="robots" className="stack">
-            <h2 id="robots" className="h-md">Quel est le prix des robots tondeuses {m} ?</h2>
+            <h2 id="robots" className="h-md">Quel est le prix des robots {piscine ? 'de piscine' : 'tondeuses'} {m} ?</h2>
             {robots.length > 0 ? (
               <RobotsMarque robots={robots} />
+            ) : piscine ? (
+              <p>
+                Le <Link className="lnk" href="/robot-piscine/meilleur-robot-piscine">classement des meilleurs robots de piscine</Link> donne les prix relevés chez les marques, avec la date de chaque relevé.
+              </p>
             ) : (
               <p>
                 Nous n’avons pas encore de fiche pour un robot {m}. Les <Link className="lnk" href="/comparatifs">comparatifs</Link> présentent les modèles des autres marques.
@@ -127,7 +132,7 @@ export default async function CodePromoMarquePage({ params }: { params: Params }
           </section>
 
           <FauxCoupons marque={m} />
-          <QuandBaisse marque={m} note={brand.note} />
+          <QuandBaisse marque={m} note={brand.note} piscine={piscine} />
 
           <section aria-labelledby="faq-titre">
             <h2 id="faq-titre" className="h-md promo-faq-titre">Questions fréquentes sur les codes promo {m}</h2>

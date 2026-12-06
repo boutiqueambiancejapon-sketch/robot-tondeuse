@@ -73,7 +73,7 @@ export function FicheC({ c, f, x }: { c: SiteC; f: FichesSite; x: ProduitA }) {
         </div>
 
         <section className="sect">
-          <h2>Pour qui, et pour qui pas</h2>
+          <h2>Le {x.nom} vous convient-il&nbsp;?</h2>
           <div className="pourqui">
             {t.pour && (
               <div>
@@ -95,7 +95,7 @@ export function FicheC({ c, f, x }: { c: SiteC; f: FichesSite; x: ProduitA }) {
 
         <section className="sect">
           <h2>Quelle image dans votre pièce&nbsp;?</h2>
-          {rmin && rmax ? <Calcul rmin={rmin} rmax={rmax} marque={x.p.marque} ratio={String(k.ratio ?? '')} /> : <p>{x.p.marque} ne publie pas le rapport de projection : le calcul n’est pas possible.</p>}
+          {rmin && rmax ? <Calcul rmin={rmin} rmax={rmax} marque={x.p.marque} ratio={String(k.ratio ?? '')} /> : <p>{x.p.marque} ne publie pas le rapport de projection : le calcul n’est pas possible.{typeof k.image_max_po === 'number' ? ` La marque annonce une image de ${k.image_max_po} pouces au plus.` : ''} Avant de choisir le meuble ou la place, demandez la distance exacte au vendeur ou lisez le schéma d’installation de la notice.</p>}
         </section>
 
         <section className="sect">

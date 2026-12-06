@@ -7,7 +7,7 @@ import { produitsA, type ProduitA } from '@/lib/ga/donnees'
 import type { FichesSite, ProduitCatalogue } from '@/niches/types'
 import { idMarque, marquesAutres, type AutreModele } from './autres'
 import { estUst, imageA, type ValeursSalon } from './salon'
-import type { PageReculC, PageUsageC, RegleC, SiteC } from './types'
+import type { PageReculC, PageUsageC, RegleC, SectionC, SiteC } from './types'
 
 const nombre = (p: ProduitCatalogue, c: string) => {
   const v = p.caracteristiques[c]
@@ -66,7 +66,7 @@ export const autresMarqueC = (f: FichesSite, id: string): AutreModele[] => (f.au
 /** Une marque absente du classement n'a sa page qu'avec 3 modèles ou plus sur Amazon. */
 export const MIN_AUTRES_MARQUE = 3
 
-export type MarqueServieC = { id: string; nom: string; intro: string; notes: number; autres: number; nouvelle: boolean }
+export type MarqueServieC = { id: string; nom: string; intro: string; texte?: SectionC[]; notes: number; autres: number; nouvelle: boolean }
 
 /** Marques servies : celles du site (au moins un modèle noté ou vendu sur Amazon), puis les marques trouvées sur Amazon. */
 export function marquesServiesC(c: SiteC, f: FichesSite): MarqueServieC[] {
@@ -104,3 +104,6 @@ export function slugsRacineC(c: SiteC, f: FichesSite): string[] {
     ...marquesServiesC(c, f).map((m) => adresseMarqueC(c, m.id).slice(1)),
   ]
 }
+
+/** Pages marque sans modèle noté : hors plan du site et en noindex (règle des 500 mots du moteur, 05/12/2026). */
+export const marquesMincesC = (c: SiteC, f: FichesSite) => marquesServiesC(c, f).filter((m) => !m.notes).map((m) => adresseMarqueC(c, m.id).slice(1))

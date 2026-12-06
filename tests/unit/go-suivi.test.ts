@@ -46,8 +46,8 @@ describe('/go/<jeton> vers Awin', () => {
     _resetFiltre()
     const jeton = toGo(AWIN).slice(4)
     const res = await GET(
-      new Request(`http://localhost/go/${jeton}`, {
-        headers: { 'user-agent': 'Mozilla/5.0 (iPhone)', 'accept-language': 'fr-FR', referer: 'https://quel-robot-tondeuse.com/avis-kress-kr285e' },
+      new Request(`https://quel-robot-tondeuse.com/go/${jeton}`, {
+        headers: { 'user-agent': 'Mozilla/5.0 (iPhone)', 'accept-language': 'fr-FR', 'sec-fetch-mode': 'navigate', 'sec-fetch-site': 'same-origin', referer: 'https://quel-robot-tondeuse.com/avis-kress-kr285e' },
       }),
       { params: Promise.resolve({ robot: jeton }) },
     )
