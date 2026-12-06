@@ -795,7 +795,7 @@
   "pourQui": "Meuble télé contre le mur et son puissant : 50 W annoncés, rapport de projection de 0,22:1.",
   "caracteristiques": {
    "type": "ultra courte focale",
-   "source_lumiere": "laser",
+   "source_lumiere": "triple laser",
    "lumens": 3000,
    "lumens_norme": "ANSI",
    "lumens_sans_norme": null,
@@ -825,7 +825,7 @@
    {
     "label": "Fiche officielle Hisense",
     "url": "https://hisense.fr/produit/videoprojecteurs-laser/tout-videoprojecteurs-laser/laser-cinema/CONSOLE-PX3-PRO-HSN/p/000000000020014484",
-    "lu_le": "2026-12-02"
+    "lu_le": "2026-12-06"
    }
   ],
   "versions": [
@@ -981,6 +981,262 @@
    {
     "asin": "B0DSP4M85X",
     "nom": "VisionMaster Pro2"
+   }
+  ]
+ },
+ {
+  "id": "tcl-c1",
+  "marque": "TCL",
+  "modele": "C1",
+  "categorie": "videoprojecteurs",
+  "pourQui": "Petite pièce ou chambre : 1,77 kg, pied orientable sur 285°, mais 230 lumens ISO seulement, à réserver au noir complet.",
+  "caracteristiques": {
+   "type": "portable",
+   "source_lumiere": null,
+   "lumens": 230,
+   "lumens_norme": "ISO",
+   "lumens_sans_norme": null,
+   "definition": "1080p (1 920 × 1 080)",
+   "definition_px": 1920,
+   "ratio": null,
+   "ratio_min": null,
+   "ratio_max": null,
+   "image_min_po": 40,
+   "image_max_po": 120,
+   "zoom_optique": null,
+   "latence_ms": null,
+   "latence_detail": null,
+   "son_w": 8,
+   "bruit_db": null,
+   "fixation_plafond": null,
+   "batterie": null,
+   "systeme": "Google TV",
+   "poids_kg": 1.77
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": "B0FGJC449H",
+  "lienMarchand": null,
+  "sources": [
+   {
+    "label": "Fiche officielle TCL",
+    "url": "https://www.tcl.com/fr/fr/projectors/c1",
+    "lu_le": "2026-12-06"
+   }
+  ],
+  "versions": [
+   {
+    "asin": "B0FGJC449H",
+    "nom": "C1"
+   },
+   {
+    "asin": "B0FPM3ZJT6",
+    "nom": "C1 GTV"
+   }
+  ]
+ },
+ {
+  "id": "tcl-a1s",
+  "marque": "TCL",
+  "modele": "A1s",
+  "categorie": "videoprojecteurs",
+  "pourQui": "Chambre ou petit salon dans le noir : 600 lumens ISO, 16 W de haut-parleurs, image de 45 à 150 pouces.",
+  "caracteristiques": {
+   "type": "portable",
+   "source_lumiere": "LED",
+   "lumens": 600,
+   "lumens_norme": "ISO",
+   "lumens_sans_norme": null,
+   "definition": "1080p (1 920 × 1 080)",
+   "definition_px": 1920,
+   "ratio": null,
+   "ratio_min": null,
+   "ratio_max": null,
+   "image_min_po": 45,
+   "image_max_po": 150,
+   "zoom_optique": null,
+   "latence_ms": null,
+   "latence_detail": null,
+   "son_w": 16,
+   "bruit_db": 30,
+   "fixation_plafond": null,
+   "batterie": null,
+   "systeme": "Google TV",
+   "poids_kg": null
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": "B0FGD18XRL",
+  "lienMarchand": null,
+  "sources": [
+   {
+    "label": "Fiche officielle TCL",
+    "url": "https://www.tcl.com/fr/fr/projectors/a1s",
+    "lu_le": "2026-12-06"
+   }
+  ],
+  "versions": [
+   {
+    "asin": "B0FGD18XRL",
+    "nom": "A1s"
+   },
+   {
+    "asin": "B0FPM1PJ58",
+    "nom": "A1s GTV"
+   }
+  ]
+ },
+ {
+  "id": "xgimi-vibe-one",
+  "marque": "XGIMI",
+  "modele": "Vibe One",
+  "categorie": "videoprojecteurs",
+  "pourQui": "Jardin ou chambre sans prise : batterie de 38,48 Wh pour 1,2 h de vidéo en mode Éco, 250 lumens ISO.",
+  "caracteristiques": {
+   "type": "portable",
+   "source_lumiere": "LED",
+   "lumens": 250,
+   "lumens_norme": "ISO",
+   "lumens_sans_norme": null,
+   "definition": "1080p (1 920 × 1 080)",
+   "definition_px": 1920,
+   "ratio": "1,3:1",
+   "ratio_min": 1.3,
+   "ratio_max": 1.3,
+   "image_min_po": 45,
+   "image_max_po": 150,
+   "zoom_optique": "non",
+   "latence_ms": null,
+   "latence_detail": null,
+   "son_w": 6,
+   "bruit_db": 28,
+   "fixation_plafond": "oui",
+   "batterie": "1,2 h de vidéo annoncées (mode Éco), 38,48 Wh",
+   "systeme": "Google TV",
+   "poids_kg": 1.4
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": "B0FQ5LMMPK",
+  "lienMarchand": null,
+  "sources": [
+   {
+    "label": "Fiche officielle XGIMI (version à batterie)",
+    "url": "https://fr.xgimi.com/products/vibe-one-battery-powered",
+    "lu_le": "2026-12-06"
+   }
+  ],
+  "versions": [
+   {
+    "asin": "B0FQ5LMMPK",
+    "nom": "Vibe One"
+   },
+   {
+    "asin": "B0GWHK3Y3M",
+    "nom": "Vibe One + toile 70 pouces"
+   }
+  ]
+ },
+ {
+  "id": "xgimi-mogo-2-pro",
+  "marque": "XGIMI",
+  "modele": "MoGo 2 Pro",
+  "categorie": "videoprojecteurs",
+  "pourQui": "Chambre et jeux occasionnels : 1 kg, 23 ms en 1080p 60 Hz, mais pas de batterie publiée.",
+  "caracteristiques": {
+   "type": "portable",
+   "source_lumiere": "LED",
+   "lumens": 430,
+   "lumens_norme": "ISO",
+   "lumens_sans_norme": null,
+   "definition": "1080p (1 920 × 1 080)",
+   "definition_px": 1920,
+   "ratio": "1,2:1",
+   "ratio_min": 1.2,
+   "ratio_max": 1.2,
+   "image_min_po": 40,
+   "image_max_po": 200,
+   "zoom_optique": "non",
+   "latence_ms": 23,
+   "latence_detail": "1080p 60 Hz (mode Jeu, AK désactivé) ; ≤ 60 ms AK activé",
+   "son_w": 16,
+   "bruit_db": 28,
+   "fixation_plafond": "oui",
+   "batterie": null,
+   "systeme": "Google TV",
+   "poids_kg": 1
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": "B0FBWRZPY5",
+  "lienMarchand": null,
+  "sources": [
+   {
+    "label": "Fiche officielle XGIMI (450 lumens ISO au tableau, 430 dans le texte : le plus bas est retenu)",
+    "url": "https://fr.xgimi.com/products/mogo-2-pro-new",
+    "lu_le": "2026-12-06"
+   }
+  ],
+  "versions": [
+   {
+    "asin": "B0FBWRZPY5",
+    "nom": "MoGo 2 Pro"
+   },
+   {
+    "asin": "B0FCF969PQ",
+    "nom": "MoGo 2 Pro + support multi-angle"
+   }
+  ]
+ },
+ {
+  "id": "xgimi-horizon-20",
+  "marque": "XGIMI",
+  "modele": "Horizon 20",
+  "categorie": "videoprojecteurs",
+  "pourQui": "Salon avec recul variable : zoom optique de 1,2 à 1,5:1, décentrement de l’objectif, 3 200 lumens ISO.",
+  "caracteristiques": {
+   "type": "longue focale (salon)",
+   "source_lumiere": "triple laser",
+   "lumens": 3200,
+   "lumens_norme": "ISO",
+   "lumens_sans_norme": null,
+   "definition": "4K (3 840 × 2 160) par décalage de pixels",
+   "definition_px": 3840,
+   "ratio": "1,2 à 1,5:1",
+   "ratio_min": 1.2,
+   "ratio_max": 1.5,
+   "image_min_po": 40,
+   "image_max_po": 300,
+   "zoom_optique": "oui",
+   "latence_ms": 1,
+   "latence_detail": "1080p 240 Hz (mode Jeu, AK désactivé) ; 2,2 ms en 1080p 120 Hz ; 3 ms en 4K 60 Hz",
+   "son_w": 24,
+   "bruit_db": 28,
+   "fixation_plafond": "oui",
+   "batterie": null,
+   "systeme": "Google TV",
+   "poids_kg": 4.8
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": "B0FMXY3HF8",
+  "lienMarchand": null,
+  "sources": [
+   {
+    "label": "Fiche officielle XGIMI",
+    "url": "https://fr.xgimi.com/products/horizon-20",
+    "lu_le": "2026-12-06"
+   }
+  ],
+  "versions": [
+   {
+    "asin": "B0FMXY3HF8",
+    "nom": "Horizon 20"
    }
   ]
  }

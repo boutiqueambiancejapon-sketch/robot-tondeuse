@@ -10,24 +10,33 @@ import { extractToc } from '@/lib/toc'
 import type { FichesSite } from '@/niches/types'
 import { corpsGuide } from '../guide-mdx'
 import { BarreAchatGuide, CarteAchatGuide } from './GuideAchat'
-import { EnBrefGuide, FaqGuide, ListeGuides, SommaireCote, SommaireHaut } from './GuideParties'
+import type { ThemeServi } from '@/lib/gc/themes'
+import type { ThemeGuidesC } from '@/lib/gc/types'
+import { EnBrefGuide, FaqGuide, ListeGuides, ListeLiens, SommaireCote, SommaireHaut } from './GuideParties'
 
-type Props = { f: FichesSite; g: Guide; content: string; tous: Guide[]; siteUrl: string; siteName: string }
+type Props = { f: FichesSite; g: Guide; content: string; tous: Guide[]; siteUrl: string; siteName: string; theme: ThemeGuidesC | null }
 
-export async function GuideArticleC({ f, g, content, tous, siteUrl, siteName }: Props) {
+export async function GuideArticleC({ f, g, content, tous, siteUrl, siteName, theme }: Props) {
   const toc = extractToc(content)
   const corps = await corpsGuide(content)
   const achat = produitPousse(f, g.produits)
-  const lies = guidesLies(tous, g.slug)
+  // Guides liés : d'abord ceux du même thème, puis les plus récents.
+  const lies = guidesLies([...tous.filter((x) => x.theme === g.theme), ...tous.filter((x) => x.theme !== g.theme)], g.slug)
   const maj = g.updatedAt ?? g.publishedAt
   return (
     <main id="main-content" className={achat ? 'g-avec-barre' : undefined}>
-      {jsonLdGuide(g, { siteUrl, siteName }).map((j) => (
+      {jsonLdGuide(g, { siteUrl, siteName, theme }).map((j) => (
         <script key={String(j['@type'])} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(j).replace(/</g, "\\u003c") }} />
       ))}
       <div className="wrap">
         <nav className="ariane" aria-label="Fil d’Ariane">
           <Link href="/">Accueil</Link> / <Link href={`/${GUIDES}`}>Guides</Link>
+          {theme && (
+            <>
+              {' '}
+              / <Link href={`/${GUIDES}/${theme.slug}`}>{theme.nom}</Link>
+            </>
+          )}
         </nav>
         <header className="g-tete">
           <h1>{g.h1 ?? g.title}</h1>
@@ -61,7 +70,9 @@ export async function GuideArticleC({ f, g, content, tous, siteUrl, siteName }: 
   )
 }
 
-export function GuidesIndexC({ guides, titre, intro }: { guides: Guide[]; titre: string; intro: string }) {
+/** /guides : un bloc par thème (titre lié à /guides/<theme>, première phrase de l'intro, liste), puis les guides sans thème. */
+export function GuidesIndexC({ guides, themes, titre, intro }: { guides: Guide[]; themes: ThemeServi[]; titre: string; intro: string }) {
+  const sansTheme = guides.filter((g) => !themes.some((t) => t.t.slug === g.theme))
   return (
     <main id="main-content">
       <div className="wrap liste">
@@ -72,7 +83,46 @@ export function GuidesIndexC({ guides, titre, intro }: { guides: Guide[]; titre:
           <h1>{titre}</h1>
           <p className="chapo">{intro}</p>
         </header>
-        <ListeGuides guides={guides} />
+        {themes.map(({ t, items }) => (
+          <section key={t.slug} className="g-theme">
+            <h2>
+              <Link href={`/${GUIDES}/${t.slug}`}>{t.nom}</Link>
+            </h2>
+            <p>{t.intro[0]}</p>
+            <ListeLiens items={items} />
+          </section>
+        ))}
+        {sansTheme.length > 0 && <ListeGuides guides={sansTheme} />}
+      </div>
+    </main>
+  )
+}
+
+/** /guides/<theme> : intro du thème et liste de ses articles (et des duels pour « Comparer »). */
+export function ThemeC({ s, siteUrl }: { s: ThemeServi; siteUrl: string }) {
+  const url = `${siteUrl}/${GUIDES}/${s.t.slug}`
+  const jsonLd = [
+    { '@context': 'https://schema.org', '@type': 'CollectionPage', name: s.t.titre, description: s.t.description, url, inLanguage: 'fr-FR', mainEntity: { '@type': 'ItemList', itemListElement: s.items.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.titre, url: `${siteUrl}${x.href}` })) } },
+    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ name: 'Accueil', item: siteUrl }, { name: 'Guides', item: `${siteUrl}/${GUIDES}` }, { name: s.t.nom, item: url }].map((x, i) => ({ '@type': 'ListItem', position: i + 1, ...x })) },
+  ]
+  return (
+    <main id="main-content">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
+      <div className="wrap liste">
+        <nav className="ariane" aria-label="Fil d’Ariane">
+          <Link href="/">Accueil</Link> / <Link href={`/${GUIDES}`}>Guides</Link> / {s.t.nom}
+        </nav>
+        <header className="g-tete">
+          <h1>{s.t.titre}</h1>
+          <p className="chapo">{s.t.intro[0]}</p>
+        </header>
+        {/* Suite de l'intro hors du header : comptée par la règle des 500 mots comme le texte du corps. */}
+        <div className="prose">
+          {s.t.intro.slice(1).map((p) => (
+            <p key={p.slice(0, 40)}>{p}</p>
+          ))}
+        </div>
+        <ListeLiens items={s.items} />
       </div>
     </main>
   )

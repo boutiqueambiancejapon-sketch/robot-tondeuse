@@ -337,3 +337,13 @@
 .gc .g-collante{display: none;}
 .gc .g-avec-barre{padding-bottom: 0;}
 }
+
+/* Duels X ou Y et blog à thèmes (06/12/2026) : tableau qui défile seul sur iPhone, deux cartes d'achat côte à côte dès 720 px. */
+.gc .duel-achats{display: grid; grid-template-columns: 1fr; gap: 14px;}
+.gc .g-theme{padding: 24px 0 0;}
+.gc .g-theme h2 a{text-decoration: none;}
+.gc .g-theme > p{max-width: 72ch;}
+.gc .g-theme h2 a:hover{text-decoration: underline;}
+@media (min-width: 720px){
+.gc .duel-achats{grid-template-columns: 1fr 1fr;}
+}

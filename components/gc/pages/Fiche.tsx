@@ -11,6 +11,7 @@ import { photos } from '@/lib/gc/cartes'
 import { adresseMarqueC } from '@/lib/gc/donnees'
 import { texteFicheC } from '@/lib/gc/fiche'
 import type { SiteC } from '@/lib/gc/types'
+import { FicheDuels } from './FicheDuels'
 import { alternatives, avecPrix, chez, ecart, est4k, lumTxt, offresV2, prixV2 } from '@/lib/gc/v2'
 import type { FichesSite } from '@/niches/types'
 import { Calcul } from '../Calcul'
@@ -111,6 +112,8 @@ export function FicheC({ c, f, x }: { c: SiteC; f: FichesSite; x: ProduitA }) {
             </div>
           </div>
         </section>
+
+        <FicheDuels c={c} f={f} x={x} />
 
         <section className="sect">
           <h2>Caractéristiques publiées</h2>

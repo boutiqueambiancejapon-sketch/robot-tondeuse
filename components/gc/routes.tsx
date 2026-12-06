@@ -14,7 +14,10 @@ import { FicheC } from './pages/Fiche'
 import { AutresC } from './pages/Autres'
 import { ClassementC, GuideC, MarqueC, MarquesIndexC, ReculC, UsageC } from './pages/Pages'
 import { GUIDES, dossierGuides, guideDe, guidesDe } from '@/lib/gc/guides'
-import { GuideArticleC, GuidesIndexC } from './pages/Guide'
+import { GuideArticleC, GuidesIndexC, ThemeC } from './pages/Guide'
+import { COMPARATIF, adresseDuel, duelsServis, slugDuel, texteDuel } from '@/lib/gc/duels'
+import { themeDe, themesServis, type LienTheme } from '@/lib/gc/themes'
+import { DuelC } from './pages/Duel'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? `https://${niche.domain}`
 export const gabaritC = siteActif.gabaritC && siteActif.fiches ? { c: siteActif.gabaritC, f: siteActif.fiches } : null
@@ -40,6 +43,14 @@ export const MIN_GUIDES_INDEX = 10
 
 /** Guides du site (niches/<site>/articles) : /guides et le plan du site seulement s'il y en a au moins un. */
 export const guidesC = () => (gabaritC ? guidesDe(dossierGuides(siteActif.id)) : [])
+/** Duels servis (paires du site, deux modèles notés) et leur texte calculé. */
+let duelsMemo: ReturnType<typeof texteDuel>[] | null = null
+export const duelsC = () => (duelsMemo ??= gabaritC ? duelsServis(gabaritC.c, gabaritC.f).map((s) => texteDuel(gabaritC!.f, s)) : [])
+const liensDuels = (): LienTheme[] => duelsC().map((t) => ({ href: adresseDuel(t.d), titre: t.h1, description: t.description }))
+/** Thèmes du blog qui ont au moins un article (ou un duel pour « Comparer »). */
+export const themesC = () => (gabaritC ? themesServis(gabaritC.c, guidesC(), liensDuels()) : [])
+const jourDuel = () => (gabaritC ? Object.values(gabaritC.f.heures ?? {}).filter(Boolean).sort().pop()?.slice(0, 10) ?? new Date().toISOString().slice(0, 10) : '')
+
 export const slugsRacineGC = () => (gabaritC ? [...slugsRacineC(gabaritC.c, gabaritC.f), ...(guidesC().length ? [GUIDES] : [])] : [])
 
 function indexGuidesC(): Page | null {
@@ -48,7 +59,28 @@ function indexGuidesC(): Page | null {
   const g = gabaritC.c.guides ?? { titre: 'Tous les guides', description: `Les guides de ${niche.siteName}, du plus récent au plus ancien.`, intro: `Les guides de ${niche.siteName}, du plus récent au plus ancien.` }
   // Liste courte = page mince : noindex et hors plan du site tant qu'il y a moins de MIN_GUIDES_INDEX guides (règle des 500 mots).
   const m = meta(g.titre, g.description, `/${GUIDES}`)
-  return { meta: guides.length < MIN_GUIDES_INDEX ? { ...m, robots: { index: false, follow: true } } : m, page: <GuidesIndexC guides={guides} titre={g.titre} intro={g.intro} /> }
+  return { meta: guides.length < MIN_GUIDES_INDEX ? { ...m, robots: { index: false, follow: true } } : m, page: <GuidesIndexC guides={guides} themes={themesC()} titre={g.titre} intro={g.intro} /> }
+}
+
+/** /guides/<theme> : servie dès qu'un article (ou un duel) y entre ; noindex sous 500 mots. */
+function themePageC(slug: string): Page | null {
+  const s = themesC().find((x) => x.t.slug === slug)
+  if (!s) return null
+  const m = meta(s.t.titre, s.t.description, `/${GUIDES}/${slug}`)
+  return { meta: s.indexable ? m : { ...m, robots: { index: false, follow: true } }, page: <ThemeC s={s} siteUrl={SITE_URL} /> }
+}
+
+/** /comparatif/<a>-vs-<b> : duel calculé ; noindex sous 500 mots. */
+function duelPageC(slug: string): Page | null {
+  if (!gabaritC) return null
+  const t = duelsC().find((x) => slugDuel(x.d) === slug)
+  if (!t) return null
+  const m = { ...meta(t.titre, t.description, adresseDuel(t.d)), title: { absolute: `${t.titre} | ${niche.siteName}` } }
+  const c = gabaritC.c
+  return {
+    meta: t.indexable ? m : { ...m, robots: { index: false, follow: true } },
+    page: <DuelC t={t} theme={themeDe(c, 'comparer')} classement={{ href: `/${c.classement.slug}`, label: 'le classement de tous les modèles' }} siteUrl={SITE_URL} siteName={niche.siteName} jour={jourDuel()} />,
+  }
 }
 
 function guidePageC(slug: string): Page | null {
@@ -64,7 +96,7 @@ function guidePageC(slug: string): Page | null {
       alternates: { canonical: url },
       openGraph: { title: g.title, description: g.description, url, siteName: niche.siteName, type: 'article', publishedTime: g.publishedAt, modifiedTime: g.updatedAt ?? g.publishedAt },
     },
-    page: <GuideArticleC f={gabaritC.f} g={g} content={data.content} tous={guidesC()} siteUrl={SITE_URL} siteName={niche.siteName} />,
+    page: <GuideArticleC f={gabaritC.f} g={g} content={data.content} tous={guidesC()} siteUrl={SITE_URL} siteName={niche.siteName} theme={themeDe(gabaritC.c, g.theme)} />,
   }
 }
 
@@ -88,11 +120,20 @@ export function racineC(slug: string): Page | null {
   return null
 }
 
-export const pairesProduitC = () => (gabaritC ? [...produitsA(gabaritC.f).map((x) => ({ article: x.p.categorie, produit: x.p.id })), ...guidesC().map((g) => ({ article: GUIDES, produit: g.slug }))] : [])
+export const pairesProduitC = () =>
+  gabaritC
+    ? [
+        ...produitsA(gabaritC.f).map((x) => ({ article: x.p.categorie, produit: x.p.id })),
+        ...guidesC().map((g) => ({ article: GUIDES, produit: g.slug })),
+        ...themesC().map((t) => ({ article: GUIDES, produit: t.t.slug })),
+        ...duelsC().map((t) => ({ article: COMPARATIF, produit: slugDuel(t.d) })),
+      ]
+    : []
 
 export function produitPageC(categorie: string, id: string): Page | null {
   if (!gabaritC) return null
-  if (categorie === GUIDES) return guidePageC(id)
+  if (categorie === GUIDES) return themePageC(id) ?? guidePageC(id)
+  if (categorie === COMPARATIF) return duelPageC(id)
   const { c, f } = gabaritC
   const x = produitA(f, id)
   if (!x || x.p.categorie !== categorie) return null
@@ -117,6 +158,11 @@ export function produitPageC(categorie: string, id: string): Page | null {
   }
 }
 
+/** Thèmes et duels en noindex (sous 500 mots) : hors plan du site. */
+const mincesC = () => [...themesC().filter((t) => !t.indexable).map((t) => `/${GUIDES}/${t.t.slug}`), ...duelsC().filter((t) => !t.indexable).map((t) => adresseDuel(t.d))]
+
 /** Plan du site du gabarit C (jamais servi tant que le site n'est pas indexable). */
-export const urlsSitemapC = () =>
-  gabaritC ? ['/', ...slugsRacineGC().filter((s) => !marquesMincesC(gabaritC!.c, gabaritC!.f).includes(s) && (s !== GUIDES || guidesC().length >= MIN_GUIDES_INDEX)).map((s) => `/${s}`), ...pairesProduitC().map((p) => `/${p.article}/${p.produit}`)].map((u) => `${SITE_URL}${u === '/' ? '' : u}`) : []
+export const urlsSitemapC = () => {
+  const minces = new Set(mincesC())
+  return gabaritC ? ['/', ...slugsRacineGC().filter((s) => !marquesMincesC(gabaritC!.c, gabaritC!.f).includes(s) && (s !== GUIDES || guidesC().length >= MIN_GUIDES_INDEX)).map((s) => `/${s}`), ...pairesProduitC().map((p) => `/${p.article}/${p.produit}`).filter((u) => !minces.has(u))].map((u) => `${SITE_URL}${u === '/' ? '' : u}`) : []
+}

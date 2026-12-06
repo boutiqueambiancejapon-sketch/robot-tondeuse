@@ -18,14 +18,20 @@ describe('niche vidéoprojecteurs', () => {
     expect(site.partenaires.map((p) => p.id)).toEqual(['amazon', 'fnac', 'cdiscount'])
     expect(site.gabaritA).toBeUndefined()
   })
-  it('20 modèles, chacun avec un ASIN et une fiche officielle datée', () => {
-    expect(cat).toHaveLength(20)
+  it('25 modèles (premier lot de 5 le 06/12/2026), chacun avec un ASIN et une fiche officielle datée', () => {
+    expect(cat).toHaveLength(25)
     for (const p of cat) {
       expect(p.asin).toMatch(/^B0[A-Z0-9]{8}$/)
       expect(p.versions?.[0]?.asin).toBe(p.asin)
       expect(p.sources.length).toBeGreaterThan(0)
-      for (const s of p.sources) expect(s.lu_le).toBe('2026-12-02')
+      for (const s of p.sources) expect(['2026-12-02', '2026-12-06']).toContain(s.lu_le)
     }
+  })
+  it('Hisense PX3-Pro en triple laser, comme l’écrit Hisense (« laser triple pure », relu le 06/12/2026)', () => {
+    expect(cat.find((p) => p.id === 'hisense-px3-pro')?.caracteristiques.source_lumiere).toBe('triple laser')
+  })
+  it('chaque marque d’un modèle noté a sa fiche de marque dans le gabarit', () => {
+    for (const x of produitsA(f)) if (x.note.note !== null) expect(c.marques.map((m) => m.nom)).toContain(x.p.marque)
   })
   it('les lumens sans norme ne comptent pas dans la note', () => {
     for (const p of cat) if (!p.caracteristiques.lumens_norme) expect(p.caracteristiques.lumens).toBeNull()

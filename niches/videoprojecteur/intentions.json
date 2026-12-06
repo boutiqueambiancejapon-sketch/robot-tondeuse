@@ -1,0 +1,565 @@
+{
+ "_lire": "Une requête cible = une seule adresse (propriétaire, 06/12/2026). Un hub garde sa requête ; un top X d'article ne vise qu'une intention qu'aucun hub ne couvre et renvoie vers le hub. Duels : paires vues dans les suggestions Google le 06/12/2026, deux modèles notés. Test : tests/unit/intentions-videoprojecteur.test.ts.",
+ "maj": "2026-12-06",
+ "intentions": [
+  {
+   "requete": "meilleur vidéoprojecteur",
+   "adresse": "/meilleur-videoprojecteur",
+   "type": "classement"
+  },
+  {
+   "requete": "comparatif vidéoprojecteur",
+   "adresse": "/meilleur-videoprojecteur",
+   "type": "classement"
+  },
+  {
+   "requete": "classement vidéoprojecteur",
+   "adresse": "/meilleur-videoprojecteur",
+   "type": "classement"
+  },
+  {
+   "requete": "comment choisir un vidéoprojecteur",
+   "adresse": "/choisir-videoprojecteur",
+   "type": "pilier"
+  },
+  {
+   "requete": "quel vidéoprojecteur choisir",
+   "adresse": "/choisir-videoprojecteur",
+   "type": "pilier"
+  },
+  {
+   "requete": "vidéoprojecteur lequel choisir",
+   "adresse": "/choisir-videoprojecteur",
+   "type": "pilier"
+  },
+  {
+   "requete": "meilleur vidéoprojecteur 4k",
+   "adresse": "/videoprojecteur-4k",
+   "type": "hub"
+  },
+  {
+   "requete": "vidéoprojecteur 4k",
+   "adresse": "/videoprojecteur-4k",
+   "type": "hub"
+  },
+  {
+   "requete": "meilleur vidéoprojecteur portable",
+   "adresse": "/videoprojecteur-portable",
+   "type": "hub"
+  },
+  {
+   "requete": "vidéoprojecteur portable",
+   "adresse": "/videoprojecteur-portable",
+   "type": "hub"
+  },
+  {
+   "requete": "vidéoprojecteur sur batterie",
+   "adresse": "/videoprojecteur-portable",
+   "type": "hub"
+  },
+  {
+   "requete": "meilleur vidéoprojecteur laser",
+   "adresse": "/videoprojecteur-laser",
+   "type": "hub"
+  },
+  {
+   "requete": "vidéoprojecteur laser",
+   "adresse": "/videoprojecteur-laser",
+   "type": "hub"
+  },
+  {
+   "requete": "vidéoprojecteur pas cher",
+   "adresse": "/videoprojecteur-pas-cher",
+   "type": "hub"
+  },
+  {
+   "requete": "meilleur vidéoprojecteur moins de 800 euros",
+   "adresse": "/videoprojecteur-pas-cher",
+   "type": "hub"
+  },
+  {
+   "requete": "vidéoprojecteur pour regarder le foot",
+   "adresse": "/videoprojecteur-match",
+   "type": "hub"
+  },
+  {
+   "requete": "vidéoprojecteur pour le sport",
+   "adresse": "/videoprojecteur-match",
+   "type": "hub"
+  },
+  {
+   "requete": "vidéoprojecteur gaming",
+   "adresse": "/videoprojecteur-gaming",
+   "type": "hub"
+  },
+  {
+   "requete": "meilleur vidéoprojecteur pour jouer",
+   "adresse": "/videoprojecteur-gaming",
+   "type": "hub"
+  },
+  {
+   "requete": "vidéoprojecteur ps5",
+   "adresse": "/videoprojecteur-gaming",
+   "type": "hub"
+  },
+  {
+   "requete": "vidéoprojecteur courte focale",
+   "adresse": "/videoprojecteur-courte-focale",
+   "type": "hub"
+  },
+  {
+   "requete": "vidéoprojecteur ultra courte focale",
+   "adresse": "/videoprojecteur-ultra-courte-focale",
+   "type": "hub"
+  },
+  {
+   "requete": "meilleur vidéoprojecteur ultra courte focale",
+   "adresse": "/videoprojecteur-ultra-courte-focale",
+   "type": "hub"
+  },
+  {
+   "requete": "vidéoprojecteur ust",
+   "adresse": "/videoprojecteur-ultra-courte-focale",
+   "type": "hub"
+  },
+  {
+   "requete": "vidéoprojecteur pour 2 à 3 m de recul",
+   "adresse": "/videoprojecteur-2-3-metres",
+   "type": "hub"
+  },
+  {
+   "requete": "vidéoprojecteur petite pièce",
+   "adresse": "/videoprojecteur-2-3-metres",
+   "type": "hub"
+  },
+  {
+   "requete": "vidéoprojecteur pour 3 à 5 m de recul",
+   "adresse": "/videoprojecteur-3-5-metres",
+   "type": "hub"
+  },
+  {
+   "requete": "vidéoprojecteur grande pièce",
+   "adresse": "/videoprojecteur-3-5-metres",
+   "type": "hub"
+  },
+  {
+   "requete": "vidéoprojecteur plafond",
+   "adresse": "/videoprojecteur-plafond",
+   "type": "hub"
+  },
+  {
+   "requete": "vidéoprojecteur à fixer au plafond",
+   "adresse": "/videoprojecteur-plafond",
+   "type": "hub"
+  },
+  {
+   "requete": "marques de vidéoprojecteur",
+   "adresse": "/marques-videoprojecteur",
+   "type": "marques"
+  },
+  {
+   "requete": "meilleure marque de vidéoprojecteur",
+   "adresse": "/marques-videoprojecteur",
+   "type": "marques"
+  },
+  {
+   "requete": "vidéoprojecteur amazon",
+   "adresse": "/videoprojecteurs-amazon",
+   "type": "liste"
+  },
+  {
+   "requete": "vidéoprojecteur xgimi",
+   "adresse": "/videoprojecteur-xgimi",
+   "type": "marque"
+  },
+  {
+   "requete": "xgimi vidéoprojecteur avis",
+   "adresse": "/videoprojecteur-xgimi",
+   "type": "marque"
+  },
+  {
+   "requete": "vidéoprojecteur epson",
+   "adresse": "/videoprojecteur-epson",
+   "type": "marque"
+  },
+  {
+   "requete": "epson vidéoprojecteur avis",
+   "adresse": "/videoprojecteur-epson",
+   "type": "marque"
+  },
+  {
+   "requete": "vidéoprojecteur benq",
+   "adresse": "/videoprojecteur-benq",
+   "type": "marque"
+  },
+  {
+   "requete": "benq vidéoprojecteur avis",
+   "adresse": "/videoprojecteur-benq",
+   "type": "marque"
+  },
+  {
+   "requete": "vidéoprojecteur hisense",
+   "adresse": "/videoprojecteur-hisense",
+   "type": "marque"
+  },
+  {
+   "requete": "hisense vidéoprojecteur avis",
+   "adresse": "/videoprojecteur-hisense",
+   "type": "marque"
+  },
+  {
+   "requete": "vidéoprojecteur samsung",
+   "adresse": "/videoprojecteur-samsung",
+   "type": "marque"
+  },
+  {
+   "requete": "samsung vidéoprojecteur avis",
+   "adresse": "/videoprojecteur-samsung",
+   "type": "marque"
+  },
+  {
+   "requete": "vidéoprojecteur nebula",
+   "adresse": "/videoprojecteur-nebula",
+   "type": "marque"
+  },
+  {
+   "requete": "nebula vidéoprojecteur avis",
+   "adresse": "/videoprojecteur-nebula",
+   "type": "marque"
+  },
+  {
+   "requete": "vidéoprojecteur valerion",
+   "adresse": "/videoprojecteur-valerion",
+   "type": "marque"
+  },
+  {
+   "requete": "valerion vidéoprojecteur avis",
+   "adresse": "/videoprojecteur-valerion",
+   "type": "marque"
+  },
+  {
+   "requete": "vidéoprojecteur tcl",
+   "adresse": "/videoprojecteur-tcl",
+   "type": "marque"
+  },
+  {
+   "requete": "tcl vidéoprojecteur avis",
+   "adresse": "/videoprojecteur-tcl",
+   "type": "marque"
+  },
+  {
+   "requete": "distance vidéoprojecteur écran",
+   "adresse": "/guides/distance-taille-image-videoprojecteur",
+   "type": "article"
+  },
+  {
+   "requete": "taille d'image vidéoprojecteur selon la distance",
+   "adresse": "/guides/distance-taille-image-videoprojecteur",
+   "type": "article"
+  },
+  {
+   "requete": "calcul distance vidéoprojecteur",
+   "adresse": "/guides/distance-taille-image-videoprojecteur",
+   "type": "article"
+  },
+  {
+   "requete": "fixer un vidéoprojecteur au plafond",
+   "adresse": "/guides/fixer-videoprojecteur-plafond",
+   "type": "article"
+  },
+  {
+   "requete": "installer un vidéoprojecteur au plafond",
+   "adresse": "/guides/fixer-videoprojecteur-plafond",
+   "type": "article"
+  },
+  {
+   "requete": "latence vidéoprojecteur",
+   "adresse": "/guides/latence-videoprojecteur-jeux",
+   "type": "article"
+  },
+  {
+   "requete": "input lag vidéoprojecteur",
+   "adresse": "/guides/latence-videoprojecteur-jeux",
+   "type": "article"
+  },
+  {
+   "requete": "mur ou écran pour vidéoprojecteur",
+   "adresse": "/guides/mur-ou-ecran-videoprojecteur",
+   "type": "article"
+  },
+  {
+   "requete": "peinture pour vidéoprojecteur",
+   "adresse": "/guides/mur-ou-ecran-videoprojecteur",
+   "type": "article"
+  },
+  {
+   "requete": "toile de projection ou mur blanc",
+   "adresse": "/guides/mur-ou-ecran-videoprojecteur",
+   "type": "article"
+  },
+  {
+   "requete": "vidéoprojecteur plein jour",
+   "adresse": "/guides/videoprojecteur-plein-jour",
+   "type": "article"
+  },
+  {
+   "requete": "combien de lumens pour un vidéoprojecteur en plein jour",
+   "adresse": "/guides/videoprojecteur-plein-jour",
+   "type": "article"
+  },
+  {
+   "requete": "lumens ansi vs iso",
+   "adresse": "/guides/lumens-ansi-iso-videoprojecteur",
+   "type": "article"
+  },
+  {
+   "requete": "lumens iso en ansi",
+   "adresse": "/guides/lumens-ansi-iso-videoprojecteur",
+   "type": "article"
+  },
+  {
+   "requete": "lumens vidéoprojecteur c'est quoi",
+   "adresse": "/guides/lumens-ansi-iso-videoprojecteur",
+   "type": "article"
+  },
+  {
+   "requete": "vidéoprojecteur dlp ou lcd",
+   "adresse": "/guides/videoprojecteur-dlp-ou-lcd",
+   "type": "article"
+  },
+  {
+   "requete": "dlp ou 3lcd",
+   "adresse": "/guides/videoprojecteur-dlp-ou-lcd",
+   "type": "article"
+  },
+  {
+   "requete": "effet arc-en-ciel dlp",
+   "adresse": "/guides/videoprojecteur-dlp-ou-lcd",
+   "type": "article"
+  },
+  {
+   "requete": "xgimi aura 2 vs hisense px3 pro",
+   "adresse": "/comparatif/xgimi-aura-2-vs-hisense-px3-pro",
+   "type": "duel",
+   "paire": [
+    "xgimi-aura-2",
+    "hisense-px3-pro"
+   ]
+  },
+  {
+   "requete": "xgimi mira pro vs aura 2",
+   "adresse": "/comparatif/xgimi-mira-pro-vs-xgimi-aura-2",
+   "type": "duel",
+   "paire": [
+    "xgimi-mira-pro",
+    "xgimi-aura-2"
+   ]
+  },
+  {
+   "requete": "nebula capsule 3 laser vs xgimi mogo 4 laser",
+   "adresse": "/comparatif/nebula-capsule-3-laser-vs-xgimi-mogo-4-laser",
+   "type": "duel",
+   "paire": [
+    "nebula-capsule-3-laser",
+    "xgimi-mogo-4-laser"
+   ]
+  },
+  {
+   "requete": "hisense c2 ultra vs xgimi horizon 20 max",
+   "adresse": "/comparatif/hisense-c2-ultra-vs-xgimi-horizon-20-max",
+   "type": "duel",
+   "paire": [
+    "hisense-c2-ultra",
+    "xgimi-horizon-20-max"
+   ]
+  },
+  {
+   "requete": "valerion visionmaster pro 2 vs xgimi horizon 20 max",
+   "adresse": "/comparatif/valerion-visionmaster-pro2-vs-xgimi-horizon-20-max",
+   "type": "duel",
+   "paire": [
+    "valerion-visionmaster-pro2",
+    "xgimi-horizon-20-max"
+   ]
+  },
+  {
+   "requete": "benq tk710 vs w2720i",
+   "adresse": "/comparatif/benq-tk710-vs-benq-w2720i",
+   "type": "duel",
+   "paire": [
+    "benq-tk710",
+    "benq-w2720i"
+   ]
+  },
+  {
+   "requete": "benq tk710 vs epson tw7100",
+   "adresse": "/comparatif/benq-tk710-vs-epson-eh-tw7100",
+   "type": "duel",
+   "paire": [
+    "benq-tk710",
+    "epson-eh-tw7100"
+   ]
+  },
+  {
+   "requete": "xgimi horizon s max vs horizon 20",
+   "adresse": "/comparatif/xgimi-horizon-s-max-vs-xgimi-horizon-20",
+   "type": "duel",
+   "paire": [
+    "xgimi-horizon-s-max",
+    "xgimi-horizon-20"
+   ]
+  },
+  {
+   "requete": "tcl c1 vs xgimi vibe one",
+   "adresse": "/comparatif/tcl-c1-vs-xgimi-vibe-one",
+   "type": "duel",
+   "paire": [
+    "tcl-c1",
+    "xgimi-vibe-one"
+   ]
+  },
+  {
+   "requete": "epson ls800b vs hisense px3 pro",
+   "adresse": "/comparatif/epson-eh-ls800b-vs-hisense-px3-pro",
+   "type": "duel",
+   "paire": [
+    "epson-eh-ls800b",
+    "hisense-px3-pro"
+   ]
+  },
+  {
+   "requete": "tcl c1 vs a1s",
+   "adresse": "/comparatif/tcl-c1-vs-tcl-a1s",
+   "type": "duel",
+   "paire": [
+    "tcl-c1",
+    "tcl-a1s"
+   ]
+  },
+  {
+   "requete": "xgimi mira avis",
+   "adresse": "/videoprojecteurs/xgimi-mira",
+   "type": "fiche"
+  },
+  {
+   "requete": "xgimi mira pro avis",
+   "adresse": "/videoprojecteurs/xgimi-mira-pro",
+   "type": "fiche"
+  },
+  {
+   "requete": "xgimi aura 2 avis",
+   "adresse": "/videoprojecteurs/xgimi-aura-2",
+   "type": "fiche"
+  },
+  {
+   "requete": "xgimi horizon 20 max avis",
+   "adresse": "/videoprojecteurs/xgimi-horizon-20-max",
+   "type": "fiche"
+  },
+  {
+   "requete": "xgimi horizon s max avis",
+   "adresse": "/videoprojecteurs/xgimi-horizon-s-max",
+   "type": "fiche"
+  },
+  {
+   "requete": "xgimi mogo 3 pro avis",
+   "adresse": "/videoprojecteurs/xgimi-mogo-3-pro",
+   "type": "fiche"
+  },
+  {
+   "requete": "xgimi mogo 4 laser avis",
+   "adresse": "/videoprojecteurs/xgimi-mogo-4-laser",
+   "type": "fiche"
+  },
+  {
+   "requete": "samsung the freestyle 2 avis",
+   "adresse": "/videoprojecteurs/samsung-the-freestyle-2",
+   "type": "fiche"
+  },
+  {
+   "requete": "nebula capsule 3 laser avis",
+   "adresse": "/videoprojecteurs/nebula-capsule-3-laser",
+   "type": "fiche"
+  },
+  {
+   "requete": "epson eh-ls650b avis",
+   "adresse": "/videoprojecteurs/epson-eh-ls650b",
+   "type": "fiche"
+  },
+  {
+   "requete": "epson eh-ls800b avis",
+   "adresse": "/videoprojecteurs/epson-eh-ls800b",
+   "type": "fiche"
+  },
+  {
+   "requete": "epson eh-tw7100 avis",
+   "adresse": "/videoprojecteurs/epson-eh-tw7100",
+   "type": "fiche"
+  },
+  {
+   "requete": "benq w2720i avis",
+   "adresse": "/videoprojecteurs/benq-w2720i",
+   "type": "fiche"
+  },
+  {
+   "requete": "benq tk710 avis",
+   "adresse": "/videoprojecteurs/benq-tk710",
+   "type": "fiche"
+  },
+  {
+   "requete": "benq tk710sti avis",
+   "adresse": "/videoprojecteurs/benq-tk710sti",
+   "type": "fiche"
+  },
+  {
+   "requete": "benq tk705i avis",
+   "adresse": "/videoprojecteurs/benq-tk705i",
+   "type": "fiche"
+  },
+  {
+   "requete": "hisense px3-pro avis",
+   "adresse": "/videoprojecteurs/hisense-px3-pro",
+   "type": "fiche"
+  },
+  {
+   "requete": "hisense c2 ultra avis",
+   "adresse": "/videoprojecteurs/hisense-c2-ultra",
+   "type": "fiche"
+  },
+  {
+   "requete": "samsung the premiere lpu7d avis",
+   "adresse": "/videoprojecteurs/samsung-the-premiere-lpu7d",
+   "type": "fiche"
+  },
+  {
+   "requete": "valerion visionmaster pro2 avis",
+   "adresse": "/videoprojecteurs/valerion-visionmaster-pro2",
+   "type": "fiche"
+  },
+  {
+   "requete": "tcl c1 avis",
+   "adresse": "/videoprojecteurs/tcl-c1",
+   "type": "fiche"
+  },
+  {
+   "requete": "tcl a1s avis",
+   "adresse": "/videoprojecteurs/tcl-a1s",
+   "type": "fiche"
+  },
+  {
+   "requete": "xgimi vibe one avis",
+   "adresse": "/videoprojecteurs/xgimi-vibe-one",
+   "type": "fiche"
+  },
+  {
+   "requete": "xgimi mogo 2 pro avis",
+   "adresse": "/videoprojecteurs/xgimi-mogo-2-pro",
+   "type": "fiche"
+  },
+  {
+   "requete": "xgimi horizon 20 avis",
+   "adresse": "/videoprojecteurs/xgimi-horizon-20",
+   "type": "fiche"
+  }
+ ]
+}

@@ -50,10 +50,10 @@ export function produitPousse(f: FichesSite, ids: string[] = []): { x: ProduitA;
   return null
 }
 
-type Contexte = { siteUrl: string; siteName: string; image?: string }
+type Contexte = { siteUrl: string; siteName: string; image?: string; theme?: { slug: string; nom: string } | null }
 
 /** JSON-LD de la page : Article, BreadcrumbList et FAQPage (questions et réponses identiques au texte affiché). */
-export function jsonLdGuide(g: Guide, { siteUrl, siteName, image }: Contexte): Record<string, unknown>[] {
+export function jsonLdGuide(g: Guide, { siteUrl, siteName, image, theme }: Contexte): Record<string, unknown>[] {
   const url = `${siteUrl}/${GUIDES}/${g.slug}`
   const editeur = { '@type': 'Organization', name: siteName, url: siteUrl }
   const img = image ?? g.featureImage
@@ -77,7 +77,8 @@ export function jsonLdGuide(g: Guide, { siteUrl, siteName, image }: Contexte): R
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Accueil', item: siteUrl },
       { '@type': 'ListItem', position: 2, name: 'Guides', item: `${siteUrl}/${GUIDES}` },
-      { '@type': 'ListItem', position: 3, name: g.h1 ?? g.title, item: url },
+      ...(theme ? [{ '@type': 'ListItem', position: 3, name: theme.nom, item: `${siteUrl}/${GUIDES}/${theme.slug}` }] : []),
+      { '@type': 'ListItem', position: theme ? 4 : 3, name: g.h1 ?? g.title, item: url },
     ],
   }
   const faq = (g.faq ?? []).filter((x) => x.q && x.a)
