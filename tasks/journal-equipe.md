@@ -2,6 +2,13 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 06/12/2026, dimanche 2 h (heure de Paris) — Architecte produits (mission du propriétaire : SEO de Meilleur Vidéoprojecteur)
+
+- **Fait, lot 1** : 5 vraies pages hub par le modèle `Hub.tsx`, à la place des filtres `#…` : `/videoprojecteur-4k` (16 modèles, remplace `/videoprojecteur-films`, redirigée en 308), `/videoprojecteur-ultra-courte-focale` (remplace `/videoprojecteur-moins-de-1-metre`, 308, tableau des distances gardé), `/videoprojecteur-portable` (3 notés + 68 sur Amazon), `/videoprojecteur-laser` (15), `/videoprojecteur-pas-cher` (3 notés sous 800 € + 124 sur Amazon). « Petit salon » retitré « moins de 1,5 m de recul » pour ne plus viser « ultra courte focale ». Moteur : règles calculées `@prix`, `@type`, `@lumiere`, champ `ancre` (menu, critères et curseur de l'accueil mènent à la page quand elle existe), grille Amazon sous la liste (`AmazonHub.tsx`), redirections par site dans `next.config.ts`. Titre « match » ramené à 54 caractères.
+- **Fait, lot 2** : 5 guides dans `niches/videoprojecteur/articles` (distance et taille d'image, plein jour, fixer au plafond, latence pour jouer, mur ou écran), 990 à 1 110 mots de corps, tableau, FAQ, liens vers classement et hubs. Test `vp-guides.test.ts` (900 mots, titre ≤ 60, liens internes réels, aucun lien externe). Index `/guides` en noindex et hors plan du site sous 10 guides (214 mots).
+- Contrôles : types OK, lint 0 erreur, 422 tests, construction OK ; mots en local : hubs 1 162 à 1 909, guides 1 432 à 1 705, 0 page indexable sous 500. Captures 390 et 1 440 px vues. Étiquette `sauvegarde-20261206-vp-hubs-guides`.
+- **Rédaction** : `tasks/questions-acheteurs-videoprojecteur.md` n'existe pas (guides écrits d'après l'étude de niche) ; la fiche Hisense PX3-Pro dit « laser » alors que la marque vend ce modèle en triple laser : à vérifier sur la fiche officielle. **Moteur produits** : 10 duels proposés dans le rapport, à créer quand le gabarit C aura des duels.
+
 ## 05/12/2026, samedi 23 h 55 (heure de Paris) — Croissance / CRO (mission CRO produits du propriétaire, lot 1)
 
 - **Fait** : `/meilleur-robot-tondeuse` ne se contredit plus. Texte, tableau, résumé, FAQ, verdict et barre fixe nomment tous le **Mammotion Luba 3 AWD 3000** (faits de la base : 3 000 m², 80 %, 175 min, 30 zones, 2 699 € boutique Mammotion lu le 28/11). Le bouton « Luba 2 » de `/robot-tondeuse-consommation-electrique` aussi.

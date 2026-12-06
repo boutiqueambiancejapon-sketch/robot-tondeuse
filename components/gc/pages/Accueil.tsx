@@ -5,6 +5,7 @@
 import Link from 'next/link'
 import { classementA, produitsA } from '@/lib/ga/donnees'
 import { carteProduit, donneesComparateur } from '@/lib/gc/cartes'
+import { adresseFiltreC } from '@/lib/gc/donnees'
 import type { SiteC } from '@/lib/gc/types'
 import { prixV2 } from '@/lib/gc/v2'
 import type { FichesSite } from '@/niches/types'
@@ -18,7 +19,7 @@ export function AccueilC({ c, f }: { c: SiteC; f: FichesSite }) {
   const L = `/${c.classement.slug}`
   return (
     <main id="main-content">
-      <Salon titre={c.accueil.titre} texte={c.accueil.texte} liste={L} />
+      <Salon titre={c.accueil.titre} texte={c.accueil.texte} liste={L} courte={adresseFiltreC(c, f, 'type=cf')} />
       <section className="bande">
         <div className="wrap">
           <div className="entete">

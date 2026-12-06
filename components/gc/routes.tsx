@@ -28,6 +28,9 @@ const meta = (titre: string, description: string, chemin: string): Metadata => (
 export const metaAccueilC = (): Metadata | null => (gabaritC ? meta(gabaritC.c.accueil.title, gabaritC.c.accueil.description, '/') : null)
 export const accueilC = () => (gabaritC ? <AccueilC c={gabaritC.c} f={gabaritC.f} /> : null)
 
+/** Index /guides indexable à partir de ce nombre de guides (une liste de 5 titres fait environ 200 mots). */
+export const MIN_GUIDES_INDEX = 10
+
 /** Guides du site (niches/<site>/articles) : /guides et le plan du site seulement s'il y en a au moins un. */
 export const guidesC = () => (gabaritC ? guidesDe(dossierGuides(siteActif.id)) : [])
 export const slugsRacineGC = () => (gabaritC ? [...slugsRacineC(gabaritC.c, gabaritC.f), ...(guidesC().length ? [GUIDES] : [])] : [])
@@ -36,7 +39,9 @@ function indexGuidesC(): Page | null {
   const guides = guidesC()
   if (!gabaritC || !guides.length) return null
   const g = gabaritC.c.guides ?? { titre: 'Tous les guides', description: `Les guides de ${niche.siteName}, du plus récent au plus ancien.`, intro: `Les guides de ${niche.siteName}, du plus récent au plus ancien.` }
-  return { meta: meta(g.titre, g.description, `/${GUIDES}`), page: <GuidesIndexC guides={guides} titre={g.titre} intro={g.intro} /> }
+  // Liste courte = page mince : noindex et hors plan du site tant qu'il y a moins de MIN_GUIDES_INDEX guides (règle des 500 mots).
+  const m = meta(g.titre, g.description, `/${GUIDES}`)
+  return { meta: guides.length < MIN_GUIDES_INDEX ? { ...m, robots: { index: false, follow: true } } : m, page: <GuidesIndexC guides={guides} titre={g.titre} intro={g.intro} /> }
 }
 
 function guidePageC(slug: string): Page | null {
@@ -107,4 +112,4 @@ export function produitPageC(categorie: string, id: string): Page | null {
 
 /** Plan du site du gabarit C (jamais servi tant que le site n'est pas indexable). */
 export const urlsSitemapC = () =>
-  gabaritC ? ['/', ...slugsRacineGC().filter((s) => !marquesMincesC(gabaritC!.c, gabaritC!.f).includes(s)).map((s) => `/${s}`), ...pairesProduitC().map((p) => `/${p.article}/${p.produit}`)].map((u) => `${SITE_URL}${u === '/' ? '' : u}`) : []
+  gabaritC ? ['/', ...slugsRacineGC().filter((s) => !marquesMincesC(gabaritC!.c, gabaritC!.f).includes(s) && (s !== GUIDES || guidesC().length >= MIN_GUIDES_INDEX)).map((s) => `/${s}`), ...pairesProduitC().map((p) => `/${p.article}/${p.produit}`)].map((u) => `${SITE_URL}${u === '/' ? '' : u}`) : []

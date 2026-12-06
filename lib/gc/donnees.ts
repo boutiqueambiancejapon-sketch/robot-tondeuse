@@ -7,7 +7,8 @@ import { produitsA, type ProduitA } from '@/lib/ga/donnees'
 import type { FichesSite, ProduitCatalogue } from '@/niches/types'
 import { idMarque, marquesAutres, type AutreModele } from './autres'
 import { estUst, imageA, type ValeursSalon } from './salon'
-import type { PageReculC, PageUsageC, RegleC, SectionC, SiteC } from './types'
+import type { AmazonHubC, PageReculC, PageUsageC, RegleC, SectionC, SiteC } from './types'
+import { lumiereV2, prixV2, typesV2 } from './v2'
 
 const nombre = (p: ProduitCatalogue, c: string) => {
   const v = p.caracteristiques[c]
@@ -43,7 +44,30 @@ export function tientRegle(p: ProduitCatalogue, r: RegleC): boolean {
 export const produitsC = (f: FichesSite): ProduitA[] => produitsA(f)
 export const notesC = (f: FichesSite) => produitsA(f).filter((x) => x.note.note !== null)
 
-export const listeUsage = (f: FichesSite, u: PageUsageC) => produitsA(f).filter((x) => u.regles.every((r) => tientRegle(x.p, r)))
+/** Règle sur un champ calculé (@prix, @type, @lumiere) ou sur une caractéristique publiée. */
+export function tientRegleC(f: FichesSite, p: ProduitCatalogue, r: RegleC): boolean {
+  if (r.champ === '@type') return r.egal !== undefined && typesV2(p).includes(r.egal)
+  if (r.champ === '@lumiere') return r.egal !== undefined && lumiereV2(p) === r.egal
+  if (r.champ === '@prix') {
+    const v = prixV2(f, p)
+    return v !== null && (r.min === undefined || v >= r.min) && (r.max === undefined || v <= r.max)
+  }
+  return tientRegle(p, r)
+}
+
+export const listeUsage = (f: FichesSite, u: PageUsageC) => produitsA(f).filter((x) => u.regles.every((r) => tientRegleC(f, x.p, r)))
+
+/** Modèles Amazon hors classement d'un hub : mêmes champs que les filtres de la page « autres », plus vendus d'abord. */
+export const autresHub = (f: FichesSite, a: AmazonHubC): AutreModele[] =>
+  (f.autresAmazon ?? [])
+    .filter((x) => (!a.format || x.format === a.format) && (!a.definition || x.definition === a.definition) && (!a.courteFocale || x.courteFocale) && (a.prixSous === undefined || (x.prix !== null && x.prix < a.prixSous)))
+    .sort((x, y) => (x.rang ?? Infinity) - (y.rang ?? Infinity))
+
+/** Adresse d'un filtre de la liste générale (« type=ust ») : la page qui le remplace, sinon l'ancre de la liste. */
+export function adresseFiltreC(c: SiteC, f: FichesSite, ancre: string): string {
+  const page = [...usagesServis(c, f), ...reculsServis(c, f)].find((x) => x.ancre === ancre)
+  return page ? `/${page.slug}` : `/${c.classement.slug}#${ancre}`
+}
 
 /** Image de 80 pouces ou plus à l'une des distances qui décident (et pose tenue). */
 export const IMAGE_MIN_RECUL = 80

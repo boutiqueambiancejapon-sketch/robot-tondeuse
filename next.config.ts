@@ -26,6 +26,15 @@ const csp = [
 const PAGES_QRT = ['auteurs', 'black-friday-robot-tondeuse', 'blog', 'calculateur-rentabilite-robot-tondeuse', 'calendrier-du-gazon', 'choisir', 'code-promo', 'comparatifs', 'comparer', 'deals', 'fiche-hivernage-robot-tondeuse', 'marques', 'quiz', 'robot-piscine', 'robots-tondeuses', 'simulateur', 'superficie']
 const QRT = SITE === 'robot-tondeuse'
 
+// Redirections propres aux autres sites du moteur. Vidéoprojecteur (06/12/2026) : deux listes devenues des pages hub
+// (une intention, une page) ; l'ancienne adresse renvoie vers la nouvelle.
+const REDIRECTIONS_SITE: Record<string, { source: string; destination: string; permanent: true }[]> = {
+  videoprojecteur: [
+    { source: '/videoprojecteur-films', destination: '/videoprojecteur-4k', permanent: true },
+    { source: '/videoprojecteur-moins-de-1-metre', destination: '/videoprojecteur-ultra-courte-focale', permanent: true },
+  ],
+}
+
 const nextConfig: NextConfig = {
   turbopack: {
     resolveAlias: {
@@ -42,7 +51,7 @@ const nextConfig: NextConfig = {
     ],
   },
   ...(QRT ? {} : { rewrites: async () => ({ beforeFiles: PAGES_QRT.flatMap((p) => [`/${p}`, `/${p}/:reste*`].map((source) => ({ source, destination: '/page-fermee-sur-ce-site' }))), afterFiles: [], fallback: [] }) }),
-  redirects: async () => (!QRT ? [] : [
+  redirects: async () => (!QRT ? (REDIRECTIONS_SITE[SITE] ?? []) : [
     ...redirectionsGammes,
     // Préversion du menu, devenue le menu du site (accord du propriétaire, 29/11/2026).
     { source: '/apercu-menu', destination: '/', permanent: true },

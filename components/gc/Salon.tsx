@@ -9,7 +9,7 @@ import { useState } from 'react'
 const fr = (v: number, d = 1) => v.toLocaleString('fr-FR', { maximumFractionDigits: d, minimumFractionDigits: d })
 const diag = (w: number) => w / 0.8716 / 0.0254
 
-export function Salon({ titre, texte, liste }: { titre: string; texte: string; liste: string }) {
+export function Salon({ titre, texte, liste, courte }: { titre: string; texte: string; liste: string; courte: string }) {
   const [d, setD] = useState(3)
   const w = d / 1.2
   const wpx = Math.min(280, w * 80)
@@ -31,7 +31,7 @@ export function Salon({ titre, texte, liste }: { titre: string; texte: string; l
               À {fr(d)} m du mur, un modèle de salon (rapport 1,2:1) donne une image d’environ <strong>{Math.round(diag(w))} pouces</strong>, {fr(w, 2)} m de large.{' '}
               {d < 2 ? 'Si le canapé est collé au mur, regardez plutôt les ultra courte focale, posés à 20-40 cm du mur.' : ''}
             </p>
-            <a className="btn btn-achat" href={d < 2 ? `${liste}#type=cf` : liste}>
+            <a className="btn btn-achat" href={d < 2 ? courte : liste}>
               Voir les modèles
             </a>
           </div>
