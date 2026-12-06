@@ -1,0 +1,5 @@
+{
+  "tete": ["robot tondeuse", "tondeuse robot", "robot de tonte", "robot tondeur", "tondeuse autonome", "robot pour tondre"],
+  "marques": ["husqvarna", "automower", "worx", "landroid", "gardena", "bosch", "indego", "segway", "navimow", "mammotion", "luba", "yuka", "ecovacs", "goat", "dreame", "stihl", "imow", "kress", "stiga", "ambrogio", "sunseeker", "yarbo", "parkside", "lidl", "einhell", "ryobi", "makita", "honda", "miimo", "cub cadet", "john deere", "robomow", "wiper", "greenworks", "terramow", "lymow", "heisenberg", "eufy", "anthbot", "ninebot", "flymo", "alpina", "tondobot"],
+  "accessoires": ["abri", "garage", "lame", "batterie", "cable", "fil perimetrique", "station", "piquet", "cavalier", "antenne", "roue", "housse", "kit", "chargeur", "carport"]
+}
