@@ -37,9 +37,9 @@ export function OffresFlash({ cible = 'tout' }: { cible?: string }) {
   const e = siteActif.email
   return (
     <section className="alerte" id="offres-flash" aria-labelledby="offres-flash-titre">
-      <h2 id="offres-flash-titre">Recevoir ce comparatif par e-mail</h2>
+      <h2 id="offres-flash-titre">Recevoir ce comparatif par e‑mail</h2>
       <p>
-        Les {TAILLE_COMPARATIF} {e.produits} les mieux notés, avec leur prix du jour, dans votre boîte. Ou bien un e-mail seulement quand un {e.produit} noté ici baisse d’au moins 15&nbsp;% sur 30 jours, ou pendant les grandes promotions (Black Friday, soldes, French Days, Prime Day). Aucune autre publicité.
+        Les {TAILLE_COMPARATIF} {e.produits} les mieux notés et leur prix du jour, en un seul e-mail. Ou bien les vraies baisses de prix&nbsp;: au moins 15&nbsp;% sur 30 jours, ou pendant les grandes promotions. Aucune autre publicité.
       </p>
       <AlerteForm outil="comparatif" outils={['comparatif', 'offres-flash']} cible={cible} site={e.expediteur} lettre={e.lettre} bouton="Recevoir par e-mail" />
     </section>
