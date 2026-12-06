@@ -11,6 +11,7 @@ describe('pieceForSlug', () => {
     expect(pieceForSlug('cable-peripherique-robot-tondeuse-coupe-trouver-reparer-guide-2026')).toBe('cable')
     expect(pieceForSlug('batterie-robot-tondeuse-duree-vie-remplacement')).toBe('batterie')
     expect(pieceForSlug('robot-tondeuse-ne-charge-plus-diagnostic-solutions')).toBe('batterie')
+    expect(pieceForSlug('batterie-robot-tondeuse-husqvarna')).toBe('batterie-husqvarna')
   })
   it('ne propose rien quand aucune pièce ne s’impose', () => {
     expect(pieceForSlug('nettoyer-robot-tondeuse-jet-eau-karcher')).toBeNull()
