@@ -9,6 +9,7 @@ import type { LienMenu } from '@/niches/types'
 export type RegleC = { champ: string; min?: number; max?: number; egal?: string; texte: string }
 
 export type SectionC = { h2: string; p: string[] }
+export type FaqC = { q: string; r: string }
 
 /** Page par usage (films, match, jeux, petit salon) : une liste triée par note, filtrée par une ou deux règles. */
 export type PageUsageC = {
@@ -21,6 +22,9 @@ export type PageUsageC = {
   intro: string
   regles: RegleC[]
   sections: SectionC[]
+  /** Complément de « vidéoprojecteur » dans la FAQ (« pour les films ») et questions rédigées en plus des calculées. */
+  sujet?: string
+  faq?: FaqC[]
 }
 
 /** Page par recul : taille d'image calculée à ces distances avec le rapport de projection publié. */
@@ -37,6 +41,8 @@ export type PageReculC = {
   /** mur : ultra courte focale seulement ; salon : les autres ; plafond : fixation au plafond publiée. */
   pose: 'mur' | 'salon' | 'plafond'
   sections: SectionC[]
+  sujet?: string
+  faq?: FaqC[]
 }
 
 export type PageTexteC = { slug: string; titre: string; description: string; intro: string; sections: SectionC[] }
@@ -47,7 +53,9 @@ export type SiteC = {
   nav: LienMenu[]
   pied: { liens: LienMenu[]; texte: string }
   accueil: { title: string; description: string; titre: string; texte: string; classementTitre: string }
-  classement: { slug: string; titre: string; description: string; intro: string }
+  classement: { slug: string; titre: string; description: string; intro: string; sections?: SectionC[]; faq?: FaqC[] }
+  /** Nom du produit vendu, au singulier et au pluriel (FAQ des hubs). */
+  produit: [string, string]
   /** Modèles de la même gamme (ids du catalogue), montrés ensemble sur la fiche. */
   gammes: string[][]
   usages: PageUsageC[]

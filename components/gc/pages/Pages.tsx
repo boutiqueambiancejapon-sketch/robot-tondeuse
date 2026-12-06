@@ -2,19 +2,21 @@
  * Pages du gabarit C, boutique V2 : classement filtrable, usage, recul (tableau des tailles d'image), marques et guide.
  */
 import Link from 'next/link'
-import { produitsA, type ProduitA } from '@/lib/ga/donnees'
+import { produitsA } from '@/lib/ga/donnees'
 import { carteAutre, carteProduit, donneesComparateur } from '@/lib/gc/cartes'
 import { adresseMarqueC, autresMarqueC, listeRecul, listeUsage, marquesServiesC, produitsMarqueC, valeursSalon } from '@/lib/gc/donnees'
+import { faqHub, sectionsBudget } from '@/lib/gc/hub'
 import { sectionsIndexMarques, sectionsMarque } from '@/lib/gc/marque-texte'
 import { imageA, metres } from '@/lib/gc/salon'
 import type { PageReculC, PageUsageC, SiteC } from '@/lib/gc/types'
 import { BUDGETS, TYPES, slugMarque } from '@/lib/gc/v2'
 import type { FichesSite } from '@/niches/types'
 import { Grille, ListeFiltrable } from '../Boutique'
+import { FaqHub } from '../FaqHub'
+import { Hub, MAJ_PRIX as majPrix } from './Hub'
 import { LienAutresC } from './Autres'
 import { PageListe, Sections, TeteListe } from './Liste'
 
-const majPrix = 'Prix du jour chez Amazon et la Fnac, avec l’heure du relevé. Liens partenaires.'
 
 export function ClassementC({ c, f }: { c: SiteC; f: FichesSite }) {
   const items = produitsA(f)
@@ -32,27 +34,17 @@ export function ClassementC({ c, f }: { c: SiteC; f: FichesSite }) {
       <TeteListe ariane="Tous les vidéoprojecteurs" titre={c.classement.titre} intro={`${c.classement.intro} Filtrez par recul, budget et lumière ; cochez 2 ou 3 modèles pour les comparer ligne à ligne.`} maj={majPrix} />
       <ListeFiltrable cartes={items.map((x) => carteProduit(f, x))} groupes={groupes} tri="notes" comparer={donneesComparateur(f, items)} />
       <LienAutresC c={c} f={f} />
+      <Sections sections={[...sectionsBudget(f, items, c.produit), ...(c.classement.sections ?? [])]} />
+      <FaqHub titre={`Questions fréquentes sur les ${c.produit[1]}`} items={[...(c.classement.faq ?? []), ...faqHub(f, items, '', c.produit)].map((x) => ({ ...x, q: x.q.replace(/\s+\?/, ' ?').replace(/\s{2,}/g, ' ') }))} />
     </PageListe>
   )
 }
 
-function ListeSimple({ ariane, titre, intro, regles, items, f, avant, apres, sections = [] }: { ariane: string; titre: string; intro: string; regles?: string[]; items: ProduitA[]; f: FichesSite; avant?: React.ReactNode; apres?: React.ReactNode; sections?: { h2: string; p: string[] }[] }) {
-  return (
-    <PageListe>
-      <TeteListe ariane={ariane} titre={titre} intro={intro} regles={regles} maj={items.length ? `${items.length} modèle${items.length > 1 ? 's' : ''}. ${majPrix}` : undefined} />
-      {items.length > 0 && <Grille cartes={items.map((x) => carteProduit(f, x))} comparer={donneesComparateur(f, items)} />}
-      {avant}
-      {apres}
-      <Sections sections={sections} />
-    </PageListe>
-  )
+export function UsageC({ c, f, u }: { c: SiteC; f: FichesSite; u: PageUsageC }) {
+  return <Hub c={c} f={f} ariane={u.court} titre={u.titre} intro={u.intro} regles={u.regles.map((r) => r.texte)} items={listeUsage(f, u)} sujet={u.sujet ?? u.court.toLowerCase()} sections={u.sections} faq={u.faq} />
 }
 
-export function UsageC({ f, u }: { c: SiteC; f: FichesSite; u: PageUsageC }) {
-  return <ListeSimple ariane={u.court} titre={u.titre} intro={u.intro} regles={u.regles.map((r) => r.texte)} items={listeUsage(f, u)} f={f} sections={u.sections} />
-}
-
-export function ReculC({ f, r }: { c: SiteC; f: FichesSite; r: PageReculC }) {
+export function ReculC({ c, f, r }: { c: SiteC; f: FichesSite; r: PageReculC }) {
   const items = listeRecul(f, r)
   const ust = r.pose === 'mur'
   const tableau = (
@@ -86,7 +78,7 @@ export function ReculC({ f, r }: { c: SiteC; f: FichesSite; r: PageReculC }) {
       <p className="sources">Diagonale au plus grand angle, calculée avec le rapport de projection publié et bornée par la taille d’image maximale annoncée.</p>
     </section>
   )
-  return <ListeSimple ariane={`Recul : ${r.court}`} titre={r.titre} intro={r.intro} items={items} f={f} avant={tableau} sections={r.sections} />
+  return <Hub c={c} f={f} ariane={`Recul : ${r.court}`} titre={r.titre} intro={r.intro} items={items} sujet={r.sujet ?? `avec ${r.court.toLowerCase()} de recul`} avant={tableau} sections={r.sections} faq={r.faq} />
 }
 
 export function MarqueC({ c, f, id }: { c: SiteC; f: FichesSite; id: string }) {
@@ -102,7 +94,7 @@ export function MarqueC({ c, f, id }: { c: SiteC; f: FichesSite; id: string }) {
       <Grille cartes={autres.map((a) => carteAutre(f, a))} />
     </section>
   ) : null
-  return <ListeSimple ariane={m.nom} titre={m.notes ? `Vidéoprojecteur ${m.nom} : les modèles comparés` : `Vidéoprojecteur ${m.nom} : les modèles sur Amazon`} intro={m.intro} items={produitsMarqueC(f, m.nom)} f={f} apres={grille} sections={[...(m.texte ?? []), ...sectionsMarque(f, m.nom, produitsMarqueC(f, m.nom), autres, produitsA(f).length)]} />
+  return <Hub c={c} ariane={m.nom} sujet={m.nom} titre={m.notes ? `Vidéoprojecteur ${m.nom} : les modèles comparés` : `Vidéoprojecteur ${m.nom} : les modèles sur Amazon`} intro={m.intro} items={produitsMarqueC(f, m.nom)} f={f} apres={grille} sections={[...(m.texte ?? []), ...sectionsMarque(f, m.nom, produitsMarqueC(f, m.nom), autres, produitsA(f).length)]} />
 }
 
 export function MarquesIndexC({ c, f }: { c: SiteC; f: FichesSite }) {

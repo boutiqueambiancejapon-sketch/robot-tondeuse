@@ -37,6 +37,7 @@ export const gabaritC: SiteC = {
     ['epson-eh-ls650b', 'epson-eh-ls800b'],
     ['hisense-px3-pro', 'hisense-c2-ultra'],
   ],
+  produit: ['vidéoprojecteur', 'vidéoprojecteurs'],
   classement: {
     slug: 'meilleur-videoprojecteur',
     titre: 'Meilleur vidéoprojecteur : le classement sur 10',
@@ -47,6 +48,7 @@ export const gabaritC: SiteC = {
     {
       slug: 'videoprojecteur-films',
       court: 'Films',
+      sujet: 'pour les films',
       tuile: 'Noir, 4K, contraste',
       titre: 'Vidéoprojecteur pour les films : les 4K classés',
       description: 'Les vidéoprojecteurs 4K du site, classés par note sur 10 d’après les fiches des fabricants, avec la taille d’image selon votre recul.',
@@ -60,6 +62,7 @@ export const gabaritC: SiteC = {
     {
       slug: 'videoprojecteur-match',
       court: 'Match',
+      sujet: 'pour regarder le sport',
       tuile: 'Lumière du jour, fluidité',
       titre: 'Vidéoprojecteur pour le foot en journée : 2 500 lumens et plus',
       description: 'Les vidéoprojecteurs du site qui annoncent 2 500 lumens ISO ou ANSI ou plus, pour regarder un match volets ouverts.',
@@ -73,6 +76,7 @@ export const gabaritC: SiteC = {
     {
       slug: 'videoprojecteur-gaming',
       court: 'Jeux',
+      sujet: 'pour jouer',
       tuile: 'Latence basse',
       titre: 'Vidéoprojecteur gaming : 20 ms de latence ou moins',
       description: 'Les vidéoprojecteurs du site qui annoncent 20 ms de latence ou moins en mode Jeu, avec la définition et la fréquence de la mesure.',
@@ -85,6 +89,7 @@ export const gabaritC: SiteC = {
     {
       slug: 'videoprojecteur-courte-focale',
       court: 'Petit salon',
+      sujet: 'pour un petit salon',
       tuile: 'Courte focale',
       titre: 'Petit salon : vidéoprojecteur courte ou ultra courte focale',
       description: 'Les vidéoprojecteurs courte et ultra courte focale du site : rapport de projection de 0,8:1 ou moins, taille d’image selon le recul.',
@@ -101,6 +106,7 @@ export const gabaritC: SiteC = {
     {
       slug: 'videoprojecteur-moins-de-1-metre',
       court: 'Moins d’1 m',
+      sujet: 'à moins d’1 m du mur',
       titre: 'Vidéoprojecteur à moins d’1 m du mur : les ultra courtes focales',
       description: 'Les vidéoprojecteurs ultra courte focale du site, avec la taille d’image calculée de 30 à 60 cm du mur.',
       intro: 'Posé sur le meuble télé, le projecteur ne gêne personne et l’ombre des passants ne coupe pas l’image. Entrent ici les modèles qui donnent 80 pouces ou plus entre 30 et 50 cm du mur, d’après leur rapport de projection publié.',
@@ -112,6 +118,7 @@ export const gabaritC: SiteC = {
     {
       slug: 'videoprojecteur-2-3-metres',
       court: '2 à 3 m',
+      sujet: 'avec 2 à 3 m de recul',
       titre: 'Vidéoprojecteur avec 2 à 3 m de recul : la taille d’image',
       description: 'Les vidéoprojecteurs du site qui donnent 80 pouces ou plus à 2,5 m, avec la taille d’image calculée à 2, 2,5 et 3 m.',
       intro: 'Un salon courant laisse 2 à 3 m entre le meuble du fond et le mur. Entrent ici les modèles qui donnent 80 pouces ou plus à 2,5 m, d’après leur rapport de projection publié.',
@@ -123,6 +130,7 @@ export const gabaritC: SiteC = {
     {
       slug: 'videoprojecteur-3-5-metres',
       court: '3 à 5 m',
+      sujet: 'avec 3 à 5 m de recul',
       titre: 'Vidéoprojecteur avec 3 à 5 m de recul : grande image',
       description: 'Les vidéoprojecteurs du site qui tiennent 4 m de recul dans leurs tailles d’image publiées, calculs à 3, 4 et 5 m.',
       intro: 'Avec 4 m de recul, un rapport de 1,2:1 donne 150 pouces. Encore faut-il que la marque annonce une image aussi grande : le Freestyle 2 s’arrête à 100 pouces, le Capsule 3 Laser à 120.',
@@ -134,6 +142,7 @@ export const gabaritC: SiteC = {
     {
       slug: 'videoprojecteur-plafond',
       court: 'Au plafond',
+      sujet: 'à fixer au plafond',
       titre: 'Vidéoprojecteur au plafond : les modèles prévus pour',
       description: 'Les vidéoprojecteurs du site dont la fiche officielle prévoit la fixation au plafond, avec la taille d’image selon le recul.',
       intro: 'Fixé au plafond, le projecteur libère la table basse. Entrent ici les modèles dont la fiche prévoit la fixation au plafond (projection inversée) et qui donnent 80 pouces ou plus à 3 m.',
