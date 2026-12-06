@@ -28,7 +28,7 @@ export const gabaritC: SiteC = {
     texte: 'Les boutons « Voir sur Amazon » et « Voir à la Fnac » mènent à Amazon et à la Fnac (par Awin). Le site touche une commission si vous achetez, sans surcoût pour vous. Cela ne change ni les notes ni l’ordre.',
   },
   accueil: {
-    title: 'Quel vidéoprojecteur pour votre mur ?',
+    title: 'Comparatif vidéoprojecteur',
     description: 'Comparatif des meilleurs vidéoprojecteurs : taille d’image selon votre recul, luminosité, 4K et meilleur prix du jour entre Amazon et la Fnac.',
     titre: 'Quel vidéoprojecteur pour votre mur ?',
     texte: 'Réglez la distance entre le canapé et le mur : l’image change de taille comme chez vous. Puis comparez les modèles et leur meilleur prix du jour.',

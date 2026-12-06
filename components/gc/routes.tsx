@@ -33,7 +33,7 @@ const meta = (titre: string, description: string, chemin: string, brut = false):
   alternates: { canonical: `${SITE_URL}${chemin}` },
 })
 
-export const metaAccueilC = (): Metadata | null => (gabaritC ? meta(gabaritC.c.accueil.title, gabaritC.c.accueil.description, '/') : null)
+export const metaAccueilC = (): Metadata | null => (gabaritC ? meta(titreHub(gabaritC.c.accueil.title, gabaritC.f, produitsA(gabaritC.f), niche.siteName), gabaritC.c.accueil.description, '/', true) : null)
 export const accueilC = () =>
   gabaritC ? (
     <>
