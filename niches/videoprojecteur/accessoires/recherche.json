@@ -1,0 +1,25 @@
+{
+ "note": "Recherche hebdomadaire des accessoires de Meilleur Vidéoprojecteur sur Amazon.fr (scripts/lib/accessoires-amazon.mjs) ; photo et prix relevés chaque nuit. Une rubrique = une liste ; les sous-pages filtrent la liste par mots du titre.",
+ "rubriques": {
+  "supports": {
+   "requetes": [
+    "support vidéoprojecteur plafond",
+    "support plafond projecteur universel",
+    "fixation plafond vidéoprojecteur",
+    "support mural vidéoprojecteur",
+    "support vidéoprojecteur sur pied",
+    "trépied vidéoprojecteur",
+    "pied vidéoprojecteur réglable"
+   ],
+   "pages": [
+    1,
+    2
+   ],
+   "garder": "support|fixation|potence|tr[ée]pied|\\bpied\\b|\\bbras\\b|plateau",
+   "exclure": "[ée]cran|toile|t[ée]l[ée]vis|\\btv\\b|t[ée]l[ée]viseur|lampe|ampoule|cam[ée]ra|enceinte|haut-parleur|smartphone|t[ée]l[ée]phone|tablette|micro|reconditionn|occasion|\\bled\\b.*projecteur de|spot|lumens|\\bansi\\b|1080p|supporte|support[ée]e?\\s+4k|full ?hd|android|wi-?fi|bluetooth|natif",
+   "prixMin": 8,
+   "prixMax": 600,
+   "max": 48
+  }
+ }
+}

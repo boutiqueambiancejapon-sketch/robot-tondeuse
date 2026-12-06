@@ -49,6 +49,8 @@ describe('carte des intentions de Meilleur Vidéoprojecteur', () => {
       ...duelsServis(c, f).map((s) => adresseDuel(s.d)),
       ...c.marques.map((m) => adresseMarqueC(c, m.id)),
       ...(pagePrixC(c, f)?.modeles.length ? [`/${pagePrixC(c, f)!.slug}`] : []),
+      // Pages d'accessoires (lib/accessoires) : servies dès le code, en noindex tant que le relevé est maigre.
+      ...(site.accessoires?.rubriques ?? []).flatMap((r) => [r.hub, ...r.sousPages]).map((p) => `/${p.slug}`),
     ])
     // Un duel peut sortir du site la nuit où un de ses modèles perd sa note (prix plus relevé) : il doit alors viser deux modèles du catalogue.
     const ids = new Set(f.catalogue.map((p) => p.id))

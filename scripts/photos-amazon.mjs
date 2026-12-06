@@ -6,7 +6,9 @@
 // Lancé par deploy/qrt-photos-amazon.sh (clés du coffre chargées par systemd, jamais affichées) :
 //   flock -w 600 /run/lock/amazon-api.lock node scripts/photos-amazon.mjs
 import { readFileSync, writeFileSync } from 'node:fs'
+import { existsSync } from 'node:fs'
 import { RESSOURCES, construireReleve, lireReponse, paquets } from './lib/photos-amazon.mjs'
+import { lireRegles, releverAccessoires } from './lib/accessoires-amazon.mjs'
 
 const BASE = new URL('../data/robots-tondeuses.json', import.meta.url)
 const SORTIE = new URL('../content/offres/photos-amazon.json', import.meta.url)
@@ -45,5 +47,25 @@ const releve = construireReleve(robots, parAsin)
 const n = Object.keys(releve.produits).length
 // Tout a échoué : on n'écrit rien (l'ancien fichier expire seul au bout de 24 heures).
 if (!n && echecs) { console.error('Aucune réponse exploitable : rien n\'est écrit.'); process.exit(1) }
-writeFileSync(SORTIE, JSON.stringify(releve, null, 2) + '\n')
+// Accessoires de Quel Robot Tondeuse (niches/robot-tondeuse/accessoires/recherche.json, 06/12/2026), gardés dans ce même
+// fichier (le seul que le relevé de nuit enregistre pour ce site). Une panne ici ne bloque jamais les photos des robots.
+let accessoires = existsSync(SORTIE) ? JSON.parse(readFileSync(SORTIE, 'utf8')).accessoires ?? null : null
+const reglesAcc = lireRegles('robot-tondeuse')
+if (reglesAcc) {
+  const appel = async (route, corps) => {
+    let r
+    for (let essai = 0; essai < 4; essai++) {
+      r = await fetch(`https://creatorsapi.amazon/catalog/v1/${route}`, {
+        method: 'POST',
+        headers: { authorization: `Bearer ${jeton.access_token}`, 'content-type': 'application/json', 'x-marketplace': 'www.amazon.fr' },
+        body: JSON.stringify({ ...corps, marketplace: 'www.amazon.fr', partnerTag: process.env.AMAZON_PARTNER_TAG }),
+      })
+      if (r.status !== 429) break
+      await new Promise((s) => setTimeout(s, 20000))
+    }
+    return r
+  }
+  try { accessoires = await releverAccessoires({ regles: reglesAcc, appel, avant: accessoires, pause: (ms) => new Promise((s) => setTimeout(s, ms)) }) } catch (e) { console.error(`Accessoires en échec : ${e?.message ?? e}`) }
+}
+writeFileSync(SORTIE, JSON.stringify(accessoires ? { ...releve, accessoires } : releve, null, 2) + '\n')
 console.log(`${n} photos Amazon sur ${robots.length} modèles avec ASIN (${echecs} paquet(s) en échec).`)

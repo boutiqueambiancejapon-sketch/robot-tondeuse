@@ -19,6 +19,7 @@ import offres from './offres.json'
 import { email } from './email'
 import { partenaires } from './partenaires'
 import { site } from './site'
+import { accessoires } from './accessoires'
 
 const maintenant = Date.now()
 const catalogue: ProduitCatalogue[] = avecOffres(avecAmazon(brut as ProduitCatalogue[], releve as ReleveAmazon, maintenant), offres as ReleveOffres, maintenant, releveFrais(releve as ReleveAmazon, maintenant))
@@ -33,4 +34,5 @@ export const videoprojecteur: SiteNiche = {
     heures: { Amazon: (releve as ReleveAmazon).releve, Fnac: (offres as ReleveOffres).releve, Cdiscount: (offres as ReleveOffres).releve },
   },
   gabaritC,
+  accessoires,
 }

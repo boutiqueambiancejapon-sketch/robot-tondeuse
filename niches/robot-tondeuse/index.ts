@@ -6,5 +6,6 @@ import type { SiteNiche } from '../types'
 import { email } from './email'
 import { partenaires } from './partenaires'
 import { site } from './site'
+import { accessoires } from './accessoires'
 
-export const robotTondeuse: SiteNiche = { id: 'robot-tondeuse', site, indexable: true, partenaires, fiches: null, email }
+export const robotTondeuse: SiteNiche = { id: 'robot-tondeuse', site, indexable: true, partenaires, fiches: null, email, accessoires }

@@ -1,5 +1,5 @@
 {
   "tete": ["videoprojecteur", "video projecteur", "video-projecteur", "projecteur video", "projecteur", "beamer", "mini projecteur"],
   "marques": ["xgimi", "epson", "benq", "samsung", "optoma", "sony", "lg", "nebula", "anker", "hisense", "philips", "yaber", "wanbo", "dangbei", "valerion", "viewsonic", "acer", "xiaomi", "formovie", "jmgo", "tcl", "magcubic", "thomson", "kodak", "vamvo", "apeman", "vankyo", "auking", "groview", "akiyo", "toptro", "lyncast", "nonete", "maypug", "wowlink", "denver", "salora", "nec", "panasonic", "canon", "infocus", "asus", "aaxa", "bomaker", "crosstour", "elephas", "happrun", "blitzwolf"],
-  "accessoires": ["ecran", "toile", "support", "lampe", "ampoule", "telecommande", "meuble", "cable", "hdmi", "trepied", "pied ", "sacoche", "housse", "lunettes", "enceinte", "barre de son", "chromecast", "fire tv"]
+  "accessoires": ["fixation", "ecran", "toile", "support", "lampe", "ampoule", "telecommande", "meuble", "cable", "hdmi", "trepied", "pied ", "sacoche", "housse", "lunettes", "enceinte", "barre de son", "chromecast", "fire tv"]
 }

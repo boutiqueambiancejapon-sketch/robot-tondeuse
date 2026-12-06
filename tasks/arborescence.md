@@ -194,7 +194,16 @@ Même lecteur que le robot pour grand terrain : il hésite entre les deux. Panie
 | Sous-rubrique | Page mère | État |
 |---|---|---|
 | Lames | `/lames-robot-tondeuse-quand-changer` | existe |
-| Garages et abris | `/abri-garage-robot-tondeuse-faut-il-en-acheter-2026`, puis `/meilleur-garage-robot-tondeuse` | existe / décembre |
+| Garages et abris | hub `/abri-robot-tondeuse` (moteur, catégorie accessoires) ; sous-pages `/garage-robot-tondeuse`, `/abri-robot-tondeuse-bois`, `/abri-robot-tondeuse-husqvarna` ; l'article `/abri-garage-robot-tondeuse-faut-il-en-acheter-2026` garde « faut-il un abri ? » | 06/12/2026 : servies en noindex jusqu'au 1er relevé Amazon (4 abris au moins) |
+
+**Carte des intentions « abris » (06/12/2026, Semrush : 1 038 requêtes, 39 150 recherches/mois).** Une requête = une page ;
+la liste exacte des requêtes de chaque page est dans `niches/robot-tondeuse/accessoires/abris.ts` (champ `requetes`).
+- `/abri-robot-tondeuse` : abri robot tondeuse (3 600), abri pour robot tondeuse (1 900), abris…, universel, pas cher, fait maison, plan, cabane, niche, toit, carport.
+- `/garage-robot-tondeuse` : garage robot tondeuse (2 400), garage pour robot tondeuse (1 900), garage tondeuse robot, avec porte.
+- `/abri-robot-tondeuse-bois` : abri robot tondeuse bois (210 + 140 + 50).
+- `/abri-robot-tondeuse-husqvarna` : abri robot tondeuse Husqvarna et variantes (≈ 2 100), 305, 310, garage Husqvarna.
+- `/abri-garage-robot-tondeuse-faut-il-en-acheter-2026` : faut-il un abri pour son robot tondeuse (titre changé le 06/12).
+- À ouvrir quand la liste Amazon le permet (3 abris ou plus qui citent la marque ou lui conviennent) : Worx (≈ 400), Kress (≈ 700), Lidl/Parkside (≈ 1 600, abris vendus chez Lidl, hors Amazon : à vérifier), Mammotion, Segway.
 | Câble, cavaliers, connecteurs | `/cable-cavaliers-connecteurs-robot-tondeuse` | février |
 | Batteries | `/batterie-robot-tondeuse-duree-vie-remplacement` | existe |
 | Antenne RTK, supports | `/antenne-rtk-robot-tondeuse-support-rallonge` | février |
