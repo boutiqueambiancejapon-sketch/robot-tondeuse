@@ -11,6 +11,7 @@ import { MonLogement } from '../MonLogement'
 import { NoteA } from '../Note'
 import { PhotoA } from '../Photo'
 import { PodiumA } from '../Podium'
+import { OffresFlash } from '@/components/alertes/Alertes'
 
 function Tete({ crumb, titre, intro, sous }: { crumb: string; titre: string; intro: string; sous?: string }) {
   return (
@@ -55,6 +56,7 @@ export function ClassementA({ a, f, c }: { a: SiteA; f: FichesSite; c: SiteA['cl
       <PodiumA items={items} />
       <ListeNotee items={items} />
       <p className="sub">{a.noteMethode}</p>
+      <OffresFlash />
     </main>
   )
 }

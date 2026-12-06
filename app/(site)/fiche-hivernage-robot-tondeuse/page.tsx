@@ -11,7 +11,7 @@ import { PrintButton } from '@/components/tools/PrintButton'
 import { GuideDownload } from '@/components/tools/GuideDownload'
 import { ETAPES_HIVERNAGE, SOURCES_HIVERNAGE } from '@/lib/content/fiche-hivernage'
 import { InscriptionLettre } from '@/components/tools/InscriptionLettre'
-import { isNewsletterConfigured } from '@/lib/newsletter/brevo'
+import { isNewsletterConfigured, propsLettre } from '@/lib/newsletter/brevo'
 import { PageTitle } from '@/components/v2/PageTitle'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? `https://${niche.domain}`
@@ -75,7 +75,7 @@ export default function FicheHivernagePage() {
             <p className="small muted">
               Un e-mail par mois au plus : quand reprendre la tonte, à quelle hauteur couper, quand scarifier, quand ranger le robot. Chaque conseil cite sa source.
             </p>
-            <InscriptionLettre source="fiche-hivernage" />
+            <InscriptionLettre source="fiche-hivernage" {...propsLettre()} />
           </section>
         )}
 

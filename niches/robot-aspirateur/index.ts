@@ -11,6 +11,7 @@ import { caracteristiques } from './caracteristiques'
 import brut from './catalogue.json'
 import { collections } from './collections'
 import { gabaritA } from './gabarit-a'
+import { email } from './email'
 import { partenaires } from './partenaires'
 import { site } from './site'
 
@@ -21,6 +22,7 @@ export const robotAspirateur: SiteNiche = {
   site,
   indexable: false,
   partenaires,
+  email,
   fiches: { catalogue, caracteristiques, bareme, collections },
   gabaritA,
 }

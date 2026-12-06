@@ -4,6 +4,7 @@ import { bareme } from './bareme'
 import { caracteristiques } from './caracteristiques'
 import catalogue from './catalogue.json'
 import { collections } from './collections'
+import { email } from './email'
 import { partenaires } from './partenaires'
 import { site } from './site'
 
@@ -12,5 +13,6 @@ export const modele: SiteNiche = {
   site,
   indexable: false,
   partenaires,
+  email,
   fiches: { catalogue: catalogue as ProduitCatalogue[], caracteristiques, bareme, collections },
 }

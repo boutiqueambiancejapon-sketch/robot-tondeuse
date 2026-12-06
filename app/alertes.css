@@ -1,0 +1,22 @@
+/* Encadrés d'alerte e-mail du moteur (components/alertes) : communs aux 3 gabarits, variables partagées seulement
+   (--forest-deep, --paper, --ivory, --copper, --text-secondary, --line, définies par le thème de chaque site).
+   Cadre fin de 1 px (formulaire), fond uni, aucun liseré latéral, aucune animation. */
+.alerte { margin: 28px 0; padding: 18px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); color: var(--forest-deep); }
+.alerte h2 { margin: 0 0 6px; font-size: 1.2rem; line-height: 1.25; }
+.alerte > p { margin: 0 0 14px; color: var(--text-secondary); font-size: .95rem; line-height: 1.5; }
+.alerte-form { display: grid; gap: 12px; }
+.alerte-seuil { display: grid; gap: 8px; margin: 0; padding: 0; border: 0; min-width: 0; }
+.alerte-seuil legend { margin-bottom: 6px; padding: 0; font-weight: 700; }
+.alerte-seuil > label { display: flex; gap: 8px; align-items: center; min-height: 32px; font-size: .95rem; }
+.alerte-champ { display: grid; gap: 4px; font-size: .9rem; font-weight: 600; }
+.alerte-champ input { width: 100%; min-height: 48px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--ivory); color: var(--forest-deep); font: inherit; font-size: 16px; font-weight: 400; }
+.alerte-case { display: flex; gap: 10px; align-items: flex-start; font-size: .85rem; line-height: 1.45; color: var(--text-secondary); }
+.alerte-case input { flex: none; width: 20px; height: 20px; margin-top: 1px; }
+.alerte-case a { color: inherit; text-decoration: underline; }
+.alerte-btn { min-height: 50px; padding: 0 18px; border: 0; border-radius: 10px; background: var(--copper); color: var(--ivory); font: inherit; font-weight: 700; cursor: pointer; }
+.alerte-btn:disabled { opacity: .7; cursor: wait; }
+.alerte-err { margin: 0; font-size: .9rem; font-weight: 600; }
+.alerte-ok { margin: 0; font-weight: 600; line-height: 1.5; }
+.alerte-lien { font-size: .8rem; text-decoration: underline; color: inherit; white-space: nowrap; }
+.alerte-retour { padding: 40px 0 64px; max-width: 640px; }
+@media (min-width: 900px) { .alerte { padding: 24px; } .alerte-form { max-width: 560px; } }

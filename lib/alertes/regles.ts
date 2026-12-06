@@ -1,0 +1,90 @@
+/**
+ * lib/alertes/regles.ts — règles des alertes e-mail du moteur produits (mission du propriétaire du 06/12/2026),
+ * communes à tous les sites. Fonctions pures, sans base ni réseau : testées dans tests/unit/alertes-regles.test.ts.
+ *
+ * - Alerte prix : un seuil par produit (prix actuel, −10 %, ou prix choisi) ; un seul e-mail quand le meilleur prix
+ *   relevé passe sous le seuil (ou l'égale pour « prix actuel » : on prévient d'une baisse, donc strictement moins).
+ * - Offres flash : un e-mail seulement quand un modèle noté baisse d'au moins 15 % par rapport au plus haut prix des
+ *   30 jours relevés (au moins 7 jours relevés), ou pendant un événement commercial daté (Black Friday…).
+ */
+
+/** Outils qui recueillent une adresse e-mail. Le nom sert de « source » dans le tableau de bord. */
+export const OUTILS = ['alerte-prix', 'offres-flash', 'lettre', 'comparatif-pdf', 'choix-criteres'] as const
+export type Outil = (typeof OUTILS)[number]
+
+export const LIBELLES_OUTILS: Record<Outil, string> = {
+  'alerte-prix': 'Alerte prix',
+  'offres-flash': 'Offres flash',
+  lettre: 'Lettre du site',
+  'comparatif-pdf': 'Comparatif en PDF',
+  'choix-criteres': 'Résultat du choix par e-mail',
+}
+
+export const estOutil = (x: unknown): x is Outil => typeof x === 'string' && (OUTILS as readonly string[]).includes(x)
+
+/** Choix du seuil d'une alerte prix. */
+export type ChoixSeuil = 'actuel' | 'moins10' | 'choisi'
+
+/**
+ * Seuil retenu, en euros entiers, ou null si le choix est impossible (pas de prix du jour, prix choisi absent,
+ * négatif, ou au-dessus du prix du jour : on ne prévient que d'une baisse).
+ * « actuel » : prévenir dès que le prix descend sous le prix du jour.
+ */
+export function seuilDe(choix: ChoixSeuil, prixDuJour: number | null, choisi?: number | null): number | null {
+  if (prixDuJour === null || !(prixDuJour > 0)) return null
+  if (choix === 'actuel') return Math.round(prixDuJour * 100) / 100
+  if (choix === 'moins10') return Math.floor(prixDuJour * 0.9)
+  if (typeof choisi !== 'number' || !Number.isFinite(choisi) || choisi <= 0 || choisi >= prixDuJour) return null
+  return Math.floor(choisi)
+}
+
+/** L'alerte part-elle ? Prix strictement sous le seuil pour « actuel », sous ou égal pour un seuil choisi. */
+export function doitAlerter(a: { choix: ChoixSeuil; seuil: number }, prix: number | null): boolean {
+  if (prix === null || !(prix > 0)) return false
+  return a.choix === 'actuel' ? prix < a.seuil : prix <= a.seuil
+}
+
+/** Prix d'un jour pour un produit (meilleure enseigne). */
+export type PrixJour = { jour: string; prix: number }
+
+const JOUR_MS = 86_400_000
+const versJour = (iso: string) => Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10)) / JOUR_MS
+
+export const BAISSE_FLASH = 0.15
+export const JOURS_MINI = 7
+
+/**
+ * Baisse « flash » du jour par rapport au plus haut prix des 30 jours précédents (jour même exclu).
+ * null si moins de 7 jours relevés dans la période (on ne crie pas à la baisse sans historique), sinon la baisse
+ * en part (0,18 = 18 %) et le prix de référence.
+ */
+export function baisseFlash(historique: PrixJour[], jour: string, prix: number): { baisse: number; reference: number } | null {
+  const fin = versJour(jour)
+  const periode = historique.filter((h) => versJour(h.jour) < fin && versJour(h.jour) >= fin - 30)
+  if (new Set(periode.map((h) => h.jour)).size < JOURS_MINI) return null
+  const reference = Math.max(...periode.map((h) => h.prix))
+  if (!(reference > 0) || !(prix > 0)) return null
+  return { baisse: (reference - prix) / reference, reference }
+}
+
+export const estFlash = (b: { baisse: number } | null) => b !== null && b.baisse >= BAISSE_FLASH - 1e-9
+
+/** Événement commercial daté (dates lues sur une source officielle, jamais devinées). */
+export type Evenement = { id: string; nom: string; debut: string; fin: string; source: string }
+
+/** Événement en cours le jour donné (bornes comprises), ou null. */
+export function evenementDuJour(evenements: Evenement[], jour: string): Evenement | null {
+  const j = versJour(jour)
+  return evenements.find((e) => versJour(e.debut) <= j && j <= versJour(e.fin)) ?? null
+}
+
+/** Pendant un événement, la baisse demandée descend à 10 % (et jamais une simple variation de quelques euros). */
+export const BAISSE_EVENEMENT = 0.1
+
+export function retenirOffre(b: { baisse: number } | null, evenement: Evenement | null): boolean {
+  if (b === null) return false
+  return evenement ? b.baisse >= BAISSE_EVENEMENT - 1e-9 : estFlash(b)
+}
+
+/** Un même modèle n'est pas signalé deux fois en offre flash à moins de 7 jours d'écart. */
+export const DELAI_FLASH_JOURS = 7

@@ -202,6 +202,30 @@ export type SiteNiche = {
   gabaritA?: import('../lib/ga/types').SiteA
   /** Gabarit « Soirée canapé » (Meilleur Vidéoprojecteur, depuis le 02/12/2026) : textes et règles du site. */
   gabaritC?: import('../lib/gc/types').SiteC
+  /** E-mails du site (alertes prix, offres, lettre) : expéditeur, liste Brevo et textes propres à la niche. */
+  email: EmailSite
+}
+
+/**
+ * E-mails d'un site du moteur (mission du 06/12/2026) : une liste Brevo par site, double confirmation, désinscription
+ * en un clic. Aucun texte d'une autre niche : chaque site écrit les siens dans niches/<site>/email.ts.
+ */
+export type EmailSite = {
+  /** Nom affiché comme expéditeur (« Quel Robot Tondeuse »). */
+  expediteur: string
+  /** Adresse d'envoi, sur un domaine authentifié chez Brevo ; null tant que le domaine ne l'est pas (aucun envoi). */
+  adresse: string | null
+  /** Liste Brevo du site (numéro, non secret) ; null tant qu'elle n'est pas créée : formulaires masqués. */
+  listeBrevo: number | null
+  /** Nom de la lettre du site (« la lettre du jardin ») ; null = pas de lettre, la case facultative disparaît. */
+  lettre: string | null
+  /** Rythme promis de la lettre (« une fois par mois au plus »). */
+  rythme: string
+  /** Mot pour un produit du site, au singulier et au pluriel (« robot », « vidéoprojecteur »). */
+  produit: string
+  produits: string
+  /** Les modèles (« ce robot », « ce vidéoprojecteur ») : genre du mot. */
+  genre: 'm' | 'f'
 }
 
 /** Lien du menu de secours ou du pied de page d'un site (niches/<site>/menu.ts). */

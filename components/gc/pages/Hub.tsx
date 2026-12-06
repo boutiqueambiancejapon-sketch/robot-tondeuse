@@ -11,6 +11,7 @@ import type { FichesSite } from '@/niches/types'
 import { ListeFiltrable } from '../Boutique'
 import { FaqHub } from '../FaqHub'
 import { PageListe, Sections, TeteListe } from './Liste'
+import { OffresFlash } from '@/components/alertes/Alertes'
 
 export const MAJ_PRIX = 'Prix du jour chez Amazon et la Fnac, avec l’heure du relevé. Liens partenaires.'
 
@@ -39,6 +40,7 @@ export function Hub({ c, f, ariane, titre, intro, items, sujet, regles, avant, a
       {items.length > 0 && <ListeFiltrable cartes={items.map((x) => carteProduit(f, x))} groupes={groupesHub(f, items)} tri="notes" comparer={donneesComparateur(f, items)} />}
       {avant}
       {apres}
+      <OffresFlash />
       <Sections sections={sections} />
       <FaqHub titre={sujet ? `Questions fréquentes sur les ${des} ${sujet}` : `Questions fréquentes sur les ${des}`} items={questions} />
     </PageListe>

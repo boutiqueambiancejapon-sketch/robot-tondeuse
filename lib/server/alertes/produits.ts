@@ -1,0 +1,51 @@
+import 'server-only'
+/**
+ * Produits du site actif vus par les alertes : nom, adresse de la fiche, note et meilleur prix du jour, toutes enseignes
+ * (Amazon relevé de moins de 24 h, Fnac et Cdiscount du flux Awin). Sans code de niche : les sites à catalogue
+ * (gabarits A et C) passent par `fiches`, Quel Robot Tondeuse par sa base de robots.
+ */
+import photosAmazon from '@/content/offres/photos-amazon.json'
+import { produitsA } from '@/lib/ga/donnees'
+import { enseignes } from '@/lib/gc/enseignes'
+import { ficheNote } from '@/lib/fiche-note'
+import { toGo } from '@/lib/go'
+import { releveAmazonValide } from '@/lib/photos-produits'
+import { BASE, hrefRobot } from '@/lib/server/avis-base'
+import { addAffiliateTag } from '@/lib/utils/affiliate'
+import { siteActif } from '@/niches'
+
+export type PrixAlerte = { prix: number; marchand: string; go: string; date: string }
+export type ProduitAlerte = { id: string; nom: string; href: string; note: number | null; categorie: string; meilleur: PrixAlerte | null }
+
+type ReleveQrt = { releve: string; produits: Record<string, { asin?: string; prix?: number }> }
+
+let cache: { t: number; liste: ProduitAlerte[] } | null = null
+
+export function produitsAlerte(maintenant = Date.now()): ProduitAlerte[] {
+  if (cache && maintenant - cache.t < 10 * 60_000) return cache.liste
+  const f = siteActif.fiches
+  let liste: ProduitAlerte[]
+  if (f) {
+    liste = produitsA(f).map((x) => {
+      const e = enseignes(x.p).find((o) => o.prix !== null && o.date)
+      return { id: x.p.id, nom: x.nom, href: x.href, note: x.note.note, categorie: x.p.categorie, meilleur: e ? { prix: e.prix as number, marchand: e.marchand, go: e.go, date: (e.date as string).slice(0, 10) } : null }
+    })
+  } else {
+    const rel = photosAmazon as ReleveQrt
+    const amazonFrais = releveAmazonValide(rel.releve, maintenant)
+    liste = BASE.flatMap((r) => {
+      const href = hrefRobot(r.id)
+      if (!href) return []
+      const fiche = ficheNote(r, BASE)
+      const offres: PrixAlerte[] = fiche.offres.filter((o) => o.prix && o.date).map((o) => ({ prix: o.prix as number, marchand: o.marchand, go: toGo(o.url), date: (o.date as string).slice(0, 10) }))
+      const a = rel.produits[r.id]
+      if (amazonFrais && a?.prix && r.asin) offres.push({ prix: a.prix, marchand: 'Amazon', go: toGo(addAffiliateTag(`https://www.amazon.fr/dp/${r.asin}`)), date: rel.releve.slice(0, 10) })
+      offres.sort((x, y) => x.prix - y.prix)
+      return [{ id: r.id, nom: fiche.nom, href, note: fiche.note.note, categorie: 'robots', meilleur: offres[0] ?? null }]
+    })
+  }
+  cache = { t: maintenant, liste }
+  return liste
+}
+
+export const produitAlerte = (id: string) => produitsAlerte().find((p) => p.id === id) ?? null

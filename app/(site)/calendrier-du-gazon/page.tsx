@@ -11,7 +11,7 @@ import { CalendrierGazon } from '@/components/tools/CalendrierGazon'
 import { InscriptionLettre } from '@/components/tools/InscriptionLettre'
 import { GuideDownload } from '@/components/tools/GuideDownload'
 import { SOURCES_CALENDRIER } from '@/lib/content/calendrier-gazon'
-import { isNewsletterConfigured } from '@/lib/newsletter/brevo'
+import { isNewsletterConfigured, propsLettre } from '@/lib/newsletter/brevo'
 import { PageTitle } from '@/components/v2/PageTitle'
 import { Mascotte } from '@/components/v2/Mascotte'
 import { saisonDuMois } from '@/components/tools/saison'
@@ -80,7 +80,7 @@ export default function CalendrierGazonPage() {
               <p className="small muted">
                 Un e-mail par mois au plus, au début du mois : les gestes de ce calendrier, au bon moment. Chaque conseil cite sa source.
               </p>
-              <InscriptionLettre source="calendrier-gazon" />
+              <InscriptionLettre source="calendrier-gazon" {...propsLettre()} />
             </section>
           )}
         </div>

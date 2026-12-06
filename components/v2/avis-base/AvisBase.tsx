@@ -4,6 +4,7 @@
  * mauvais choix, alternatives, questions, auteur. Server Component : tout se lit sans JavaScript. Aucun essai affirmé.
  */
 import { PageTitle } from '@/components/v2/PageTitle'
+import { AlertePrix } from '@/components/alertes/Alertes'
 import { AuthorByline } from '@/components/ui/AuthorByline'
 import { ArticleEnd } from '@/components/blog/ArticleEnd'
 import { NoteFiche } from '@/components/v2/note/NoteFiche'
@@ -89,6 +90,7 @@ export function AvisBase({ d }: { d: DonneesAvis }) {
           </h2>
           <OffresMarchands offres={d.offres} place="avis-base-offres" />
         </section>
+        <AlertePrix id={r.id} />
 
         <RadarFiche robots={versions} />
 

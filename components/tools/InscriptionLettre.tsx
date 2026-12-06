@@ -1,7 +1,7 @@
 'use client'
 
 /**
- * Formulaire « La lettre du jardin » (lot 2, G3). Case de consentement non cochée et obligatoire,
+ * Formulaire d'inscription à la lettre du site (lot 2, G3 ; commun aux sites depuis le 06/12/2026). Case de consentement non cochée et obligatoire,
  * lien vers /confidentialite, champ piège « website » caché. Affiché seulement si Brevo est réglé
  * (le parent vérifie isNewsletterConfigured côté serveur).
  */
@@ -16,7 +16,8 @@ const MESSAGES: Partial<Record<Statut, string>> = {
   erreur: 'L’inscription n’est pas passée. Réessayez dans quelques minutes.',
 }
 
-export function InscriptionLettre({ source, bouton = 'M’inscrire à la lettre' }: { source: string; bouton?: string }) {
+/** `lettre` et `site` viennent de niches/<site>/email.ts (le parent, serveur, les passe : lettreDuSite()). */
+export function InscriptionLettre({ source, bouton = 'M’inscrire à la lettre', lettre, site, rythme }: { source: string; bouton?: string; lettre: string; site: string; rythme: string }) {
   const id = useId()
   const [email, setEmail] = useState('')
   const [accord, setAccord] = useState(false)
@@ -45,7 +46,7 @@ export function InscriptionLettre({ source, bouton = 'M’inscrire à la lettre'
   if (statut === 'ok') {
     return (
       <p role="status" className="lettre-ok">
-        C’est noté. Vous recevrez la lettre du jardin dès le premier envoi. Un lien de désinscription figure en bas de chaque e-mail.
+        C’est noté. Vous recevrez {lettre} dès le premier envoi. Un lien de désinscription figure en bas de chaque e-mail.
       </p>
     )
   }
@@ -60,7 +61,7 @@ export function InscriptionLettre({ source, bouton = 'M’inscrire à la lettre'
       <label htmlFor={`${id}-accord`} className="check">
         <input id={`${id}-accord`} type="checkbox" checked={accord} onChange={(e) => setAccord(e.target.checked)} />
         <span>
-          J’accepte de recevoir la lettre du jardin de Quel Robot Tondeuse, une fois par mois au plus. Je peux me désinscrire à tout moment. Détails dans la{' '}
+          J’accepte de recevoir {lettre} de {site}, {rythme}. Je peux me désinscrire à tout moment. Détails dans la{' '}
           <Link href="/confidentialite" className="lnk">politique de confidentialité</Link>.
         </span>
       </label>
