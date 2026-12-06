@@ -65,7 +65,7 @@ export const autresHub = (f: FichesSite, a: AmazonHubC): AutreModele[] =>
 
 /** Adresse d'un filtre de la liste générale (« type=ust ») : la page qui le remplace, sinon l'ancre de la liste. */
 export function adresseFiltreC(c: SiteC, f: FichesSite, ancre: string): string {
-  const page = [...usagesServis(c, f), ...reculsServis(c, f)].find((x) => x.ancre === ancre)
+  const page = [...usagesServis(c, f), ...budgetsIndexables(c, f), ...reculsServis(c, f)].find((x) => x.ancre === ancre)
   return page ? `/${page.slug}` : `/${c.classement.slug}#${ancre}`
 }
 
@@ -114,7 +114,35 @@ export function marquesServiesC(c: SiteC, f: FichesSite): MarqueServieC[] {
 
 /** Une page de liste ne s'ouvre qu'avec 3 modèles ou plus (sinon, ni adresse ni lien). */
 export const MIN_LISTE = 3
-export const usagesServis = (c: SiteC, f: FichesSite) => c.usages.filter((u) => listeUsage(f, u).length >= MIN_LISTE)
+export const usagesServis = (c: SiteC, f: FichesSite) => c.usages.filter((u) => u.budget === undefined && listeUsage(f, u).length >= MIN_LISTE)
+
+// ── Hubs par budget (propriétaire, 06/12/2026 : une page par palier « moins de X € ») ─────────────────────────────
+/** Modèles notés d'un hub : c'est ce nombre qui décide de l'indexation d'un palier. */
+export const notesUsage = (f: FichesSite, u: PageUsageC) => listeUsage(f, u).filter((x) => x.note.note !== null)
+/** Paliers servis, du moins cher au plus cher : au moins un modèle de la liste ou un modèle Amazon à montrer. */
+// Calcul repris sur chaque page (menu, pied, fiche) : gardé une fois par site et par relevé.
+const memoBudgets = new WeakMap<FichesSite, WeakMap<SiteC, { servis: PageUsageC[]; notes: Map<string, number> }>>()
+function budgetsDe(c: SiteC, f: FichesSite) {
+  const parSite = memoBudgets.get(f) ?? new WeakMap()
+  memoBudgets.set(f, parSite)
+  let m = parSite.get(c)
+  if (!m) {
+    const servis = c.usages
+      .filter((u) => u.budget !== undefined && (listeUsage(f, u).length > 0 || (u.amazon !== undefined && autresHub(f, u.amazon).length > 0)))
+      .sort((a, b) => a.budget! - b.budget!)
+    m = { servis, notes: new Map(servis.map((u) => [u.slug, notesUsage(f, u).length])) }
+    parSite.set(c, m)
+  }
+  return m
+}
+export const budgetsServis = (c: SiteC, f: FichesSite) => budgetsDe(c, f).servis
+/** Un palier s'indexe (plan du site, menu) à partir de 3 modèles notés ; en dessous, noindex. */
+export const budgetIndexable = (f: FichesSite, u: PageUsageC) => notesUsage(f, u).length >= MIN_LISTE
+export const budgetsIndexables = (c: SiteC, f: FichesSite) => budgetsDe(c, f).servis.filter((u) => budgetsDe(c, f).notes.get(u.slug)! >= MIN_LISTE)
+/** Palier indexable le plus bas strictement au-dessus d'un prix (« Autres vidéoprojecteurs à moins de 1 500 € »). */
+export const budgetAuDessus = (c: SiteC, f: FichesSite, prix: number | null) => (prix === null ? undefined : budgetsIndexables(c, f).find((u) => prix < u.budget!))
+/** Adresses des paliers en noindex : hors plan du site. */
+export const budgetsMincesC = (c: SiteC, f: FichesSite) => budgetsServis(c, f).filter((u) => !budgetIndexable(f, u)).map((u) => u.slug)
 export const reculsServis = (c: SiteC, f: FichesSite) => c.reculs.filter((r) => listeRecul(f, r).length >= MIN_LISTE)
 
 export function slugsRacineC(c: SiteC, f: FichesSite): string[] {
@@ -124,6 +152,7 @@ export function slugsRacineC(c: SiteC, f: FichesSite): string[] {
     c.indexMarques.slug,
     ...((f.autresAmazon ?? []).length ? [c.autres.slug] : []),
     ...usagesServis(c, f).map((u) => u.slug),
+    ...budgetsServis(c, f).map((u) => u.slug),
     ...reculsServis(c, f).map((r) => r.slug),
     ...marquesServiesC(c, f).map((m) => adresseMarqueC(c, m.id).slice(1)),
   ]

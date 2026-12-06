@@ -12,27 +12,14 @@ import { adresseMarqueC } from '@/lib/gc/donnees'
 import { texteFicheC } from '@/lib/gc/fiche'
 import type { SiteC } from '@/lib/gc/types'
 import { FicheDuels } from './FicheDuels'
+import { BudgetFiche } from './Budgets'
+import { Mini } from './Mini'
 import { alternatives, avecPrix, chez, ecart, est4k, lumTxt, offresV2, prixV2 } from '@/lib/gc/v2'
 import type { FichesSite } from '@/niches/types'
 import { Calcul } from '../Calcul'
 import { Collante, Galerie, Suivi } from '../FicheClient'
 import { Non, Oui } from '../Pop'
 import { BlocAchat, MemeGamme } from './FicheAchat'
-
-function Mini({ f, y, motif }: { f: FichesSite; y: ProduitA; motif: string }) {
-  const img = photos(y)[0]
-  const pr = prixV2(f, y.p)
-  return (
-    <Link className="mini" href={y.href}>
-      {img ? <Image src={img.src} alt="" width={72} height={54} unoptimized /> : <span />}
-      <div>
-        <b>{y.nom}</b>
-        <span>{motif}</span>
-      </div>
-      <span className="p">{pr !== null ? euros(pr) : '—'}</span>
-    </Link>
-  )
-}
 
 export function FicheC({ c, f, x }: { c: SiteC; f: FichesSite; x: ProduitA }) {
   const t = texteFicheC(f, x)
@@ -112,6 +99,8 @@ export function FicheC({ c, f, x }: { c: SiteC; f: FichesSite; x: ProduitA }) {
             </div>
           </div>
         </section>
+
+        <BudgetFiche c={c} f={f} x={x} />
 
         <FicheDuels c={c} f={f} x={x} />
 

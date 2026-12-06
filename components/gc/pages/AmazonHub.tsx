@@ -24,8 +24,8 @@ export function AmazonHub({ c, f, a }: { c: SiteC; f: FichesSite; a: AmazonHubC 
       <Grille cartes={autres.slice(0, MAX).map((x) => carteAutre(f, x))} />
       {autres.length > MAX && (
         <p className="marge">
-          <Link className="btn btn-ligne" href={`/${c.autres.slug}#${a.ancre}`}>
-            Voir les {autres.length} modèles sur Amazon
+          <Link className="btn btn-ligne" href={`/${c.autres.slug}${a.ancre ? `#${a.ancre}` : ''}`}>
+            {a.lien ?? `Voir les ${autres.length} modèles sur Amazon`}
           </Link>
         </p>
       )}
