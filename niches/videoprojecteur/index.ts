@@ -16,6 +16,7 @@ import brut from './catalogue.json'
 import { collections } from './collections'
 import { gabaritC } from './gabarit-c'
 import offres from './offres.json'
+import { email } from './email'
 import { partenaires } from './partenaires'
 import { site } from './site'
 
@@ -27,6 +28,7 @@ export const videoprojecteur: SiteNiche = {
   site,
   indexable: true, // ouverture à Google le 05/12/2026 (propriétaire), domaine meilleur-videoprojecteur.fr
   partenaires,
+  email,
   fiches: { catalogue, caracteristiques, bareme, collections, autresAmazon: autresModeles(releve as ReleveAvecAutres, catalogue, maintenant),
     heures: { Amazon: (releve as ReleveAmazon).releve, Fnac: (offres as ReleveOffres).releve, Cdiscount: (offres as ReleveOffres).releve },
   },

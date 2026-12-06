@@ -11,6 +11,7 @@ import type { SiteA } from '@/lib/ga/types'
 import { adresseMarque } from '@/lib/ga/adresses'
 import type { FichesSite } from '@/niches/types'
 import { AchatA } from '../Achat'
+import { AlertePrix, alertePrixVisible } from '@/components/alertes/Alertes'
 import { lienAmazon } from '../Lien'
 import { NoteA } from '../Note'
 import { PhotoA } from '../Photo'
@@ -111,8 +112,9 @@ export function FicheA({ a, f, x }: { a: SiteA; f: FichesSite; x: ProduitA }) {
             <p>{q.r}</p>
           </details>
         ))}
+        <AlertePrix id={x.p.id} />
       </article>
-      <AchatA nom={x.nom} note={x.note.note} rang={x.rang ? `N° ${x.rang} du classement` : 'Sans note'} date={x.p.prix_lu_le} versions={vs.map((v) => ({ ...v, go: lienAmazon(v.asin) }))} />
+      <AchatA nom={x.nom} note={x.note.note} rang={x.rang ? `N° ${x.rang} du classement` : 'Sans note'} date={x.p.prix_lu_le} versions={vs.map((v) => ({ ...v, go: lienAmazon(v.asin) }))} alerte={alertePrixVisible(x.p.id)} />
     </main>
   )
 }

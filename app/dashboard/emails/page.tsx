@@ -4,6 +4,8 @@ import { calendarDay, n, pct } from '@/lib/dashboard/format'
 import { getBrevo } from '@/lib/server/dashboard/brevo'
 import { Card, Empty } from '@/components/dashboard/Card'
 import { DashboardShell } from '@/components/dashboard/DashboardShell'
+import { AlertesCard } from '@/components/dashboard/AlertesCard'
+import { siteActif } from '@/niches'
 
 export const dynamic = 'force-dynamic'
 
@@ -13,12 +15,13 @@ export default async function EmailsPage() {
   if (!(await dashboardAllowed())) notFound()
   const b = await getBrevo()
   return (
-    <DashboardShell current="emails" title="E-mails" intro="« La lettre du jardin » chez Brevo (liste 6) et ses campagnes. Chiffres relus toutes les 5 minutes.">
+    <DashboardShell current="emails" title="E-mails" intro={`Alertes e-mail du site, puis ${siteActif.email.lettre ?? "la lettre"} chez Brevo${siteActif.email.listeBrevo ? ` (liste ${siteActif.email.listeBrevo})` : " (liste pas encore créée)"} et ses campagnes. Chiffres relus toutes les 5 minutes.`}>
       {!b.configured && <p className="alert">Clé Brevo absente du serveur.</p>}
       {b.domain && !b.domain.authenticated && (
         <p className="alert">Domaine quel-robot-tondeuse.com pas encore authentifié chez Brevo : à faire avant la première campagne.</p>
       )}
       {b.domain?.authenticated && <p className="okline">Domaine quel-robot-tondeuse.com authentifié chez Brevo.</p>}
+      <AlertesCard />
       <Card title="Inscrits" note="la lettre n’envoie aucun e-mail automatique">
         {b.list ? (
           <dl className="facts">

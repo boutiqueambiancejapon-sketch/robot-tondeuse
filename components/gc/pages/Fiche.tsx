@@ -20,6 +20,7 @@ import { Calcul } from '../Calcul'
 import { Collante, Galerie, Suivi } from '../FicheClient'
 import { Non, Oui } from '../Pop'
 import { BlocAchat, MemeGamme } from './FicheAchat'
+import { AlertePrix, alertePrixVisible } from '@/components/alertes/Alertes'
 
 export function FicheC({ c, f, x }: { c: SiteC; f: FichesSite; x: ProduitA }) {
   const t = texteFicheC(f, x)
@@ -138,9 +139,11 @@ export function FicheC({ c, f, x }: { c: SiteC; f: FichesSite; x: ProduitA }) {
           ))}
         </section>
 
+        <AlertePrix id={x.p.id} />
+
         <section className="sect" id="alerte">
-          <h2>Suivre le prix</h2>
-          <p className="marge">Le site n’envoie aucun e-mail. Ce bouton garde le prix du jour du {x.nom} dans votre navigateur ; à votre retour, la fiche dit s’il a baissé.</p>
+          <h2>Suivre le prix sans e-mail</h2>
+          <p className="marge">Ce bouton garde le prix du jour du {x.nom} dans votre navigateur ; à votre retour, la fiche dit s’il a baissé.</p>
           <Suivi id={x.p.id} prix={b?.prix ?? null} date={b?.date ?? null} />
         </section>
       </div>
@@ -153,6 +156,11 @@ export function FicheC({ c, f, x }: { c: SiteC; f: FichesSite; x: ProduitA }) {
               <span>
                 {euros(b.prix as number)} {chez(b.marchand)}
               </span>
+              {alertePrixVisible(x.p.id) && (
+                <a className="alerte-lien" href="#alerte-prix">
+                  Alerte prix
+                </a>
+              )}
             </div>
             <a className="btn btn-achat" rel="sponsored nofollow noopener" target="_blank" href={b.go}>
               Voir l’offre

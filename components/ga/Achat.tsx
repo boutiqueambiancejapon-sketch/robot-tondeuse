@@ -9,7 +9,7 @@ import { dateFr, euros, noteFr } from '@/lib/ga/format'
 
 export type VersionAchat = VersionProduit & { go: string }
 
-export function AchatA({ nom, note, rang, versions, date }: { nom: string; note: number | null; rang: string; versions: VersionAchat[]; date: string | null }) {
+export function AchatA({ nom, note, rang, versions, date, alerte = false }: { nom: string; note: number | null; rang: string; versions: VersionAchat[]; date: string | null; alerte?: boolean }) {
   const [i, setI] = useState(Math.max(0, versions.findIndex((v) => v.prix)))
   const v = versions[i]
   const prix = v?.prix && date ? `${euros(v.prix)} sur Amazon le ${dateFr(date)}` : 'prix sur Amazon'
@@ -38,12 +38,22 @@ export function AchatA({ nom, note, rang, versions, date }: { nom: string; note:
             Voir le prix sur Amazon
           </a>
           <span className="mono">{prix.toUpperCase()} · LIEN PARTENAIRE</span>
+          {alerte && (
+            <a className="alerte-lien" href="#alerte-prix">
+              Prévenez-moi quand le prix baisse
+            </a>
+          )}
         </div>
       </aside>
       <div className="buy">
         <div>
           <b>{nom}</b>
           <span>{prix.toUpperCase()}</span>
+          {alerte && (
+            <a className="alerte-lien" href="#alerte-prix">
+              Alerte prix
+            </a>
+          )}
         </div>
         <a className="btn" href={v.go} rel="sponsored nofollow noopener" target="_blank">
           Voir sur Amazon

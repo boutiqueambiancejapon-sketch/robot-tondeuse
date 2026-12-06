@@ -6,6 +6,8 @@ import { NextResponse } from 'next/server'
 import { fromGo } from '@/lib/go'
 import { filtreClic, GO_HEADERS } from '@/lib/go-filtre'
 import { pageRef, withPageRef } from '@/lib/go-suivi'
+import { EMAIL_CLICK_EVENT } from '@/lib/dashboard/events'
+import { recordEvent } from '@/lib/server/events'
 
 export const dynamic = 'force-dynamic'
 export const runtime = 'nodejs'
@@ -18,6 +20,9 @@ export async function GET(request: Request, { params }: { params: Params }) {
   if (!to) return new NextResponse('Lien introuvable', { status: 404, headers: GO_HEADERS })
   const refus = filtreClic(request, jeton)
   if (refus) return refus
+  // Clic venu d'un e-mail d'alerte (lien suivi utm_medium=email) : compté pour le tableau de bord, sans l'adresse.
+  const q = new URL(request.url).searchParams
+  if (q.get('utm_medium') === 'email') await recordEvent(request.headers, EMAIL_CLICK_EVENT, '/go/', { source: (q.get('utm_source') ?? 'email').slice(0, 40) })
   // Awin : la page d'origine part dans clickref, pour rattacher la vente à la page (lib/go-suivi.ts).
   return NextResponse.redirect(withPageRef(to, pageRef(request.headers.get('referer'))), { status: 302, headers: GO_HEADERS })
 }

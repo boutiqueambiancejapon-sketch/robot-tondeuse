@@ -18,6 +18,7 @@ import { LienAutresC } from './Autres'
 import { AmazonHub } from './AmazonHub'
 import { LiensBudgets } from './Budgets'
 import { PageListe, Sections, TeteListe } from './Liste'
+import { OffresFlash } from '@/components/alertes/Alertes'
 
 
 export function ClassementC({ c, f }: { c: SiteC; f: FichesSite }) {
@@ -38,6 +39,7 @@ export function ClassementC({ c, f }: { c: SiteC; f: FichesSite }) {
       <LienAutresC c={c} f={f} />
       <LiensBudgets c={c} f={f} titre={`Comparatifs par budget`} />
       <Sections sections={[...sectionsBudget(f, items, c.produit), ...(c.classement.sections ?? [])]} />
+      <OffresFlash />
       <FaqHub titre={`Questions fréquentes sur les ${c.produit[1]}`} items={[...(c.classement.faq ?? []), ...faqHub(f, items, '', c.produit)].map((x) => ({ ...x, q: x.q.replace(/\s+\?/, ' ?').replace(/\s{2,}/g, ' ') }))} />
     </PageListe>
   )

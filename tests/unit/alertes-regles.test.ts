@@ -1,0 +1,78 @@
+import { readFileSync } from 'node:fs'
+import { describe, expect, it } from 'vitest'
+import { baisseFlash, doitAlerter, estFlash, evenementDuJour, retenirOffre, seuilDe, type PrixJour } from '@/lib/alertes/regles'
+import { emailAlertePrix, emailConfirmation, emailOffresFlash } from '@/lib/alertes/textes'
+import { SCHEMA_ALERTES } from '@/lib/server/alertes/schema'
+import { SITES } from '@/niches'
+
+describe('seuil des alertes prix', () => {
+  it('prix actuel, −10 %, prix choisi', () => {
+    expect(seuilDe('actuel', 1299, null)).toBe(1299)
+    expect(seuilDe('moins10', 1299, null)).toBe(1169)
+    expect(seuilDe('choisi', 1299, 1000.6)).toBe(1000)
+  })
+  it('refuse un seuil impossible', () => {
+    expect(seuilDe('choisi', 1299, 1500)).toBeNull()
+    expect(seuilDe('choisi', 1299, NaN)).toBeNull()
+    expect(seuilDe('choisi', 1299, -5)).toBeNull()
+    expect(seuilDe('actuel', null)).toBeNull()
+  })
+  it('prévient seulement d’une baisse', () => {
+    expect(doitAlerter({ choix: 'actuel', seuil: 1299 }, 1299)).toBe(false)
+    expect(doitAlerter({ choix: 'actuel', seuil: 1299 }, 1298)).toBe(true)
+    expect(doitAlerter({ choix: 'choisi', seuil: 1000 }, 1000)).toBe(true)
+    expect(doitAlerter({ choix: 'moins10', seuil: 1169 }, null)).toBe(false)
+  })
+})
+
+const jours = (n: number, prix: number, fin = '2026-12-06'): PrixJour[] =>
+  Array.from({ length: n }, (_, i) => ({ jour: new Date(Date.parse(`${fin}T00:00:00Z`) - (i + 1) * 86_400_000).toISOString().slice(0, 10), prix }))
+
+describe('offres flash', () => {
+  it('15 % sous le plus haut des 30 jours', () => {
+    const b = baisseFlash(jours(10, 1000), '2026-12-06', 850)
+    expect(b?.reference).toBe(1000)
+    expect(estFlash(b)).toBe(true)
+    expect(estFlash(baisseFlash(jours(10, 1000), '2026-12-06', 851))).toBe(false)
+  })
+  it('rien sans 7 jours d’historique', () => {
+    expect(baisseFlash(jours(6, 1000), '2026-12-06', 500)).toBeNull()
+  })
+  it('le jour même et les relevés de plus de 30 jours ne comptent pas', () => {
+    const h = [...jours(8, 900), { jour: '2026-12-06', prix: 5000 }, { jour: '2026-10-01', prix: 5000 }]
+    expect(baisseFlash(h, '2026-12-06', 800)?.reference).toBe(900)
+  })
+  it('10 % suffisent pendant un événement daté', () => {
+    const ev = [{ id: 'bf', nom: 'le Black Friday', debut: '2026-11-27', fin: '2026-11-30', source: 'test' }]
+    expect(evenementDuJour(ev, '2026-11-30')?.id).toBe('bf')
+    expect(evenementDuJour(ev, '2026-12-01')).toBeNull()
+    expect(retenirOffre({ baisse: 0.11 }, ev[0])).toBe(true)
+    expect(retenirOffre({ baisse: 0.11 }, null)).toBe(false)
+  })
+})
+
+describe('e-mails et réglages par site', () => {
+  const e = SITES.videoprojecteur.email
+  it('aucun texte d’une autre niche', () => {
+    const tout = [
+      emailConfirmation(e, 'test', 'https://x/c'),
+      emailAlertePrix(e, { nom: 'BenQ W2720i', prix: 1290, marchand: 'Fnac', date: '2026-12-06', seuil: 1300, urlOffre: 'https://x/go/a', urlFiche: 'https://x/f', urlStop: 'https://x/s' }),
+      emailOffresFlash(e, { rubrique: 'tout', evenement: null, offres: [{ nom: 'A', prix: 850, reference: 1000, marchand: 'Amazon', date: '2026-12-06', url: 'https://x/go/b' }], urlStop: 'https://x/s' }),
+    ]
+    for (const m of tout) {
+      expect(m.html + m.texte + m.sujet).not.toMatch(/jardin|tondeuse|testé|notre test/i)
+      expect(m.html).not.toMatch(/#[0-9a-f]{3,6}\b|rgb\(/i)
+    }
+    expect(tout[1].texte).toContain('https://x/s')
+  })
+  it('chaque site a ses réglages ; pas d’envoi sans adresse et liste', () => {
+    for (const s of Object.values(SITES)) {
+      expect(s.email.expediteur).toBe(s.site.siteName)
+      if (s.email.adresse) expect(s.email.adresse.endsWith(`@${s.site.domain}`)).toBe(true)
+    }
+    expect(SITES['robot-tondeuse'].email.listeBrevo).toBe(6)
+  })
+  it('le schéma embarqué est db/alertes.sql', () => {
+    expect(SCHEMA_ALERTES).toBe(readFileSync('db/alertes.sql', 'utf8'))
+  })
+})

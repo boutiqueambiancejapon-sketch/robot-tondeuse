@@ -8,6 +8,8 @@ export const QUIZ_EVENT = 'quiz_result'
 export const TOOL_EVENT = 'tool_use'
 export const SIGNUP_EVENT = 'newsletter_signup'
 export const VITAL_EVENT = 'web_vital'
+/** Clic dans un e-mail d'alerte vers /go/ (utm_medium=email), compté par la route /go/ (source = outil). */
+export const EMAIL_CLICK_EVENT = 'email_click'
 
 /** Accepted from the browser by /api/e. The others are recorded by the server only. */
 export const BROWSER_EVENTS = [CLICK_EVENT, QUIZ_EVENT, VITAL_EVENT] as const

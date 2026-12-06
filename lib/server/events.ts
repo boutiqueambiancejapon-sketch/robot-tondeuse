@@ -3,6 +3,7 @@ import { getPool } from '@/lib/server/db'
 import { clientIp, isOwnerIp } from '@/lib/server/owner-ip'
 import { deviceOf, isBotUa, visitorHash } from '@/lib/server/visitor'
 import { countryOf } from '@/scripts/lib/geo.mjs'
+import { siteActif } from '@/niches'
 
 // Server-side first-party event (letter sign-up, tool used), same table and rules as /api/e:
 // no cookie, no address or email stored, robots and the owner skipped. Never throws.
@@ -31,7 +32,7 @@ export async function recordEvent(headers: Headers, name: string, page: string, 
 export function refererPath(headers: Headers): string {
   try {
     const ref = new URL(headers.get('referer') ?? '')
-    return ref.hostname.replace(/^www\./, '') === 'quel-robot-tondeuse.com' ? ref.pathname : '/'
+    return ref.hostname.replace(/^www\./, '') === siteActif.site.domain ? ref.pathname : '/'
   } catch {
     return '/'
   }
