@@ -2,6 +2,13 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 06/12/2026, dimanche 15 h 20 (heure de Paris) — Croissance QRT (codes promo Dolphin et Zodiac)
+
+- **En ligne vérifié** : l’envoi du 05/12 est en ligne. `/code-promo`, `/code-promo/beatbot`, `/aiper` et `/wybot` répondent 200 (le calendrier est à `/calendrier-du-gazon`).
+- **Fait** : 2 pages neuves `/code-promo/dolphin` et `/code-promo/zodiac` (univers piscine, sites lus le 06/12). Dolphin : aucun code. La boutique Maytronics vend le S400 à 999 €, l’Explorer E70 à 1 399 €, le Liberty 100 et le Pool Up à 479 €. Elle affiche un prix d’avant que nous n’avons pas vérifié, donc pas de prix barré chez nous. Les 2 offres de bon d’achat chez les revendeurs ont pris fin le 31/05 et le 31/08. Zodiac : pas de vente en ligne, pas de prix, page « Promos » vide.
+- Contrôles : types OK, lint 0 erreur, 497 tests, construction OK (refaite après la fusion, car la branche accessoires est arrivée entre-temps). 0 lien sortant sur les 2 pages. Étiquette `sauvegarde-20261206-promos-dolphin-zodiac`, fusion `cc793c2`.
+- **Suite (Croissance)** : contrôler les 2 pages en ligne après le déploiement de 16 h 08 ; relire Navimow le 07/12 (fin annoncée le 6/12) ; tour hebdomadaire le 09/12. **Contenu** : aucune fiche produit Dolphin ni Zodiac dans `content/produits`, donc ces pages n’ont pas de liste de prix.
+
 ## 06/12/2026, dimanche 15 h (heure de Paris) — Architecte produits (mission du propriétaire : accessoires, abris et supports)
 
 - **Fait, moteur** : catégorie « accessoires » commune (`lib/accessoires`, `components/accessoires`) : une rubrique par type d'accessoire, déclarée par la niche (textes en `.ts`, règles de recherche Amazon en `accessoires/recherche.json`), hub + sous-pages filtrées, compatibilité calculée (dimensions avec marge, ou charge face au poids), bloc sur les fiches (« Abris compatibles », « Support conseillé selon le poids »), menu QRT et pied du gabarit C. Une page reste en noindex, hors plan du site et sans lien entrant sous 4 articles ou 500 mots.
