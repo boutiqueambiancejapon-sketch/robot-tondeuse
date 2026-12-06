@@ -12,6 +12,7 @@ const SLUG_PHOTOS: Record<string, string> = {
   'robot-tondeuse-500m2':            '/images/jardins/jardin-500m2-pavillonnaire.jpeg',
   'robot-tondeuse-1000m2':           '/images/jardins/jardin-1000m2-campagne.jpeg',
   'robot-tondeuse-2000m2':           '/images/jardins/jardin-2000m2-estate.jpeg',
+  'quel-robot-tondeuse-pour-2000m2-guide-achat': '/images/jardins/jardin-2000m2-estate.jpeg',
   'robot-tondeuse-grande-surface':   '/images/jardins/jardin-grande-surface.jpeg',
   'robot-tondeuse-pente':            '/images/jardins/jardin-terrain-pente.jpeg',
   'robot-tondeuse-terrain-complexe': '/images/jardins/jardin-terrain-complexe.jpeg',
