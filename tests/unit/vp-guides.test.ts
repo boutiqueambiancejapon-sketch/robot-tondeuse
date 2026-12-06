@@ -11,7 +11,7 @@ const c = videoprojecteur.gabaritC!
 const dossier = dossierGuides('videoprojecteur')
 const guides = guidesDe(dossier)
 const ids = new Set(produitsA(f).map((x) => x.p.id))
-const pages = new Set(['/', ...slugsRacineC(c, f).map((s) => `/${s}`), ...produitsA(f).map((x) => x.href), ...guides.map((g) => `/guides/${g.slug}`)])
+const pages = new Set(['/', ...slugsRacineC(c, f).map((s) => `/${s}`), ...produitsA(f).map((x) => x.href), ...guides.map((g) => `/guides/${g.slug}`), ...(videoprojecteur.accessoires?.rubriques ?? []).flatMap((r) => [r.hub, ...r.sousPages]).map((p) => `/${p.slug}`)])
 const mots = (s: string) => s.replace(/[|#*[\]()-]/g, ' ').split(/\s+/).filter((m) => /\p{L}|\d/u.test(m)).length
 
 describe('guides vidéoprojecteur', () => {

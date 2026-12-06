@@ -1692,17 +1692,17 @@
   },
   {
    "requete": "support vidéoprojecteur",
-   "adresse": "/guides/support-videoprojecteur",
-   "type": "article",
+   "adresse": "/support-videoprojecteur",
+   "type": "hub",
    "famille": "accessoire",
-   "statut": "a-produire"
+   "statut": "noindex"
   },
   {
    "requete": "support pour vidéoprojecteur",
-   "adresse": "/guides/support-videoprojecteur",
-   "type": "article",
+   "adresse": "/support-videoprojecteur",
+   "type": "hub",
    "famille": "accessoire",
-   "statut": "a-produire"
+   "statut": "noindex"
   },
   {
    "requete": "lampe vidéoprojecteur",
@@ -1790,31 +1790,31 @@
   },
   {
    "requete": "trépied vidéoprojecteur",
-   "adresse": "/guides/trepied-videoprojecteur",
-   "type": "article",
+   "adresse": "/support-videoprojecteur-sur-pied",
+   "type": "hub",
    "famille": "accessoire",
-   "statut": "a-produire"
+   "statut": "noindex"
   },
   {
    "requete": "trépied pour vidéoprojecteur",
-   "adresse": "/guides/trepied-videoprojecteur",
-   "type": "article",
+   "adresse": "/support-videoprojecteur-sur-pied",
+   "type": "hub",
    "famille": "accessoire",
-   "statut": "a-produire"
+   "statut": "noindex"
   },
   {
    "requete": "pied vidéoprojecteur",
-   "adresse": "/guides/pied-videoprojecteur",
-   "type": "article",
+   "adresse": "/support-videoprojecteur-sur-pied",
+   "type": "hub",
    "famille": "accessoire",
-   "statut": "a-produire"
+   "statut": "noindex"
   },
   {
    "requete": "pied pour vidéoprojecteur",
-   "adresse": "/guides/pied-videoprojecteur",
-   "type": "article",
+   "adresse": "/support-videoprojecteur-sur-pied",
+   "type": "hub",
    "famille": "accessoire",
-   "statut": "a-produire"
+   "statut": "noindex"
   },
   {
    "requete": "sacoche vidéoprojecteur",
@@ -2018,6 +2018,83 @@
    "type": "hub",
    "famille": "prix",
    "statut": "servie"
+  },
+  {
+   "requete": "support vidéoprojecteur plafond",
+   "adresse": "/support-videoprojecteur",
+   "type": "hub",
+   "famille": "accessoire",
+   "statut": "noindex"
+  },
+  {
+   "requete": "support plafond vidéoprojecteur",
+   "adresse": "/support-videoprojecteur",
+   "type": "hub",
+   "famille": "accessoire",
+   "statut": "noindex"
+  },
+  {
+   "requete": "fixation plafond vidéoprojecteur",
+   "adresse": "/support-videoprojecteur",
+   "type": "hub",
+   "famille": "accessoire",
+   "statut": "noindex"
+  },
+  {
+   "requete": "fixation vidéoprojecteur plafond",
+   "adresse": "/support-videoprojecteur",
+   "type": "hub",
+   "famille": "accessoire",
+   "statut": "noindex"
+  },
+  {
+   "requete": "support vidéoprojecteur plafond universel",
+   "adresse": "/support-videoprojecteur",
+   "type": "hub",
+   "famille": "accessoire",
+   "statut": "noindex"
+  },
+  {
+   "requete": "support de vidéoprojecteur",
+   "adresse": "/support-videoprojecteur",
+   "type": "hub",
+   "famille": "accessoire",
+   "statut": "noindex"
+  },
+  {
+   "requete": "support mural vidéoprojecteur",
+   "adresse": "/support-videoprojecteur-mural",
+   "type": "hub",
+   "famille": "accessoire",
+   "statut": "noindex"
+  },
+  {
+   "requete": "support vidéoprojecteur mural",
+   "adresse": "/support-videoprojecteur-mural",
+   "type": "hub",
+   "famille": "accessoire",
+   "statut": "noindex"
+  },
+  {
+   "requete": "support vidéoprojecteur sur pied",
+   "adresse": "/support-videoprojecteur-sur-pied",
+   "type": "hub",
+   "famille": "accessoire",
+   "statut": "noindex"
+  },
+  {
+   "requete": "fixation vidéoprojecteur",
+   "adresse": "/guides/fixation-videoprojecteur",
+   "type": "article",
+   "famille": "accessoire",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "fixation pour vidéoprojecteur",
+   "adresse": "/guides/fixation-videoprojecteur",
+   "type": "article",
+   "famille": "accessoire",
+   "statut": "a-produire"
   }
  ]
 }

@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next'
 import { niche } from '@/niche.config'
 import { urlsSitemapA } from '@/components/ga/routes'
 import { urlsSitemapC } from '@/components/gc/routes'
+import { urlsSitemapAccessoires } from '@/components/accessoires/routes'
 import { getAllArticles, articleHref, getCategories } from '@/lib/blog'
 import { STUB_SLUGS } from '@/lib/stub-slugs'
 import { getPiscineArticles } from '@/lib/piscine'
@@ -18,6 +19,8 @@ const SITE_URL =
 export default function sitemap(): MetadataRoute.Sitemap {
   // Gabarit A : seulement les pages du site (aucune page de QRT).
   const a = [...urlsSitemapA(), ...urlsSitemapC()]
+  // Catégorie « accessoires » : seulement les pages ouvertes à Google (assez d'articles et 500 mots).
+  if (a.length) a.push(...urlsSitemapAccessoires())
   if (a.length) return a.map((url) => ({ url, lastModified: new Date(), changeFrequency: 'weekly' }))
   const now = new Date()
   const entries: MetadataRoute.Sitemap = []
@@ -104,6 +107,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const brand of getBlackFridayBrands()) {
     entries.push({ url: `${SITE_URL}/black-friday-robot-tondeuse/${brand.slug}`, lastModified: new Date(brand.checkedAt), changeFrequency: 'weekly', priority: 0.6 })
   }
+
+  // ── Accessoires (abris…) : pages ouvertes à Google seulement ─────────
+  for (const url of urlsSitemapAccessoires()) entries.push({ url, lastModified: now, changeFrequency: 'weekly', priority: 0.8 })
 
   // ── Page auteur ──────────────────────────────────────────────────────
   entries.push({

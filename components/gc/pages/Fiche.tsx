@@ -21,6 +21,7 @@ import { Collante, Galerie, Suivi } from '../FicheClient'
 import { Non, Oui } from '../Pop'
 import { BlocAchat, MemeGamme } from './FicheAchat'
 import { AlertePrix, alertePrixVisible } from '@/components/alertes/Alertes'
+import { BlocAccessoires } from '@/components/accessoires/BlocAccessoires'
 
 export function FicheC({ c, f, x }: { c: SiteC; f: FichesSite; x: ProduitA }) {
   const t = texteFicheC(f, x)
@@ -140,6 +141,7 @@ export function FicheC({ c, f, x }: { c: SiteC; f: FichesSite; x: ProduitA }) {
         </section>
 
         <AlertePrix id={x.p.id} />
+        <BlocAccessoires id={x.p.id} />
 
         <section className="sect" id="alerte">
           <h2>Suivre le prix sans e-mail</h2>

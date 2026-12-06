@@ -1,0 +1,14 @@
+{
+ "note": "Recherche hebdomadaire des abris et garages de robot tondeuse sur Amazon.fr (scripts/lib/accessoires-amazon.mjs, lancée par scripts/photos-amazon.mjs) ; photo et prix relevés chaque nuit, gardés dans content/offres/photos-amazon.json (clé accessoires).",
+ "rubriques": {
+  "abris": {
+   "requetes": ["abri robot tondeuse", "garage robot tondeuse", "abri robot tondeuse bois", "garage robot tondeuse métal", "abri robot tondeuse universel", "garage robot tondeuse Husqvarna Automower", "abri robot tondeuse Worx Landroid", "garage robot tondeuse porte"],
+   "pages": [1, 2],
+   "garder": "abri|garage|carport|toit|cabane|niche|maison(?:nette)? pour",
+   "exclure": "housse|b[âa]che|couverture|\\blames?\\b|batterie|c[âa]ble|piquet|\\broues?\\b|chargeur|reconditionn|occasion|\\d{3,5}\\s*m[²2](?![a-z0-9])|rtk|lidar|tracteur|autoport[ée]e|v[ée]lo|voiture|poubelle|bois de chauffage|[àa] outils\\b",
+   "prixMin": 20,
+   "prixMax": 800,
+   "max": 48
+  }
+ }
+}

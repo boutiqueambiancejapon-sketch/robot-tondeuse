@@ -57,6 +57,8 @@ export function matrice(e, mc = {}) {
   // Usages (persona) et critères (caractéristique) déclarés par la niche
   for (const u of e.usages) add(u.famille, 'hub', u, `meilleur ${un} ${u.libelle}`, `${un} ${u.libelle}`)
   // Accessoires, définitions, problèmes : guides et pages à produire
+  // Accessoires : les pages déclarées par le site (lib/accessoires) passent avant les guides génériques à produire.
+  for (const p of e.accessoires ?? []) add('accessoire', 'hub', p, ...p.requetes)
   for (const a of mc.accessoires ?? []) add('accessoire', 'article', aFaire(`/guides/${slugDe(accent(a))}-${slug}`, accent(a)), `${accent(a)} ${un}`, `${accent(a)} pour ${un}`)
   for (const k of e.caracteristiques) add('definition', 'article', aFaire(`/guides/${slugDe(k)}-${slug}`, k), `${k} ${un}`)
   for (const [verbe, page] of [['installer', 'installer'], ['entretenir', 'entretenir'], ['nettoyer', 'entretenir']]) add('probleme', 'article', aFaire(`/guides/${page}-${slug}`), `comment ${verbe} un ${un}`)
@@ -81,7 +83,10 @@ export function completer(carte, generees) {
   const gardees = carte.map((i) => {
     deja.add(norme(i.requete))
     const g = parReq.get(norme(i.requete))
-    return g && g.famille === 'budget' && g.adresse !== i.adresse ? { ...i, adresse: g.adresse } : i
+    if (g && g.famille === 'budget' && g.adresse !== i.adresse) return { ...i, adresse: g.adresse }
+    // Une ligne de la matrice (famille) passe sur la page d'accessoires que le site sert désormais.
+    if (g && i.famille && g.famille === 'accessoire' && g.type === 'hub') return { ...i, adresse: g.adresse, type: g.type, statut: g.statut }
+    return i
   })
   // Une page à produire dont le sujet a déjà une page rédigée (« écran » → guide « mur ou écran ») vise cette page.
   const existante = (terme) => {

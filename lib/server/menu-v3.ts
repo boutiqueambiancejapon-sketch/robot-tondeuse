@@ -5,6 +5,7 @@
  */
 import { MARQUES_PRINCIPALES, requete, type GroupeFiltre } from '@/lib/collection-robots'
 import { cartesRobots, groupes, pagesPubliees } from './collection-robots'
+import { pagesAccessoires } from '@/lib/accessoires/pages'
 
 export type LienMenu = { href: string; label: string; n?: number }
 export type GroupeMenu = { titre: string; liens: LienMenu[] }
@@ -30,6 +31,7 @@ const DUELS: LienMenu[] = [
 
 export function menuV3(): DonneesMenu {
   const cartes = cartesRobots()
+  const accessoires: LienMenu[] = pagesAccessoires().filter((x) => x.indexable).map((x) => ({ href: `/${x.p.slug}`, label: x.p.court }))
   const g = groupes()
   const marquesPubliees = pagesPubliees()
   const compte = (cle: string) => cartes.filter((c) => c.cles.includes(cle)).length
@@ -66,6 +68,8 @@ export function menuV3(): DonneesMenu {
           option('budget', 'plus-1500', 'Haut de gamme, dès 1 500 €'),
         ],
       },
+      // Accessoires (abris…) : seulement les pages ouvertes à Google, jamais une page vide.
+      ...(accessoires.length ? [{ titre: 'Accessoires', liens: accessoires }] : []),
       { titre: 'Comparer', liens: [{ href: '/comparer', label: 'Le comparateur' }, ...DUELS, { href: '/comparatifs', label: 'Tous les comparatifs' }] },
       {
         titre: 'Promos',

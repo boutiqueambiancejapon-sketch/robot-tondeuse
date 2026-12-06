@@ -12,6 +12,7 @@ import { adresseMarqueC, budgetIndexable, budgetsServis, hubsBudgetC, marquesSer
 import { adresseDuel, duelsServis as duelsC } from '@/lib/gc/duels'
 import { pagePrixC } from '@/lib/gc/prix'
 import type { SiteNiche } from '@/niches/types'
+import { pagesCalculees } from '@/lib/accessoires/calcul'
 
 type Page = { adresse: string; servie: boolean }
 export type EntitesNiche = {
@@ -30,7 +31,12 @@ export type EntitesNiche = {
   duels: (Page & { a: string; b: string })[]
   /** Page « prix d'un … » (lib/prix.ts), si le gabarit la sert. */
   prix?: Page & { indexable: boolean; requetes: string[] }
+  /** Pages d'accessoires (lib/accessoires) : servies dès le code, indexables avec assez d'articles relevés. */
+  accessoires?: (Page & { indexable: boolean; requetes: string[] })[]
 }
+
+/** Pages d'accessoires d'un site et leur état au dernier relevé (sans mesures : seul le nombre d'articles compte ici). */
+const accessoiresDe = (s: SiteNiche) => (s.accessoires ? pagesCalculees(s.accessoires, [], Date.now()).map((x) => ({ adresse: `/${x.p.slug}`, servie: true, indexable: x.indexable, requetes: x.p.requetes })) : [])
 
 export function entitesNiche(s: SiteNiche): EntitesNiche | null {
   const f = s.fiches
@@ -52,6 +58,7 @@ export function entitesNiche(s: SiteNiche): EntitesNiche | null {
       usages: usages.map((u) => ({ libelle: (u.sujet ?? u.court).toLowerCase(), famille: (u.sujet ?? '').startsWith('pour') ? 'persona' : 'caracteristique', adresse: `/${u.slug}`, servie: racine.has(u.slug) })),
       caracteristiques,
       duels: duelsC(c, f).map((d) => ({ a: d.a.nom, b: d.b.nom, adresse: adresseDuel(d.d), servie: true })),
+      accessoires: accessoiresDe(s),
       ...((px) => (px ? { prix: { adresse: `/${px.slug}`, servie: px.modeles.length > 0, indexable: px.indexable, requetes: px.requetes } } : {}))(pagePrixC(c, f)),
     }
   }
@@ -68,6 +75,7 @@ export function entitesNiche(s: SiteNiche): EntitesNiche | null {
       paliers: budgetsA(a, f).map((h) => ({ max: h.max, requete: h.requete, adresse: `/${h.slug}`, servie: racine.has(h.slug), indexable: h.indexable })),
       usages: collectionsA(f).map((c) => ({ libelle: c.def.label.toLowerCase(), famille: 'caracteristique' as const, adresse: `/${c.categorie}/${c.def.id}`, servie: true })),
       caracteristiques,
+      accessoires: accessoiresDe(s),
       duels: duelsA(a, f).map((d) => ({ a: produitsA(f).find((x) => x.p.id === d.a)!.nom, b: produitsA(f).find((x) => x.p.id === d.b)!.nom, adresse: `/${slugDuel(d)}`, servie: true })),
     }
   }

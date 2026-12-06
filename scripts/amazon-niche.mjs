@@ -9,6 +9,7 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { RESSOURCES, lireReponse, paquets } from './lib/photos-amazon.mjs'
 import { RESSOURCES_RECHERCHE, VERSION_RECHERCHE, garderArticle, lireRecherche, rechercheDue } from './lib/recherche-amazon.mjs'
+import { lireRegles, releverAccessoires } from './lib/accessoires-amazon.mjs'
 
 const site = process.argv[2]
 if (!/^[a-z0-9-]+$/.test(site ?? '')) { console.error('Usage : node scripts/amazon-niche.mjs <site>'); process.exit(1) }
@@ -79,5 +80,11 @@ for (const lot of paquets(asins)) {
 }
 const n = Object.keys(produits).length
 if (!n && echecs) { console.error("Aucune réponse exploitable : rien n'est écrit."); process.exit(1) }
-writeFileSync(SORTIE, JSON.stringify({ releve: new Date().toISOString().slice(0, 16) + 'Z', produits, ...(autres ? { autres } : {}) }, null, 1) + '\n')
+// Accessoires du site (niches/<site>/accessoires/recherche.json, 06/12/2026) : une panne ici ne bloque jamais le relevé principal.
+let accessoires = avant.accessoires ?? null
+const reglesAcc = lireRegles(site)
+if (reglesAcc) {
+  try { accessoires = await releverAccessoires({ regles: reglesAcc, appel, avant: accessoires, pause }) } catch (e) { console.error(`Accessoires en échec : ${e?.message ?? e}`) }
+}
+writeFileSync(SORTIE, JSON.stringify({ releve: new Date().toISOString().slice(0, 16) + 'Z', produits, ...(autres ? { autres } : {}), ...(accessoires ? { accessoires } : {}) }, null, 1) + '\n')
 console.log(`${n} ASIN sur ${asins.length} avec photo (${echecs} paquet(s) en échec).`)

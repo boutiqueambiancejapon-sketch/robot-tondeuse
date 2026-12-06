@@ -5,6 +5,7 @@
 import type { Metadata } from 'next'
 import { AvisBase, type DonneesAvis } from '@/components/v2/avis-base/AvisBase'
 import { caracteristiques, dateModif, descriptionAvis, descriptionGamme, indexable, lotDe, titreAvis, titreGamme, type RobotBase } from '@/lib/avis-base'
+import { BlocAccessoires } from '@/components/accessoires/BlocAccessoires'
 import { BASE, gammeDe, hrefRobot, robotDe, type GammeServie } from '@/lib/server/avis-base'
 import { forcesLimites, mauvaisChoix, questions } from '@/lib/avis-base-texte'
 import { questionsGamme } from '@/lib/avis-gamme-texte'
@@ -103,6 +104,9 @@ export function PageAvisBase({ slug }: { slug: string }) {
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(s) }} />
       ))}
       <AvisBase d={d} />
+      <div className="acc-page acc-apres">
+        <BlocAccessoires id={r.id} />
+      </div>
     </>
   )
 }

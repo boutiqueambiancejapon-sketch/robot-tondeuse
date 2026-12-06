@@ -34,6 +34,8 @@ import { AutresFiches, CLASSEMENT_GLOBAL } from '@/components/blog/AutresFiches'
 import { estMarqueBase, metaMarqueBase, PageMarqueBase, slugsMarqueBase } from './marque-base'
 import { gabaritA, racineA, slugsRacine } from '@/components/ga/routes'
 import { gabaritC, racineC, slugsRacineGC } from '@/components/gc/routes'
+import { BlocAccessoires } from '@/components/accessoires/BlocAccessoires'
+import { estAccessoire, metaAccessoire, RouteAccessoire, slugsAccessoires } from '@/components/accessoires/routes'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? `https://${niche.domain}`
 
@@ -43,14 +45,15 @@ type Params = Promise<{ article: string }>
 
 export function generateStaticParams() {
   // Gabarit A (sites produits à mascotte) : seulement ses pages, aucune page de QRT.
-  if (gabaritC) return slugsRacineGC().map((article) => ({ article }))
-  if (gabaritA) return slugsRacine().map((article) => ({ article }))
+  // Catégorie « accessoires » (tous les gabarits) : hubs et sous-pages, même en noindex.
+  if (gabaritC) return [...slugsRacineGC(), ...slugsAccessoires()].map((article) => ({ article }))
+  if (gabaritA) return [...slugsRacine(), ...slugsAccessoires()].map((article) => ({ article }))
   // + catégories des fiches du gabarit commun (/<categorie>/<produit>) ; aucune sur QRT (siteActif.fiches = null).
   const categories = [...new Set((siteActif.fiches?.catalogue ?? []).map((p) => p.categorie))]
   // + classements (/meilleur-<categorie>) et duels (/<a>-vs-<b>) du gabarit commun ; aucun sur QRT.
   // + avis des robots de la base sans avis MDX (/avis-<id>, lots de data/avis-lots.json).
   // + pages marque des marques sans page (/robot-tondeuse-<marque>, lots de data/marques-lots.json).
-  return [...getAllStandaloneSlugs(), ...categories, ...slugsClassement(), ...slugsDuel(), ...slugsAvisBase(), ...slugsMarqueBase()].map((article) => ({ article }))
+  return [...getAllStandaloneSlugs(), ...categories, ...slugsClassement(), ...slugsDuel(), ...slugsAvisBase(), ...slugsMarqueBase(), ...slugsAccessoires()].map((article) => ({ article }))
 }
 
 /** Normalise une URL d'image en URL absolue à partir de SITE_URL. */
@@ -73,6 +76,7 @@ function extractBodyImageUrls(content: string): string[] {
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { article: slug } = await params
+  if (estAccessoire(slug)) return metaAccessoire(slug)
   if (gabaritC) return racineC(slug)?.meta ?? {}
   if (gabaritA) return racineA(slug)?.meta ?? {}
   if (estClassement(slug)) return metaClassement(slug)
@@ -111,6 +115,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 
 export default async function StandaloneArticlePage({ params }: { params: Params }) {
   const { article: slug } = await params
+  if (estAccessoire(slug)) return <RouteAccessoire slug={slug} />
   if (gabaritC) {
     const r = racineC(slug)
     if (!r) notFound()
@@ -210,7 +215,7 @@ export default async function StandaloneArticlePage({ params }: { params: Params
       {jsonLd.map((schema, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       ))}
-      <ArticleView duel={duelRobots ? <DuelArticle robots={duelRobots} /> : null} produits={cites} slug={slug} meta={meta} catLabel={catLabel} toc={toc} related={related} after={slug === CLASSEMENT_GLOBAL ? <>{end}<AutresFiches produits={cites} contenu={content} /><OffresFlash /></> : end} radar={robots.length ? <RadarFiche robots={robots} /> : null} note={fiche ? <><VariantesGamme robots={robots as RobotBase[]} slug={slug} /><NoteFiche fiche={fiche} /><AlertePrix id={fiche.robot.id} /><JardinFiche robots={robots.map((r) => ({ id: r.id, nom: nomRobot(r), surface_m2: r.surface_m2, pente_pct: r.pente_pct }))} /></> : null}>
+      <ArticleView duel={duelRobots ? <DuelArticle robots={duelRobots} /> : null} produits={cites} slug={slug} meta={meta} catLabel={catLabel} toc={toc} related={related} after={slug === CLASSEMENT_GLOBAL ? <>{end}<AutresFiches produits={cites} contenu={content} /><OffresFlash /></> : <>{end}{fiche ? <BlocAccessoires id={fiche.robot.id} /> : null}</>} radar={robots.length ? <RadarFiche robots={robots} /> : null} note={fiche ? <><VariantesGamme robots={robots as RobotBase[]} slug={slug} /><NoteFiche fiche={fiche} /><AlertePrix id={fiche.robot.id} /><JardinFiche robots={robots.map((r) => ({ id: r.id, nom: nomRobot(r), surface_m2: r.surface_m2, pente_pct: r.pente_pct }))} /></> : null}>
         {body}
       </ArticleView>
     </>

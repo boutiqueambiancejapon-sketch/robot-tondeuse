@@ -1,0 +1,43 @@
+/* Pages et blocs de la catégorie « accessoires » du moteur (components/accessoires) : communs aux 3 gabarits,
+   variables partagées seulement (--forest-deep, --paper, --ivory, --copper, --text-secondary, --line, comme alertes.css).
+   Cadres fins de 1 px, aucun liseré latéral, aucune animation. iPhone d'abord, colonne limitée à 1 440 px. */
+.acc-page { max-width: 1120px; margin: 0 auto; padding: 20px 16px 56px; color: var(--forest-deep); line-height: 1.6; }
+.acc-page.acc-page h1 { font-size: clamp(1.6rem, 5vw, 2.3rem); line-height: 1.15; margin: 10px 0 14px; }
+.acc-page.acc-page h2 { font-size: 1.3rem; line-height: 1.25; margin: 34px 0 10px; }
+.acc-page.acc-page h3 { font-size: 1rem; line-height: 1.3; margin: 0 0 4px; }
+.acc-page.acc-page p, .acc-page li { max-width: 72ch; }
+.acc-page a { color: inherit; }
+.acc-ariane { font-size: .85rem; color: var(--text-secondary); }
+.acc-chapo { font-size: 1.08rem; }
+.acc-doux { color: var(--text-secondary); font-size: .9rem; }
+.acc-retenir { margin: 18px 0; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+.acc-page .acc-retenir h2 { margin: 0 0 6px; font-size: 1.05rem; }
+.acc-retenir ul { margin: 0; padding-left: 1.2em; }
+.acc-grille { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 14px; grid-template-columns: 1fr; }
+.acc-carte { display: grid; grid-template-columns: 96px 1fr; gap: 12px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); max-width: none; }
+.acc-carte img, .acc-sans-photo { width: 96px; height: 96px; object-fit: contain; border-radius: 8px; background: var(--ivory); }
+.acc-sans-photo { display: grid; place-items: center; font-weight: 700; font-size: 1.6rem; color: var(--text-secondary); }
+.acc-corps { min-width: 0; }
+.acc-corps p { margin: 4px 0; font-size: .9rem; }
+.acc-compat { font-size: .88rem; }
+.acc-prix strong { font-size: 1.05rem; }
+.acc-btn { display: inline-flex; align-items: center; min-height: 44px; margin-top: 6px; padding: 0 16px; border-radius: 10px; background: var(--copper); color: var(--ivory) !important; font-weight: 700; text-decoration: none; }
+.acc-defile { overflow-x: auto; }
+.acc-tableau { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.acc-tableau th, .acc-tableau td { padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.acc-tableau thead th { background: var(--paper); }
+.acc-faq { border-bottom: 1px solid var(--line); padding: 10px 0; }
+.acc-faq summary { cursor: pointer; font-weight: 600; min-height: 32px; }
+.acc-liens { padding-left: 1.2em; }
+.acc-sources { font-size: .85rem; color: var(--text-secondary); }
+.acc-bloc { margin: 28px 0; padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); color: var(--forest-deep); }
+.acc-bloc.acc-bloc h2 { margin: 0 0 6px; font-size: 1.2rem; }
+.acc-bloc ul { margin: 6px 0; padding-left: 1.2em; }
+@media (min-width: 760px) { .acc-grille { grid-template-columns: 1fr 1fr; } .acc-carte { grid-template-columns: 120px 1fr; } .acc-carte img, .acc-sans-photo { width: 120px; height: 120px; } }
+@media (min-width: 1200px) { .acc-grille { grid-template-columns: 1fr 1fr 1fr; } }
+.acc-apres { padding-top: 0; padding-bottom: 8px; }
+.acc-page.acc-page p { margin: 0 0 12px; }
+.acc-page.acc-page ul { list-style: disc; padding-left: 1.2em; margin: 0 0 12px; }
+.acc-page.acc-page li { margin: 0 0 4px; }
+.acc-page.acc-page ul.acc-grille { list-style: none; padding: 0; }
+.acc-ariane { margin: 0 0 4px; }

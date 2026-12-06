@@ -1,0 +1,651 @@
+{
+ "dreame-a2-1200": {
+  "longueur_cm": 66.6,
+  "largeur_cm": 44.4,
+  "hauteur_cm": 27.3,
+  "poids_kg": 16.3,
+  "source": {
+   "label": "Fiche officielle Dreame A2 3000",
+   "url": "https://fr.dreametech.com/products/a2",
+   "lu_le": "2026-12-06"
+  }
+ },
+ "dreame-a2-3000": {
+  "longueur_cm": 66.6,
+  "largeur_cm": 44.4,
+  "hauteur_cm": 27.3,
+  "poids_kg": 16.3,
+  "source": {
+   "label": "Fiche officielle Dreame A2 3000",
+   "url": "https://fr.dreametech.com/products/a2",
+   "lu_le": "2026-12-06"
+  }
+ },
+ "dreame-a3-awd-1000": {
+  "longueur_cm": 63.5,
+  "largeur_cm": 43.4,
+  "hauteur_cm": 29.5,
+  "poids_kg": 16.1,
+  "source": {
+   "label": "Fiche officielle Dreame A3 AWD 1000 et A3 AWD 2000",
+   "url": "https://fr.dreametech.com/products/dreame-robot-tondeuse-a3-awd-2000",
+   "lu_le": "2026-12-06"
+  }
+ },
+ "dreame-a3-awd-2000": {
+  "longueur_cm": 63.5,
+  "largeur_cm": 43.4,
+  "hauteur_cm": 29.5,
+  "poids_kg": 16.1,
+  "source": {
+   "label": "Fiche officielle Dreame A3 AWD 1000 et A3 AWD 2000",
+   "url": "https://fr.dreametech.com/products/dreame-robot-tondeuse-a3-awd-2000",
+   "lu_le": "2026-12-06"
+  }
+ },
+ "ecovacs-goat-a1600-rtk": {
+  "longueur_cm": 68.0,
+  "largeur_cm": 46.0,
+  "hauteur_cm": 31.0,
+  "poids_kg": 15.8,
+  "source": {
+   "label": "Fiche officielle ECOVACS GOAT A1600 RTK",
+   "url": "https://www.ecovacs.com/fr/shop/goat-robotic-lawn-mower/goat-a1600-rtk",
+   "lu_le": "2026-12-06"
+  }
+ },
+ "gardena-smart-sileno-free-1200": {
+  "longueur_cm": 63,
+  "largeur_cm": 43,
+  "hauteur_cm": 26,
+  "poids_kg": 10.8,
+  "source": {
+   "label": "Fiche officielle GARDENA smart SILENO free 600 m²",
+   "url": "https://www.gardena.com/fr/outils-jardin/entretien-pelouses/tondeuses-robots/tondeuse-robot-smart-sileno-free-600-m/970620950.html",
+   "lu_le": "2026-12-06"
+  }
+ },
+ "gardena-smart-sileno-free-600": {
+  "longueur_cm": 63,
+  "largeur_cm": 43,
+  "hauteur_cm": 26,
+  "poids_kg": 10.8,
+  "source": {
+   "label": "Fiche officielle GARDENA smart SILENO free 600 m²",
+   "url": "https://www.gardena.com/fr/outils-jardin/entretien-pelouses/tondeuses-robots/tondeuse-robot-smart-sileno-free-600-m/970620950.html",
+   "lu_le": "2026-12-06"
+  }
+ },
+ "gardena-smart-sileno-free-650": {
+  "longueur_cm": 63,
+  "largeur_cm": 43,
+  "hauteur_cm": 26,
+  "poids_kg": 10.8,
+  "source": {
+   "label": "Fiche officielle GARDENA smart SILENO free 600 m²",
+   "url": "https://www.gardena.com/fr/outils-jardin/entretien-pelouses/tondeuses-robots/tondeuse-robot-smart-sileno-free-600-m/970620950.html",
+   "lu_le": "2026-12-06"
+  }
+ },
+ "gardena-smart-sileno-free-800": {
+  "longueur_cm": 63,
+  "largeur_cm": 43,
+  "hauteur_cm": 26,
+  "poids_kg": 10.8,
+  "source": {
+   "label": "Fiche officielle GARDENA smart SILENO free 600 m²",
+   "url": "https://www.gardena.com/fr/outils-jardin/entretien-pelouses/tondeuses-robots/tondeuse-robot-smart-sileno-free-600-m/970620950.html",
+   "lu_le": "2026-12-06"
+  }
+ },
+ "gardena-smart-sileno-max-1000": {
+  "longueur_cm": 63,
+  "largeur_cm": 43,
+  "hauteur_cm": 26,
+  "poids_kg": 10.3,
+  "source": {
+   "label": "Fiche officielle GARDENA smart SILENO max 800 m²",
+   "url": "https://www.gardena.com/fr/outils-jardin/entretien-pelouses/tondeuses-robots/tondeuse-robot-smart-sileno-max-800-m/970620850.html",
+   "lu_le": "2026-12-06"
+  }
+ },
+ "gardena-smart-sileno-max-1200": {
+  "longueur_cm": 63,
+  "largeur_cm": 43,
+  "hauteur_cm": 26,
+  "poids_kg": 10.3,
+  "source": {
+   "label": "Fiche officielle GARDENA smart SILENO max 800 m²",
+   "url": "https://www.gardena.com/fr/outils-jardin/entretien-pelouses/tondeuses-robots/tondeuse-robot-smart-sileno-max-800-m/970620850.html",
+   "lu_le": "2026-12-06"
+  }
+ },
+ "gardena-smart-sileno-max-1500": {
+  "longueur_cm": 63,
+  "largeur_cm": 43,
+  "hauteur_cm": 26,
+  "poids_kg": 10.3,
+  "source": {
+   "label": "Fiche officielle GARDENA smart SILENO max 800 m²",
+   "url": "https://www.gardena.com/fr/outils-jardin/entretien-pelouses/tondeuses-robots/tondeuse-robot-smart-sileno-max-800-m/970620850.html",
+   "lu_le": "2026-12-06"
+  }
+ },
+ "gardena-smart-sileno-max-800": {
+  "longueur_cm": 63,
+  "largeur_cm": 43,
+  "hauteur_cm": 26,
+  "poids_kg": 10.3,
+  "source": {
+   "label": "Fiche officielle GARDENA smart SILENO max 800 m²",
+   "url": "https://www.gardena.com/fr/outils-jardin/entretien-pelouses/tondeuses-robots/tondeuse-robot-smart-sileno-max-800-m/970620850.html",
+   "lu_le": "2026-12-06"
+  }
+ },
+ "husqvarna-automower-305": {
+  "longueur_cm": 57,
+  "largeur_cm": 43,
+  "hauteur_cm": 25,
+  "poids_kg": 9.4,
+  "source": {
+   "label": "Fiche officielle Automower 305",
+   "url": "https://www.husqvarna.com/fr/robots-tondeuses/automower-305/",
+   "lu_le": "2026-12-06"
+  }
+ },
+ "husqvarna-automower-310-mark-ii": {
+  "longueur_cm": 57,
+  "largeur_cm": 43,
+  "hauteur_cm": 25,
+  "poids_kg": 9.4,
+  "source": {
+   "label": "Fiche officielle Automower 310 Mark II",
+   "url": "https://www.husqvarna.com/fr/assistance/robots-tondeuses/automower-310-mark-ii/",
+   "lu_le": "2026-12-06"
+  }
+ },
+ "husqvarna-automower-315-mark-ii": {
+  "longueur_cm": 57,
+  "largeur_cm": 43,
+  "hauteur_cm": 25,
+  "poids_kg": 9.4,
+  "source": {
+   "label": "Fiche officielle Automower 315 Mark II",
+   "url": "https://www.husqvarna.com/fr/robots-tondeuses/automower-315-mark-ii/",
+   "lu_le": "2026-12-06"
+  }
+ },
+ "husqvarna-automower-320-nera": {
+  "longueur_cm": 75,
+  "largeur_cm": 54,
+  "hauteur_cm": 28,
+  "poids_kg": 13.2,
+  "source": {
+   "label": "Fiche officielle Automower 320 NERA",
+   "url": "https://www.husqvarna.com/fr/robots-tondeuses/automower-320nera-avec-navigation-gps/",
+   "lu_le": "2026-12-06"
+  }
+ },
+ "husqvarna-automower-410ve-nera": {
+  "longueur_cm": 68,
+  "largeur_cm": 44,
+  "hauteur_cm": 28,
+  "poids_kg": 12.8,
+  "source": {
+   "label": "Fiche officielle Automower 410VE NERA",
+   "url": "https://www.husqvarna.com/fr/robots-tondeuses/automower-410ve-nera-avec-technologie-vision-ia-edge-cut/",
+   "lu_le": "2026-12-06"
+  }
+ },
+ "husqvarna-automower-435x-awd-nera": {
+  "longueur_cm": 93,
+  "largeur_cm": 55,
+  "hauteur_cm": 33,
+  "poids_kg": 18.1,
+  "source": {
+   "label": "Fiche officielle Automower 435X AWD NERA",
+   "url": "https://www.husqvarna.com/fr/robots-tondeuses/automower-435x-awd-nera-avec-technologie-sans-fil/",
+   "lu_le": "2026-12-06"
+  }
+ },
+ "husqvarna-automower-450x-nera": {
+  "longueur_cm": 75,
+  "largeur_cm": 54,
+  "hauteur_cm": 28,
+  "poids_kg": 15.0,
+  "source": {
+   "label": "Fiche officielle Automower 450X NERA",
+   "url": "https://www.husqvarna.com/fr/assistance/robots-tondeuses/automower-450x-nera/",
+   "lu_le": "2026-12-06"
+  }
+ },
+ "husqvarna-automower-aspire-r4": {
+  "longueur_cm": 55,
+  "largeur_cm": 33,
+  "hauteur_cm": 22,
+  "poids_kg": 5.9,
+  "source": {
+   "label": "Fiche officielle Automower Aspire R4",
+   "url": "https://www.husqvarna.com/fr/robots-tondeuses/automower-aspire-r4/",
+   "lu_le": "2026-12-06"
+  }
+ },
+ "kress-kr133e": {
+  "longueur_cm": 76.0,
+  "largeur_cm": 55.0,
+  "hauteur_cm": 26.0,
+  "poids_kg": 19.5,
+  "source": {
+   "label": "Fiche officielle Kress Mission Mega KR136E",
+   "url": "https://www.kress.com/fr-fr/la-tondeuse-robot-kress-mission-mega-gere-des-pelouses-jusqua-6-500-m%c2%b2-grace-au-systeme-oas-obstacle-avoidance-system-kr136e/",
+   "lu_le": "2026-12-06"
+  }
+ },
+ "kress-kr136e": {
+  "longueur_cm": 76.0,
+  "largeur_cm": 55.0,
+  "hauteur_cm": 26.0,
+  "poids_kg": 19.5,
+  "source": {
+   "label": "Fiche officielle Kress Mission Mega KR136E",
+   "url": "https://www.kress.com/fr-fr/la-tondeuse-robot-kress-mission-mega-gere-des-pelouses-jusqua-6-500-m%c2%b2-grace-au-systeme-oas-obstacle-avoidance-system-kr136e/",
+   "lu_le": "2026-12-06"
+  }
+ },
+ "mammotion-luba-2-awd-3000x": {
+  "longueur_cm": 69.0,
+  "largeur_cm": 51.3,
+  "hauteur_cm": 27.3,
+  "poids_kg": 19.1,
+  "source": {
+   "label": "Fiche officielle LUBA 2 AWD X 3000X/5000X/10000X",
+   "url": "https://workdrive.zohoexternal.com/external/64418048171f7c64a6ba9f7e58eb3e9a68671764b489295178d47c0c16948987",
+   "lu_le": "2026-12-06"
+  }
+ },
+ "mammotion-luba-2-awd-5000x": {
+  "longueur_cm": 69.0,
+  "largeur_cm": 51.3,
+  "hauteur_cm": 27.3,
+  "poids_kg": 19.1,
+  "source": {
+   "label": "Fiche officielle LUBA 2 AWD X 3000X/5000X/10000X",
+   "url": "https://workdrive.zohoexternal.com/external/64418048171f7c64a6ba9f7e58eb3e9a68671764b489295178d47c0c16948987",
+   "lu_le": "2026-12-06"
+  }
+ },
+ "mammotion-luba-3-awd-1500": {
+  "longueur_cm": 69.0,
+  "largeur_cm": 53.3,
+  "hauteur_cm": 27.9,
+  "poids_kg": 19.35,
+  "source": {
+   "label": "Fiche officielle LUBA 3 AWD 1500/3000/5000/10000",
+   "url": "https://workdrive.zohoexternal.com/external/4b8322eb0b1cbce45e1006afbb71c83c171ea6d01d14b9961db9ceb53bf56f0c",
+   "lu_le": "2026-12-06"
+  }
+ },
+ "mammotion-luba-3-awd-3000": {
+  "longueur_cm": 69.0,
+  "largeur_cm": 53.3,
+  "hauteur_cm": 27.9,
+  "poids_kg": 19.35,
+  "source": {
+   "label": "Fiche officielle LUBA 3 AWD 1500/3000/5000/10000",
+   "url": "https://workdrive.zohoexternal.com/external/4b8322eb0b1cbce45e1006afbb71c83c171ea6d01d14b9961db9ceb53bf56f0c",
+   "lu_le": "2026-12-06"
+  }
+ },
+ "mammotion-luba-3-awd-5000": {
+  "longueur_cm": 69.0,
+  "largeur_cm": 53.3,
+  "hauteur_cm": 27.9,
+  "poids_kg": 19.35,
+  "source": {
+   "label": "Fiche officielle LUBA 3 AWD 1500/3000/5000/10000",
+   "url": "https://workdrive.zohoexternal.com/external/4b8322eb0b1cbce45e1006afbb71c83c171ea6d01d14b9961db9ceb53bf56f0c",
+   "lu_le": "2026-12-06"
+  }
+ },
+ "mammotion-luba-mini-awd-lidar-1500": {
+  "longueur_cm": 58.4,
+  "largeur_cm": 43.0,
+  "hauteur_cm": 28.2,
+  "poids_kg": 15.0,
+  "source": {
+   "label": "Fiche officielle LUBA mini AWD 800/1500",
+   "url": "https://workdrive.zohoexternal.com/external/2d9990474da36324718e581055c84b959f43fac0bee36ef5af502af9d12e1ad4",
+   "lu_le": "2026-12-06"
+  }
+ },
+ "mammotion-yuka-mini-2-1000": {
+  "longueur_cm": 52.5,
+  "largeur_cm": 41.3,
+  "hauteur_cm": 28.1,
+  "poids_kg": 10.9,
+  "source": {
+   "label": "Fiche officielle YUKA mini 2 500/800/800 LiDAR/1000/1000H",
+   "url": "https://workdrive.zohoexternal.com/external/8a6b25c0802d3637029d3e7ff10c44fc7239ae391b8289e963a18806a9b6184c",
+   "lu_le": "2026-12-06"
+  }
+ },
+ "mammotion-yuka-mini-2-500": {
+  "longueur_cm": 52.5,
+  "largeur_cm": 41.3,
+  "hauteur_cm": 28.1,
+  "poids_kg": 10.9,
+  "source": {
+   "label": "Fiche officielle YUKA mini 2 500/800/800 LiDAR/1000/1000H",
+   "url": "https://workdrive.zohoexternal.com/external/8a6b25c0802d3637029d3e7ff10c44fc7239ae391b8289e963a18806a9b6184c",
+   "lu_le": "2026-12-06"
+  }
+ },
+ "mammotion-yuka-mini-2-800": {
+  "longueur_cm": 52.5,
+  "largeur_cm": 41.3,
+  "hauteur_cm": 28.1,
+  "poids_kg": 10.9,
+  "source": {
+   "label": "Fiche officielle YUKA mini 2 500/800/800 LiDAR/1000/1000H",
+   "url": "https://workdrive.zohoexternal.com/external/8a6b25c0802d3637029d3e7ff10c44fc7239ae391b8289e963a18806a9b6184c",
+   "lu_le": "2026-12-06"
+  }
+ },
+ "mammotion-yuka-mini-2-800-lidar": {
+  "longueur_cm": 52.5,
+  "largeur_cm": 41.3,
+  "hauteur_cm": 28.1,
+  "poids_kg": 10.9,
+  "source": {
+   "label": "Fiche officielle YUKA mini 2 500/800/800 LiDAR/1000/1000H",
+   "url": "https://workdrive.zohoexternal.com/external/8a6b25c0802d3637029d3e7ff10c44fc7239ae391b8289e963a18806a9b6184c",
+   "lu_le": "2026-12-06"
+  }
+ },
+ "mova-lidax-ultra-1200": {
+  "longueur_cm": 66.6,
+  "largeur_cm": 44.4,
+  "hauteur_cm": 27.3,
+  "poids_kg": 13.7,
+  "source": {
+   "label": "Fiche officielle MOVA LiDAX Ultra 800/1200/1600",
+   "url": "https://fr.mova.tech/products/robot-tondeuse-lidax-ultra",
+   "lu_le": "2026-12-06"
+  }
+ },
+ "mova-lidax-ultra-1600": {
+  "longueur_cm": 66.6,
+  "largeur_cm": 44.4,
+  "hauteur_cm": 27.3,
+  "poids_kg": 13.7,
+  "source": {
+   "label": "Fiche officielle MOVA LiDAX Ultra 800/1200/1600",
+   "url": "https://fr.mova.tech/products/robot-tondeuse-lidax-ultra",
+   "lu_le": "2026-12-06"
+  }
+ },
+ "mova-lidax-ultra-800": {
+  "longueur_cm": 66.6,
+  "largeur_cm": 44.4,
+  "hauteur_cm": 27.3,
+  "poids_kg": 13.7,
+  "source": {
+   "label": "Fiche officielle MOVA LiDAX Ultra 800/1200/1600",
+   "url": "https://fr.mova.tech/products/robot-tondeuse-lidax-ultra",
+   "lu_le": "2026-12-06"
+  }
+ },
+ "segway-navimow-i205-awd": {
+  "longueur_cm": 54.5,
+  "largeur_cm": 38.5,
+  "hauteur_cm": 28.5,
+  "poids_kg": 12.3,
+  "source": {
+   "label": "Fiche officielle Navimow i2 AWD",
+   "url": "https://navimow-support.zendesk.com/hc/en-us/article_attachments/55040459175193",
+   "lu_le": "2026-12-06"
+  }
+ },
+ "segway-navimow-i206-awd": {
+  "longueur_cm": 54.5,
+  "largeur_cm": 38.5,
+  "hauteur_cm": 28.5,
+  "poids_kg": 12.3,
+  "source": {
+   "label": "Fiche officielle Navimow i2 AWD",
+   "url": "https://navimow-support.zendesk.com/hc/en-us/article_attachments/55040459175193",
+   "lu_le": "2026-12-06"
+  }
+ },
+ "segway-navimow-i208-awd": {
+  "longueur_cm": 54.5,
+  "largeur_cm": 38.5,
+  "hauteur_cm": 28.5,
+  "poids_kg": 12.3,
+  "source": {
+   "label": "Fiche officielle Navimow i2 AWD",
+   "url": "https://navimow-support.zendesk.com/hc/en-us/article_attachments/55040459175193",
+   "lu_le": "2026-12-06"
+  }
+ },
+ "segway-navimow-i208-lidar": {
+  "longueur_cm": 63.52,
+  "largeur_cm": 44.6,
+  "hauteur_cm": 28.75,
+  "poids_kg": 15.1,
+  "source": {
+   "label": "Fiche officielle Navimow i2 LiDAR",
+   "url": "https://navimow-support.zendesk.com/hc/article_attachments/56088052575385",
+   "lu_le": "2026-12-06"
+  }
+ },
+ "segway-navimow-i210-awd": {
+  "longueur_cm": 54.5,
+  "largeur_cm": 38.5,
+  "hauteur_cm": 28.5,
+  "poids_kg": 12.3,
+  "source": {
+   "label": "Fiche officielle Navimow i2 AWD",
+   "url": "https://navimow-support.zendesk.com/hc/en-us/article_attachments/55040459175193",
+   "lu_le": "2026-12-06"
+  }
+ },
+ "segway-navimow-i210-lidar": {
+  "longueur_cm": 63.52,
+  "largeur_cm": 44.6,
+  "hauteur_cm": 28.75,
+  "poids_kg": 15.1,
+  "source": {
+   "label": "Fiche officielle Navimow i2 LiDAR",
+   "url": "https://navimow-support.zendesk.com/hc/article_attachments/56088052575385",
+   "lu_le": "2026-12-06"
+  }
+ },
+ "segway-navimow-i210-lidar-pro": {
+  "longueur_cm": 65.55,
+  "largeur_cm": 44.5,
+  "hauteur_cm": 28.97,
+  "poids_kg": 17.9,
+  "source": {
+   "label": "Fiche officielle Navimow i2 LiDAR Pro",
+   "url": "https://navimow-support.zendesk.com/hc/en-us/article_attachments/56062859858073",
+   "lu_le": "2026-12-06"
+  }
+ },
+ "segway-navimow-i215-lidar": {
+  "longueur_cm": 63.52,
+  "largeur_cm": 44.6,
+  "hauteur_cm": 28.75,
+  "poids_kg": 15.1,
+  "source": {
+   "label": "Fiche officielle Navimow i2 LiDAR",
+   "url": "https://navimow-support.zendesk.com/hc/article_attachments/56088052575385",
+   "lu_le": "2026-12-06"
+  }
+ },
+ "segway-navimow-i220-lidar": {
+  "longueur_cm": 63.52,
+  "largeur_cm": 44.6,
+  "hauteur_cm": 28.75,
+  "poids_kg": 15.1,
+  "source": {
+   "label": "Fiche officielle Navimow i2 LiDAR",
+   "url": "https://navimow-support.zendesk.com/hc/article_attachments/56088052575385",
+   "lu_le": "2026-12-06"
+  }
+ },
+ "segway-navimow-i220-lidar-pro": {
+  "longueur_cm": 65.55,
+  "largeur_cm": 44.5,
+  "hauteur_cm": 28.97,
+  "poids_kg": 17.9,
+  "source": {
+   "label": "Fiche officielle Navimow i2 LiDAR Pro",
+   "url": "https://navimow-support.zendesk.com/hc/en-us/article_attachments/56062859858073",
+   "lu_le": "2026-12-06"
+  }
+ },
+ "segway-navimow-x420": {
+  "longueur_cm": 85.0,
+  "largeur_cm": 61.0,
+  "hauteur_cm": 35.1,
+  "poids_kg": 29.2,
+  "source": {
+   "label": "Fiche officielle Navimow X4",
+   "url": "https://navimow-support.zendesk.com/hc/en-us/article_attachments/55039924631193",
+   "lu_le": "2026-12-06"
+  }
+ },
+ "segway-navimow-x430": {
+  "longueur_cm": 85.0,
+  "largeur_cm": 61.0,
+  "hauteur_cm": 35.1,
+  "poids_kg": 29.2,
+  "source": {
+   "label": "Fiche officielle Navimow X4",
+   "url": "https://navimow-support.zendesk.com/hc/en-us/article_attachments/55039924631193",
+   "lu_le": "2026-12-06"
+  }
+ },
+ "segway-navimow-x450": {
+  "longueur_cm": 85.0,
+  "largeur_cm": 61.0,
+  "hauteur_cm": 35.1,
+  "poids_kg": 29.2,
+  "source": {
+   "label": "Fiche officielle Navimow X4",
+   "url": "https://navimow-support.zendesk.com/hc/en-us/article_attachments/55039924631193",
+   "lu_le": "2026-12-06"
+  }
+ },
+ "stiga-a-100v": {
+  "longueur_cm": 71.3,
+  "largeur_cm": 54.2,
+  "hauteur_cm": 33.2,
+  "poids_kg": 13.35,
+  "source": {
+   "label": "Fiche officielle STIGA A 140V",
+   "url": "https://www.stiga.com/fr/2r9118028-st1-a-140v.html",
+   "lu_le": "2026-12-06"
+  }
+ },
+ "stiga-a-140v": {
+  "longueur_cm": 71.3,
+  "largeur_cm": 54.2,
+  "hauteur_cm": 33.2,
+  "poids_kg": 13.35,
+  "source": {
+   "label": "Fiche officielle STIGA A 140V",
+   "url": "https://www.stiga.com/fr/2r9118028-st1-a-140v.html",
+   "lu_le": "2026-12-06"
+  }
+ },
+ "stiga-a-50v": {
+  "longueur_cm": 71.3,
+  "largeur_cm": 54.2,
+  "hauteur_cm": 33.2,
+  "poids_kg": 13.35,
+  "source": {
+   "label": "Fiche officielle STIGA A 140V",
+   "url": "https://www.stiga.com/fr/2r9118028-st1-a-140v.html",
+   "lu_le": "2026-12-06"
+  }
+ },
+ "stihl-imow-5-evo": {
+  "longueur_cm": 70.5,
+  "largeur_cm": 52.5,
+  "hauteur_cm": 29.1,
+  "poids_kg": 15,
+  "source": {
+   "label": "Fiche officielle STIHL iMOW 5 EVO",
+   "url": "https://ssc.stihl.com/tsa/techdoc-documents/DVS_STIHL%2FZBA%2FZBA%2F0458-012-8201-A_ZBA_06_01.pdf",
+   "lu_le": "2026-12-06"
+  }
+ },
+ "sunseeker-s4": {
+  "longueur_cm": 63.8,
+  "largeur_cm": 42.2,
+  "hauteur_cm": 27.4,
+  "poids_kg": 11.0,
+  "source": {
+   "label": "Fiche officielle Sunseeker S4",
+   "url": "https://sunseekertech.com/fr/s4/specs",
+   "lu_le": "2026-12-06"
+  }
+ },
+ "worx-landroid-l2000-wr155e": {
+  "longueur_cm": 63.0,
+  "largeur_cm": 44.5,
+  "hauteur_cm": 22.5,
+  "poids_kg": 12,
+  "source": {
+   "label": "Fiche officielle Worx Landroid L2000 WR155E",
+   "url": "https://eu.worx.com/fr-fr/robot-tondeuse-landroid-s-robot-tondeuse-pour-pelouses-jusqua-2000-m2-wr155e/",
+   "lu_le": "2026-12-06"
+  }
+ },
+ "worx-landroid-m500-plus-wr165e": {
+  "longueur_cm": 58.0,
+  "largeur_cm": 40.3,
+  "hauteur_cm": 20.8,
+  "poids_kg": 9.5,
+  "source": {
+   "label": "Fiche officielle Worx Landroid M500 Plus WR165E",
+   "url": "https://eu.worx.com/fr-fr/robot-tondeuse-landroid-s-robot-tondeuse-pour-pelouses-jusqua-500-m2-wr165e/",
+   "lu_le": "2026-12-06"
+  }
+ },
+ "worx-landroid-m600-plus-wr166e": {
+  "longueur_cm": 58.0,
+  "largeur_cm": 40.3,
+  "hauteur_cm": 20.8,
+  "poids_kg": 9.5,
+  "source": {
+   "label": "Fiche officielle Worx Landroid M500 Plus WR165E",
+   "url": "https://eu.worx.com/fr-fr/robot-tondeuse-landroid-s-robot-tondeuse-pour-pelouses-jusqua-500-m2-wr165e/",
+   "lu_le": "2026-12-06"
+  }
+ },
+ "worx-landroid-s250-wr168e": {
+  "longueur_cm": 50.7,
+  "largeur_cm": 36.1,
+  "hauteur_cm": 20.5,
+  "poids_kg": 8,
+  "source": {
+   "label": "Fiche officielle Worx Landroid S250 WR168E",
+   "url": "https://eu.worx.com/fr-fr/robot-tondeuse-landroid-s-robot-tondeuse-pour-pelouses-jusqua-250-m2-wr168e/",
+   "lu_le": "2026-12-06"
+  }
+ },
+ "worx-landroid-vision-ai-l1600-wr216e": {
+  "longueur_cm": 63.8,
+  "largeur_cm": 48.7,
+  "hauteur_cm": 26.5,
+  "poids_kg": 14,
+  "source": {
+   "label": "Fiche officielle Worx Landroid Vision AI L1600 WR216E",
+   "url": "https://eu.worx.com/fr-fr/robot-tondeuse-landroid-vision-ai-pour-pelouses-jusqua-1600-m2-wr216e/",
+   "lu_le": "2026-12-06"
+  }
+ }
+}
