@@ -1,5 +1,5 @@
 {
-  "releve": "2026-12-05T20:10Z",
+  "releve": "2026-12-06T20:10Z",
   "produits": {
     "mammotion-luba-3-awd-5000": {
       "asin": "B0GR8MRCYC",
@@ -57,8 +57,7 @@
       "asin": "B0GK8T1MC5",
       "image": "https://m.media-amazon.com/images/I/31Awr0Zv-cL._SL500_.jpg",
       "largeur": 500,
-      "hauteur": 500,
-      "prix": 899
+      "hauteur": 500
     },
     "mammotion-luba-2-awd-5000x": {
       "asin": "B0DT487MM4",
@@ -214,7 +213,7 @@
       "image": "https://m.media-amazon.com/images/I/41owAi4TugL._SL500_.jpg",
       "largeur": 500,
       "hauteur": 500,
-      "prix": 999.73
+      "prix": 1015.9
     },
     "worx-landroid-l1000-wr147e-1": {
       "asin": "B0913HV2SS",
@@ -282,7 +281,7 @@
       "image": "https://m.media-amazon.com/images/I/41cl80UWosL._SL500_.jpg",
       "largeur": 500,
       "hauteur": 500,
-      "prix": 1108.68
+      "prix": 1093.03
     },
     "worx-landroid-vision-cloud-1200-m2-wr312e": {
       "asin": "B0GR5V9HVR",
@@ -330,21 +329,21 @@
       "image": "https://m.media-amazon.com/images/I/41Pj1vrwc3L._SL500_.jpg",
       "largeur": 500,
       "hauteur": 500,
-      "prix": 1077.26
+      "prix": 1077.51
     },
     "worx-landroid-vision-cloud-800-m2-wr308e": {
       "asin": "B0GK135DMY",
       "image": "https://m.media-amazon.com/images/I/41gUDE2XnML._SL500_.jpg",
       "largeur": 500,
       "hauteur": 500,
-      "prix": 992.86
+      "prix": 991.47
     },
     "gardena-smart-sileno-free-1200": {
       "asin": "B0DMFBW76F",
       "image": "https://m.media-amazon.com/images/I/314yDE9RcWL._SL500_.jpg",
       "largeur": 500,
       "hauteur": 378,
-      "prix": 817.1
+      "prix": 817.9
     },
     "gardena-smart-sileno-free-600": {
       "asin": "B0DMF6FZ1M",
@@ -371,14 +370,14 @@
       "image": "https://m.media-amazon.com/images/I/41t1mGYuDUL._SL500_.jpg",
       "largeur": 500,
       "hauteur": 386,
-      "prix": 540.92
+      "prix": 535.81
     },
     "gardena-smart-sileno-max-1500": {
       "asin": "B0DN24VR7F",
       "image": "https://m.media-amazon.com/images/I/41t1mGYuDUL._SL500_.jpg",
       "largeur": 500,
       "hauteur": 386,
-      "prix": 600.36
+      "prix": 594.66
     },
     "gardena-smart-sileno-max-800": {
       "asin": "B0DN25LKDQ",
@@ -462,15 +461,13 @@
       "asin": "B0GGYYQLXL",
       "image": "https://m.media-amazon.com/images/I/41-I+gdU+YL._SL500_.jpg",
       "largeur": 500,
-      "hauteur": 500,
-      "prix": 6975.97
+      "hauteur": 500
     },
     "ecovacs-goat-a3000-lidar": {
       "asin": "B0DRFY1BDV",
       "image": "https://m.media-amazon.com/images/I/41FbLw1OjjL._SL500_.jpg",
       "largeur": 400,
-      "hauteur": 500,
-      "prix": 8275.42
+      "hauteur": 500
     },
     "ecovacs-goat-a1600-rtk": {
       "asin": "B0DQBQ5S57",
@@ -699,14 +696,892 @@
       "image": "https://m.media-amazon.com/images/I/41iMcE9BeNL._SL500_.jpg",
       "largeur": 500,
       "hauteur": 500,
-      "prix": 502.09
+      "prix": 513.93
     },
     "einhell-freelexo-cam-plus-600": {
       "asin": "B0DCBVRY89",
       "image": "https://m.media-amazon.com/images/I/41drYIxxVZL._SL500_.jpg",
       "largeur": 500,
       "hauteur": 500,
-      "prix": 498.44
+      "prix": 499.69
+    }
+  },
+  "accessoires": {
+    "version": 1,
+    "trouve": "2026-12-06T20:10Z",
+    "releve": "2026-12-06T20:10Z",
+    "rubriques": {
+      "abris": [
+        {
+          "asin": "B0FXLPZ5KT",
+          "titre": "WORX Garage WA0828 pour robots Vision Cloud 2WD et 4WD | Protège le robot de la pluie, des UV et des intempéries, installation simple et structure robuste",
+          "marque": "WORX",
+          "rang": 3102,
+          "requete": "abri robot tondeuse Worx Landroid",
+          "details": [
+            "Abri de protection conçu pour préserver votre robot tondeuse Worx Vision Cloud des intempéries et prolonger sa durée de vie",
+            "Protège efficacement contre la pluie, la chaleur, le vent et les rayons uv pour un fonctionnement optimal en toute saison",
+            "Structure robuste et durable fabriquée à partir de matériaux résistants aux conditions extérieures les plus exigeantes",
+            "Installation simple et rapide sans outils spécifiques, montage accessible à tous en quelques minutes",
+            "Design moderne et épuré qui s’intègre harmonieusement dans tout type de jardin ou d’aménagement extérieur",
+            "Compatible avec tous les modèles Worx Vision Cloud 2WD et 4WD : WR303E, WR304E, WR305E, WR306E, WR365E, WR308E, WR312E, WR318E, WR330E, WR340E, WR341E, WR342E, WR344E"
+          ]
+        },
+        {
+          "asin": "B088C32FKW",
+          "titre": "WORX Garage WA0810 pour Robots tondeuses Landroid | Protège le robot et sa station de charge contre la pluie, le soleil, les UV et les feuilles",
+          "marque": "WORX",
+          "rang": 3246,
+          "requete": "abri robot tondeuse universel",
+          "details": [
+            "Garage de protection rigide conçu pour tous les robots tondeuses worx Landroid et Landroid Plus, compatible avec toutes les générations et modèles",
+            "Protège efficacement votre robot et sa station de charge contre la pluie, les UV, les feuilles et les projections extérieures",
+            "Structure résistante conçue pour rester dehors toute l’année, même par mauvais temps",
+            "Toit rabattable pour un accès rapide à l’interface de contrôle du robot sans avoir à le déplacer",
+            "Installation simple et rapide avec fixations stables au sol pour une tenue parfaite dans le jardin",
+            "Design discret et élégant qui s’intègre parfaitement à l’environnement extérieur sans dénaturer le paysage"
+          ]
+        },
+        {
+          "asin": "B0DW9FL2RC",
+          "titre": "MOVA Garage pour Robot Tondeuse – Protection Intempéries & UV, Étanche, Installation Facile, Compatible avec ViAX 250/500, MOVA 600/1000, LiDAX Ultra 800/1200/1600",
+          "marque": "MOVA",
+          "rang": 5789,
+          "requete": "garage robot tondeuse porte",
+          "details": [
+            "Compatible avec les kits MOVA 1000 et MOVA 600/600Kit",
+            "Protégez la tondeuse de la pluie et du soleil pour prolonger considérablement sa durée de vie.",
+            "Assurez-vous qu’il n’y a pas d’interférence de signal ou de problème de connexion.",
+            "Facile à installer pour votre confort.",
+            "Contenu de la boîte : Toit x1, cadre de support x2, clou de fixation x8, attache rapide x10, clé hexagonale x1, guide de démarrage rapide x1, autocollant MOVA x1"
+          ]
+        },
+        {
+          "asin": "B07FKPNH38",
+          "titre": "Arebos Garage de Tondeuse Robot | Abri pour Robot | Taille 102 x 79 x 46 cm | Résistant aux intempéries + Protection UV | avec Pieds en métal | matériel de Montage Inclus",
+          "marque": "AREBOS",
+          "rang": 7243,
+          "requete": "abri robot tondeuse",
+          "details": [
+            "[Moderne] Cet abri d’auto moderne et robuste d'AREBOS offre un abri idéal pour votre robot tondeuse et augmente sa durée de vie.",
+            "[Protection] L’abri pour robot tondeuse offre une protection contre la pluie, la grêle et les rayons UV. Écoulement contrôlé des eaux de pluie grâce à la conception en arc de cercle.",
+            "[Robuste] Un toit en polycarbonate résistant aux chocs (PC) avec protection UV sur des pieds métalliques robustes – avec protection des bords en aluminium.",
+            "[Flexible] Peu importe où vous souhaitez installer votre abri pour robot tondeuse – sur une pelouse, une cour pavée ou une fondation en béton ; il peut être installé sur pratiquement n'importe quelle surface.",
+            "[Universel] Grâce à l'entrée pratique et au grand espace au sol, l’abri convient à de nombreuses tondeuses robotisées et stations de charge de plusieurs marques."
+          ]
+        },
+        {
+          "asin": "B0FY63F13F",
+          "titre": "tectake® Abri garage 84x78x46 cm pour Robot tondeuse sans fil périphérique en bois avec Toit végétal bac à plantes bac à fleurs, Rangement jardin pour tondeuse gazon, Résistant aux intempéries & UV",
+          "marque": "tectake",
+          "rang": 7894,
+          "requete": "abri robot tondeuse",
+          "details": [
+            "PROTÉGEZ VOTRE ROBOT TONDEUSE COMME UN PRO - Ce garage spacieux pour robot tondeuse est conçu pour abriter votre robot tondeuse électrique gazon, offrant une protection complète contre les intempéries. Avec son intérieur généreux, il s’adapte parfaitement aux tondeuses robot, garantissant que votre ",
+            "UNE STRUCTURE ROBUSTE POUR UNE DURABILITÉ MAXIMALE - Fabriqué en lattes de pin solides, cet abri robot tondeuse résiste aux pires conditions météorologiques. Pluie, vent, ou soleil, votre tondeuse à gazon reste en sécurité à l’intérieur de ce garage. Plus qu’un simple rangement extérieur, c’est un a",
+            "INTÉGRATION PARFAITE DANS VOTRE ESPACE EXTÉRIEUR - Le toit végétalisable de ce garage robot tondeuse permet une fusion parfaite avec votre jardin. Transformez votre abri de jardin en un espace de verdure supplémentaire! Le toit peut accueillir des plantes ou des fleurs, ajoutant une touche naturelle",
+            "PROTECTION SUPÉRIEURE CONTRE LES INTEMPÉRIES - Doté d’un film d’étanchéité de haute qualité, cet abri pour robot tondeuse assure une protection optimale contre l’humidité et les intempéries. Votre robot tondeuse sans fil reste sec et prêt à l’emploi, même après les pires averses. C’est le choix idéa",
+            "MONTAGE RAPIDE ET ENTRETIEN FACILE - Ce garage robot tondeuse est conçu pour être monté en un clin d'œil. En quelques étapes simples, votre abri de jardin est prêt à accueillir votre tondeuse à gazon sans fil. De plus, son entretien est un jeu d’enfant, vous permettant de passer plus de temps à prof"
+          ]
+        },
+        {
+          "asin": "B09ZPTZ7DG",
+          "titre": "Arebos Garage de Tondeuse Robot | Abri pour Robot | Taille 102 x 79 x 46 cm | Résistant aux intempéries + Protection UV | avec Pieds en métal | matériel de Montage Inclus",
+          "marque": "AREBOS",
+          "rang": 7995,
+          "requete": "abri robot tondeuse",
+          "details": [
+            "[MODERNE] Cet abri d’auto moderne et robuste d'AREBOS offre un abri idéal pour votre robot tondeuse et augmente sa durée de vie.",
+            "[PROTECTION] L’abri pour robot tondeuse offre une protection contre la pluie, la grêle et les rayons UV. Écoulement contrôlé des eaux de pluie grâce à la conception en arc de cercle.",
+            "[ROBUSTE] Un toit en polycarbonate résistant aux chocs (PC) avec protection UV sur des pieds métalliques robustes ‒ avec protection des bords en aluminium.",
+            "[FLEXIBLE] Peu importe où vous souhaitez installer votre abri pour robot tondeuse - sur une pelouse, une cour pavée ou une fondation en béton ; il peut être installé sur pratiquement n'importe quelle surface.",
+            "[UNIVERSEL] Grâce à l'entrée pratique et au grand espace au sol, l’abri convient à de nombreuses tondeuses robotisées et stations de charge de plusieurs marques."
+          ]
+        },
+        {
+          "asin": "B0CMZNH51Q",
+          "titre": "SUPEER Garage en Métal pour Robot Tondeuse avec Toit à Pignon | H 62 cm x L 90,5 cm x P 88,8 cm - Abri de Jardin pour Tondeuses à Gazon, Auvent pour Broyeur, Chambre pour Animaux",
+          "marque": "SUPEER",
+          "rang": 9194,
+          "requete": "abri robot tondeuse",
+          "details": [
+            "【Garage métallique pour robot tondeuse】Offrez à votre robot tondeuse un repos bien mérité et maintenez-le bien protégé avec cette cabane pour robot tondeuse. Vous pouvez placer la station de charge dans la niche et la tondeuse robot entrera chaque fois qu'elle aura besoin de se charger.",
+            "Petit abri de rangement : 62 x 90,5 x 88,8 cm pour abri de jardin extérieur, cet abri de jardin est très approprié pour le stockage de certains petits ustensiles de jardin, il peut également servir d'espace pour les animaux de compagnie.",
+            "Conception de la pente du toit : le toit de l'abri de rangement extérieur en métal a un design incliné, qui offre non seulement un espace de stockage supplémentaire, mais empêche également l'oxydation par l'accumulation d'eau de pluie et facilite son nettoyage et son entretien.",
+            "【Facile à installer】Le petit abris de jardin en métal a des étapes de montage détaillées et chaque pièce est clairement marquée avec un numéro, ce qui permet une installation rapide selon les instructions d’installation.",
+            "【Service client amical】Si vous avez des questions sur ce produit avant ou après l'achat, vous pouvez nous contacter à tout moment, notre amical équipe de service client vous répondra dans un délai de 24 heures."
+          ]
+        },
+        {
+          "asin": "B0GSFSLP44",
+          "titre": "CASABEL Abri Robot Tondeuse en Acier Galvanisé, Toit Double Pente | Protection contre les intempéries, Acier galvanisé robuste, Toit double pente, Abri universel, Effet bois, Montage facile",
+          "marque": "CASABEL",
+          "rang": 10393,
+          "requete": "abri robot tondeuse",
+          "details": [
+            "PROTECTION OPTIMALE: Abri en acier galvanisé protégeant robot et station de charge de la pluie et des projections. Limite l’humidité, réduit erreurs de docking et capteurs encrassés.",
+            "DESIGN MODERNE: Finition noir et bois élégante, toit double pente pour une évacuation optimale de l’eau. Esthétique et pratique, l’abri s’intègre naturellement au jardin.",
+            "MATÉRIAUX DURABLES & RÉSISTANTS: Structure solide en acier galvanisé avec toit à drainage intégré pour évacuer l’eau de pluie. Résiste aux intempéries pour une protection durable toute l’année.",
+            "COMPATIBLE AVEC DE NOMBREUX ROBOTS: Dimensions 84×72×45 cm, convient à tous les modèles de robots tondeuses disponible sur le marché.",
+            "INSTALLATION & UTILISATION PRATIQUE: Montage facile en quelques minutes. Accès libre, ne gêne pas le signal et passage de la tondeuse. Système de fixation au sol prévu, sans entretien."
+          ]
+        },
+        {
+          "asin": "B0BGSGGP71",
+          "titre": "Outsunny Garage pour Robot Tondeuse, Tôle Acier, 86 x 100 x 63 cm, Gris | Abri de Jardin pour Tondeuse à Gazon Robot-Tondeuse",
+          "marque": "Outsunny",
+          "rang": 14991,
+          "requete": "garage robot tondeuse",
+          "details": [
+            "DESIGN UNIQUE : garage miniature en forme d'abri de jardin à double pente, idéal pour ajouter une touche d'originalité à votre jardin.",
+            "RÉSISTANT : équipement indispensable pour protéger votre matériel des intempéries et des rayons UV du",
+            "CONCEPTION PARFAITEMENT ADAPTÉE : la grande entrée avec auvent empêche la surchauffe et facilite l'accès des robots.",
+            "ROBUSTE : fabriqués en tôles d'acier avec un cadre robuste en acier galvanisé pour vous garantir une longue durée de vie.",
+            "MONTAGE FACILE, RAPIDE : montage simple et rapide à l'aide du manuel d'assemblage illustré fourni"
+          ]
+        },
+        {
+          "asin": "B00TPOXTJ6",
+          "titre": "Husqvarna Garage Automower pour Aspire R6V, Série 300 & 405X/415X | Garage de protection pour robots Aspire R6V, 305, 310, 315, 405X et 415X",
+          "marque": "Husqvarna",
+          "rang": 15239,
+          "requete": "garage robot tondeuse Husqvarna Automower",
+          "details": [
+            "Toit rabattable : Accès direct au clavier et à l'écran pendant la charge – ajustements rapides sans retirer le garage.",
+            "Gestion des câbles : Ouverture arrière intégrée pour un accès facile aux branchements lors de l'installation et de l'entretien.",
+            "Robuste : Matériaux de haute qualité pour un usage extérieur toute l'année – protection et design élégant préservés.",
+            "Design moderne : Minimaliste, valorise l'aspect du jardin, protège du soleil, de la pluie et de la saleté – prolonge la durée de vie.",
+            "Compatibilité 300/400 : Pour Automower Aspire R6V, 305, 310, 315, 405X et 415X – protection optimale, intégration parfaite à la station de charge."
+          ]
+        },
+        {
+          "asin": "B0FNX4HWWT",
+          "titre": "VOUNOT® Garage de Tondeuse Robot 105x80x46 cm Abri pour Robot avec Pied en Métal Tondeuse Protection Exterieur Contre Pluie UV et Intemperies Toit Rigide pour Jardin Pelouse Gris",
+          "marque": "vounot",
+          "rang": 15347,
+          "requete": "garage robot tondeuse",
+          "details": [
+            "GRAND FORMAT : Avec ses 105x80x46 cm, cet abri pour robot tondeuse offre un espace vraiment spacieux. Il convient à la plupart des robots tondeuses du marché, qui peuvent y entrer et sortir sans effort, tout en restant à l’abri lorsqu’ils ne sont pas utilisés.",
+            "STRUCTURE SOLIDE : Avec son toit en plaque PC rigide avec bords en aluminium, son cadre en PP résistant et ses pieds en métal, cet abri offre une construction stable et durable. Une fois posé, il reste bien en place grâce aux piquets de fixation fournis, plus longs et robustes, qui permettent de l’a",
+            "PROTECTION CONTRE LES INTEMPÉRIES : Pensé pour rester dehors toute la saison, cet abri protège votre robot tondeuse des UV, du soleil, de la pluie, du vent, de la neige et même de la grêle. Son toit arrondi laisse l’eau s’écouler naturellement et évite les stagnations. En réduisant l’exposition dire",
+            "GARAGE ADAPTABLE : Que vous installiez ce garage pour robot tondeuse sur une pelouse, une cour pavée ou une dalle en béton, il s’adapte facilement à votre extérieur. Il se pose simplement sur la surface souhaitée et trouve sa place dans la plupart des jardins et aménagements.",
+            "INSTALLATION RAPIDE : Livré avec tous les éléments nécessaires, ce garage pour robot tondeuse se monte facilement et rapidement, sans outils compliqués. Sa forme arrondie et son style moderne apportent une touche soignée et discrète à l’extérieur, et s’intègrent naturellement dans le jardin."
+          ]
+        },
+        {
+          "asin": "B0CWL27JXP",
+          "titre": "Segway Navimow Garage S, pliable, pas de blocage de signal | protection contre le soleil et la pluie, accessoire pour tondeuse robot NAVIMOW i105E, i108E",
+          "marque": "NAVIMOW",
+          "rang": 20879,
+          "requete": "garage robot tondeuse porte",
+          "details": [
+            "Une maison idéale pour votre robot tondeuse NAVIMOW i.",
+            "Modèles applicables : i105E, i108E",
+            "Match parfait : protection supplémentaire contre le soleil et la pluie",
+            "Compatibilité totale : pas de blocage des signaux ou de connectivité",
+            "Couvercle rabattable : accès pratique au panneau de commande",
+            "Contenu de la livraison : 1 x NAVIMOW Garage S, 1 x clé Allen de 4 mm, 1 x clé Allen de 6 mm, 8 x vis, 4 x boulons, 2 x fixations"
+          ]
+        },
+        {
+          "asin": "B0DTZ46F72",
+          "titre": "KESSER® Toit pour garage de robot-tondeuse - Auvent pour toit de garage pour robot-tondeuse, toit de carport pour robot-tondeuse, abris pour robot-tondeuse de jardin, étanche",
+          "marque": "KESSER",
+          "rang": 21003,
+          "requete": "garage robot tondeuse",
+          "details": [
+            "Protection : le toit en polycarbonate avec protection UV protège de manière fiable votre tondeuse-robot et la station de charge contre la pluie, la grêle et le soleil intense. Cela permet à votre appareil de fonctionner plus longtemps, même dans des conditions météorologiques défavorables.",
+            "Robuste : la combinaison de pieds en métal thermolaqué, d'un support en plastique ABS et de rails stabilisateurs en aluminium assure une construction extrêmement durable et sûre qui peut supporter même de lourdes charges.",
+            "Résistant aux intempéries : les matériaux de haute qualité, résistants à la corrosion et aux UV protègent efficacement votre robot tondeuse du vent, de la pluie et de la neige Idéal pour toutes les saisons et une large gamme de conditions météorologiques.",
+            "Universel : avec des dimensions généreuses de 82 x 103 x 47 cm, le garage offre de la place pour presque tous les robots-tondeuses et stations de recharge courants. Il peut être installé de manière flexible sur les pelouses ou les surfaces solides telles que le plâtre.",
+            "En plus : en plus du garage, vous recevrez un kit de brosses et un gant pour le nettoyage facile de votre robot ainsi que des piquets pour une fixation sécurisée. Instructions de montage détaillées pour faciliter le montage."
+          ]
+        },
+        {
+          "asin": "B08664WFQL",
+          "titre": "KESSER® Toit de Garage | Toiture | Carport | Abri pour Robot à Gazon, Tondeuse Automatique de Jardin | Résistant aux intempéries | Noir",
+          "marque": "KESSER",
+          "rang": 21003,
+          "requete": "garage robot tondeuse",
+          "details": [
+            "𝐏𝐑𝐎𝐓𝐄𝐂𝐓𝐈𝐎𝐍 𝐀𝐒𝐒𝐔𝐑É𝐄 : Avec le carport robuste de KESSER, votre robot tondeuse reste protégé de la pluie et des petites averses de grêle.",
+            "𝐑𝐎𝐁𝐔𝐒𝐓𝐄 : Supports métalliques stables ; toit en polycarbonate (PC) antichoc avec protection UV ; protection des bords en aluminium",
+            "𝐑É𝐒𝐈𝐒𝐓𝐀𝐍𝐓 𝐀𝐔𝐗 𝐈𝐍𝐓𝐄𝐌𝐏É𝐑𝐈𝐄𝐒 : Garage pour tondeuse-robot en matériaux résistants aux intempéries qui assurent la longévité et la qualité de votre appareil",
+            "𝐔𝐍𝐈𝐕𝐄𝐑𝐒𝐄𝐋 : Avec ses dimensions de 102 x 79 x 46 cm, il offre suffisamment de place pour tous les types de robots de tonte et de stations de charge. Cet abri peut être installé sur votre pelouse ou dans une cour pavée par exemple.",
+            "𝐌𝐀𝐓É𝐑𝐈𝐄𝐋 𝐋𝐈𝐕𝐑É : Garage universel (carport), 4 piquets, 1 manuel d'utilisation"
+          ]
+        },
+        {
+          "asin": "B0C538Z8V1",
+          "titre": "Vigevee Abri pour robot tondeuse, 106 x 87 x 50 cm, protection contre la pluie, la grêle et les rayons UV, couleur noir",
+          "marque": "Vigevee",
+          "rang": 24708,
+          "requete": "abri robot tondeuse",
+          "details": [
+            "【Garage pour tondeuse robot】: Dimensions (L x l x H) : 106 cm x 87 cm x 50 cm, Poids : environ 5,6 kg, matériau : polycarbonate (PC) + base en métal",
+            "【Protection puissante】Le toit est résistant aux UV, à la pluie, à l'eau, à la grêle et à d'autres influences environnementales, ce qui permet de protéger efficacement votre tondeuse à gazon de garage.",
+            "【Largement utilisé】 Cet abri pour robot tondeuse vous offre un espace couvert idéal pour votre robot tondeuse. Grâce à son design simple, l'abri s'intègre parfaitement dans votre jardin et est polyvalent.",
+            "Contenu de la livraison : 1 garage pour robot tondeuse, 4 vis de fixation. Utilisez les vis fournies pour fixer votre auvent en toute sécurité pour créer un espace protégé stable et sûr.",
+            "Excellent service : si vous avez des questions ou un mécontentement avec ce produit, n'hésitez pas à nous contacter, nous le résoudrons dès que possible."
+          ]
+        },
+        {
+          "asin": "B0GQ5G1C84",
+          "titre": "Garage XXL pour robot tondeuse | Imperméable | 95 x 75 x 50 cm | Cadre en acier et tissu robuste | Deux ouvertures | Protection sûre contre les intempéries pour votre tondeuse à gazon",
+          "marque": "nobellgo",
+          "rang": 25250,
+          "requete": "garage robot tondeuse porte",
+          "details": [
+            "Protection maximale – Par tous les temps, ce garage pour robot tondeuse XXL (95 x 75 x 50 cm) offre une protection complète fiable pour votre robot à gazon et la station de charge. La construction intelligente à 3 couches assure une stabilité maximale et une résistance aux intempéries : structure st",
+            "Taille XXL – Convient également pour les grands modèles de tondeuses - Avec ses dimensions généreuses de 95 x 75 x 50 cm, ce garage offre beaucoup d'espace – idéal pour : les modèles de tondeuses robots de grande taille - Appareils avec station de charge avec gestion des câbles - Robot haut de gamme",
+            "Maintien sûr et fixation flexible pour une stabilité maximale dans le jardin : fermeture dans la zone inférieure – pour un maintien ferme de la housse, 4 œillets stables – pour une fixation au sol optionnelle – Peut être fixé avec des piquets en cas de besoin (non inclus) afin que le garage reste bi",
+            "Montage facile : prêt à l'emploi - Cadre en aluminium léger mais stable - Montage facile - Facile à enfiler et à fixer avec du - Peut être retiré rapidement si nécessaire - Parfait pour une utilisation durable ou une utilisation saisonnière.",
+            "Vos avantages en un coup d'œil Dimensions XXL : 95 x 75 x 50 cm Structure stable en aluminium Toit renforcé avec plaque en plastique Revêtement en polyester Oxford imperméable Deux ouvertures de passage Fermeture pour un maintien sûr 4 œillets de fixation au sol Idéal pour les grands modèles et stat",
+            "Plus de durée de vie pour votre robot tondeuse : le soleil, la pluie et la saleté peuvent fortement solliciter l'électronique et les pièces en plastique. Avec ce garage XXL pour robot tondeuse, vous prolongez considérablement la durée de vie de votre appareil – tout en assurant une apparence soignée"
+          ]
+        },
+        {
+          "asin": "B0GMMPP15N",
+          "titre": "Devoko Abri de Jardin Métallique 86x77x63 cm, Garage pour Robot Tondeuse, Rangement Extérieur pour Outils de Jardin, Niche pour Animaux, Abri Compact avec Toit Penté, Gris Anthracite",
+          "marque": "Devoko",
+          "rang": 32046,
+          "requete": "abri robot tondeuse",
+          "details": [
+            "【Compact Polyvalent - 3 en 1】 Avec ses dimensions 86x77x63 cm, cet abri métallique offre une solution de rangement idéale pour la plupart des robots tondeuses. Son design astucieux le rend également parfait comme niche discrète pour petits animaux ou comme coffre de protection pour vos accessoires d",
+            "【Structure en Acier Ultra-Stable】 Construit autour d'un cadre en acier galvanisé de première qualité, cet abri garantit une rigidité maximale et une résistance à la déformation. Il reste parfaitement stable sur la pelouse ou tout autre sol, protégeant efficacement son contenu au fil des saisons.",
+            "【Résistance aux Intempéries】 Le toit penté incliné empêche l'accumulation d'eau de pluie, tandis que la structure métallique protège l'électronique sensible de votre robot des UV, de la grêle et de la rouille. Votre tondeuse reste toujours au sec et en sécurité, même par temps extrême.",
+            "【Ventilation & Passage de Câble Intégrés】 Des ouvertures de ventilation soigneusement conçues évitent toute surchauffe en été. La découpe ronde pré-percée à l'arrière permet un passage propre et facile du câble d'alimentation vers la station de charge, sans avoir à laisser l'abri ouvert.",
+            "【Montage Simplifié】 Tous les composants sont clairement numérotés et s'assemblent rapidement grâce à une notice illustrée détaillée. La quincaillerie nécessaire est incluse, rendant l'installation de votre garage pour robot tondeuse simple et rapide."
+          ]
+        },
+        {
+          "asin": "B0GLYSDR9F",
+          "titre": "Outsunny Abri Robot Tondeuse 108 x 86 x 62,5 cm Montage Facile Gris Foncé | Garage pour Robot Tondeuse, Toit Incliné en Acier Galvanisé, pour Tondeuse Robot",
+          "marque": "Outsunny",
+          "rang": 32697,
+          "requete": "abri robot tondeuse",
+          "details": [
+            "PROTECTION TOUTE SAISON : Abri de jardin pour tondeuse à gazon en acier galvanisé protège votre tondeuse robotisée de la pluie, du soleil et de la poussière, assurant la préservation des composants électroniques et de la batterie.",
+            "TOIT INCLINÉ AMÉLIORÉ : Le toit incliné du garage pour robot tondeuse évacue l'eau, prévient la rouille, garde l'intérieur sec et facilite le nettoyage, tandis que les bords assurent une utilisation sécurisée.",
+            "SPACIEUX ET ACCESSIBLE : Grâce à un espace intérieur généreux et une large entrée, ce garage pour robot tondeuse est compatible avec la plupart des tondeuses robotisées et leurs stations de charge, permettant un amarrage automatisé fluide et sans effort.",
+            "CONSTRUCTION ROBUSTE ET ANTIROUILLE : Conçu en acier galvanisé de haute qualité, cet abri de jardin pour tondeuse à gazon solide pour tondeuse garantit une protection permanente contre la corrosion, offrant un refuge fiable pour votre assistant de jardin en toute saison.",
+            "INFORMATIONS DU GARAGE POUR ROBOT TONDEUSE : Dimensions totales : 108l x 86P x 62,5H cm. Dimensions internes : 94l x 72,5P cm. Taille de l'entrée : 84l x 57H cm."
+          ]
+        },
+        {
+          "asin": "B0F1FYNCBL",
+          "titre": "Juskys Garage pour robot de tonte avec bac à plantes, abri en acier galvanisé pour robot de tonte, protection contre le vent et les intempéries, anthracite",
+          "marque": "Juskys",
+          "rang": 37789,
+          "requete": "abri robot tondeuse Worx Landroid",
+          "details": [
+            "✅ Protection optimale: L'abri pour tondeuse robot offre une protection supérieure contre les intempéries, prolongeant la durée de vie de votre mähroboter et assurant une performance constante",
+            "✅ Design robuste: Conçu pour résister aux éléments, cet abri pour rasenmäher garantit que votre robot reste sec et opérationnel, même dans les conditions climatiques les plus difficiles",
+            "✅ Installation facile: Avec notre abri pour rasenroboter, profitez d'une installation rapide et sans tracas, assurant une protection immédiate pour votre précieux équipement de jardinage",
+            "✅ Adaptabilité universelle: Ce garage pour rasenmähroboter convient à toutes les marques, offrant une solution de rangement pratique et élégante pour tous les modèles de robot",
+            "✅ Accessoire indispensable: L'abri pour rasenmäherroboter est un élément clé de votre arsenal de jardinage, offrant une überdachung fiable pour maintenir votre robot en parfait état"
+          ]
+        },
+        {
+          "asin": "B0GLZFP719",
+          "titre": "Sillar Garage pour Robot de Tonte avec bac à Plantes- Garage en métal résistant aux intempéries, Protection Contre Le Vent et Les UV, abri Jardin pour Tondeuse à Gazon, Anthracite, 70×60×42,2cm",
+          "marque": "Sillar",
+          "rang": 39303,
+          "requete": "abri robot tondeuse",
+          "details": [
+            "PROTECTION EFFICACE POUR VOTRE ROBOT DE TONTE – Le garage Sillar protège votre robot de tonte contre les intempéries, incluant la pluie, le vent et les rayons UV. Fabriqué en acier galvanisé et avec une finition en peinture poudre, il assure une protection durable et une résistance à la corrosion.",
+            "TOIT FONCTIONNEL EN BAC À PLANTES – Le toit de la garage offre un espace idéal pour planter des fleurs ou des herbes, ajoutant une touche décorative tout en offrant une protection pratique pour votre robot de tonte.",
+            "MATERIAUX ROBUSTES POUR UNE LONGÉVITÉ ACCRUE – Construit en acier galvanisé, le garage est conçu pour résister aux conditions climatiques difficiles. La peinture poudre protège contre les rayures et l'altération de la couleur, garantissant une longue durée de vie.",
+            "INSTALLATION SIMPLE ET RAPIDE – Le montage du garage est facile. Il suffit de le placer sur une surface stable et de le fixer si nécessaire pour plus de sécurité. Parfait pour le jardin ou la terrasse.",
+            "ADAPTÉ AUX ROBOTS TONDEUSES DE TAILLE STANDARD – Avec des dimensions de 70×60×42,2 cm, le garage offre suffisamment d'espace pour accueillir la plupart des robots tondeuses. Sa couleur discrète se fond parfaitement dans le paysage de votre jardin."
+          ]
+        },
+        {
+          "asin": "B0D6YQWWLY",
+          "titre": "Husqvarna Garage Robot Tondeuse pour Aspire R4 | Protection idéale contre le soleil et la pluie, toiture",
+          "marque": "Husqvarna",
+          "rang": 39974,
+          "requete": "garage robot tondeuse Husqvarna Automower",
+          "details": [
+            "Protection pour votre robot tondeuse - Protège contre la grêle, la pluie et le soleil, prolongeant la durée de vie de votre robot Husqvarna et de sa station de charge.",
+            "Montage facile - Installation rapide et simple, offrant une protection et un confort immédiats pour votre fidèle assistant de jardin.",
+            "Accès complet aux câbles - Toit rabattable pour un accès total au panneau de commande et à tous les câbles et connexions, facilitant l'entretien et l'utilisation.",
+            "Design moderne - Un design intemporel qui s'intègre harmonieusement à tout aménagement de jardin.",
+            "Contenu de la livraison : 1x garage robot tondeuse Husqvarna pour Husqvarna Aspire R4"
+          ]
+        },
+        {
+          "asin": "B0847KQRL7",
+          "titre": "Juskys Garage en métal pour Tondeuse Robot, avec Toit à Deux pentes - 86 × 98 × 63 cm - Protection Contre Le Soleil et la Pluie pour tondeuses à Gazon - Anthracite - carport pour Tondeuse Robot",
+          "marque": "Juskys",
+          "rang": 41641,
+          "requete": "garage robot tondeuse métal",
+          "details": [
+            "✔ Protection contre les intempéries : ce garage ultra-pratique pour tondeuse robot offre une protection fiable contre la pluie, la grêle et le soleil intense. De quoi prolonger efficacement la durée de vie de votre appareil.",
+            "✔ Spacieux : avec une surface au sol de 75 × 85 cm, l'abri peut accueillir presque tous les modèles de tondeuses robots et son entrée bien large permet en outre de les ranger très facilement",
+            "✔ Toit à double pente : les deux pans inclinés du toit permettent à l'eau de pluie et à la neige de s'écouler facilement de chaque côté.",
+            "✔ Construction durable en métal : les parois et le toit sont fabriqués en acier galvanisé - les lattes du plancher, les renforts des parois ainsi que les équerres métalliques apportent une stabilité supplémentaire",
+            "✔ Installation flexible : pelouse, surface pavée ou bien fondation en béton, vous pouvez installer votre abri sur n'importe quelle surface plane"
+          ]
+        },
+        {
+          "asin": "B07JXYCLGV",
+          "titre": "Wiltec Garage de Robot Tondeuse – 800 x 700 x 380 mm – Couleur Grise – en Bois Massif et avec Toit Plat – Abri Carport de Jardinage Tonte de Gazon",
+          "marque": "WilTec",
+          "rang": 43215,
+          "requete": "abri robot tondeuse bois",
+          "details": [
+            "[Garage robot tondeuse] – Protège efficacement votre tondeuse gazon robot des intempéries comme la pluie, la neige ou la grêle grâce à son toit robuste et son bois de sapin massif offrant une durabilité supérieure et une résistance aux conditions climatiques extrêmes",
+            "[Dimensions universelles] – Ses dimensions de 80 x 70 x 38 cm permettent d’accueillir la majorité des robots tondeuses, y compris leur station de chargement, garantissant un espace sécurisé et pratique pour préserver votre équipement",
+            "[Résistant et intégratif] – Conçu en bois de sapin massif avec une épaisseur de 2 cm, il offre un design élégant et une structure résistante. Sa couleur grise s’intègre harmonieusement dans les jardins modernes ou naturels",
+            "[Touche personnalisée] – Le toit plat fixe assure une protection optimale et peut être utilisé pour des décorations ou des plantes, ajoutant une touche personnalisée tout en offrant un espace de protection fiable",
+            "[Montage simple] – Montage rapide sans outils ni fixation complexe. Facile à déplacer ou repositionner selon vos besoins, cet abri pratique assure une flexibilité totale tout en garantissant la sécurité de votre tondeuse jardin robot"
+          ]
+        },
+        {
+          "asin": "B086Q989F2",
+          "titre": "dobar® Garage pour Robot Tondeuse en Bois avec Toit Amovible, abri pour Robot à Gazon, avec Panneau Personnalisable, 78,5 x 74 x 52,5 cm, Marron/Noir",
+          "marque": "dobar",
+          "rang": 43916,
+          "requete": "abri robot tondeuse bois",
+          "details": [
+            "Dimensions extérieures : environ 78,5 x 74 x 52,5 cm (L x l x H) - Dimensions intérieures : environ 71 x 66 x 35 cm (l x p x h)",
+            "💚 Le garage pour robot tondeuse offre une protection fiable contre le vent et les intempéries",
+            "💚 Le toit amovible permet un bon accès à la tondeuse automatique dans le garage",
+            "Le design accrocheur noir et marron fait de ce garage pour robot tondeuse un accroche-regard dans le jardin",
+            "💚 L'abri est en bois d'épicéa lasuré résistant aux intempéries (Picea abies, bois principal) de l'UE"
+          ]
+        },
+        {
+          "asin": "B086Q5XGH7",
+          "titre": "dobar® Garage pour Robot Tondeuse en Bois avec Toit Amovible - Abri pour Robot Tondeuse à Gazon avec Panneau Personnalisable - 78,5 x 74 x 52,5 cm - Naturel",
+          "marque": "dobar",
+          "rang": 43929,
+          "requete": "abri robot tondeuse bois",
+          "details": [
+            "Dimensions extérieures : environ 78,5 x 74 x 52,5 cm (L x l x H) - Dimensions intérieures : environ 71 x 66 x 35 cm (l x p x h)",
+            "💚 Le garage pour robot tondeuse offre une protection fiable contre le vent et les intempéries",
+            "💚 Le toit amovible permet un bon accès à la tondeuse automatique dans le garage",
+            "💚 Le bois naturel vous offre la possibilité de personnaliser la couleur du garage",
+            "💚 L'abri est en bois d'épicéa naturel (Picea abies, bois principal) de l'UE"
+          ]
+        },
+        {
+          "asin": "B0GNB71V8M",
+          "titre": "Husqvarna Garage Automower® S | Protection contre pluie et soleil, toit réglable, 87 x 71 x 43 cm",
+          "marque": "Husqvarna",
+          "rang": 48023,
+          "requete": "garage robot tondeuse Husqvarna Automower",
+          "details": [
+            "Protection Optimale – Protège efficacement votre Automower de la pluie et de l’exposition au soleil, pour une durée de vie prolongée.",
+            "Toit Réglable – Permet un accès rapide et facile au robot et à la station de charge ; peut être retiré et rangé hors saison.",
+            "Installation Facile – Construction robuste et simple à monter, prête à l’emploi en quelques minutes.",
+            "Ajustement Parfait – S’intègre harmonieusement au design de votre Automower, s’aligne parfaitement avec la station de charge et empêche la pousse d’herbe en dessous.",
+            "Entretien Minimal – La construction ajustée réduit nettement les travaux d’entretien autour de la station de charge."
+          ]
+        },
+        {
+          "asin": "B0F53326NK",
+          "titre": "IDMarket - Garage pour robot tondeuse toit à 2 pentes | En métal gris anthracite, 86 x 98 x 62 cm",
+          "marque": "IDMarket",
+          "rang": 49996,
+          "requete": "garage robot tondeuse métal",
+          "details": [
+            "Ce garage ultra pratique pour robot tondeuse offre une protection fiable contre les intempéries !",
+            "Spacieux, avec une surface au sol de L. 82 x l. 70 cm, l'abri peut accueillir presque tous les modèles standards avec sa grande entrée",
+            "Son toit à double pente permet à l'eau de pluie et à la neige de s'écouler facilement de chaque côté",
+            "Conçu en acier galvanisé avec son cadre laqué, il est résistant aux UV, au froid et à la corrosion",
+            "Dimensions globales : L. 82 x l. 98 x H. 62 cm - Gris anthracite"
+          ]
+        },
+        {
+          "asin": "B0DZ2B6MJ3",
+          "titre": "Gimisgu Garage pour robot tondeuse galvanisé avec auvent de protection pour robot tondeuse - Auvent pour carport - Protection contre la pluie et la grêle avec gants et protection UV Idéal pour les",
+          "marque": "Gimisgu",
+          "rang": 50209,
+          "requete": "abri robot tondeuse",
+          "details": [
+            "Matériaux de qualité supérieure : fabriqué en tôle d'acier galvanisé robuste de 1,5 mm, le garage pour robot tondeuse impressionne par son design minimaliste et offre une excellente protection contre la rouille et la corrosion, pour une utilisation durable et fiable.",
+            "Construction stable : malgré le matériau léger, la construction optimisée avec précision assure une stabilité maximale dans l'utilisation quotidienne Six ancrages au sol et deux tiges de support en forme de X garantissent une fixation sûre et empêchent la déformation.",
+            "Facile à installer : grâce à la construction sophistiquée et aux accessoires de montage inclus ainsi qu'aux instructions détaillées (langue anglaise non garantie), le montage est rapide et facile - gagnez du temps et des efforts.",
+            "Protection complète : la conception innovante d'abri ouvert offre à votre tondeuse robot une protection optimale contre la pluie, les rayons UV, le soleil et le vent, ce qui prolonge durablement la durée de vie de votre appareil.",
+            "Large compatibilité : grâce aux dimensions précises et à la conception d'ouverture réfléchie, l'abri pour tondeuse à gazon robotisée s'adapte parfaitement à une variété de tondeuses à gazon intelligentes leaders du marché - assurant qu'il s'harmonise parfaitement avec des appareils de différentes ma"
+          ]
+        },
+        {
+          "asin": "B0H2L7PZ4G",
+          "titre": "VOUNOT® Garage de Tondeuse Robot 105x80x46 cm Abri pour Robot avec Pied en Métal Tondeuse Protection Exterieur Contre Pluie UV et Intemperies Toit Rigide pour Jardin Pelouse Gris Foncé",
+          "marque": "vounot",
+          "rang": 53977,
+          "requete": "garage robot tondeuse",
+          "details": [
+            "GRAND FORMAT : Avec ses 105x80x46 cm, cet abri pour robot tondeuse offre un espace vraiment spacieux. Il convient à la plupart des robots tondeuses du marché, qui peuvent y entrer et sortir sans effort, tout en restant à l’abri lorsqu’ils ne sont pas utilisés.",
+            "STRUCTURE SOLIDE : Avec son toit en plaque PC rigide avec bords en aluminium, son cadre en PP résistant et ses pieds en métal, cet abri offre une construction stable et durable. Une fois posé, il reste bien en place grâce aux piquets de fixation fournis, plus longs et robustes, qui permettent de l’a",
+            "PROTECTION CONTRE LES INTEMPÉRIES : Pensé pour rester dehors toute la saison, cet abri protège votre robot tondeuse des UV, du soleil, de la pluie, du vent, de la neige et même de la grêle. Son toit arrondi laisse l’eau s’écouler naturellement et évite les stagnations. En réduisant l’exposition dire",
+            "GARAGE ADAPTABLE : Que vous installiez ce garage pour robot tondeuse sur une pelouse, une cour pavée ou une dalle en béton, il s’adapte facilement à votre extérieur. Il se pose simplement sur la surface souhaitée et trouve sa place dans la plupart des jardins et aménagements.",
+            "INSTALLATION RAPIDE : Livré avec tous les éléments nécessaires, ce garage pour robot tondeuse se monte facilement et rapidement, sans outils compliqués. Sa forme arrondie et son style moderne apportent une touche soignée et discrète à l’extérieur, et s’intègrent naturellement dans le jardin."
+          ]
+        },
+        {
+          "asin": "B0F5BXHT6C",
+          "titre": "WONDERMAKE® Grande garage pour robot tondeuse design XXL universel avec écoulement d'eau, maison en bois bac de plantation, abri pour robot tondeuse carport garage pour robot de tonte, gris blanc",
+          "marque": "WONDERMAKE",
+          "rang": 59523,
+          "requete": "abri robot tondeuse bois",
+          "details": [
+            "Bonjour, je suis \"cubilio1\" de la famille \"WONDERMAKE\", votre nouveau grand garage universel XXL pour robot tondeuse avec plantation en bois d'épicéa stable avec feutre et fond PP. Je mesure 78,5 cm de large, 96 cm de profond, 57 cm de haut, plus de 15 kg lourd (DIMENSIONS INTÉRIEURES ROBOT TONDEUSE",
+            "PRATIQUE : Bac de plantation avec tuyau d'écoulement d'eau protecteur vers l'extérieur, incl. feutre, protection complète par 3 murs extérieurs, robot tondeuse à gazon facile à garer car plaçable directement sans fond sur la pelouse, dimensions intérieures du bac de plantation : 93,5 x 76,5 x 10 cm ",
+            "QUALITÉ : Construction extra massive (épaisseur de bois 10mm/15mm) en bois d'épicéa (Picea asperata) avec lasure blanc-gris, + fond supplémentaire en polypropylène (PP) étanche à l'eau, + feutre noir 80 g/m² (perméable à l'eau), vis galvanisées (protection contre la rouille)",
+            "DESIGN : Coloration attractive du bois avec des contrastes blanc gris anthracite dans un look scandinave moderne, comme couverture pour robot tondeuse construction particulièrement stable pour votre jardin, en raison de la taille XL adaptée à de très nombreux modèles, par exemple Gardena, WORX, Husq",
+            "ENGAGEMENT SOCIAL – ¥€$4.WORLD : Chez YES4.WORLD GmbH, nous faisons chaque année don d’une partie de nos recettes à des organisations à but non lucratif sélectionnées. Merci beaucoup !❤️"
+          ]
+        },
+        {
+          "asin": "B07B1254B1",
+          "titre": "Wiltec Garage de Robot Tondeuse – 870 x 800 x 700 mm – Couleur Orange Noir – en Bois et avec Toit incliné – Abri Carport de Jardinage Tonte de Gazon",
+          "marque": "WilTec",
+          "rang": 63873,
+          "requete": "abri robot tondeuse bois",
+          "details": [
+            "[Garage robot tondeuse] – Offrant une protection complète contre la pluie, le vent, la grêle et les rayons UV, ce garage de Wiltec préserve la durabilité de votre tondeuse à gazon robot et de sa station de charge, empêchant la décoloration des plastiques et prolongeant leur durée de vie dans des con",
+            "[Design naturel] – Conçu en bois de pin et d’épicéa, cet abri pour robot tondeuse s’intègre parfaitement dans l’environnement naturel de votre jardin. Son esthétique discrète et élégante rehausse l’apparence extérieure tout en assurant une protection efficace contre les intempéries et les éléments n",
+            "[Dimensions pratiques] – Mesurant 87 x 80 x 70 cm à l’extérieur et doté d’une entrée de 67 x 51 cm, ce garage est idéal pour une large gamme de robots tondeuses et de stations de charge. Ses dimensions généreuses garantissent un abri spacieux, tout en restant compact pour s’intégrer dans divers espa",
+            "[Toit résistant] – Équipé d’une membrane bitumeuse robuste, le toit protège efficacement votre tondeuse gazon robot des intempéries telles que les pluies abondantes, les vents forts et les rayons UV intenses, tout en assurant une protection durable contre les dégradations liées aux éléments extérieu",
+            "[Installation flexible] – Grâce à sa conception sans sol et sa légèreté, cet abri peut être installé facilement dans n’importe quel coin de votre jardin. Déplacez-le et adaptez son emplacement selon vos besoins. La ventilation naturelle préserve la fonctionnalité de votre robot tout en offrant une a"
+          ]
+        },
+        {
+          "asin": "B0F7S1K9ZG",
+          "titre": "Relaxdays Garage pour Robot Tondeuse, en Bois de Sapin, H x L x P : env. 52,5 x 79 x 74 cm, Nature et Noir",
+          "marque": "Relaxdays",
+          "rang": 69163,
+          "requete": "abri robot tondeuse bois",
+          "details": [
+            "Détails : garage pour votre robot tondeuse - Dimensions H x L x P : env. 52,5 x 79 x 74 cm",
+            "Élégant : garage - Nature et noir - Toit qui permet un écoulement optimal de l'eau de pluie",
+            "Utile : garage protégeant le robot tondeuse de la pluie, du vent, des rayons UV ou de la poussière",
+            "Polyvalent : abri pratique pour un robot tondeuse standard - Dimensions entrée HxL : env. 34 x 71 cm",
+            "Robuste : garage pratique en bois de sapin - Ajoutez une touche de rusticité à votre jardin"
+          ]
+        },
+        {
+          "asin": "B07MCL5LYM",
+          "titre": "WORX Garage Rigide WA0194 pour Robots tondeuses Landroid | Protège le robot et la station de charge contre la pluie, le soleil et les intempéries, installation rapide",
+          "marque": "WORX",
+          "rang": 74256,
+          "requete": "abri robot tondeuse Worx Landroid",
+          "details": [
+            "Protège efficacement votre robot tondeuse worx landroid et sa station de charge",
+            "Augmente la durée de vie du robot en le protégeant de la pluie, du soleil et des intempéries",
+            "Toit conçu pour résister aux vents forts et éviter la surchauffe par exposition directe",
+            "Accès facile aux commandes même lorsque le robot est à l’abri sous son garage",
+            "Design moderne et ergonomique s’intègre naturellement dans tout type de jardin",
+            "Abri discret et esthétique pour une protection sans compromis sur l’apparence"
+          ]
+        },
+        {
+          "asin": "B0GN8JKYXP",
+          "titre": "Jaxguom Garage pour robot tondeuse - En panneau composite d'aluminium - Protection contre le vent et les intempéries - Protège le robot tondeuse des rayons UV - 80 x 56 x 43 cm - Installation facile",
+          "marque": "Jaxguom",
+          "rang": 77904,
+          "requete": "garage robot tondeuse porte",
+          "details": [
+            "Panneau composite en aluminium résistant aux intempéries – Durable et robuste : fabriqué en panneau composite d'aluminium de haute qualité : résistant à la corrosion, imperméable et indéformable à la chaleur et au froid – Idéal pour une utilisation durable en extérieur comme garage de robot tondeuse",
+            "Léger et stable – Comprend un ancrage au sol pour un maintien sûr : garage pour robot tondeuse - Construction légère mais stable avec ancrages au sol inclus - assure un maintien ferme sur la pelouse ou la terre et augmente considérablement la stabilité du vent du garage.",
+            "Dimensions fixes 82 x 56 x 43 cm - Espace de protection clairement défini : avec ses dimensions 82 x 56 x 43 cm, le garage offre un espace de protection clairement défini pour le robot tondeuse et protège de manière fiable contre la pluie et les rayons directs du soleil.",
+            "Toit pouvant supporter jusqu'à 6 kg - Espace de rangement pratique : le toit robuste peut supporter jusqu'à 6 kg et est idéal pour ranger à court terme des outils ou des accessoires lors du jardinage.",
+            "Conçu pour les conditions extérieures difficiles - Facile d'entretien et sûr : spécialement conçu pour les conditions météorologiques extrêmes : protège la tondeuse robot de la pluie, du soleil et de l'usure. Surface lisse pour un nettoyage facile, matériaux non toxiques pour une utilisation sûre."
+          ]
+        },
+        {
+          "asin": "B0GVTLF125",
+          "titre": "WONDERMAKE® Grand garage robot tondeuse XXL en bois avec jardinière et évacuation d’eau, 78,5x96x57 cm",
+          "marque": "WONDERMAKE",
+          "rang": 92386,
+          "requete": "abri robot tondeuse bois",
+          "details": [
+            "Bonjour, je suis \"cubilio2\" de la famille \"WONDERMAKE\", votre grand garage universel XXL pour robot tondeuse, avec jardinière, en bois de sapin robuste, toile non tissée et fond PP. Mes dimensions : 78,5 x 96 x 57 cm, plus de 13 kg (DIMENSIONS INTÉRIEURES MAX. env. 70x93x43,5 cm, voir photo).",
+            "PRATIQUE : jardinière avec tuyau d’évacuation d’eau vers l’extérieur et toile non tissée ; protection sur 3 côtés. Le robot tondeuse se gare facilement car l’abri peut être posé directement sur la pelouse sans plancher. Intérieur de la jardinière : 93,5 x 76,5 x 10 cm = plus de 70 litres de volume p",
+            "QUALITÉ : construction extra robuste en bois de sapin stable (Cunninghamia lanceolata), épaisseur 10/15 mm, lasure marron-noir, fond supplémentaire étanche en polypropylène (PP), toile noire non tissée 80 g/m² perméable à l’eau, vis galvanisées contre la rouille.",
+            "DESIGN : finition bois moderne aux contrastes noir-marron, construction particulièrement stable comme abri de robot tondeuse pour le jardin. Grâce à son format XL, il convient à de nombreux modèles, par ex. Gardena, WORX, Husqvarna, Einhell, Landxcape, Juka, …",
+            "ENGAGEMENT SOCIAL – ¥€$4.WORLD : Chez YES4.WORLD GmbH, nous faisons chaque année don d’une partie de nos recettes à des organisations à but non lucratif sélectionnées. Merci beaucoup !❤️"
+          ]
+        },
+        {
+          "asin": "B08KH9SMMH",
+          "titre": "Melko Abri de garage pour robot tondeuse - En bois - 85 x 85 x 82,5 cm - Protection contre la chaleur, les rayons UV et la pluie - Gris",
+          "marque": "Melko",
+          "rang": 133288,
+          "requete": "abri robot tondeuse bois",
+          "details": [
+            "Garage robuste pour robot tondeuse en bois – Le garage pour robot tondeuse Melko (85 x 85 x 82,5 cm) protège votre robot tondeuse de manière fiable contre la pluie, le soleil et les rayons UV. Le toit parfait pour une plus longue durée de vie et des performances optimales de votre robot tondeuse",
+            "Protection par tous les temps : que ce soit un soleil fort, une pluie forte ou une grêle, cet abri pour robot tondeuse protège votre appareil contre les dommages causés par les intempéries. Réduit la surchauffe pendant les journées chaudes et prolonge la durée de vie de l'électronique et de la batte",
+            "Compatible avec de nombreux robots tondeuses - Grâce à ses dimensions généreuses, le garage est compatible avec de nombreux modèles courants. L'accès facile permet une entrée et une sortie sans problème du robot tondeuse pour un fonctionnement de tonte fluide.",
+            "Design élégant en gris - L'aspect bois moderne en gris s'intègre harmonieusement dans n'importe quel jardin. Un complément décoratif et fonctionnel qui offre non seulement une protection, mais convainc également visuellement.",
+            "Montage facile et construction robuste : le bois de qualité supérieure assure une construction durable et résistante aux intempéries. Le garage se monte rapidement et facilement - Idéal pour les bricoleurs et les amateurs de jardin"
+          ]
+        },
+        {
+          "asin": "B0C6B3H4BW",
+          "titre": "Idea Mower Garage Robot Tondeuse - Compatible Worx Landroid Vision - Abri Robot Tondeuse - Toit Composite Aluminium 74x58x38 cm - Protection UV et Intempéries - Abri Tondeuse Robot - Professionnel",
+          "marque": "Idea Mower",
+          "rang": 133350,
+          "requete": "abri robot tondeuse Worx Landroid",
+          "details": [
+            "PROTECTION SUPRÊME CONTRE LES INTEMPÉRIES: Offrez à votre robot tondeuse une maison robuste avec notre abri robot tondeuse. Conçu en composite aluminium de première qualité, ce garage résiste efficacement aux caprices du temps, garantissant une longue durée de vie pour votre équipement précieux.",
+            "GARANTIE DE CONSERVATION IMPECCABLE: Avec un toit de garage de 74x58x38 cm, optimise l'espace de votre jardin tout en assurant une protection complète à votre robot tondeuse. Le design astucieux prévient les dégradations dues à une exposition prolongée au soleil et aux pluies torrentielles, conserva",
+            "PROTECTION UV AVANCÉE: La couverture comprend une protection UV intégrée, essentielle pour protéger votre robot des rayons nocifs. Ce garage robot tondeuse est l'assurance que votre équipement reste performant et esthétiquement plaisant, même après plusieurs étés exposés au soleil.",
+            "SOLUTION COMPLÈTE ET FIABLE: Notre abri tondeuse robot offre non seulement sécurité et protection, mais aussi une élégance discrète qui complète l'aménagement de votre jardin. Laisser votre robot tondeuse sans protection n'est plus une option — choisissez la solution optimale pour maintenir son effi",
+            "COMPATIBILITÉ ET INSTALLATION AISÉE: Conçu spécifiquement pour le robot tondeuse worx landroid, cet abri est incroyablement facile à installer. Adieu les tracas d'installation ! Obtenez la tranquillité d'esprit et la satisfaction de savoir que votre robot est en sécurité et prêt à l'emploi à chaque "
+          ]
+        },
+        {
+          "asin": "B0FB93ZRQM",
+          "titre": "Garage de Tondeuse Robotique 70x80x38 cm Bois de Pin Imprégné",
+          "marque": "vidaXL",
+          "rang": 139407,
+          "requete": "abri robot tondeuse bois",
+          "details": [
+            "Faites en bois d'acacia massif, cette table basse est parfaite entre solidité et style minimaliste. C’est un excellent ajout à n'importe quel salon ou espace extérieur. Avec sa surface lisse et ses tons naturels, elle apporte une touche chaleureuse chez vous et s'adapte à différents décors, modernes",
+            "【La table est en bois d'acacia massif, offrant une structure robuste pour une utilisation quotidienne. Chaque pièce a un grain unique, ce qui ajoute du caractère à votre maison.",
+            "【Son design minimaliste garde les choses simples tout en restant fonctionnel, ce qui lui permet de s'adapter à tous les environnements.",
+            "Utilisable pour beaucoup d'activités; elle est parfaite pour des cafés conviviaux ou des repas décontractés, une option géniale pour recevoir.",
+            "La finition vernie protège le bois et met en avant sa beauté, lui assurant un look stylé tout en le préservant de l'usure."
+          ]
+        },
+        {
+          "asin": "B097BY5ZJ2",
+          "titre": "Idea Mower Garage Tondeuse Robot Shell 2 Compatible avec Husqvarna Automower",
+          "marque": "Idea Mower",
+          "rang": 141199,
+          "requete": "garage robot tondeuse Husqvarna Automower",
+          "details": [
+            "✔️ Design : Shell abri pour votre tondeuse robot Automower Husqvarna et sa station de chargement, design moderne et attrayant décorera avec style votre jardin",
+            "✔️ QUALITÉ : entièrement construit en aluminium composite, Shell offre une protection contre les intempéries et les chocs accidentels, assurant une longue durée dans le temps du tondeuse robot",
+            "✔️ Compatibilité : Abri Shell est compatible avec Automower Husqvarna série 105 – 305 – 310 – 315"
+          ]
+        },
+        {
+          "asin": "B097BY62WN",
+          "titre": "Idea Mower Abri pour Tondeuse Robot Shell, Garage Compatible Automower Husqvarna, Carport Station de Chargement, Protection en Aluminium Composite",
+          "marque": "Idea Mower",
+          "rang": 141199,
+          "requete": "garage robot tondeuse Husqvarna Automower",
+          "details": [
+            "✔️ Design : Shell n'est pas seulement la housse pour votre robot tondeuse Husquarna Autower et sa station de charge, son design moderne et attrayant décorera avec style votre jardin tout en garantissant une protection totale",
+            "✔️ Qualité : entièrement construit en aluminium composite, offre une protection maximale contre les intempéries et les coups accidentels, assurant une longue durée dans le temps",
+            "✔️ Pratique : permet un accès rapide au panneau de commande du robot tondeuse et à l'installation de la station de charge compatible, dimensions 74 x 55 x 35 cm",
+            "✔️ Protection totale : la couverture protège votre robot et votre station de charge de la pluie battante, de la grêle, du vent, des événements accidentels qui pourraient survenir dans le jardin et surtout des rayons du soleil, qui en surchauffent la surface extérieure permettant une longue durée de ",
+            "✔️ COMPATIBILITÉ : Shell 2 est compatible avec les tondeuses automower Husqvarna 105, 305, 310, 315, 315X et les boîtes de recharge correspondantes!"
+          ]
+        },
+        {
+          "asin": "B0HJ4FDFJP",
+          "titre": "ZHSDMB Abri Robot Tondeuse pour WORX Landroid Vision Cloud PowerShare WR341E, Tissu en Toile d'Oxford Résistant Aux UV Au Vent Et à l'eau avec Cordon De Serrage,Black",
+          "marque": "ZHSDMB",
+          "rang": 152131,
+          "requete": "abri robot tondeuse Worx Landroid",
+          "details": [
+            "🍀【Modèles De Tondeuses Compatibles】 : Abris robot tondeuse pour Worx Landroid Vision Cloud PowerShare WR341E. Cette housse convient à la plupart des tondeuses robotisées et est pratique pour le stationnement en extérieur ou le rangement en intérieur.",
+            "🍀【Matériaux De Haute Qualité】 : Le tissu Oxford 420D présente une surface lisse qui le rend imperméable et résistant aux UV, tandis que son tissage épais lui confère une grande durabilité.",
+            "🍀【Ajustement Résistant Au Vent】 : La bordure élastique au bas, dotée d’un cordon de serrage, permet à la housse de protection de la tondeuse robotisée d’envelopper étroitement la machine, la gardant propre sur la terrasse ou la pelouse, même par temps venteux et imprévisible.",
+            "🍀【Entretien Facile】 : La surface lisse permet d’essuyer facilement la poussière, les feuilles, la boue séchée ou les fientes d’oiseaux à l’aide d’un chiffon humide. Cela permet de garder la tondeuse robotisée propre entre deux utilisations et réduit le temps de nettoyage.",
+            "🍀【Rangement Simple】 : Suffisamment légère pour une manipulation quotidienne, la housse pour tondeuse robotisée s’installe ou s’enlève en quelques secondes et se plie de manière compacte lorsqu’elle n’est pas utilisée."
+          ]
+        },
+        {
+          "asin": "B0D3Y7GJ58",
+          "titre": "Idea Mower Mobius Garage Robot Tondeuse - Compatible Worx Landroid Vision - Abri Robot Tondeuse Polycarbonate UV - Acier Inoxydable Aluminium - Garage Tondeuse Robot Protection Intempéries",
+          "marque": "Idea Mower",
+          "rang": 152453,
+          "requete": "abri robot tondeuse Worx Landroid",
+          "details": [
+            "PROTECTION UV INÉGALÉE: Grâce à son polycarbonate renforcé, notre garage robot tondeuse offre une protection optimale contre les rayons UV; cela prolonge la durée de vie de votre robot tondeuse, lui permettant de fonctionner efficacement tout en protégeant sa couleur et sa structure contre les effet",
+            "DESIGN ROBUSTE ET DURABLE: Construit en acier inoxydable et plaques composites en aluminium, ce garage robot assure une solidité infaillible; sa robustesse protège votre robot tondeuse des intempéries, des débris et des chocs accidentels. Offrez à votre équipement un abri robot tondeuse fiable qui r",
+            "COMPATIBILITÉ PARFAITE: Ce garage robot tondeuse est spécialement conçu pour s'adapter au robot tondeuse; il s'intègre harmonieusement dans votre jardin tout en offrant une protection maximale. Profitez de la tranquillité d'esprit en sachant que votre robot est en sécurité dans un abri sur-mesure, é",
+            "INSTALLATION FACILE ET RAPIDE: Simplifiez votre vie avec notre garage tondeuse robot qui s'assemble en un rien de temps; même les moins bricoleurs apprécieront la facilité d'installation. Grâce à des instructions claires et des composants légers, vous gagnerez un temps précieux et réduirez le stress",
+            "ESTHÉTIQUE ET DISCRÉTION ASSURÉES: Offrez à votre jardin un abri tondeuse robot à l'allure élégante et subtile; ce design moderne et discret se fond harmonieusement dans n'importe quel environnement paysager. Non seulement il protège votre robot tondeuse, mais il ajoute également une touche de sophi"
+          ]
+        },
+        {
+          "asin": "B09M71FR91",
+          "titre": "vidaXL Garage de Tondeuse à Gazon 72x87x50 cm Bois de Sapin Solide",
+          "marque": "vidaXL",
+          "rang": 170768,
+          "requete": "abri robot tondeuse bois",
+          "details": [
+            "Avec ce garage de tondeuse à gazon en bois, vous pouvez protéger votre aide travailleur dans le jardin",
+            "Cette maison de tondeuse à gazon robotique, en bois de sapin massif, est durable et convient à une utilisation en plein air",
+            "Elle protège efficacement votre tondeuse à gazon et sa station de charge de la pluie, de la neige et des rayons UV nocifs",
+            "Ainsi, le garage prolonge la durée de vie de la tondeuse à gazon et de ses accessoires",
+            "Le design rustique et simple s'intègre visuellement dans la plupart des jardins"
+          ]
+        },
+        {
+          "asin": "B0FPC1Y3X9",
+          "titre": "Garage pour robot tondeuse Marron 70 x 80 x 38 cm Pin imprégné , Maison & jardin , Pelouses & jardins , Vie en extérieur , Structures extérieures , Cabanes & abris de jardin, Marron, (Poids 15.5KG)",
+          "marque": "Générique",
+          "rang": 184675,
+          "requete": "abri robot tondeuse bois",
+          "details": [
+            "Couleur: Marron",
+            "Matériau: Pin imprégné",
+            "Dimensions globales: 70 x 80 x 38 cm (L x l x H)",
+            "Durable",
+            "【SATISFACTION GARANTIE】Pour toute question après la livraison, n'hésitez pas à nous contacter à tout moment. Notre service après-vente répondra à votre demande dans les 24 heures. En cas de problème avec votre commande, n'hésitez pas à nous contacter par e-mail."
+          ]
+        },
+        {
+          "asin": "B0BZW9D2CN",
+          "titre": "Garage pour robot tondeuse ECO compatible avec HUSQVARNA",
+          "marque": "Ratioparts",
+          "rang": 193863,
+          "requete": "garage robot tondeuse Husqvarna Automower",
+          "details": [
+            "Largeur en mm",
+            "Hauteur en mm",
+            "Longueur :",
+            "Avec toit transparent fixe avec protection UV.",
+            "Dimensions assemblées : longueur : 100 cm - largeur : 73 cm - hauteur : 43 cm",
+            "Convient pour tondeuse robot HUSQVARNA : Automower 420, 4209, 435X AWD, 440, 450, 520, 535 AWD, 550 - STIHL : iMOW RMI632, RMI632C. RMI632P, RMI632PC."
+          ]
+        },
+        {
+          "asin": "B0GK131PGJ",
+          "titre": "GLIESE Garage pour robot tondeuse - 70 x 55 x 41 cm - Toit robuste en acier S235JR - Abri universel et abri pour robot tondeuse à gazon - Antirouille et résistant aux intempéries - Noir",
+          "marque": "GLIESE",
+          "rang": 200239,
+          "requete": "abri robot tondeuse universel",
+          "details": [
+            "Construction en acier massif et stabilité : construction de qualité supérieure en acier S235JR avec supports de sol de 4 mm d'épaisseur, poteaux de 2 mm et plaque de toit de 0,8 mm - Cette combinaison agit comme un abri fiable et offre une protection efficace contre la grêle ainsi qu'une protection ",
+            "Revêtement PTL de qualité supérieure (électrophorèse) : scellant industriel électrophorèse noir profond pour une protection contre la rouille sans compromis - Cet accessoire de tondeuse à gazon rend le garage en métal extrêmement résistant aux intempéries et offre une finition élégante qui met en va",
+            "Compatibilité maximale et toit de protection : garage universel pour tondeuse à gazon compatible avec les stations de charge des principaux fabricants – Les dimensions généreuses de 70 x 55 x 41 cm garantissent un abri sûr et maintiennent la technique sensible de votre robot tondeuse au sec en perma",
+            "Protection contre les intempéries toute l'année et accessoires en acier inoxydable : accessoires de jardin stables pour éviter les dommages causés par les feuilles, la saleté et les intempéries – Comprend 4 piquets en acier inoxydable massif (6,3 x 185 mm), qui garantissent un ancrage résistant aux ",
+            "Montage facile et sans entretien : montage rapide et prêt à l'emploi grâce à une conception purement mécanique sans connexion électrique. La combinaison parfaite entre design moderne et qualité massive comme alternative durable au garage fini ou au toit de couverture traditionnel"
+          ]
+        },
+        {
+          "asin": "B08BY318MT",
+          "titre": "Idea Mower abri pour Robot Tondeuse One 1.0 Compatible avec Husqvarna Automower | Toit de Garage en Aluminium et Acier Inoxydable 74x55x38cm | Protège du Soleil, Pluie, Neige, Grêle",
+          "marque": "Idea Mower",
+          "rang": 212210,
+          "requete": "garage robot tondeuse Husqvarna Automower",
+          "details": [
+            "GARAGE ONE 1.0 : Robot de pelouse garage sa structure composite en aluminium facile à monter protège et améliore votre robot de tonte. La fixation au sol est indépendante de la station de charge, de sorte que les éventuels chocs provenant du garage ne peuvent endommager ni le robot ni sa base.",
+            "FORTE ET LÉGÈRE : Tondeuse à gazon garage forte et légère, deux couches robustes d'aluminium peint entourent un noyau en plastique qui isole et absorbe les chocs.",
+            "LIVRAISON : 1x Idea Mower robot garage pour tondeuse à gazon robotisée de 74x55x38cm, 4x clous de fixation",
+            "MADE IN ITALY : produit conçu et fabriqué en Italie avec les technologies les plus modernes. Soins, attention et contrôle grâce au plus haut niveau d'artisanat de notre pays."
+          ]
+        },
+        {
+          "asin": "B0FCM3QYKB",
+          "titre": "vidaXL Garage pour tondeuse à gazon Marron 84 x 80 x 56 cm | Fait pour résister aux intempéries, Permet à l'air de circuler, protégeant ainsi l'équipement,",
+          "marque": "vidaXL",
+          "rang": 216233,
+          "requete": "abri robot tondeuse bois",
+          "details": [
+            "【Élégance rustique dans le design】Ce garage pour tondeuse à gazon te propose une solution stylée pour tes besoins de rangement extérieur, alliant praticité et charme rustique grâce à sa construction en bois de pin traité. Ce bois sublime la beauté de ton jardin, s'intégrant naturellement dans le pay",
+            "【Caractéristiques robustes et points forts】Avec sa structure en pin traité, ce garage assure durabilité et résistance face aux intempéries. Au design spacieux, il accueille différentes tailles de tondeuses tout en offrant une protection et un rangement optimaux. L'assemblage est simple, nécessitant ",
+            "【Utilisations recommandées polyvalentes】Super pour garder ta tondeuse à gazon robotique en sécurité ou pour ranger des outils de jardin, ce garage s'adapte facilement à tous les types d'espaces extérieurs, jardins ou terrasses. Son allure rustique ajoute du charme à ton espace extérieur, tout en off",
+            "【Dimensions précisément conçues】Avec des dimensions de 84 x 80 x 56 cm, ce garage est parfait pour ranger toutes les tondeuses robotiques standards. Idéal pour les petits espaces, il offre un bon rangement tout en gardant un design attrayant. En pin traité, il assure une structure solide et une inst",
+            "【Entretien minimal avec un impact maximum】Conçu avec du bois de pin traité, ce garage nécessite peu d'entretien tout en garantissant une longue durée de vie. Un petit brossage de temps en temps suffit pour garder son look. Le traitement préserve le bois, permettant à ses caractéristiques naturelles "
+          ]
+        }
+      ]
+    },
+    "produits": {
+      "B0FXLPZ5KT": {
+        "image": "https://m.media-amazon.com/images/I/31ZdBxouNeL._SL500_.jpg",
+        "prix": 115.26
+      },
+      "B088C32FKW": {
+        "image": "https://m.media-amazon.com/images/I/317AubpdEVL._SL500_.jpg",
+        "prix": 77.9
+      },
+      "B0DW9FL2RC": {
+        "image": "https://m.media-amazon.com/images/I/31KUuINiDLL._SL500_.jpg",
+        "prix": 149
+      },
+      "B07FKPNH38": {
+        "image": "https://m.media-amazon.com/images/I/31V89oUM89L._SL500_.jpg",
+        "prix": 51.3
+      },
+      "B0FY63F13F": {
+        "image": "https://m.media-amazon.com/images/I/41KvHHfge4L._SL500_.jpg",
+        "prix": 42.9
+      },
+      "B09ZPTZ7DG": {
+        "image": "https://m.media-amazon.com/images/I/41cVMavAKCL._SL500_.jpg",
+        "prix": 54
+      },
+      "B0CMZNH51Q": {
+        "image": "https://m.media-amazon.com/images/I/51puubCjQ4L._SL500_.jpg",
+        "prix": 79.99
+      },
+      "B0GSFSLP44": {
+        "image": "https://m.media-amazon.com/images/I/51CkFMocsCL._SL500_.jpg",
+        "prix": 99.99
+      },
+      "B0BGSGGP71": {
+        "image": "https://m.media-amazon.com/images/I/4167alHlFHL._SL500_.jpg",
+        "prix": 74.9
+      },
+      "B00TPOXTJ6": {
+        "image": "https://m.media-amazon.com/images/I/31S6nR3aIfL._SL500_.jpg",
+        "prix": 149.9
+      },
+      "B0FNX4HWWT": {
+        "image": "https://m.media-amazon.com/images/I/31aL9F7UozL._SL500_.jpg",
+        "prix": 49.99
+      },
+      "B0CWL27JXP": {
+        "image": "https://m.media-amazon.com/images/I/311lVI3kI9L._SL500_.jpg",
+        "prix": 139
+      },
+      "B0DTZ46F72": {
+        "image": "https://m.media-amazon.com/images/I/51IsBe85YaL._SL500_.jpg",
+        "prix": 67.8
+      },
+      "B08664WFQL": {
+        "image": "https://m.media-amazon.com/images/I/51XCl-Cn57L._SL500_.jpg",
+        "prix": 67.8
+      },
+      "B0C538Z8V1": {
+        "image": "https://m.media-amazon.com/images/I/41aZKSUAQTL._SL500_.jpg",
+        "prix": 52.99
+      },
+      "B0GQ5G1C84": {
+        "image": "https://m.media-amazon.com/images/I/41mbbncSsYL._SL500_.jpg",
+        "prix": 59.95
+      },
+      "B0GMMPP15N": {
+        "image": "https://m.media-amazon.com/images/I/41lSoC6sXPL._SL500_.jpg",
+        "prix": 59.99
+      },
+      "B0GLYSDR9F": {
+        "image": "https://m.media-amazon.com/images/I/41pDvGFYgdL._SL500_.jpg",
+        "prix": 62.9
+      },
+      "B0F1FYNCBL": {
+        "image": "https://m.media-amazon.com/images/I/41+7-N1uMIL._SL500_.jpg",
+        "prix": 79.99
+      },
+      "B0GLZFP719": {
+        "image": "https://m.media-amazon.com/images/I/41n2eT2R2kL._SL500_.jpg",
+        "prix": 67.99
+      },
+      "B0D6YQWWLY": {
+        "image": "https://m.media-amazon.com/images/I/31viAkDyXnL._SL500_.jpg",
+        "prix": 104.35
+      },
+      "B0847KQRL7": {
+        "image": "https://m.media-amazon.com/images/I/41-B18BDf2L._SL500_.jpg",
+        "prix": 64.99
+      },
+      "B07JXYCLGV": {
+        "image": "https://m.media-amazon.com/images/I/317OA11nizL._SL500_.jpg",
+        "prix": 95.99
+      },
+      "B086Q989F2": {
+        "image": "https://m.media-amazon.com/images/I/41bB9hZhZ4L._SL500_.jpg",
+        "prix": 126.59
+      },
+      "B086Q5XGH7": {
+        "image": "https://m.media-amazon.com/images/I/419ammn2hUL._SL500_.jpg",
+        "prix": 96.16
+      },
+      "B0GNB71V8M": {
+        "image": "https://m.media-amazon.com/images/I/21K1--Q1kgL._SL500_.jpg",
+        "prix": 159
+      },
+      "B0F53326NK": {
+        "image": "https://m.media-amazon.com/images/I/313J+AMDvML._SL500_.jpg",
+        "prix": 54.99
+      },
+      "B0DZ2B6MJ3": {
+        "image": "https://m.media-amazon.com/images/I/418r0gxLB8L._SL500_.jpg",
+        "prix": 90.99
+      },
+      "B0H2L7PZ4G": {
+        "image": "https://m.media-amazon.com/images/I/41pOFawohsL._SL500_.jpg",
+        "prix": 49.99
+      },
+      "B0F5BXHT6C": {
+        "image": "https://m.media-amazon.com/images/I/51zlvap4OnL._SL500_.jpg",
+        "prix": 139.99
+      },
+      "B07B1254B1": {
+        "image": "https://m.media-amazon.com/images/I/41sj90mysvL._SL500_.jpg",
+        "prix": 92.99
+      },
+      "B0F7S1K9ZG": {
+        "image": "https://m.media-amazon.com/images/I/41nS9F-ZM5L._SL500_.jpg",
+        "prix": 64.99
+      },
+      "B07MCL5LYM": {
+        "image": "https://m.media-amazon.com/images/I/21wVE88O2oL._SL500_.jpg",
+        "prix": 118.99
+      },
+      "B0GN8JKYXP": {
+        "image": "https://m.media-amazon.com/images/I/51NNRKdmQEL._SL500_.jpg",
+        "prix": 80.99
+      },
+      "B0GVTLF125": {
+        "image": "https://m.media-amazon.com/images/I/41vgXf9852L._SL500_.jpg",
+        "prix": 154.99
+      },
+      "B08KH9SMMH": {
+        "image": "https://m.media-amazon.com/images/I/51o7mVhe49L._SL500_.jpg",
+        "prix": 121.9
+      },
+      "B0C6B3H4BW": {
+        "image": "https://m.media-amazon.com/images/I/31Coblu+6DL._SL500_.jpg",
+        "prix": 262
+      },
+      "B0FB93ZRQM": {
+        "image": "https://m.media-amazon.com/images/I/31qXj7EqIQL._SL500_.jpg",
+        "prix": 79.99
+      },
+      "B097BY5ZJ2": {
+        "image": "https://m.media-amazon.com/images/I/21d3Gd7WsKS._SL500_.jpg",
+        "prix": 112
+      },
+      "B097BY62WN": {
+        "image": "https://m.media-amazon.com/images/I/21K4KNriN9S._SL500_.jpg",
+        "prix": 112
+      },
+      "B0HJ4FDFJP": {
+        "image": "https://m.media-amazon.com/images/I/31wCJVlJzYL._SL500_.jpg",
+        "prix": 38.99
+      },
+      "B0D3Y7GJ58": {
+        "image": "https://m.media-amazon.com/images/I/41JAkOiArWL._SL500_.jpg",
+        "prix": 199
+      },
+      "B09M71FR91": {
+        "image": "https://m.media-amazon.com/images/I/31ya4015CoL._SL500_.jpg",
+        "prix": 96.99
+      },
+      "B0FPC1Y3X9": {
+        "image": "https://m.media-amazon.com/images/I/51Mqdo7ELPL._SL500_.jpg",
+        "prix": 84.24
+      },
+      "B0BZW9D2CN": {
+        "image": "https://m.media-amazon.com/images/I/31ubLY-Lz1L._SL500_.jpg",
+        "prix": 60
+      },
+      "B0GK131PGJ": {
+        "image": "https://m.media-amazon.com/images/I/31AG3j-N3WL._SL500_.jpg",
+        "prix": 65.99
+      },
+      "B08BY318MT": {
+        "image": "https://m.media-amazon.com/images/I/31il-fDf6+L._SL500_.jpg",
+        "prix": 171
+      },
+      "B0FCM3QYKB": {
+        "image": "https://m.media-amazon.com/images/I/414LlmTZ5xL._SL500_.jpg",
+        "prix": 60.9
+      }
     }
   }
 }

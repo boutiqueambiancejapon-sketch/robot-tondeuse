@@ -1,5 +1,5 @@
 {
- "releve": "2026-12-05T20:11Z",
+ "releve": "2026-12-06T20:12Z",
  "produits": {
   "B0GY8F55QT": {
    "image": "https://m.media-amazon.com/images/I/31RfhsauYBL._SL500_.jpg",
@@ -63,7 +63,7 @@
   },
   "B0FPQDW1P1": {
    "image": "https://m.media-amazon.com/images/I/4104RnDresL._SL500_.jpg",
-   "prix": 1271.68
+   "prix": 1289
   },
   "B0DMVPDKCH": {
    "image": "https://m.media-amazon.com/images/I/21zDoua8LKL._SL500_.jpg",
@@ -80,6 +80,42 @@
   "B0DSP4M85X": {
    "image": "https://m.media-amazon.com/images/I/51CLb+PGLcL._SL500_.jpg",
    "prix": 1999
+  },
+  "B0FGJC449H": {
+   "image": "https://m.media-amazon.com/images/I/31e0cg3H-mL._SL500_.jpg",
+   "prix": 249
+  },
+  "B0FPM3ZJT6": {
+   "image": "https://m.media-amazon.com/images/I/31m-Q8o4KGL._SL500_.jpg",
+   "prix": 249
+  },
+  "B0FGD18XRL": {
+   "image": "https://m.media-amazon.com/images/I/41T75NSlKmL._SL500_.jpg",
+   "prix": 399.99
+  },
+  "B0FPM1PJ58": {
+   "image": "https://m.media-amazon.com/images/I/41GqGJKXZuL._SL500_.jpg",
+   "prix": 329.99
+  },
+  "B0FQ5LMMPK": {
+   "image": "https://m.media-amazon.com/images/I/41gZhgtDZdL._SL500_.jpg",
+   "prix": 198.55
+  },
+  "B0GWHK3Y3M": {
+   "image": "https://m.media-amazon.com/images/I/41F39WBZbYL._SL500_.jpg",
+   "prix": 191.4
+  },
+  "B0FBWRZPY5": {
+   "image": "https://m.media-amazon.com/images/I/414AywX0ucL._SL500_.jpg",
+   "prix": 299
+  },
+  "B0FCF969PQ": {
+   "image": "https://m.media-amazon.com/images/I/31RdOPPYJ9L._SL500_.jpg",
+   "prix": 339
+  },
+  "B0FMXY3HF8": {
+   "image": "https://m.media-amazon.com/images/I/41T-QsBxMtL._SL500_.jpg",
+   "prix": 1290
   },
   "B00K43CRJK": {
    "image": "https://m.media-amazon.com/images/I/41YTji6BvpL._SL500_.jpg",
@@ -159,7 +195,7 @@
   },
   "B08HYXXCV5": {
    "image": "https://m.media-amazon.com/images/I/31CJFxid5OL._SL500_.jpg",
-   "prix": 396.57
+   "prix": 392.57
   },
   "B08HYZ6NZM": {
    "image": "https://m.media-amazon.com/images/I/21TpzCGshGL._SL500_.jpg",
@@ -171,7 +207,7 @@
   },
   "B08HYZX1XS": {
    "image": "https://m.media-amazon.com/images/I/31dMjSBlM+L._SL500_.jpg",
-   "prix": 699
+   "prix": 696.63
   },
   "B08L9SM2DK": {
    "image": "https://m.media-amazon.com/images/I/31sUoHVM8kL._SL500_.jpg",
@@ -199,7 +235,7 @@
   },
   "B08VH9TP2C": {
    "image": "https://m.media-amazon.com/images/I/31KvioIfQxL._SL500_.jpg",
-   "prix": 340.65
+   "prix": 327.65
   },
   "B0967424YM": {
    "image": "https://m.media-amazon.com/images/I/31hxSc28V+L._SL500_.jpg",
@@ -235,11 +271,11 @@
   },
   "B0B4VT6HR3": {
    "image": "https://m.media-amazon.com/images/I/21kBmcGpLzL._SL500_.jpg",
-   "prix": 1811.96
+   "prix": 1811.95
   },
   "B0B7249JB6": {
    "image": "https://m.media-amazon.com/images/I/319MIp4HoFL._SL500_.jpg",
-   "prix": 246.25
+   "prix": 246.18
   },
   "B0B8MB5K38": {
    "image": "https://m.media-amazon.com/images/I/31shzYekUWL._SL500_.jpg",
@@ -255,7 +291,7 @@
   },
   "B0B984BLMZ": {
    "image": "https://m.media-amazon.com/images/I/31aA8IF+nQL._SL500_.jpg",
-   "prix": 842.07
+   "prix": 833.45
   },
   "B0B985KPML": {
    "image": "https://m.media-amazon.com/images/I/21hMaoXJriL._SL500_.jpg",
@@ -263,7 +299,7 @@
   },
   "B0BDG2TL5Z": {
    "image": "https://m.media-amazon.com/images/I/31EcW0zZvIL._SL500_.jpg",
-   "prix": 569.9
+   "prix": null
   },
   "B0BFW5NBMK": {
    "image": "https://m.media-amazon.com/images/I/31DeYiZRhML._SL500_.jpg",
@@ -319,11 +355,11 @@
   },
   "B0CHQQGFXQ": {
    "image": "https://m.media-amazon.com/images/I/31mf8HDWDbL._SL500_.jpg",
-   "prix": 539.99
+   "prix": 510.44
   },
   "B0CJ4LMLY8": {
    "image": "https://m.media-amazon.com/images/I/31437qSRhOL._SL500_.jpg",
-   "prix": 572.85
+   "prix": 553.87
   },
   "B0CJHVDWVW": {
    "image": "https://m.media-amazon.com/images/I/51V5ayQq4hL._SL500_.jpg",
@@ -343,7 +379,7 @@
   },
   "B0CKZ8P81S": {
    "image": "https://m.media-amazon.com/images/I/31YErGZxpDL._SL500_.jpg",
-   "prix": null
+   "prix": 541.13
   },
   "B0CLGM8Q8T": {
    "image": "https://m.media-amazon.com/images/I/31I0PHgRPRL._SL500_.jpg",
@@ -359,7 +395,7 @@
   },
   "B0CVNP7XGL": {
    "image": "https://m.media-amazon.com/images/I/31Ft4uXTTUL._SL500_.jpg",
-   "prix": 814.14
+   "prix": 832.79
   },
   "B0CW68PQCB": {
    "image": "https://m.media-amazon.com/images/I/31PpYr43PjL._SL500_.jpg",
@@ -387,7 +423,7 @@
   },
   "B0DCZKT4BR": {
    "image": "https://m.media-amazon.com/images/I/31xLs6ndWBL._SL500_.jpg",
-   "prix": null
+   "prix": 248.51
   },
   "B0DDQ3C46W": {
    "image": "https://m.media-amazon.com/images/I/31r1VoWOVrL._SL500_.jpg",
@@ -407,7 +443,7 @@
   },
   "B0DKFBSLSQ": {
    "image": "https://m.media-amazon.com/images/I/31uf+ElOVzL._SL500_.jpg",
-   "prix": 990
+   "prix": 970.2
   },
   "B0DL9HH3VR": {
    "image": "https://m.media-amazon.com/images/I/51aX8aM2Q6L._SL500_.jpg",
@@ -435,7 +471,7 @@
   },
   "B0DSWCMK7B": {
    "image": "https://m.media-amazon.com/images/I/41xoDCDITZL._SL500_.jpg",
-   "prix": 319.13
+   "prix": 347.17
   },
   "B0DXBB63XY": {
    "image": "https://m.media-amazon.com/images/I/5154g5jQhVL._SL500_.jpg",
@@ -513,14 +549,6 @@
    "image": "https://m.media-amazon.com/images/I/31GDI2OmIuL._SL500_.jpg",
    "prix": 1485
   },
-  "B0FBWRZPY5": {
-   "image": "https://m.media-amazon.com/images/I/414AywX0ucL._SL500_.jpg",
-   "prix": 299
-  },
-  "B0FCF969PQ": {
-   "image": "https://m.media-amazon.com/images/I/31RdOPPYJ9L._SL500_.jpg",
-   "prix": 339
-  },
   "B0FCLBP96S": {
    "image": "https://m.media-amazon.com/images/I/21+qX4vLcYL._SL500_.jpg",
    "prix": 429
@@ -529,25 +557,17 @@
    "image": "https://m.media-amazon.com/images/I/31Sow-0gQ+L._SL500_.jpg",
    "prix": 444.99
   },
-  "B0FGD18XRL": {
-   "image": "https://m.media-amazon.com/images/I/41T75NSlKmL._SL500_.jpg",
-   "prix": 399.99
-  },
   "B0FGHZNCMX": {
    "image": "https://m.media-amazon.com/images/I/415knodphwL._SL500_.jpg",
    "prix": 716.99
   },
-  "B0FGJC449H": {
-   "image": "https://m.media-amazon.com/images/I/31e0cg3H-mL._SL500_.jpg",
-   "prix": 249
-  },
   "B0FGQ7DB9L": {
    "image": "https://m.media-amazon.com/images/I/91bLRhFm93L._SL500_.jpg",
-   "prix": 368.02
+   "prix": 423.14
   },
   "B0FGQB8S99": {
    "image": "https://m.media-amazon.com/images/I/31hKJjaMWgL._SL500_.jpg",
-   "prix": 646.68
+   "prix": 646.71
   },
   "B0FJ1Z2ZMR": {
    "image": "https://m.media-amazon.com/images/I/41Ch-98v6EL._SL500_.jpg",
@@ -589,10 +609,6 @@
    "image": "https://m.media-amazon.com/images/I/21U2xHt1TOL._SL500_.jpg",
    "prix": 935
   },
-  "B0FMXY3HF8": {
-   "image": "https://m.media-amazon.com/images/I/41T-QsBxMtL._SL500_.jpg",
-   "prix": 1290
-  },
   "B0FMXY4ZKG": {
    "image": "https://m.media-amazon.com/images/I/416Jcg-AbsL._SL500_.jpg",
    "prix": 1590
@@ -613,14 +629,6 @@
    "image": "https://m.media-amazon.com/images/I/414qIIemHsL._SL500_.jpg",
    "prix": 2099
   },
-  "B0FPM1PJ58": {
-   "image": "https://m.media-amazon.com/images/I/41GqGJKXZuL._SL500_.jpg",
-   "prix": 329.99
-  },
-  "B0FPM3ZJT6": {
-   "image": "https://m.media-amazon.com/images/I/31m-Q8o4KGL._SL500_.jpg",
-   "prix": 249
-  },
   "B0FPM41WXH": {
    "image": "https://m.media-amazon.com/images/I/41u0rH5RyXL._SL500_.jpg",
    "prix": 699.99
@@ -629,17 +637,13 @@
    "image": "https://m.media-amazon.com/images/I/51c-lv6yoxL._SL500_.jpg",
    "prix": 77.16
   },
-  "B0FQ5LMMPK": {
-   "image": "https://m.media-amazon.com/images/I/41gZhgtDZdL._SL500_.jpg",
-   "prix": 198.55
-  },
   "B0FQT4X79J": {
    "image": "https://m.media-amazon.com/images/I/41NlibPNuJL._SL500_.jpg",
    "prix": 12990
   },
   "B0FSCTG4F8": {
    "image": "https://m.media-amazon.com/images/I/41wbEXYT4FL._SL500_.jpg",
-   "prix": 1295
+   "prix": 1296.58
   },
   "B0FSLGWJ7R": {
    "image": "https://m.media-amazon.com/images/I/41Jp5n0ZgqL._SL500_.jpg",
@@ -647,7 +651,7 @@
   },
   "B0FT8Q571B": {
    "image": "https://m.media-amazon.com/images/I/3199b16tP4L._SL500_.jpg",
-   "prix": 218.15
+   "prix": null
   },
   "B0FTF1C68Z": {
    "image": "https://m.media-amazon.com/images/I/31fZ2-0l6IL._SL500_.jpg",
@@ -671,11 +675,11 @@
   },
   "B0FWKDS8S4": {
    "image": "https://m.media-amazon.com/images/I/51lys9M7GeL._SL500_.jpg",
-   "prix": 59.99
+   "prix": null
   },
   "B0FYHT7FRX": {
    "image": "https://m.media-amazon.com/images/I/21AkGt0q0mL._SL500_.jpg",
-   "prix": 1514.72
+   "prix": 1449
   },
   "B0FZPKY1KD": {
    "image": "https://m.media-amazon.com/images/I/31f6jdlVh0L._SL500_.jpg",
@@ -703,7 +707,7 @@
   },
   "B0GPKHL5CX": {
    "image": "https://m.media-amazon.com/images/I/21-SmI6K4KL._SL500_.jpg",
-   "prix": 316.74
+   "prix": 316.71
   },
   "B0GQZBJMNG": {
    "image": "https://m.media-amazon.com/images/I/216p6x2b6KL._SL500_.jpg",
@@ -747,11 +751,7 @@
   },
   "B0GWDR2QZD": {
    "image": "https://m.media-amazon.com/images/I/31AG6T2+58L._SL500_.jpg",
-   "prix": 585.34
-  },
-  "B0GWHK3Y3M": {
-   "image": "https://m.media-amazon.com/images/I/41F39WBZbYL._SL500_.jpg",
-   "prix": 191.4
+   "prix": 590.42
   },
   "B0GXB5VCSQ": {
    "image": "https://m.media-amazon.com/images/I/41kEBM+lQZL._SL500_.jpg",
@@ -787,7 +787,7 @@
   },
   "B0H127SM1N": {
    "image": "https://m.media-amazon.com/images/I/214r3Bjo3wL._SL500_.jpg",
-   "prix": 100.01
+   "prix": 101.26
   },
   "B0H1M9GBWB": {
    "image": "https://m.media-amazon.com/images/I/51ZTRYT+DuL._SL500_.jpg",
@@ -831,7 +831,7 @@
   },
   "B0HG9NB3QV": {
    "image": "https://m.media-amazon.com/images/I/41qzpIEo1fL._SL500_.jpg",
-   "prix": 58.99
+   "prix": 99.99
   },
   "B0HK3WNFTP": {
    "image": "https://m.media-amazon.com/images/I/41iIY9AP1AL._SL500_.jpg",
@@ -2728,5 +2728,882 @@
     "requete": "Valerion projecteur"
    }
   ]
+ },
+ "accessoires": {
+  "version": 1,
+  "trouve": "2026-12-06T20:12Z",
+  "releve": "2026-12-06T20:12Z",
+  "rubriques": {
+   "supports": [
+    {
+     "asin": "B00XI87KV8",
+     "titre": "Amazon Basics Trépied 127,0cm pour Appareil Photo Reflex Numérique, Léger, avec Sac, Hauteur Réglable, Champagne",
+     "marque": "Amazon Basics",
+     "rang": 648,
+     "requete": "trépied vidéoprojecteur",
+     "details": [
+      "Trépied pour appareil photo avec sac de rangement à fermeture éclair",
+      "Hauteur réglable de 40,9 cm à 127 cm avec 3 sections, pieds à levier pour des ajustements simples.",
+      "Se replie rapidement et est fabriqué en aluminium léger ; il ne pèse que 0,56 kg, léger et portable, il est facile à transporter pour les voyages, la randonnée, le camping, etc.",
+      "La tête à 3 voies permet un mouvement d'inclinaison et de pivotement ; options portrait ou paysage ; niveau à bulle intégré, positionnement rapide et précis.",
+      "Plateau à libération rapide permettant des transitions rapides entre les prises de vue.",
+      "Dimensions du produit : 8,4 x 7,4 x 42,8 cm (L x l x H, plié) ; s'étend jusqu'à 127 cm de haut."
+     ]
+    },
+    {
+     "asin": "B0CCL1VFS9",
+     "titre": "QWORK® Support de projecteur au Plafond ou au Mur - réglable 20-40cm - Filetage Universel 1/4 - pour Mini projecteur, Appareil Photo numérique, caméscope",
+     "marque": "QWORK",
+     "rang": 45619,
+     "requete": "support vidéoprojecteur plafond",
+     "details": [
+      "HAUTE QUALITÉ: Fabriqué en alliage d'aluminium, il se compose de tuyaux solides et de tubes d'extension, la structure est robuste et durable. Capacité de charge : 5 kg",
+      "LONGUEUR AJUSTABLE : La hauteur du trépied peut être ajustée de 20 cm à 40 cm pour répondre à vos besoins.",
+      "Bien conçu : la tête flexible pivote à 360° et s'incline à 90° pour le meilleur angle de vue. La base a un diamètre de 10 cm pour un support sûr et stable.",
+      "Manipulation polyvalente : Idéal pour les appareils avec un trou fileté de 1/4\" (6,35 mm), y compris les mini projecteurs, les appareils photo numériques, les caméscopes ou les appareils photo reflex 35 mm."
+     ]
+    },
+    {
+     "asin": "B07MSYK43S",
+     "titre": "Amazon Basics Support de fixation inclinable pour projecteur, pour montage mural ou au plafond, capacité 15 kg, Blanc",
+     "marque": "Amazon Basics",
+     "rang": null,
+     "requete": "support vidéoprojecteur plafond",
+     "details": [
+      "Système universel, conçu pour s’adapter à la plupart des projecteurs commercialisés Montage à 14 cm du plafond ; set pour espacement de trous universel ; diamètre maximum du cercle primitif : 48.43 cm",
+      "Acier aluminé résistant de qualité supérieure avec capacité de charge maximale de 15 kg",
+      "Ayez toujours un angle de vue parfait Rotation à 360°, inclinaison : +/- 15° en cas de montage au plafond, 60° vers le bas en cas de montage mural",
+      "Installation facile avec passe-câbles intégré",
+      "Faites de vos soirées cinéma en famille un moment spécial"
+     ]
+    },
+    {
+     "asin": "B0831HHV7Y",
+     "titre": "suptek Support Videoprojecteur Plafond, Support de Plafond pour Projecteur, Support Mural Universel pour Projecteur avec Perche d'extension de 34–54 cm jusqu'à 13,6 kg, Blanc(PR05W)",
+     "marque": "suptek",
+     "rang": null,
+     "requete": "support vidéoprojecteur plafond",
+     "details": [
+      "Support mural 3 en 1 pour projecteur : installation au plafond, installation au plafond incliné et installation murale.",
+      "Universel : compatible avec les projecteurs dont les trous de montage sont inférieurs à 30 cm et poids inférieur à 13,6 kg.",
+      "Résistant à la rouille – La partie de montage du plafond et du projecteur sont en acier laminé à froid, le poteau extensible est en alliage d'aluminium.",
+      "Réglable : inclinaison à 90° vers le haut/bas, pivote à 360°, hauteur de 5 à 54 cm, convient pour différentes circonstances.",
+      "Contenu : 1 support de plafond, 1 kit d'installation standard, 1 manuel de l'utilisateur (français non garanti)."
+     ]
+    },
+    {
+     "asin": "B0CGZ2B4TQ",
+     "titre": "Support de Plafond Videoprojecteur, Universel Support de Mini Projecteur | Mural au PlafondRotation à 90° 360° Mural Projecteur Support de Plafond Support Mural Aluminium",
+     "marque": "JSMTKJ",
+     "rang": null,
+     "requete": "support vidéoprojecteur plafond",
+     "details": [
+      "【Matériau en alliage d'aluminium robuste】 : il est fabriqué en alliage d'aluminium de haute qualité avec une bonne capacité de charge, 5 kg, une finition soignée et une structure fiable. Robuste et durable, avec une bonne résistance à la corrosion, pas facile à rouiller et à oxyder. support de proje",
+      "【Support de projecteur standard de taille 1/4】 : ce support de projecteur a un trou fileté de 6 mm (1/4 pouce) et est compatible avec les projecteurs miniatures, les appareils photo numériques et les caméscopes ou les appareils photo reflex 35 mm. (Avant d'acheter, veuillez vous assurer que le trou ",
+      "【Angle d'inclinaison parfait】 : ce support de projecteur fait que la distance entre le projecteur et le plafond est de 21,5 cm. Combiné avec les fonctions d'inclinaison à 90° et de rotation à 360°, il peut ajuster la direction d'inclinaison à volonté pour répondre aux différents besoins de visualisa",
+      "【Démontage facile, facile à utiliser】 Le support de plafond du projecteur peut être installé directement avec la vis en haut du support. Serrez-le simplement le long du fil. Support compact et portable, facile à installer, connexion filetée en bas, facile à assembler et à démonter, simple et ferme, ",
+      "【Large gamme d'applications 】 le support mural peut être utilisé comme plafond, mur, bureau, sol ou tenture murale, quel que soit l'environnement, vous pouvez en tirer le meilleur parti et l'installer en douceur."
+     ]
+    },
+    {
+     "asin": "B0FMJWXPV6",
+     "titre": "Support Videoprojecteur, Support Projecteur, Support Mural Videoprojecteur Réglable à 360°, Pied Projecteur Convient pour Les Home Cinémas, Les Salles De Jeux Vidéo et Les Bureaux, Métallique",
+     "marque": "xyuayamz",
+     "rang": null,
+     "requete": "support vidéoprojecteur plafond",
+     "details": [
+      "Réglage multi-angle : l'support videoprojecteur prend en charge une rotation à 360° et est équipé de vis de fixation, ce qui permet de changer l'image projetée à volonté et de trouver facilement l'angle de vue idéal.",
+      "Utilisation flexible : l'support projecteur peut être placé directement sur une plate-forme ou fixé au mur, ce qui permet de répondre aux besoins de différentes configurations d'espace.",
+      "Robuste et durable : l'support mural videoprojecteur est fabriqué en acier au carbone épais à haute résistance, il est stable et résistant, ne se déforme pas et ne se desserre pas à long terme, ce qui garantit la sécurité de l'équipement.",
+      "Compatibilité élevée : l'pied videoprojecteur est équipé d'un raccord fileté standard de 1/4 pouce, qui s'adapte non seulement à la plupart des projecteurs, mais aussi à des appareils tels que des appareils photo reflex, des caméras, des lampes annulaires, des microphones, etc. Il est donc polyvalen",
+      "Installation facile : l'installation murale de l'support projecteur sur pied ne nécessite que le perçage de trous pour fixer les vis, ce qui permet de gagner du temps et de l'énergie et de passer rapidement en mode visionnage ou présentation."
+     ]
+    },
+    {
+     "asin": "B0G523S8W4",
+     "titre": "Salange Support Videoprojecteur Plafond,RéGlable en Hauteur pour Projecteur, Universel Support Mural Videoprojecteur Retroprojecteur, Guide-CâBles CachéS, Charge Lourde,pour Home CinéMa et Bureau",
+     "marque": "Salange",
+     "rang": null,
+     "requete": "support vidéoprojecteur plafond",
+     "details": [
+      "【Polyvalent et fiable】 Le support de projecteur Salange, à fixer au plafond, est compatible avec la plupart des projecteurs et peut également servir à fixer des appareils photo ou autres appareils électroniques. Il supporte une charge maximale de 10 kg. Veuillez vérifier au préalable que votre appar",
+      "【Matériaux robustes】Le support universel de projecteur mural, le bras télescopique ainsi que le plateau sont fabriqués en fer. Cela garantit la longévité du support. Le plateau est doté de multiples orifices de ventilation (compatible avec les vis de 6 mm), pour fixer solidement votre projecteur et ",
+      "【Gestion des câbles dissimulée】 Un système de gestion des câbles intégré vous permet d'organiser votre espace, de dissimuler les câbles et d'obtenir un rendu propre et professionnel. Avec sa couleur noire minimaliste et son design moderne, ce support de projecteur s'intègre harmonieusement dans la p",
+      "【Hauteur réglable】 Le bras télescopique s'étend de 300 mm à 537 mm du plafond, vous permettant de l'ajuster à votre position de visionnage idéale. Ce support de projecteur Salange est parfait pour tous ceux qui souhaitent installer un projecteur de manière compacte.",
+      "【Installation facile】 Les instructions de montage illustrées et intuitives, ainsi que toutes les vis nécessaires incluses, garantissent une installation rapide et facile. Après avoir fixé le support de projecteur, il suffit de le fixer au plafond à l'aide des vis, de faire passer soigneusement les c"
+     ]
+    },
+    {
+     "asin": "B081Z3V8Z2",
+     "titre": "Duronic Support de projecteur PB07XB | Support de Fixation pour Plafond | Capacité de 10 kg | Universel | Robuste | Fixations incluses | Rotation à 360 °, Pivote à 180 °, Inclinaison à 180° pour Une",
+     "marque": "Duronic",
+     "rang": null,
+     "requete": "support vidéoprojecteur plafond",
+     "details": [
+      "Inclinable de haut en bas à 180°, pivotable de gauche à droite de 180° et rotatif à 360°. Une fois montée, la distance entre le plafond et le projecteur n’est que de 218 mm.",
+      "Nous utilisons des matériaux haute résistance pour construire nos supports, soyez ainsi assuré qu’une fois montée sur le plafond, ce support soutiendra des charges de 10 kg.",
+      "Ce support est très simple à attacher et tout est inclus (y compris la clé Allen et toutes les vis nécessaires à la bonne fixation des différents vidéoprojecteurs disponibles sur le marché). Veuillez-vous référer à la documentation de votre vidéoprojecteur. Nos supports permettent l'installation d'u",
+      "Tous les accessoires sont inclus et nos modèles sont compatibles avec presque tous les vidéoprojecteurs sur le marché (certains vidéoprojecteurs spécifiques et rares ne permettent pas une installation au plafond ou murale par défaut et nécessite l’achat d’un adaptateur supplémentaire. Veuillez-vous ",
+      "Duronic propose une large gamme d’accessoires pour vidéoprojecteurs. Quel que soit le type d’écran de projection (gamme TPS, FPS, EPS, MPS, APS, BPS, DPS) ou support mural (PB) / sur roulettes (WPS20), nous mettons à disposition une solution pour tout type d’installation."
+     ]
+    },
+    {
+     "asin": "B0CRB12JTN",
+     "titre": "suptek Support Videoprojecteur Plafond, 360° de Rotation 90° d'Inclinaison jusqu'à 13,6kg/30lbs, Extensible 34-54cm, Support Projecteur (Noir) - PR05MINIB",
+     "marque": "suptek",
+     "rang": null,
+     "requete": "support vidéoprojecteur plafond",
+     "details": [
+      "COMPATIBILITÉ AMÉLIORÉE - Notre support videoprojecteur plafond polyvalent est adapté aux projecteurs avec un filetage de 1/4 de pouce (ou M4 ou M6) et un poids inférieur à 13,6 kg. Cela garantit une large compatibilité avec une grande variété de modèles de projecteurs. Avant d'acheter, vérifiez les",
+      "FONCTIONNALITÉ 3 EN 1 - Notre support projecteur offre une polyvalence exceptionnelle. Non seulement il fonctionne comme un support de plafond standard, mais il peut également être ajusté pour se transformer en un support de plafond inclinable ou même en un support mural. Cela vous donne la flexibil",
+      "DURABILITÉ ET RÉSISTANCE - Le support plafond videoprojecteur est fabriqué en acier laminé à froid pour garantir une construction robuste et durable. De plus, le mât extensible est en aluminium, offrant ainsi la combinaison parfaite de résistance et de légèreté. Vous pouvez compter sur la durabilité",
+      "RÉGLAGES PERSONNALISÉS - Notre support rétroprojecteur est hautement ajustable pour s'adapter à vos besoins. Il permet une inclinaison de 90°, ainsi qu'une rotation et une inclinaison de 360°, pour que vous puissiez trouver l'angle de vision parfait. De plus, sa hauteur ajustable de 340 mm à 540 mm ",
+      "ENSEMBLE COMPLET - Avec votre achat, vous recevrez un ensemble complet comprenant un support videoprojecteur mural, un kit d'installation standard et un manuel d'utilisation détaillé. Tout ce dont vous avez besoin pour une installation satisfaisante est inclus dans le paquet, afin que vous puissiez "
+     ]
+    },
+    {
+     "asin": "B07W3BSGFK",
+     "titre": "Support plafond pour mini projecteur Tuggui",
+     "marque": "Tuggui",
+     "rang": null,
+     "requete": "support vidéoprojecteur plafond",
+     "details": [
+      "Matériau : alliage d'aluminium de haute qualité",
+      "Tête rotative, angle facile à régler. Angle d'inclinaison : 90 degrés ; angle de rotation : 360 degrés ; charge de sécurité : 2 kg",
+      "Support compact et portable, facile à installer pour montage au plafond, au mur ou sur une table",
+      "ompatible avec mini projecteur, appareil photo numérique et caméscope ou appareil photo reflex 35 mm, etc",
+      "Veuillez vous assurer que le projecteur est livré avec un trou de vis de 6 mm avant d'acheter"
+     ]
+    },
+    {
+     "asin": "B0GS6KDMDH",
+     "titre": "Support vidéoprojecteur 3-en-1, adapté pour Plafond, Mur et Table, Support Mural pivotant à 360°, réglable à Plusieurs Angles, Compatible avec Filetage 1/4 de Pouce",
+     "marque": "Haweah",
+     "rang": null,
+     "requete": "support vidéoprojecteur plafond",
+     "details": [
+      "【Design 3-en-1 polyvalent】Utilisable comme support de table, mural ou de plafond. Trois modes d’installation en un seul produit, adaptable à tous les espaces et usages.",
+      "【Charge maximale 2 kg, stabilité exceptionnelle】Fabriqué en plastique ABS renforcé et structure à vis solide. Reste stable durablement après installation, utilisation sans souci.",
+      "【Rotation 360° + inclinaison 180°】Ajustez librement l’angle pour projeter sur le mur ou le plafond et trouver votre position de visionnage parfaite. Le bouton de verrouillage bloque fermement l’angle, aucun déplacement pendant la projection.",
+      "【Vis standard 1/4 de pouce, grande compatibilité】Équipé d’une vis 1/4 de pouce conforme aux normes du secteur. Il est compatible avec les vidéoprojecteurs XGIMI MoGo 2 Pro / MoGo 3 Pro / Halo+, Nebula Capsule 3, EPSON EF-12 / EF-15 ainsi que de nombreux autres modèles nationaux et internationaux.",
+      "【Réglage en hauteur avec tige rallonge】Installation simple sans outils compliqués. Réglage de hauteur sur 25 cm, facile à manipuler même pour les débutants."
+     ]
+    },
+    {
+     "asin": "B0BWCN9VDD",
+     "titre": "suptek Support Videoprojecteur Plafond, 360° de Rotation 90° d'Inclinaison jusqu'à 13,6kg/30lbs, Extensible 34-54cm, Support Projecteur (Blanc) - PR05MINIW",
+     "marque": "suptek",
+     "rang": null,
+     "requete": "support vidéoprojecteur plafond",
+     "details": [
+      "COMPATIBILITÉ AMÉLIORÉE - Notre support videoprojecteur plafond polyvalent est adapté aux projecteurs avec un filetage de 1/4 de pouce (ou M4 ou M6) et un poids inférieur à 13,6 kg. Cela garantit une large compatibilité avec une grande variété de modèles de projecteurs. Avant d'acheter, vérifiez les",
+      "FONCTIONNALITÉ 3 EN 1 - Notre support projecteur offre une polyvalence exceptionnelle. Non seulement il fonctionne comme un support de plafond standard, mais il peut également être ajusté pour se transformer en un support de plafond inclinable ou même en un support mural. Cela vous donne la flexibil",
+      "DURABILITÉ ET RÉSISTANCE - Le support plafond videoprojecteur est fabriqué en acier laminé à froid pour garantir une construction robuste et durable. De plus, le mât extensible est en aluminium, offrant ainsi la combinaison parfaite de résistance et de légèreté. Vous pouvez compter sur la durabilité",
+      "RÉGLAGES PERSONNALISÉS - Notre support rétroprojecteur est hautement ajustable pour s'adapter à vos besoins. Il permet une inclinaison de 90°, ainsi qu'une rotation et une inclinaison de 360°, pour que vous puissiez trouver l'angle de vision parfait. De plus, sa hauteur ajustable de 340 mm à 540 mm ",
+      "ENSEMBLE COMPLET - Avec votre achat, vous recevrez un ensemble complet comprenant un support videoprojecteur mural, un kit d'installation standard et un manuel d'utilisation détaillé. Tout ce dont vous avez besoin pour une installation satisfaisante est inclus dans le paquet, afin que vous puissiez "
+     ]
+    },
+    {
+     "asin": "B07YXM23K9",
+     "titre": "suptek Support de Montage au Plafond Universel pour projecteur s'adapte à Un Plafond Plat ou incliné réglable en Hauteur avec Une Longueur Extensible pour Les projecteurs LCD/DLP Noir (PR05B)",
+     "marque": "suptek",
+     "rang": null,
+     "requete": "support vidéoprojecteur plafond",
+     "details": [
+      "Support mural 3 en 1 pour projecteur : installation au plafond, installation au plafond incliné et installation murale.",
+      "Universel : compatible avec les projecteurs dont les trous de montage sont inférieurs à 30 cm et poids inférieur à 13,6 kg.",
+      "Résistant à la rouille – La partie de montage du plafond et du projecteur sont en acier laminé à froid, le poteau extensible est en alliage d'aluminium.",
+      "Réglable : inclinaison à 90° vers le haut/bas, pivote à 360°, hauteur de 5 à 54 cm, convient pour différentes circonstances.",
+      "Contenu : 1 support de plafond, 1 kit d'installation standard, 1 manuel de l'utilisateur (français non garanti)."
+     ]
+    },
+    {
+     "asin": "B0BCGG18KC",
+     "titre": "conecto Support Plafond pour projecteurs, inclinable de (+/-15°), pivotant à 360°, Rotatif à 360°, Distance au Plafond 15 cm, Charge maximale 13,5 kg, Plage de Montage Universelle 5,4-32 cm,Le Noir",
+     "marque": "conecto",
+     "rang": null,
+     "requete": "support vidéoprojecteur plafond",
+     "details": [
+      "Entièrement mobile, inclinable (+/-15°), pivotant (360°), rotatif (360°), distance au plafond : 15 cm",
+      "Capacité de charge : 13,5 kg, matériau aluminium, qualité supérieure, matériel de fixation inclus",
+      "L'espacement maximal des trous pour fixer le support au projecteur est de 32 cm",
+      "Facile à assembler - tout est inclus ! Les instructions d'installation sont claires, explicites et contiennent une table des matières. Il est également illustré de dessins et de pictogrammes.",
+      "Contenu de la livraison : support plafond pour projecteur conecto CC50280-B, 1x jeu de vis, 1x notice de montage"
+     ]
+    },
+    {
+     "asin": "B01LYMSPK2",
+     "titre": "deleyCON Support Universel pour Vidéoprojecteur Support Plafond Inclinable de +-15° - Pivotant de 360° - Jusqu'à 13,5 Kg - Réglable en Hauteur 380 mm - 580 mm - Passage de Câble - Blanc",
+     "marque": "deleyCON",
+     "rang": null,
+     "requete": "support vidéoprojecteur plafond",
+     "details": [
+      "deleyCON Support de plafond pour projecteur // Hauteur réglable 380-580 mm // Rotatif à 360° // +-15 inclinaisons et charge maximale 13,5 kg",
+      "Peut être utilisé pour presque tous les projecteurs standards avec un espacement des trous de 21 à 33 cm. Fixation simple, rapide et sécurisée. Positionnement et alignement parfait du projecteur ou du projecteur",
+      "Grâce au réglage en hauteur et à l'inclinaison, alignement optimal // Rotation à 360° // Inclinaison +-15 // Capacité de charge jusqu'à 13,5 kg et guide-câble intégré",
+      "Compatible avec presque tous les projecteurs standards ou projecteurs avec des espacements de trous compris entre 210 mm et 330 mm. Installation facile et rapide",
+      "Les produits internationaux ont des conditions distinctes, sont vendus à l'étranger et peuvent différer des produits locaux, notamment en termes d'ajustement, d'âge et de langue du produit, d'étiquetage ou d'instructions."
+     ]
+    },
+    {
+     "asin": "B0G4QJP2J6",
+     "titre": "Support Universel pour Projecteur de plafond et support mural avec Fixation 1/4\", Capacité 10 kg (Mur) / 6 kg (Plafond), Rotation 360° et Ajustement 12 cm, pour Cinéma Maison, Bureau, Salle de Réunion",
+     "marque": "PUTORSEN",
+     "rang": null,
+     "requete": "support vidéoprojecteur plafond",
+     "details": [
+      "Installation flexible au mur ou au plafond:Choisissez entre une fixation murale ou plafond robuste. D’une construction métallique durable, le support porte jusqu’à 10 kg sur mur et 6 kg sur plafond pour une stabilité parfaite",
+      "Alignement précis grâce à la rotation 360° et l’inclinaison : La rotation continue à 360° et l’inclinaison réglable permettent de positionner votre projecteur au millimètre pour une image parfaitement droite sur écran ou mur",
+      "Réglage fin par fentes oblongues pour un centrage optimal : Les fentes de réglage horizontal permettent un déplacement précis du projecteur jusqu’à 127 mm pour centrer l’image avant serrage définitif.",
+      "Compatibilité universelle avec pas standard 1/4\" : Équipé d’une vis standard 1/4 de pouce, il convient à la plupart des projecteurs, appareils photo, caméscopes et caméras de surveillance – polyvalent et fiable",
+      "Montage facile et fixation antivibrations stable : Tous les éléments de fixation sont inclus. Le verrouillage assisté par outil assure une tenue ferme et durable, réduisant les vibrations en cours d’utilisation"
+     ]
+    },
+    {
+     "asin": "B0GXF1W7W1",
+     "titre": "XGIMI Ceiling Mount 2026, Support Plafond pour Vidéoprojecteur, 1/4\" | Compatible Horizon S Max, séries 20 et 30, Elfin Flip, MoGo 3/4, Câbles Cachés, Pliable, 10 kg, Alu Aéronautique",
+     "marque": "XGIMI",
+     "rang": null,
+     "requete": "support vidéoprojecteur plafond",
+     "details": [
+      "Compatibilité universelle 1/4\" – Filetage standard 1/4\" (6 mm) compatible avec XGIMI Horizon S Max, Horizon séries 20 et 30, Elfin Flip, MoGo séries 3 et 4, ainsi que la plupart des projecteurs à rotule dans la limite de charge.",
+      "Câbles et adaptateur dissimulés – Compartiment intégré avec couvercle magnétique pour cacher l’adaptateur secteur et les câbles. Installation propre et esthétique, effet “projecteur suspendu”.",
+      "Fixation plafond solide – Vis à expansion incluses, conçues pour un plafond en béton. Une fois fixé, le support reste parfaitement stable – fini les trépieds instables.",
+      "Réglage d‘angle précis – Rotule intégrée pour orienter le projecteur haut, bas, gauche ou droite même après installation. Patin silicone anti-vibration pour une image stable.",
+      "Aluminium aéronautique et design pliable – Structure rigide supportant jusqu’à 10 kg, conception pliable et finition minimaliste qui se fond discrètement dans le plafond."
+     ]
+    },
+    {
+     "asin": "B0G5PZK5ZN",
+     "titre": "Upvera Support Vidéoprojecteur Plafond Réglable 28–42 cm – Support Mural/Plafond Universel pour Projecteur et Mini Vidéoprojecteur, Rotation 360°, Installation Facile",
+     "marque": "Upvera",
+     "rang": null,
+     "requete": "support vidéoprojecteur plafond",
+     "details": [
+      "Support plafond universel pour vidéoprojecteur : Compatible avec la majorité des vidéoprojecteurs, mini projecteurs et rétroprojecteurs grâce à ses bras ajustables. Convient aux installations home cinéma, bureau et salle de réunion.",
+      "Hauteur réglable de 28 à 42 cm: La tige télescopique permet d’ajuster facilement la hauteur du projecteur pour obtenir un angle de projection optimal, quel que soit le plafond.",
+      "Rotation 360° & inclinaison 180° – Ajustement précis: Grâce à son articulation complète, vous pouvez orienter le vidéoprojecteur exactement comme vous le souhaitez. Idéal pour un positionnement parfait de l’image.",
+      "Construction robuste en métal – Installation plafond sécurisée: Fabriqué en acier résistant, ce support assure une excellente stabilité et réduit les vibrations. Conçu pour une installation durable et fiable.",
+      "Montage facile avec tout le matériel inclus: Livré avec visserie complète et notice détaillée. Installation rapide au plafond ou mur selon les besoins. Compatible vidéoprojecteur LED, LCD et rétroprojecteur."
+     ]
+    },
+    {
+     "asin": "B0G3VTZY29",
+     "titre": "letuxaamz Support Vidéoprojecteur, Support Projecteur Plafond Universel Réglable 180° Pliable Métal Support Mural Facile à Installer Jusqu'à 10kg pour Home Cinéma Bureau",
+     "marque": "letuxaamz",
+     "rang": null,
+     "requete": "support plafond projecteur universel",
+     "details": [
+      "Réglage en Hauteur et Compatibilité Universelle: Ce support vidéoprojecteur polyvalent offre un réglage de hauteur flexible et est équipé d'une vis standard 1/4 de pouce compatible avec la plupart des modèles de projecteurs pour une fixation sécurisée.",
+      "Installation Polyvalente et Portée Robuste: Utilisez ce support projecteur plafond comme support de plafond, support mural vidéoprojecteur ou support de table. La construction ultra stable supporte facilement jusqu'à 10 kg et assure une projection sans vibration dans toutes les positions.",
+      "Pivotement Flexible à 180°: Le support projecteur permet un réglage de l'inclinaison précis de 180°, vous permettant d'ajuster parfaitement l'angle du projecteur à votre écran pour un alignement d'image optimal sans distorsion.",
+      "Gain de Place et Transport Facile: Ce support vidéoprojecteur se plie en un instant et occupe un espace de stockage minimal. Son design léger en fait le compagnon idéal pour les présentations mobiles ou les configurations home cinéma flexibles.",
+      "Stable et Sans Vibration: Le support projecteur dispose d'une base renforcée et de systèmes de réglage de haute qualité qui empêchent tout glissement et tremblement pendant le fonctionnement, garantissant une projection parfaitement claire."
+     ]
+    },
+    {
+     "asin": "B0H7154RKR",
+     "titre": "XINLEI Support Videoprojecteur, acier, pour plafonds plats&inclinés-13,6 kg | Support Videoprojecteur Plafond universel avec adaptateurs M4, M6 et 1/4\" ; rotation à 360°, inclinaison de ±15°",
+     "marque": "XINLEI",
+     "rang": null,
+     "requete": "support plafond projecteur universel",
+     "details": [
+      "[Compatibilité universelle avec 3 adaptateurs] : Convient aux projecteurs dotés de filetages M4, M6 ou 1/4 pouce. Inclut 3 adaptateurs filetés (6,35 mm / 5,9 mm / 3,9 mm) compatibles avec les marques QKK, DR.J, DBPOWER, Anker et bien d'autres. Vous trouverez assurément la fixation adaptée à votre pr",
+      "[Angles réglables et plafonds plats ou inclinés] : Rotation à 360°, inclinaison de ±15° et pivotement de ±20° pour un angle de vision optimal. Convient aussi bien aux plafonds plats qu'aux plafonds inclinés (sous combles). La finition en métal blanc s'intègre discrètement dans les intérieurs moderne",
+      "[Grande capacité de charge et métal robuste] : Fabriqué en acier de haute qualité, ce support peut supporter jusqu'à 13,6 kg, soit bien plus que les modèles comparables. Sa construction robuste minimise les vibrations et garantit une projection stable.",
+      "[Design compact de 12,7 cm pour une installation élégante] : Ce Support de Projecteur compact ne descend qu'à 12,7 cm du plafond, offrant une esthétique épurée et discrète. La platine de plafond (16 x 11 cm) assure une fixation stable et sûre. Il permet un alignement rapide et précis, idéal pour les",
+      "[Installation facile et accessoires complets] : Kit de montage complet inclus : platine de plafond, plaque de liaison, clé hexagonale, 4 vis, 4 chevilles et 3 adaptateurs. Convient aux plafonds en béton, en bois et en brique. Remarque : ne convient pas aux plafonds en plaques de plâtre (type Placopl"
+     ]
+    },
+    {
+     "asin": "B0H6J655K2",
+     "titre": "Support de Plafond Videoprojecteur, Réglable 20-40cm, Rotation 360° | Aluminium Support Videoprojecteur Plafond, Universel Support de Projecteur Plafond pour Mini Projecteur, Caméscope",
+     "marque": "FerraDrend",
+     "rang": null,
+     "requete": "support plafond projecteur universel",
+     "details": [
+      "【Matériaux de haute qualité】Le support videoprojecteur est fabriqué en alliage d’aluminium de haute qualité. Il se caractérise par une construction robuste qui résiste à la rouille et à l’oxydation, supporte jusqu’à 5 kg et intègre une conception anti-vibrations pour garantir une image stable et san",
+      "【Réglable】Le support retroprojecteur peut être réglé de manière flexible de 20 cm à 40 cm, s’adaptant facilement à différents environnements d’installation. Le support de projecteur est équipé d’une rotule flexible et d’un pivot amorti, permettant une inclinaison de 90° et une rotation de 360°.",
+      "【Installation facile】Le support projecteur plafond est livré avec des vis de fixation et des chevilles murales. Il peut être installé directement à l’aide de la vis située en haut du support pour une mise en place simple, et le raccord fileté situé en bas permet un montage et un démontage faciles.",
+      "【Contenu de l’emballage】Le kit comprend 1 support de projecteur, 4 tubes d’extension et 4 vis. Le support dispose d’un canal creux à l’intérieur pour le passage des câbles, ce qui permet de faire passer le cordon d’alimentation directement à travers le tube pour un aspect plus épuré et plus esthétiq",
+      "【Large gamme d'applications】Le support de plafond videoprojecteur est équipé d'une vis universelle de 1/4 de pouce, ce qui le rend compatible avec la plupart des projecteurs, appareils photo numériques, caméscopes et caméras de surveillance."
+     ]
+    },
+    {
+     "asin": "B01LX8LGI0",
+     "titre": "deleyCON Support de Plafond pour Projecteur Universel Beamer +-25° - Pivotant à 360° - Jusqu'à 15 Kg - Distance de Plafond 215mm - Gestion des Câbles - Noir",
+     "marque": "deleyCON",
+     "rang": null,
+     "requete": "support plafond projecteur universel",
+     "details": [
+      "deleyCON Universel Beamer // Projecteur Support de Plafond // 215mm de Distance au Plafond // Rotation de 360° // +-25° Tilt // Jusqu'à 15kg",
+      "Universel pour tous les Projecteurs Standards // Simple, Rapide et sécuritaire // Positionnement parfait et aligné pour le Projecteur",
+      "Avec joint de cardan pour un alignement optimal // Rotation de 360° / +-25° Tilt // Jusqu'à 15 kg // Gestion des Câbles intégrée",
+      "Compatible avec tous les Beamers et Projecteurs courants // Distance des trous réglable universellement // Installation facile et rapide",
+      "Le mode d'emploi illustré et le guide d'Installation sont inclus // Vis pour rétro inclus (M4x16 M4x40 M5x16, M6x16, M6x40) // Vous plaît vérifier qui la vis téton requise pour votre Projecteur!"
+     ]
+    },
+    {
+     "asin": "B017NS65QO",
+     "titre": "deleyCON Support de Plafond pour Projecteur Universel Beamer +-25° - Pivotant à 360° - Jusqu'à 15 Kg - Distance de Plafond 215mm - Gestion des Câbles - Blanc",
+     "marque": "deleyCON",
+     "rang": null,
+     "requete": "support plafond projecteur universel",
+     "details": [
+      "deleyCON Universel Beamer // Projecteur Support de Plafond // 215mm de Distance au Plafond // Rotation de 360° // +-25° Tilt // Jusqu'à 15kg",
+      "Universel pour tous les Projecteurs Standards // Simple, Rapide et sécuritaire // Positionnement parfait et aligné pour le Projecteur",
+      "Avec joint de cardan pour un alignement optimal // Rotation de 360° / +-25° Tilt // Jusqu'à 15 kg // Gestion des Câbles intégrée",
+      "Compatible avec tous les Beamers et Projecteurs courants // Distance des trous réglable universellement // Installation facile et rapide",
+      "Le mode d'emploi illustré et le guide d'Installation sont inclus // Vis pour rétro inclus (M4x16 M4x40 M5x16, M6x16, M6x40) // Vous plaît vérifier qui la vis téton requise pour votre Projecteur!"
+     ]
+    },
+    {
+     "asin": "B0FRGC17QR",
+     "titre": "PUTORSEN Support Mural en L pour Projecteur, Support de Plafond Réglable avec Crochets, Charge Maximale 30 kg, Extension Universelle 15 cm, Montage Facile pour Home Cinéma et Bureau",
+     "marque": "PUTORSEN",
+     "rang": null,
+     "requete": "support plafond projecteur universel",
+     "details": [
+      "【Stabilité Maximale avec une Capacité de 30 kg】 Notre support offre une capacité de charge exceptionnelle allant jusqu'à 30 kg. Même les écrans de projection électriques lourds sont maintenus en toute sécurité et sans vibrations – pour une tranquillité et une sécurité durables",
+      "【Montage Simple en Quelques Minutes】 Le set complet inclut toutes les chevilles et vis nécessaires pour une installation rapide. La conception réfléchie en forme de L et des instructions claires vous guident étape par étape, que ce soit au plafond ou au mur",
+      "【Réglabilité pour un Positionnement Optimal】 Parfaitement adapté à la plupart des écrans de projection manuels et électriques. Les crochets de suspension réglables permettent la distance optimale par rapport au mur pour une image parfaite et sans interférence",
+      "【Conception Robuste】 Le revêtement résistant protège contre la corrosion et offre une finition discrète et moderne. Idéal pour une utilisation exigeante en home cinéma, salle de conférence, salle de classe ou pour des présentations",
+      "【Fixation Sûre sur Tous les Supports】 Ce support pour écran de projection assure une fixation fiable sur plaques de plâtre (avec chevilles incluses), bois, brique ou murs en béton"
+     ]
+    },
+    {
+     "asin": "B0CGVGS7SN",
+     "titre": "ONKRON Support Vidéoprojecteur Plafond et Mural, 10 kg, Orientable K3A-W | Fixation projecteur Plafond, Inclinaison à 30°, Hauteur réglable, pivotante, Murale, Home cinéma, Bureau & Classe, Blanc",
+     "marque": "ONKRON",
+     "rang": null,
+     "requete": "support plafond projecteur universel",
+     "details": [
+      "Support Projecteur Universel – ONKRON K3A-W est un support vidéoprojecteur plafond polyvalent, compatible avec la plupart des modèles pesant jusqu’à 10 kg. Ce support plafond videoprojecteur peut être installé aussi bien au plafond qu’au mur, offrant un angle d’inclinaison réglable de +30° à -30°.",
+      "Réglage Précis – Le support mural vidéoprojecteur permet une rotation horizontale jusqu’à 30° et un ajustement de la hauteur entre 290 et 390 mm, afin d’adapter la projection à la configuration de votre espace. Grâce à sa flexibilité d’installation, le support projecteur plafond assure une image par",
+      "Support Videoprojecteur Mural Pratique – Ce support de projecteur permet d’obtenir la position idéale pour vos séances cinéma, visioconférences ou présentations professionnelles. Sa conception ergonomique rend le réglage simple et rapide, tout en apportant une touche esthétique à votre intérieur.",
+      "Conception Robuste – Fabriqué en acier de haute qualité, le support pour vidéoprojecteur ONKRON K3A-W offre une excellente stabilité et durabilité. Son système de montage (75x310 mm) permet une compatibilité universelle avec la majorité des vidéoprojecteurs du marché.",
+      "Soin du Client – Le support video projecteur est livré avec tous les accessoires nécessaires et une notice d’installation claire. Chaque support pour videoprojecteur ONKRON fait l’objet d’un contrôle qualité rigoureux et d’un emballage renforcé, garantissant une livraison sûre et une installation sa"
+     ]
+    },
+    {
+     "asin": "B0DN59GY6Q",
+     "titre": "Support de plafond avec plateau pour Projecteur, hauteur réglable, support universel avec gestion des câbles dissimulée, installation sans perçage, charge maximale de 10 kg – Idéal pour le home cinéma",
+     "marque": "Putilsen Mount",
+     "rang": null,
+     "requete": "support plafond projecteur universel",
+     "details": [
+      "Utilisation polyvalente : Le support de projecteur Putilsen Mount est compatible avec la plupart des écrans de projecteur manuels et spectrum. Il peut également accueillir une caméra, un ordinateur portable ou d'autres appareils sur le plateau en métal de 350 mm x 220 mm, avec une capacité de charge",
+      "Hauteur réglable : Le bras s'étend de 360 mm à 550 mm depuis le plafond ou de 578 mm à 768 mm depuis le mur, permettant un positionnement optimal et une visualisation personnalisée.",
+      "Installation facile : Livré avec des instructions étape par étape et le matériel de montage pour une installation rapide. Fixez simplement le support au plafond ou au mur et placez le projecteur ou la caméra sur le plateau.",
+      "Gestion des câbles : Le système de gestion des câbles intégré permet de garder les câbles bien organisés pour un espace plus propre et professionnel.",
+      "Support client fiable : Inclus : support pour écran de projecteur, plateau, kit de montage et manuel d’utilisation. Notre équipe est à votre disposition pour toute question avant ou après l’achat."
+     ]
+    },
+    {
+     "asin": "B0F7QY4CHP",
+     "titre": "Salange Support de Videoprojecteur Projecteur Retroprojecteur sur Pied Table, Multi Angle Support Mural de Plafond Rotation à 360°, Compatible avec Les Projecteurs avec Filetage 1/4\",Noir",
+     "marque": "Salange",
+     "rang": null,
+     "requete": "fixation plafond vidéoprojecteur",
+     "details": [
+      "Stable et antidérapant:matériaux sélectionnés résistants à la corrosion avec des coussinets en silicone antidérapants sur la partie inférieure assurent un maintien sûr sans glissement. Le design tampon réduit efficacement les saccades d'image tout en protégeant le bureau pour une projection stable e",
+      "Projection sans interférence:Lors du montage au plafond, les ombres humaines sont évitées qui entravent la vision, et l'image est claire et claire. Même lorsque les gens bougent, le processus de visualisation ou de présentation n'est pas perturbé, ce qui permet une expérience visuelle fluide.",
+      "Réglage complet:permet une rotation libre à 360 °, un verrouillage d'angle par simple pression d'un bouton et un ajustement facile de la direction de projection. Que ce soit pour une projection en arrière-plan dans le home cinéma, une projection latérale de conférence ou une projection suspendue dan",
+      "Grande capacité de charge:le matériau métallique de qualité supérieure supporte de manière stable les appareils de moins de 3 kg et s'adapte à différents besoins de projection. Il offre trois possibilités de montage : table, plafond et montage mural flexible pour home cinéma, salles de conférence, s",
+      "Installation pratique:le projecteur se démonte et se démonte rapidement et sans outils, de sorte que la position peut être facilement ajustée à tout moment. Le design compact et pliable permet d'économiser de l'espace, se range et se transporte facilement, assure un environnement propre et attrayant"
+     ]
+    },
+    {
+     "asin": "B00PAVUZ9K",
+     "titre": "Duronic PB03XB Support pour vidéoprojecteur à fixer au plafond | Rotatif 360° Inclinable 30° Pivotant 20° Charge maximale 13,6 kg Bras extensible Idéal pour home cinema présentations",
+     "marque": "Duronic",
+     "rang": null,
+     "requete": "fixation plafond vidéoprojecteur",
+     "details": [
+      "Inclinable de haut en bas à 90°, pivotable de gauche à droite de 40° et rotatif à 360°. Une fois montée, la distance entre le plafond et le projecteur n’est que de 154 mm.",
+      "Nous utilisons des matériaux haute résistance pour construire nos supports, soyez ainsi assuré qu’une fois montée sur le plafond, ce support soutiendra des charges de 13,6 kg.",
+      "Ce support est très simple à attacher et tout est inclus (y compris la clé Allen et toutes les vis nécessaires à la bonne fixation des différents vidéoprojecteurs disponibles sur le marché). Veuillez-vous référer à la documentation de votre vidéoprojecteur. Nos supports permettent l'installation d'u",
+      "Tous les accessoires sont inclus et nos modèles sont compatibles avec presque tous les vidéoprojecteurs sur le marché (certains vidéoprojecteurs spécifiques et rares ne permettent pas une installation au plafond ou murale par défaut et nécessite l’achat d’un adaptateur supplémentaire. Veuillez-vous ",
+      "Duronic propose une large gamme d’accessoires pour vidéoprojecteurs. Quel que soit le type d’écran de projection (gamme TPS, FPS, EPS, MPS, APS, BPS, DPS) ou support mural (PB) / sur roulettes (WPS20), nous mettons à disposition une solution pour tout type d’installation."
+     ]
+    },
+    {
+     "asin": "B0H4N4BMP7",
+     "titre": "Voronetti Support de plafond pour projecteur - Compartiment d'alimentation intégré, charge 10 kg, longueur réglable 18-48 cm, articulation semi-sphérique 360°, câble caché",
+     "marque": "Voronetti",
+     "rang": null,
+     "requete": "fixation plafond vidéoprojecteur",
+     "details": [
+      "Structure robuste Al6063 + acier Q235 - Épaisseur 3,5 mm, charge maximale 10 kg. Plaque de montage élargie (24,7 × 15 cm) pour une répartition optimale de la charge – Stable même sur les plafonds en plaques de plâtre.",
+      "Compartiment d'alimentation intégré : le bloc d'alimentation disparaît à l'intérieur de la plaque de plafond. Pas de bloc d'alimentation apparent, pas de câbles suspendus, résultat d'installation professionnel.",
+      "Câble caché intégré – Passe-câble intérieur avec ouverture de 22 × 50 mm : spacieux pour l'anneau en ferrite de l'alimentation, le câble HDMI et le câble d'alimentation.",
+      "Articulation semi-sphérique à réglage continu – Rotation à 360 °, inclinaison ± 25 °. Vis métallique cannelée pour une fixation précise. Les connexions CNC de précision éliminent le jeu mécanique.",
+      "Longueur réglable de 18 à 48 cm - Système modulaire avec sections de 10 et 20 cm incluses (configurations : 18, 28, 48 cm). Filetage universel 1/4\" compatible avec la grande majorité des vidéoprojecteurs.",
+      "Qualité certifiée : testé avec des tests de charge statique, de traction et de résistance. Pour une utilisation en intérieur uniquement. Garantie 12 mois."
+     ]
+    },
+    {
+     "asin": "B0DTKT75ZF",
+     "titre": "Mimzemamz Support Videoprojecteur Mural Réglable à Rotation 360°, Fixation en Métal avec Adaptateur 1/4\" pour Home Cinéma, Bureau, Salle de Jeux",
+     "marque": "mimzemamz",
+     "rang": null,
+     "requete": "support mural vidéoprojecteur",
+     "details": [
+      "Support mural pour projecteur : supporte différents modèles de mini-projecteurs à trou unique avec vis standard 1/4\"(6mm/0.23 pouce) et jusqu'à 4.4 lbs de poids. Convient à la plupart des petits projecteurs. (Non compatible avec 0,15 pouce et 0,25 pouce, à confirmer avant la commande). Idéal pour le",
+      "Facile à ajuster : Le support mural pour le projecteur est entièrement réglable avec une inclinaison de +/- 180 degrés et une rotation de +/- 180 degrés. L'étrier de réglage de l'angle permet une rotation de 360 degrés. Convient aux projecteurs à courte focale.",
+      "Gain de place : le support plafond pour petit projecteur permet de gagner de la place et offre des positions de vision parfaites. La surface noire revêtue par poudre s'adapte bien à la plupart des environnements domestiques et de bureau.",
+      "Stable et durable : ce support mural pour projecteur est fabriqué en acier laminé à froid de haute qualité, avec un design et une structure très stables, et supporte des projecteurs jusqu'à 4,4 livres. Ce mini-support convient à la plupart des projecteurs ou autres appareils tels que les mini-projec",
+      "Facile à installer : Toutes les pièces nécessaires et les instructions d'installation sont fournies (REMARQUE : le projecteur N'EST PAS INCLUS !). Méthode d'installation : percez trois trous dans le mur et installez le support à l'aide des accessoires fournis. Fixez la tête universelle à l'avant du "
+     ]
+    },
+    {
+     "asin": "B0FZC1QBLR",
+     "titre": "MxSplorion Support Mural pour Projecteur, Support Projecteur Réglable Pivotant à 360°, Métallique avec Interface Filetée 1/4 Pouce, Plafond Vidéoprojecteur Cinéma Maison, Salle De Jeux, Bureau, Blanc",
+     "marque": "MxSplorion",
+     "rang": null,
+     "requete": "support mural vidéoprojecteur",
+     "details": [
+      "[Support Mural pour Projecteur] Notre support mural est équipé d'un filetage standard de 1/4 de pouce (6 mm). Il est compatible avec la plupart des projecteurs, caméras de surveillance et appareils photo numériques, constituant une solution idéale pour les systèmes home cinema de différentes tailles",
+      "[Support Réglable] Ce support pour projecteur peut être incliné de 180 degrés et pivoté, et est équipé d'une rotule pivotante à 360°de haute qualité qui vous offre un contrôle total sur le résultat de projection. Vous pouvez régler chaque angle souhaité pour profiter du meilleur confort visuel quell",
+      "[Stabilité] Notre support mural pour projecteur est fabriqué en acier laminé à froid, offrant une capacité de charge élevée, une structure stable et une longue durée de vie, avec un revêtement en poudre résistant à l'oxydation. Il convient parfaitement à une utilisation à domicile, au bureau ou en s",
+      "[Installation Simple] (Remarque : Ce produit ne contient pas de projecteur !) Le support pour projecteur est livré avec 3 vis et 3 chevilles en plastique. Il vous suffit de percer trois trous aux emplacements prévus sur le mur ou le plafond, d’insérer les chevilles puis de visser les vis – l’install",
+      "[Service Client] En cas de questions concernant l'installation ou l'utilisation, n'hésitez pas à nous contacter à tout moment. Nous vous proposerons une solution dans les 24 heures"
+     ]
+    },
+    {
+     "asin": "B07MJ6Q148",
+     "titre": "HFTEK Support mural universel pour projecteurs et projecteurs (FA03PRS)",
+     "marque": "HFTEK",
+     "rang": null,
+     "requete": "support mural vidéoprojecteur",
+     "details": [
+      "Support stable et pratique pour votre vidéoprojecteur",
+      "Réglage facile pour une image parfaite",
+      "La gestion sophistiquée des câbles fait disparaître facilement les câbles gênants",
+      "Matériaux de qualité supérieure et fiables et design attrayant",
+      "Compatible avec les projecteurs les plus courants grâce au système de fixation flexible"
+     ]
+    },
+    {
+     "asin": "B0G6Z769VR",
+     "titre": "Support Videoprojecteur, support projecteur, Réglage Rotatif à 360° | Interface Universelle à Vis 1/4 Pouce, pour Aux Chambres à Coucher, Bureaux et Home Cinémas",
+     "marque": "Noviatrix",
+     "rang": null,
+     "requete": "support mural vidéoprojecteur",
+     "details": [
+      "【Support Renforcé en Métal】 : Fabriqué en fer épais, support videoprojecteur plafond bénéficie d'une structure robuste avec une capacité de charge exceptionnelle. Il supporte en toute sécurité la plupart des projecteurs compacts, caméras d'action et équipements de surveillance, éliminant ainsi les o",
+      "【Dimensions Compatibles】 : Support projecteur doté d'une interface universelle à vis de 1/4 pouce (6 mm/0.23 in), d'un bras unique de 20 cm et d'un poids d'environ 300 g. Convient à divers projecteurs compacts grâce à sa grande compatibilité, permettant un positionnement polyvalent pour placer l'équ",
+      "【Réglage Libre à 360°】 : La tête support retroprojecteur-top prend en charge une rotation à 360° + un réglage d'inclinaison à 90° + un réglage à 180° du bras unique. Réglez de manière flexible l'angle et la direction de projection de votre appareil. Que ce soit en projection frontale, latérale ou su",
+      "【Deux Options de Montage】 : Fourni avec 2 vis et 2 boulons d'expansion, support projecteur plafond prend en charge le montage par perçage sans outils complexes. Adapté aux locataires comme aux propriétaires, il permet de gagner de la place tout en garantissant une installation sûre et stable.",
+      "【Compatibilité Multi-Scénarios】 : Compatible avec divers projecteurs compacts, support videoprojecteur sur pied permet également de monter des caméras d'action, des caméras de surveillance et des appareils similaires. Alliant praticité et polyvalence, il répond à divers besoins dans les domaines du "
+     ]
+    },
+    {
+     "asin": "B0FT7V4H32",
+     "titre": "mimzemamz Support Videoprojecteur Mural, Support Projecteur Réglable Rotation à 360°, Supports Retroprojecteur en Métal avec Adaptateur 1/4\" pour Home Cinéma, Bureau, Salle de Jeux, Blanc",
+     "marque": "mimzemamz",
+     "rang": null,
+     "requete": "support mural vidéoprojecteur",
+     "details": [
+      "Support mural pour projecteur : compatible avec différents modèles de mini-projecteurs à un seul trou avec des vis standard de 1/4\" (6 mm/0,23 pouce) et pesant jusqu'à 4,4 lb. Convient à la plupart des petits projecteurs. (Non compatible avec les modèles 0,15 pouce et 0,25 pouce, veuillez vérifier a",
+      "Facile à régler : le support mural pour projecteur est entièrement réglable avec une inclinaison de +/- 180 degrés et une rotation de +/- 180 degrés. Le support à angle réglable permet une rotation à 360 degrés. Convient aux projecteurs à courte focale",
+      "Peu encombrant : le support de plafond pour petit projecteur permet de gagner de la place et offre des angles de vision parfaits. La surface revêtue de poudre blanche s'intègre bien dans la plupart des environnements domestiques et professionnels",
+      "Stable et durable : ce support mural pour projecteur est fabriqué en acier laminé à froid de haute qualité, avec une conception très stable et une structure robuste, et peut supporter des projecteurs pesant jusqu'à 2 kg. Ce mini-support convient à la plupart des projecteurs ou autres appareils tels ",
+      "Facile à installer : toutes les pièces et instructions nécessaires au montage sont fournies (REMARQUE : le projecteur n'est PAS INCLUS !). Méthode d'installation : percez trois trous dans le mur et installez le support à l'aide des accessoires fournis. Fixez la tête universelle à l'avant du support "
+     ]
+    },
+    {
+     "asin": "B06X6N5H5G",
+     "titre": "Universel Support de Plafond pour projecteur inclinable +- 25 °, pré-installé, jusqu'à 20 kg capacité 150mm - 650mm, Blanc",
+     "marque": "Unicview",
+     "rang": null,
+     "requete": "support mural vidéoprojecteur",
+     "details": [
+      "✅ Universel projecteur support de plafond 15cm - 65cm de distance au plafond / +-25° tilt / jusqu'à 20kg",
+      "✅ Compatible avec toutes les marques de projecteurs, peut être configuré de 4 à 1 bras, installation facile et une grande qualité pouvant supporter jusqu'à 20 kg",
+      "✅ Il peut être ajusté d’une hauteur de 15cm à un maximum de 65cm, à l’intérieur du tube pouvant stocker les câbles du vidéoprojecteur",
+      "✅ Comprend tous les accessoires pour l'installation du projecteur / ne nécessite pas de connaissances pour l'installation",
+      "✅ Compatible avec toutes les marques: Optoma / Benq / Acer / Sony / Epson / Vivitek / Viewsonic / Unicview / Luximagen / Xsagon / Seelumen ..."
+     ]
+    },
+    {
+     "asin": "B0FP53QSMW",
+     "titre": "Support Videoprojecteur Mural,Support de Projecteur Pivotant à 360° avec Interface Filetée 1/4 Pouce, Supports de Projecteurs à Fixation Murale/Au Plafond pour Home Cinéma, Salles Jeux, Bureaux",
+     "marque": "SANLIUBA",
+     "rang": null,
+     "requete": "support mural vidéoprojecteur",
+     "details": [
+      "Portabilité et flexibilité : Support videoprojecteur ce support s'adapte facilement à différents scénarios. Sa conception pliable vous permet de réduire le support à une taille compacte, ce qui le rend idéal pour les salons, les chambres, les salles de réunion ou les espaces extérieurs.",
+      "Fonction télescopique : Support projecteur l'extension télescopique jusqu'à 40 cm permet de régler la hauteur afin de s'adapter à différentes tailles de pièces et distances de projection. Vous pouvez ainsi toujours obtenir un centrage précis sur l'écran.",
+      "Tête pivotante à 120 degrés : Supports pour vidéoprojecteurs la tête pivotante de ce support permet un réglage fin horizontal et vertical de l'angle de projection. Idéal pour les projections latérales ou en hauteur, il est parfait pour les combles inclinés ou les surfaces murales irrégulières.",
+      "Optimisation de l'espace : Support pour videoprojecteur libérez de l'espace sur votre bureau ou au sol grâce à ce support plafond. Il élimine l'encombrement et est idéal pour les espaces de vie limités ou les environnements ordonnés, car il peut être installé au mur ou au plafond.",
+      "Réglage libre de l'angle : Pieds pour vidéoprojecteurs grâce à la combinaison d'un système télescopique et d'une fonction rotative, vous pouvez modifier rapidement l'angle de projection sans avoir à démonter et remonter l'appareil à plusieurs reprises. Cela augmente non seulement l'efficacité opérat"
+     ]
+    },
+    {
+     "asin": "B0DTJPWLBC",
+     "titre": "Support de Projecteur, Support Mural de Beamer en Métal, Support de Projecteur Multi Angle Réglable, pour Projecteurs et les Supports de Surveillance, avec Interface à Vis 1/4 Pouce et Bras Articulé",
+     "marque": "momgyaamz",
+     "rang": null,
+     "requete": "support mural vidéoprojecteur",
+     "details": [
+      "Compatibilité：Ce support de projecteur blanc, doté d'un filetage de fixation de 1/4 pouce (6 mm), est compatible avec une multitude de projecteurs, d'appareils photo et de flashes. Cela inclut les caméras d'action telles que les GoPro, les projecteurs traditionnels, les reflex numériques et bien d'a",
+      "Bras pliable de 40 cm：La tige de support de ce support de projecteur blanc peut être étirée de 20 cm à 40 cm. De plus, l'angle d'inclinaison est réglable jusqu'à 90°. Cela vous permet de régler facilement l'angle souhaité pour répondre à vos besoins dans diverses positions et angles, que ce soit pou",
+      "Tête réglable：Le support de projecteur blanc peut être incliné de 90°. Cette tête réglable offre une projection fiable et stable, quelle que soit la direction. Que vous projetiez vers le haut, vers le bas ou de côté, vous bénéficierez d'un angle de visionnage confortable. Elle répond parfaitement au",
+      "Plug - in : montage invisible：Le montage invisible de ce support de projecteur blanc permet d'économiser de la place. Il est rapide à installer et peut être facilement fixé au mur de votre chambre, salon ou salle de conférence. Fabriqué en matériau métallique de haute qualité, il est robuste, résist",
+      "Stabilité du projecteur：Le support de projecteur blanc est composé de barres de soutien solides et épaissies, entièrement en métal. Sa base améliorée est solide et structurellement stable. Avec une capacité de charge de 3 kg, ce choix de matériau garantit une fixation sûre et stable pour votre proje"
+     ]
+    },
+    {
+     "asin": "B0HG9CBL9X",
+     "titre": "Support Vidéoprojecteur Mural avec Tiroir, Étagère Projecteur, 10 kg | 2-en-1 étagère ou suspension. Tiroir pour télécommandes, câbles & adaptateurs. Façade en bois, jusqu'à 10 kg",
+     "marque": "PUTORSEN",
+     "rang": null,
+     "requete": "support mural vidéoprojecteur",
+     "details": [
+      "2 EN 1 : ÉTAGÈRE OU SUSPENSION - Posez votre vidéoprojecteur sur l'étagère ou fixez-le en suspension au mur. Deux options d'installation pour s'adapter à votre espace et à votre angle de projection.",
+      "TIROIR DE RANGEMENT - Un tiroir pratique pour ranger télécommandes, câbles HDMI, adaptateurs et accessoires. Gardez tout à portée de main et dites adieu aux câbles emmêlés.",
+      "DÉTAIL EN BOIS - Le produit est blanc dans son ensemble ; seule la face du tiroir qui vous fait face (côté poignée) est en bois. Une touche chaleureuse et élégante pour votre salon ou votre home cinéma.",
+      "4.CHARGE UTILE 10 KG - Dimensions : 29 x 28 cm. Supporte jusqu'à 10 kg en toute sécurité, suffisant pour la plupart des vidéoprojecteurs, box, lecteurs et consoles.",
+      "Tout est fourni : étagère murale avec tiroir, vis, chevilles et guide illustré. Passe-câbles pré-percés pour garder les fils invisibles. Fixation dans les montants ou mur standard."
+     ]
+    },
+    {
+     "asin": "B0GZP1TGKT",
+     "titre": "PUTORSEN Support Mural pour Projecteur Pliable Flip Down jusqu'à 10kg | Plat comme un cadre photo inutilisé, Montage simple et rapide. Pour home cinéma, bureau, réunions",
+     "marque": "PUTORSEN",
+     "rang": null,
+     "requete": "support mural vidéoprojecteur",
+     "details": [
+      "Design Rabattable Gain de Place – Optimisez Votre Espace: Ce support mural pour projecteur s’aplatit contre le mur comme un cadre photo lorsqu’il n’est pas utilisé. Rabattez-le en quelques secondes pour installer votre projecteur, puis remontez-le pour récupérer tout l’espace de votre pièce.",
+      "Cadre Photo Décoratif – Un Support qui Se Fond dans le Décor: Contrairement aux étagères ordinaires, ce support vous permet d’accrocher une estampe, un papier décoratif ou une affiche sur sa surface. Une fois relevé, il ressemble à un cadre photo accroché au mur. Fini le matériel encombrant qui gâch",
+      "Construction Robuste – Une Capacité de Charge de 10 kg: Fabriqué en acier renforcé avec une capacité de 10 kg, ce support rabattable soutient la plupart des mini-projecteurs, projecteurs portables, appareils de streaming et même les petits ordinateurs portables. Votre équipement reste parfaitement s",
+      "Grand Plateau – Veuillez Comparer les Dimensions Avant l’Achat: Le plateau mesure 33,5 x 27,4 cm – assez grand pour accueillir un projecteur, une console de jeux, des télécommandes ou un routeur Wi-Fi. Avant d’acheter, mesurez la base de votre appareil et comparez-la à nos dimensions pour un ajustem",
+      "Applications Variées & Montage Mural Facile: Ce support pour projecteur convient aux salons, chambres et bureaux à domicile. Il peut être monté sur des cloisons sèches (avec montants), des murs en brique, en béton ou en bois. Toutes les vis, chevilles et un manuel d’installation détaillé sont inclus"
+     ]
+    },
+    {
+     "asin": "B0CBR7B6TG",
+     "titre": "CAHAYA Support Vidéoprojecteur sur Pied Réglable, Charge 10kg | Plateau Inclinable, sangles de sécurité, structure stable, compatible ordinateur portable et DJ, home cinéma, bureau",
+     "marque": "CAHAYA",
+     "rang": null,
+     "requete": "support vidéoprojecteur sur pied",
+     "details": [
+      "ADAPTABILITÉ UNIVERSELLE : Notre trépied vidéoprojecteur CAHAYA est hautement adaptable et compatible avec presque tous les modèles de projecteurs. Nous fournissons des coussinets en éponge et des sangles à ressort avec le support pour augmenter la friction entre le support et le projecteur, en veil",
+      "TRÉPIED DE PROJECTEUR RÉGLABLE : Le trépied de sol portable est équipé d'un plateau inclinable réglable avec une surface de 40,6 x 28 cm. Sa hauteur est réglable de 66 à 131 cm, permettant d'obtenir un angle de projection optimal selon vos besoins.",
+      "CONCEPTION UNIQUE DE VERROUILLAGE ANTI-GLISSEMENT: Notre support de projecteur a une conception anti-glissement unique, qui améliore la stabilité du support après avoir ajusté la hauteur, garantissant que le projecteur reste toujours sûr et stable. Cette conception vous permet d'utiliser votre proje",
+      "FORTE CAPACITÉ DE CHARGE : Notre support de projecteur adopte une structure de trépied en métal de haute qualité. Cette structure offre une stabilité suffisante et le support peut supporter un poids allant jusqu'à 22 lb, répondant pleinement aux exigences de la plupart des projecteurs.",
+      "ANGLE DE PANNEAU RÉGLABLE : Notre support de projecteur peut incliner le panneau à un angle de 180 degrés, et il vous suffit de tourner le bouton sous le panneau pour régler facilement l'angle. Cette conception vous permet de régler facilement l'angle de projection et, lorsqu'il n'est pas utilisé, l"
+     ]
+    },
+    {
+     "asin": "B0C3VRF3J1",
+     "titre": "CAHAYA Support Vidéoprojecteur sur Roulettes Réglable Charge 10kg | Plateau inclinable 180°, compatible PC portable, bureau, home cinéma et réunions",
+     "marque": "CAHAYA",
+     "rang": null,
+     "requete": "support vidéoprojecteur sur pied",
+     "details": [
+      "Compatibilité polyvalente : notre support de projecteur CAHAYA est hautement adaptable et compatible avec presque tous les modèles de projecteurs. Nous fournissons des coussinets en éponge et des sangles à ressort avec le support pour augmenter la friction entre le support et le projecteur, en veill",
+      "ROULETTES OMNIDIRECTIONNELLES : Le support du projecteur est livré avec 4 roulettes (1 de rechange), permettant un déplacement et un réglage faciles de la distance de projection dans la pièce/l'espace de réunion. Les roulettes sont équipées d'un mécanisme de verrouillage, garantissant que le support",
+      "SUPPORT DE PROJECTEUR RÉGLABLE EN HAUTEUR : Notre support de projecteur permet un réglage flexible de la hauteur avec une simple torsion du bouton sur le poteau. La hauteur peut être ajustée de 29 à 65 pouces, ce qui vous permet de régler facilement la hauteur du support pour assurer une projection ",
+      "FORTE CAPACITÉ DE POIDS : Notre support de projecteur adopte une structure de trépied en métal de haute qualité. Cette structure offre une stabilité suffisante et le support peut supporter un poids allant jusqu'à 22 lb, répondant pleinement aux exigences de la plupart des projecteurs.",
+      "PANNEAU RÉGLABLE EN INCLINAISON : Notre support de projecteur vous permet de régler l'angle du panneau jusqu'à 180 degrés en tournant simplement le bouton situé sous le panneau. Cette conception offre un positionnement de projection pratique et un rangement facile lorsqu'il n'est pas utilisé."
+     ]
+    },
+    {
+     "asin": "B0DK8QKHW7",
+     "titre": "CAHAYA Support de Projecteur Mobile sur Pied avec Roulettes Métalliques | Pied Polyvalent, Plateau Réglable 71-137 cm, Rotation 180°, Charge 14 kg, Idéal pour Projecteurs, Ordinateurs, Partitions",
+     "marque": "CAHAYA",
+     "rang": null,
+     "requete": "support vidéoprojecteur sur pied",
+     "details": [
+      "Mobilité Pratique et Stabilité Fiable: Le support vidéoprojecteur sur pied est équipé de 4 roulettes pivotantes (avec une roue de rechange incluse). Fabriqué en métal robuste, il garantit des déplacements silencieux et durables. Les roulettes avec freins empêchent tout mouvement ou inclinaison indés",
+      "Réglage Flexible de la Hauteur et de l'Angle: La hauteur du trépied vidéoprojecteur est ajustable entre 71 et 137 cm grâce à un bouton pratique. De plus, le plateau pivote à 180°, permettant un positionnement précis pour une projection optimale et un rangement simplifié lorsqu'il n'est pas utilisé. ",
+      "Grande Capacité et Design à Plateaux Multiples: Grâce à sa structure en trépied métallique, ce support vidéoprojecteur peut supporter jusqu'à 14 kg, le rendant compatible avec la majorité des vidéoprojecteurs. Livré avec deux plateaux supplémentaires et un support pour téléphone, il permet l’utilisa",
+      "Compatibilité Polyvalente et Protection Sécurisée: Ce support pour vidéoprojecteur est équipé de coussinets en mousse et de sangles à ressort qui augmentent la friction pour sécuriser vos appareils. Compatible avec presque tous les modèles de projecteurs, il peut également accueillir des ordinateurs",
+      "Facile à Transporter et Adapté à Divers Scénarios: Avec son design démontable, ce support vidéoprojecteur sur pied peut être assemblé ou démonté en quelques minutes, le rendant facile à transporter. Ce pied vidéoprojecteur est idéal pour une utilisation dans des environnements variés : maison, réuni"
+     ]
+    },
+    {
+     "asin": "B0G4F7LH3Z",
+     "titre": "VEVOR Support de Projecteur sur Pied, Rotation Horizontale à 360 Degrés | Support Vidéoprojecteur Hauteur Réglable de 77 à 161 cm, Stand de Vidéoprojecteur, Avec Plateau, Pour Réunions Maison Bureau",
+     "marque": "VEVOR",
+     "rang": null,
+     "requete": "support vidéoprojecteur sur pied",
+     "details": [
+      "Cadre de support robuste : Notre support pour projecteur est doté d'une tige de support en fer avec une base en fer de 4 mm d'épaisseur et d'un plateau en ABS renforcé pouvant supporter jusqu'à 5 kg. Sa conception robuste minimise les oscillations et l'inclinaison, assurant ainsi la stabilité des im",
+      "Plateau flexible pour équipement : Doté d'un plateau de 400 x 300 x 8 mm (15,75 x 11,81 x 0,31 pouce), ce chariot pour projecteurs maintient vos projecteurs, ordinateurs portables, caméras ou enceintes en toute sécurité grâce à des sangles et des rebords surélevés. Son large plateau et son cadre sta",
+      "Hauteur réglable : Ce support de projecteur se règle en hauteur sans outil grâce à une perche télescopique de 770 à 1 610 mm. Idéal pour une projection depuis son canapé, des présentations au bureau ou en extérieur, il permet de trouver rapidement l'angle idéal et de bénéficier d'une expérience de p",
+      "Léger et portable : Ce support mobile pour projecteur et ordinateur portable est doté d'une base en fer plat de 300 x 300 mm pour une surface de contact accrue. Pesant seulement 3,85 kg, il se déplace facilement tout en restant stable. Idéal pour les home cinémas, les bureaux ou les salles de classe",
+      "Montage facile : Conçu pour être pratique, le support roulant pour ordinateur portable VEVOR permet un montage direct sur cardan ou plateau. Les outils et instructions fournis permettent un montage rapide et indépendant. Son design pliable permet un gain de place, tandis que sa portabilité le rend i"
+     ]
+    },
+    {
+     "asin": "B0H359G9X7",
+     "titre": "Magcubic Support Projecteur Portable, Pliable, Réglable en Hauteur 48-119CM | Tragfhigkeit 5kg, Compatible avec HY300Pro, HY300Pro+, HY300Ultra, HY300Max, HY300GT, HY310, HY300F, HY320F, HY320Pro",
+     "marque": "Magcubic",
+     "rang": null,
+     "requete": "support vidéoprojecteur sur pied",
+     "details": [
+      "Trépied de projecteur portable tout-en-un sans installation : Ce support de projecteur adopte une conception intégrée sans assemblage compliqué. Déployez simplement les pieds du trépied sur une surface plane pour une mise en place rapide. Après utilisation, abaissez la tige principale et repliez com",
+      "Réglage précis de hauteur et d’angle polyvalent : Équipé de boutons de verrouillage sécurisés, ce trépied permet un réglage libre de la hauteur, adapté à une utilisation sur table et à la projection au sol en hauteur. La plateforme supérieure pivote à 360°, vous autorisant d’ajuster librement les an",
+      "Stabilité renforcée pour équipements professionnels : Conçu avec des tubes de fer métallique épaissis et des accessoires en plastique ABS résistant à l’usure. Sa base triangulaire stable empêche les oscillations et garantit un maintien sécurisé de tous vos appareils légers. Il supporte parfaitement ",
+      "Conception compacte et gain de place : La hauteur du trépied est réglable de 38 à 47 pouces. Une fois replié, il ne mesure que 20 x 4 pouces, ultra-pratique pour les déplacements. Sa taille réduite après pliage occupe très peu d’espace et se range facilement dans vos placards ou les coins de la pièc",
+      "Compatibilité universelle étendue : Doté d’une vis universelle 1/4 pouce, ce trépied portable est compatible avec la plupart des projecteurs, anneaux lumineux, supports de smartphone et autres appareils. Il convient parfaitement pour un usage au bureau, en classe, lors de présentations, de voyages, "
+     ]
+    },
+    {
+     "asin": "B0FD3DBYJX",
+     "titre": "Aurzen Support de projecteur réglable 43,9–110 cm, filetage 6,35 mm | Réglable de 43,9 à 110 cm, compatible avec la plupart des projecteurs, dont Aurzen, Epson, Yaber et TMY.",
+     "marque": "Aurzen",
+     "rang": null,
+     "requete": "support vidéoprojecteur sur pied",
+     "details": [
+      "Hauteur réglable de 44 à 110 cm : la colonne améliorée vous permet de régler le projecteur au niveau des yeux pour un canapé, une table de chevet ou debout. Tournez pour verrouiller la hauteur en quelques secondes pour une position de visualisation confortable.",
+      "Large compatibilité 6,35 mm : le support à vis standard de 6,35 mm s'adapte à la plupart des projecteurs, appareils photo et webcams avec un trou fileté de 6,35 mm. Compatible avec les projecteurs Aurzen D1, D1G, D1 Pro, BOOM 3, BOOM Mini, BOOM Air, TMY, HAPPRUN, Epson, XGIMI, Anker, ELEPHAS, et plu",
+      "Rotation à 360° et tête sphérique inclinable à 90° : visez précisément votre image pour la projection avant, latérale ou vers le haut. La tête sphérique en métal maintient fermement les angles afin que votre image reste alignée pendant l'utilisation.",
+      "Base stable et lestée et tube en acier : un tube épais en acier au carbone et une base circulaire lourde avec patins antidérapants maintiennent le support stable sur les sols communs (bois dur/carrelage/stratifié). Prend en charge les appareils jusqu'à 3 kg.",
+      "Installation rapide, sans outil et faible encombrement : s'assemble en quelques minutes avec une base arrondie qui minimise le risque de trébuchement et s'adapte aux espaces restreints, idéal pour le home cinéma, les présentations de bureau ou les salles de classe.",
+      "Avant d'acheter : vérifiez que votre appareil a un trou de vis de 6,35 mm et pèse ≤ 3 kg"
+     ]
+    },
+    {
+     "asin": "B098R2XQXX",
+     "titre": "StarTech Support Mobile Projecteur et Ordinateur Portable (ADJPROJCART) | Réglable en hauteur, 2 étagères, Chariot à roulettes verrouillables, Table",
+     "marque": "StarTech",
+     "rang": null,
+     "requete": "support vidéoprojecteur sur pied",
+     "details": [
+      "SUPPORT POUR ORDINATEUR PORTABLE ET PROJECTEUR MOBILE : ce chariot mobile robuste est doté de 2 étagères (à différentes hauteurs) pouvant chacune supporter 10 kg ; ce chariot à roulettes robuste est doté d'une base solide (45,5 cm x 50,2 cm) avec des roulettes verrouillables",
+      "PLATEAU SUPÉRIEUR RÉGLABLE EN HAUTEUR : plateau supérieur ventilé avec une surface de 35 cm x 30 cm ; inclinaison manuelle de +/-12&deg ; la hauteur est réglable de 95 cm à 145 cm à partir du sol à l'aide de boutons réglables manuellement",
+      "PLATEAU INFÉRIEUR : le plateau ventilé permet de garder les appareils au frais ; sa surface est de 36,3 cm x 30 cm et sa hauteur est de 68,5 cm",
+      "CONFIGURATION FLEXIBLE : installez une station de présentation dotée d'un projecteur et d'un ordinateur portable pour transporter facilement le chariot entre les salles de classe, les salles de réunion/salles de conférence ; placez votre projecteur et votre ordinateur portable sur les deux étagères ",
+      "SÉCURISEZ ET ORGANISEZ LES APPAREILS : support de projecteur portable avec plates-formes robustes dotées de rebords de sécurité pour maintenir les appareils en place ; de fines ouvertures peuvent être utilisées pour faire passer des sangles afin de fixer les appareils (sangles non incluses) ; compre"
+     ]
+    },
+    {
+     "asin": "B0FQJK61QK",
+     "titre": "TTISJHK Support de projecteur réglable en hauteur de 65 à 120 cm, pivotant à 360° et inclinable à 90 ° avec pied en métal stable, support universel pour home cinéma, bureau et présentations",
+     "marque": "TTISJHK",
+     "rang": null,
+     "requete": "pied vidéoprojecteur réglable",
+     "details": [
+      "Hauteur réglable et flexible : le support de projecteur peut être réglé en continu de 65 à 120 cm et offre l'angle idéal pour le home cinéma, le bureau et l'école avec une rotation à 360 ° et une inclinaison à 90 °.",
+      "Construction robuste : fabriqué en acier au carbone allié avec peinture par pulvérisation, résistant aux rayures, inoxydable et durable. La base de 27 x 27 cm assure une stabilité sûre jusqu'à 3 kg.",
+      "Design convivial : les coussinets de sol en EVA empêchent les glissements et les dommages au sol, tandis que les bords lisses assurent la sécurité et une manipulation confortable.",
+      "Montage et nettoyage rapides : grâce à sa structure simple, l'installation est possible en quelques étapes sans outils. Les surfaces lisses sont faciles à nettoyer avec un chiffon.",
+      "Large compatibilité : convient aux projecteurs avec filetage de 1/4\", idéal pour le salon, la chambre à coucher, le bureau, la salle de classe ou les salles de présentation."
+     ]
+    },
+    {
+     "asin": "B0GFDFBJZ6",
+     "titre": "VEVOR Support de Projecteur avec Roulettes, Stand de Vidéoprojecteur | Support Vidéoprojecteur sur Pied, Avec Hauteur Réglable de 86 à 136 cm, Avec 2 Plateaux, Pour Cinéma en Plein Air, Réunions",
+     "marque": "VEVOR",
+     "rang": null,
+     "requete": "pied vidéoprojecteur réglable",
+     "details": [
+      "Support de poids stable : Construit avec une tige en fer et une base en L, ce support pour projecteur comprend un grand plateau épais en ABS (5 kg) et un petit plateau en acier au carbone (5 kg). Sa structure stable minimise les vibrations et l'inclinaison, assurant une projection claire et stable e",
+      "Espace de rangement étendu : Équipé de deux plateaux (un grand de 400 x 300 mm et un petit de 255 x 350 mm), notre chariot pour projecteurs accueille vos projecteurs, ordinateurs portables et appareils audio en toute sécurité. Sangles et bords surélevés pour éviter les glissements et offrir un espac",
+      "Réglage flexible de la hauteur : Ce support pour projecteur se règle en hauteur sans outil grâce à une perche télescopique de 860 à 1 360 mm. Idéal pour les soirées cinéma, les conférences ou les divertissements en extérieur, il permet de régler l'angle idéal pour une visualisation stable et confort",
+      "Mobilité optimale : Doté de roulettes verrouillables, notre chariot pour projecteur est facile à déplacer tout en restant stable. Sa conception adaptable s'intègre parfaitement aux home cinémas, bureaux ou salles de classe, offrant une mobilité aisée tout en assurant une base solide et fiable pour d",
+      "Montage facile : Grâce aux outils et aux instructions fournis, ce trépied pour projecteur VEVOR peut être assemblé rapidement par une seule personne. Son design pliable permet un gain de place et un transport aisé, s'adaptant à de nombreux environnements, à la maison, au bureau ou en déplacement, po"
+     ]
+    }
+   ]
+  },
+  "produits": {
+   "B00XI87KV8": {
+    "image": "https://m.media-amazon.com/images/I/41YUHH4yLqL._SL500_.jpg",
+    "prix": 11.99
+   },
+   "B0CCL1VFS9": {
+    "image": "https://m.media-amazon.com/images/I/21TnzxLrl0L._SL500_.jpg",
+    "prix": 14.99
+   },
+   "B07MSYK43S": {
+    "image": "https://m.media-amazon.com/images/I/31BmJWeQJRL._SL500_.jpg",
+    "prix": 15.97
+   },
+   "B0831HHV7Y": {
+    "image": "https://m.media-amazon.com/images/I/21ALr2xFwDL._SL500_.jpg",
+    "prix": 24.69
+   },
+   "B0CGZ2B4TQ": {
+    "image": "https://m.media-amazon.com/images/I/31v1oXGR+wL._SL500_.jpg",
+    "prix": 11.99
+   },
+   "B0FMJWXPV6": {
+    "image": "https://m.media-amazon.com/images/I/41M1e4F7wPL._SL500_.jpg",
+    "prix": 16.49
+   },
+   "B0G523S8W4": {
+    "image": "https://m.media-amazon.com/images/I/31RdIargAGL._SL500_.jpg",
+    "prix": 39.99
+   },
+   "B081Z3V8Z2": {
+    "image": "https://m.media-amazon.com/images/I/41wjNUtBHOS._SL500_.jpg",
+    "prix": 28.99
+   },
+   "B0CRB12JTN": {
+    "image": "https://m.media-amazon.com/images/I/31nyfdbTXcL._SL500_.jpg",
+    "prix": 21.99
+   },
+   "B07W3BSGFK": {
+    "image": "https://m.media-amazon.com/images/I/31oOXZ8c24L._SL500_.jpg",
+    "prix": 13.59
+   },
+   "B0GS6KDMDH": {
+    "image": "https://m.media-amazon.com/images/I/416gYhzjndL._SL500_.jpg",
+    "prix": 19.98
+   },
+   "B0BWCN9VDD": {
+    "image": "https://m.media-amazon.com/images/I/31uP41tsSGL._SL500_.jpg",
+    "prix": 25.99
+   },
+   "B07YXM23K9": {
+    "image": "https://m.media-amazon.com/images/I/31VE94R-HIL._SL500_.jpg",
+    "prix": 24.69
+   },
+   "B0BCGG18KC": {
+    "image": "https://m.media-amazon.com/images/I/319e5ZffvkL._SL500_.jpg",
+    "prix": 15.99
+   },
+   "B01LYMSPK2": {
+    "image": "https://m.media-amazon.com/images/I/31glSeC9YUL._SL500_.jpg",
+    "prix": 29.75
+   },
+   "B0G4QJP2J6": {
+    "image": "https://m.media-amazon.com/images/I/41D9nx3R4+L._SL500_.jpg",
+    "prix": 26.9
+   },
+   "B0GXF1W7W1": {
+    "image": "https://m.media-amazon.com/images/I/31AifOKGJ-L._SL500_.jpg",
+    "prix": 119
+   },
+   "B0G5PZK5ZN": {
+    "image": "https://m.media-amazon.com/images/I/31A9y4f-mqL._SL500_.jpg",
+    "prix": 39.99
+   },
+   "B0G3VTZY29": {
+    "image": "https://m.media-amazon.com/images/I/41SHwXqIb4L._SL500_.jpg",
+    "prix": 21.69
+   },
+   "B0H7154RKR": {
+    "image": "https://m.media-amazon.com/images/I/31Uxr396iGL._SL500_.jpg",
+    "prix": 23.36
+   },
+   "B0H6J655K2": {
+    "image": "https://m.media-amazon.com/images/I/31cHpQEfnbL._SL500_.jpg",
+    "prix": 11.99
+   },
+   "B01LX8LGI0": {
+    "image": "https://m.media-amazon.com/images/I/41LAzieRvDL._SL500_.jpg",
+    "prix": 34
+   },
+   "B017NS65QO": {
+    "image": "https://m.media-amazon.com/images/I/315oEjbYN+L._SL500_.jpg",
+    "prix": 34
+   },
+   "B0FRGC17QR": {
+    "image": "https://m.media-amazon.com/images/I/31wP+mE4CxL._SL500_.jpg",
+    "prix": 14.24
+   },
+   "B0CGVGS7SN": {
+    "image": "https://m.media-amazon.com/images/I/313ESppcjWL._SL500_.jpg",
+    "prix": 33.99
+   },
+   "B0DN59GY6Q": {
+    "image": "https://m.media-amazon.com/images/I/31wlwXEMXLL._SL500_.jpg",
+    "prix": 43.99
+   },
+   "B0F7QY4CHP": {
+    "image": "https://m.media-amazon.com/images/I/41ujZzKHJKL._SL500_.jpg",
+    "prix": 16.99
+   },
+   "B00PAVUZ9K": {
+    "image": "https://m.media-amazon.com/images/I/41bOUO-yicS._SL500_.jpg",
+    "prix": 25.99
+   },
+   "B0H4N4BMP7": {
+    "image": "https://m.media-amazon.com/images/I/51r6BGZSgkL._SL500_.jpg",
+    "prix": 101.99
+   },
+   "B0DTKT75ZF": {
+    "image": "https://m.media-amazon.com/images/I/31oi+LXyvzL._SL500_.jpg",
+    "prix": 11.99
+   },
+   "B0FZC1QBLR": {
+    "image": "https://m.media-amazon.com/images/I/31RVrz6jMTL._SL500_.jpg",
+    "prix": 13.99
+   },
+   "B07MJ6Q148": {
+    "image": "https://m.media-amazon.com/images/I/41ujA67AnvL._SL500_.jpg",
+    "prix": 47.39
+   },
+   "B0G6Z769VR": {
+    "image": "https://m.media-amazon.com/images/I/41ymzMFdB9L._SL500_.jpg",
+    "prix": 11.99
+   },
+   "B0FT7V4H32": {
+    "image": "https://m.media-amazon.com/images/I/21wD1zmq-5L._SL500_.jpg",
+    "prix": 13.99
+   },
+   "B06X6N5H5G": {
+    "image": "https://m.media-amazon.com/images/I/412yVmx-CeL._SL500_.jpg",
+    "prix": 17.99
+   },
+   "B0FP53QSMW": {
+    "image": "https://m.media-amazon.com/images/I/415v9sAyCyL._SL500_.jpg",
+    "prix": 16.99
+   },
+   "B0DTJPWLBC": {
+    "image": "https://m.media-amazon.com/images/I/31DVQOL9BgL._SL500_.jpg",
+    "prix": 19.99
+   },
+   "B0HG9CBL9X": {
+    "image": "https://m.media-amazon.com/images/I/310FiLMmWoL._SL500_.jpg",
+    "prix": 39.99
+   },
+   "B0GZP1TGKT": {
+    "image": "https://m.media-amazon.com/images/I/4166Lz+HGeL._SL500_.jpg",
+    "prix": 32.48
+   },
+   "B0CBR7B6TG": {
+    "image": "https://m.media-amazon.com/images/I/41PKf7l0XfL._SL500_.jpg",
+    "prix": 29.29
+   },
+   "B0C3VRF3J1": {
+    "image": "https://m.media-amazon.com/images/I/41pRVdWsneL._SL500_.jpg",
+    "prix": 32.99
+   },
+   "B0DK8QKHW7": {
+    "image": "https://m.media-amazon.com/images/I/41N9w4Y3fkL._SL500_.jpg",
+    "prix": 46.99
+   },
+   "B0G4F7LH3Z": {
+    "image": "https://m.media-amazon.com/images/I/31P8R-ie22L._SL500_.jpg",
+    "prix": 41.9
+   },
+   "B0H359G9X7": {
+    "image": "https://m.media-amazon.com/images/I/31J0MVQQtOL._SL500_.jpg",
+    "prix": 29.99
+   },
+   "B0FD3DBYJX": {
+    "image": "https://m.media-amazon.com/images/I/21RWmpL5rBL._SL500_.jpg",
+    "prix": 37.99
+   },
+   "B098R2XQXX": {
+    "image": "https://m.media-amazon.com/images/I/314NQXIaAHS._SL500_.jpg",
+    "prix": 86.71
+   },
+   "B0FQJK61QK": {
+    "image": "https://m.media-amazon.com/images/I/2135io0wr2L._SL500_.jpg",
+    "prix": 28.99
+   },
+   "B0GFDFBJZ6": {
+    "image": "https://m.media-amazon.com/images/I/41shr5uxiHL._SL500_.jpg",
+    "prix": 48.9
+   }
+  }
  }
 }
