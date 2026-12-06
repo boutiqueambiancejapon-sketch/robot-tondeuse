@@ -23,7 +23,7 @@ function Visuel({ it, grande }: { it: LienTheme; grande?: boolean }) {
   )
 }
 
-export function CarteMag({ it, taille = 'petite' }: { it: LienTheme; taille?: 'grande' | 'moyenne' | 'petite' }) {
+export function CarteMag({ it, taille = 'petite', desc = false }: { it: LienTheme; taille?: 'grande' | 'moyenne' | 'petite'; desc?: boolean }) {
   return (
     <article className={`mag-carte ${taille}`}>
       <Visuel it={it} grande={taille === 'grande'} />
@@ -35,21 +35,22 @@ export function CarteMag({ it, taille = 'petite' }: { it: LienTheme; taille?: 'g
         <h3>
           <Link href={it.href}>{it.titre}</Link>
         </h3>
-        {taille !== 'petite' ? <p className="mag-desc">{it.description}</p> : null}
+        {taille !== 'petite' || desc ? <p className="mag-desc">{it.description}</p> : null}
       </div>
     </article>
   )
 }
 
 /** À la une : la plus récente en grand, les quatre suivantes autour. */
-export function Bento({ items }: { items: LienTheme[] }) {
+/** desc : description sur les petites cartes aussi (page de rubrique, où le texte compte pour la règle des 500 mots). */
+export function Bento({ items, desc = false }: { items: LienTheme[]; desc?: boolean }) {
   const [une, ...reste] = items
   if (!une) return null
   return (
     <div className="mag-bento">
       <CarteMag it={une} taille="grande" />
       {reste.slice(0, 4).map((it) => (
-        <CarteMag key={it.href} it={it} />
+        <CarteMag key={it.href} it={it} desc={desc} />
       ))}
     </div>
   )

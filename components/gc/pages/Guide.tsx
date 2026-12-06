@@ -116,7 +116,7 @@ export function ThemeC({ s, siteUrl, tous = [] }: { s: ThemeServi; siteUrl: stri
           <p className="chapo">{s.t.intro[0]}</p>
         </header>
         {tous.length ? <Rubriques themes={tous} actif={s.t.slug} /> : null}
-        <Bento items={recents(s.items)} />
+        <Bento items={recents(s.items)} desc />
         {s.items.length > 5 ? (
           <div className="mag-grille">
             {recents(s.items).slice(5).map((it) => (
