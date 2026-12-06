@@ -3,7 +3,11 @@
  * 02/12/2026). Aucun essai : chaque chiffre vient d'une fiche officielle datée (catalogue.json) ou du relevé Amazon
  * (amazon.json). Les règles des pages (lumens, latence, recul) sont publiques et ne bougent pas pour un modèle.
  */
-import type { SiteC } from '@/lib/gc/types'
+import type { DuelC, SiteC } from '@/lib/gc/types'
+import intentions from './intentions.json'
+
+/** Duels servis : les paires de la carte des intentions (une requête = une adresse), modèles notés seulement. */
+const duels: DuelC[] = intentions.intentions.flatMap((i) => ('paire' in i && i.paire ? [{ a: i.paire[0], b: i.paire[1] }] : []))
 
 export const gabaritC: SiteC = {
   logo: ['Meilleur Vidéo', 'projecteur'],
@@ -25,7 +29,7 @@ export const gabaritC: SiteC = {
   },
   accueil: {
     title: 'Quel vidéoprojecteur pour votre mur ?',
-    description: 'Taille d’image selon le recul, 20 vidéoprojecteurs notés sur 10 et leur meilleur prix du jour entre Amazon et la Fnac.',
+    description: 'Taille d’image selon le recul, vidéoprojecteurs notés sur 10 et leur meilleur prix du jour entre Amazon et la Fnac.',
     titre: 'Quel vidéoprojecteur pour votre mur ?',
     texte: 'Réglez la distance entre le canapé et le mur : l’image change de taille comme chez vous. Puis comparez les modèles et leur meilleur prix du jour.',
     classementTitre: 'Les mieux notés, au prix du jour',
@@ -64,7 +68,7 @@ export const gabaritC: SiteC = {
       },
       sections: [
         { h2: '4K native ou décalage de pixels : quelle différence ?', p: ['Epson explique dans ses notes que la « 4K PRO-UHD » vient de trois dalles 1 920 × 1 080 dont chaque point est décalé en diagonale pour doubler la définition. BenQ écrit « True 4K » et 8,3 millions de pixels sur les TK710. XGIMI et Samsung annoncent 3 840 × 2 160 sans préciser la méthode.', 'Le site compte les deux de la même façon dans la note, et l’écrit sur chaque fiche quand la marque le précise. Une 4K native (une puce de 8,3 millions de miroirs ou trois dalles 4K) se vend à plusieurs milliers d’euros, hors du budget d’un salon.'] },
-        { h2: 'Quel vidéoprojecteur 4K pour un film le soir ?', p: ['Dans une pièce noire, la règle du site demande 500 lumens pour 100 pouces : tous les modèles 4K de la liste en ont cinq fois plus. Le choix se fait ailleurs. Un zoom optique laisse placer le projecteur où l’on veut : le Valerion VisionMaster Pro2 (0,9 à 1,5:1), le BenQ W2720i (1 à 1,3:1) et l’Epson EH-TW7100 (1,32 à 2,15:1) en ont un.', 'Le triple laser (rouge, vert et bleu séparés) couvre plus de couleurs qu’un laser simple. Le Valerion, les XGIMI Mira et Horizon 20 Max et le Hisense C2 Ultra l’annoncent.'] },
+        { h2: 'Quel vidéoprojecteur 4K pour un film le soir ?', p: ['Dans une pièce noire, la règle du site demande 500 lumens pour 100 pouces : tous les modèles 4K de la liste en ont cinq fois plus. Le choix se fait ailleurs. Un zoom optique laisse placer le projecteur où l’on veut : le Valerion VisionMaster Pro2 (0,9 à 1,5:1), le BenQ W2720i (1 à 1,3:1) et l’Epson EH-TW7100 (1,32 à 2,15:1) en ont un.', 'Le triple laser (rouge, vert et bleu séparés) couvre plus de couleurs qu’un laser simple. Le Valerion, les XGIMI Mira, Horizon 20 et Horizon 20 Max et les Hisense PX3-Pro et C2 Ultra l’annoncent.'] },
         { h2: 'Combien de lumens pour une 4K en plein jour ?', p: ['Volets ouverts, la règle du site vise 1 700 lumens pour 100 pouces. Le XGIMI Horizon 20 Max annonce 5 700 lumens ISO, l’Epson EH-LS800B 4 000 et l’Epson EH-LS650B 3 600, en ultra courte focale pour les deux Epson.', 'Le Hisense C2 Ultra annonce 3 000 lumens sans norme de mesure : ce chiffre ne compte pas dans sa note.'] },
         { h2: 'Faut-il un câble ou un abonnement particulier ?', p: ['Une console ou un lecteur en 4K à 60 images par seconde passe par un câble HDMI certifié 18 Gbit/s ou plus. Pour les films en streaming, Netflix réserve la 4K à son offre la plus chère, et le projecteur doit avoir l’application officielle : le système (Google TV, Android TV, Tizen, VIDAA) est indiqué sur chaque fiche.'] },
         { h2: 'Pour qui une 4K est-elle un mauvais choix ?', p: ['Avec 2 m de recul et une image de 75 pouces, l’écart avec une 1080p se voit moins depuis le canapé. Si la pièce reste claire, le budget sert mieux à prendre des lumens.', 'Pour un projecteur à emporter, aucun portable du site n’affiche la 4K : le XGIMI MoGo 4 Laser et le Nebula Capsule 3 Laser restent en 1080p.'] },
@@ -78,11 +82,11 @@ export const gabaritC: SiteC = {
       slug: 'videoprojecteur-portable',
       court: 'Portables',
       sujet: 'à emporter',
-      tuile: 'Batterie, moins de 1,5 kg',
+      tuile: 'Batterie, moins de 2 kg',
       ancre: 'type=portable',
       titre: 'Vidéoprojecteur portable : batterie, poids et image',
       description: 'Les vidéoprojecteurs portables notés sur 10 : autonomie annoncée, poids, lumens ISO ou ANSI, taille d’image possible le soir et prix du jour.',
-      intro: 'Un portable pèse moins de 1,5 kg et se pose sur une chaise, une table de jardin ou une valise. Entrent ici les modèles vendus comme portables par leur marque ou qui ont une batterie intégrée. Aucun n’affiche la 4K et aucun ne dépasse 550 lumens.',
+      intro: 'Un portable pèse moins de 2 kg et se pose sur une chaise, une table de jardin ou une valise. Entrent ici les modèles vendus comme portables par leur marque ou qui ont une batterie intégrée. Aucun n’affiche la 4K et aucun ne dépasse 600 lumens.',
       regles: [{ champ: '@type', egal: 'portable', texte: 'portable selon la marque, ou batterie intégrée' }],
       amazon: {
         format: 'Portable',
@@ -113,7 +117,7 @@ export const gabaritC: SiteC = {
       intro: 'Un vidéoprojecteur laser s’allume sans temps de chauffe et n’a pas de lampe à remplacer. Entrent ici les modèles dont la fiche annonce une source laser : laser simple, triple laser ou hybride laser + LED. Du portable de 550 lumens au projecteur de salon de 5 700 lumens.',
       regles: [{ champ: '@lumiere', egal: 'laser', texte: 'source laser annoncée : laser simple, triple laser ou laser + LED' }],
       sections: [
-        { h2: 'Laser simple, triple laser ou laser + LED ?', p: ['Un laser simple produit une lumière bleue, transformée en couleurs par du phosphore. Huit fiches lues écrivent « laser » sans plus de détail : BenQ TK710 et TK710STi, Epson EH-LS650B et EH-LS800B, Hisense PX3-Pro, Samsung The Premiere LPU7D, XGIMI MoGo 4 Laser, Nebula Capsule 3 Laser.', 'Un triple laser a trois sources séparées, rouge, verte et bleue, et couvre plus de couleurs : XGIMI Mira, Mira Pro et Horizon 20 Max, Valerion VisionMaster Pro2, Hisense C2 Ultra. XGIMI mélange aussi laser et LED sur l’Aura 2 et l’Horizon S Max.'] },
+        { h2: 'Laser simple, triple laser ou laser + LED ?', p: ['Un laser simple produit une lumière bleue, transformée en couleurs par du phosphore. Sept fiches lues écrivent « laser » sans plus de détail : BenQ TK710 et TK710STi, Epson EH-LS650B et EH-LS800B, Samsung The Premiere LPU7D, XGIMI MoGo 4 Laser, Nebula Capsule 3 Laser.', 'Un triple laser a trois sources séparées, rouge, verte et bleue, et couvre plus de couleurs : XGIMI Mira, Mira Pro, Horizon 20 et Horizon 20 Max, Valerion VisionMaster Pro2, Hisense PX3-Pro et C2 Ultra. XGIMI mélange aussi laser et LED sur l’Aura 2 et l’Horizon S Max.'] },
         { h2: 'Un laser se remplace-t-il comme une lampe ?', p: ['Non. La source laser n’est pas vendue en pièce détachée : elle dure toute la vie du projecteur dans un usage de salon. Dans le classement, seul l’Epson EH-TW7100 fonctionne avec une lampe, dont la luminosité baisse avec les heures et qu’Epson vend en pièce de rechange.'] },
         { h2: 'Un laser fait-il moins de bruit ?', p: ['Pas forcément. Le modèle le plus discret du site est une LED : 26 dB annoncés pour le BenQ TK705i. Côté laser, les XGIMI Mira et Horizon 20 Max annoncent 28 dB, le BenQ TK710 31 dB et l’Epson EH-LS650B 36 dB. Le ventilateur compte plus que la source.'] },
         { h2: 'Pour qui le laser est-il un mauvais choix ?', p: ['Pour un budget de salon sous 1 000 €. Au relevé du 5 décembre 2026, les lasers du site vendus à ce prix étaient deux portables de 300 et 550 lumens. L’Epson EH-TW7100 à lampe annonce 3 000 lumens ISO et un zoom optique de 1,32 à 2,15:1, pour une pièce dédiée où il tourne quelques soirs par semaine.'] },
@@ -142,11 +146,11 @@ export const gabaritC: SiteC = {
       sections: [
         { h2: 'Que vaut un vidéoprojecteur à 60 € sur Amazon ?', p: ['Il affiche une image, sans plus. Ces modèles écrivent « 4K supportée » ou « compatible 4K » : ils acceptent un signal 4K, puis l’affichent en 1080p ou moins. Leurs « 9 000 lumens » n’ont pas de norme et ne se comparent à rien.', 'N’en achetez pas un pour remplacer une télé. Pour un dessin animé au plafond d’une chambre d’enfant, le risque se limite à 60 €.'] },
         { h2: 'Pourquoi aucun vidéoprojecteur 4K noté sous 800 € ?', p: ['Au relevé du 5 décembre 2026, le moins cher des modèles 4K du classement était l’Epson EH-TW7100, à 1 149 € à la Fnac. Les modèles sous 800 € de cette liste affichent tous du 1080p (1 920 × 1 080).', 'Les modèles vendus sur Amazon sous 800 € avec « 4K » dans le titre n’ont pas de note : le site ne classe un projecteur qu’après avoir lu la fiche de son fabricant.'] },
-        { h2: 'Quelle image attendre pour moins de 800 € ?', p: ['La règle du site demande 500 lumens pour 100 pouces dans une pièce noire. Le XGIMI MoGo 4 Laser (550 lumens ISO) passe tout juste. Le Nebula Capsule 3 Laser (300 lumens ANSI) reste sous ce plancher : au calcul, ses lumens couvrent une image d’environ 85 pouces dans le noir complet. Le Samsung The Freestyle 2 n’annonce pas de lumens mesurés selon une norme.', 'En journée, aucun de ces modèles ne donne une grande image lisible : il faudrait 1 700 lumens pour 100 pouces.'] },
+        { h2: 'Quelle image attendre pour moins de 800 € ?', p: ['La règle du site demande 500 lumens pour 100 pouces dans une pièce noire. Le TCL A1s (600 lumens ISO) et le XGIMI MoGo 4 Laser (550 lumens ISO) passent tout juste. Le Nebula Capsule 3 Laser (300 lumens ANSI) reste sous ce plancher : au calcul, ses lumens couvrent une image d’environ 85 pouces dans le noir complet. Le Samsung The Freestyle 2 n’annonce pas de lumens mesurés selon une norme.', 'En journée, aucun de ces modèles ne donne une grande image lisible : il faudrait 1 700 lumens pour 100 pouces.'] },
         { h2: 'Pour qui un vidéoprojecteur pas cher est-il un mauvais choix ?', p: ['Pour regarder le match l’après-midi dans un salon clair, et pour une image de plus de 100 pouces. Dans ces deux cas, comptez plus de 1 000 € : le BenQ TK710 annonce 3 200 lumens ANSI, le XGIMI Horizon 20 Max 5 700 lumens ISO.'] },
       ],
       faq: [
-        { q: 'Un vidéoprojecteur à moins de 800 € remplace-t-il une télé ?', r: 'Le soir dans une pièce sombre, oui pour une image de 80 à 100 pouces. En journée, non : les modèles de cette liste annoncent 550 lumens au plus, trois fois moins que ce que demande une image de 100 pouces volets ouverts.' },
+        { q: 'Un vidéoprojecteur à moins de 800 € remplace-t-il une télé ?', r: 'Le soir dans une pièce sombre, oui pour une image de 80 à 100 pouces. En journée, non : les modèles de cette liste annoncent 600 lumens au plus, trois fois moins que ce que demande une image de 100 pouces volets ouverts.' },
         { q: 'Les prix de cette page sont-ils à jour ?', r: 'Ils viennent du dernier relevé chez Amazon et à la Fnac, avec la date et l’heure sur chaque carte. Un modèle qui repasse au-dessus de 800 € quitte la liste au relevé suivant.' },
       ],
     },
@@ -274,12 +278,72 @@ export const gabaritC: SiteC = {
       { h2: 'Quel piège éviter sur Amazon ?', p: ['« 4K supporté » veut dire que le projecteur accepte un signal 4K, puis l’affiche en 1080p ou moins. N’achetez pas un modèle qui ne publie ni sa définition native ni ses lumens normés.'] },
     ],
   },
+  guides: {
+    titre: 'Guides du vidéoprojecteur, rangés par thème',
+    description: 'Installer, comprendre, comparer, usages : les guides de Meilleur Vidéoprojecteur rangés par thème, avec les chiffres des fiches officielles.',
+    intro: 'Chaque guide part des fiches publiées par les fabricants : lumens mesurés selon une norme, rapport de projection, latence. Ils sont rangés par thème, du vocabulaire des fiches aux réglages une fois chez vous.',
+    themes: [
+      {
+        slug: 'choisir',
+        nom: 'Choisir',
+        titre: 'Choisir un vidéoprojecteur pour un besoin précis',
+        description: 'Des sélections courtes pour un besoin que les classements du site ne couvrent pas, avec un lien vers le classement qui va avec.',
+        intro: [
+          'Ces guides répondent à un besoin précis qu’aucun classement du site ne couvre encore. Pour un vidéoprojecteur 4K, portable, laser ou à moins de 800 €, la bonne page reste le classement de cette famille : il est trié par note et mis à jour au prix du jour.',
+          'Chaque sélection donne ses règles d’entrée en chiffres et renvoie vers le classement d’où viennent les modèles.',
+        ],
+      },
+      {
+        slug: 'installer',
+        nom: 'Installer',
+        titre: 'Installer un vidéoprojecteur : recul, plafond, écran, réglages',
+        description: 'Distance au mur, fixation au plafond, mur ou toile, réglages et son : les guides pour installer un vidéoprojecteur chez vous, avec les mesures.',
+        intro: [
+          'Un vidéoprojecteur bien choisi déçoit s’il est mal placé. Le recul fixe la taille de l’image, la surface fixe le contraste, et une fixation au plafond se prépare avant de percer.',
+          'Ces guides donnent les mesures à prendre et les calculs à faire, modèle par modèle quand la fiche du fabricant publie le rapport de projection.',
+        ],
+      },
+      {
+        slug: 'comprendre',
+        nom: 'Comprendre',
+        titre: 'Vocabulaire du vidéoprojecteur : lumens, focale, 4K, laser',
+        description: 'Lumens ANSI et ISO, rapport de projection, DLP et LCD, laser et LED, décalage de pixels, HDR, keystone : les mots des fiches expliqués avec des chiffres.',
+        intro: [
+          'Les fiches de vidéoprojecteurs mélangent les unités et les noms de marque. Un « 4K » peut être une image affichée ou un signal accepté, et deux chiffres de lumens ne se comparent que s’ils suivent la même norme.',
+          'Ces guides expliquent chaque terme avec les chiffres publiés par Epson, BenQ, XGIMI ou Hisense, pour lire une fiche sans se faire avoir.',
+        ],
+      },
+      {
+        slug: 'comparer',
+        nom: 'Comparer',
+        titre: 'Comparatifs de vidéoprojecteurs, modèle contre modèle',
+        description: 'Duels entre deux vidéoprojecteurs notés et comparaisons de technologies : tableau côte à côte, note sur 10, prix du jour et verdict selon la pièce.',
+        intro: [
+          'Les duels opposent deux modèles du classement, ceux que les acheteurs mettent face à face avant de payer. Le tableau reprend les fiches officielles ligne à ligne, la note vient du même barème que le classement, et le verdict change selon la lumière de la pièce, le recul et l’usage.',
+          'Les guides de ce thème comparent aussi des technologies, quand la question porte sur la façon dont l’image est fabriquée plutôt que sur un modèle.',
+          'Le verdict de chaque duel est calculé, jamais écrit à la main : celui qui a le plus de lumens normés gagne la pièce claire, la plus faible latence publiée gagne les jeux, le prix relevé le jour même départage les budgets. Une valeur que la marque ne publie pas ne fait gagner personne.',
+        ],
+      },
+      {
+        slug: 'usages',
+        nom: 'Usages',
+        titre: 'Vidéoprojecteur pour jouer, le foot, la chambre ou le jardin',
+        description: 'Jeux vidéo, match en journée, chambre, soirée dehors : ce que demande chaque usage en lumens, en latence et en taille d’image.',
+        intro: [
+          'Un match à 15 h, une partie en ligne et un film dans le jardin ne demandent pas le même projecteur. Le premier veut des lumens, la deuxième une latence courte, le troisième une batterie.',
+          'Ces guides chiffrent chaque usage et renvoient vers le classement de la famille qui y répond.',
+        ],
+      },
+    ],
+  },
+  duels,
   marques: [
     { id: 'xgimi', nom: 'XGIMI', intro: 'XGIMI vend des ultra courtes focales (Mira, Aura 2), des projecteurs de salon (Horizon) et des portables (MoGo). Les fiches françaises publient les lumens ISO et le rapport de projection.' },
     { id: 'epson', nom: 'Epson', intro: 'Epson fabrique des projecteurs 3LCD : ultra courtes focales laser EH-LS et projecteurs à lampe EH-TW. Sa 4K « PRO-UHD » vient d’un décalage de pixels, écrit dans ses notes.' },
     { id: 'benq', nom: 'BenQ', intro: 'BenQ publie la latence à plusieurs fréquences, de 4,2 ms en 1080p 240 Hz à 16,7 ms en 4K 60 Hz sur les TK710. Gammes W (cinéma) et TK (salon et jeux).' },
-    { id: 'hisense', nom: 'Hisense', intro: 'Hisense vend des projecteurs laser sous VIDAA : PX3-Pro en ultra courte focale, C2 Ultra sur pied orientable.' },
+    { id: 'hisense', nom: 'Hisense', intro: 'Hisense vend des projecteurs triple laser sous VIDAA : PX3-Pro en ultra courte focale, C2 Ultra sur pied orientable.' },
     { id: 'samsung', nom: 'Samsung', intro: 'Samsung vend The Premiere (ultra courte focale) et The Freestyle (portable orientable), sous Tizen comme ses téléviseurs.' },
+    { id: 'tcl', nom: 'TCL', intro: 'TCL vend de petits projecteurs sous Google TV, le C1, portable sur un cardan orientable de 285°, et l’A1s, tous deux en 1080p natif. Ses fiches publient les lumens ISO mais pas la latence.' },
     { id: 'nebula', nom: 'Nebula', intro: 'Nebula (groupe Anker) vend des portables à batterie, dont le Capsule 3 Laser.' },
     {
       id: 'valerion',
@@ -292,7 +356,7 @@ export const gabaritC: SiteC = {
     slug: 'videoprojecteurs-amazon',
     titre: 'Autres vidéoprojecteurs vendus sur Amazon',
     description: 'Les vidéoprojecteurs vendus sur Amazon.fr hors classement : photo, prix relevé chaque nuit, filtre par marque, prix, 4K ou Full HD, format et courte focale.',
-    intro: 'Le classement note 20 modèles d’après leur fiche officielle. Amazon.fr en vend bien plus : les voici, une fiche par modèle (les couleurs sont regroupées), avec la photo et le prix relevés cette nuit. Ils n’ont pas de note. Format, définition et focale viennent du titre Amazon, à vérifier sur la fiche du fabricant avant d’acheter : beaucoup de mini projecteurs à moins de 150 € écrivent « 4K » pour un signal accepté, pas pour l’image affichée.',
+    intro: 'Le classement note chaque modèle d’après sa fiche officielle. Amazon.fr en vend bien plus : les voici, une fiche par modèle (les couleurs sont regroupées), avec la photo et le prix relevés cette nuit. Ils n’ont pas de note. Format, définition et focale viennent du titre Amazon, à vérifier sur la fiche du fabricant avant d’acheter : beaucoup de mini projecteurs à moins de 150 € écrivent « 4K » pour un signal accepté, pas pour l’image affichée.',
   },
   prefixeMarque: '/videoprojecteur-',
   indexMarques: {

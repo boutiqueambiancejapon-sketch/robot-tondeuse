@@ -10,7 +10,7 @@ import { adresseMarqueC, marquesServiesC, reculsServis, usagesServis } from '@/l
 import type { SiteC } from '@/lib/gc/types'
 import { heureFr, jourFr } from '@/lib/gc/v2'
 import { Pop } from './Pop'
-import { guidesC } from './routes'
+import { guidesC, themesC } from './routes'
 
 const MAX_MARQUES = 8
 
@@ -56,6 +56,7 @@ export function PiedC({ c, f }: { c: SiteC; f: FichesSite }) {
           <Colonne titre="Choisir" liens={choisir} />
           <Colonne titre="Par usage et par recul" liens={usages} />
           <Colonne titre="Marques" liens={marques} />
+          <Colonne titre="Guides" liens={themesC().map((t) => ({ href: `/guides/${t.t.slug}`, label: t.t.nom }))} />
         </div>
         <p>
           <strong>Liens partenaires.</strong> {c.pied.texte}

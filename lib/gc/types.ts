@@ -79,6 +79,17 @@ export type SiteC = {
   /** Liste filtrable des modèles vendus sur Amazon hors classement (lib/gc/autres.ts), sans note. */
   autres: { slug: string; titre: string; description: string; intro: string }
   noteMethode: string
-  /** Page /guides (index des articles de niches/<site>/articles) ; textes par défaut sinon (components/gc/routes.tsx). */
-  guides?: { titre: string; description: string; intro: string }
+  /** Page /guides (index par thème des articles de niches/<site>/articles) ; textes par défaut sinon (components/gc/routes.tsx). */
+  guides?: { titre: string; description: string; intro: string; themes?: ThemeGuidesC[] }
+  /** Duels X vs Y servis à /comparatif/<a>-vs-<b> (lib/gc/duels.ts) : paires réellement cherchées, modèles notés seulement. */
+  duels?: DuelC[]
 }
+
+/**
+ * Thème du blog (moteur produits, 06/12/2026) : /guides/<slug> liste les articles dont le frontmatter porte `theme: <slug>`.
+ * L'adresse d'un article reste /guides/<article> : un slug de thème ne doit jamais être celui d'un article (test).
+ */
+export type ThemeGuidesC = { slug: string; nom: string; titre: string; description: string; intro: string[] }
+
+/** Paire d'un duel (ids du catalogue) et requêtes visées (niches/<site>/intentions.json). */
+export type DuelC = { a: string; b: string }

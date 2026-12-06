@@ -73,6 +73,23 @@ export function FaqGuide({ faq }: { faq: { q: string; a: string }[] }) {
   )
 }
 
+/** Liste d'un thème : articles et duels, même rendu que ListeGuides. */
+export function ListeLiens({ items }: { items: { href: string; titre: string; description: string; date?: string }[] }) {
+  return (
+    <ul className="g-liste">
+      {items.map((g) => (
+        <li key={g.href}>
+          <Link href={g.href}>
+            <b>{g.titre}</b>
+            <span>{g.description}</span>
+            {g.date && <span className="g-date">Mis à jour le {dateFr(g.date)}</span>}
+          </Link>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 export function ListeGuides({ guides }: { guides: Guide[] }) {
   return (
     <ul className="g-liste">

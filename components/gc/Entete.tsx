@@ -11,6 +11,7 @@ import type { SiteC } from '@/lib/gc/types'
 import { BUDGETS, TYPES, budget, est4k, lumiereV2, lumsV2, prixV2, typesV2 } from '@/lib/gc/v2'
 import { Criteres } from './Criteres'
 import { Pop } from './Pop'
+import { themesC } from './routes'
 
 export type GroupeCritere = { titre: string; liens: { href: string; label: string; n: number }[] }
 
@@ -38,7 +39,10 @@ export function groupesCriteres(c: SiteC, f: FichesSite, avecGuides = true): Gro
       titre: 'Par usage et par recul',
       liens: [...usagesServis(c, f).map((u) => ({ href: `/${u.slug}`, label: u.court, n: 0 })), ...reculsServis(c, f).map((r) => ({ href: `/${r.slug}`, label: `Recul : ${r.court}`, n: 0 })), { href: `/${c.guide.slug}`, label: 'Bien choisir', n: 0 }],
     })
-  return g.map((x) => ({ ...x, liens: x.liens.filter((l) => l.n || x.titre === 'Par usage et par recul') }))
+  // Blog à thèmes (06/12/2026) : un lien par thème qui a au moins un article ou un duel, jamais vers un thème vide.
+  const themes = themesC()
+  if (avecGuides && themes.length) g.push({ titre: 'Guides', liens: [...themes.map((t) => ({ href: `/guides/${t.t.slug}`, label: t.t.nom, n: t.items.length })), { href: '/guides', label: 'Tous les guides', n: 0 }] })
+  return g.map((x) => ({ ...x, liens: x.liens.filter((l) => l.n || x.titre === 'Par usage et par recul' || x.titre === 'Guides') }))
 }
 
 export function GroupesHtml({ groupes, classe = 'groupe' }: { groupes: GroupeCritere[]; classe?: string }) {
@@ -67,7 +71,7 @@ export function EnteteC({ c, f }: { c: SiteC; f: FichesSite }) {
           </span>
         </Link>
         <nav className="nav" aria-label="Rubriques">
-          {c.nav.map((l) => (
+          {[...c.nav, ...(themesC().length ? [{ href: '/guides', label: 'Guides' }] : [])].map((l) => (
             <a key={l.href} href={l.href}>
               {l.label}
             </a>

@@ -41,6 +41,8 @@ export type StandaloneArticleMeta = {
   chapo?: string
   /** Guides du gabarit C : ids des fiches du catalogue de la niche citées ; le mieux noté est poussé à l'achat. */
   produits?: string[]
+  /** Guides du gabarit C : thème du blog (choisir, installer, comprendre, comparer, usages), page /guides/<theme>. */
+  theme?: string
 }
 
 function withPageType(meta: StandaloneArticleMeta): StandaloneArticleMeta {
