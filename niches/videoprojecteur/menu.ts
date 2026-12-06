@@ -22,6 +22,8 @@ export const FOOTER_V2: LienMenu[] = [
   { href: '/videoprojecteurs-amazon', label: 'Tous les modèles vendus sur Amazon' },
   { href: '/choisir-videoprojecteur', label: 'Bien choisir' },
   { href: '/marques-videoprojecteur', label: 'Toutes les marques' },
+  // Affiché seulement s'il y a au moins un guide dans niches/videoprojecteur/articles (components/gc/Pied.tsx).
+  { href: '/guides', label: 'Guides' },
   { href: '/mentions-legales', label: 'Mentions légales' },
   { href: '/confidentialite', label: 'Confidentialité' },
 ]

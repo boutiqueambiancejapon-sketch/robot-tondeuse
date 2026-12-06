@@ -60,4 +60,6 @@ export type SiteC = {
   /** Liste filtrable des modèles vendus sur Amazon hors classement (lib/gc/autres.ts), sans note. */
   autres: { slug: string; titre: string; description: string; intro: string }
   noteMethode: string
+  /** Page /guides (index des articles de niches/<site>/articles) ; textes par défaut sinon (components/gc/routes.tsx). */
+  guides?: { titre: string; description: string; intro: string }
 }

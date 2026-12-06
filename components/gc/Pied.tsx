@@ -10,6 +10,7 @@ import { adresseMarqueC, marquesServiesC, reculsServis, usagesServis } from '@/l
 import type { SiteC } from '@/lib/gc/types'
 import { heureFr, jourFr } from '@/lib/gc/v2'
 import { Pop } from './Pop'
+import { guidesC } from './routes'
 
 const MAX_MARQUES = 8
 
@@ -30,6 +31,8 @@ function Colonne({ titre, liens }: { titre: string; liens: { href: string; label
 }
 
 export function PiedC({ c, f }: { c: SiteC; f: FichesSite }) {
+  // Lien « Guides » de FOOTER_V2 : seulement quand le site a au moins un guide publié (niches/<site>/articles).
+  const choisir = FOOTER_V2.filter((l) => !/mentions|confidentialit/.test(l.href) && (l.href !== '/guides' || guidesC().length > 0))
   const rel = Object.entries(f.heures ?? {})
     .filter(([m]) => m !== 'Cdiscount')
     .map(([m, iso]) => `${m} le ${jourFr(iso)} à ${heureFr(iso)}`)
@@ -50,7 +53,7 @@ export function PiedC({ c, f }: { c: SiteC; f: FichesSite }) {
           </span>
         </Link>
         <div className="pied-cols">
-          <Colonne titre="Choisir" liens={FOOTER_V2.filter((l) => !/mentions|confidentialit/.test(l.href))} />
+          <Colonne titre="Choisir" liens={choisir} />
           <Colonne titre="Par usage et par recul" liens={usages} />
           <Colonne titre="Marques" liens={marques} />
         </div>
