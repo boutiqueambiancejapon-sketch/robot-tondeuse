@@ -1,21 +1,21 @@
 /**
  * lib/gc/titres.ts — titres de résultat Google pensés pour le clic (propriétaire, 06/12/2026 : « c'est le titre qui pousse
  * au clic »). Règles du moteur, pour toute niche : la requête d'abord, puis un chiffre concret tiré du catalogue du jour
- * (nombre de modèles notés, prix d'entrée, caractéristique clé), 60 signes au plus ; le nom du site n'est ajouté que s'il
+ * (nombre de modèles notés, prix d'entrée, caractéristique clé), 65 signes au plus ; le nom du site n'est ajouté que s'il
  * tient dans la limite. Jamais « notés / classés sur 10 », « les modèles comparés » ni l'année entre parenthèses.
  */
 import type { FichesSite } from '@/niches/types'
 import type { ProduitA } from '@/lib/ga/donnees'
 import { prixV2 } from '@/lib/gc/v2'
 
-export const MAX_TITRE = 60
+export const MAX_TITRE = 65
 const nf = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 })
 export const euros = (n: number) => `${nf.format(Math.round(n))} €`
 
-/** Ajoute « | Site » seulement si le total tient en 60 signes ; sinon le titre seul (Google coupe au-delà). */
+/** Ajoute « | Site » seulement si le total tient en 65 signes ; sinon le titre seul (règle du propriétaire du 06/12). */
 export const avecSite = (titre: string, site: string) => (`${titre} | ${site}`.length <= MAX_TITRE ? `${titre} | ${site}` : titre)
 
-/** Premier candidat qui tient en 60 signes (du plus riche au plus court). */
+/** Premier candidat qui tient en 65 signes (du plus riche au plus court). */
 export const premierQuiTient = (...candidats: (string | null | false | undefined)[]) =>
   candidats.find((t): t is string => Boolean(t) && (t as string).length <= MAX_TITRE) ?? (candidats.filter(Boolean).pop() as string)
 
