@@ -8,6 +8,7 @@ import { niche } from '@/niche.config'
 import { siteActif } from '@/niches'
 import { produitA, produitsA } from '@/lib/ga/donnees'
 import { adresseMarqueC, marquesMincesC, marquesServiesC, reculsServis, slugsRacineC, usagesServis } from '@/lib/gc/donnees'
+import { jsonLdAccueilC, jsonLdFicheC, jsonScript } from '@/lib/gc/jsonld'
 import { AccueilC } from './pages/Accueil'
 import { FicheC } from './pages/Fiche'
 import { AutresC } from './pages/Autres'
@@ -26,7 +27,13 @@ const meta = (titre: string, description: string, chemin: string): Metadata => (
 })
 
 export const metaAccueilC = (): Metadata | null => (gabaritC ? meta(gabaritC.c.accueil.title, gabaritC.c.accueil.description, '/') : null)
-export const accueilC = () => (gabaritC ? <AccueilC c={gabaritC.c} f={gabaritC.f} /> : null)
+export const accueilC = () =>
+  gabaritC ? (
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonScript(jsonLdAccueilC({ nom: niche.siteName, url: SITE_URL }, gabaritC.c.accueil.description)) }} />
+      <AccueilC c={gabaritC.c} f={gabaritC.f} />
+    </>
+  ) : null
 
 /** Index /guides indexable à partir de ce nombre de guides (une liste de 5 titres fait environ 200 mots). */
 export const MIN_GUIDES_INDEX = 10
@@ -91,19 +98,19 @@ export function produitPageC(categorie: string, id: string): Page | null {
   if (!x || x.p.categorie !== categorie) return null
   const vs = x.p.versions ?? []
   const titre = vs.length > 1 ? `${x.nom} : avis et prix des ${vs.length} versions` : `${x.nom} : avis et prix`
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'Product',
-    name: x.nom,
-    brand: { '@type': 'Brand', name: x.p.marque },
-    ...(x.p.image ? { image: x.p.image } : {}),
-    ...(x.p.prix_eur && x.p.prix_lu_le ? { offers: { '@type': 'Offer', price: x.p.prix_eur, priceCurrency: 'EUR', url: `${SITE_URL}${x.href}` } } : {}),
-  }
+  const description = `${x.nom} : note sur 10 tirée de la fiche officielle, taille d’image selon le recul, lumens, latence et prix Amazon datés.`
+  const marque = c.marques.find((m) => m.nom === x.p.marque)
+  const ariane = [
+    { nom: 'Accueil', url: SITE_URL },
+    { nom: 'Vidéoprojecteurs', url: `${SITE_URL}/${c.classement.slug}` },
+    ...(marque ? [{ nom: marque.nom, url: `${SITE_URL}${adresseMarqueC(c, marque.id)}` }] : []),
+  ]
+  const jsonLd = jsonLdFicheC(f, x, { nom: niche.siteName, url: SITE_URL }, description, ariane)
   return {
-    meta: meta(titre, `${x.nom} : note sur 10 tirée de la fiche officielle, taille d’image selon le recul, lumens, latence et prix Amazon datés.`, x.href),
+    meta: meta(titre, description, x.href),
     page: (
       <>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonScript(jsonLd) }} />
         <FicheC c={c} f={f} x={x} />
       </>
     ),
