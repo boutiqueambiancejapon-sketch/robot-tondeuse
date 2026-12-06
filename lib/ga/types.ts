@@ -3,6 +3,7 @@
  * Quel Robot Aspirateur (maquette : /var/www/toutou-maquettes/robot-aspirateur/a/). Commun à tout site produit à
  * mascotte : le site ne fournit que ses textes, ses images et ses règles (niches/<site>/gabarit-a.ts).
  */
+import type { BudgetsNiche } from '@/lib/budgets'
 import type { LienMenu } from '@/niches/types'
 
 /** Image d'illustration servie par le site (public/images/<site>/), jamais une photo de produit. */
@@ -45,6 +46,8 @@ export type SiteA = {
   hub: PageTexte
   guide: PageTexte
   classements: { slug: string; titre: string; description: string; intro: string; prixMax?: number }[]
+  /** Hubs par budget générés par le moteur (lib/budgets.ts) : produit, caractéristiques comparées, paliers déclarés. */
+  budgets?: BudgetsNiche
   logement: QuestionLogement[]
   marques: PageMarqueA[]
   /** Adresse d'une page marque : préfixe + id (« /robot-aspirateur-roborock »). */

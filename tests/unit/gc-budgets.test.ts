@@ -4,7 +4,7 @@
  */
 import { describe, expect, it } from 'vitest'
 import { produitsA } from '@/lib/ga/donnees'
-import { budgetAuDessus, budgetIndexable, budgetsIndexables, budgetsMincesC, budgetsServis, listeUsage, notesUsage, slugsRacineC, usagesServis } from '@/lib/gc/donnees'
+import { budgetAuDessus, hubsBudgetC, budgetIndexable, budgetsIndexables, budgetsMincesC, budgetsServis, listeUsage, notesUsage, slugsRacineC, usagesServis } from '@/lib/gc/donnees'
 import { prixV2 } from '@/lib/gc/v2'
 import { groupesCriteres } from '@/components/gc/Entete'
 import intentions from '@/niches/videoprojecteur/intentions.json'
@@ -12,7 +12,7 @@ import { videoprojecteur } from '@/niches/videoprojecteur'
 
 const f = videoprojecteur.fiches!
 const c = videoprojecteur.gabaritC!
-const budgets = c.usages.filter((u) => u.budget !== undefined)
+const budgets = hubsBudgetC(c, f)
 
 describe('hubs par budget', () => {
   it('les paliers demandés existent : 300, 500, 800, 1 000, 1 500 et 2 000 €', () => {

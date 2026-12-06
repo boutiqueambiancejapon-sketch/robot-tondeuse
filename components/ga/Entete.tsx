@@ -3,6 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import type { FichesSite } from '@/niches/types'
 import type { SiteA } from '@/lib/ga/types'
+import { budgetsIndexablesA } from '@/lib/ga/budgets'
 import { groupesMenu } from '@/lib/ga/menu'
 import { MenuA } from './Menu'
 
@@ -29,7 +30,7 @@ export function EnteteA({ a, f }: { a: SiteA; f: FichesSite }) {
   )
 }
 
-export function PiedA({ a }: { a: SiteA }) {
+export function PiedA({ a, f }: { a: SiteA; f: FichesSite }) {
   return (
     <footer className="ft">
       <div className="wrap">
@@ -40,6 +41,15 @@ export function PiedA({ a }: { a: SiteA }) {
             </Link>
           ))}
         </nav>
+        {budgetsIndexablesA(a, f).length > 0 && (
+          <nav aria-label="Par budget">
+            {budgetsIndexablesA(a, f).map((h) => (
+              <Link key={h.slug} href={`/${h.slug}`}>
+                {h.court}
+              </Link>
+            ))}
+          </nav>
+        )}
         {a.pied.texte}
       </div>
     </footer>

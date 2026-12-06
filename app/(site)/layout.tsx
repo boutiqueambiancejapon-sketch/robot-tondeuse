@@ -28,7 +28,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <div className="ga">
         <EnteteA a={gabaritA.a} f={gabaritA.f} />
         {children}
-        <PiedA a={gabaritA.a} />
+        <PiedA a={gabaritA.a} f={gabaritA.f} />
         <AffiliateClickBeacon />
         <WebVitals />
       </div>

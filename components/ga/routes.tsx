@@ -6,7 +6,10 @@ import type { Metadata } from 'next'
 import { niche } from '@/niche.config'
 import { siteActif } from '@/niches'
 import { adresseMarque, collectionsA, duelsServis, INDEX_MARQUES, marquesServies, slugDuel, slugsRacineA } from '@/lib/ga/adresses'
+import { budgetsA } from '@/lib/ga/budgets'
+import { MIN_NOTES_BUDGET } from '@/lib/budgets'
 import { produitA, produitsA } from '@/lib/ga/donnees'
+import { BudgetA } from './pages/Budget'
 import { AccueilA } from './pages/Accueil'
 import { DuelA, titreDuel } from './pages/Duel'
 import { FicheA } from './pages/Fiche'
@@ -36,6 +39,12 @@ export function racineA(slug: string): { meta: Metadata; page: React.ReactNode }
   const { a, f } = gabaritA
   const c = a.classements.find((x) => x.slug === slug)
   if (c) return { meta: meta(c.titre, c.description, `/${slug}`), page: <ClassementA a={a} f={f} c={c} /> }
+  // Hub par budget (lib/budgets.ts) : noindex sous 3 modèles notés (propriétaire, 06/12/2026).
+  const h = budgetsA(a, f).find((x) => x.slug === slug)
+  if (h) {
+    const m = meta(h.titre, h.description, `/${slug}`)
+    return { meta: h.notes.length >= MIN_NOTES_BUDGET ? m : { ...m, robots: { index: false, follow: true } }, page: <BudgetA a={a} f={f} h={h} /> }
+  }
   if (slug === a.hub.slug) return { meta: meta(a.hub.titre, a.hub.description, `/${slug}`), page: <HubA a={a} f={f} /> }
   if (slug === a.guide.slug) return { meta: meta(a.guide.titre, a.guide.description, `/${slug}`), page: <GuideA a={a} f={f} /> }
   if (slug === a.collection.slug) return { meta: meta(a.collection.titre, a.collection.description, `/${slug}`), page: <CollectionToutA a={a} f={f} /> }

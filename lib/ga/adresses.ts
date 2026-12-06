@@ -4,6 +4,7 @@
  */
 import { collectionsServies, dansCollection } from '@/lib/modele/collection'
 import type { FichesSite, ProduitCatalogue } from '@/niches/types'
+import { budgetsA } from './budgets'
 import type { DuelA, SiteA } from './types'
 
 export const INDEX_MARQUES = 'marques-robot-aspirateur'
@@ -25,6 +26,7 @@ export function slugsRacineA(a: SiteA, f: FichesSite): string[] {
     a.guide.slug,
     a.collection.slug,
     ...a.classements.map((c) => c.slug),
+    ...budgetsA(a, f).map((h) => h.slug),
     INDEX_MARQUES,
     ...marquesServies(a, f).map((m) => adresseMarque(a, m.id).slice(1)),
     ...duelsServis(a, f).map(slugDuel),
