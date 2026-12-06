@@ -81,7 +81,9 @@
             "kress-kr172e",
             "kress-kr171e",
             "kress-kr172ea",
-            "kress-kr174e"
+            "kress-kr174e",
+            "kress-kr160ea",
+            "kress-kr160e"
           ]
         },
         {
@@ -174,7 +176,8 @@
             "kress-kr123e",
             "kress-kr122e",
             "kress-kr121e",
-            "kress-kr120e"
+            "kress-kr120e",
+            "kress-kr101e"
           ]
         },
         {
@@ -304,6 +307,81 @@
           "ids": [
             "gardena-smart-sileno-sense-600",
             "gardena-smart-sileno-sense-400"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 6,
+      "publie_le": "2026-12-03",
+      "ids": [
+        "ecovacs-goat-o500-panorama",
+        "worx-landroid-s250-wr168e",
+        "gardena-smart-sileno-pro-500",
+        "sunseeker-v1"
+      ],
+      "gammes": [
+        {
+          "id": "dreame-a3-awd",
+          "nom": "Dreame A3 AWD",
+          "ids": [
+            "dreame-a3-awd-2000",
+            "dreame-a3-awd-1000"
+          ]
+        },
+        {
+          "id": "mova-viax",
+          "nom": "Mova ViAX",
+          "ids": [
+            "mova-viax-500",
+            "mova-viax-250"
+          ]
+        },
+        {
+          "id": "einhell-freelexo-cam",
+          "nom": "Einhell FREELEXO CAM",
+          "ids": [
+            "einhell-freelexo-cam-plus-600",
+            "einhell-freelexo-cam-500"
+          ]
+        },
+        {
+          "id": "einhell-freelexo-bt",
+          "nom": "Einhell FREELEXO BT",
+          "ids": [
+            "einhell-freelexo-1200-lcd-bt",
+            "einhell-freelexo-450-bt-solo"
+          ]
+        },
+        {
+          "id": "einhell-freelexo",
+          "nom": "Einhell FREELEXO",
+          "ids": [
+            "einhell-freelexo-1000",
+            "einhell-freelexo-500"
+          ]
+        },
+        {
+          "id": "worx-landroid-m",
+          "nom": "Worx Landroid M",
+          "ids": [
+            "worx-landroid-m600-plus-wr166e",
+            "worx-landroid-m500-plus-wr165e"
+          ]
+        }
+      ]
+    },
+    {
+      "n": 7,
+      "publie_le": "2026-12-06",
+      "ids": [],
+      "gammes": [
+        {
+          "id": "stihl-imow",
+          "nom": "Stihl iMOW",
+          "ids": [
+            "stihl-imow-7",
+            "stihl-imow-5-evo"
           ]
         }
       ]

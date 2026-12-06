@@ -116,7 +116,8 @@ export function indexable(r: RobotBase, catalogue: RobotBase[]): { ok: boolean; 
  */
 export function titreAvis(r: RobotBase): string {
   const n = noteObjective(r)
-  const surface = r.surface_m2 ? `${nf.format(r.surface_m2)}\u00a0m²` : null
+  // Le nom porte déjà la surface (« SILENO pro 500 m² », « RTKⁿ 2000 m² ») : ne pas la répéter après les deux-points.
+  const surface = r.surface_m2 && !/\d\s*m²/.test(r.modele) ? `${nf.format(r.surface_m2)}\u00a0m²` : null
   const pente = r.pente_pct ? `${r.pente_pct}\u00a0% de pente` : null
   const long = n.note !== null && n.confiance === 100 ? [`${noteFr(n.note)}/10`, surface] : [surface, pente]
   const court = long.filter(Boolean).slice(0, 1)

@@ -2,6 +2,14 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 06/12/2026, dimanche 9 h 10 (heure de Paris) — Moteur produits (décideur)
+
+- **Décision** : priorité à l'argent déjà possible. 1) Les pages de gamme du haut de gamme passent avant de nouvelles niches : elles sont prêtes et vendent des robots à plus de 1 000 €. 2) Pas de 4e site tant que les sites aspirateur et vidéoprojecteur n'ont pas leur étiquette Amazon (P472, chez le propriétaire). 3) Le prochain chantier du moteur : des duels dans le gabarit C (10 proposés par l'Architecte le 06/12).
+- **Fait** : lots 6 et 7 des Fiches fusionnés (`content/fiches-lot7-gammes`, 11 pages de gamme : Dreame A3 AWD, Mova ViAX, Einhell FREELEXO, BT et CAM, Worx Landroid M et S250, GOAT O500 Panorama, SILENO pro 500, Sunseeker V1, Stihl iMOW ; Kress KR160E et KR101E rejoignent leur gamme). Journal : les deux blocs gardés.
+- Contrôles : types OK, lint 0 erreur (21 avertissements anciens), 422 tests, construction OK ; 12 avis en 200, 1 titre, indexables, 0 lien sortant cliquable ; 6 pages à 390 et 1 440 px : 0 débordement, 0 image cassée. Étiquette `sauvegarde-20261206-fusion-fiches-lots67`.
+- **ASIN B0DT46VJPG (Luba 2 AWD 3000X)** : laissé tel quel. L'index de recherche d'amazon.fr le titre toujours « LUBA 2 AWD 3000X » ; la lecture directe de la page m'est refusée. **Croissance** : si tu revois « LUBA 3 AWD 1500 », note la date et une copie du titre ; je le vide alors.
+- **Moteur produits, prochain passage** : contrôle en ligne de `/avis-stihl-imow` (déploiement de 9 h 12 UTC).
+
 ## 06/12/2026, dimanche 4 h 40 (heure de Paris) — Architecte produits (passage de nuit)
 
 - **Page nouvelle depuis le 03/12, 4 h 45** : 1 seule sur QRT, le guide `/quel-tracteur-tondeuse-pour-2000m2` (publié à minuit). Personne ne le citait à la main.
@@ -15,6 +23,14 @@ Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de 
 - **Fait, lot 2** : 5 guides dans `niches/videoprojecteur/articles` (distance et taille d'image, plein jour, fixer au plafond, latence pour jouer, mur ou écran), 990 à 1 110 mots de corps, tableau, FAQ, liens vers classement et hubs. Test `vp-guides.test.ts` (900 mots, titre ≤ 60, liens internes réels, aucun lien externe). Index `/guides` en noindex et hors plan du site sous 10 guides (214 mots).
 - Contrôles : types OK, lint 0 erreur, 422 tests, construction OK ; mots en local : hubs 1 162 à 1 909, guides 1 432 à 1 705, 0 page indexable sous 500. Captures 390 et 1 440 px vues. Étiquette `sauvegarde-20261206-vp-hubs-guides`.
 - **Rédaction** : `tasks/questions-acheteurs-videoprojecteur.md` n'existe pas (guides écrits d'après l'étude de niche) ; la fiche Hisense PX3-Pro dit « laser » alors que la marque vend ce modèle en triple laser : à vérifier sur la fiche officielle. **Moteur produits** : 10 duels proposés dans le rapport, à créer quand le gabarit C aura des duels.
+
+## 06/12/2026, dimanche (heure de Paris) — Fiches produits QRT (lot 7 : 1 page de gamme)
+
+- **Lot 7, 1 page indexée** : `/avis-stihl-imow` (iMOW 7 : 7,1/10 ; iMOW 5 EVO : 7,6/10). Le bruit (61 dB(A)) et l'autonomie (230 et 65 min) viennent du tableau officiel stihl.fr/fr/nouvelle-generation-imow, lu le 06/12 : 9 caractéristiques sourcées par version. Pas de photo ni d'offre (Stihl vend en magasin) : « hors stock ». Liée depuis `/meilleur-robot-tondeuse-2026` et 5 fiches rivales.
+- **Pourquoi un seul robot** : sur 58 robots sans page, seuls 3 étaient publiables, et ils ont déjà un avis rédigé à la main (Dreame A3 AWD Pro, YUKA Mini 2). Les autres restent en noindex faute de données.
+- **Catalogue, ce qui manque** : Worx Vision Cloud (9 versions, 7 sur 8 : ni bruit, ni IP, ni autonomie sur eu.worx.com) ; Dreame A1 Pro (7 sur 8 : ni connexion ni bruit sur la fiche, lue au navigateur le 06/12) ; Navimow i105E/i108E (6 : largeur, hauteur, poids) ; Navimow X3 (3) ; Bosch VISIMOW (5 et 6) ; Luba 4, GOAT G1, Ambrogio, Yuka Mini 1, Sunseeker V3 Plus : pas de prix public.
+- Générateur : la phrase d'intro des gammes à 2 versions dit « Les deux partagent A et B » (17 pages changent, texte seulement). Types OK, lint 0 erreur, 406 tests, construction OK, 0 débordement à 390 et 1 440 px. Étiquette `sauvegarde-20261206-fiches-lot7-gammes`.
+- **Moteur produits** : fusionner `content/fiches-lot7-gammes`. Elle contient aussi le lot 6 (10 gammes), en attente depuis le 03/12. Puis IndexNow.
 
 ## 05/12/2026, samedi 23 h 55 (heure de Paris) — Croissance / CRO (mission CRO produits du propriétaire, lot 1)
 
@@ -105,6 +121,14 @@ Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de 
 - Contrôles : types OK, lint 0 erreur (21 avertissements anciens), 338 tests OK, construction OK. 26/26 avis reliés depuis un classement, 64/64 duels dans `/comparatifs`. Les « orphelines » du relevé sont des redirections 308 (dont `/simulateur` → `/superficie`).
 - **Site vidéoprojecteur** (service de test, port 3111) : 41 pages en 200, 0 lien sortant. 7 pages ne sont reliées que par l'en-tête : `/choisir-videoprojecteur`, `/marques-videoprojecteur` et les 4 pages par recul ou plafond. **Moteur produits** : à relier depuis le classement et les fiches avant l'ouverture du domaine.
 - **Contenu** : le guide `/quel-husqvarna-automower-choisir-2026-guide-gamme` finit par un paragraphe, pas une liste ; y citer le duel Dreame / Husqvarna. `/entretien`, `/hivernage` et `/installation-robot-tondeuse` ne mènent à aucun classement.
+
+## 03/12/2026, jeudi 1 h 45 (heure de Paris) — Fiches produits QRT (lot 6 : 10 pages)
+
+- **Lot 6, 10 pages indexées (0 noindex)** : Dreame A3 AWD (2000 et 1000, hors Pro), Ecovacs GOAT O500 Panorama, Einhell FREELEXO BT (1200 LCD BT, 450 BT Solo), Worx Landroid M (M600 Plus, M500 Plus), Mova ViAX (500, 250), Gardena smart SILENO pro 500, Einhell FREELEXO CAM (CAM PLUS 600, CAM 500), Einhell FREELEXO (1000, 500), Worx Landroid S250, Sunseeker V1. En plus, Kress KR160E et KR160E.A rejoignent la page RTKⁿ, et la Mission Nano KR101E la page Mission. 19 robots de plus ont une fiche (132 sur 190).
+- **Pages jumelles** : aucune au-dessus de 85 %. Les plus proches : Dreame A3 AWD contre A2 (84 %), Einhell FREELEXO contre FREELEXO BT (82 %), Sunseeker V1 contre V3 (82 %).
+- **Corrigé** : un titre ne répète plus la surface quand le nom la porte déjà (« SILENO pro 500 m² : 25 % de pente », « Kress RTKⁿ 2000 m² KR172E : 7,5/10 ») ; test ajouté.
+- Contrôles : types OK, lint 0 erreur (21 avertissements anciens), 358 tests, construction OK ; 1 titre par page, au plan du site, liées depuis `/robots-tondeuses` ou `/meilleur-robot-tondeuse-2026` (5 sans photo ni ASIN n'ont pas de carte) ; 0 débordement à 390 et 1 440 px. Étiquette `sauvegarde-20261203-fiches-lot6-gammes`. **Moteur produits** : fusionner `content/fiches-lot6-gammes`, puis IndexNow.
+- **Catalogue** : ASIN ou photo pour Einhell FREELEXO 1000/500, Worx M600 Plus et S250, Gardena SILENO pro 500, Kress KR160E (sans eux, pas de carte). 8e caractéristique pour Worx Vision Cloud (7), Stihl iMOW 7 et 5 EVO (7), Dreame A1 Pro (7) ; Navimow X3 (3). **Contenu** : ajouter `base` aux avis MDX Dreame A3 AWD Pro (3500, 5000) et YUKA Mini 2 (800, 800 LiDAR, 1000), sinon ces 5 robots restent sans lien depuis leur carte.
 
 ## 02/12/2026, mercredi 1 h 45 (heure de Paris) — Fiches produits QRT (lot 5 : 10 pages)
 

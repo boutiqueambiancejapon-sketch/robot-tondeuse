@@ -48,8 +48,8 @@ export function introGamme(nom: string, robots: RobotBase[]): string[] {
     : `, pour ${unique(p) ? prixFr(p[0]) : `${prixFr(Math.min(...p))} à ${prixFr(Math.max(...p))}`} € en prix public de la marque${releve}`
   const out = [`${Le(nom)} existe en ${l.length} versions${surface}${prix}.`]
   const change = [...(unique(s) ? [] : ['la surface']), ...variables.map((c) => c.label), ...(p.length > 1 && !unique(p) ? ['le prix'] : [])]
-  const liste = change.length > 1 ? `${change.slice(0, -1).join(', ')} et ${change.at(-1)}` : (change[0] ?? '')
-  if (communs.length) out.push(`Toutes partagent ${communs.join(', ')}. ${change.length ? `${change.length > 1 ? 'Changent' : 'Change'} d’une version à l’autre : ${liste}.` : 'Rien d’autre ne change dans les fiches officielles.'}`)
+  const et = (x: string[]) => (x.length > 1 ? `${x.slice(0, -1).join(', ')} et ${x.at(-1)}` : (x[0] ?? ''))
+  if (communs.length) out.push(`${l.length === 2 ? 'Les deux partagent' : 'Toutes partagent'} ${et(communs)}. ${change.length ? `${change.length > 1 ? 'Changent' : 'Change'} d’une version à l’autre : ${et(change)}.` : 'Rien d’autre ne change dans les fiches officielles.'}`)
   return out
 }
 
