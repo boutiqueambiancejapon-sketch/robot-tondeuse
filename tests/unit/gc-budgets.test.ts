@@ -32,9 +32,9 @@ describe('hubs par budget', () => {
       expect(u.intro.length).toBeGreaterThan(80)
     }
   })
-  it('noindex et hors plan du site sous 3 modèles notés ; indexable sinon', () => {
+  it('noindex et hors plan du site sous 3 modèles notés ; indexable sinon, sauf palier jumeau', () => {
     const minces = budgetsMincesC(c, f)
-    for (const u of budgetsServis(c, f)) expect(minces.includes(u.slug), u.slug).toBe(notesUsage(f, u).length < 3)
+    for (const u of budgetsServis(c, f)) expect(minces.includes(u.slug), u.slug).toBe(notesUsage(f, u).length < 3 || u.jumeau !== undefined)
     for (const u of budgetsIndexables(c, f)) expect(budgetIndexable(f, u)).toBe(true)
   })
   it('les hubs budget sont servis mais hors de la colonne « par usage »', () => {

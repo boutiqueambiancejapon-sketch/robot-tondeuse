@@ -7,7 +7,7 @@ import Link from 'next/link'
 import type { FichesSite } from '@/niches/types'
 import { produitsA } from '@/lib/ga/donnees'
 import { pagePrixC } from '@/lib/gc/prix'
-import { adresseFiltreC, adresseMarqueC, budgetsIndexables, marquesServiesC, notesUsage, reculsServis, usagesServis } from '@/lib/gc/donnees'
+import { adresseFiltreC, adresseMarqueC, budgetsIndexables, lienBudgetC, marquesServiesC, notesUsage, reculsServis, usagesServis } from '@/lib/gc/donnees'
 import type { SiteC } from '@/lib/gc/types'
 import { BUDGETS, TYPES, budget, est4k, lumiereV2, lumsV2, prixV2, typesV2 } from '@/lib/gc/v2'
 import { Criteres } from './Criteres'
@@ -84,7 +84,7 @@ export function EnteteC({ c, f }: { c: SiteC; f: FichesSite }) {
           </span>
         </Link>
         <nav className="nav" aria-label="Rubriques">
-          {[...c.nav, ...(themesC().length ? [{ href: '/guides', label: 'Guides' }] : [])].map((l) => (
+          {[...c.nav.map((l) => lienBudgetC(c, f, l)).filter((l) => l !== null), ...(themesC().length ? [{ href: '/guides', label: 'Guides' }] : [])].map((l) => (
             <a key={l.href} href={l.href}>
               {l.label}
             </a>

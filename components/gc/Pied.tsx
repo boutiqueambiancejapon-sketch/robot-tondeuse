@@ -8,7 +8,7 @@ import type { FichesSite } from '@/niches/types'
 import { FOOTER_V2 } from '@site-actif/menu'
 import { pagePrixC } from '@/lib/gc/prix'
 import { pagesAccessoires } from '@/lib/accessoires/pages'
-import { adresseMarqueC, budgetsIndexables, marquesServiesC, reculsServis, usagesServis } from '@/lib/gc/donnees'
+import { adresseMarqueC, budgetsIndexables, lienBudgetC, marquesServiesC, reculsServis, usagesServis } from '@/lib/gc/donnees'
 import type { SiteC } from '@/lib/gc/types'
 import { heureFr, jourFr } from '@/lib/gc/v2'
 import { Pop } from './Pop'
@@ -36,6 +36,8 @@ export function PiedC({ c, f }: { c: SiteC; f: FichesSite }) {
   const prix = pagePrixC(c, f)
   // Lien « Guides » de FOOTER_V2 : seulement quand le site a au moins un guide publié (niches/<site>/articles).
   const choisir = FOOTER_V2.filter((l) => !/mentions|confidentialit/.test(l.href) && (l.href !== '/guides' || guidesC().length > 0))
+    .map((l) => lienBudgetC(c, f, l))
+    .filter((l): l is NonNullable<typeof l> => l !== null && !budgetsIndexables(c, f).some((u) => `/${u.slug}` === l.href))
   const rel = Object.entries(f.heures ?? {})
     .filter(([m]) => m !== 'Cdiscount')
     .map(([m, iso]) => `${m} le ${jourFr(iso)} à ${heureFr(iso)}`)

@@ -215,6 +215,8 @@ export const gabaritC: SiteC = {
       {
         slug: 'videoprojecteur-pas-cher',
         max: 800,
+        // Recherches par mois (Semrush, 06/12/2026) : départage 800 et 1 000 € quand ils listent les mêmes modèles.
+        volume: 20,
         court: 'Moins de 800 €',
         tuile: 'Les bons choix pas chers',
         ancre: 'budget=b1',
@@ -278,6 +280,7 @@ export const gabaritC: SiteC = {
       },
       {
         max: 1000,
+        volume: 30,
         tuile: 'Avant la 4K',
         sections: [
           { h2: 'Existe-t-il un vidéoprojecteur 4K à moins de 1 000 € ?', p: ['Oui, sur Amazon, mais aucun n’a encore de note sur le site. Au relevé du 5 décembre 2026, 19 modèles vendus sous 1 000 € annonçaient la 4K dans leur titre, dont l’Epson EH-TW7000 à 899 €, le BenQ TK700 à 952,65 € et l’Epson EH-TW6250 à 842,07 €. Epson les vend en « 4K PRO-UHD », sa 4K par décalage de pixels.', 'Ces modèles entreront dans le classement quand leur fiche officielle aura été lue : lumens ISO, latence, rapport de projection. D’ici là, ils restent dans la grille Amazon sous la liste.'] },

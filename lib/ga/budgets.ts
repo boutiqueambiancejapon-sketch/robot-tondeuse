@@ -23,6 +23,6 @@ export function budgetsA(a: SiteA, f: FichesSite): HubBudget[] {
   }
   return h
 }
-export const budgetsIndexablesA = (a: SiteA, f: FichesSite) => budgetsA(a, f).filter((h) => h.notes.length >= MIN_NOTES_BUDGET)
+export const budgetsIndexablesA = (a: SiteA, f: FichesSite) => budgetsA(a, f).filter((h) => h.indexable && h.notes.length >= MIN_NOTES_BUDGET)
 /** Produits notés d'un palier, dans l'ordre du classement (prix strictement sous le plafond). */
 export const produitsBudgetA = (f: FichesSite, h: HubBudget): ProduitA[] => classementA(f).filter((x) => x.p.prix_eur !== null && x.p.prix_eur < h.max)

@@ -3,6 +3,7 @@
  * /[article]/[produit], plan du site). Actif seulement si le site lu a un `gabaritC` (niches/<site>/index.ts) :
  * QRT et le site aspirateur n'en ont pas et ne passent jamais ici.
  */
+import { majC } from '@/lib/ga/format'
 import type { Metadata } from 'next'
 import { niche } from '@/niche.config'
 import { siteActif } from '@/niches'
@@ -131,9 +132,9 @@ export function racineC(slug: string): Page | null {
   const r = reculsServis(c, f).find((x) => x.slug === slug)
   if (r) return { meta: meta(r.titre, r.description, chemin), page: <ReculC c={c} f={f} r={r} /> }
   const m = marquesServiesC(c, f).find((x) => adresseMarqueC(c, x.id) === chemin)
-  if (m && m.notes) return { meta: meta(`Meilleur vidéoprojecteur ${m.nom} : lequel choisir ?`, `Comparatif des vidéoprojecteurs ${m.nom} : luminosité, 4K, latence, taille d’image selon le recul et prix du jour.`, chemin), page: <MarqueC c={c} f={f} id={m.id} /> }
+  if (m && m.notes) return { meta: meta(`Meilleur ${c.produit[0]} ${m.nom} : lequel choisir ?`, `Comparatif des ${c.produit[1]} ${m.nom} : luminosité, 4K, latence, taille d’image selon le recul et prix du jour.`, chemin), page: <MarqueC c={c} f={f} id={m.id} /> }
   // Marque sans modèle noté : page utile au visiteur, mais trop mince pour Google (règle des 500 mots, 05/12/2026).
-  if (m) return { meta: { ...meta(`Vidéoprojecteur ${m.nom} : les modèles sur Amazon`, `Les ${m.autres} vidéoprojecteurs ${m.nom} vendus sur Amazon.fr : photo, prix relevé chaque nuit, définition et format. Sans note tant que la fiche officielle n’est pas lue.`, chemin), robots: { index: false, follow: true } }, page: <MarqueC c={c} f={f} id={m.id} /> }
+  if (m) return { meta: { ...meta(`${majC(c.produit[0])} ${m.nom} : les modèles sur Amazon`, `Les ${m.autres} ${c.produit[1]} ${m.nom} vendus sur Amazon.fr : photo, prix relevé chaque nuit, définition et format. Sans note tant que la fiche officielle n’est pas lue.`, chemin), robots: { index: false, follow: true } }, page: <MarqueC c={c} f={f} id={m.id} /> }
   return null
 }
 
@@ -160,7 +161,7 @@ export function produitPageC(categorie: string, id: string): Page | null {
   const marque = c.marques.find((m) => m.nom === x.p.marque)
   const ariane = [
     { nom: 'Accueil', url: SITE_URL },
-    { nom: 'Vidéoprojecteurs', url: `${SITE_URL}/${c.classement.slug}` },
+    { nom: majC(c.produit[1]), url: `${SITE_URL}/${c.classement.slug}` },
     ...(marque ? [{ nom: marque.nom, url: `${SITE_URL}${adresseMarqueC(c, marque.id)}` }] : []),
   ]
   const jsonLd = jsonLdFicheC(f, x, { nom: niche.siteName, url: SITE_URL }, description, ariane)

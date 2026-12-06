@@ -43,7 +43,7 @@ export function racineA(slug: string): { meta: Metadata; page: React.ReactNode }
   const h = budgetsA(a, f).find((x) => x.slug === slug)
   if (h) {
     const m = meta(h.titre, h.description, `/${slug}`)
-    return { meta: h.notes.length >= MIN_NOTES_BUDGET ? m : { ...m, robots: { index: false, follow: true } }, page: <BudgetA a={a} f={f} h={h} /> }
+    return { meta: h.indexable && h.notes.length >= MIN_NOTES_BUDGET ? m : { ...m, robots: { index: false, follow: true } }, page: <BudgetA a={a} f={f} h={h} /> }
   }
   if (slug === a.hub.slug) return { meta: meta(a.hub.titre, a.hub.description, `/${slug}`), page: <HubA a={a} f={f} /> }
   if (slug === a.guide.slug) return { meta: meta(a.guide.titre, a.guide.description, `/${slug}`), page: <GuideA a={a} f={f} /> }
@@ -92,4 +92,6 @@ export function produitPageA(categorie: string, id: string): { meta: Metadata; p
 }
 
 /** Plan du site du gabarit A (jamais servi tant que le site n'est pas indexable). */
-export const urlsSitemapA = () => (gabaritA ? ['/', ...slugsRacine().map((s) => `/${s}`), ...pairesProduit().map((p) => `/${p.article}/${p.produit}`)].map((u) => `${SITE_URL}${u === '/' ? '' : u}`) : [])
+/** Paliers budget en noindex (moins de 3 notés ou jumeau d'un autre palier) : hors plan du site. */
+const budgetsMincesA = () => (gabaritA ? new Set(budgetsA(gabaritA.a, gabaritA.f).filter((h) => !h.indexable).map((h) => h.slug)) : new Set<string>())
+export const urlsSitemapA = () => (gabaritA ? ['/', ...slugsRacine().filter((s) => !budgetsMincesA().has(s)).map((s) => `/${s}`), ...pairesProduit().map((p) => `/${p.article}/${p.produit}`)].map((u) => `${SITE_URL}${u === '/' ? '' : u}`) : [])
