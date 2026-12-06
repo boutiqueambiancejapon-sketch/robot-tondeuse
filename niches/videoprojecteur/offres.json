@@ -1,9 +1,9 @@
 {
- "releve": "2026-12-06T03:10Z",
+ "releve": "2026-12-06T07:06Z",
  "produits": {
   "benq-tk705i": {
    "fnac": {
-    "prix": 1288.43,
+    "prix": 1289.21,
     "url": "https://www.awin1.com/pclick.php?p=45438504947&a=1112904&m=12665",
     "nom": "Vidéoprojecteur Lifestyle DLP BenQ TK705i 4K UHD Gris",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/27/dc/b7/28826663/1505-1/tsp20261008152356/Videoprojecteur-Lifestyle-DLP-BenQ-TK705i-4K-UHD-Gris.jpg",
@@ -40,12 +40,12 @@
   "benq-w2720i": {
    "fnac": {
     "prix": 1699,
-    "url": "https://www.awin1.com/pclick.php?p=45438513809&a=1112904&m=12665",
+    "url": "https://www.awin1.com/pclick.php?p=45436121964&a=1112904&m=12665",
     "nom": "Vidéoprojecteur LED BenQ W2720i 4K UHD Noir",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/7a/90/8d/26054778/1505-1/tsp20260611070700/Videoprojecteur-LED-BenQ-W2720i-4K-UHD-Noir.jpg",
     "ean": "4718755094507",
     "date": "2026-12-06",
-    "livraison": 7.99,
+    "livraison": 0,
     "stock": true
    }
   },
@@ -54,7 +54,7 @@
     "prix": 1149,
     "url": "https://www.awin1.com/pclick.php?p=45438676090&a=1112904&m=12665",
     "nom": "Vidéoprojecteur 3LCD Epson EH-TW7100 4K UHD Blanc",
-    "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/e2/31/c5/12923362/1505-1/tsp20261203082455/Videoprojecteur-3LCD-Epson-EH-TW7100-4K-UHD-Blanc.jpg",
+    "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/e2/31/c5/12923362/1505-1/tsp20261205090205/Videoprojecteur-3LCD-Epson-EH-TW7100-4K-UHD-Blanc.jpg",
     "ean": "8715946670843",
     "date": "2026-12-06",
     "livraison": 0,
@@ -99,8 +99,8 @@
   },
   "samsung-the-freestyle-2": {
    "fnac": {
-    "prix": 499.99,
-    "url": "https://www.awin1.com/pclick.php?p=45436187412&a=1112904&m=12665",
+    "prix": 520.28,
+    "url": "https://www.awin1.com/pclick.php?p=45438618886&a=1112904&m=12665",
     "nom": "Vidéoprojecteur nomade Samsung The Freestyle 2nd Gen Smart TV SP-LFF3 Full HD Blanc",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/d3/9e/52/22191827/1505-1/tsp20261008194807/Videoprojecteur-nomade-Samsung-The-Freestyle-2nd-Gen-Smart-TV-SP-LFF3-Full-HD-Blanc.jpg",
     "ean": "8806094951240",
