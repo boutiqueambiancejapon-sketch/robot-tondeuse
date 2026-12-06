@@ -376,12 +376,12 @@
 .gc .mag-pastille.t-installer{background: var(--c-menthe); color: var(--c-menthe-texte);}
 .gc .mag-pastille.t-comprendre{background: var(--c-lavande);}
 .gc .mag-pastille.t-comparer{background: var(--c-tomate-c); color: var(--c-tomate-texte);}
-.gc .mag-visuel{position: relative; aspect-ratio: 16 / 10; background: var(--c-plaque); display: flex; align-items: center; justify-content: center; gap: 4%; padding: 6%;}
+.gc .mag-visuel{position: relative; aspect-ratio: 16 / 10; background: var(--c-plaque); border-bottom: 5px solid var(--c-ligne-forte); display: flex; align-items: center; justify-content: center; gap: 4%; padding: 6%;}
 .gc .mag-carte.grande .mag-visuel{aspect-ratio: 16 / 9;}
-.gc .mag-visuel.t-choisir{background: var(--c-mais-clair);}
-.gc .mag-visuel.t-installer{background: var(--c-menthe);}
-.gc .mag-visuel.t-comprendre{background: var(--c-lavande);}
-.gc .mag-visuel.t-comparer{background: var(--c-tomate-c);}
+.gc .mag-visuel.t-choisir{border-bottom-color: var(--c-mais);}
+.gc .mag-visuel.t-installer{border-bottom-color: var(--c-menthe);}
+.gc .mag-visuel.t-comprendre{border-bottom-color: var(--c-lavande);}
+.gc .mag-visuel.t-comparer{border-bottom-color: var(--c-tomate);}
 .gc .mag-visuel img{width: auto; height: 100%; max-width: 46%; object-fit: contain; mix-blend-mode: multiply;}
 .gc .mag-carte.grande .mag-visuel img{max-width: 32%;}
 .gc .mag-visuel .vs{position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: var(--c-nuit); color: var(--c-mais); font-weight: 800; border-radius: 999px; padding: 4px 10px; font-size: .85rem;}
