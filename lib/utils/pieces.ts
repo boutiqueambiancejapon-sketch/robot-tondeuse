@@ -7,7 +7,7 @@
  * du robot, et nous n'affichons pas une référence précise que nous n'avons pas vérifiée.
  * Aucun prix : il ne serait pas daté.
  */
-export const PIECE_KEYS = ['lames', 'cable', 'batterie'] as const
+export const PIECE_KEYS = ['lames', 'cable', 'batterie', 'batterie-husqvarna'] as const
 export type PieceKey = (typeof PIECE_KEYS)[number]
 
 export type Piece = {
@@ -45,6 +45,14 @@ export const PIECES: Record<PieceKey, Piece> = {
     bouton: 'Voir les batteries sur Amazon',
     dejaCitee: /batterie/i,
   },
+  'batterie-husqvarna': {
+    recherche: 'batterie Husqvarna Automower',
+    titre: 'Une batterie pour votre Automower',
+    texte:
+      'Relevez la référence imprimée sur la batterie d’origine et le numéro de série du robot avant de commander. Une batterie compatible doit afficher la même tension et la même forme de connecteur que l’originale.',
+    bouton: 'Voir les batteries Automower sur Amazon',
+    dejaCitee: /batterie/i,
+  },
 }
 
 export function isPieceKey(value: string): value is PieceKey {
@@ -64,6 +72,7 @@ export function pieceSearchUrl(piece: PieceKey): string {
 /** L'ordre compte : « ne charge plus » parle d'abord de la batterie, même si le câble y est cité. */
 const PAR_ADRESSE: [RegExp, PieceKey][] = [
   [/^lames-/, 'lames'],
+  [/^batterie-robot-tondeuse-husqvarna/, 'batterie-husqvarna'],
   [/^batterie-robot-tondeuse|ne-charge-plus/, 'batterie'],
   [/^cable-peripherique/, 'cable'],
   [/entretenir-son-robot/, 'lames'],
