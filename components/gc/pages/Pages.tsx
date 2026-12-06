@@ -95,7 +95,7 @@ export function MarqueC({ c, f, id }: { c: SiteC; f: FichesSite; id: string }) {
       <Grille cartes={autres.map((a) => carteAutre(f, a))} />
     </section>
   ) : null
-  return <Hub c={c} ariane={m.nom} sujet={m.nom} titre={m.notes ? `Vidéoprojecteur ${m.nom} : les modèles comparés` : `Vidéoprojecteur ${m.nom} : les modèles sur Amazon`} intro={m.intro} items={produitsMarqueC(f, m.nom)} f={f} apres={grille} sections={[...(m.texte ?? []), ...sectionsMarque(f, m.nom, produitsMarqueC(f, m.nom), autres, produitsA(f).length)]} />
+  return <Hub c={c} ariane={m.nom} sujet={m.nom} titre={m.notes ? `Meilleur vidéoprojecteur ${m.nom} : lequel choisir ?` : `Vidéoprojecteur ${m.nom} : les modèles sur Amazon`} intro={m.intro} items={produitsMarqueC(f, m.nom)} f={f} apres={grille} sections={[...(m.texte ?? []), ...sectionsMarque(f, m.nom, produitsMarqueC(f, m.nom), autres, produitsA(f).length)]} />
 }
 
 export function MarquesIndexC({ c, f }: { c: SiteC; f: FichesSite }) {

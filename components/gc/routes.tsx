@@ -114,7 +114,7 @@ export function racineC(slug: string): Page | null {
   const r = reculsServis(c, f).find((x) => x.slug === slug)
   if (r) return { meta: meta(r.titre, r.description, chemin), page: <ReculC c={c} f={f} r={r} /> }
   const m = marquesServiesC(c, f).find((x) => adresseMarqueC(c, x.id) === chemin)
-  if (m && m.notes) return { meta: meta(`Vidéoprojecteur ${m.nom} : les modèles comparés`, `Les vidéoprojecteurs ${m.nom} notés sur 10 d’après les fiches officielles, taille d’image selon le recul, prix Amazon datés.`, chemin), page: <MarqueC c={c} f={f} id={m.id} /> }
+  if (m && m.notes) return { meta: meta(`Meilleur vidéoprojecteur ${m.nom} : lequel choisir ?`, `Comparatif des vidéoprojecteurs ${m.nom} : luminosité, 4K, latence, taille d’image selon le recul et prix du jour.`, chemin), page: <MarqueC c={c} f={f} id={m.id} /> }
   // Marque sans modèle noté : page utile au visiteur, mais trop mince pour Google (règle des 500 mots, 05/12/2026).
   if (m) return { meta: { ...meta(`Vidéoprojecteur ${m.nom} : les modèles sur Amazon`, `Les ${m.autres} vidéoprojecteurs ${m.nom} vendus sur Amazon.fr : photo, prix relevé chaque nuit, définition et format. Sans note tant que la fiche officielle n’est pas lue.`, chemin), robots: { index: false, follow: true } }, page: <MarqueC c={c} f={f} id={m.id} /> }
   return null
@@ -139,7 +139,7 @@ export function produitPageC(categorie: string, id: string): Page | null {
   if (!x || x.p.categorie !== categorie) return null
   const vs = x.p.versions ?? []
   const titre = vs.length > 1 ? `${x.nom} : avis et prix des ${vs.length} versions` : `${x.nom} : avis et prix`
-  const description = `${x.nom} : note sur 10 tirée de la fiche officielle, taille d’image selon le recul, lumens, latence et prix Amazon datés.`
+  const description = `${x.nom} : avis, caractéristiques officielles, taille d’image selon le recul, lumens, latence et prix du jour.`
   const marque = c.marques.find((m) => m.nom === x.p.marque)
   const ariane = [
     { nom: 'Accueil', url: SITE_URL },

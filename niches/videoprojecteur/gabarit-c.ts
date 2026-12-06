@@ -29,7 +29,7 @@ export const gabaritC: SiteC = {
   },
   accueil: {
     title: 'Quel vidéoprojecteur pour votre mur ?',
-    description: 'Taille d’image selon le recul, vidéoprojecteurs notés sur 10 et leur meilleur prix du jour entre Amazon et la Fnac.',
+    description: 'Comparatif des meilleurs vidéoprojecteurs : taille d’image selon votre recul, luminosité, 4K et meilleur prix du jour entre Amazon et la Fnac.',
     titre: 'Quel vidéoprojecteur pour votre mur ?',
     texte: 'Réglez la distance entre le canapé et le mur : l’image change de taille comme chez vous. Puis comparez les modèles et leur meilleur prix du jour.',
     classementTitre: 'Les mieux notés, au prix du jour',
@@ -45,8 +45,8 @@ export const gabaritC: SiteC = {
   produit: ['vidéoprojecteur', 'vidéoprojecteurs'],
   classement: {
     slug: 'meilleur-videoprojecteur',
-    titre: 'Meilleur vidéoprojecteur : le classement sur 10',
-    description: 'Les vidéoprojecteurs du site classés par note sur 10, calculée sur les fiches des fabricants : lumens normés, 4K, latence, son, prix Amazon.',
+    titre: 'Meilleur vidéoprojecteur : comparatif et classement',
+    description: 'Comparatif des meilleurs vidéoprojecteurs : luminosité ISO ou ANSI, 4K, latence en jeu, son et prix du jour chez Amazon et à la Fnac.',
     intro: 'Note sur 10 tirée des fiches officielles : luminosité mesurée selon une norme (ISO ou ANSI), définition, latence en jeu, puissance des haut-parleurs et prix. Un critère non publié ne compte ni pour ni contre.',
   },
   usages: [
@@ -56,8 +56,8 @@ export const gabaritC: SiteC = {
       sujet: '4K',
       tuile: 'Films, grande image',
       ancre: 'image=4k',
-      titre: 'Vidéoprojecteur 4K : les modèles classés sur 10',
-      description: 'Les vidéoprojecteurs 4K du site classés sur 10 d’après les fiches officielles : 4K par décalage de pixels, lumens ISO, latence et prix du jour.',
+      titre: 'Meilleur vidéoprojecteur 4K : comparatif',
+      description: 'Comparatif des meilleurs vidéoprojecteurs 4K : 4K native ou par décalage de pixels, lumens ISO, latence en jeu et prix du jour.',
       intro: 'Tous les modèles de cette liste affichent 3 840 × 2 160 points. Aucun n’a une puce 4K native : chacun décale ses pixels, ce que les marques écrivent dans leurs notes techniques. Ils se départagent donc sur la lumière, la pose et la latence.',
       regles: [{ champ: 'definition_px', min: 3840, texte: '4K annoncée, décalage de pixels compris' }],
       amazon: {
@@ -84,8 +84,8 @@ export const gabaritC: SiteC = {
       sujet: 'à emporter',
       tuile: 'Batterie, moins de 2 kg',
       ancre: 'type=portable',
-      titre: 'Vidéoprojecteur portable : batterie, poids et image',
-      description: 'Les vidéoprojecteurs portables notés sur 10 : autonomie annoncée, poids, lumens ISO ou ANSI, taille d’image possible le soir et prix du jour.',
+      titre: 'Meilleur vidéoprojecteur portable : comparatif',
+      description: 'Comparatif des meilleurs vidéoprojecteurs portables et mini projecteurs : autonomie, poids, lumens ISO ou ANSI et prix du jour.',
       intro: 'Un portable pèse moins de 2 kg et se pose sur une chaise, une table de jardin ou une valise. Entrent ici les modèles vendus comme portables par leur marque ou qui ont une batterie intégrée. Aucun n’affiche la 4K et aucun ne dépasse 600 lumens.',
       regles: [{ champ: '@type', egal: 'portable', texte: 'portable selon la marque, ou batterie intégrée' }],
       amazon: {
@@ -112,8 +112,8 @@ export const gabaritC: SiteC = {
       sujet: 'laser',
       tuile: 'Sans lampe à changer',
       ancre: 'lumiere=laser',
-      titre: 'Vidéoprojecteur laser : les modèles classés sur 10',
-      description: 'Les vidéoprojecteurs laser du site notés sur 10 : laser simple, triple laser ou laser + LED, lumens ISO, bruit annoncé et prix du jour.',
+      titre: 'Meilleur vidéoprojecteur laser : comparatif',
+      description: 'Comparatif des meilleurs vidéoprojecteurs laser : laser simple, triple laser ou hybride laser et LED, lumens ISO, bruit et prix du jour.',
       intro: 'Un vidéoprojecteur laser s’allume sans temps de chauffe et n’a pas de lampe à remplacer. Entrent ici les modèles dont la fiche annonce une source laser : laser simple, triple laser ou hybride laser + LED. Du portable de 550 lumens au projecteur de salon de 5 700 lumens.',
       regles: [{ champ: '@lumiere', egal: 'laser', texte: 'source laser annoncée : laser simple, triple laser ou laser + LED' }],
       sections: [
@@ -133,8 +133,8 @@ export const gabaritC: SiteC = {
       sujet: 'à moins de 800 €',
       tuile: 'Les bons choix pas chers',
       ancre: 'budget=b1',
-      titre: 'Vidéoprojecteur pas cher : les bons choix sous 800 €',
-      description: 'Les vidéoprojecteurs notés sur 10 vendus moins de 800 € au relevé du jour, et les pièges des mini projecteurs à 60 € sur Amazon.',
+      titre: 'Meilleur vidéoprojecteur pas cher : comparatif sous 800 €',
+      description: 'Comparatif des meilleurs vidéoprojecteurs pas chers à moins de 800 €, et les pièges des mini projecteurs à 60 € sur Amazon.',
       intro: 'Entrent ici les modèles notés dont le prix du jour, chez Amazon ou à la Fnac, passe sous 800 €. La liste change avec les promotions. À ce prix, la règle est simple : des lumens mesurés selon une norme valent mieux qu’une 4K écrite dans un titre.',
       regles: [{ champ: '@prix', max: 799.99, texte: 'prix du jour sous 800 €, chez Amazon ou à la Fnac' }],
       amazon: {
@@ -173,7 +173,7 @@ export const gabaritC: SiteC = {
       court: 'Jeux',
       sujet: 'pour jouer',
       tuile: 'Latence basse',
-      titre: 'Vidéoprojecteur gaming : 20 ms de latence ou moins',
+      titre: 'Meilleur vidéoprojecteur gaming : comparatif latence',
       description: 'Les vidéoprojecteurs du site qui annoncent 20 ms de latence ou moins en mode Jeu, avec la définition et la fréquence de la mesure.',
       intro: 'Au-delà de 20 ms entre la manette et l’image, un jeu de tir ou de course se ressent. Les marques mesurent en mode Jeu, souvent en 1080p à 120 ou 240 Hz : la définition et la fréquence sont sur chaque fiche.',
       regles: [{ champ: 'latence_ms', max: 20, texte: '20 ms ou moins annoncés' }],
@@ -204,8 +204,8 @@ export const gabaritC: SiteC = {
       court: 'Ultra courte focale',
       sujet: 'ultra courte focale',
       ancre: 'type=ust',
-      titre: 'Vidéoprojecteur ultra courte focale : image à 30 cm du mur',
-      description: 'Les vidéoprojecteurs ultra courte focale notés sur 10, avec la taille d’image calculée de 30 à 60 cm du mur, les lumens ISO et le prix du jour.',
+      titre: 'Meilleur vidéoprojecteur ultra courte focale : comparatif',
+      description: 'Comparatif des meilleurs vidéoprojecteurs ultra courte focale : taille d’image à 30 à 60 cm du mur, lumens ISO et prix du jour.',
       intro: 'Posé sur le meuble télé, à quelques centimètres du mur, le projecteur ne gêne personne et l’ombre des passants ne coupe pas l’image. Entrent ici les modèles qui donnent 80 pouces ou plus entre 30 et 50 cm du mur, d’après leur rapport de projection publié.',
       distances: [0.3, 0.4, 0.5, 0.6],
       decide: [0.3, 0.4, 0.5],
@@ -317,7 +317,7 @@ export const gabaritC: SiteC = {
         slug: 'comparer',
         nom: 'Comparer',
         titre: 'Comparatifs de vidéoprojecteurs, modèle contre modèle',
-        description: 'Duels entre deux vidéoprojecteurs notés et comparaisons de technologies : tableau côte à côte, note sur 10, prix du jour et verdict selon la pièce.',
+        description: 'Duels entre deux vidéoprojecteurs notés et comparaisons de technologies : tableau côte à côte, notes, prix du jour et verdict selon la pièce.',
         intro: [
           'Les duels opposent deux modèles du classement, ceux que les acheteurs mettent face à face avant de payer. Le tableau reprend les fiches officielles ligne à ligne, la note vient du même barème que le classement, et le verdict change selon la lumière de la pièce, le recul et l’usage.',
           'Les guides de ce thème comparent aussi des technologies, quand la question porte sur la façon dont l’image est fabriquée plutôt que sur un modèle.',
@@ -361,8 +361,8 @@ export const gabaritC: SiteC = {
   prefixeMarque: '/videoprojecteur-',
   indexMarques: {
     slug: 'marques-videoprojecteur',
-    titre: 'Marques de vidéoprojecteurs comparées',
-    description: 'XGIMI, Epson, BenQ, Hisense, Samsung, Nebula, Valerion : les modèles comparés sur leurs fiches officielles.',
+    titre: 'Meilleure marque de vidéoprojecteur : comparatif',
+    description: 'XGIMI, Epson, BenQ, Hisense, Samsung, Nebula ou Valerion : quelle marque de vidéoprojecteur choisir, modèle par modèle et au prix du jour.',
     intro: 'Chaque marque publie ses chiffres à sa façon : lumens ISO ou ANSI, latence à 60 ou 240 Hz. Les pages marque rangent leurs modèles par la même note sur 10.',
     sections: [
       {
