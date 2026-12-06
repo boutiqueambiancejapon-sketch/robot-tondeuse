@@ -8,7 +8,8 @@ import type { Metadata } from 'next'
 import { niche } from '@/niche.config'
 import { siteActif } from '@/niches'
 import { produitA, produitsA } from '@/lib/ga/donnees'
-import { adresseMarqueC, budgetIndexable, budgetsMincesC, budgetsServis, marquesMincesC, marquesServiesC, reculsServis, slugsRacineC, usagesServis } from '@/lib/gc/donnees'
+import { adresseMarqueC, budgetIndexable, budgetsMincesC, budgetsServis, listeRecul, listeUsage, marquesMincesC, marquesServiesC, produitsMarqueC, reculsServis, slugsRacineC, usagesServis } from '@/lib/gc/donnees'
+import { avecSite, titreFiche, titreHub } from '@/lib/gc/titres'
 import { jsonLdAccueilC, jsonLdFicheC, jsonScript } from '@/lib/gc/jsonld'
 import { AccueilC } from './pages/Accueil'
 import { FicheC } from './pages/Fiche'
@@ -26,8 +27,8 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? `https://${niche.domain}`
 export const gabaritC = siteActif.gabaritC && siteActif.fiches ? { c: siteActif.gabaritC, f: siteActif.fiches } : null
 
 type Page = { meta: Metadata; page: React.ReactNode }
-const meta = (titre: string, description: string, chemin: string): Metadata => ({
-  title: { absolute: `${titre} | ${niche.siteName}` },
+const meta = (titre: string, description: string, chemin: string, brut = false): Metadata => ({
+  title: { absolute: brut ? titre : avecSite(titre, niche.siteName) },
   description,
   alternates: { canonical: `${SITE_URL}${chemin}` },
 })
@@ -117,22 +118,22 @@ export function racineC(slug: string): Page | null {
     const m = meta(px.titre, px.description, chemin)
     return { meta: px.indexable ? m : { ...m, robots: { index: false, follow: true } }, page: <PrixC c={c} f={f} p={px} /> }
   }
-  if (slug === c.classement.slug) return { meta: meta(c.classement.titre, c.classement.description, chemin), page: <ClassementC c={c} f={f} /> }
+  if (slug === c.classement.slug) return { meta: meta(titreHub(c.classement.titre, f, produitsA(f), niche.siteName), c.classement.description, chemin, true), page: <ClassementC c={c} f={f} /> }
   if (slug === c.guide.slug) return { meta: meta(c.guide.titre, c.guide.description, chemin), page: <GuideC c={c} /> }
   if (slug === c.indexMarques.slug) return { meta: meta(c.indexMarques.titre, c.indexMarques.description, chemin), page: <MarquesIndexC c={c} f={f} /> }
   if (slug === c.autres.slug && (f.autresAmazon ?? []).length) return { meta: meta(c.autres.titre, c.autres.description, chemin), page: <AutresC c={c} f={f} /> }
   const u = usagesServis(c, f).find((x) => x.slug === slug)
-  if (u) return { meta: meta(u.titre, u.description, chemin), page: <UsageC c={c} f={f} u={u} /> }
+  if (u) return { meta: meta(titreHub(u.titre, f, listeUsage(f, u), niche.siteName), u.description, chemin, true), page: <UsageC c={c} f={f} u={u} /> }
   // Hub par budget : servi dès qu'il a un modèle à montrer, noindex sous 3 modèles notés (propriétaire, 06/12/2026).
   const b = budgetsServis(c, f).find((x) => x.slug === slug)
   if (b) {
-    const m = meta(b.titre, b.description, chemin)
+    const m = meta(titreHub(b.titre, f, listeUsage(f, b), niche.siteName), b.description, chemin, true)
     return { meta: budgetIndexable(f, b) ? m : { ...m, robots: { index: false, follow: true } }, page: <UsageC c={c} f={f} u={b} /> }
   }
   const r = reculsServis(c, f).find((x) => x.slug === slug)
-  if (r) return { meta: meta(r.titre, r.description, chemin), page: <ReculC c={c} f={f} r={r} /> }
+  if (r) return { meta: meta(titreHub(r.titre, f, listeRecul(f, r), niche.siteName), r.description, chemin, true), page: <ReculC c={c} f={f} r={r} /> }
   const m = marquesServiesC(c, f).find((x) => adresseMarqueC(c, x.id) === chemin)
-  if (m && m.notes) return { meta: meta(`Meilleur ${c.produit[0]} ${m.nom} : lequel choisir ?`, `Comparatif des ${c.produit[1]} ${m.nom} : luminosité, 4K, latence, taille d’image selon le recul et prix du jour.`, chemin), page: <MarqueC c={c} f={f} id={m.id} /> }
+  if (m && m.notes) return { meta: meta(titreHub(`Meilleur ${c.produit[0]} ${m.nom} : lequel choisir ?`, f, produitsMarqueC(f, m.nom), niche.siteName), `Comparatif des ${c.produit[1]} ${m.nom} : luminosité, 4K, latence, taille d’image selon le recul et prix du jour.`, chemin, true), page: <MarqueC c={c} f={f} id={m.id} /> }
   // Marque sans modèle noté : page utile au visiteur, mais trop mince pour Google (règle des 500 mots, 05/12/2026).
   if (m) return { meta: { ...meta(`${majC(c.produit[0])} ${m.nom} : les modèles sur Amazon`, `Les ${m.autres} ${c.produit[1]} ${m.nom} vendus sur Amazon.fr : photo, prix relevé chaque nuit, définition et format. Sans note tant que la fiche officielle n’est pas lue.`, chemin), robots: { index: false, follow: true } }, page: <MarqueC c={c} f={f} id={m.id} /> }
   return null
@@ -156,7 +157,6 @@ export function produitPageC(categorie: string, id: string): Page | null {
   const x = produitA(f, id)
   if (!x || x.p.categorie !== categorie) return null
   const vs = x.p.versions ?? []
-  const titre = vs.length > 1 ? `${x.nom} : avis et prix des ${vs.length} versions` : `${x.nom} : avis et prix`
   const description = `${x.nom} : avis, caractéristiques officielles, taille d’image selon le recul, lumens, latence et prix du jour.`
   const marque = c.marques.find((m) => m.nom === x.p.marque)
   const ariane = [
@@ -166,7 +166,7 @@ export function produitPageC(categorie: string, id: string): Page | null {
   ]
   const jsonLd = jsonLdFicheC(f, x, { nom: niche.siteName, url: SITE_URL }, description, ariane)
   return {
-    meta: meta(titre, description, x.href),
+    meta: meta(titreFiche(f, x, niche.siteName), description, x.href, true),
     page: (
       <>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonScript(jsonLd) }} />
