@@ -181,9 +181,11 @@ export const budgetAuDessus = (c: SiteC, f: FichesSite, prix: number | null) => 
  * un palier en noindex disparaît (null). Les autres liens passent tels quels.
  */
 export function lienBudgetC<L extends { href: string; label: string }>(c: SiteC, f: FichesSite, l: L): L | null {
-  const u = budgetsServis(c, f).find((x) => `/${x.slug}` === l.href) ?? hubsBudgetC(c, f).find((x) => `/${x.slug}` === l.href)
-  if (!u || budgetIndexable(f, u)) return l
-  const g = u.jumeau ? budgetsIndexables(c, f).find((x) => x.slug === u.jumeau!.slug) : undefined
+  // Calculs gardés par site et par relevé (budgetsDe) : ce lien est lu sur chaque page (menu et pied).
+  const m = budgetsDe(c, f)
+  const u = m.servis.find((x) => `/${x.slug}` === l.href)
+  if (!u || (!u.jumeau && m.notes.get(u.slug)! >= MIN_LISTE)) return l
+  const g = u.jumeau ? m.servis.find((x) => x.slug === u.jumeau!.slug) : undefined
   return g ? { ...l, href: `/${g.slug}`, label: g.court } : null
 }
 /** Adresses des paliers en noindex : hors plan du site. */

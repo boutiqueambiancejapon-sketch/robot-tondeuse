@@ -35,9 +35,10 @@ function Colonne({ titre, liens }: { titre: string; liens: { href: string; label
 export function PiedC({ c, f }: { c: SiteC; f: FichesSite }) {
   const prix = pagePrixC(c, f)
   // Lien « Guides » de FOOTER_V2 : seulement quand le site a au moins un guide publié (niches/<site>/articles).
+  const parBudget = new Set(budgetsIndexables(c, f).map((u) => `/${u.slug}`))
   const choisir = FOOTER_V2.filter((l) => !/mentions|confidentialit/.test(l.href) && (l.href !== '/guides' || guidesC().length > 0))
     .map((l) => lienBudgetC(c, f, l))
-    .filter((l): l is NonNullable<typeof l> => l !== null && !budgetsIndexables(c, f).some((u) => `/${u.slug}` === l.href))
+    .filter((l): l is NonNullable<typeof l> => l !== null && !parBudget.has(l.href))
   const rel = Object.entries(f.heures ?? {})
     .filter(([m]) => m !== 'Cdiscount')
     .map(([m, iso]) => `${m} le ${jourFr(iso)} à ${heureFr(iso)}`)
