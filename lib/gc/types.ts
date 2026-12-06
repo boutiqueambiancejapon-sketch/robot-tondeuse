@@ -43,6 +43,8 @@ export type PageUsageC = {
    * site sous 3 modèles notés ; rangée dans la colonne « Budget » du menu et du pied.
    */
   budget?: number
+  /** Palier jumeau gardé à l'index : même liste de modèles notés, cette page passe en noindex (lib/budgets.ts). */
+  jumeau?: { max: number; slug: string }
 }
 
 /** Page par recul : taille d'image calculée à ces distances avec le rapport de projection publié. */

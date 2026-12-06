@@ -106,7 +106,7 @@ export function marquesServiesC(c: SiteC, f: FichesSite): MarqueServieC[] {
     .map((m) => ({
       id: m.id,
       nom: m.nom,
-      intro: `${m.n} vidéoprojecteurs ${m.nom} vendus sur Amazon.fr, avec leur photo et leur prix relevé le ${jour ? jour.split('-').reverse().join('/') : 'jour même'}. Aucun n’a de note : le site note un modèle seulement après avoir lu sa fiche officielle.`,
+      intro: `${m.n} ${c.produit[1]} ${m.nom} vendus sur Amazon.fr, avec leur photo et leur prix relevé le ${jour ? jour.split('-').reverse().join('/') : 'jour même'}. Aucun n’a de note : le site note un modèle seulement après avoir lu sa fiche officielle.`,
       notes: 0,
       autres: m.n,
       nouvelle: true,
@@ -134,9 +134,12 @@ export function hubsBudgetC(c: SiteC, f: FichesSite): PageUsageC[] {
   if (!b) return []
   const modeles: ModeleBudget[] = produitsA(f).map((x) => ({ id: x.p.id, nom: x.nom, note: x.note.note, prix: prixV2(f, x.p), valeurs: x.p.caracteristiques }))
   const autres: ModeleBudget[] = (f.autresAmazon ?? []).map((x) => ({ id: x.asin, nom: x.nom, note: null, prix: x.prix, valeurs: {} }))
+  // Palier qui remplace un filtre de la liste générale (« #budget=b1 ») : déclaré par la niche avec `ancre`. Les paliers
+  // plus bas renvoient vers ce filtre pour voir plus de modèles Amazon.
+  const aFiltre = b.paliers?.find((p) => p.ancre)
   return hubsBudget(b, modeles, autres, f.heures?.Amazon ?? null, false).map((h): PageUsageC => {
     const X = euros(h.max)
-    const filtre = h.max < 800
+    const filtre = aFiltre !== undefined && h.max < aFiltre.max
     return {
       slug: h.slug,
       budget: h.max,
@@ -148,9 +151,10 @@ export function hubsBudgetC(c: SiteC, f: FichesSite): PageUsageC[] {
       intro: h.intro,
       ...(h.ancre !== undefined ? { ancre: h.ancre } : {}),
       regles: [{ champ: '@prix', max: h.max - 0.01, texte: `prix du jour sous ${X}, au dernier relevé` }],
-      amazon: { prixSous: h.max, titre: `Les autres ${b.des} à moins de ${X} sur Amazon`, texte: b.texteAmazon ?? TEXTE_AMAZON, ancre: filtre ? 'budget=b1' : '', ...(h.max !== 800 ? { lien: filtre ? 'Voir les modèles Amazon jusqu’à 800 €' : 'Voir tous les modèles vendus sur Amazon' } : {}) },
+      amazon: { prixSous: h.max, titre: `Les autres ${b.des} à moins de ${X} sur Amazon`, texte: b.texteAmazon ?? TEXTE_AMAZON, ancre: filtre ? aFiltre.ancre! : '', ...(h.max !== aFiltre?.max ? { lien: filtre ? `Voir les modèles Amazon jusqu’à ${euros(aFiltre.max)}` : 'Voir tous les modèles vendus sur Amazon' } : {}) },
       sections: h.sections,
       faq: h.faq,
+      ...(h.jumeau ? { jumeau: h.jumeau } : {}),
     }
   })
 }
@@ -168,10 +172,22 @@ function budgetsDe(c: SiteC, f: FichesSite) {
 }
 export const budgetsServis = (c: SiteC, f: FichesSite) => budgetsDe(c, f).servis
 /** Un palier s'indexe (plan du site, menu) à partir de 3 modèles notés ; en dessous, noindex. */
-export const budgetIndexable = (f: FichesSite, u: PageUsageC) => notesUsage(f, u).length >= MIN_LISTE
-export const budgetsIndexables = (c: SiteC, f: FichesSite) => budgetsDe(c, f).servis.filter((u) => budgetsDe(c, f).notes.get(u.slug)! >= MIN_LISTE)
+export const budgetIndexable = (f: FichesSite, u: PageUsageC) => !u.jumeau && notesUsage(f, u).length >= MIN_LISTE
+export const budgetsIndexables = (c: SiteC, f: FichesSite) => budgetsDe(c, f).servis.filter((u) => !u.jumeau && budgetsDe(c, f).notes.get(u.slug)! >= MIN_LISTE)
 /** Palier indexable le plus bas strictement au-dessus d'un prix (« Autres vidéoprojecteurs à moins de 1 500 € »). */
 export const budgetAuDessus = (c: SiteC, f: FichesSite, prix: number | null) => (prix === null ? undefined : budgetsIndexables(c, f).find((u) => prix < u.budget!))
+/**
+ * Lien écrit par la niche (menu, pied) vers un palier budget : un palier jumeau renvoie vers le palier gardé à l'index,
+ * un palier en noindex disparaît (null). Les autres liens passent tels quels.
+ */
+export function lienBudgetC<L extends { href: string; label: string }>(c: SiteC, f: FichesSite, l: L): L | null {
+  // Calculs gardés par site et par relevé (budgetsDe) : ce lien est lu sur chaque page (menu et pied).
+  const m = budgetsDe(c, f)
+  const u = m.servis.find((x) => `/${x.slug}` === l.href)
+  if (!u || (!u.jumeau && m.notes.get(u.slug)! >= MIN_LISTE)) return l
+  const g = u.jumeau ? m.servis.find((x) => x.slug === u.jumeau!.slug) : undefined
+  return g ? { ...l, href: `/${g.slug}`, label: g.court } : null
+}
 /** Adresses des paliers en noindex : hors plan du site. */
 export const budgetsMincesC = (c: SiteC, f: FichesSite) => budgetsServis(c, f).filter((u) => !budgetIndexable(f, u)).map((u) => u.slug)
 export const reculsServis = (c: SiteC, f: FichesSite) => c.reculs.filter((r) => listeRecul(f, r).length >= MIN_LISTE)

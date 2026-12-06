@@ -83,7 +83,8 @@ export function completer(carte, generees) {
   const gardees = carte.map((i) => {
     deja.add(norme(i.requete))
     const g = parReq.get(norme(i.requete))
-    if (g && g.famille === 'budget' && g.adresse !== i.adresse) return { ...i, adresse: g.adresse }
+    // Palier de prix : adresse du moteur, et statut recalculé (un palier jumeau passe en noindex, puis revient).
+    if (g && g.famille === 'budget') return { ...i, adresse: g.adresse, ...(i.famille ? { statut: g.statut } : {}) }
     // Une ligne de la matrice (famille) passe sur la page d'accessoires que le site sert désormais.
     if (g && i.famille && g.famille === 'accessoire' && g.type === 'hub') return { ...i, adresse: g.adresse, type: g.type, statut: g.statut }
     return i

@@ -33,7 +33,7 @@ export function LienAutresC({ c, f }: { c: SiteC; f: FichesSite }) {
   if (!n) return null
   return (
     <section className="sect">
-      <h2>Et les autres vidéoprojecteurs d’Amazon ?</h2>
+      <h2>{`Et les autres ${c.produit[1]} d’Amazon ?`}</h2>
       <p className="marge">{n} autres modèles sont en vente sur Amazon.fr, sans note faute de fiche officielle lue. Filtrez-les par marque, prix, définition ou format.</p>
       <Link className="btn btn-ligne" href={`/${c.autres.slug}`}>
         Voir les {n} autres modèles

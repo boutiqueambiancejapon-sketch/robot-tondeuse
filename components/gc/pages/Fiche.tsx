@@ -6,7 +6,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { valeurA, type ProduitA } from '@/lib/ga/donnees'
-import { dateFr, euros, noteFr } from '@/lib/ga/format'
+import { dateFr, euros, majC, noteFr } from '@/lib/ga/format'
 import { photos } from '@/lib/gc/cartes'
 import { adresseMarqueC } from '@/lib/gc/donnees'
 import { texteFicheC } from '@/lib/gc/fiche'
@@ -37,7 +37,7 @@ export function FicheC({ c, f, x }: { c: SiteC; f: FichesSite; x: ProduitA }) {
     <main id="main-content">
       <div className="wrap">
         <nav className="ariane" aria-label="Fil d’Ariane">
-          <Link href="/">Accueil</Link> / <Link href={`/${c.classement.slug}`}>Vidéoprojecteurs</Link> / {marque ? <Link href={adresseMarqueC(c, marque.id)}>{marque.nom}</Link> : x.p.marque}
+          <Link href="/">Accueil</Link> / <Link href={`/${c.classement.slug}`}>{majC(c.produit[1])}</Link> / {marque ? <Link href={adresseMarqueC(c, marque.id)}>{marque.nom}</Link> : x.p.marque}
         </nav>
         <div className="fiche-haut">
           <Galerie photos={gal} nom={x.nom} />

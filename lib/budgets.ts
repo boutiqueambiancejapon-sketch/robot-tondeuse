@@ -28,6 +28,8 @@ export type PalierBudget = {
   ancre?: string
   sections?: SectionB[]
   faq?: FaqB[]
+  /** Recherches par mois de la requête (Semrush, facultatif) : sert seulement à départager deux paliers jumeaux. */
+  volume?: number
 }
 
 export type BudgetsNiche = {
@@ -55,6 +57,11 @@ export type HubBudget = Required<Pick<PalierBudget, 'max' | 'requete' | 'slug' |
   /** Modèles sans note vendus sous le palier (grille Amazon), comptés seulement. */
   autres: number
   indexable: boolean
+  /**
+   * Palier jumeau gardé à l'index (règle anti-doublon du propriétaire, 06/12/2026) : deux paliers qui listent
+   * exactement les mêmes modèles notés ne s'indexent pas tous les deux. Présent seulement sur celui qui passe en noindex.
+   */
+  jumeau?: { max: number; slug: string }
 }
 
 /** Un palier s'indexe à partir de 3 modèles notés (règle du 06/12/2026). */
@@ -162,6 +169,34 @@ function fusion<T>(calc: T[], main: T[] | undefined, q: (t: T) => string): T[] {
   return [...calc.filter((t) => !vues.has(cle(q(t)))), ...(main ?? [])]
 }
 
+/** Plafond « rond » d'abord (1 000 avant 800, 2 000 avant 1 500) : les internautes cherchent surtout les chiffres ronds. */
+const rondeur = (max: number) => ((i) => (i < 0 ? 9 : i))([1000, 500, 100].findIndex((d) => max % d === 0))
+
+/**
+ * Règle anti-doublon (propriétaire, 06/12/2026) : parmi les paliers indexables qui listent exactement les mêmes
+ * modèles notés, un seul reste indexé, le plus cherché (volume déclaré par la niche), sinon le plafond le plus rond,
+ * sinon le plus haut. Les autres passent en noindex jusqu'à ce que le catalogue les sépare.
+ */
+export function departagerJumeaux(hubs: HubBudget[], volumes: Map<number, number>): HubBudget[] {
+  const groupes = new Map<string, HubBudget[]>()
+  for (const h of hubs) {
+    if (!h.indexable) continue
+    const k = h.notes.map((x) => x.id).sort().join('|')
+    groupes.set(k, [...(groupes.get(k) ?? []), h])
+  }
+  const perdants = new Map<number, HubBudget>()
+  for (const g of groupes.values()) {
+    if (g.length < 2) continue
+    const v = (h: HubBudget) => volumes.get(h.max) ?? -1
+    const garde = [...g].sort((a, b) => v(b) - v(a) || rondeur(a.max) - rondeur(b.max) || b.max - a.max)[0]!
+    for (const h of g) if (h !== garde) perdants.set(h.max, garde)
+  }
+  return hubs.map((h) => {
+    const g = perdants.get(h.max)
+    return g ? { ...h, indexable: false, jumeau: { max: g.max, slug: g.slug } } : h
+  })
+}
+
 /**
  * Hubs par budget d'une niche. notes : modèles du catalogue (notés ou non) avec leur prix du jour ; autres : modèles
  * Amazon sans fiche ; releve : date ISO du relevé des prix. meilleur : ajoute « Quel est le meilleur … ? » à la FAQ
@@ -171,7 +206,8 @@ export function hubsBudget(b: BudgetsNiche, notes: ModeleBudget[], autres: Model
   const paliers = paliersNiche(b, notes, autres)
   const k: Contexte = { b, notes, autres, releve, paliers }
   const slugDe = (p: PalierBudget) => p.slug ?? `${b.slug}-moins-de-${p.max}-euros`
-  return paliers.map((p) => {
+  const volumes = new Map(paliers.filter((p) => p.volume !== undefined).map((p) => [p.max, p.volume!]))
+  return departagerJumeaux(paliers.map((p): HubBudget => {
     const X = euros(p.max)
     const ici = parNote(sous(notes, p.max))
     const nbAutres = sous(autres, p.max).length
@@ -201,5 +237,5 @@ export function hubsBudget(b: BudgetsNiche, notes: ModeleBudget[], autres: Model
       autres: nbAutres,
       indexable: ici.length >= MIN_NOTES_BUDGET,
     }
-  })
+  }), volumes)
 }

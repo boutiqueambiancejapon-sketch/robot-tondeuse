@@ -10,7 +10,7 @@ import { hubsBudget, le, paliersNiche, type BudgetsNiche, type ModeleBudget } fr
 import { budgetsA, budgetsIndexablesA, produitsBudgetA } from '@/lib/ga/budgets'
 import { slugsRacineA } from '@/lib/ga/adresses'
 import { groupesMenu } from '@/lib/ga/menu'
-import { budgetsServis, hubsBudgetC } from '@/lib/gc/donnees'
+import { budgetIndexable, budgetsIndexables, budgetsMincesC, budgetsServis, hubsBudgetC, lienBudgetC, notesUsage } from '@/lib/gc/donnees'
 import { paliersNaturels } from '@/scripts/mots-cles/paliers.mjs'
 import { SITES } from '@/niches'
 
@@ -71,6 +71,25 @@ describe('hubs générés pour une niche inconnue du moteur', () => {
     expect(h2[h2.length - 1]).toBe('Inox ou verre ?')
     expect(avec.faq.map((x) => x.q)).toContain('Une question rédigée ?')
   })
+  it('deux paliers jumeaux (mêmes modèles notés) : un seul indexé, le plus rond sans volume', () => {
+    const h = hubsBudget({ ...niche, paliers: [{ max: 120 }] }, catalogue, amazon, null)
+    const [h100, h120] = [h.find((x) => x.max === 100)!, h.find((x) => x.max === 120)!]
+    expect(h120.notes.map((x) => x.id)).toEqual(h100.notes.map((x) => x.id))
+    expect(h100.indexable).toBe(true)
+    expect(h120.indexable).toBe(false)
+    expect(h120.jumeau).toEqual({ max: 100, slug: 'grille-pain-moins-de-100-euros' })
+    expect(h100.jumeau).toBeUndefined()
+  })
+  it('jumeaux : le volume déclaré passe avant la rondeur', () => {
+    const h = hubsBudget({ ...niche, paliers: [{ max: 120, volume: 50 }, { max: 100, volume: 10 }] }, catalogue, amazon, null)
+    expect(h.find((x) => x.max === 120)!.indexable).toBe(true)
+    expect(h.find((x) => x.max === 100)!.jumeau?.max).toBe(120)
+  })
+  it('jumeaux : un palier sous 3 notés ne compte pas, et deux listes différentes restent indexées', () => {
+    const h = hubsBudget(niche, catalogue, amazon, null)
+    expect(h.filter((x) => x.indexable).map((x) => x.max)).toEqual([100, 200])
+    expect(h.some((x) => x.jumeau)).toBe(false)
+  })
   it('élision devant une voyelle', () => {
     expect(le('Epson EH-TW7100')).toBe('l’Epson EH-TW7100')
     expect(le('TCL A1s')).toBe('le TCL A1s')
@@ -80,6 +99,23 @@ describe('hubs générés pour une niche inconnue du moteur', () => {
 describe('vidéoprojecteur : hubs du moteur, adresses de la mission 16 gardées', () => {
   const s = SITES.videoprojecteur
   const hubs = hubsBudgetC(s.gabaritC!, s.fiches!)
+  it('paliers jumeaux : un seul à l’index, hors menu et hors plan du site pour l’autre', () => {
+    const idx = budgetsIndexables(s.gabaritC!, s.fiches!)
+    const cles = idx.map((u) => notesUsage(s.fiches!, u).map((x) => x.p.id).sort().join('|'))
+    expect(new Set(cles).size).toBe(cles.length)
+    for (const u of hubs.filter((x) => x.jumeau)) {
+      expect(budgetIndexable(s.fiches!, u)).toBe(false)
+      expect(budgetsMincesC(s.gabaritC!, s.fiches!)).toContain(u.slug)
+      expect(idx.map((x) => x.slug)).toContain(u.jumeau!.slug)
+    }
+  })
+  it('lien écrit par la niche vers un palier jumeau : renvoyé vers le palier gardé', () => {
+    for (const u of hubs.filter((x) => x.jumeau)) {
+      const l = lienBudgetC(s.gabaritC!, s.fiches!, { href: `/${u.slug}`, label: u.court })
+      expect(l?.href).toBe(`/${u.jumeau!.slug}`)
+    }
+    expect(lienBudgetC(s.gabaritC!, s.fiches!, { href: '/guides', label: 'Guides' })?.href).toBe('/guides')
+  })
   it('aucun hub budget écrit à la main dans les usages', () => {
     expect(s.gabaritC!.usages.some((u) => u.budget !== undefined)).toBe(false)
   })
@@ -101,6 +137,10 @@ describe('robot aspirateur : la même mécanique, sans code propre', () => {
     for (const h of hubs) expect(slugsRacineA(a, f)).toContain(h.slug)
     for (const h of hubs) for (const x of produitsBudgetA(f, h)) expect(x.p.prix_eur!).toBeLessThan(h.max)
   })
+  it('paliers jumeaux : jamais deux listes identiques à l’index', () => {
+    const cles = budgetsIndexablesA(a, f).map((h) => h.notes.map((x) => x.id).sort().join('|'))
+    expect(new Set(cles).size).toBe(cles.length)
+  })
   it('menu « Budget » vers les seuls paliers indexables', () => {
     const g = groupesMenu(a, f).find((x) => x.titre === 'Budget')
     expect(g?.liens.map((l) => l.href) ?? []).toEqual(budgetsIndexablesA(a, f).map((h) => `/${h.slug}`))
@@ -108,7 +148,7 @@ describe('robot aspirateur : la même mécanique, sans code propre', () => {
 })
 
 describe('aucun texte propre à une niche dans le code commun', () => {
-  const fichiers = ['lib/budgets.ts', 'lib/ga/budgets.ts', 'lib/intentions.ts', 'components/ga/pages/Budget.tsx', 'components/gc/pages/Budgets.tsx', 'components/gc/Magazine.tsx', 'lib/gc/themes.ts', 'scripts/mots-cles/intentions.mjs', 'scripts/mots-cles/paliers.mjs']
+  const fichiers = ['components/gc/pages/Autres.tsx', 'lib/budgets.ts', 'lib/ga/budgets.ts', 'lib/intentions.ts', 'components/ga/pages/Budget.tsx', 'components/gc/pages/Budgets.tsx', 'components/gc/Magazine.tsx', 'lib/gc/themes.ts', 'scripts/mots-cles/intentions.mjs', 'scripts/mots-cles/paliers.mjs']
   it.each(fichiers)('%s', (f) => {
     const code = fs.readFileSync(path.join(process.cwd(), f), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/.*$/gm, '')
     expect(code).not.toMatch(/vid[ée]o|projecteur|lumens?\b|aspirateur|tondeuse|piscine/i)
