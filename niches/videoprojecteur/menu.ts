@@ -16,9 +16,11 @@ export const MENU_V2: MenuGroup[] = [
 
 export const FOOTER_V2: LienMenu[] = [
   { href: '/meilleur-videoprojecteur', label: 'Le classement' },
-  { href: '/meilleur-videoprojecteur#type=ust', label: 'Ultra courte focale' },
-  { href: '/meilleur-videoprojecteur#type=portable', label: 'Portables' },
-  { href: '/meilleur-videoprojecteur#image=4k', label: '4K' },
+  { href: '/videoprojecteur-4k', label: 'Vidéoprojecteur 4K' },
+  { href: '/videoprojecteur-ultra-courte-focale', label: 'Ultra courte focale' },
+  { href: '/videoprojecteur-portable', label: 'Portables' },
+  { href: '/videoprojecteur-laser', label: 'Laser' },
+  { href: '/videoprojecteur-pas-cher', label: 'Moins de 800 €' },
   { href: '/videoprojecteurs-amazon', label: 'Tous les modèles vendus sur Amazon' },
   { href: '/choisir-videoprojecteur', label: 'Bien choisir' },
   { href: '/marques-videoprojecteur', label: 'Toutes les marques' },

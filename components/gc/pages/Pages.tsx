@@ -15,6 +15,7 @@ import { Grille, ListeFiltrable } from '../Boutique'
 import { FaqHub } from '../FaqHub'
 import { Hub, MAJ_PRIX as majPrix } from './Hub'
 import { LienAutresC } from './Autres'
+import { AmazonHub } from './AmazonHub'
 import { PageListe, Sections, TeteListe } from './Liste'
 
 
@@ -41,7 +42,7 @@ export function ClassementC({ c, f }: { c: SiteC; f: FichesSite }) {
 }
 
 export function UsageC({ c, f, u }: { c: SiteC; f: FichesSite; u: PageUsageC }) {
-  return <Hub c={c} f={f} ariane={u.court} titre={u.titre} intro={u.intro} regles={u.regles.map((r) => r.texte)} items={listeUsage(f, u)} sujet={u.sujet ?? u.court.toLowerCase()} sections={u.sections} faq={u.faq} />
+  return <Hub c={c} f={f} ariane={u.court} titre={u.titre} intro={u.intro} regles={u.regles.map((r) => r.texte)} items={listeUsage(f, u)} sujet={u.sujet ?? u.court.toLowerCase()} apres={u.amazon && <AmazonHub c={c} f={f} a={u.amazon} />} sections={u.sections} faq={u.faq} />
 }
 
 export function ReculC({ c, f, r }: { c: SiteC; f: FichesSite; r: PageReculC }) {

@@ -5,8 +5,15 @@
  */
 import type { LienMenu } from '@/niches/types'
 
-/** Règle publique sur une caractéristique publiée : seuil minimum, maximum ou valeur exacte. */
+/**
+ * Règle publique sur une caractéristique publiée : seuil minimum, maximum ou valeur exacte. Champs calculés en plus
+ * des caractéristiques : `@prix` (prix du jour, le plus bas des enseignes), `@type` (clé de pose : ust, cf, portable…,
+ * avec `egal`) et `@lumiere` (laser, led ou lampe, avec `egal`).
+ */
 export type RegleC = { champ: string; min?: number; max?: number; egal?: string; texte: string }
+
+/** Modèles Amazon hors classement montrés sous la grille d'un hub (sans note), filtrés comme la page « autres ». */
+export type AmazonHubC = { format?: 'Portable' | 'Home cinéma'; definition?: '4K' | 'Full HD'; courteFocale?: boolean; prixSous?: number; titre: string; texte: string; ancre: string }
 
 export type SectionC = { h2: string; p: string[] }
 export type FaqC = { q: string; r: string }
@@ -25,6 +32,9 @@ export type PageUsageC = {
   /** Complément de « vidéoprojecteur » dans la FAQ (« pour les films ») et questions rédigées en plus des calculées. */
   sujet?: string
   faq?: FaqC[]
+  /** Filtre de la liste générale remplacé par cette page (« type=ust ») : menu et critères pointent ici. */
+  ancre?: string
+  amazon?: AmazonHubC
 }
 
 /** Page par recul : taille d'image calculée à ces distances avec le rapport de projection publié. */
@@ -43,6 +53,7 @@ export type PageReculC = {
   sections: SectionC[]
   sujet?: string
   faq?: FaqC[]
+  ancre?: string
 }
 
 export type PageTexteC = { slug: string; titre: string; description: string; intro: string; sections: SectionC[] }

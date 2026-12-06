@@ -6,7 +6,7 @@
 import Link from 'next/link'
 import type { FichesSite } from '@/niches/types'
 import { produitsA } from '@/lib/ga/donnees'
-import { adresseMarqueC, marquesServiesC, reculsServis, usagesServis } from '@/lib/gc/donnees'
+import { adresseFiltreC, adresseMarqueC, marquesServiesC, reculsServis, usagesServis } from '@/lib/gc/donnees'
 import type { SiteC } from '@/lib/gc/types'
 import { BUDGETS, TYPES, budget, est4k, lumiereV2, lumsV2, prixV2, typesV2 } from '@/lib/gc/v2'
 import { Criteres } from './Criteres'
@@ -16,18 +16,19 @@ export type GroupeCritere = { titre: string; liens: { href: string; label: strin
 
 export function groupesCriteres(c: SiteC, f: FichesSite, avecGuides = true): GroupeCritere[] {
   const xs = produitsA(f)
-  const L = `/${c.classement.slug}`
+  // Filtre remplacé par une vraie page (hub « type=ust » → /videoprojecteur-ultra-courte-focale) : le lien y mène.
+  const a = (ancre: string) => adresseFiltreC(c, f, ancre)
   const n = (t: (p: (typeof xs)[number]) => boolean) => xs.filter(t).length
   const g: GroupeCritere[] = [
-    { titre: 'Où le poser', liens: TYPES.map(([k, l]) => ({ href: `${L}#type=${k}`, label: l, n: n((x) => typesV2(x.p).includes(k)) })) },
-    { titre: 'Budget', liens: BUDGETS.map(([k, l]) => ({ href: `${L}#budget=${k}`, label: l, n: n((x) => budget(prixV2(f, x.p)) === k) })) },
+    { titre: 'Où le poser', liens: TYPES.map(([k, l]) => ({ href: a(`type=${k}`), label: l, n: n((x) => typesV2(x.p).includes(k)) })) },
+    { titre: 'Budget', liens: BUDGETS.map(([k, l]) => ({ href: a(`budget=${k}`), label: l, n: n((x) => budget(prixV2(f, x.p)) === k) })) },
     {
       titre: 'Image et lumière',
       liens: [
-        { href: `${L}#image=4k`, label: '4K', n: n((x) => est4k(x.p)) },
-        { href: `${L}#lumiere=laser`, label: 'Laser', n: n((x) => lumiereV2(x.p) === 'laser') },
-        { href: `${L}#lum=l2000`, label: '2 000 lumens et plus', n: n((x) => lumsV2(x.p).includes('l2000')) },
-        { href: `${L}#lum=l3000`, label: '3 000 lumens et plus', n: n((x) => lumsV2(x.p).includes('l3000')) },
+        { href: a('image=4k'), label: '4K', n: n((x) => est4k(x.p)) },
+        { href: a('lumiere=laser'), label: 'Laser', n: n((x) => lumiereV2(x.p) === 'laser') },
+        { href: a('lum=l2000'), label: '2 000 lumens et plus', n: n((x) => lumsV2(x.p).includes('l2000')) },
+        { href: a('lum=l3000'), label: '3 000 lumens et plus', n: n((x) => lumsV2(x.p).includes('l3000')) },
       ],
     },
     { titre: 'Marque', liens: marquesServiesC(c, f).filter((m) => m.notes).map((m) => ({ href: adresseMarqueC(c, m.id), label: m.nom, n: m.notes + m.autres })) },
