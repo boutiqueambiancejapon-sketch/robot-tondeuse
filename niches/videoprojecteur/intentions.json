@@ -1,5 +1,5 @@
 {
- "_lire": "Une requête cible = une seule adresse (propriétaire, 06/12/2026). Un hub garde sa requête ; un top X d'article ne vise qu'une intention qu'aucun hub ne couvre et renvoie vers le hub. Duels : paires vues dans les suggestions Google le 06/12/2026, deux modèles notés. Test : tests/unit/intentions-videoprojecteur.test.ts.",
+ "_lire": "Une requête cible = une seule adresse (propriétaire, 06/12/2026). Un hub garde sa requête ; un top X d'article ne vise qu'une intention qu'aucun hub ne couvre et renvoie vers le hub. Duels : paires vues dans les suggestions Google le 06/12/2026, deux modèles notés. Test : tests/unit/intentions-videoprojecteur.test.ts. Budgets (06/12/2026) : un hub par palier (200, 300, 500, 800, 1 000, 1 500, 2 000 €), volumes Semrush du 06/12 et suggestions Google du 06/12 (1 500 et 2 000 € : suggestions seulement) ; un palier sous 3 modèles notés reste en noindex.",
  "maj": "2026-12-06",
  "intentions": [
   {
@@ -75,6 +75,141 @@
   {
    "requete": "meilleur vidéoprojecteur moins de 800 euros",
    "adresse": "/videoprojecteur-pas-cher",
+   "type": "hub"
+  },
+  {
+   "requete": "meilleur vidéoprojecteur moins de 200 euros",
+   "adresse": "/videoprojecteur-moins-de-200-euros",
+   "type": "hub"
+  },
+  {
+   "requete": "vidéoprojecteur moins de 200 euros",
+   "adresse": "/videoprojecteur-moins-de-200-euros",
+   "type": "hub"
+  },
+  {
+   "requete": "vidéoprojecteur comparatif moins de 200 euros",
+   "adresse": "/videoprojecteur-moins-de-200-euros",
+   "type": "hub"
+  },
+  {
+   "requete": "meilleur vidéoprojecteur moins de 150 euros",
+   "adresse": "/videoprojecteur-moins-de-200-euros",
+   "type": "hub"
+  },
+  {
+   "requete": "meilleur vidéoprojecteur moins de 100 euros",
+   "adresse": "/videoprojecteur-moins-de-200-euros",
+   "type": "hub"
+  },
+  {
+   "requete": "vidéoprojecteur moins de 100 euros",
+   "adresse": "/videoprojecteur-moins-de-200-euros",
+   "type": "hub"
+  },
+  {
+   "requete": "meilleur vidéoprojecteur moins de 300 euros",
+   "adresse": "/videoprojecteur-moins-de-300-euros",
+   "type": "hub"
+  },
+  {
+   "requete": "vidéoprojecteur moins de 300 euros",
+   "adresse": "/videoprojecteur-moins-de-300-euros",
+   "type": "hub"
+  },
+  {
+   "requete": "vidéoprojecteur 300 euros",
+   "adresse": "/videoprojecteur-moins-de-300-euros",
+   "type": "hub"
+  },
+  {
+   "requete": "meilleur vidéoprojecteur moins de 500 euros",
+   "adresse": "/videoprojecteur-moins-de-500-euros",
+   "type": "hub"
+  },
+  {
+   "requete": "vidéoprojecteur moins de 500 euros",
+   "adresse": "/videoprojecteur-moins-de-500-euros",
+   "type": "hub"
+  },
+  {
+   "requete": "meilleur vidéoprojecteur moins de 400 euros",
+   "adresse": "/videoprojecteur-moins-de-500-euros",
+   "type": "hub"
+  },
+  {
+   "requete": "vidéoprojecteur moins de 400 euros",
+   "adresse": "/videoprojecteur-moins-de-500-euros",
+   "type": "hub"
+  },
+  {
+   "requete": "meilleur vidéoprojecteur pas cher",
+   "adresse": "/videoprojecteur-pas-cher",
+   "type": "hub"
+  },
+  {
+   "requete": "meilleur vidéoprojecteur moins de 600 euros",
+   "adresse": "/videoprojecteur-pas-cher",
+   "type": "hub"
+  },
+  {
+   "requete": "meilleur vidéoprojecteur moins de 700 euros",
+   "adresse": "/videoprojecteur-pas-cher",
+   "type": "hub"
+  },
+  {
+   "requete": "meilleur vidéoprojecteur moins de 1000 euros",
+   "adresse": "/videoprojecteur-moins-de-1000-euros",
+   "type": "hub"
+  },
+  {
+   "requete": "vidéoprojecteur moins de 1000 euros",
+   "adresse": "/videoprojecteur-moins-de-1000-euros",
+   "type": "hub"
+  },
+  {
+   "requete": "vidéoprojecteur 4k moins de 1000 euros",
+   "adresse": "/videoprojecteur-moins-de-1000-euros",
+   "type": "hub"
+  },
+  {
+   "requete": "vidéoprojecteur ultra courte focale moins de 1000 euros",
+   "adresse": "/videoprojecteur-moins-de-1000-euros",
+   "type": "hub"
+  },
+  {
+   "requete": "vidéoprojecteur courte focale moins de 1000 euros",
+   "adresse": "/videoprojecteur-moins-de-1000-euros",
+   "type": "hub"
+  },
+  {
+   "requete": "meilleur vidéoprojecteur moins de 1500 euros",
+   "adresse": "/videoprojecteur-moins-de-1500-euros",
+   "type": "hub"
+  },
+  {
+   "requete": "vidéoprojecteur moins de 1500 euros",
+   "adresse": "/videoprojecteur-moins-de-1500-euros",
+   "type": "hub"
+  },
+  {
+   "requete": "vidéoprojecteur 1500 euros",
+   "adresse": "/videoprojecteur-moins-de-1500-euros",
+   "type": "hub"
+  },
+  {
+   "requete": "meilleur vidéoprojecteur moins de 2000 euros",
+   "adresse": "/videoprojecteur-moins-de-2000-euros",
+   "type": "hub"
+  },
+  {
+   "requete": "meilleur vidéoprojecteur 2000 euros",
+   "adresse": "/videoprojecteur-moins-de-2000-euros",
+   "type": "hub"
+  },
+  {
+   "requete": "vidéoprojecteur 2000 euros",
+   "adresse": "/videoprojecteur-moins-de-2000-euros",
    "type": "hub"
   },
   {

@@ -16,6 +16,7 @@ import { FaqHub } from '../FaqHub'
 import { Hub, MAJ_PRIX as majPrix } from './Hub'
 import { LienAutresC } from './Autres'
 import { AmazonHub } from './AmazonHub'
+import { LiensBudgets } from './Budgets'
 import { PageListe, Sections, TeteListe } from './Liste'
 
 
@@ -35,6 +36,7 @@ export function ClassementC({ c, f }: { c: SiteC; f: FichesSite }) {
       <TeteListe ariane="Tous les vidéoprojecteurs" titre={c.classement.titre} intro={`${c.classement.intro} Filtrez par recul, budget et lumière ; cochez 2 ou 3 modèles pour les comparer ligne à ligne.`} maj={majPrix} />
       <ListeFiltrable cartes={items.map((x) => carteProduit(f, x))} groupes={groupes} tri="notes" comparer={donneesComparateur(f, items)} />
       <LienAutresC c={c} f={f} />
+      <LiensBudgets c={c} f={f} titre={`Comparatifs par budget`} />
       <Sections sections={[...sectionsBudget(f, items, c.produit), ...(c.classement.sections ?? [])]} />
       <FaqHub titre={`Questions fréquentes sur les ${c.produit[1]}`} items={[...(c.classement.faq ?? []), ...faqHub(f, items, '', c.produit)].map((x) => ({ ...x, q: x.q.replace(/\s+\?/, ' ?').replace(/\s{2,}/g, ' ') }))} />
     </PageListe>
@@ -42,7 +44,12 @@ export function ClassementC({ c, f }: { c: SiteC; f: FichesSite }) {
 }
 
 export function UsageC({ c, f, u }: { c: SiteC; f: FichesSite; u: PageUsageC }) {
-  return <Hub c={c} f={f} ariane={u.court} titre={u.titre} intro={u.intro} regles={u.regles.map((r) => r.texte)} items={listeUsage(f, u)} sujet={u.sujet ?? u.court.toLowerCase()} apres={u.amazon && <AmazonHub c={c} f={f} a={u.amazon} />} sections={u.sections} faq={u.faq} />
+  return <Hub c={c} f={f} ariane={u.court} titre={u.titre} intro={u.intro} regles={u.regles.map((r) => r.texte)} items={listeUsage(f, u)} sujet={u.sujet ?? u.court.toLowerCase()} apres={
+        <>
+          {u.amazon && <AmazonHub c={c} f={f} a={u.amazon} />}
+          {u.budget !== undefined && <LiensBudgets c={c} f={f} sauf={u.slug} titre="Les autres budgets" />}
+        </>
+      } sections={u.sections} faq={u.faq} />
 }
 
 export function ReculC({ c, f, r }: { c: SiteC; f: FichesSite; r: PageReculC }) {

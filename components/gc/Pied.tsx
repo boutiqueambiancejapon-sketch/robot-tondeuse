@@ -6,7 +6,7 @@
 import Link from 'next/link'
 import type { FichesSite } from '@/niches/types'
 import { FOOTER_V2 } from '@site-actif/menu'
-import { adresseMarqueC, marquesServiesC, reculsServis, usagesServis } from '@/lib/gc/donnees'
+import { adresseMarqueC, budgetsIndexables, marquesServiesC, reculsServis, usagesServis } from '@/lib/gc/donnees'
 import type { SiteC } from '@/lib/gc/types'
 import { heureFr, jourFr } from '@/lib/gc/v2'
 import { Pop } from './Pop'
@@ -55,6 +55,7 @@ export function PiedC({ c, f }: { c: SiteC; f: FichesSite }) {
         <div className="pied-cols">
           <Colonne titre="Choisir" liens={choisir} />
           <Colonne titre="Par usage et par recul" liens={usages} />
+          <Colonne titre="Par budget" liens={budgetsIndexables(c, f).map((u) => ({ href: `/${u.slug}`, label: u.court }))} />
           <Colonne titre="Marques" liens={marques} />
           <Colonne titre="Guides" liens={themesC().map((t) => ({ href: `/guides/${t.t.slug}`, label: t.t.nom }))} />
         </div>

@@ -2,6 +2,13 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 06/12/2026, dimanche 11 h 30 (heure de Paris) — Architecte produits (mission du propriétaire : hubs par budget, vidéoprojecteur)
+
+- **Fait** : 6 hubs « moins de X € » sur le modèle de `/videoprojecteur-pas-cher` (règle `@prix`, bloc Amazon `prixSous`, sections et FAQ sous la grille) : `/videoprojecteur-moins-de-200-euros` (1 modèle noté, **noindex**, hors plan du site), `-300-` (3), `-500-` (5), `-1000-` (6), `-1500-` (12), `-2000-` (22). « Moins de 800 € » reste et garde sa requête. Champ `budget` dans `PageUsageC` : un palier sous 3 modèles notés reste en noindex et sort seul du plan dès qu'il en a 3 de moins, rentre quand il en a 3.
+- **Demande** : Semrush du 06/12 (200 € : 190/mois ; 500 € : 190 ; 100 € : 150 ; 300 € : 120 ; 1 000 € : 90 ; 1 500 et 2 000 € : aucun volume, seulement les suggestions Google du 06/12). Search Console du site : encore vide. 27 requêtes ajoutées à `intentions.json` (test anti-doublon OK). 100 et 150 € visés par la page 200 € (FAQ).
+- **Maillage** : menu « Budget » (en-tête, accueil, panneau critères) et nouvelle colonne « Par budget » du pied mènent aux hubs indexables, plus au filtre `#budget=` ; bloc « Comparatifs par budget » sous le classement ; « Les autres budgets » sur chaque hub ; bloc « Autres vidéoprojecteurs à moins de X € » sur chaque fiche (palier indexable juste au-dessus du prix). Rien touché dans `/guides`.
+- Contrôles : types OK, lint 0 erreur (21 avertissements anciens), 453 tests (nouveau `gc-budgets.test.ts`), constructions vidéoprojecteur et QRT OK ; hubs de 1 301 à 2 269 mots (page 200 € : 1 072, noindex) ; 0 débordement à 390 et 1 440 px. Étiquette `sauvegarde-20261206-vp-budgets`. Fusion après 11 h 30 (fenêtre interdite).
+- **Catalogue** : sous 300 €, la page tient à 3 modèles (MoGo 2 Pro à 299 €) ; les noter en premier : Epson EH-TW7000 (899 €), BenQ TK700 (952,65 €), Epson EH-TW6250 (842,07 €), JMGO N1S (629 €) rempliraient le vide 540 à 1 149 € de la page 1 000 €. **Rédaction** : les textes des hubs citent des prix datés du 05-06/12 ; à relire au prochain trimestre ou si un modèle change de palier.
 ## 06/12/2026, dimanche 11 h 30 (heure de Paris) — Contenu QRT (Rédaction)
 
 - **Contrôle** : l'envoi du 05/12 (430X NERA) est en ligne, `/avis-husqvarna-automower-430x-nera` en 200 avec le kit EPOS à 1 499 €.

@@ -13,7 +13,7 @@ import type { LienMenu } from '@/niches/types'
 export type RegleC = { champ: string; min?: number; max?: number; egal?: string; texte: string }
 
 /** Modèles Amazon hors classement montrés sous la grille d'un hub (sans note), filtrés comme la page « autres ». */
-export type AmazonHubC = { format?: 'Portable' | 'Home cinéma'; definition?: '4K' | 'Full HD'; courteFocale?: boolean; prixSous?: number; titre: string; texte: string; ancre: string }
+export type AmazonHubC = { format?: 'Portable' | 'Home cinéma'; definition?: '4K' | 'Full HD'; courteFocale?: boolean; prixSous?: number; titre: string; texte: string; ancre: string; /** Texte du bouton vers la page « autres » quand son filtre ne recoupe pas exactement le bloc (paliers de prix). */ lien?: string }
 
 export type SectionC = { h2: string; p: string[] }
 export type FaqC = { q: string; r: string }
@@ -35,6 +35,11 @@ export type PageUsageC = {
   /** Filtre de la liste générale remplacé par cette page (« type=ust ») : menu et critères pointent ici. */
   ancre?: string
   amazon?: AmazonHubC
+  /**
+   * Hub par budget (« moins de 500 € », propriétaire 06/12/2026) : palier en euros. Servi dès qu'il a un modèle à
+   * montrer ; noindex et hors plan du site sous 3 modèles notés ; rangé dans la colonne « Budget » du menu et du pied.
+   */
+  budget?: number
 }
 
 /** Page par recul : taille d'image calculée à ces distances avec le rapport de projection publié. */

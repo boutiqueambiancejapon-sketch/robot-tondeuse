@@ -72,7 +72,8 @@ describe('test du salon', () => {
   })
   it('chaque page servie liste au moins 3 modèles', () => {
     const slugs = slugsRacineC(c, f)
-    for (const u of c.usages) if (slugs.includes(u.slug)) expect(listeUsage(f, u).length).toBeGreaterThanOrEqual(3)
+    // Hubs budget : servis dès un modèle à montrer, mais noindex sous 3 modèles notés (tests/unit/gc-budgets.test.ts).
+    for (const u of c.usages) if (u.budget === undefined && slugs.includes(u.slug)) expect(listeUsage(f, u).length).toBeGreaterThanOrEqual(3)
     for (const r of c.reculs) if (slugs.includes(r.slug)) expect(listeRecul(f, r).length).toBeGreaterThanOrEqual(3)
     expect(slugs).toContain('meilleur-videoprojecteur')
   })

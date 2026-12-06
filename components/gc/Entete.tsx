@@ -6,7 +6,7 @@
 import Link from 'next/link'
 import type { FichesSite } from '@/niches/types'
 import { produitsA } from '@/lib/ga/donnees'
-import { adresseFiltreC, adresseMarqueC, marquesServiesC, reculsServis, usagesServis } from '@/lib/gc/donnees'
+import { adresseFiltreC, adresseMarqueC, budgetsIndexables, marquesServiesC, notesUsage, reculsServis, usagesServis } from '@/lib/gc/donnees'
 import type { SiteC } from '@/lib/gc/types'
 import { BUDGETS, TYPES, budget, est4k, lumiereV2, lumsV2, prixV2, typesV2 } from '@/lib/gc/v2'
 import { Criteres } from './Criteres'
@@ -22,7 +22,14 @@ export function groupesCriteres(c: SiteC, f: FichesSite, avecGuides = true): Gro
   const n = (t: (p: (typeof xs)[number]) => boolean) => xs.filter(t).length
   const g: GroupeCritere[] = [
     { titre: 'Où le poser', liens: TYPES.map(([k, l]) => ({ href: a(`type=${k}`), label: l, n: n((x) => typesV2(x.p).includes(k)) })) },
-    { titre: 'Budget', liens: BUDGETS.map(([k, l]) => ({ href: a(`budget=${k}`), label: l, n: n((x) => budget(prixV2(f, x.p)) === k) })) },
+    // Budget : un hub par palier « moins de X € » (06/12/2026), seulement ceux qui s'indexent (3 modèles notés) ; le
+    // filtre par tranche reste dans la grille de chaque hub. Sans hub budget (autres sites), les tranches du filtre.
+    {
+      titre: 'Budget',
+      liens: budgetsIndexables(c, f).length
+        ? budgetsIndexables(c, f).map((u) => ({ href: `/${u.slug}`, label: u.court, n: notesUsage(f, u).length }))
+        : BUDGETS.map(([k, l]) => ({ href: a(`budget=${k}`), label: l, n: n((x) => budget(prixV2(f, x.p)) === k) })),
+    },
     {
       titre: 'Image et lumière',
       liens: [

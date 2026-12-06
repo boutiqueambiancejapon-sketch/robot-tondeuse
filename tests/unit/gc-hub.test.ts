@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { produitsA, type ProduitA } from '@/lib/ga/donnees'
-import { adresseFiltreC, autresHub, listeRecul, listeUsage, marquesServiesC, produitsMarqueC, reculsServis, tientRegleC, usagesServis } from '@/lib/gc/donnees'
+import { adresseFiltreC, autresHub, budgetsIndexables, listeRecul, listeUsage, marquesServiesC, produitsMarqueC, reculsServis, tientRegleC, usagesServis } from '@/lib/gc/donnees'
 import { est4k, lumiereV2, prixV2, typesV2 } from '@/lib/gc/v2'
 import { faqHub, groupesHub } from '@/lib/gc/hub'
 import { videoprojecteur } from '@/niches/videoprojecteur'
@@ -40,7 +40,7 @@ describe('hubs vidéoprojecteur du 06/12/2026 : vraies pages à la place des fil
     for (const x of produitsA(f)) expect(tientRegleC(f, x.p, r)).toBe(prixV2(f, x.p) !== null && prixV2(f, x.p)! <= 799.99)
   })
   it('une ancre de filtre mène à sa page servie, sinon reste une ancre de la liste', () => {
-    const servis = new Set([...usagesServis(c, f), ...reculsServis(c, f)].map((x) => x.ancre).filter(Boolean))
+    const servis = new Set([...usagesServis(c, f), ...budgetsIndexables(c, f), ...reculsServis(c, f)].map((x) => x.ancre).filter(Boolean))
     for (const a of ['type=ust', 'type=portable', 'image=4k', 'lumiere=laser', 'budget=b1', 'type=cf']) expect(adresseFiltreC(c, f, a)).toBe(servis.has(a) ? `/${[...c.usages, ...c.reculs].find((x) => x.ancre === a)!.slug}` : `/meilleur-videoprojecteur#${a}`)
     expect(adresseFiltreC(c, f, 'lum=l3000')).toBe('/meilleur-videoprojecteur#lum=l3000')
   })
