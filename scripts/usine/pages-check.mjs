@@ -12,6 +12,8 @@
  *   emoji    : aucun emoji dans l'en-tête, le contenu ni le pied de page (icônes Lucide).
  *   rythme   : jamais 3 paragraphes de suite sans bloc visuel dans le contenu (main).
  *   visuel   : une page indexable sans aucune image dans le contenu = erreur (image produit, carrousel, graphe svg…).
+ *   faq      : chaque question de FAQ en H3 dans <summary>, icône stylée (faq-q), JSON-LD FAQPage = questions affichées.
+ *   fiche    : H1 « Avis … », ni « verdict », « analyse », « méthodologie », « test chiffré »… ; intertitre vide (« Le »).
  *   mots     : page indexable sous 500 mots dans le contenu = erreur (noindex obligatoire, règle moteur produits).
  * Chaque règle est « dur » (bloque) ou « alerte » (liste seulement). Une règle neuve trop bruyante passe en alerte ici,
  * avec la liste, jusqu'à correction des pages : voir MODE plus bas.
@@ -33,8 +35,15 @@ export const MODE = {
   rythme: 'alerte',
   'sans-image': 'alerte',
   'moins-500-mots': 'alerte',
+  'faq-h3': 'dur',
+  'faq-h2-sujet': 'alerte',
+  'copy-methode': 'dur',
+  'intertitre-vide': 'dur',
+  'fiche-h1': 'dur',
   http: 'dur',
 }
+
+import { controlerFaq, MOTS_METHODE } from './regles-fiche.mjs'
 
 const FORMULES = /\(\s*20\d\d\s*\)|:\s*comparatif\b|\bcompar[ée]e?s?\b|\b(class|not)[ée]e?s sur 10\b|rang[ée]e?s par th[èe]me|guide ultime|tout ce qu.il faut savoir|\bd[ée]couvrez\b/i
 const CE_QUI = /\bce (qui|que|qu')/i
@@ -82,6 +91,19 @@ export function controler(html) {
     const h = texte(m[0])
     if (CE_QUI.test(h)) out.push(['copy-ce-qui-intertitre', `H${m[1]} « ${h} »`])
     if (ETIQUETTES.test(h)) out.push(['intertitre-etiquette', `H${m[1]} « ${h} »`])
+  }
+  // FAQ (07/12/2026) : questions en H3 dans le résumé, icône stylée, JSON-LD identique ; H2 « … sur <sujet> » en alerte.
+  for (const d of controlerFaq(main + (html.match(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g) ?? []).join(''))) out.push([d.startsWith('H2') ? 'faq-h2-sujet' : 'faq-h3', d])
+  for (const m of main.matchAll(/<h([23])[\s>][\s\S]*?<\/h\1>/gi)) {
+    const h = texte(m[0])
+    if (!h || /^(le|la|les|l'|l’|du|des|un|une|au|aux)$/i.test(h)) out.push(['intertitre-vide', `H${m[1]} « ${h} »`])
+  }
+  // Fiche « page avis » (07/12/2026) : H1 « Avis … », aucune phrase de méthode ; « test » seulement dans la section presse.
+  if (/data-page="fiche-avis"/.test(main)) {
+    if (!/^Avis \S/.test(h1)) out.push(['fiche-h1', `H1 « ${h1} »`])
+    const hors = texte(main.replace(/<section[^>]*aria-labelledby="presse"[\s\S]*?<\/section>/, '').replace(/<p class="fh-sources[^"]*">[^<]*<\/p>/, ''))
+    const mm = MOTS_METHODE.exec(hors) ?? /\btests?\b/i.exec(hors)
+    if (mm) out.push(['copy-methode', `« …${hors.slice(Math.max(0, mm.index - 40), mm.index + 40)}… »`])
   }
   const zones = [html.match(/<header[\s>][\s\S]*?<\/header>/i)?.[0] ?? '', main, html.match(/<footer[\s>][\s\S]*?<\/footer>/i)?.[0] ?? '']
   for (const z of zones) {

@@ -42,26 +42,18 @@ export function titreHub(base: string, f: FichesSite, items: ProduitA[], site: s
   return avecSite(t, site)
 }
 
-/** Deux caractéristiques parlantes quand la niche n'en fournit pas (définition courte, puis première valeur chiffrée). */
-function cleFiche(f: FichesSite, x: ProduitA) {
-  const k = x.p.caracteristiques
-  const parts: string[] = []
-  const px = typeof k.definition_px === 'number' ? k.definition_px : null
-  if (px && px >= 1280) parts.push(px >= 3840 ? '4K' : px >= 1920 ? 'Full HD' : 'HD') // sous 1 280 px, ni « HD » ni autre étiquette (07/12)
-  const num = f.caracteristiques.find((c) => c.unite && c.id !== 'prix_eur' && typeof k[c.id] === 'number' && !/_po$|_kg$|_ms$|_db$|_w$/.test(c.id))
-  if (num) parts.push(`${nf.format(k[num.id] as number)} ${num.unite}`)
-  return parts.join(', ')
-}
-
-/** Fiche : « BenQ TK705i : avis, 4K, 3 000 lumens, 1 272 € ». */
+/**
+ * Fiche « page avis » (propriétaire, 07/12/2026), deux formes alternées d'une fiche à l'autre (rang dans le catalogue) :
+ * « Avis BenQ TK705i : vaut-il ses 1 272 € ? » ou « XGIMI Horizon 20 Max : avis, défauts et prix ». Jamais « test » ni
+ * phrase de méthode dans le titre. Le nom du site s'ajoute seulement s'il tient dans les 65 signes.
+ */
 export function titreFiche(f: FichesSite, x: ProduitA, site: string) {
   const prix = prixV2(f, x.p)
-  const cle = x.meta ? x.meta.replace(/\s·\s/g, ', ') : cleFiche(f, x)
-  const t = premierQuiTient(
-    cle && prix !== null && `${x.nom} : avis, ${cle}, ${euros(prix)}`,
-    prix !== null && `${x.nom} : avis et prix (${euros(prix)})`,
-    cle && `${x.nom} : avis, ${cle}`,
-    `${x.nom} : avis et prix`,
-  )
+  const i = f.catalogue.findIndex((p) => p.id === x.p.id)
+  const question = prix !== null && `Avis ${x.nom} : vaut-il ses ${euros(prix)} ?`
+  const liste = `${x.nom} : avis, défauts et prix`
+  // Titre sans chiffre ni question (« XGIMI Mira Pro : avis, défauts et prix ») : la question passe devant (règle du 06/12).
+  const ordre = i % 2 === 0 || !/\d/.test(liste) ? [question, liste] : [liste, question]
+  const t = premierQuiTient(...ordre, `Avis ${x.nom} : vaut-il son prix ?`, `${x.nom} : avis et défauts`, `Avis ${x.nom}`)
   return avecSite(t, site)
 }

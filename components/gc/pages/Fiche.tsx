@@ -1,7 +1,8 @@
 /**
- * Fiche d'un vidéoprojecteur du gabarit C, boutique V2 (préversion validée le 02/12/2026) : galerie Amazon + Fnac
- * (flux Awin), bloc d'achat (toutes les enseignes datées, livraison, stock), même gamme, bon et mauvais choix, calcul
- * dans la pièce, alternatives, caractéristiques publiées et sourcées, questions, suivi du prix, barre d'achat collante.
+ * Fiche d'un vidéoprojecteur du gabarit C en « page avis » de boutique (propriétaire, 07/12/2026). Au-dessus de la ligne
+ * de flottaison : H1 « Avis … », sources, note, pastilles, photos, prix du jour par enseigne, bouton, alerte prix, points
+ * forts et défauts. Puis « Faut-il acheter … ? », tests de la presse (si publiés), fiche technique, image dans la pièce,
+ * alternatives, budget, duels, questions, FAQ en H3, accessoires, suivi du prix, barre d'achat collante.
  */
 import Image from 'next/image'
 import Link from 'next/link'
@@ -12,13 +13,15 @@ import { adresseMarqueC } from '@/lib/gc/donnees'
 import { texteFicheC } from '@/lib/gc/fiche'
 import type { SiteC } from '@/lib/gc/types'
 import { FicheDuels } from './FicheDuels'
+import { AcheterAvis, EnteteAvis, PointsAvis, PresseAvis } from './FicheAvis'
+import { au, du, le, presseC } from '@/lib/gc/avis'
+import { Faq } from '@/components/faq/Faq'
 import { BudgetFiche } from './Budgets'
 import { Mini } from './Mini'
-import { alternatives, avecPrix, chez, ecart, est4k, lumTxt, offresV2, prixV2 } from '@/lib/gc/v2'
+import { alternatives, avecPrix, chez, ecart, lumTxt, offresV2, prixV2 } from '@/lib/gc/v2'
 import type { FichesSite } from '@/niches/types'
 import { Calcul } from '../Calcul'
 import { Collante, Galerie, Suivi } from '../FicheClient'
-import { Non, Oui } from '../Pop'
 import { BlocAchat, MemeGamme } from './FicheAchat'
 import { AlertePrix, alertePrixVisible } from '@/components/alertes/Alertes'
 import { BlocAccessoires } from '@/components/accessoires/BlocAccessoires'
@@ -31,56 +34,47 @@ export function FicheC({ c, f, x }: { c: SiteC; f: FichesSite; x: ProduitA }) {
   const gal = photos(x)
   const marque = c.marques.find((m) => m.nom === x.p.marque)
   const alt = alternatives(f, x)
+  const presse = presseC(f, x)
   const rmin = typeof k.ratio_min === 'number' ? k.ratio_min : null
   const rmax = typeof k.ratio_max === 'number' ? k.ratio_max : rmin
   return (
-    <main id="main-content">
+    <main id="main-content" data-page="fiche-avis">
       <div className="wrap">
         <nav className="ariane" aria-label="Fil d’Ariane">
           <Link href="/">Accueil</Link> / <Link href={`/${c.classement.slug}`}>{majC(c.produit[1])}</Link> / {marque ? <Link href={adresseMarqueC(c, marque.id)}>{marque.nom}</Link> : x.p.marque}
         </nav>
-        <div className="fiche-haut">
-          <Galerie photos={gal} nom={x.nom} />
-          <div className="achat">
-            <div className="marque doux">{x.p.marque}</div>
-            <h1>{x.nom}</h1>
-            <div className="resume">
-              {x.note.note !== null ? (
-                <span>
-                  <strong>{noteFr(x.note.note)}/10</strong> au barème{x.rang ? `, ${x.rang}${x.rang === 1 ? 'er' : 'e'} sur ${f.catalogue.length}` : ''}
-                </span>
-              ) : (
-                <span>Pas de note : trop de chiffres non publiés</span>
-              )}
-              <span>
-                {est4k(x.p) ? '4K' : '1080p'}, {String(k.source_lumiere ?? 'source non publiée')}
-              </span>
-              <span>{lumTxt(x.p)}</span>
-            </div>
+        <div className="fiche-haut fiche-avis">
+          <div className="fh-g">
+            <Galerie photos={gal} nom={x.nom} />
+            <PointsAvis f={f} x={x} />
+          </div>
+          <div className="fh-d achat">
+            <EnteteAvis f={f} x={x} presse={presse} />
             <BlocAchat offres={offres} horsVente={x.p.horsVente} />
             <MemeGamme f={f} x={x} gammes={c.gammes} />
           </div>
         </div>
 
+        <AcheterAvis f={f} x={x} pour={t.pour} contre={t.contre} />
+        {t.inconnu && <p className="doux">{t.inconnu}</p>}
+
+        <PresseAvis x={x} presse={presse} />
+
         <section className="sect">
-          <h2>Le {x.nom} vous convient-il&nbsp;?</h2>
-          <div className="pourqui">
-            {t.pour && (
-              <div>
-                <Oui />
-                <h3>Bon choix si</h3>
-                <p>{t.pour}</p>
-              </div>
-            )}
-            {t.contre && (
-              <div>
-                <Non />
-                <h3>Mauvais choix si</h3>
-                <p>{t.contre}</p>
-              </div>
-            )}
-          </div>
-          {t.inconnu && <p className="doux marge-haut">{t.inconnu}</p>}
+          <h2>Fiche technique {du(x.nom)}</h2>
+          <table className="tableau">
+            <tbody>
+              {f.caracteristiques.map((ca) => (
+                <tr key={ca.id}>
+                  <th scope="row">{ca.label}</th>
+                  <td>{valeurA(f, x.p, ca.id) ?? 'non publié'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p className="sources">
+            Sources : {x.p.sources.length ? x.p.sources.map((s) => `${s.label} (lue le ${dateFr(s.lu_le)})`).join(', ') : 'fiche officielle pas encore lue'}. ASIN Amazon {x.p.asin}.
+          </p>
         </section>
 
         <section className="sect">
@@ -89,7 +83,7 @@ export function FicheC({ c, f, x }: { c: SiteC; f: FichesSite; x: ProduitA }) {
         </section>
 
         <section className="sect">
-          <h2>Les alternatives</h2>
+          <h2>Quelles alternatives {au(x.nom)}&nbsp;?</h2>
           <div className="alts">
             <div>
               <h3>Moins chers, même recul</h3>
@@ -106,23 +100,6 @@ export function FicheC({ c, f, x }: { c: SiteC; f: FichesSite; x: ProduitA }) {
 
         <FicheDuels c={c} f={f} x={x} />
 
-        <section className="sect">
-          <h2>Caractéristiques publiées</h2>
-          <table className="tableau">
-            <tbody>
-              {f.caracteristiques.map((ca) => (
-                <tr key={ca.id}>
-                  <th scope="row">{ca.label}</th>
-                  <td>{valeurA(f, x.p, ca.id) ?? 'non publié'}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-          <p className="sources">
-            Sources : {x.p.sources.length ? x.p.sources.map((s) => `${s.label} (lue le ${dateFr(s.lu_le)})`).join(', ') : 'fiche officielle pas encore lue'}. Cité sans lien : le site ne renvoie qu’à ses partenaires. ASIN Amazon {x.p.asin}.
-          </p>
-        </section>
-
         {t.questions.map((q) => (
           <section key={q.h2} className="sect">
             <h2>{q.h2}</h2>
@@ -130,22 +107,14 @@ export function FicheC({ c, f, x }: { c: SiteC; f: FichesSite; x: ProduitA }) {
           </section>
         ))}
 
-        <section className="sect">
-          <h2>Questions fréquentes</h2>
-          {t.faq.map((q) => (
-            <details key={q.q}>
-              <summary>{q.q}</summary>
-              <p>{q.r}</p>
-            </details>
-          ))}
-        </section>
+        <Faq sujet={le(x.nom)} items={t.faq} id="questions" classeSection="sect" />
 
         <AlertePrix id={x.p.id} />
         <BlocAccessoires id={x.p.id} />
 
         <section className="sect" id="alerte">
           <h2>Suivre le prix sans e-mail</h2>
-          <p className="marge">Ce bouton garde le prix du jour du {x.nom} dans votre navigateur ; à votre retour, la fiche dit s’il a baissé.</p>
+          <p className="marge">Ce bouton garde le prix du jour {du(x.nom)} dans votre navigateur ; à votre retour, la fiche dit s’il a baissé.</p>
           <Suivi id={x.p.id} prix={b?.prix ?? null} date={b?.date ?? null} />
         </section>
       </div>

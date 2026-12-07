@@ -1,4 +1,5 @@
 import type { ChoisirFAQ } from '@/lib/choisir-content'
+import { FaqQuestions } from '@/components/faq/Faq'
 
 /** FAQ en accordéon V2, avec son JSON-LD FAQPage. Les réponses restent dans le HTML servi. */
 export function ChoisirFaq({ faq }: { faq: ChoisirFAQ[] }) {
@@ -16,12 +17,7 @@ export function ChoisirFaq({ faq }: { faq: ChoisirFAQ[] }) {
     <section id="faq">
       <h2>Questions fréquentes</h2>
       <div>
-        {faq.map((item) => (
-          <details className="acc" key={item.q}>
-            <summary>{item.q}</summary>
-            <p>{item.a}</p>
-          </details>
-        ))}
+        <FaqQuestions items={faq.map((item) => ({ q: item.q, r: item.a }))} classe="acc" />
       </div>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
     </section>

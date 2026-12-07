@@ -7,6 +7,7 @@
  *     frontmatter (≤ 65 signes, formules interdites, « ce qui / ce que »), « notre test » dans le texte, emoji,
  *     intertitres « ce qui / ce que » et intertitres-étiquettes, moins de 500 mots ;
  *   - code de l'interface (app, components, lib, niches) : aucun emoji pictographique dans un fichier .tsx/.ts servi.
+ *   - FAQ : aucune question de FAQ directement dans un <summary> (« faq-sans-h3 », components/faq/Faq.tsx).
  * Dette connue : scripts/usine/dette.json liste, par site et par règle, les pages déjà fautives au 07/12/2026 ; elles
  * passent en alerte (avec la liste) le temps que le rédacteur du site les corrige. Une page NOUVELLE fautive bloque.
  * Usage : node scripts/usine/source-check.mjs <site>   (code de sortie 1 si une règle dure échoue)
@@ -30,6 +31,7 @@ const MODE = {
   'copy-ce-qui-intertitre': 'alerte',
   'intertitre-etiquette': 'alerte',
   'moins-500-mots': 'alerte',
+  'faq-sans-h3': 'dur',
 }
 const FORMULES = /\(\s*20\d\d\s*\)|:\s*comparatif\b|\bcompar[ée]e?s?\b|\b(class|not)[ée]e?s sur 10\b|rang[ée]e?s par th[èe]me|guide ultime|tout ce qu.il faut savoir|\bd[ée]couvrez\b/i
 const CE_QUI = /\bce (qui|que|qu')/i
@@ -86,6 +88,18 @@ for (const d of ['app', 'components', 'lib', 'niches']) {
     const src = fs.readFileSync(path.join(racine, d, s), 'utf8')
     const e = EMOJI.exec(src)
     if (e) noter('emoji', `${d}/${s}`, `« ${e[0]} » ligne ${src.slice(0, e.index).split('\n').length}`)
+  }
+}
+
+// FAQ (propriétaire, 07/12/2026) : aucune question posée directement dans un <summary> ; tout passe par
+// components/faq/Faq.tsx (H3 dans le résumé, icône stylée, JSON-LD identique).
+for (const d of ['app', 'components']) {
+  for (const f of fs.readdirSync(path.join(racine, d), { recursive: true })) {
+    const s = String(f)
+    if (!s.endsWith('.tsx')) continue
+    const src = fs.readFileSync(path.join(racine, d, s), 'utf8')
+    const m = /<summary[^>]*>\s*\{[^}]*\b(q|question)\b/.exec(src)
+    if (m) noter('faq-sans-h3', `${d}/${s}`, `ligne ${src.slice(0, m.index).split('\n').length}`)
   }
 }
 

@@ -11,6 +11,7 @@ import type { SiteA } from '@/lib/ga/types'
 import type { FichesSite } from '@/niches/types'
 import { PodiumA } from '../Podium'
 import { ListeNotee } from './Listes'
+import { FaqQuestions } from '@/components/faq/Faq'
 
 export function BudgetA({ a, f, h }: { a: SiteA; f: FichesSite; h: HubBudget }) {
   const items = produitsBudgetA(f, h)
@@ -39,12 +40,7 @@ export function BudgetA({ a, f, h }: { a: SiteA; f: FichesSite; h: HubBudget }) 
         ))}
         <section>
           <h2>Questions fréquentes</h2>
-          {h.faq.map((x) => (
-            <details key={x.q}>
-              <summary>{x.q}</summary>
-              <p>{x.r}</p>
-            </details>
-          ))}
+          <FaqQuestions items={h.faq} />
         </section>
       </div>
       {autres.length > 0 && (

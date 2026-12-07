@@ -16,6 +16,7 @@ import { lienAmazon } from '../Lien'
 import { NoteA } from '../Note'
 import { PhotoA } from '../Photo'
 import { RadarA } from '../Radar'
+import { FaqQuestions } from '@/components/faq/Faq'
 
 export function FicheA({ a, f, x }: { a: SiteA; f: FichesSite; x: ProduitA }) {
   const t = texteFiche(f, x)
@@ -106,12 +107,7 @@ export function FicheA({ a, f, x }: { a: SiteA; f: FichesSite; x: ProduitA }) {
         <div className="prose">
           <h2>Questions fréquentes</h2>
         </div>
-        {t.faq.map((q) => (
-          <details key={q.q}>
-            <summary>{q.q}</summary>
-            <p>{q.r}</p>
-          </details>
-        ))}
+        <FaqQuestions items={t.faq} />
         <AlertePrix id={x.p.id} />
       </article>
       <AchatA nom={x.nom} note={x.note.note} rang={x.rang ? `N° ${x.rang} du classement` : 'Sans note'} date={x.p.prix_lu_le} versions={vs.map((v) => ({ ...v, go: lienAmazon(v.asin) }))} alerte={alertePrixVisible(x.p.id)} />

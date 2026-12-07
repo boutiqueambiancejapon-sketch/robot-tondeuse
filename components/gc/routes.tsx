@@ -10,6 +10,7 @@ import { siteActif } from '@/niches'
 import { produitA, produitsA } from '@/lib/ga/donnees'
 import { adresseMarqueC, budgetIndexable, budgetsMincesC, budgetsServis, listeRecul, listeUsage, marquesMincesC, marquesServiesC, produitsMarqueC, reculsServis, slugsRacineC, usagesServis } from '@/lib/gc/donnees'
 import { avecSite, titreFiche, titreHub } from '@/lib/gc/titres'
+import { presseC } from '@/lib/gc/avis'
 import { jsonLdAccueilC, jsonLdFicheC, jsonScript } from '@/lib/gc/jsonld'
 import { AccueilC } from './pages/Accueil'
 import { FicheC } from './pages/Fiche'
@@ -157,7 +158,9 @@ export function produitPageC(categorie: string, id: string): Page | null {
   const x = produitA(f, id)
   if (!x || x.p.categorie !== categorie) return null
   const vs = x.p.versions ?? []
-  const description = `${x.nom} : avis, caractéristiques officielles, taille d’image selon le recul, lumens, latence et prix du jour.`
+  const nbTests = presseC(f, x).length
+  // Description du résultat Google : prix du jour, points forts et défauts, tests de la presse s'il y en a (07/12/2026).
+  const description = `Avis ${x.nom} : prix du jour par marchand, points forts et défauts face aux autres modèles${nbTests ? `, ${nbTests} test${nbTests > 1 ? 's' : ''} de la presse résumé${nbTests > 1 ? 's' : ''}` : ''}, taille d’image selon le recul.`
   const marque = c.marques.find((m) => m.nom === x.p.marque)
   const ariane = [
     { nom: 'Accueil', url: SITE_URL },

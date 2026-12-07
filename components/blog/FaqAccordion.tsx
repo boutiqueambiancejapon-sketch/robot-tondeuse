@@ -4,6 +4,7 @@
  * Server Component.
  */
 import type { ReactNode } from 'react'
+import { FaqQuestions } from '@/components/faq/Faq'
 
 type FaqItem = { q: string; a: string }
 
@@ -14,12 +15,7 @@ function withBold(text: string): ReactNode[] {
 export function FaqAccordion({ items = [] }: { items: FaqItem[] }) {
   return (
     <div className="faq">
-      {items.map(({ q, a }) => (
-        <details className="acc" key={q}>
-          <summary>{q}</summary>
-          <p>{withBold(a)}</p>
-        </details>
-      ))}
+      <FaqQuestions items={items.map(({ q, a }) => ({ q, r: <p>{withBold(a)}</p>, texte: a }))} classe="acc" />
     </div>
   )
 }

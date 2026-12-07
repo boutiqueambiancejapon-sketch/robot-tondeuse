@@ -7,6 +7,7 @@ import { concerne, type PageServie } from '@/lib/accessoires/pages'
 import type { Principal } from '@/lib/accessoires/types'
 import { CarteAccessoire } from './CarteAccessoire'
 import { TableauMesures } from './TableauMesures'
+import { FaqQuestions } from '@/components/faq/Faq'
 
 export function PageAccessoire({ s, soeurs, principaux, jour, jsonLd }: { s: PageServie; soeurs: PageServie[]; principaux: Principal[]; jour: string | null; jsonLd: object[] }) {
   const { r, p, articles } = s
@@ -57,12 +58,7 @@ export function PageAccessoire({ s, soeurs, principaux, jour, jsonLd }: { s: Pag
       )}
       <section>
         <h2>Questions fréquentes</h2>
-        {p.faq.map((q) => (
-          <details key={q.q} className="acc-faq">
-            <summary>{q.q}</summary>
-            <p>{q.r}</p>
-          </details>
-        ))}
+        <FaqQuestions items={p.faq} classe="acc-faq" />
       </section>
       {p.sources?.length ? (
         <section className="acc-sources">

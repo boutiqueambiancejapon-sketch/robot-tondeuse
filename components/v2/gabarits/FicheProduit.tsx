@@ -16,6 +16,7 @@ import { OffresMarchands } from './BoutonMarchand'
 import { Essentiel } from './Essentiel'
 import { NoteSur10 } from './NoteSur10'
 import { PhotoFiche } from './PhotoFiche'
+import { FaqQuestions } from '@/components/faq/Faq'
 
 type Props = { d: DonneesFiche; crumbs: { href?: string; label: string }[]; radar?: ReactNode }
 
@@ -100,12 +101,7 @@ export function FicheProduit({ d, crumbs, radar }: Props) {
             <h2 id="faq" className="g-h2">
               Questions fréquentes
             </h2>
-            {p.faq.map((q) => (
-              <details key={q.q} className="acc">
-                <summary>{q.q}</summary>
-                <p>{q.r}</p>
-              </details>
-            ))}
+            <FaqQuestions items={p.faq} classe="acc" />
           </section>
         ) : null}
 
