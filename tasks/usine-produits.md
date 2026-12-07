@@ -84,7 +84,47 @@ une seule échelle, la couleur suit le produit, une légende, un tableau en seco
 Ordre : 1 et 2 avec les gabarits classement et collection, puis 3 et 4, puis 5 à 7. Graphiques dessinés en SVG côté
 serveur (lisibles par Google et les IA, aucun JS pour les voir), interaction légère seulement pour le tiroir Comparer.
 
+## Site de référence : meilleur-videoprojecteur.fr (propriétaire, 07/12/2026)
+
+> « Si le moteur produit recrée exactement ce genre de site : même arborescence, mêmes gabarits et types de pages, mêmes CTA,
+> avec plus de CRO, lead magnet et conversion, c'est top. »
+
+Tout nouveau site produits reproduit **par défaut** meilleur-videoprojecteur.fr (gabarit C, `niches/videoprojecteur/`). La niche ne
+change que les données (catalogue, barème, caractéristiques, menu, textes, DA). Remplace `niches/_modele/` comme point de départ.
+
+**Arborescence (adresses à la racine, mot-clé de la niche en tête)**
+- `/` accueil ; `/meilleur-<produit>` classement général (pilier) ; `/choisir-<produit>` bien choisir.
+- Hubs par **technologie / type** : `/<produit>-4k`, `-laser`, `-courte-focale`, `-ultra-courte-focale`, `-portable`.
+- Hubs par **usage** : `/<produit>-gaming`, `-match`, `-plafond`, et par **mesure de la pièce** : `-2-3-metres`, `-3-5-metres`.
+- Hubs par **budget** : `/<produit>-moins-de-<N>-euros` (paliers sans doublon : `departagerJumeaux`, lib/budgets.ts).
+- **Marques** : `/marques-<produit>` puis `/<produit>-<marque>` (dès 3 fiches).
+- **Fiches** : `/<produits>/<id>` (note sur 10 au barème public, calcul de la pièce, alternatives, même gamme, duels liés).
+- **Duels** : `/comparatif/<a>-vs-<b>`.
+- **Guides par thème** : `/guides`, `/guides/<theme>`, `/guides/<slug>` (installer, choisir, comparer…).
+- **Accessoires** : `/support-<produit>` puis sous-hubs (`-mural`, `-sur-pied`) ; 2e catalogue (écrans) au même modèle.
+- **Prix** : `/prix-<produit>` (prix du jour datés) ; `/<produits>-amazon` (tous les modèles vendus sur Amazon).
+
+**CTA et blocs communs (rien à recoder par niche)**
+- Bouton marchand `Voir sur Amazon` / `Voir à la Fnac` / `Voir chez Cdiscount` (lien `/go/`, rel sponsored) avec prix et date du relevé ;
+  « Lien partenaire : commission pour le site, même prix pour vous ».
+- Fiche : bloc d'achat multi-enseignes, « vous convient-il ? », calcul de la pièce, alternatives, alerte prix (#alerte-prix).
+- Guide : en bref, sommaire collant, bandes numérotées, formules, cartes produit (`CarteGuide`), carrousel, graphe des fiches,
+  carte d'achat collante (ordinateur) + barre d'achat en bas (iPhone), FAQ en H3, guides liés.
+- Hubs et classement : cartes avec note, prix, recul pour 100 pouces (ou mesure clé de la niche), filtres par ancre, FAQ,
+  « Recevoir ce comparatif par e-mail » (OffresFlash).
+
+**Conversion et lead magnets (mission du 07/12/2026)** — communs, branchés sur `lib/alertes` (double confirmation, Brevo) :
+1. Outil intégré au guide, résultat immédiat puis 3 modèles qui conviennent avec prix et bouton : `<CalculImage liens="…" />`
+   (components/gc/CalculImage.tsx). Chaque niche déclare son calcul (vidéoprojecteur : recul ↔ taille d'image ; tondeuse : surface).
+2. Alerte prix visible sur chaque fiche ; à étendre aux cartes des carrousels et des guides (bouton par produit).
+3. Fiche récap PDF par guide (checklist, mesures à prendre) contre e-mail, générée depuis le contenu du guide, jamais un faux bonus.
+4. Encart produit dès le premier tiers du guide, « 3 modèles pour ta pièce » en fin de guide, lien vers le hub pertinent.
+5. Mesure par page : clics `/go/` et inscriptions (`/api/e`, événement d'inscription par outil) dans le tableau de bord.
+Aucun formulaire sans consentement clair ; rien n'apparaît tant que les alertes du site sont fermées (ALERTES_ENVOI, liste Brevo).
+
 ## Site modèle de base (propriétaire, 28/11/2026)
+
+> Remplacé comme point de départ par le site de référence ci-dessus (07/12/2026).
 
 > « Il faut qu'on crée un site template de base avec toutes les typologies de base pour copier-coller rapidement, avec une DA
 > spécifique à chaque site. »

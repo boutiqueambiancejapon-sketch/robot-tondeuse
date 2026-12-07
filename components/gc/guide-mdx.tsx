@@ -12,7 +12,7 @@ import { mdxComponents } from '@/components/blog/mdx-components'
 import { rythmer, type OptionsRythme } from '@/lib/gc/rythme'
 import type { FichesSite } from '@/niches/types'
 import { ListeNums, ListePuces } from './Listes'
-import { ARetenir, Bande, CarrouselGuide, CarteGuide, Etape, Formule, GrapheGuide } from './GuideBlocs'
+import { ARetenir, Bande, CalculImageGuide, CarrouselGuide, CarteGuide, Etape, Formule, GrapheGuide } from './GuideBlocs'
 
 function composants(f: FichesSite | null) {
   return {
@@ -35,6 +35,7 @@ function composants(f: FichesSite | null) {
     CarteGuide: (p: { id?: string }) => (f ? <CarteGuide f={f} {...p} /> : null),
     CarrouselGuide: (p: { ids?: string }) => (f ? <CarrouselGuide f={f} {...p} /> : null),
     GrapheGuide: (p: { champ?: string; ids?: string }) => (f ? <GrapheGuide f={f} {...p} /> : null),
+    CalculImage: (p: { liens?: string }) => (f ? <CalculImageGuide f={f} {...p} /> : null),
   }
 }
 

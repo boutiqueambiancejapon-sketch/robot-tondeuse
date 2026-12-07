@@ -473,3 +473,21 @@
 .gc .g-prose li > .puces,.gc .g-prose li > .nums{margin: 6px 0 0;}
 /* Accessoires (components/accessoires, communs avec QRT) : même pastille que les guides sur le gabarit C. */
 .gc .acc-page.acc-page ul.puces,.gc .acc-bloc ul.puces{list-style: none; padding: 0;}
+
+/* Calculateur distance ↔ taille d'image dans un guide (lead magnet outil, 07/12/2026) */
+.gc .calc-image{display: grid; gap: 16px; margin-top: 20px; padding: 18px; background: var(--c-lavande); border-radius: var(--c-r);}
+.gc .calc-image .champs{display: grid; gap: 14px;}
+.gc .ci-rapports{display: flex; flex-wrap: wrap; gap: 8px; border: 0; padding: 0; margin: 0;}
+.gc .ci-rapports legend{font-weight: 600; font-size: 15px; margin-bottom: 8px;}
+.gc .ci-rapports label{display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 999px; background: var(--c-blanc); border: 1px solid var(--c-ligne); font-variant-numeric: tabular-nums; cursor: pointer;}
+.gc .ci-rapports label.actif{background: var(--c-nuit); color: var(--c-blanc); border-color: var(--c-nuit);}
+.gc .ci-rapports input{position: absolute; opacity: 0; width: 1px; height: 1px;}
+.gc .ci-rapports label:focus-within{outline: 2px solid var(--c-nuit); outline-offset: 2px;}
+.gc .ci-res{display: grid; gap: 6px; background: var(--c-blanc); border-radius: var(--c-r); padding: 14px;}
+.gc .ci-res .ci-ligne{margin: 0;}
+.gc .ci-res strong{font-size: 20px; font-variant-numeric: tabular-nums;}
+.gc .ci-modeles{display: grid; gap: 10px;}
+.gc .ci-modeles .g-carte{margin-top: 0;}
+.gc .ci-sous{font-weight: 700; margin: 0;}
+@media (min-width: 900px){.gc .ci-modeles .g-carte{grid-template-columns: 1fr; align-content: start;} .gc .ci-modeles .g-carte-photo{max-width: 180px;} .gc .calc-image{grid-template-columns: 1fr 1fr; column-gap: 28px;} .gc .calc-image .g-eti,.gc .ci-modeles{grid-column: 1 / -1;} .gc .ci-modeles{grid-template-columns: repeat(3, minmax(0, 1fr));} .gc .ci-sous,.gc .ci-modeles > .doux{grid-column: 1 / -1;}}
+.gc .ci-modeles > .doux a{color: inherit; text-decoration: underline;}
