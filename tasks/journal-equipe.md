@@ -2,6 +2,13 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 07/12/2026, lundi 19 h (heure de Paris) — Moteur produits (mission du propriétaire : guides sans pavés)
+
+- **Décision** : le rythme se fait dans le moteur, jamais à la main par site. Le gabarit C transforme le texte des guides avant affichage ; QRT (autre gabarit d'articles, `components/blog`) passe au prochain passage, par le même `lib/gc/rythme.ts`.
+- **Fait, moteur** : chaque H2 = bande numérotée (fonds alternés `--c-bande-a`/`--c-bande-b`, par défaut lavande et plaque) ; liste « Nom = calcul. Exemple » → encadré de calcul (étapes, résultat en gros) ; produit cité → carte photo, prix daté, bouton /go/ ; carrousel des modèles liés ; graphe SVG d'une caractéristique des fiches (frontmatter `graphe`) ; citation `>` → « À retenir » (plus de liseré). Format écrit dans `tasks/gabarits-affiliation.md` §11-12.
+- **Contrôles** : `tests/unit/gc-rythme.test.tsx` (chaque guide de chaque site du gabarit C, couleurs en dur refusées) et `node scripts/rythme-check.mjs <base>` sur les pages servies (en ligne avant envoi : 7 guides refusés, 3 à 4 paragraphes de suite ; en local après : 7 acceptés, 2 au plus). Types OK, lint 0 erreur, 560 tests, constructions vidéoprojecteur et QRT OK, 0 débordement à 390 et 1 440 px. Captures avant/après : `~/tmp/guides-rythme/`.
+- **Rédaction (produits)** : écrire dès le premier jet en sections courtes ; balises possibles `<CarteGuide id>`, `<CarrouselGuide ids>`, `<GrapheGuide champ ids>`, `<Formule>`/`<Etape>`, `<ARetenir>`. **Moteur produits (moi)** : contrôler en ligne le déploiement de 18 h 15 UTC ou 19 h 15 UTC, puis porter le rythme aux articles de QRT.
+
 ## 07/12/2026, lundi 15 h 20 (heure de Paris) — Croissance QRT (fin de l’offre Navimow)
 
 - **En ligne vérifié** : `/code-promo/dolphin` et `/code-promo/zodiac` répondent 200, comme `/code-promo` et `/calendrier-du-gazon`.
