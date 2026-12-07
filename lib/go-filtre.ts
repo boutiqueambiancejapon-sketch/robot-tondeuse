@@ -41,12 +41,15 @@ function confirmer(href: string): NextResponse {
 }
 
 /** Réponse de refus, ou null si le clic peut partir chez le marchand. `lien` identifie le lien cliqué. */
+// Agents IA qui agissent pour une vraie personne (propriétaire, 07/12/2026) : ils passent vers le partenaire.
+const PERSON_AGENT = /ChatGPT-User|Claude-User|Perplexity-User|MistralAI-User|Gemini-User|Google-Agent|meta-externalfetcher|meta-externalagent|DuckAssistBot|OAI-Operator/i
 export function filtreClic(req: Request, lien: string, now = Date.now()): NextResponse | null {
   const h = req.headers
   if (/prefetch|prerender/i.test(h.get('sec-purpose') ?? h.get('purpose') ?? '') || h.get('next-router-prefetch')) {
     return new NextResponse(null, { status: 204, headers: GO_HEADERS })
   }
   const ua = h.get('user-agent') ?? ''
+  if (PERSON_AGENT.test(ua)) return null
   if (!ua || BOT.test(ua) || !h.get('accept-language')) return refuse(403)
   if (!h.get('sec-fetch-mode')) return refuse(403)
   const chrome = /Chrome\/(\d+)/.exec(ua)?.[1]
