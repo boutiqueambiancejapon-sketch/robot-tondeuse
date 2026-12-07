@@ -83,7 +83,7 @@ function duelPageC(slug: string): Page | null {
   if (!gabaritC) return null
   const t = duelsC().find((x) => slugDuel(x.d) === slug)
   if (!t) return null
-  const m = { ...meta(t.titre, t.description, adresseDuel(t.d)), title: { absolute: `${t.titre} | ${niche.siteName}` } }
+  const m = { ...meta(t.titre, t.description, adresseDuel(t.d)), title: { absolute: avecSite(t.titre, niche.siteName) } }
   const c = gabaritC.c
   return {
     meta: t.indexable ? m : { ...m, robots: { index: false, follow: true } },

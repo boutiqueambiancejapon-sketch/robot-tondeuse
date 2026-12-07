@@ -45,7 +45,7 @@ function cleFiche(f: FichesSite, x: ProduitA) {
   const k = x.p.caracteristiques
   const parts: string[] = []
   const px = typeof k.definition_px === 'number' ? k.definition_px : null
-  if (px) parts.push(px >= 3840 ? '4K' : px >= 1920 ? 'Full HD' : 'HD')
+  if (px && px >= 1280) parts.push(px >= 3840 ? '4K' : px >= 1920 ? 'Full HD' : 'HD') // sous 1 280 px, ni « HD » ni autre étiquette (07/12)
   const num = f.caracteristiques.find((c) => c.unite && c.id !== 'prix_eur' && typeof k[c.id] === 'number' && !/_po$|_kg$|_ms$|_db$|_w$/.test(c.id))
   if (num) parts.push(`${nf.format(k[num.id] as number)} ${num.unite}`)
   return parts.join(', ')

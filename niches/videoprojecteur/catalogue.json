@@ -1239,5 +1239,259 @@
     "nom": "Horizon 20"
    }
   ]
+ },
+ {
+  "id": "xiaomi-smart-projector-l1-pro",
+  "marque": "Xiaomi",
+  "modele": "Smart Projector L1 Pro",
+  "categorie": "videoprojecteurs",
+  "pourQui": "Petit salon dans le noir : 400 lumens ISO, image de 40 à 120 pouces avec un rapport de 1,21:1, moins de 30 dB annoncés.",
+  "caracteristiques": {
+   "type": "longue focale (salon)",
+   "source_lumiere": null,
+   "lumens": 400,
+   "lumens_norme": "ISO",
+   "lumens_sans_norme": null,
+   "definition": "1080p (1 920 × 1 080)",
+   "definition_px": 1920,
+   "ratio": "1,21:1",
+   "ratio_min": 1.21,
+   "ratio_max": 1.21,
+   "image_min_po": 40,
+   "image_max_po": 120,
+   "zoom_optique": null,
+   "latence_ms": null,
+   "latence_detail": null,
+   "son_w": 10,
+   "bruit_db": 30,
+   "fixation_plafond": null,
+   "batterie": null,
+   "systeme": "Google TV",
+   "poids_kg": 2.0
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": "B0DSWCMK7B",
+  "lienMarchand": null,
+  "sources": [
+   {
+    "label": "Fiche officielle Xiaomi France (caractéristiques)",
+    "url": "https://www.mi.com/fr/product/xiaomi-smart-projector-l1-pro/specs/",
+    "lu_le": "2026-12-07"
+   },
+   {
+    "label": "Fiche officielle Xiaomi France (présentation, lumens ISO 21118)",
+    "url": "https://www.mi.com/fr/product/xiaomi-smart-projector-l1-pro/",
+    "lu_le": "2026-12-07"
+   }
+  ],
+  "versions": [
+   {
+    "asin": "B0DSWCMK7B",
+    "nom": "Smart Projector L1 Pro"
+   }
+  ]
+ },
+ {
+  "id": "wanbo-cube-2s",
+  "marque": "Wanbo",
+  "modele": "Cube 2S",
+  "categorie": "videoprojecteurs",
+  "pourQui": "Chambre où l’on projette au mur ou au plafond : rotule orientable de 230°, 500 lumens ANSI, image de 40 à 130 pouces.",
+  "caracteristiques": {
+   "type": "sur pied orientable",
+   "source_lumiere": "LED",
+   "lumens": 500,
+   "lumens_norme": "ANSI",
+   "lumens_sans_norme": null,
+   "definition": "1080p (1 920 × 1 080)",
+   "definition_px": 1920,
+   "ratio": "1,2:1",
+   "ratio_min": 1.2,
+   "ratio_max": 1.2,
+   "image_min_po": 40,
+   "image_max_po": 130,
+   "zoom_optique": null,
+   "latence_ms": null,
+   "latence_detail": null,
+   "son_w": 8,
+   "bruit_db": 28,
+   "fixation_plafond": "oui",
+   "batterie": null,
+   "systeme": "VIDAA",
+   "poids_kg": 1.64
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": "B0GVMV82LP",
+  "lienMarchand": null,
+  "sources": [
+   {
+    "label": "Fiche officielle Wanbo",
+    "url": "https://wanbo.cn/products/wanbo-cube-2s-vidaa-smart-projector",
+    "lu_le": "2026-12-07"
+   }
+  ],
+  "versions": [
+   {
+    "asin": "B0GVMV82LP",
+    "nom": "Cube 2S"
+   }
+  ]
+ },
+ {
+  "id": "viewsonic-m1x",
+  "marque": "ViewSonic",
+  "modele": "M1X",
+  "categorie": "videoprojecteurs",
+  "pourQui": "Projection d’appoint sans prise : 0,8 kg, batterie de 2,5 h annoncée, mais 854 × 480 points seulement et 360 lumens LED sans norme.",
+  "caracteristiques": {
+   "type": "portable",
+   "source_lumiere": "LED",
+   "lumens": null,
+   "lumens_norme": null,
+   "lumens_sans_norme": 360,
+   "definition": "WVGA (854 × 480)",
+   "definition_px": 854,
+   "ratio": "1,2:1",
+   "ratio_min": 1.2,
+   "ratio_max": 1.2,
+   "image_min_po": 24,
+   "image_max_po": 100,
+   "zoom_optique": "non",
+   "latence_ms": 73,
+   "latence_detail": "73 ms annoncés (mode non précisé)",
+   "son_w": 6,
+   "bruit_db": 26,
+   "fixation_plafond": "oui",
+   "batterie": "intégrée, 12 000 mAh, 2,5 h annoncées en mode normal",
+   "systeme": null,
+   "poids_kg": 0.8
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": "B0DCZKT4BR",
+  "lienMarchand": null,
+  "sources": [
+   {
+    "label": "Fiche officielle ViewSonic (M1XE, Europe)",
+    "url": "https://www.viewsonic.com/eu/products/sheet/M1XE",
+    "lu_le": "2026-12-07"
+   },
+   {
+    "label": "Guide de l’utilisateur ViewSonic M1X (PDF, français)",
+    "url": "https://www.viewsonicglobal.com/public/products_download/user_guide/projector/M1XE/M1XE_UG_FRN.pdf",
+    "lu_le": "2026-12-07"
+   }
+  ],
+  "versions": [
+   {
+    "asin": "B0DCZKT4BR",
+    "nom": "M1X"
+   },
+   {
+    "asin": "B0DSW2S4V9",
+    "nom": "M1XE"
+   }
+  ]
+ },
+ {
+  "id": "formovie-xming-episode-two",
+  "marque": "Formovie",
+  "modele": "Xming Episode Two",
+  "categorie": "videoprojecteurs",
+  "pourQui": "Console dans une pièce noire : 10 ms de latence annoncés en HDMI 2.1, 300 lumens ISO, 1,2 kg.",
+  "caracteristiques": {
+   "type": "portable",
+   "source_lumiere": null,
+   "lumens": 300,
+   "lumens_norme": "ISO",
+   "lumens_sans_norme": null,
+   "definition": "1080p (1 920 × 1 080)",
+   "definition_px": 1920,
+   "ratio": null,
+   "ratio_min": null,
+   "ratio_max": null,
+   "image_min_po": null,
+   "image_max_po": 120,
+   "zoom_optique": null,
+   "latence_ms": 10,
+   "latence_detail": "HDMI 2.1 avec ALLM (mode Jeu automatique)",
+   "son_w": 6,
+   "bruit_db": 30,
+   "fixation_plafond": null,
+   "batterie": null,
+   "systeme": "Google TV",
+   "poids_kg": 1.2
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": "B0GWD77J5J",
+  "lienMarchand": null,
+  "sources": [
+   {
+    "label": "Fiche officielle Formovie Europe",
+    "url": "https://eu.formovie.com/fr/products/xming-episode-two",
+    "lu_le": "2026-12-07"
+   }
+  ],
+  "versions": [
+   {
+    "asin": "B0GWD77J5J",
+    "nom": "Xming Episode Two"
+   }
+  ]
+ },
+ {
+  "id": "epson-ef-61w",
+  "marque": "Epson",
+  "modele": "EF-61W",
+  "categorie": "videoprojecteurs",
+  "pourQui": "Pièce sombre où le bruit gêne : 24 dB annoncés en mode normal, 700 lumens ISO, image de 30 à 150 pouces.",
+  "caracteristiques": {
+   "type": "portable",
+   "source_lumiere": "LED",
+   "lumens": 700,
+   "lumens_norme": "ISO",
+   "lumens_sans_norme": null,
+   "definition": "1080p (1 920 × 1 080)",
+   "definition_px": 1920,
+   "ratio": "1,2:1",
+   "ratio_min": 1.2,
+   "ratio_max": 1.2,
+   "image_min_po": 30,
+   "image_max_po": 150,
+   "zoom_optique": "non",
+   "latence_ms": null,
+   "latence_detail": null,
+   "son_w": 10,
+   "bruit_db": 24,
+   "fixation_plafond": null,
+   "batterie": null,
+   "systeme": "Google TV",
+   "poids_kg": 1.6
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": "B0FM3PGT5T",
+  "lienMarchand": null,
+  "sources": [
+   {
+    "label": "Fiche officielle Epson France (Lifestudio Pop EF-61W)",
+    "url": "https://www.epson.fr/fr_FR/produits/projector/home-cin%C3%A9ma/epson-lifestudio-pop-ef-61w,-projecteur-smart-tv-hd-int%C3%A9grale-1080p,-portable,-700%C2%A0lumens,-sound-by-bose,-google-tv,-%C3%A9cran-de-150%C2%A0pouces/p/54142",
+    "lu_le": "2026-12-07"
+   }
+  ],
+  "versions": [
+   {
+    "asin": "B0FM3PGT5T",
+    "nom": "EF-61W (blanc)"
+   }
+  ]
  }
 ]

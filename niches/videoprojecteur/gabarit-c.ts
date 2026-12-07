@@ -465,12 +465,16 @@ export const gabaritC: SiteC = {
   duels,
   marques: [
     { id: 'xgimi', nom: 'XGIMI', intro: 'XGIMI vend des ultra courtes focales (Mira, Aura 2), des projecteurs de salon (Horizon) et des portables (MoGo). Les fiches françaises publient les lumens ISO et le rapport de projection.' },
-    { id: 'epson', nom: 'Epson', intro: 'Epson fabrique des projecteurs 3LCD : ultra courtes focales laser EH-LS et projecteurs à lampe EH-TW. Sa 4K « PRO-UHD » vient d’un décalage de pixels, écrit dans ses notes.' },
+    { id: 'epson', nom: 'Epson', intro: 'Epson fabrique des projecteurs 3LCD : ultra courtes focales laser EH-LS, projecteurs à lampe EH-TW et petits Lifestudio Pop à LED (EF-61W).Sa 4K « PRO-UHD » vient d’un décalage de pixels, écrit dans ses notes.' },
     { id: 'benq', nom: 'BenQ', intro: 'BenQ publie la latence à plusieurs fréquences, de 4,2 ms en 1080p 240 Hz à 16,7 ms en 4K 60 Hz sur les TK710. Gammes W (cinéma) et TK (salon et jeux).' },
     { id: 'hisense', nom: 'Hisense', intro: 'Hisense vend des projecteurs triple laser sous VIDAA : PX3-Pro en ultra courte focale, C2 Ultra sur pied orientable.' },
     { id: 'samsung', nom: 'Samsung', intro: 'Samsung vend The Premiere (ultra courte focale) et The Freestyle (portable orientable), sous Tizen comme ses téléviseurs.' },
     { id: 'tcl', nom: 'TCL', intro: 'TCL vend de petits projecteurs sous Google TV, le C1, portable sur un cardan orientable de 285°, et l’A1s, tous deux en 1080p natif. Ses fiches publient les lumens ISO mais pas la latence.' },
     { id: 'nebula', nom: 'Nebula', intro: 'Nebula (groupe Anker) vend des portables à batterie, dont le Capsule 3 Laser.' },
+    { id: 'xiaomi', nom: 'Xiaomi', intro: 'Xiaomi vend le Smart Projector L1 Pro, un 1080p sous Google TV de 2 kg. Sa fiche française annonce 400 lumens ISO, avec le numéro du rapport de mesure ISO 21118.' },
+    { id: 'wanbo', nom: 'Wanbo', intro: 'Wanbo vend de petits projecteurs LED sous VIDAA ou Android TV, dont le Cube 2S sur rotule orientable de 230°. Sa fiche publie les lumens ANSI, pas la latence.' },
+    { id: 'viewsonic', nom: 'ViewSonic', intro: 'ViewSonic vend des projecteurs de bureau (gammes PA et LS) et de petits LED sur batterie comme le M1X. Ses fiches européennes donnent les lumens LED du M1X, sans norme ANSI ni ISO.' },
+    { id: 'formovie', nom: 'Formovie', intro: 'Formovie vend la gamme Xming, des 1080p sous Google TV. L’Episode Two annonce 300 lumens ISO et 10 ms de latence en HDMI 2.1.' },
     {
       id: 'valerion',
       nom: 'Valerion',
