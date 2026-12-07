@@ -4,6 +4,7 @@
  * Server Component · ISR 86400s.
  */
 
+import { avecSite } from '@/lib/gc/titres'
 import { nomRobot } from '@/lib/radar'
 import { JardinFiche } from '@/components/v2/jardin/JardinFiche'
 import { VariantesGamme } from '@/components/v2/gamme/VariantesGamme'
@@ -91,7 +92,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const url = `${SITE_URL}/${slug}`
 
   return {
-    title: { absolute: meta.seoTitle ?? `${meta.title} | ${niche.siteName}` },
+    title: { absolute: meta.seoTitle ?? avecSite(meta.title, niche.siteName) },
     description: meta.description,
     alternates: { canonical: url },
     openGraph: {

@@ -2,6 +2,7 @@
  * Duel du gabarit commun servi sous /<a>-vs-<b> (lib/modele/duel.ts), pour les sites dont le dossier porte des fiches.
  * Quel Robot Tondeuse n'en a pas : ses duels restent ses articles MDX (bloc DuelArticle), aucune adresse ne change.
  */
+import { avecSite } from '@/lib/gc/titres'
 import type { Metadata } from 'next'
 import { Duel } from '@/components/v2/gabarits/Duel'
 import { adresseClassement } from '@/lib/modele/classement'
@@ -23,7 +24,7 @@ function titre(slug: string) {
 export function metaDuel(slug: string): Metadata {
   if (!estDuel(slug)) return {}
   return {
-    title: { absolute: `${titre(slug)} | ${niche.siteName}` },
+    title: { absolute: avecSite(titre(slug), niche.siteName) },
     description: `${titre(slug)} Verdict chiffré, radar côte à côte et seules différences, d’après les caractéristiques publiées.`,
     alternates: { canonical: `${SITE_URL}/${slug}` },
   }

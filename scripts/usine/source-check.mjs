@@ -31,7 +31,7 @@ const MODE = {
   'intertitre-etiquette': 'alerte',
   'moins-500-mots': 'alerte',
 }
-const FORMULES = /\(\s*20\d\d\s*\)|:\s*comparatif\b|\bcompar[ée]e?s\b|\b(class|not)[ée]e?s sur 10\b|rang[ée]e?s par th[èe]me|guide ultime|tout ce qu.il faut savoir|\bd[ée]couvrez\b/i
+const FORMULES = /\(\s*20\d\d\s*\)|:\s*comparatif\b|\bcompar[ée]e?s?\b|\b(class|not)[ée]e?s sur 10\b|rang[ée]e?s par th[èe]me|guide ultime|tout ce qu.il faut savoir|\bd[ée]couvrez\b/i
 const CE_QUI = /\bce (qui|que|qu')/i
 const TEST = /\bnotre test\b|\bnos tests\b|\bnous avons test[ée]|\btest[ée]e?s? par nos soins|\bwe tested\b/i
 const ETIQUETTES = /^(pour qui,? et pour qui pas|pour qui \?|les limites [àa] conna[iî]tre|notre avis|faq|conclusion|en conclusion|introduction|points forts et points faibles)\s*\.?$/i
@@ -57,8 +57,11 @@ for (const d of DOSSIERS[site] ?? []) {
     const seo = fm.match(/^seoTitle:\s*["']?(.*?)["']?\s*$/m)?.[1]
     const t = seo ?? titre
     if (t.length > 65) noter('titre-long', slug, `${t.length} signes : « ${t} »`)
-    if (FORMULES.test(t)) noter('titre-formule', slug, `« ${t} »`)
-    if (CE_QUI.test(t)) noter('copy-ce-qui-titre', slug, `« ${t} »`)
+    // Formules et « ce qui / ce que » : titre Google (seoTitle) ET titre affiché en H1 (title).
+    for (const x of new Set([t, titre])) {
+      if (FORMULES.test(x)) noter('titre-formule', slug, `« ${x} »`)
+      if (CE_QUI.test(x)) noter('copy-ce-qui-titre', slug, `« ${x} »`)
+    }
     const x = TEST.exec(corps)
     if (x) noter('copy-test', slug, `« …${corps.slice(Math.max(0, x.index - 40), x.index + 40).replace(/\s+/g, ' ')}… »`)
     const e = EMOJI.exec(corps)

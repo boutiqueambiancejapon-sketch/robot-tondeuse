@@ -2,6 +2,7 @@
  * Classement du gabarit commun servi sous /meilleur-<categorie> (lib/modele/classement.ts), pour les sites dont le dossier
  * porte des fiches (niches/<site>/). Quel Robot Tondeuse n'en a pas : ses classements restent ses articles MDX, aucune adresse ne change.
  */
+import { avecSite } from '@/lib/gc/titres'
 import type { Metadata } from 'next'
 import { Classement } from '@/components/v2/gabarits/Classement'
 import { adresseClassement, categorieDuClassement, donneesClassement, jsonLdClassement } from '@/lib/modele/classement'
@@ -29,7 +30,7 @@ export function metaClassement(slug: string): Metadata {
   if (!cat) return {}
   const { titre } = libelles(cat)
   return {
-    title: { absolute: `${titre} | ${niche.siteName}` },
+    title: { absolute: avecSite(titre, niche.siteName) },
     description: `${titre} : podium, top 10 et note sur 10 calculée sur les caractéristiques publiées, prix datés.`,
     alternates: { canonical: `${SITE_URL}/${slug}` },
   }

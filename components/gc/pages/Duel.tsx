@@ -3,7 +3,10 @@
  * H1, chapô, « En bref », tableau côte à côte, sections calculées, prix datés avec boutons /go/ (sponsored).
  * JSON-LD Article et BreadcrumbList, fidèles au texte affiché. Rendu côté serveur, sans JS.
  */
+import Image from 'next/image'
 import Link from 'next/link'
+import type { ProduitA } from '@/lib/ga/donnees'
+import { photos } from '@/lib/gc/cartes'
 import type { DuelTexte } from '@/lib/gc/duels'
 import { adresseDuel } from '@/lib/gc/duels'
 import { GUIDES } from '@/lib/gc/guides'
@@ -13,6 +16,23 @@ import { euros } from '@/lib/ga/donnees'
 import { chez, voir, type OffreV2 } from '@/lib/gc/v2'
 import { Sections } from './Liste'
 import { EnBrefGuide } from './GuideParties'
+
+/** Les deux modèles face à face, photo de la fiche (règle du 07/12/2026 : aucune page sans image). */
+function FaceAFace({ a, b }: { a: ProduitA; b: ProduitA }) {
+  return (
+    <div className="duel-face">
+      {[a, b].map((x) => {
+        const img = photos(x)[0]
+        return (
+          <Link key={x.p.id} className="duel-face-m" href={x.href}>
+            {img ? <Image src={img.src} alt={`${x.nom}, photo ${img.source}`} width={240} height={180} unoptimized /> : null}
+            <b>{x.nom}</b>
+          </Link>
+        )
+      })}
+    </div>
+  )
+}
 
 type Props = { t: DuelTexte; theme: ThemeGuidesC | null; classement: { href: string; label: string }; siteUrl: string; siteName: string; jour: string }
 
@@ -68,6 +88,7 @@ export function DuelC({ t, theme, classement, siteUrl, siteName, jour }: Props) 
           <p className="chapo">{t.chapo}</p>
           <p className="maj">Chiffres des fiches officielles, prix relevés chez les marchands. Aucun des deux n’a été essayé par le site.</p>
         </header>
+        <FaceAFace a={t.a} b={t.b} />
         <EnBrefGuide points={t.bref} />
         <section className="sect">
           <h2>Quelles différences sur la fiche technique ?</h2>

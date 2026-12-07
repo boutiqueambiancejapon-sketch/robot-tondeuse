@@ -3,6 +3,7 @@
  * Actif seulement si le site lu a un `gabaritA` (niches/<site>/index.ts) : QRT n'en a pas et ne passe jamais ici.
  */
 import type { Metadata } from 'next'
+import { avecSite } from '@/lib/gc/titres'
 import { niche } from '@/niche.config'
 import { siteActif } from '@/niches'
 import { adresseMarque, collectionsA, duelsServis, INDEX_MARQUES, marquesServies, slugDuel, slugsRacineA } from '@/lib/ga/adresses'
@@ -20,7 +21,7 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? `https://${niche.domain}`
 export const gabaritA = siteActif.gabaritA && siteActif.fiches ? { a: siteActif.gabaritA, f: siteActif.fiches } : null
 
 const meta = (titre: string, description: string, chemin: string): Metadata => ({
-  title: { absolute: `${titre} | ${niche.siteName}` },
+  title: { absolute: avecSite(`${titre}`, niche.siteName) },
   description,
   alternates: { canonical: `${SITE_URL}${chemin}` },
 })

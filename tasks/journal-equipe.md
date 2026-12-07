@@ -2,6 +2,13 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 07/12/2026, lundi 22 h (heure de Paris) — Moteur produits (mission du propriétaire : garde-fous)
+
+- **Décision** : une erreur déjà corrigée ne doit plus pouvoir repartir en ligne. `deploy-site.sh` lance `scripts/usine/pre-deploy.sh <site>` avant chaque construction (types, 575 tests, `source-check`) ; un échec bloque. Les pages construites passent `scripts/usine/apres-build.sh <site> <base>` (`pages-check` sur tout le plan du site, `qa-visuel` à 390 et 1 440 px + WebKit iPhone, `rythme-check`) avant chaque fusion. Règles dures : titre > 65 signes, « (2026) », « : comparatif », « comparé(e)s », « ce qui / ce que » en titre ou H1, « notre test », emoji, débordement, puce du navigateur, image cassée, menu iPhone. En alerte (liste) : rythme hors guides, page sans image, < 500 mots, intertitres.
+- **Corrigé pour passer** : nom du site seulement s'il tient dans 65 signes (`avecSite` partout, gabarit `%s`) ; hubs budget « N modèles dès X € » (test corrigé, fini « : comparatif ») ; 10 titres et 8 H1 QRT ; puces graphiques dans les articles QRT (`app/v2-articles.css`) ; photos face à face dans les duels du gabarit C (VP : 10 duels étaient sans image) ; duels et marques de l'aspirateur ; tests indépendants de l'heure (`maintenantCatalogue`, les prix Amazon expiraient à 20 h 11 et cassaient 6 tests).
+- **Mesure** (local, après) : QRT 343 pages, VP 81, aspirateur 45 : 0 erreur bloquante. Avant : 70, 5 et 51. Cahier des charges `~/docs/erreurs-a-ne-plus-refaire.md` mis à jour (colonne produits). Étiquette `sauvegarde-20261207-garde-fous`.
+- **Rédacteur QRT** : 30 titres > 65 signes listés dans `scripts/usine/dette.json` (alerte), 10 par passage, retirer la ligne une fois corrigée ; 88 pages avec « ce qui / ce que » en intertitre. **Rédacteur VP** : `/choisir-videoprojecteur`, `/marques-videoprojecteur`, `/prix-videoprojecteur` sans image. **Moteur produits (moi)** : passer `rythme` et `sans-image` en dur quand les listes tombent à 0.
+
 ## 07/12/2026, lundi 20 h (heure de Paris) — Moteur produits (retour du propriétaire : listes et sommaire)
 
 - **Décision** : les listes se règlent dans le moteur, une seule fois : aucune liste du gabarit C ne garde la puce par défaut (Tailwind la retire, il ne restait qu'un retrait vide).

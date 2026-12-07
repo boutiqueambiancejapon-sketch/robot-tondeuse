@@ -5,7 +5,7 @@
  * au-delà de 24 heures (lib/ga/amazon.ts). Offres Fnac et Cdiscount : flux Awin (offres.json,
  * scripts/offres-niche.mjs videoprojecteur), deux fois par jour, ignorées au-delà de 3 jours (lib/offres-niche.ts).
  */
-import { avecAmazon, releveFrais, type ReleveAmazon } from '@/lib/ga/amazon'
+import { avecAmazon, maintenantCatalogue, releveFrais, type ReleveAmazon } from '@/lib/ga/amazon'
 import { autresModeles, type ReleveAvecAutres } from '@/lib/gc/autres'
 import { avecOffres, type ReleveOffres } from '@/lib/offres-niche'
 import type { ProduitCatalogue, SiteNiche } from '../types'
@@ -21,7 +21,7 @@ import { partenaires } from './partenaires'
 import { site } from './site'
 import { accessoires } from './accessoires'
 
-const maintenant = Date.now()
+const maintenant = maintenantCatalogue()
 const catalogue: ProduitCatalogue[] = avecOffres(avecAmazon(brut as ProduitCatalogue[], releve as ReleveAmazon, maintenant), offres as ReleveOffres, maintenant, releveFrais(releve as ReleveAmazon, maintenant))
 
 export const videoprojecteur: SiteNiche = {

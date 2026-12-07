@@ -3,7 +3,7 @@
  * Gabarit A « plan de la maison » (identité validée le 29/11/2026). Jamais indexé tant que le domaine n'est pas acheté.
  * Prix et photos : relevé Amazon (amazon.json, scripts/amazon-niche.mjs), ignoré au-delà de 24 heures (lib/ga/amazon.ts).
  */
-import { avecAmazon, type ReleveAmazon } from '@/lib/ga/amazon'
+import { avecAmazon, maintenantCatalogue, type ReleveAmazon } from '@/lib/ga/amazon'
 import type { ProduitCatalogue, SiteNiche } from '../types'
 import releve from './amazon.json'
 import { bareme } from './bareme'
@@ -15,7 +15,7 @@ import { email } from './email'
 import { partenaires } from './partenaires'
 import { site } from './site'
 
-const catalogue: ProduitCatalogue[] = avecAmazon(brut as ProduitCatalogue[], releve as ReleveAmazon, Date.now())
+const catalogue: ProduitCatalogue[] = avecAmazon(brut as ProduitCatalogue[], releve as ReleveAmazon, maintenantCatalogue())
 
 export const robotAspirateur: SiteNiche = {
   id: 'robot-aspirateur',

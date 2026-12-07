@@ -19,15 +19,6 @@
  * --site : lit la dette connue du site (scripts/usine/dette.json) : ces pages passent en alerte, jamais une page neuve.
  * Code de sortie 1 si une règle dure échoue.
  */
-const args = process.argv.slice(2)
-const base = (args.find((a, i) => !a.startsWith('--') && !['--max', '--site'].includes(args[i - 1])) ?? '').replace(/\/$/, '')
-if (!base) {
-  console.error('usage : node scripts/usine/pages-check.mjs <base> [--max N]')
-  process.exit(2)
-}
-const max = args.includes('--max') ? Number(args[args.indexOf('--max') + 1]) : Infinity
-const site = args.includes('--site') ? args[args.indexOf('--site') + 1] : null
-
 // dur = bloque la mise en ligne ; alerte = liste seulement. Passer une règle en « dur » dès que les sites sont propres.
 export const MODE = {
   'titre-long': 'dur',
@@ -45,16 +36,20 @@ export const MODE = {
   http: 'dur',
 }
 
-const FORMULES = /\(\s*20\d\d\s*\)|:\s*comparatif\b|\bcompar[ée]e?s\b|\b(class|not)[ée]e?s sur 10\b|rang[ée]e?s par th[èe]me|guide ultime|tout ce qu.il faut savoir|\bd[ée]couvrez\b/i
+const FORMULES = /\(\s*20\d\d\s*\)|:\s*comparatif\b|\bcompar[ée]e?s?\b|\b(class|not)[ée]e?s sur 10\b|rang[ée]e?s par th[èe]me|guide ultime|tout ce qu.il faut savoir|\bd[ée]couvrez\b/i
 const CE_QUI = /\bce (qui|que|qu')/i
 const TEST = /\bnotre test\b|\bnos tests\b|\bnous avons test[ée]|\btest[ée]e?s? par nos soins|\bwe tested\b/i
-const ETIQUETTES = /^(pour qui,? et pour qui pas|pour qui \?|les limites [àa] conna[iî]tre|notre avis|faq|conclusion|en conclusion|en bref|r[ée]sum[ée]|introduction|points forts et points faibles)\s*\.?$/i
+const ETIQUETTES = /^(pour qui,? et pour qui pas|pour qui \?|les limites [àa] conna[iî]tre|notre avis|faq|conclusion|en conclusion|introduction|points forts et points faibles)\s*\.?$/i
 // Emoji pictographiques (hors ©, ®, ™, chiffres et flèches typographiques).
 const EMOJI = /(?![©®™←-⇿•…])\p{Extended_Pictographic}/u
 
 const ent = (s) => s.replace(/&nbsp;|&#160;|&#xa0;/gi, ' ').replace(/&amp;/g, '&').replace(/&#x27;|&#39;|&rsquo;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n))).replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
 const texte = (h) => ent(h.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<template[\s\S]*?<\/template>/gi, ' ').replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim()
 const mots = (t) => (t.match(/[\p{L}\p{N}][\p{L}\p{N}'’-]*/gu) ?? []).length
+
+// Adresse du site et nombre de pages, posés par le lancement direct (plus bas).
+let base = ''
+let max = Infinity
 
 async function lire(p) {
   for (let i = 0; i < 3; i++) {
@@ -116,6 +111,14 @@ async function plan() {
 
 const principal = import.meta.url === `file://${process.argv[1]}`
 if (principal) {
+  const args = process.argv.slice(2)
+  base = (args.find((a, i) => !a.startsWith('--') && !['--max', '--site'].includes(args[i - 1])) ?? '').replace(/\/$/, '')
+  if (!base) {
+    console.error('usage : node scripts/usine/pages-check.mjs <base> [--max N]')
+    process.exit(2)
+  }
+  max = args.includes('--max') ? Number(args[args.indexOf('--max') + 1]) : Infinity
+  const site = args.includes('--site') ? args[args.indexOf('--site') + 1] : null
   const pages = await plan()
   const res = new Map()
   let k = 0

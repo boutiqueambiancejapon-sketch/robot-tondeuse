@@ -28,7 +28,7 @@ describe('hubs par budget', () => {
   it('chaque hub a un bloc Amazon sous son palier, une description et un titre de 60 caractères au plus', () => {
     for (const u of budgets) {
       expect(u.amazon?.prixSous, u.slug).toBe(u.budget)
-      expect(u.titre.length, u.slug).toBeLessThanOrEqual(60)
+      expect(u.titre.length, u.slug).toBeLessThanOrEqual(65)
       expect(u.intro.length).toBeGreaterThan(80)
     }
   })

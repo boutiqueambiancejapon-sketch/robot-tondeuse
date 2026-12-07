@@ -3,6 +3,7 @@
  * porte des fiches. Quel Robot Tondeuse n'en a pas : sa page collection est /robots-tondeuses (app/(site)/robots-tondeuses).
  * Page statique : le filtre se fait dans le navigateur ; l'adresse filtrée garde l'adresse canonique de la catégorie.
  */
+import { avecSite } from '@/lib/gc/titres'
 import type { Metadata } from 'next'
 import { PageCollection } from '@/components/v2/collection/PageCollection'
 import { lireFiltres } from '@/lib/collection-robots'
@@ -22,7 +23,7 @@ export function metaCollectionModele(slug: string): Metadata {
   if (!f || !estCollectionModele(slug)) return {}
   const n = cartesModele(f, slug).length
   return {
-    title: { absolute: `${titre(n)} | ${niche.siteName}` },
+    title: { absolute: avecSite(titre(n), niche.siteName) },
     description: `Les ${n} ${niche.entities} du site : note sur 10, radar, prix daté, filtres et comparaison de 2 à 4 modèles.`,
     alternates: { canonical: `${SITE_URL}/${slug}` },
   }

@@ -4,6 +4,7 @@
  */
 
 import type { Metadata } from 'next'
+import { avecSite } from '@/lib/gc/titres'
 import { currentYear } from '@/lib/utils/year'
 import { QuizEngine } from '@/components/quiz/QuizEngine'
 import { quizMerchantLinks } from '@/components/quiz/merchant-links'
@@ -20,7 +21,7 @@ export function generateMetadata(): Metadata {
   const year = currentYear()
   const question = niche.quiz.question || `Quel ${niche.entity} choisir ${year} ?`
   return {
-    title: { absolute: `${question} Quiz | ${niche.siteName}` },
+    title: { absolute: avecSite(`${question} Quiz`, niche.siteName) },
     description:
       `4 questions pour trouver le ${niche.entity} fait pour votre jardin. Résultat immédiat.`,
     alternates: { canonical: `${SITE_URL}/quiz` },

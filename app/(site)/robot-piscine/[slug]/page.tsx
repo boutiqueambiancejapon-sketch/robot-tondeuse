@@ -5,6 +5,7 @@
  * sur les guides d'achat et les comparatifs. Server Component · ISR 86400s.
  */
 import { notFound } from 'next/navigation'
+import { avecSite } from '@/lib/gc/titres'
 import type { Metadata } from 'next'
 import { getPiscineArticle, getPiscineArticles, getPiscineSlugs } from '@/lib/piscine'
 import { PISCINE_DOSSIER, PISCINE_LABEL } from '@/lib/utils/piscine'
@@ -34,7 +35,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const { meta } = data
   const url = `${RUBRIQUE_URL}/${slug}`
   return {
-    title: { absolute: meta.seoTitle ?? `${meta.title} | ${niche.siteName}` },
+    title: { absolute: meta.seoTitle ?? avecSite(meta.title, niche.siteName) },
     description: meta.description,
     alternates: { canonical: url },
     openGraph: {

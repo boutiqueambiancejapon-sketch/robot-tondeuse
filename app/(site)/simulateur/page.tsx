@@ -5,6 +5,7 @@
  */
 
 import type { Metadata } from 'next'
+import { avecSite } from '@/lib/gc/titres'
 import { niche } from '@/niche.config'
 import { SurfaceCalculator } from './SurfaceCalculator'
 import { DEFAULT_OG_IMAGES } from '@/lib/og/default'
@@ -14,7 +15,7 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? `https://${niche.domain}`
 
 export function generateMetadata(): Metadata {
   return {
-    title: { absolute: `Quel robot tondeuse pour votre surface ? | ${niche.siteName}` },
+    title: { absolute: avecSite(`Quel robot tondeuse pour votre surface ?`, niche.siteName) },
     description:
       'Entrez la surface de votre jardin et découvrez quel robot tondeuse vous convient. Recommandations personnalisées par marque et budget.',
     alternates: { canonical: `${SITE_URL}/simulateur` },
