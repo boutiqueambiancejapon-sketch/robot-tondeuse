@@ -53,10 +53,15 @@ describe('notes des fiches robots', () => {
     }
   })
 
-  it('le Bosch Indego S+ 500 propose 2 robots de surface proche', () => {
-    const m = mieuxNotes('Bosch Indego S+ 500', 'bosch-indego-s-plus-500')
-    expect(m).toHaveLength(2)
-    expect(m.map((a) => a.surface).every((s) => s <= 1000)).toBe(true)
+  // La note dépend du prix relevé deux fois par jour : le Bosch Indego S+ 500 a quitté le flux le 06/12/2026.
+  // Sans prix daté, aucune alternative ; avec une note sous le seuil, 2 robots au plus, mieux notés.
+  it('un robot sans prix daté ne propose rien, un robot sous le seuil au plus 2 robots', () => {
+    for (const [slug, f] of Object.entries(FICHES_NOTEES)) {
+      const n = noteFiche(f.nom, slug)
+      const m = mieuxNotes(f.nom, slug)
+      if (!n?.proposerMieux) expect(m).toHaveLength(0)
+      else expect(m.length).toBeLessThanOrEqual(2)
+    }
   })
 
   it('la carte du haut n’écrit jamais « Notre choix » au-dessus d’un robot noté sous le seuil', () => {

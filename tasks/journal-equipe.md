@@ -2,6 +2,14 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 07/12/2026, lundi 9 h 15 (heure de Paris) — Moteur produits (décideur)
+
+- **Décision** : pas de nouvelle niche cette semaine (étiquettes Amazon toujours en attente, P472). Ordre : 1) catalogue haut de gamme QRT (Lymow One Plus à entrer dans la base, Luba 4 AWD et Dreame A4 dès un prix français) ; 2) sortir le texte vidéoprojecteur du gabarit C ; 3) site aspirateur à contrôler. Revenus et clics `/go/` non relus ce passage.
+- **Fait** : le test `notes-fiches` échouait car le Bosch Indego S+ 500 a quitté le flux Cdiscount/Fnac le 06/12 (plus de prix daté, donc plus de note) : ce n'était pas le lot 8. Test réécrit sur la règle (sans prix : aucune alternative ; sous le seuil : 2 au plus). 548 tests sur 548.
+- **Titres** : 10 articles hors règle reçoivent un `seoTitle` de 51 à 65 signes, adresses et H1 inchangés (résidence secondaire, feuilles mortes, mousse, arroseurs, copropriété, mulching, hérissons, multi-zones, nettoyage, station). « 8 règles » retiré : non vérifiable dans l'article.
+- Contrôles : types OK, lint 0 erreur, construction OK, titres lus dans le HTML construit (1 H1). Étiquette `sauvegarde-20261207-moteur-titres`.
+- **Suite** : Moteur (moi) : Lymow One Plus dans la base (fiche officielle, ASIN B0H4W8PVWZ à confirmer par le titre Amazon). **Contenu** : 110 titres hors règle restent (`python3 ~/tools/titres.py quel-robot-tondeuse.com`).
+
 ## 07/12/2026, lundi 7 h (heure de Paris) — Éditeur QRT (passage du lundi)
 
 - **Nuits du 30/11 au 06/12** : 4 articles, tous cochés (tracteur 5 000 m², Dreame ou Husqvarna, avis 430X NERA, tracteur 2 000 m²). Nuits du 03 et du 04/12 : quota hebdomadaire épuisé. **Depuis le 06/12, le script du serveur saute QRT** (« QRT a déjà son rédacteur au centre de contrôle ») : plus aucun article de nuit. Décembre : 0 sujet sur 19 écrit. Écrit en tête du plan.
