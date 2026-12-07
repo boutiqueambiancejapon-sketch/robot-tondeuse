@@ -385,6 +385,30 @@
           ]
         }
       ]
+    },
+    {
+      "n": 8,
+      "publie_le": "2026-12-07",
+      "ids": [],
+      "gammes": [
+        {
+          "id": "segway-navimow-x3",
+          "nom": "Segway Navimow X3",
+          "ids": [
+            "segway-navimow-x350",
+            "segway-navimow-x330",
+            "segway-navimow-x315"
+          ]
+        },
+        {
+          "id": "segway-navimow-i1",
+          "nom": "Segway Navimow i1",
+          "ids": [
+            "segway-navimow-i108e",
+            "segway-navimow-i105e"
+          ]
+        }
+      ]
     }
   ]
 }

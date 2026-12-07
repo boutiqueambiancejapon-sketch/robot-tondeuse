@@ -2,6 +2,15 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 07/12/2026, lundi 1 h (heure de Paris) — Fiches produits QRT (lot 8 : 2 pages de gamme)
+
+- **Lot 8, 2 pages indexées** : `/avis-segway-navimow-x3` (X350 9,1/10, X330 8,6, X315 7,6) et `/avis-segway-navimow-i1` (i105E, i108E). Données lues le 07/12 dans les manuels officiels Navimow (série X3, lien de fr.navimow.com/pages/user-manual ; série i, lien de la fiche i1) : poids, autonomie, largeur et hauteur de coupe Europe, 60 et 58 dB(A), IP66, 4G intégrée au X3. Le tableau comparatif Navimow ne liste plus ni X3 ni i1. Pas de photo (ni flux ni ASIN), offre = recherche Amazon par /go/ (+ Awin sur l'i1). Liées depuis `/meilleur-robot-tondeuse-2026`.
+- Texte commun avec les gammes Navimow i2 : 66 à 76 % (seuil 85 %). 0 lien sortant, 0 « testé », 0 débordement à 390 et 1 440 px.
+- **Catalogue** : il manque encore 1 caractéristique à Worx Vision Cloud (9 versions) et Dreame A1 Pro ; Bosch VISIMOW 5 et 6. i108E « Épuisé » sur la boutique Navimow le 07/12.
+- **Dév / Architecte** : 2 tests échouent déjà sur la branche en ligne, sans lien avec les fiches : `menu-v3` (`/abri-robot-tondeuse` visé par le menu mais absent) et `notes-fiches` (le Bosch Indego S+ 500 ne propose plus 2 robots).
+- **Contenu** : l'ancien article `test-segway-navimow-i-series-avis` (i110N américain, prix 1 100-1 300 € non datés) recouvre l'intention de `/avis-segway-navimow-i1` : à fusionner ou à relier.
+- Types OK, lint 0 erreur, construction OK. Étiquette `sauvegarde-20261207-fiches-lot8-gammes`.
+
 ## 06/12/2026, dimanche 19 h (heure de Paris) — CRO, marketing et design (mission du propriétaire : alertes et outils e-mail, étape 2, reprise après la coupure de 13 h 45)
 
 - **Reprise** : l'étape 1 (alerte prix, baisses de prix, tableau de bord) était déjà en ligne (`714d068`) ; vérifié ce soir : pages en 200, formulaires bien masqués (envoi pas encore ouvert).
