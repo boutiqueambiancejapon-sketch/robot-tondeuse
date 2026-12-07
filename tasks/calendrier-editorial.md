@@ -4,7 +4,7 @@
 
 > **Décision du propriétaire, 28/11/2026 : le jardin haut de gamme entre sur le site grâce à Amazon.** Après les robots de piscine, la rubrique « Abris de jardin » (500 à 3 000 €, dossier `/abri-jardin/`) démarre en janvier 2027 : 11 sujets datés (3 en janvier, 1 en février, 7 en mars) et 1 en réserve. Pergolas, serres, barbecues, spas et mobilier viendront ensuite, un cluster à la fois.
 
-Rédigé le 15/11/2026 par le responsable éditorial, tenu chaque lundi par Éditeur QRT (dernière mise à jour : 28/11/2026). Vue par mois de `tasks/plan-editorial.md` (c'est le plan qui fait foi pour la rédaction de nuit ; ce fichier sert à lire l'année d'un coup d'œil). L'arborescence est dans `tasks/arborescence.md`.
+Rédigé le 15/11/2026 par le responsable éditorial, tenu chaque lundi par Éditeur QRT (dernière mise à jour : 07/12/2026). Vue par mois de `tasks/plan-editorial.md` (c'est le plan qui fait foi pour la rédaction ; depuis le 06/12/2026, plus de rédaction de nuit pour ce site, Contenu QRT prend les sujets dans l'ordre ; ce fichier sert à lire l'année d'un coup d'œil). L'arborescence est dans `tasks/arborescence.md`.
 
 ## Comment lire ce calendrier
 
@@ -88,11 +88,11 @@ Pourquoi maintenant : La rubrique Robots de piscine est avancée d'un mois : cla
 | 20 | Meilleur robot tondeuse pour forte pente : le classement par pente annoncée | meilleur robot tondeuse forte pente | classement | Robots tondeuses | `/meilleur-robot-tondeuse-forte-pente` |
 | 21 | Meilleure tondeuse autoportée 2027 : riders et mini-riders | meilleure tondeuse autoportée | classement | Tracteurs et autoportées | `/meilleure-tondeuse-autoportee` |
 | 22 | Quelle est la meilleure marque de robot de piscine ? | meilleure marque robot piscine | guide (page mère des avis de marque) | Robots de piscine | `/robot-piscine/meilleure-marque-robot-piscine` |
-| 23 | Quel Mammotion Luba 3 AWD choisir : 1500, 3000, 5000 ou 10000 ? | luba 3 awd 1500 ou 3000 | guide de gamme | Robots tondeuses | `/quel-mammotion-luba-3-awd-choisir` |
+| 23 | ~~Quel Mammotion Luba 3 AWD choisir : 1500, 3000, 5000 ou 10000 ?~~ (retiré le 07/12/2026 : `/avis-mammotion-luba-3-awd` traite déjà le choix de version) | luba 3 awd 1500 ou 3000 | guide de gamme | Robots tondeuses | `/quel-mammotion-luba-3-awd-choisir` |
 | 24 | ~~Avis Dreame A2 : que vaut-il à son prix actuel ?~~ (retiré le 30/11/2026 : avis généré depuis la base déjà en ligne) | avis dreame a2 | avis d'un robot | Robots tondeuses | `/avis-dreame-a2` |
 | 25 | Avis Stiga : que valent les robots tondeuses de la marque ? | avis stiga robot tondeuse | avis de marque | Robots tondeuses | `/avis-robot-tondeuse-stiga` |
 | 26 | Accessoires de robot tondeuse : lesquels valent vraiment le coup | accessoires robot tondeuse | guide (page mère du silo) | Autour du robot | `/accessoires-robot-tondeuse` |
-| 27 | Meilleur garage pour robot tondeuse 2027 : universel ou de marque | garage robot tondeuse | classement | Autour du robot | `/meilleur-garage-robot-tondeuse` |
+| 27 | ~~Meilleur garage pour robot tondeuse 2027 : universel ou de marque~~ (retiré le 07/12/2026 : `/garage-robot-tondeuse` en ligne depuis le 06/12) | garage robot tondeuse | classement | Autour du robot | `/meilleur-garage-robot-tondeuse` |
 
 ## Janvier 2027
 
@@ -108,7 +108,7 @@ Pourquoi maintenant : Les acheteurs comparent les marques avant mars. On finit l
 | 4 | Mammotion Luba 3 AWD ou Husqvarna Automower 435X AWD NERA : deux robots pour la pente | luba 3 awd vs husqvarna 435x | duel | Robots tondeuses | `/mammotion-luba-3-awd-vs-husqvarna-automower-435x-awd-nera-comparatif` |
 | 5 | Dolphin ou Aiper : robot filaire éprouvé ou sans-fil récent ? | dolphin ou aiper | duel de marques | Robots de piscine | `/robot-piscine/dolphin-vs-aiper` |
 | 6 | Quelle marque de tracteur tondeuse choisir ? | tracteur tondeuse quelle marque choisir | guide (page mère des avis de marque) | Tracteurs et autoportées | `/quelle-marque-tracteur-tondeuse-choisir` |
-| 7 | Avis Stihl iMOW : pour quel jardin ? | avis stihl imow | avis de marque | Robots tondeuses | `/avis-robot-tondeuse-stihl-imow` |
+| 7 | ~~Avis Stihl iMOW : pour quel jardin ?~~ (retiré le 07/12/2026 : page de gamme `/avis-stihl-imow` en ligne depuis le 06/12) | avis stihl imow | avis de marque | Robots tondeuses | `/avis-robot-tondeuse-stihl-imow` |
 | 8 | Meilleur robot de piscine fond, parois et ligne d'eau 2027 | robot piscine fond parois ligne d'eau | classement | Robots de piscine | `/robot-piscine/meilleur-robot-piscine-fond-parois-ligne-eau` |
 | 9 | Avis tracteur tondeuse Husqvarna : séries TS, TC et Riders, que valent-ils ? | avis tracteur tondeuse husqvarna | avis de marque | Tracteurs et autoportées | `/avis-tracteur-tondeuse-husqvarna` |
 | 10 | Ecovacs GOAT A3000 LiDAR ou Dreame A3 AWD Pro : lequel choisir ? | ecovacs goat a3000 vs dreame a3 | duel | Robots tondeuses | `/ecovacs-goat-a3000-lidar-vs-dreame-a3-awd-pro-comparatif` |
@@ -133,6 +133,7 @@ Pourquoi maintenant : Les acheteurs comparent les marques avant mars. On finit l
 | 29 | Meilleur abri de jardin : la sélection par matériau et par taille | meilleur abri de jardin | classement (page mère) | Abris de jardin | `/abri-jardin/meilleur-abri-de-jardin` |
 | 30 | Abri de jardin : déclaration préalable ou permis de construire ? | abri de jardin déclaration préalable | guide | Abris de jardin | `/abri-jardin/abri-de-jardin-declaration-prealable-permis` |
 | 31 | Abri de jardin en bois, en métal ou en résine : lequel choisir ? | abri de jardin bois ou métal ou résine | duel | Abris de jardin | `/abri-jardin/abri-de-jardin-bois-metal-ou-resine` |
+| 32 | Avis Lymow One Plus : un robot à chenilles pour quel terrain ? (ajouté le 07/12/2026) | lymow one plus avis | avis d'un robot | Robots tondeuses | `/avis-lymow-one-plus` |
 
 ## Février 2027
 

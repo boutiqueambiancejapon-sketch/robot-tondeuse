@@ -184,6 +184,9 @@ Même lecteur que le robot pour grand terrain : il hésite entre les deux. Panie
 
 ### 4.2 Autour du robot : accessoires et pièces
 
+- **07/12/2026** : la catégorie accessoires de l'Architecte (06/12) a mis en ligne `/abri-robot-tondeuse`, `/garage-robot-tondeuse`,
+  `/abri-robot-tondeuse-bois` et `/abri-robot-tondeuse-husqvarna` (compatibilité calculée par robot). Le classement des garages
+  est retiré du plan ; la page mère `/accessoires-robot-tondeuse` renvoie vers ces pages sans refaire de sélection.
 - **Derrière les produits chers depuis le 18/11/2026** : restent en décembre la page mère et le classement des garages ;
   abri à faire soi-même, lames et batterie Husqvarna, kit d'entretien sont en réserve. Câble, lames et antenne gardent
   leur place de saison, en fin de février et de mars.
