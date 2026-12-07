@@ -1370,15 +1370,22 @@
     "pente_pct": 50,
     "guidage": "rtk+vision",
     "sans_fil": true,
-    "transmission": null,
-    "connectivite": null,
-    "bruit_db": null,
-    "largeur_coupe_cm": null,
-    "hauteur_coupe_mm": null,
-    "autonomie_min": null,
+    "transmission": "2rm",
+    "connectivite": [
+      "wifi",
+      "bluetooth",
+      "4g"
+    ],
+    "bruit_db": 60,
+    "largeur_coupe_cm": 23.7,
+    "hauteur_coupe_mm": [
+      20,
+      70
+    ],
+    "autonomie_min": 120,
     "zones_max": null,
-    "ip": null,
-    "poids_kg": null,
+    "ip": "IP66",
+    "poids_kg": 19.55,
     "prix_eur": 2299,
     "prix_lu_le": "2026-11-28",
     "prix_source": "boutique officielle fr.navimow.com, prix normal (hors promotion du Black Friday)",
@@ -1388,7 +1395,12 @@
       {
         "url": "https://fr.navimow.com/products/navimow-x3-robot-lawn-mower",
         "lu_le": "2026-11-28",
-        "note": "fiche produit officielle Navimow FR : EFLS 3.0 (NRTK + VSLAM + VIO), pentes jusqu'à 50 % ; tableau technique non affiché pour la gamme X3"
+        "note": "fiche produit officielle Navimow FR : EFLS 3.0 (NRTK + VSLAM + VIO), pentes jusqu'à 50 %"
+      },
+      {
+        "url": "https://navimow-support.zendesk.com/hc/en-us/article_attachments/55087482838297",
+        "lu_le": "2026-12-07",
+        "note": "manuel d’utilisation officiel Navimow série X3 (FR), lien donné par fr.navimow.com/pages/user-manual, § 1.7 Spécifications : poids net 19,55 / 19,84 / 19,84 kg (X315 / X330 / X350), tonte typique par charge environ 120 / 160 / 200 min, largeur 23,7 cm, hauteur Europe 20-70 mm, 60 dB(A) LWA, IP66, pente 50 % et 25 % en bordure ; connectivité Bluetooth, Wi-Fi et cellulaire (bandes LTE Europe) ; roue avant omnidirectionnelle, moteurs dans les roues arrière (2 roues motrices) ; zones non publiées"
       }
     ]
   },
@@ -1400,15 +1412,22 @@
     "pente_pct": 50,
     "guidage": "rtk+vision",
     "sans_fil": true,
-    "transmission": null,
-    "connectivite": null,
-    "bruit_db": null,
-    "largeur_coupe_cm": null,
-    "hauteur_coupe_mm": null,
-    "autonomie_min": null,
+    "transmission": "2rm",
+    "connectivite": [
+      "wifi",
+      "bluetooth",
+      "4g"
+    ],
+    "bruit_db": 60,
+    "largeur_coupe_cm": 23.7,
+    "hauteur_coupe_mm": [
+      20,
+      70
+    ],
+    "autonomie_min": 160,
     "zones_max": null,
-    "ip": null,
-    "poids_kg": null,
+    "ip": "IP66",
+    "poids_kg": 19.84,
     "prix_eur": 2599,
     "prix_lu_le": "2026-11-28",
     "prix_source": "boutique officielle fr.navimow.com, prix normal (hors promotion du Black Friday)",
@@ -1418,7 +1437,12 @@
       {
         "url": "https://fr.navimow.com/products/navimow-x3-robot-lawn-mower",
         "lu_le": "2026-11-28",
-        "note": "fiche produit officielle Navimow FR : EFLS 3.0 (NRTK + VSLAM + VIO), pentes jusqu'à 50 % ; tableau technique non affiché pour la gamme X3"
+        "note": "fiche produit officielle Navimow FR : EFLS 3.0 (NRTK + VSLAM + VIO), pentes jusqu'à 50 %"
+      },
+      {
+        "url": "https://navimow-support.zendesk.com/hc/en-us/article_attachments/55087482838297",
+        "lu_le": "2026-12-07",
+        "note": "manuel d’utilisation officiel Navimow série X3 (FR), lien donné par fr.navimow.com/pages/user-manual, § 1.7 Spécifications : poids net 19,55 / 19,84 / 19,84 kg (X315 / X330 / X350), tonte typique par charge environ 120 / 160 / 200 min, largeur 23,7 cm, hauteur Europe 20-70 mm, 60 dB(A) LWA, IP66, pente 50 % et 25 % en bordure ; connectivité Bluetooth, Wi-Fi et cellulaire (bandes LTE Europe) ; roue avant omnidirectionnelle, moteurs dans les roues arrière (2 roues motrices) ; zones non publiées"
       }
     ]
   },
@@ -1430,15 +1454,22 @@
     "pente_pct": 50,
     "guidage": "rtk+vision",
     "sans_fil": true,
-    "transmission": null,
-    "connectivite": null,
-    "bruit_db": null,
-    "largeur_coupe_cm": null,
-    "hauteur_coupe_mm": null,
-    "autonomie_min": null,
+    "transmission": "2rm",
+    "connectivite": [
+      "wifi",
+      "bluetooth",
+      "4g"
+    ],
+    "bruit_db": 60,
+    "largeur_coupe_cm": 23.7,
+    "hauteur_coupe_mm": [
+      20,
+      70
+    ],
+    "autonomie_min": 200,
     "zones_max": null,
-    "ip": null,
-    "poids_kg": null,
+    "ip": "IP66",
+    "poids_kg": 19.84,
     "prix_eur": 2999,
     "prix_lu_le": "2026-11-28",
     "prix_source": "boutique officielle fr.navimow.com, prix normal (hors promotion du Black Friday)",
@@ -1448,7 +1479,12 @@
       {
         "url": "https://fr.navimow.com/products/navimow-x3-robot-lawn-mower",
         "lu_le": "2026-11-28",
-        "note": "fiche produit officielle Navimow FR : EFLS 3.0 (NRTK + VSLAM + VIO), pentes jusqu'à 50 % ; tableau technique non affiché pour la gamme X3"
+        "note": "fiche produit officielle Navimow FR : EFLS 3.0 (NRTK + VSLAM + VIO), pentes jusqu'à 50 %"
+      },
+      {
+        "url": "https://navimow-support.zendesk.com/hc/en-us/article_attachments/55087482838297",
+        "lu_le": "2026-12-07",
+        "note": "manuel d’utilisation officiel Navimow série X3 (FR), lien donné par fr.navimow.com/pages/user-manual, § 1.7 Spécifications : poids net 19,55 / 19,84 / 19,84 kg (X315 / X330 / X350), tonte typique par charge environ 120 / 160 / 200 min, largeur 23,7 cm, hauteur Europe 20-70 mm, 60 dB(A) LWA, IP66, pente 50 % et 25 % en bordure ; connectivité Bluetooth, Wi-Fi et cellulaire (bandes LTE Europe) ; roue avant omnidirectionnelle, moteurs dans les roues arrière (2 roues motrices) ; zones non publiées"
       }
     ]
   },
@@ -1467,12 +1503,15 @@
     ],
     "option_4g": true,
     "bruit_db": 58,
-    "largeur_coupe_cm": null,
-    "hauteur_coupe_mm": null,
-    "autonomie_min": null,
+    "largeur_coupe_cm": 18,
+    "hauteur_coupe_mm": [
+      20,
+      60
+    ],
+    "autonomie_min": 60,
     "zones_max": null,
     "ip": "IP66",
-    "poids_kg": null,
+    "poids_kg": 10.9,
     "prix_eur": 799,
     "prix_lu_le": "2026-11-28",
     "prix_source": "boutique officielle fr.navimow.com, prix normal (hors promotion du Black Friday)",
@@ -1483,6 +1522,16 @@
         "url": "https://fr.navimow.com/products/navimow-i1-robot-lawn-mower",
         "lu_le": "2026-11-28",
         "note": "fiche produit officielle Navimow FR (texte) : RTK + vision (EFLS 2.0), pente 30 %, 58 dB(A), IP66, 4G par module Access+ vendu à part ; hauteur de coupe donnée deux fois avec deux valeurs différentes (20–60 mm et 50,8–91,4 mm), laissée vide"
+      },
+      {
+        "url": "https://fr.navimow.com/products/navimow-i1-robot-lawn-mower",
+        "lu_le": "2026-12-07",
+        "note": "tableau « Spécifications & Comparaison » de la fiche officielle, colonne i105 lue dans le HTML : 18 cm, 20 - 60 mm, 60 min, 10.9 kg, 58 dB(A), IP66"
+      },
+      {
+        "url": "https://cdn.shopify.com/s/files/1/0914/9687/4289/files/FR_Navimow_i-series_User_Manual_FR.pdf",
+        "lu_le": "2026-12-07",
+        "note": "manuel d’utilisation officiel Navimow série i (FR), § 1.7 Spécifications : poids net 10,9 kg (i105 et i108), tonte typique par charge environ 60 min (i105) et 120 min (i108), largeur de coupe 18 cm, hauteur de coupe Europe 20-60 mm (lève le doute de la fiche, dont 50,8-91,4 mm est la version américaine), 58 dB(A) LWA, IP66, pente 30 % et 10 % en bordure"
       }
     ]
   },
@@ -1501,12 +1550,15 @@
     ],
     "option_4g": true,
     "bruit_db": 58,
-    "largeur_coupe_cm": null,
-    "hauteur_coupe_mm": null,
-    "autonomie_min": null,
+    "largeur_coupe_cm": 18,
+    "hauteur_coupe_mm": [
+      20,
+      60
+    ],
+    "autonomie_min": 120,
     "zones_max": null,
     "ip": "IP66",
-    "poids_kg": null,
+    "poids_kg": 10.9,
     "prix_eur": 999,
     "prix_lu_le": "2026-11-28",
     "prix_source": "boutique officielle fr.navimow.com, prix normal (hors promotion du Black Friday)",
@@ -1517,6 +1569,16 @@
         "url": "https://fr.navimow.com/products/navimow-i1-robot-lawn-mower",
         "lu_le": "2026-11-28",
         "note": "fiche produit officielle Navimow FR (texte) : RTK + vision (EFLS 2.0), pente 30 %, 58 dB(A), IP66, 4G par module Access+ vendu à part ; hauteur de coupe donnée deux fois avec deux valeurs différentes (20–60 mm et 50,8–91,4 mm), laissée vide"
+      },
+      {
+        "url": "https://fr.navimow.com/products/navimow-i1-robot-lawn-mower",
+        "lu_le": "2026-12-07",
+        "note": "tableau « Spécifications & Comparaison » de la fiche officielle, colonne i105 lue dans le HTML : 18 cm, 20 - 60 mm, 60 min, 10.9 kg, 58 dB(A), IP66"
+      },
+      {
+        "url": "https://cdn.shopify.com/s/files/1/0914/9687/4289/files/FR_Navimow_i-series_User_Manual_FR.pdf",
+        "lu_le": "2026-12-07",
+        "note": "manuel d’utilisation officiel Navimow série i (FR), § 1.7 Spécifications : poids net 10,9 kg (i105 et i108), tonte typique par charge environ 60 min (i105) et 120 min (i108), largeur de coupe 18 cm, hauteur de coupe Europe 20-60 mm (lève le doute de la fiche, dont 50,8-91,4 mm est la version américaine), 58 dB(A) LWA, IP66, pente 30 % et 10 % en bordure"
       }
     ]
   },
