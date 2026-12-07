@@ -99,7 +99,7 @@ function guidePageC(slug: string): Page | null {
   const url = `${SITE_URL}/${GUIDES}/${slug}`
   return {
     meta: {
-      title: { absolute: g.seoTitle ?? `${g.title} | ${niche.siteName}` },
+      title: { absolute: g.seoTitle ?? avecSite(g.title, niche.siteName) },
       description: g.description,
       alternates: { canonical: url },
       openGraph: { title: g.title, description: g.description, url, siteName: niche.siteName, type: 'article', publishedTime: g.publishedAt, modifiedTime: g.updatedAt ?? g.publishedAt },
