@@ -1,5 +1,5 @@
 {
- "releve": "2026-12-07T03:07Z",
+ "releve": "2026-12-07T07:07Z",
  "produits": {
   "benq-tk705i": {
    "fnac": {
@@ -27,7 +27,7 @@
   },
   "benq-tk710sti": {
    "fnac": {
-    "prix": 1698.81,
+    "prix": 1698.67,
     "url": "https://www.awin1.com/pclick.php?p=45438552750&a=1112904&m=12665",
     "nom": "Vidéoprojecteur Gaming et Home Cinéma BenQ TK710STi 4K UHD Blanc",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/77/90/8d/26054775/1505-1/tsp20261102113151/Videoprojecteur-Gaming-et-Home-Cinema-BenQ-TK710STi-4K-UHD-Blanc.jpg",
@@ -78,7 +78,7 @@
     "prix": 1513.69,
     "url": "https://www.awin1.com/pclick.php?p=45438681984&a=1112904&m=12665",
     "nom": "Vidéoprojecteur Hisense Laser C2 Ultra 4K UHD",
-    "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/1d/64/9d/27091997/1505-1/tsp20261110172705/Videoprojecteur-Hisense-Laser-C2-Ultra-4K-UHD.jpg",
+    "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/1d/64/9d/27091997/1505-1/tsp20261206145438/Videoprojecteur-Hisense-Laser-C2-Ultra-4K-UHD.jpg",
     "ean": "6942351409405",
     "date": "2026-12-07",
     "livraison": 0,
@@ -183,13 +183,13 @@
   },
   "xgimi-horizon-s-max": {
    "fnac": {
-    "prix": 1853.94,
+    "prix": 1860.81,
     "url": "https://www.awin1.com/pclick.php?p=45438623013&a=1112904&m=12665",
     "nom": "Vidéoprojecteur Xgimi Horizon S Max 4K UHD Blanc",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/fa/bd/9d/27115002/1505-1/tsp20261008195302/Videoprojecteur-Xgimi-Horizon-S-Max-4K-UHD-Blanc.jpg",
     "ean": "6935670506054",
     "date": "2026-12-07",
-    "livraison": 6.99,
+    "livraison": 0,
     "stock": true
    }
   },
