@@ -12,6 +12,7 @@ import { valeurNum } from '@/lib/gc/rythme'
 import { avecPrix, chez, offresV2, releveTxt, voir } from '@/lib/gc/v2'
 import type { FichesSite } from '@/niches/types'
 import { Carte } from './Carte'
+import { CalculImage, type ModeleCalcul } from './CalculImage'
 
 export function Bande({ n, children }: { n?: string; children: ReactNode }) {
   const i = Number(n) || 1
@@ -158,4 +159,28 @@ export function GrapheGuide({ f, champ, ids }: { f: FichesSite; champ?: string; 
       <p className="g-gr-source">Valeurs publiées par les fabricants{periode(lus)}.</p>
     </figure>
   )
+}
+
+/**
+ * <CalculImage liens="/videoprojecteur-2-3-metres|2 à 3 m de recul,…" /> : calculateur distance ↔ taille d'image et les
+ * 3 modèles notés qui conviennent (lead magnet outil, 07/12/2026). Modèles : fiches notées avec rapport publié et prix du
+ * jour, rangés par note. Attributs en texte seulement (next-mdx-remote bloque les expressions).
+ */
+export function CalculImageGuide({ f, liens = '' }: { f: FichesSite; liens?: string }) {
+  const nbr = (x: ProduitA, k: string) => (typeof x.p.caracteristiques[k] === 'number' ? (x.p.caracteristiques[k] as number) : null)
+  const modeles: ModeleCalcul[] = produitsA(f)
+    .filter((x) => x.note.note !== null && nbr(x, 'ratio_min'))
+    .sort((a, b) => (b.note.note as number) - (a.note.note as number))
+    .flatMap((x) => {
+      const b = avecPrix(offresV2(f, x.p))[0]
+      if (!b) return []
+      const rmin = nbr(x, 'ratio_min') as number
+      return [{ id: x.p.id, nom: x.nom, href: x.href, rmin, rmax: nbr(x, 'ratio_max') ?? rmin, note: `${noteFr(x.note.note as number)}/10 au barème`, prix: euros(b.prix as number), chez: chez(b.marchand), releve: releveTxt(b), go: b.go, voir: voir(b.marchand), img: photos(x)[0]?.src ?? null }]
+    })
+  const l = liens
+    .split(',')
+    .map((s) => s.split('|'))
+    .filter((p) => p.length === 2 && p[0].startsWith('/'))
+    .map(([href, texte]) => ({ href: href.trim(), texte: texte.trim() }))
+  return <CalculImage modeles={modeles} liens={l} />
 }

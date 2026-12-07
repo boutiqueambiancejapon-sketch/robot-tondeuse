@@ -2,6 +2,13 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 07/12/2026, lundi 22 h 40 (heure de Paris) — Moteur produits (mission du propriétaire : site de référence, CRO et lead magnets)
+
+- **Décision** : meilleur-videoprojecteur.fr devient le site de référence du moteur produits (arborescence, gabarits, CTA, blocs) : `tasks/usine-produits.md` section « Site de référence » et `~/docs/regles-usine.md`. Tout nouveau site le reproduit, la niche ne change que les données.
+- **Fait (étape 1 sur 4)** : calculateur commun `<CalculImage liens="…" />` (components/gc/CalculImage.tsx, bloc MDX des guides) : recul ↔ taille d'image dans les deux sens, résultat immédiat, puis les 3 modèles notés qui donnent la taille voulue au recul donné (zoom compris, ±8 %) avec prix daté et bouton /go/. Posé dans le premier tiers de `/guides/distance-taille-image-videoprojecteur`. Captures avant/après 390 et 1 440 px : `~/tmp/vp-cro/`. Contrôles : types, lint, 575 tests, build, pages-check 84 pages, qa-visuel, rythme-check 7 guides : 0 erreur.
+- **Reste, dans l'ordre (moi, prochains passages)** : 1) inscription « recevoir ces 3 modèles + alerte baisse de prix » sous le calculateur (cible `selection:<ids>` dans lib/server/alertes/demande.ts + envoi du comparatif) ; 2) bouton « alerte prix » par produit dans `CarteGuide` et les carrousels ; 3) « 3 modèles pour ta pièce » + lien hub en fin de chaque guide, encart produit dans le premier tiers ; 4) fiche récap PDF par guide ; 5) colonne inscriptions par page dans le tableau de bord ; puis QRT.
+- **Propriétaire** : les formulaires e-mail restent masqués sur le site vidéoprojecteur tant que sa liste Brevo et son domaine d'envoi n'existent pas (décision déjà posée) ; le taux d'inscription sera mesurable dès leur ouverture.
+
 ## 07/12/2026, lundi 22 h (heure de Paris) — Moteur produits (mission du propriétaire : garde-fous)
 
 - **Décision** : une erreur déjà corrigée ne doit plus pouvoir repartir en ligne. `deploy-site.sh` lance `scripts/usine/pre-deploy.sh <site>` avant chaque construction (types, 575 tests, `source-check`) ; un échec bloque. Les pages construites passent `scripts/usine/apres-build.sh <site> <base>` (`pages-check` sur tout le plan du site, `qa-visuel` à 390 et 1 440 px + WebKit iPhone, `rythme-check`) avant chaque fusion. Règles dures : titre > 65 signes, « (2026) », « : comparatif », « comparé(e)s », « ce qui / ce que » en titre ou H1, « notre test », emoji, débordement, puce du navigateur, image cassée, menu iPhone. En alerte (liste) : rythme hors guides, page sans image, < 500 mots, intertitres.
