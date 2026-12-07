@@ -152,13 +152,14 @@ export const PROMO_BRANDS: PromoBrand[] = [
     ],
   }),
   marque('segway-navimow', 'Segway Navimow', {
-    texte: 'Navimow annonce une « prolongation des offres Black Friday » du 1er au 6 décembre 2026, avec « jusqu’à 800 € de remise » et un « prix garanti pendant 30 jours ». Le 2 décembre, sa fiche affiche l’i210 LiDAR Pro seul à 1 599 €, contre 1 199 € le 30 novembre ; l’i105E reste à 699 €.',
+    texte: 'La « prolongation des offres Black Friday » de Navimow devait finir le 6 décembre 2026. Le 7 décembre, sa page d’offres ne parle plus de Black Friday : elle annonce « jusqu’à 800 € de remise » pour « anticiper le printemps », sans date de fin, avec un « prix garanti pendant 30 jours ». L’i210 LiDAR Pro reste à 1 599 € (1 199 € le 30 novembre) et l’i105E à 699 €.',
     href: 'https://fr.navimow.com/pages/black-friday',
-    source: 'la page Black Friday et les fiches produit de Navimow, lues le 2 décembre 2026',
+    source: 'la page d’offres et les fiches produit de Navimow, lues le 7 décembre 2026',
   }, 'segway', {
+    checkedAt: '2026-12-07',
     releves: [
-      releve('segway-navimow-i105e', 'https://fr.navimow.com/products/navimow-i1-robot-lawn-mower', 699, 799),
-      releve('segway-navimow-i210-lidar-pro', 'https://fr.navimow.com/products/navimow-i2-lidar-pro-robot-lawn-mower', 1599),
+      { ...releve('segway-navimow-i105e', 'https://fr.navimow.com/products/navimow-i1-robot-lawn-mower', 699, 799), checkedAt: '2026-12-07' },
+      { ...releve('segway-navimow-i210-lidar-pro', 'https://fr.navimow.com/products/navimow-i2-lidar-pro-robot-lawn-mower', 1599), checkedAt: '2026-12-07' },
     ],
   }),
   marque('mammotion', 'Mammotion', {
