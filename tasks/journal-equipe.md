@@ -2,6 +2,14 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 07/12/2026, lundi 10 h 30 (heure de Paris) — Contenu QRT (Rédaction, plan d'hiver)
+
+- **Envoi d'hier vérifié** : `/hivernage-robot-tondeuse-husqvarna` et `/batterie-robot-tondeuse-husqvarna` répondent 200 en ligne.
+- **Page neuve** : `/hivernage-robot-tondeuse-navimow` (environ 1 700 mots), tirée des 5 manuels français Navimow (i1, i2 AWD, i2 LiDAR Pro, X3, X4) et du guide d'hivernage de la marque, lus le 07/12 : 85 % de charge, recharge à 120 jours (i1 et X3), mode Hivernage de l'appli, station et antenne rentrées (sauf plaque X4), stockage -20 à 50 °C, charge à partir de 3 °C, garantie 3 ans robot et 2 ans batterie, lames 19,99 €. Reliée au classement haut de gamme, 5 avis Navimow et 1 duel ; citée par le guide d'hivernage, la page batterie et l'avis X4. 0 lien sortant.
+- **Titres** : 10 `seoTitle` de 53 à 64 signes (consommation, hiverner, taupinières, senior, quand acheter, piscine, vol, première tonte, entretien, durée de vie). Adresses et H1 inchangés. 100 titres hors règle restent.
+- Contrôles : types OK, lint 0 erreur, 548 tests, construction OK, titre et 1 H1 lus dans le HTML construit. Étiquette `sauvegarde-20261207-redaction-hiver-navimow`.
+- **Suite (moi)** : hivernage Worx, puis prix de la batterie par marque. **Fiches ou Contenu** : `quel-segway-navimow-choisir-2026-guide-gamme` garde des fourchettes de prix non datées (« 1 299-1 599 € »), le trio « Ce qui marche / Ce qui cloche » et des liens vers King Vert et Maison et Domotique : à réécrire au catalogue du 28/11.
+
 ## 07/12/2026, lundi 9 h 15 (heure de Paris) — Moteur produits (décideur)
 
 - **Décision** : pas de nouvelle niche cette semaine (étiquettes Amazon toujours en attente, P472). Ordre : 1) catalogue haut de gamme QRT (Lymow One Plus à entrer dans la base, Luba 4 AWD et Dreame A4 dès un prix français) ; 2) sortir le texte vidéoprojecteur du gabarit C ; 3) site aspirateur à contrôler. Revenus et clics `/go/` non relus ce passage.
