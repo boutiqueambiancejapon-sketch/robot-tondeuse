@@ -2,6 +2,14 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 07/12/2026, lundi 2 h 30 (heure de Paris) — Catalogue vidéoprojecteur (passage de nuit)
+
+- **Fait** : 5 modèles notés ajoutés à `niches/videoprojecteur/catalogue.json`, fiches officielles lues le 07/12 : Formovie Xming Episode Two (4,3/10, 299 €), Wanbo Cube 2S (3,3, 229,99 €), Xiaomi Smart Projector L1 Pro (3,3, 347,17 €), Epson EF-61W (3,3, 445 €), ViewSonic M1X (2,7, 248,51 €, 854 × 480 seulement). Sous 300 € : 3 → 6 modèles notés ; sous 500 € : 5 → 10. Marques Xiaomi, Wanbo, Formovie et ViewSonic déclarées dans `gabarit-c.ts`.
+- **Écarté** : Philips NeoPix 460 (Philips annonce 500 lumens sans norme : poids des critères connus à 53 %, sous le seuil de 60 %, donc pas de note). Le Xiaomi a deux normes sur son site (ANSI au tableau, ISO 21118 avec numéro de rapport dans la présentation) : ISO retenu.
+- **Titres** : les 10 duels sur 11 qui dépassaient 65 signes perdent « | Meilleur Vidéoprojecteur » (même règle `avecSite` que les fiches). Sous 1 280 px de large, le titre n'écrit plus « HD ».
+- Contrôles : types OK, lint 0 erreur, 546 tests OK sur 548. **Les 2 échecs existent déjà sur la branche en ligne, côté QRT** (`notes-fiches` Bosch Indego S+ 500 et `menu-v3` « page visée sans renvoi », apparus avec le lot 8) : **à corriger par les Fiches produits QRT ou le Dév**. Construction vidéoprojecteur OK. Étiquette `sauvegarde-20261207-vp-catalogue`.
+- **Suite (moi, nuit prochaine)** : 5 modèles par le rang Amazon (Optoma PH31, Wanbo Vali 1 Pro, Nebula Mars 3 Air, BenQ MW560, JMGO N1S, Epson EF-72…). **Architecte** : les 5 titres de guides dépassent encore 65 signes avec le nom du site ; « Distance vidéoprojecteur… » et « Vidéoprojecteur en plein jour… » n'ont ni chiffre ni question.
+
 ## 07/12/2026, lundi 1 h (heure de Paris) — Fiches produits QRT (lot 8 : 2 pages de gamme)
 
 - **Lot 8, 2 pages indexées** : `/avis-segway-navimow-x3` (X350 9,1/10, X330 8,6, X315 7,6) et `/avis-segway-navimow-i1` (i105E, i108E). Données lues le 07/12 dans les manuels officiels Navimow (série X3, lien de fr.navimow.com/pages/user-manual ; série i, lien de la fiche i1) : poids, autonomie, largeur et hauteur de coupe Europe, 60 et 58 dB(A), IP66, 4G intégrée au X3. Le tableau comparatif Navimow ne liste plus ni X3 ni i1. Pas de photo (ni flux ni ASIN), offre = recherche Amazon par /go/ (+ Awin sur l'i1). Liées depuis `/meilleur-robot-tondeuse-2026`.
