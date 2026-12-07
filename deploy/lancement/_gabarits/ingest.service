@@ -1,0 +1,20 @@
+# @NOM@ (@DOMAINE@) : relevé des visites pour le tableau de bord. Généré par scripts/usine/lancer-site.sh le @DATE@.
+[Unit]
+Description=@NOM@ - Caddy log ingestion (dashboard)
+After=network-online.target postgresql.service
+
+[Service]
+Type=oneshot
+User=sites
+Group=sites
+WorkingDirectory=/srv/sites/@SITE@/current
+Environment=INGEST_HOSTS=@DOMAINE@,www.@DOMAINE@
+Environment=DATABASE_URL=postgresql:///@BASE@?host=/var/run/postgresql
+ExecStartPre=+/bin/sh -c 'test /var/lib/qrt-geo/dbip-country-lite.mmdb -nt /var/lib/toutou-geo/dbip-country-lite.mmdb || install -D -m 0644 /var/lib/toutou-geo/dbip-country-lite.mmdb /var/lib/qrt-geo/dbip-country-lite.mmdb'
+ExecStart=/usr/bin/node scripts/ingest-caddy-logs.mjs
+Nice=10
+SupplementaryGroups=systemd-journal
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true

@@ -1,0 +1,10 @@
+# Créneau calculé par lancer-site.sh : à 15 minutes au moins des autres tâches de nuit planifiées le @DATE@.
+[Unit]
+Description=@NOM@ - SEO dashboard collectors, every night
+
+[Timer]
+OnCalendar=*-*-* @CRENEAU@:00 UTC
+Persistent=true
+
+[Install]
+WantedBy=timers.target
