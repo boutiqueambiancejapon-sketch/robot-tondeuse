@@ -43,6 +43,8 @@ export type StandaloneArticleMeta = {
   produits?: string[]
   /** Guides du gabarit C : thème du blog (choisir, installer, comprendre, comparer, usages), page /guides/<theme>. */
   theme?: string
+  /** Guides du gabarit C : caractéristique chiffrée du graphe (id de caracteristiques.ts), « non » pour aucun graphe ; sinon choix automatique (lib/gc/rythme.ts). */
+  graphe?: string
 }
 
 function withPageType(meta: StandaloneArticleMeta): StandaloneArticleMeta {
