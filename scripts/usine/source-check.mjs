@@ -35,7 +35,8 @@ const FORMULES = /\(\s*20\d\d\s*\)|:\s*comparatif\b|\bcompar[ée]e?s?\b|\b(class
 const CE_QUI = /\bce (qui|que|qu')/i
 const TEST = /\bnotre test\b|\bnos tests\b|\bnous avons test[ée]|\btest[ée]e?s? par nos soins|\bwe tested\b/i
 const ETIQUETTES = /^(pour qui,? et pour qui pas|pour qui \?|les limites [àa] conna[iî]tre|notre avis|faq|conclusion|en conclusion|introduction|points forts et points faibles)\s*\.?$/i
-const EMOJI = /(?![©®™])\p{Extended_Pictographic}/u
+// Mêmes exceptions que pages-check : ©, ®, ™ et flèches typographiques (« ↔ » du calculateur, 07/12/2026).
+const EMOJI = /(?![©®™←-⇿•…])\p{Extended_Pictographic}/u
 
 const dette = (() => {
   try { return JSON.parse(fs.readFileSync(path.join(racine, 'scripts/usine/dette.json'), 'utf8'))[site] ?? {} } catch { return {} }
