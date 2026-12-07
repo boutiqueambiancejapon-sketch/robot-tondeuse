@@ -330,7 +330,7 @@ export const gabaritC: SiteC = {
       court: 'Ultra courte focale',
       sujet: 'ultra courte focale',
       ancre: 'type=ust',
-      titre: 'Quels sont les meilleurs vidéoprojecteurs ultra courte focale ?',
+      titre: 'Quel vidéoprojecteur ultra courte focale choisir ?',
       description: 'Comparatif des meilleurs vidéoprojecteurs ultra courte focale : taille d’image à 30 à 60 cm du mur, lumens ISO et prix du jour.',
       intro: 'Posé sur le meuble télé, à quelques centimètres du mur, le projecteur ne gêne personne et l’ombre des passants ne coupe pas l’image. Entrent ici les modèles qui donnent 80 pouces ou plus entre 30 et 50 cm du mur, d’après leur rapport de projection publié.',
       distances: [0.3, 0.4, 0.5, 0.6],

@@ -5,6 +5,9 @@ import { blocs, controleRythme, etape, formuleDeListe, pourControle, produitsCit
 import { produitsA } from '@/lib/ga/donnees'
 import { dossierGuides, guideDe, guidesDe } from '@/lib/gc/guides'
 import { SITES } from '@/niches'
+import { renderToStaticMarkup } from 'react-dom/server'
+import { CLASSES_LISTES, classeListe } from '@/components/gc/Listes'
+import { corpsGuide } from '@/components/gc/guide-mdx'
 
 // Guides sans pavés (propriétaire, 07/12/2026) : aucun guide ne publie 3 paragraphes de suite sans bloc visuel.
 const sitesC = Object.entries(SITES).filter(([, s]) => s.gabaritC && s.fiches)
@@ -55,5 +58,26 @@ describe('code commun', () => {
     const bloc = css.slice(css.indexOf('Guides sans pavés'))
     expect(bloc).not.toMatch(/#[0-9a-f]{3,8}\b|rgba?\(/i)
     expect(fs.readFileSync(path.join(RACINE, 'components/gc/GuideBlocs.tsx'), 'utf8')).not.toMatch(/#[0-9a-f]{6}\b|rgba?\(/i)
+  })
+})
+
+// Listes stylées (propriétaire, 07/12/2026) : aucune liste du contenu sans la classe stylée (puces, nums, etapes).
+describe('listes stylées', () => {
+  it('liste à puces, numérotée, et grille au-delà de 4 éléments courts', () => {
+    expect(classeListe(false, ['Une phrase assez longue pour rester en puces simples, sans grille.'])).toBe('puces')
+    expect(classeListe(true, ['a'])).toBe('nums')
+    expect(classeListe(false, ['HDMI', 'USB', 'Wi-Fi', 'Bluetooth', 'Jack'])).toBe('puces grille')
+    expect(classeListe(false, ['HDMI', 'USB', 'Wi-Fi', 'Bluetooth'])).toBe('puces')
+  })
+  it('aucune balise <ul> ou <ol> sans classe dans les composants du gabarit C', () => {
+    const dir = path.join(RACINE, 'components/gc')
+    const fichiers = fs.readdirSync(dir, { recursive: true }).map(String).filter((x) => x.endsWith('.tsx'))
+    for (const x of fichiers) expect(fs.readFileSync(path.join(dir, x), 'utf8'), x).not.toMatch(/<(ul|ol)>/)
+  })
+  it.each(sitesC.flatMap(([site, s]) => guidesDe(dossierGuides(site)).map((g) => [site, g.slug, s.fiches!] as const)))('%s %s : chaque liste du corps rendu porte une classe stylée', async (site, slug, f) => {
+    const { meta, content } = guideDe(dossierGuides(site), slug)!
+    const html = renderToStaticMarkup(<>{await corpsGuide(content, f, { produits: meta.produits, graphe: meta.graphe })}</>)
+    const listes = [...html.matchAll(/<(ul|ol)(\s[^>]*)?>/g)]
+    for (const m of listes) expect(m[0]).toMatch(new RegExp(`class="[^"]*\\b(${CLASSES_LISTES.join('|')})\\b`))
   })
 })

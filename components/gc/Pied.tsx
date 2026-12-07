@@ -21,7 +21,7 @@ function Colonne({ titre, liens }: { titre: string; liens: { href: string; label
   return (
     <nav aria-label={titre}>
       <h2>{titre}</h2>
-      <ul>
+      <ul className="pied-liste">
         {liens.map((l) => (
           <li key={l.href}>
             <Link href={l.href}>{l.label}</Link>

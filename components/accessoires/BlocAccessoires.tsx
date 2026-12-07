@@ -17,7 +17,7 @@ export function BlocAccessoires({ id }: { id: string }) {
           {b.compatibles.length ? (
             <>
               <p>{b.compatibles.length > 1 ? `${b.compatibles.length} modèles relevés sur Amazon conviennent` : '1 modèle relevé sur Amazon convient'} d’après les mesures publiées. Les plus vendus :</p>
-              <ul>{b.compatibles.slice(0, 3).map((a) => <li key={a.asin}>{a.nom}{mesuresTxt(a) ? ` (${mesuresTxt(a)})` : ''}</li>)}</ul>
+              <ul className="puces">{b.compatibles.slice(0, 3).map((a) => <li key={a.asin}>{a.nom}{mesuresTxt(a) ? ` (${mesuresTxt(a)})` : ''}</li>)}</ul>
             </>
           ) : (
             <p>{b.mesure ? 'Aucun modèle de notre relevé n’annonce des mesures suffisantes pour celui-ci : comparez les cotes vous-même.' : `Le fabricant ne publie pas les mesures utiles de ce modèle : comparez les cotes de chaque modèle avec la notice.`}</p>

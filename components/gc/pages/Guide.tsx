@@ -39,16 +39,17 @@ export async function GuideArticleC({ f, g, content, tous, siteUrl, siteName, th
             </>
           )}
         </nav>
-        <header className="g-tete">
-          <h1>{g.h1 ?? g.title}</h1>
-          <p className="chapo">{g.chapo ?? g.description}</p>
-          <p className="maj">
-            Mis à jour le {dateFr(maj)}
-            {g.readingTimeMin ? ` · ${g.readingTimeMin} min de lecture` : ''}
-          </p>
-        </header>
         <div className="g-grille">
           <article className="g-corps">
+            {/* Titre dans la colonne de gauche : le sommaire collant de droite monte à sa hauteur (pas de vide à côté du H1). */}
+            <header className="g-tete">
+              <h1>{g.h1 ?? g.title}</h1>
+              <p className="chapo">{g.chapo ?? g.description}</p>
+              <p className="maj">
+                Mis à jour le {dateFr(maj)}
+                {g.readingTimeMin ? ` · ${g.readingTimeMin} min de lecture` : ''}
+              </p>
+            </header>
             <EnBrefGuide points={g.aiSummary ?? []} />
             <SommaireHaut toc={toc} />
             <div className="prose g-prose">{corps}</div>

@@ -298,10 +298,7 @@
 .gc .g-grille{display: grid; grid-template-columns: minmax(0, 1fr); gap: 36px; padding-bottom: 20px;}
 .gc .g-corps{min-width: 0; max-width: 760px;}
 .gc .g-bref{background: var(--c-lavande); border-radius: var(--c-r); padding: 16px 18px; margin-bottom: 18px;}
-.gc .g-bref ul{display: grid; gap: 8px; padding-left: 20px;}
 .gc .g-som-haut{border: 1px solid var(--c-ligne-forte); border-radius: var(--c-r); padding: 12px 16px; margin-bottom: 8px;}
-.gc .g-som-haut ol{margin-top: 10px;}
-.gc .g-som-haut ol,.gc .g-som-cote ol{display: grid; gap: 8px; padding-left: 20px; font-size: 15px;}
 .gc .g-som-haut a,.gc .g-som-cote a{text-decoration: none;}
 .gc .g-som-haut a:hover,.gc .g-som-cote a:hover{text-decoration: underline;}
 .gc .g-cote{display: none;}
@@ -451,3 +448,25 @@
 .gc .g-formule li::before{grid-row: auto;}
 .gc .g-f-res{grid-column: 3; text-align: right;}
 }
+
+/* Listes stylées (propriétaire, 07/12/2026) : jamais la puce par défaut du navigateur (Tailwind la retire, il ne
+   restait qu'un retrait). Pastille de couleur du thème ou numéro rond alignés sur la 1re ligne, retrait réduit,
+   interligne régulier ; plus de 4 éléments courts → grille. Le contrôle refuse toute liste du contenu sans ces classes. */
+.gc .puces,.gc .nums{list-style: none; margin: 12px 0; padding: 0; display: grid; gap: 8px;}
+.gc .puces > li,.gc .nums > li{position: relative; padding-left: 24px; line-height: 1.55;}
+.gc .puces > li::before{content: ''; position: absolute; left: 3px; top: calc(0.775em - 4px); width: 8px; height: 8px; border-radius: 50%; background: var(--c-nuit);}
+.gc .nums{counter-reset: n;}
+.gc .nums > li{counter-increment: n; padding-left: 32px;}
+.gc .nums > li::before{content: counter(n); position: absolute; left: 0; top: calc(0.775em - 11px); width: 22px; height: 22px; border-radius: 50%;
+  background: var(--c-nuit); color: var(--c-blanc); font: 600 12px/22px var(--c-corps); text-align: center; font-variant-numeric: tabular-nums;}
+.gc .puces.grille{grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px;}
+.gc .puces.grille > li{background: var(--c-plaque); border-radius: var(--c-r); padding: 8px 12px 8px 30px;}
+.gc .puces.grille > li::before{left: 12px; top: calc(8px + 0.775em - 4px);}
+.gc .g-bref .puces{margin: 0;}
+.gc .nums.sommaire{gap: 6px; font-size: 15px; margin: 0;}
+.gc .nums.sommaire > li{padding-left: 30px;}
+.gc .nums.sommaire > li::before{width: 20px; height: 20px; line-height: 20px; font-size: 11px; top: calc(0.775em - 10px); background: var(--c-lavande); color: var(--c-nuit);}
+.gc .g-som-haut .nums.sommaire{margin-top: 10px;}
+.gc .g-prose li > .puces,.gc .g-prose li > .nums{margin: 6px 0 0;}
+/* Accessoires (components/accessoires, communs avec QRT) : même pastille que les guides sur le gabarit C. */
+.gc .acc-page.acc-page ul.puces,.gc .acc-bloc ul.puces{list-style: none; padding: 0;}

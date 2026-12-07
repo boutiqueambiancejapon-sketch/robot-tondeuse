@@ -42,7 +42,7 @@ export function LiensBudgets({ c, f, sauf, titre }: { c: SiteC; f: FichesSite; s
   return (
     <section className="sect">
       <h2>{titre}</h2>
-      <ul className="marge">
+      <ul className="marge puces grille">
         {liste.map((u) => {
           const n = notesUsage(f, u).length
           return (
