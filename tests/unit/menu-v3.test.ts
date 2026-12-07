@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { getAllStandaloneArticles } from '@/lib/articles'
 import { menuV3 } from '@/lib/server/menu-v3'
 import { cartesRobots } from '@/lib/server/collection-robots'
+import { slugsAccessoires } from '@/lib/accessoires/pages'
 
 const m = menuV3()
 const liens = m.onglets.flatMap((o) => [...(o.carte ? [{ href: o.carte.href }] : []), ...o.groupes.flatMap((g) => g.liens)])
@@ -26,7 +27,9 @@ describe('menu du site (MenuV3)', () => {
       const route = `app/(site)${chemin}/page.tsx`
       const pageMarque = chemin.startsWith('/robot-tondeuse-') && !articles.has(chemin.slice(1))
       const piscine = chemin.startsWith('/robot-piscine/') && existsSync(`content/articles${chemin}.mdx`)
-      expect(existsSync(route) || articles.has(chemin.slice(1)) || pageMarque || piscine, href).toBe(true)
+      // Pages accessoires (abris…) : générées par la route commune, au menu seulement une fois indexables.
+      const accessoire = slugsAccessoires().includes(chemin.slice(1))
+      expect(existsSync(route) || articles.has(chemin.slice(1)) || pageMarque || piscine || accessoire, href).toBe(true)
       expect(new RegExp(`source:\\s*'${chemin}'`).test(config), `renvoi ${chemin}`).toBe(false)
     }
   })

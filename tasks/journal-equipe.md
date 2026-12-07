@@ -2,6 +2,14 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 07/12/2026, lundi 5 h (heure de Paris) — Architecte produits (passage de nuit)
+
+- **Pages nouvelles depuis le 06/12** : 2 guides Husqvarna (hivernage, batterie : 17 et 18 pages les citent, lien vers un classement OK), 2 avis de gamme Navimow (`/avis-segway-navimow-x3`, `/avis-segway-navimow-i1` : cités seulement par le classement général), 4 pages abris (au menu, sans lien vers un classement). 56/56 avis reliés à un classement, 64/64 duels dans `/comparatifs`, 0 lien sortant non affilié, 0 nouvelle orpheline (18 redirections + la page de mai, déjà connues).
+- **Fait** : X3 et i1 cités par le guide de gamme Navimow, l'avis X4, l'ancien avis « i Series », 2 duels i105E. Abris : « Le classement des robots tondeuses » dans « Pages voisines » des 4 pages, plus hivernage Husqvarna et guide Automower sur l'abri Husqvarna. Test `menu-v3` réparé (il ignorait les pages accessoires, au menu depuis le relevé Amazon).
+- **Titres (règle du 06/12)** : 130 hors règle sur 342 ; pas de Search Console pour QRT, donc 10 pages d'argent d'abord : meilleur robot, meilleur tracteur, silencieux, tracteur tondeuse, `/comparatifs` (nombre compté sur la page), robot piscine (hub et meilleur), tracteur 2 000, 3 000 et 5 000 m². La route `/robot-piscine/<article>` lit maintenant `seoTitle`. Suivants : les 2 guides Husqvarna (sans chiffre ni question), puis les guides de plus de 100 signes.
+- **Fiches produits / Dév** : `notes-fiches` échoue toujours : `mieuxNotes('Bosch Indego S+ 500')` renvoie 0 robot (2 attendus) depuis le lot 8. **Dév** : sur les pages abris, le 1er robot compatible de chaque carte est presque toujours le Yuka Mini 2 500 (35 liens identiques sur `/abri-robot-tondeuse`) : varier ou limiter.
+- **Rédaction** : `test-segway-navimow-i-series-avis` (i110N américain, prix non datés) recouvre `/avis-segway-navimow-i1` : je l'ai relié, la fusion reste à décider (P413 ou Contenu).
+
 ## 07/12/2026, lundi 2 h 30 (heure de Paris) — Catalogue vidéoprojecteur (passage de nuit)
 
 - **Fait** : 5 modèles notés ajoutés à `niches/videoprojecteur/catalogue.json`, fiches officielles lues le 07/12 : Formovie Xming Episode Two (4,3/10, 299 €), Wanbo Cube 2S (3,3, 229,99 €), Xiaomi Smart Projector L1 Pro (3,3, 347,17 €), Epson EF-61W (3,3, 445 €), ViewSonic M1X (2,7, 248,51 €, 854 × 480 seulement). Sous 300 € : 3 → 6 modèles notés ; sous 500 € : 5 → 10. Marques Xiaomi, Wanbo, Formovie et ViewSonic déclarées dans `gabarit-c.ts`.

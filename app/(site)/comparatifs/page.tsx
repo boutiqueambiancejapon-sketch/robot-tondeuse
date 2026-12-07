@@ -20,8 +20,10 @@ export const revalidate = 3600
 
 export function generateMetadata(): Metadata {
   const year = currentYear()
+  // Titre Google (règle du 06/12/2026) : un chiffre vrai, compté sur la page elle-même.
+  const n = getGroupes().reduce((t, g) => t + g.lignes.length, 0)
   return {
-    title: `Comparatifs robots tondeuses ${year} — top sélections, technologie, budget`,
+    title: { absolute: `Robot tondeuse : ${n} comparatifs pour choisir le bon modèle` },
     description: `Tous nos comparatifs : meilleur robot tondeuse ${year}, sans fil périphérique, silencieux, pas cher, haut de gamme. Avis indépendants.`,
     alternates: { canonical: `${SITE_URL}/comparatifs` },
     openGraph: {

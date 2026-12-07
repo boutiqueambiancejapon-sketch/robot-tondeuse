@@ -87,6 +87,7 @@ export const abris: RubriqueAccessoires = {
     liens: [
       { href: '/abri-garage-robot-tondeuse-faut-il-en-acheter-2026', label: 'Faut-il un abri pour son robot tondeuse ?' },
       { href: '/comment-hiverner-son-robot-tondeuse', label: 'Hiverner son robot tondeuse' },
+      { href: '/meilleur-robot-tondeuse-2026', label: 'Le classement des robots tondeuses' },
     ],
     faq: [
       { q: 'Un abri est-il obligatoire pour un robot tondeuse ?', r: 'Non. Les robots du site sont conçus pour rester dehors pendant la saison. L’abri limite le soleil direct, la pluie sur la station et les feuilles dans les capteurs.' },
@@ -152,6 +153,9 @@ export const abris: RubriqueAccessoires = {
           ],
         },
       ],
+      liens: [
+        { href: '/meilleur-robot-tondeuse-2026', label: 'Le classement des robots tondeuses' },
+      ],
       faq: [
         { q: 'Un garage de robot doit-il avoir une porte ?', r: 'Non. Sans porte, le robot entre et sort sans contrainte. La porte sert surtout à garder les feuilles dehors et à cacher le robot.' },
         { q: 'Quel garage pour un Mammotion LUBA 3 AWD ?', r: 'Mammotion cite la LUBA 3 dans la liste de son Garage standard à 199 €. Le robot mesure 69 × 53,3 × 27,9 cm d’après sa notice.' },
@@ -206,6 +210,9 @@ export const abris: RubriqueAccessoires = {
           ],
         },
       ],
+      liens: [
+        { href: '/meilleur-robot-tondeuse-2026', label: 'Le classement des robots tondeuses' },
+      ],
       faq: [
         { q: 'Faut-il traiter un abri de robot en bois ?', r: 'Oui s’il est vendu brut : une lasure extérieure à la pose, puis tous les deux ou trois ans. Un bois traité autoclave n’en a pas besoin.' },
         { q: 'Un abri en bois convient-il à un grand robot ?', r: 'Oui si l’intérieur garde la marge. Pour un Navimow X4 (85 × 61 × 35,1 cm), il faut au moins 90 × 66 × 38,1 cm à l’intérieur.' },
@@ -259,6 +266,11 @@ export const abris: RubriqueAccessoires = {
             'Pour un Automower rangé au garage tous les soirs, ou dont la station est déjà sous un auvent. Et pour un robot d’une autre marque : les abris Husqvarna suivent le dessin de la station Automower.',
           ],
         },
+      ],
+      liens: [
+        { href: '/hivernage-robot-tondeuse-husqvarna', label: 'Hivernage d’un Husqvarna Automower' },
+        { href: '/quel-husqvarna-automower-choisir-2026-guide-gamme', label: 'Quel Husqvarna Automower choisir ?' },
+        { href: '/meilleur-robot-tondeuse-2026', label: 'Le classement des robots tondeuses' },
       ],
       faq: [
         { q: 'Quel abri pour un Husqvarna Automower 310 Mark II ?', r: 'L’Automower House Small (209 €). Le 310 Mark II mesure 57 × 43 × 25 cm, comme le 305 et le 315 Mark II.' },
