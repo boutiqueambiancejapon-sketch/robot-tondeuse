@@ -6,6 +6,7 @@ import type { Metadata } from 'next'
 import { niche } from '@/niche.config'
 import { siteActif } from '@/niches'
 import { pageAccessoire, pagesAccessoires, principaux, slugsAccessoiresIndexables } from '@/lib/accessoires/pages'
+import { avecSite } from '@/lib/gc/titres'
 import { PageAccessoire } from './PageAccessoire'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? `https://${niche.domain}`
@@ -20,7 +21,7 @@ export function metaAccessoire(slug: string): Metadata {
   const titre = s.p.seoTitle ?? s.p.titre
   const url = `${SITE_URL}/${slug}`
   return {
-    title: { absolute: `${titre} | ${niche.siteName}` },
+    title: { absolute: avecSite(titre, niche.siteName) },
     description: s.p.description,
     alternates: { canonical: url },
     openGraph: { title: s.p.titre, description: s.p.description, url, siteName: niche.siteName, type: 'article' },
