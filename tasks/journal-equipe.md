@@ -95,6 +95,13 @@ Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de 
 - **Contenu** : l'ancien article `test-segway-navimow-i-series-avis` (i110N américain, prix 1 100-1 300 € non datés) recouvre l'intention de `/avis-segway-navimow-i1` : à fusionner ou à relier.
 - Types OK, lint 0 erreur, construction OK. Étiquette `sauvegarde-20261207-fiches-lot8-gammes`.
 
+## 07/12/2026, lundi 23 h 50 (heure de Paris) — Moteur produits (mission du propriétaire : script de lancement d'un nouveau site)
+
+- **Décision** : un nouveau site produits se lance par `scripts/usine/lancer-site.sh <site> <domaine>`, et rien d'autre. Étape 0 = étude (`docs/usine/etude-niche-modele.md`, passage `docs/usine/passage-etude.md`), arrêt jusqu'au « ok » du propriétaire écrit en bas de l'étude. Pas de 4e site avant les étiquettes Amazon (P472).
+- **Fait** : script idempotent (étapes 0 à 7, fait / déjà fait / à faire par qui), fichiers serveur générés dans `deploy/lancement/<site>/` (`installer.sh`, unités, bloc Caddy, `brevo-liste.sh`, `redacteur.sql`, `ouverture.sh`), `scripts/usine/soumettre-sitemap.mjs`. Fiche : `tasks/usine-produits.md`, « Fiche de lancement ».
+- **Dry-run vidéoprojecteur** (0 changement, 1,2 s) : tout en place sauf schéma `alertes` absent de la base `vp` (créé au premier usage), liste Brevo et adresse à null. **Bug corrigé** : `deploy/seo-collect.sh` se plaçait dans le dossier de QRT, donc la collecte de `vp` tournait avec le code de QRT.
+- **Session principale** : pour le site aspirateur, `bash scripts/usine/lancer-site.sh robot-aspirateur quel-robot-aspirateur.fr` puis `sudo bash deploy/lancement/robot-aspirateur/installer.sh` dès que le domaine est acheté (8 gestes listés par le dry-run). **Rédacteurs** : rien.
+
 ## 06/12/2026, dimanche 19 h (heure de Paris) — CRO, marketing et design (mission du propriétaire : alertes et outils e-mail, étape 2, reprise après la coupure de 13 h 45)
 
 - **Reprise** : l'étape 1 (alerte prix, baisses de prix, tableau de bord) était déjà en ligne (`714d068`) ; vérifié ce soir : pages en 200, formulaires bien masqués (envoi pas encore ouvert).

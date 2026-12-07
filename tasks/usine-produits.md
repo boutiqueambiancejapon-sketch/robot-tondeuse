@@ -122,6 +122,40 @@ change que les données (catalogue, barème, caractéristiques, menu, textes, DA
 5. Mesure par page : clics `/go/` et inscriptions (`/api/e`, événement d'inscription par outil) dans le tableau de bord.
 Aucun formulaire sans consentement clair ; rien n'apparaît tant que les alertes du site sont fermées (ALERTES_ENVOI, liste Brevo).
 
+## Fiche de lancement : une commande pour un nouveau site (propriétaire, 07/12/2026)
+
+> « Tu peux faire des sites sans mon intervention ? » Avant, la collecte Search Console, le relevé des visites, etc. étaient
+> branchés à la main et ont été oubliés (vidéoprojecteur, trip-with-friends).
+
+```
+bash scripts/usine/lancer-site.sh <site> <domaine> [--dry-run] [--ouvrir] [--port N] [--base NOM] [--ref videoprojecteur]
+```
+Idempotent : on le relance à chaque étape. Chaque ligne dit `[fait]`, `[déjà fait]`, `[à faire · session principale]`,
+`[à faire · moteur]` ou `[à faire · propriétaire]`. `--dry-run` lit l'état du serveur et n'écrit rien (1 seconde).
+
+| Étape | Ce que vérifie le script | Qui agit |
+|---|---|---|
+| 0. Étude | `tasks/etude-niche-<site>.md` (copiée de `docs/usine/etude-niche-modele.md`, remplie par le passage `docs/usine/passage-etude.md`). **Arrêt** tant que la dernière ligne n'est pas `ACCORD DU PROPRIÉTAIRE : ok (date, ses mots)` | moteur, puis propriétaire |
+| 1. Base du site | niche déclarée dans `niches/index.ts` ; ligne de `~/Toutou/deploy/sites/sites.conf` (port libre suivant) ; `site@<site>` et `site-deploy@<site>.timer` ; base PostgreSQL avec `analytics`, `alertes`, `dashboard` ; `.env` partagé (réglages du site, réglages communs copiés de `--ref`, `STAGING=1`, `ALERTES_ENVOI=0`) | moteur (niche) ; session principale (`installer.sh`) |
+| 2. Caddy et DNS | bloc du domaine (journal json, en-têtes, noindex tant que fermé) ; A et www vers le serveur | session principale (`installer.sh`, `~/Toutou/deploy/dns.sh --zone=<domaine>`) ; propriétaire si le domaine n'est pas acheté |
+| 3. Mesure | `<préfixe>-seo-collect.timer` à un créneau de nuit libre (15 min d'écart avec les autres, calculé), `<préfixe>-ingest.timer` chaque minute, `/dashboard` qui répond ; jours de Search Console en base | session principale ; propriétaire (propriété Search Console, accès au tableau de bord) |
+| 4. E-mails | `listeBrevo` et `adresse` dans `niches/<site>/email.ts` (null = aucun formulaire, aucun envoi) | session principale (`brevo-liste.sh`, domaine chez Brevo) ; propriétaire pour `ALERTES_ENVOI=1` |
+| 5. Rédacteur | agent du centre de contrôle avec le bloc « RÔLE DEPUIS LE 07/12/2026 » ; créneau libre (45 min d'écart, hors 10 h-11 h 45) | session principale (`redacteur.sql`) |
+| 6. Ouverture | seulement avec `--ouvrir`, l'accord écrit `deploy/lancement/<site>/accord-ouverture.txt` et `scripts/usine/pre-deploy.sh` vert : `indexable: true` (moteur), puis `ouverture.sh` (STAGING=0, noindex Caddy retiré, plan du site soumis par `scripts/usine/soumettre-sitemap.mjs`) | propriétaire (« ouvre »), moteur, session principale |
+| 7. Récapitulatif | gestes restants, par acteur ; les seuls gestes du propriétaire | — |
+
+Les fichiers serveur sont générés dans `deploy/lancement/<site>/` à partir de `deploy/lancement/_gabarits/` (unités systemd, bloc
+Caddy, `installer.sh`, `brevo-liste.sh`, `redacteur.sql`, `ouverture.sh`) : le moteur n'a pas le droit de toucher /srv, /etc,
+PostgreSQL ni le centre de contrôle. La session principale lance `sudo bash deploy/lancement/<site>/installer.sh` (idempotent,
+aucun secret affiché : les clés passent d'un `.env` à l'autre par `grep`). Unités déjà en place gardées sous leur nom (ex. `vp-*`).
+
+**Dry-run du 07/12/2026 sur meilleur-videoprojecteur.fr** (aucun changement) : tout est en place sauf 3 points : schéma `alertes`
+absent de la base `vp` (le site le crée au premier usage ; `installer.sh` le joue), liste Brevo et adresse d'envoi à null (aucune
+alerte possible). Trouvé en écrivant le script : `deploy/seo-collect.sh` se plaçait dans le dossier de QRT, donc
+`vp-seo-collect` aurait collecté avec le code de QRT (corrigé : le script part du dossier de sa propre version).
+Dry-run sur quel-robot-aspirateur.fr : 8 gestes de la session principale (base, Caddy, collecte, relevé, Brevo, rédacteur) et le
+domaine à acheter.
+
 ## Site modèle de base (propriétaire, 28/11/2026)
 
 > Remplacé comme point de départ par le site de référence ci-dessus (07/12/2026).

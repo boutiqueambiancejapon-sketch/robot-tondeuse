@@ -1,0 +1,26 @@
+# @NOM@ (@DOMAINE@, port @PORT@). Généré par scripts/usine/lancer-site.sh le @DATE@.
+# Fermé à Google tant que le propriétaire n'a pas dit « ouvre » : en-tête noindex ci-dessous (retiré par ouverture.sh).
+www.@DOMAINE@ {
+	import sondes
+	redir https://@DOMAINE@{uri} permanent
+}
+
+@DOMAINE@ {
+	import sondes
+	encode zstd gzip
+	log {
+		output stderr
+		format json
+	}
+	@cms path /admin /admin/* /api/cms/* /api/images/*
+	respond @cms 404
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		# STAGING : ligne suivante retirée à l’ouverture
+		X-Robots-Tag "noindex, nofollow"
+		-Server
+	}
+	reverse_proxy 127.0.0.1:@PORT@
+}
