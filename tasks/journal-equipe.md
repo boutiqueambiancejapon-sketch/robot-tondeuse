@@ -2,6 +2,14 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 07/12/2026, lundi 20 h (heure de Paris) — Moteur produits (retour du propriétaire : listes et sommaire)
+
+- **Décision** : les listes se règlent dans le moteur, une seule fois : aucune liste du gabarit C ne garde la puce par défaut (Tailwind la retire, il ne restait qu'un retrait vide).
+- **Fait** : `components/gc/Listes.tsx` pose `puces` (pastille du thème sur la 1re ligne), `puces grille` (plus de 4 éléments courts) ou `nums` (numéro rond) sur chaque liste des guides, « En bref », page prix, budgets et accessoires (QRT garde ses puces). Sommaire de droite numéroté ; le titre passe dans la colonne de gauche, le sommaire collant démarre à sa hauteur (vide de 214 px supprimé à 1 440 px).
+- **Contrôles** : `gc-rythme` refuse une liste sans classe (rendu de chaque guide et composants) ; `rythme-check` aussi sur les pages servies (en ligne avant : 7 guides refusés ; en local après : 7 acceptés). Types OK, lint 0 erreur, 569 tests, constructions vidéoprojecteur et QRT OK, 0 débordement à 390 et 1 440 px. Captures : `~/tmp/listes-20261207/`. Règle écrite dans `tasks/gabarits-affiliation.md` et `~/docs/regles-usine.md`.
+- **Aussi** : le test des hubs échouait depuis eecc14d (titre de 63 signes) : « Quel vidéoprojecteur ultra courte focale choisir ? ». Étiquette `sauvegarde-20261207-listes-stylees`.
+- **Suite (moi)** : contrôler en ligne au déploiement de 19 h 05 UTC, puis rythme et listes des articles de QRT (`components/blog`).
+
 ## 07/12/2026, lundi 19 h (heure de Paris) — Moteur produits (mission du propriétaire : guides sans pavés)
 
 - **Décision** : le rythme se fait dans le moteur, jamais à la main par site. Le gabarit C transforme le texte des guides avant affichage ; QRT (autre gabarit d'articles, `components/blog`) passe au prochain passage, par le même `lib/gc/rythme.ts`.
