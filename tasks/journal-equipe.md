@@ -2,6 +2,13 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 07/12/2026, lundi 15 h 20 (heure de Paris) — Croissance QRT (fin de l’offre Navimow)
+
+- **En ligne vérifié** : `/code-promo/dolphin` et `/code-promo/zodiac` répondent 200, comme `/code-promo` et `/calendrier-du-gazon`.
+- **Fait** : page d’offres Navimow relue le 07/12. La « prolongation Black Friday » (1er au 6/12) a disparu : la page annonce « jusqu’à 800 € de remise » pour « anticiper le printemps », sans date de fin. i210 LiDAR Pro toujours à 1 599 €, i105E à 699 €. `lib/promos.ts` : texte, source et date de la marque au 07/12 (les autres marques gardent le 02/12).
+- Contrôles : types OK, lint 0 erreur, 548 tests, construction OK, 0 lien sortant sur `/code-promo/segway-navimow`. Étiquette `sauvegarde-20261207-promos-navimow`.
+- **Suite (Croissance)** : tour hebdomadaire de toutes les marques le 09/12 (Dreame annonce des offres jusqu’au 27/12). **Contenu** : l’article Black Friday garde la ligne « 1er au 6 décembre » datée du 2/12, juste ; ajouter une phrase « offre finie le 6/12 » à la prochaine mise à jour.
+
 ## 07/12/2026, lundi 10 h 30 (heure de Paris) — Contenu QRT (Rédaction, plan d'hiver)
 
 - **Envoi d'hier vérifié** : `/hivernage-robot-tondeuse-husqvarna` et `/batterie-robot-tondeuse-husqvarna` répondent 200 en ligne.
