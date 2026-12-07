@@ -17,8 +17,9 @@ export const metadata: Metadata = {
     process.env.NEXT_PUBLIC_SITE_URL ?? `https://${niche.domain}`
   ),
   title: {
-    template: `%s | ${niche.siteName}`,
-    default: `${niche.tagline} | ${niche.siteName}`,
+    // Nom du site seulement dans le titre de l'accueil : la limite de 65 signes passe avant (propriétaire, 07/12/2026).
+    template: '%s',
+    default: `${niche.tagline} | ${niche.siteName}`.length <= 65 ? `${niche.tagline} | ${niche.siteName}` : niche.tagline,
   },
   description: niche.tagline,
   twitter: { card: 'summary_large_image' },

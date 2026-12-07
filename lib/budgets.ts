@@ -66,7 +66,7 @@ export type HubBudget = Required<Pick<PalierBudget, 'max' | 'requete' | 'slug' |
 
 /** Un palier s'indexe à partir de 3 modèles notés (règle du 06/12/2026). */
 export const MIN_NOTES_BUDGET = 3
-const TITRE_MAX = 60
+const TITRE_MAX = 65
 const DESC_MAX = 158
 
 const maj = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
@@ -212,7 +212,13 @@ export function hubsBudget(b: BudgetsNiche, notes: ModeleBudget[], autres: Model
     const ici = parNote(sous(notes, p.max))
     const nbAutres = sous(autres, p.max).length
     const quand = jour(releve)
-    const long = `Meilleur ${b.un} à moins de ${X} : comparatif`
+    // Titre : requête + vrai chiffre du jour (jamais « : comparatif », formule interdite le 07/12/2026).
+    const prixMin = parPrix(ici)[0]?.prix ?? null
+    const titres = [
+      ici.length >= 2 && prixMin !== null && `Meilleur ${b.un} à moins de ${X} : ${ici.length} modèles dès ${euros(prixMin)}`,
+      ici.length >= 2 && `Meilleur ${b.un} à moins de ${X} : ${ici.length} modèles`,
+    ].filter((t): t is string => Boolean(t))
+    const long = titres.find((t) => t.length <= TITRE_MAX) ?? null
     const fin = 'Note sur 10, prix du jour et écart avec le budget suivant.'
     const desc = (k: number) => `${maj(b.des)} à moins de ${X} : ${liste(ici.slice(0, k).map((x) => x.nom))}. ${fin}`
     const nNoms = [3, 2, 1].find((n) => desc(n).length <= DESC_MAX)
@@ -225,7 +231,7 @@ export function hubsBudget(b: BudgetsNiche, notes: ModeleBudget[], autres: Model
       max: p.max,
       requete: p.requete ?? `meilleur ${b.un} moins de ${p.max} euros`,
       slug: slugDe(p),
-      titre: p.titre ?? (long.length <= TITRE_MAX ? long : `Meilleur ${b.un} à moins de ${X}`),
+      titre: p.titre ?? long ?? `Meilleur ${b.un} à moins de ${X}`,
       description,
       court: p.court ?? `Moins de ${X}`,
       tuile: p.tuile ?? (ici.length ? `${ici.length} modèle${ici.length > 1 ? 's' : ''} noté${ici.length > 1 ? 's' : ''}` : 'Modèles Amazon'),

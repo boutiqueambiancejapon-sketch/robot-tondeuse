@@ -3,6 +3,7 @@
  * Actif seulement si le site lu a un `gabaritA` (niches/<site>/index.ts) : QRT n'en a pas et ne passe jamais ici.
  */
 import type { Metadata } from 'next'
+import { avecSite } from '@/lib/gc/titres'
 import { niche } from '@/niche.config'
 import { siteActif } from '@/niches'
 import { adresseMarque, collectionsA, duelsServis, INDEX_MARQUES, marquesServies, slugDuel, slugsRacineA } from '@/lib/ga/adresses'
@@ -20,7 +21,7 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? `https://${niche.domain}`
 export const gabaritA = siteActif.gabaritA && siteActif.fiches ? { a: siteActif.gabaritA, f: siteActif.fiches } : null
 
 const meta = (titre: string, description: string, chemin: string): Metadata => ({
-  title: { absolute: `${titre} | ${niche.siteName}` },
+  title: { absolute: avecSite(`${titre}`, niche.siteName) },
   description,
   alternates: { canonical: `${SITE_URL}${chemin}` },
 })
@@ -48,9 +49,9 @@ export function racineA(slug: string): { meta: Metadata; page: React.ReactNode }
   if (slug === a.hub.slug) return { meta: meta(a.hub.titre, a.hub.description, `/${slug}`), page: <HubA a={a} f={f} /> }
   if (slug === a.guide.slug) return { meta: meta(a.guide.titre, a.guide.description, `/${slug}`), page: <GuideA a={a} f={f} /> }
   if (slug === a.collection.slug) return { meta: meta(a.collection.titre, a.collection.description, `/${slug}`), page: <CollectionToutA a={a} f={f} /> }
-  if (slug === INDEX_MARQUES) return { meta: meta('Marques de robots aspirateurs laveurs', 'Roborock, Dreame, Ecovacs, Mova, iRobot, Eufy : les gammes comparées sur leurs fiches officielles.', `/${slug}`), page: <MarquesIndexA a={a} f={f} /> }
+  if (slug === INDEX_MARQUES) return { meta: meta('Marques de robots aspirateurs laveurs', 'Roborock, Dreame, Ecovacs, Mova, iRobot, Eufy : les gammes notées sur leurs fiches officielles.', `/${slug}`), page: <MarquesIndexA a={a} f={f} /> }
   const m = marquesServies(a, f).find((x) => adresseMarque(a, x.id) === `/${slug}`)
-  if (m) return { meta: meta(`Robot aspirateur ${m.nom} : les gammes comparées`, `Les robots aspirateurs laveurs ${m.nom} notés sur 10 d’après la fiche officielle, prix Amazon datés.`, `/${slug}`), page: <MarqueA a={a} f={f} id={m.id} /> }
+  if (m) return { meta: meta(`Quel robot aspirateur ${m.nom} choisir ?`, `Les robots aspirateurs laveurs ${m.nom} notés sur 10 d’après la fiche officielle, prix Amazon datés.`, `/${slug}`), page: <MarqueA a={a} f={f} id={m.id} /> }
   const d = duelsServis(a, f).find((x) => slugDuel(x) === slug)
   const x = d && produitA(f, d.a)
   const y = d && produitA(f, d.b)

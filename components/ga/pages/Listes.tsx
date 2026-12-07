@@ -109,7 +109,7 @@ export function MarqueA({ a, f, id }: { a: SiteA; f: FichesSite; id: string }) {
   const sous = `${items.length} gammes${prix.length ? ` · de ${euros(Math.min(...prix))} à ${euros(Math.max(...prix))} sur Amazon` : ''}`
   return (
     <main className="wrap" id="main-content">
-      <Tete crumb={m.nom} titre={`Robots aspirateurs ${m.nom} : les ${items.length} gammes comparées`} intro={m.intro} sous={sous} />
+      <Tete crumb={m.nom} titre={`Quel robot aspirateur ${m.nom} choisir parmi ${items.length} gammes ?`} intro={m.intro} sous={sous} />
       <GrilleA items={items} />
       <AutresMarques a={a} f={f} sauf={id} />
     </main>

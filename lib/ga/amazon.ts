@@ -9,6 +9,9 @@ export type ReleveAmazon = { releve: string; produits: Record<string, { image: s
 
 export const DUREE_MAX_MS = 24 * 3600 * 1000
 
+/** Heure du calcul du catalogue : l'heure réelle, sauf pendant les tests (CATALOGUE_MAINTENANT, posé par tests/setup.ts). */
+export const maintenantCatalogue = () => Number(process.env.CATALOGUE_MAINTENANT) || Date.now()
+
 export const releveFrais = (r: ReleveAmazon, maintenant: number) => maintenant - Date.parse(r.releve) <= DUREE_MAX_MS
 
 /** Recopie prix, photo et date du relevé dans chaque version, puis dans la fiche (prix_eur lu par le barème). */

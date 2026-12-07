@@ -4,6 +4,7 @@
  */
 
 import type { Metadata } from 'next'
+import { avecSite } from '@/lib/gc/titres'
 import Link from 'next/link'
 import { niche } from '@/niche.config'
 import { SurfaceMap } from '@/components/tools/SurfaceMap'
@@ -16,7 +17,7 @@ export const revalidate = 3600
 
 export function generateMetadata(): Metadata {
   return {
-    title: { absolute: `Calculateur de surface du jardin — ${niche.siteName}` },
+    title: { absolute: avecSite('Calculateur de surface du jardin en m²', niche.siteName) },
     description: `Tracez votre jardin sur la carte satellite, on calcule la surface au m² près. Recommandation de robot tondeuse adapté à votre superficie.`,
     alternates: { canonical: `${SITE_URL}/superficie` },
     openGraph: {

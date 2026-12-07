@@ -6,6 +6,7 @@
  */
 
 import type { Metadata } from 'next'
+import { avecSite } from '@/lib/gc/titres'
 import { notFound } from 'next/navigation'
 import { AuthorCard } from '@/components/ui/AuthorCard'
 import { niche } from '@/niche.config'
@@ -66,7 +67,7 @@ export async function generateMetadata(
   if (!author) return {}
 
   return {
-    title: { absolute: `${author.name} — ${author.role} | ${niche.siteName}` },
+    title: { absolute: avecSite(`${author.name} — ${author.role}`, niche.siteName) },
     description: author.bio,
     alternates: { canonical: author.url },
     openGraph: {

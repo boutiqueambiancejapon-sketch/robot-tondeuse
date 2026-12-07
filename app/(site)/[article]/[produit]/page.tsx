@@ -5,6 +5,7 @@
  * Server Component · ISR 86400 s.
  */
 import { notFound } from 'next/navigation'
+import { avecSite } from '@/lib/gc/titres'
 import type { Metadata } from 'next'
 import { Collection } from '@/components/v2/gabarits/Collection'
 import { FicheProduit } from '@/components/v2/gabarits/FicheProduit'
@@ -50,7 +51,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const c = collection(article, produit)
   if (c)
     return {
-      title: { absolute: `${titreCollection(c)} | ${niche.siteName}` },
+      title: { absolute: avecSite(`${titreCollection(c)}`, niche.siteName) },
       description: `${titreCollection(c)} Note moyenne, prix médian, modèles notés sur 10 et comparateur, d’après les caractéristiques publiées.`,
       alternates: { canonical: `${SITE_URL}${adresseCollection(c.categorie, c.def)}` },
     }
@@ -58,7 +59,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   if (!p) return {}
   const nom = nomProduit(p)
   return {
-    title: { absolute: `${nom} : avis et caractéristiques | ${niche.siteName}` },
+    title: { absolute: avecSite(`${nom} : avis et caractéristiques`, niche.siteName) },
     description: description(nom),
     alternates: { canonical: `${SITE_URL}${adresseFiche(p)}` },
   }

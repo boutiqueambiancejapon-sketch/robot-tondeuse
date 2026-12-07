@@ -8,7 +8,12 @@ import { NoteA } from '../Note'
 import { PhotoA } from '../Photo'
 import { RadarA } from '../Radar'
 
-export const titreDuel = (x: ProduitA, y: ProduitA) => `${x.nom} ou ${y.nom} : lequel choisir ?`
+/** Titre du duel, 65 signes au plus (règle du propriétaire) : question complète, puis sans « lequel choisir », puis sans
+ *  la marque répétée dans le second nom. */
+export const titreDuel = (x: ProduitA, y: ProduitA) => {
+  const court = y.p.marque && y.nom.startsWith(`${x.p.marque} `) && x.p.marque === y.p.marque ? y.nom.slice(x.p.marque.length + 1) : y.nom
+  return [`${x.nom} ou ${y.nom} : lequel choisir ?`, `${x.nom} ou ${y.nom} ?`].find((t) => t.length <= 65) ?? `${x.nom} ou ${court} ?`
+}
 
 function verdict(x: ProduitA, y: ProduitA): string {
   const nx = x.note.note
