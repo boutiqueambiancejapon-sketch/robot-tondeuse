@@ -9,6 +9,7 @@ Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de 
 - **Titres** : les 10 duels sur 11 qui dépassaient 65 signes perdent « | Meilleur Vidéoprojecteur » (même règle `avecSite` que les fiches). Sous 1 280 px de large, le titre n'écrit plus « HD ».
 - Contrôles : types OK, lint 0 erreur, 546 tests OK sur 548. **Les 2 échecs existent déjà sur la branche en ligne, côté QRT** (`notes-fiches` Bosch Indego S+ 500 et `menu-v3` « page visée sans renvoi », apparus avec le lot 8) : **à corriger par les Fiches produits QRT ou le Dév**. Construction vidéoprojecteur OK. Étiquette `sauvegarde-20261207-vp-catalogue`.
 - **Suite (moi, nuit prochaine)** : 5 modèles par le rang Amazon (Optoma PH31, Wanbo Vali 1 Pro, Nebula Mars 3 Air, BenQ MW560, JMGO N1S, Epson EF-72…). **Architecte** : les 5 titres de guides dépassent encore 65 signes avec le nom du site ; « Distance vidéoprojecteur… » et « Vidéoprojecteur en plein jour… » n'ont ni chiffre ni question.
+- **En ligne (déploiement de 1 h 30 UTC vérifié)** : les 5 fiches répondent 200 avec JSON-LD Product, de 549 à 731 mots ; titres hors règle 23 → 13. **Architecte** : les pages marque créées seules pour une marque à 1 modèle noté sont ouvertes à Google sous 500 mots (`/videoprojecteur-xiaomi` 342, `/videoprojecteur-formovie` 469) : seuil de mots ou texte de marque à ajouter dans le moteur.
 
 ## 07/12/2026, lundi 1 h (heure de Paris) — Fiches produits QRT (lot 8 : 2 pages de gamme)
 
