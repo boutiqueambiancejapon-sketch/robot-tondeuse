@@ -48,9 +48,9 @@ export function racineA(slug: string): { meta: Metadata; page: React.ReactNode }
   if (slug === a.hub.slug) return { meta: meta(a.hub.titre, a.hub.description, `/${slug}`), page: <HubA a={a} f={f} /> }
   if (slug === a.guide.slug) return { meta: meta(a.guide.titre, a.guide.description, `/${slug}`), page: <GuideA a={a} f={f} /> }
   if (slug === a.collection.slug) return { meta: meta(a.collection.titre, a.collection.description, `/${slug}`), page: <CollectionToutA a={a} f={f} /> }
-  if (slug === INDEX_MARQUES) return { meta: meta('Marques de robots aspirateurs laveurs', 'Roborock, Dreame, Ecovacs, Mova, iRobot, Eufy : les gammes comparées sur leurs fiches officielles.', `/${slug}`), page: <MarquesIndexA a={a} f={f} /> }
+  if (slug === INDEX_MARQUES) return { meta: meta('Marques de robots aspirateurs laveurs', 'Roborock, Dreame, Ecovacs, Mova, iRobot, Eufy : les gammes notées sur leurs fiches officielles.', `/${slug}`), page: <MarquesIndexA a={a} f={f} /> }
   const m = marquesServies(a, f).find((x) => adresseMarque(a, x.id) === `/${slug}`)
-  if (m) return { meta: meta(`Robot aspirateur ${m.nom} : les gammes comparées`, `Les robots aspirateurs laveurs ${m.nom} notés sur 10 d’après la fiche officielle, prix Amazon datés.`, `/${slug}`), page: <MarqueA a={a} f={f} id={m.id} /> }
+  if (m) return { meta: meta(`Quel robot aspirateur ${m.nom} choisir ?`, `Les robots aspirateurs laveurs ${m.nom} notés sur 10 d’après la fiche officielle, prix Amazon datés.`, `/${slug}`), page: <MarqueA a={a} f={f} id={m.id} /> }
   const d = duelsServis(a, f).find((x) => slugDuel(x) === slug)
   const x = d && produitA(f, d.a)
   const y = d && produitA(f, d.b)

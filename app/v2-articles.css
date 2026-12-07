@@ -33,13 +33,15 @@
   .prose > h3 { font-size: 19px; line-height: 1.2; margin-top: 26px; }
   .prose > h4 { font-size: 17px; line-height: 1.25; margin-top: 20px; letter-spacing: -0.01em; }
   .prose strong { font-weight: 700; }
-  .prose ul:not([class]), .prose ol:not([class]) { padding-left: 22px; }
-  .prose ul:not([class]) { list-style: disc; }
-  .prose ol:not([class]) { list-style: decimal; }
-  .prose ul:not([class]) > li, .prose ol:not([class]) > li { padding-left: 4px; }
+  /* Listes stylées (propriétaire, 07/12/2026) : jamais la puce du navigateur. Pastille du thème sur la 1re ligne,
+     numéro rond pour les listes ordonnées, retrait réduit (contrôle : scripts/usine/qa-visuel.cjs « puce-navigateur »). */
+  .prose ul:not([class]), .prose ol:not([class]) { list-style: none; padding-left: 0; }
+  .prose ol:not([class]) { counter-reset: puce; }
+  .prose ul:not([class]) > li, .prose ol:not([class]) > li { position: relative; padding-left: 24px; }
   .prose ul:not([class]) > li + li, .prose ol:not([class]) > li + li { margin-top: 6px; }
-  .prose ul:not([class]) > li::marker { color: var(--moss); }
-  .prose ol:not([class]) > li::marker { font-weight: 700; }
+  .prose ul:not([class]) > li::before { content: ""; position: absolute; left: 4px; top: 0.62em; width: 7px; height: 7px; border-radius: 50%; background: var(--moss); }
+  .prose ol:not([class]) > li { counter-increment: puce; padding-left: 32px; }
+  .prose ol:not([class]) > li::before { content: counter(puce); position: absolute; left: 0; top: 0.1em; width: 22px; height: 22px; border-radius: 50%; background: var(--moss); color: var(--paper); font-size: 13px; font-weight: 700; line-height: 22px; text-align: center; }
   .prose li > ul:not([class]), .prose li > ol:not([class]) { margin-top: 6px; }
   .prose a:not([class]) { font-weight: 600; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; text-decoration-color: var(--copper); }
   .prose blockquote { padding: 14px 16px; border-radius: var(--r-s); background: var(--sage); font-size: 17px; }

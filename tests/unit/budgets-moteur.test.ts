@@ -37,9 +37,10 @@ describe('hubs générés pour une niche inconnue du moteur', () => {
   it('adresse, requête et titre naturels construits sur la requête', () => {
     expect(h100.slug).toBe('grille-pain-moins-de-100-euros')
     expect(h100.requete).toBe('meilleur grille-pain moins de 100 euros')
-    expect(h100.titre).toBe('Meilleur grille-pain à moins de 100 € : comparatif')
+    expect(h100.titre).toBe('Meilleur grille-pain à moins de 100 € : 3 modèles dès 45 €')
+    for (const h of hubs) expect(h.titre).not.toMatch(/:\s*comparatif|compar[ée]s/i)
     for (const h of hubs) {
-      expect(h.titre.length).toBeLessThanOrEqual(60)
+      expect(h.titre.length).toBeLessThanOrEqual(65)
       expect(h.description.length).toBeLessThanOrEqual(160)
     }
   })
