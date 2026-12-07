@@ -1,5 +1,5 @@
 {
- "releve": "2026-12-07T15:12Z",
+ "releve": "2026-12-07T19:11Z",
  "produits": {
   "benq-tk705i": {
    "fnac": {
@@ -27,7 +27,7 @@
   },
   "benq-tk710sti": {
    "fnac": {
-    "prix": 1698.57,
+    "prix": 1698.98,
     "url": "https://www.awin1.com/pclick.php?p=45438552750&a=1112904&m=12665",
     "nom": "Vidéoprojecteur Gaming et Home Cinéma BenQ TK710STi 4K UHD Blanc",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/77/90/8d/26054775/1505-1/tsp20261102113151/Videoprojecteur-Gaming-et-Home-Cinema-BenQ-TK710STi-4K-UHD-Blanc.jpg",
@@ -40,12 +40,12 @@
   "benq-w2720i": {
    "fnac": {
     "prix": 1699,
-    "url": "https://www.awin1.com/pclick.php?p=45436121964&a=1112904&m=12665",
+    "url": "https://www.awin1.com/pclick.php?p=45438513809&a=1112904&m=12665",
     "nom": "Vidéoprojecteur LED BenQ W2720i 4K UHD Noir",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/7a/90/8d/26054778/1505-1/tsp20260611070700/Videoprojecteur-LED-BenQ-W2720i-4K-UHD-Noir.jpg",
     "ean": "4718755094507",
     "date": "2026-12-07",
-    "livraison": 0,
+    "livraison": 7.99,
     "stock": true
    }
   },
@@ -246,7 +246,7 @@
     "prix": 199,
     "url": "https://www.awin1.com/pclick.php?p=45438623009&a=1112904&m=12665",
     "nom": "Vidéoprojecteur Xgimi Vibe One Gris avec batterie",
-    "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/94/b6/b7/28817044/1505-1/tsp20261121090402/Videoprojecteur-Xgimi-Vibe-One-Gris-avec-batterie.jpg",
+    "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/94/b6/b7/28817044/1505-1/tsp20261207093616/Videoprojecteur-Xgimi-Vibe-One-Gris-avec-batterie.jpg",
     "ean": "6935670510051",
     "date": "2026-12-07",
     "livraison": 0,
