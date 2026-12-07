@@ -189,6 +189,24 @@ export type FichesSite = {
   autresAmazon?: import('../lib/gc/autres').AutreModele[]
   /** Heure de chaque relevé (ISO), par enseigne (« Amazon », « Fnac »…) : affichée près du prix (gabarit C). */
   heures?: Record<string, string>
+  /** Tests publiés par la presse, par modèle (niches/<site>/presse.json) : section « Que disent les tests du … ? ». */
+  presse?: Record<string, TestPresse[]>
+}
+
+/** Un test publié par un média (jamais un essai du site) : lien, date de publication, date de lecture, une phrase. */
+export type TestPresse = {
+  media: string
+  url: string
+  /** Publication (AAAA-MM-JJ ou AAAA-MM), null si le média ne la donne pas. */
+  date: string | null
+  /** Note publiée par le média, recopiée telle quelle (« 4/5 »), sinon null. */
+  note: string | null
+  /** Une phrase, paraphrase fidèle de ce que le média retient. */
+  resume: string
+  /** Date à laquelle la page a été lue (AAAA-MM-JJ). */
+  lu_le: string
+  /** Courte citation exacte de la page, gardée pour la relecture (jamais affichée). */
+  preuve?: string
 }
 
 export type SiteNiche = {

@@ -1,0 +1,106 @@
+import fs from 'fs'
+import path from 'path'
+import { describe, expect, it } from 'vitest'
+import { renderToStaticMarkup } from 'react-dom/server'
+import { SITES } from '@/niches'
+import { produitsA } from '@/lib/ga/donnees'
+import { FicheC } from '@/components/gc/pages/Fiche'
+import { titreFiche } from '@/lib/gc/titres'
+import { le, pointsC } from '@/lib/gc/avis'
+import { controlerFaq, MOTS_METHODE } from '@/scripts/usine/regles-fiche.mjs'
+
+// Fiche « page avis » et FAQ en H3 (propriétaire, 07/12/2026) : règles vérifiées sur CHAQUE fiche de chaque site du
+// gabarit C, avec le catalogue du jour (pas de modèle précis, il peut sortir du flux).
+const sitesC = Object.entries(SITES).filter(([, s]) => s.gabaritC && s.fiches)
+const texte = (h: string) => h.replace(/<script[\s\S]*?<\/script>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;|&#x27;|&quot;|&amp;/g, (m) => ({ '&nbsp;': ' ', '&#x27;': "'", '&quot;': '"', '&amp;': '&' })[m] as string).replace(/\s+/g, ' ').trim()
+
+describe('élision devant un nom de modèle', () => {
+  it('l’Epson, le XGIMI', () => {
+    expect(le('Epson EH-LS650B')).toBe('l’Epson EH-LS650B')
+    expect(le('XGIMI Mira')).toBe('le XGIMI Mira')
+  })
+})
+
+describe.each(sitesC)('fiches « avis » : %s', (_site, s) => {
+  const f = s.fiches!
+  const c = s.gabaritC!
+  const tous = produitsA(f)
+  const pages = tous.map((x) => ({ x, html: renderToStaticMarkup(<FicheC c={c} f={f} x={x} />) }))
+
+  it('H1 « Avis <modèle> » et ligne des sources sous le titre', () => {
+    for (const { x, html } of pages) {
+      expect(texte(html.match(/<h1[^>]*>[\s\S]*?<\/h1>/)![0])).toBe(`Avis ${x.nom}`)
+      if (x.p.sources.length) expect(html).toContain(`D’après la fiche ${x.p.marque}`)
+    }
+  })
+
+  it('titre Google ≤ 65 signes, une des deux formes, jamais « test »', () => {
+    const formes = new Set<string>()
+    for (const { x } of pages) {
+      const t = titreFiche(f, x, 'Site')
+      expect(t.length, t).toBeLessThanOrEqual(65)
+      expect(t, t).not.toMatch(/\btest/i)
+      expect(t.startsWith(`Avis ${x.nom}`) || t.startsWith(`${x.nom} : avis`), t).toBe(true)
+      formes.add(t.startsWith('Avis') ? 'question' : 'liste')
+    }
+    expect(formes.size).toBe(2)
+  })
+
+  it('FAQ : questions en H3 dans le résumé, H2 « Questions fréquentes sur… », JSON-LD identique', () => {
+    for (const { x, html } of pages) {
+      expect(controlerFaq(html), x.nom).toEqual([])
+      expect(html).toContain(`Questions fréquentes sur ${le(x.nom)}`)
+    }
+  })
+
+  it('ni intertitre vide ni phrase de méthode ; « test » seulement dans la section presse', () => {
+    for (const { x, html } of pages) {
+      for (const m of html.matchAll(/<h([23])[^>]*>([\s\S]*?)<\/h\1>/g)) {
+        const h = texte(m[2])
+        expect(h.split(' ').length, `${x.nom} : H${m[1]} « ${h} »`).toBeGreaterThan(1)
+      }
+      const hors = texte(html.replace(/<section[^>]*aria-labelledby="presse"[\s\S]*?<\/section>/, '').replace(/<p class="fh-sources[^"]*">[^<]*<\/p>/, ''))
+      expect(MOTS_METHODE.exec(hors)?.[0] ?? null, x.nom).toBeNull()
+      expect(/\btests?\b/i.exec(hors)?.[0] ?? null, `${x.nom} : « test » hors presse`).toBeNull()
+    }
+  })
+
+  it('section presse seulement s’il y a des tests, avec lien et date de lecture', () => {
+    for (const { x, html } of pages) {
+      const n = f.presse?.[x.p.id]?.length ?? 0
+      expect(html.includes('aria-labelledby="presse"'), x.nom).toBe(n > 0)
+      if (n) expect(html).toMatch(/Lire le test sur [^<]+<\/a>[^<]*· lu le \d\d\/\d\d\/\d{4}/)
+    }
+  })
+
+  it('points forts et défauts : au moins un de chaque sur les modèles notés', () => {
+    for (const x of tous.filter((y) => y.note.note !== null)) {
+      const p = pointsC(f, x)
+      expect(p.forts.length + p.defauts.length, x.nom).toBeGreaterThan(0)
+    }
+  })
+
+  it('tests de presse : lien https, une phrase, lu le, aucun « notre test »', () => {
+    for (const [id, l] of Object.entries(f.presse ?? {})) {
+      expect(tous.some((x) => x.p.id === id), id).toBe(true)
+      for (const t of l) {
+        expect(t.url).toMatch(/^https:\/\//)
+        expect(t.lu_le).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+        expect(t.resume).not.toMatch(MOTS_METHODE)
+      }
+    }
+  })
+})
+
+describe('FAQ en H3 dans tout le code (propriétaire, 07/12/2026)', () => {
+  it('aucun <summary> ne porte directement une question de FAQ : tout passe par components/faq/Faq.tsx', () => {
+    const fautes: string[] = []
+    for (const d of ['app', 'components']) {
+      for (const f of fs.readdirSync(d, { recursive: true }).map(String).filter((f) => f.endsWith('.tsx'))) {
+        const src = fs.readFileSync(path.join(d, f), 'utf8')
+        if (/<summary[^>]*>\s*\{[^}]*\b(q|question)\b/.test(src)) fautes.push(`${d}/${f}`)
+      }
+    }
+    expect(fautes).toEqual([])
+  })
+})

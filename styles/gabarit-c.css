@@ -491,3 +491,43 @@
 .gc .ci-sous{font-weight: 700; margin: 0;}
 @media (min-width: 900px){.gc .ci-modeles .g-carte{grid-template-columns: 1fr; align-content: start;} .gc .ci-modeles .g-carte-photo{max-width: 180px;} .gc .calc-image{grid-template-columns: 1fr 1fr; column-gap: 28px;} .gc .calc-image .g-eti,.gc .ci-modeles{grid-column: 1 / -1;} .gc .ci-modeles{grid-template-columns: repeat(3, minmax(0, 1fr));} .gc .ci-sous,.gc .ci-modeles > .doux{grid-column: 1 / -1;}}
 .gc .ci-modeles > .doux a{color: inherit; text-decoration: underline;}
+
+/* ── Fiche « page avis » (propriétaire, 07/12/2026) : components/gc/pages/FicheAvis.tsx ───────────────────────────────
+   iPhone : titre, photo, prix et bouton, puis points forts ; ordinateur : photo et points forts à gauche, titre et achat
+   à droite (colonne collante). Pastilles à angles nets (pas de pilules), aucune couleur en dur. */
+.gc .fiche-avis .fh-g,.gc .fiche-avis .fh-d{display:contents}
+.gc .fiche-avis .fh-titre{order:1}
+.gc .fiche-avis .galerie{order:2}
+.gc .fiche-avis .meilleur{order:3}
+.gc .fiche-avis .versions{order:4}
+.gc .fiche-avis .fh-points{order:5}
+.gc .fiche-avis .galerie .grande{aspect-ratio:4 / 3}
+.gc .fh-titre h1{margin:2px 0 4px;font-size:26px}
+.gc .fh-sources{font-size:14px;margin-bottom:10px}
+.gc .fh-note{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;font-size:14px;margin-bottom:10px}
+.gc .fh-chiffre{font-size:15px}
+.gc .fh-chiffre b{font-size:26px;font-weight:600}
+.gc .pastilles{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.gc .pastilles li{font-size:13px;font-weight:600;line-height:1;padding:7px 9px;border:1px solid var(--c-ligne-forte);border-radius:4px;background:var(--c-plaque)}
+.gc .fh-points h2{font-size:18px;margin-bottom:10px}
+.gc .pf{display:grid;grid-template-columns:1fr;gap:12px}
+.gc .pf-liste{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.gc .pf-liste li{display:grid;grid-template-columns:22px 1fr;gap:8px;align-items:start;font-size:15px;line-height:1.4}
+.gc .pf-liste svg{width:20px;height:20px;margin-top:1px}
+.gc .presse{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.gc .presse li{border:1px solid var(--c-ligne);border-radius:var(--c-r);padding:14px 16px;display:grid;gap:6px}
+.gc .presse-tete{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.gc .presse-note{font-weight:600;white-space:nowrap}
+.gc .presse-pied{font-size:13px}
+.gc .presse-pied a{font-weight:600;color:var(--c-texte)}
+@media (min-width:720px){
+.gc .pf{grid-template-columns:1fr 1fr;gap:24px}
+.gc .presse{grid-template-columns:1fr 1fr}
+}
+@media (min-width:1024px){
+.gc .fiche-avis .fh-g,.gc .fiche-avis .fh-d{display:block}
+.gc .fiche-avis .fh-points{margin-top:22px}
+.gc .fiche-avis .galerie .grande{aspect-ratio:16 / 10}
+.gc .fiche-avis .fh-titre{margin-bottom:14px}
+.gc .fh-titre h1{font-size:32px}
+}

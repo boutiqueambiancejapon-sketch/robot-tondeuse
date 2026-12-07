@@ -7,6 +7,7 @@ import { dateFr } from '@/lib/ga/donnees'
 import { GUIDES, texteFaq, type Guide } from '@/lib/gc/guides'
 import type { TocItem } from '@/lib/toc'
 import { classeListe } from '../Listes'
+import { FaqQuestions } from '@/components/faq/Faq'
 
 export function EnBrefGuide({ points }: { points: string[] }) {
   if (!points.length) return null
@@ -64,12 +65,7 @@ export function FaqGuide({ faq }: { faq: { q: string; a: string }[] }) {
   return (
     <section className="sect" id="questions">
       <h2>Questions fréquentes</h2>
-      {qs.map((x) => (
-        <details key={x.q}>
-          <summary>{texteFaq(x.q)}</summary>
-          <p>{texteFaq(x.a)}</p>
-        </details>
-      ))}
+      <FaqQuestions items={qs.map((x) => ({ q: texteFaq(x.q), r: texteFaq(x.a) }))} />
     </section>
   )
 }

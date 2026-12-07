@@ -8,6 +8,7 @@ import { dateFr, euros, noteFr } from '@/lib/ga/format'
 import type { FichesSite } from '@/niches/types'
 import { valeursSalon } from './donnees'
 import { estUst, imageA, largeurDe, lumensVises, metres } from './salon'
+import { le, Le } from './avis'
 
 const nf = (n: number, d = 0) => n.toLocaleString('fr-FR', { maximumFractionDigits: d })
 const ratioFr = (r: number) => `${r.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 3 })}:1`
@@ -55,7 +56,8 @@ export type TexteFicheC = { pour: string | null; contre: string | null; inconnu:
 export function texteFicheC(f: FichesSite, x: ProduitA): TexteFicheC {
   const v = (c: string) => valeurA(f, x.p, c)
   const c = x.p.caracteristiques
-  const nom = x.p.modele
+  // Nom complet (marque comprise) : « le Horizon 20 Max » sans la marque se lisait comme un intertitre coupé (07/12/2026).
+  const nom = x.nom
   const ust = estUst(valeursSalon(x.p))
   const cent = reculPour(x, 100)
   const ust1 = classementA(f).find((y) => y.p.id !== x.p.id && estUst(valeursSalon(y.p)))
@@ -63,9 +65,9 @@ export function texteFicheC(f: FichesSite, x: ProduitA): TexteFicheC {
   const moinsCher = classementA(f).find((y) => y.p.id !== x.p.id && y.p.prix_eur && x.p.prix_eur && y.p.prix_eur < x.p.prix_eur - 100 && (y.note.note ?? 0) >= (x.note.note ?? 0))
 
   let contre: string | null = null
-  if (moinsCher) contre = `Vous voulez dépenser moins : le ${moinsCher.nom} est noté ${noteFr(moinsCher.note.note as number)}/10 pour ${euros(moinsCher.p.prix_eur as number)}.`
-  else if (ust && salon1) contre = `Le projecteur doit rester au fond de la pièce ou au plafond : celui-ci se pose à quelques centimètres du mur. Regardez plutôt le ${salon1.nom}.`
-  else if (!ust && cent && ust1) contre = `Il doit rester sur le meuble télé, contre le mur : il lui faut ${metres(cent)} de recul pour 100 pouces. Le ${ust1.nom} est fait pour ça.`
+  if (moinsCher) contre = `Vous voulez dépenser moins : ${le(moinsCher.nom)} est noté ${noteFr(moinsCher.note.note as number)}/10 pour ${euros(moinsCher.p.prix_eur as number)}.`
+  else if (ust && salon1) contre = `Le projecteur doit rester au fond de la pièce ou au plafond : celui-ci se pose à quelques centimètres du mur. Regardez plutôt ${le(salon1.nom)}.`
+  else if (!ust && cent && ust1) contre = `Il doit rester sur le meuble télé, contre le mur : il lui faut ${metres(cent)} de recul pour 100 pouces. ${Le(ust1.nom)} se pose à quelques centimètres du mur.`
 
   // Le prix vient du relevé Amazon, pas de la marque : il est dit à part.
   const manques = x.note.manques.filter((m) => m !== 'prix')
@@ -81,7 +83,7 @@ export function texteFicheC(f: FichesSite, x: ProduitA): TexteFicheC {
   const questions: { h2: string; p: string }[] = []
   if (cent) {
     questions.push({
-      h2: `À quelle distance du mur poser le ${nom} ?`,
+      h2: `À quelle distance du mur poser ${le(nom)} ?`,
       p: ust
         ? `À ${nf(cent * 100)} cm de l’objectif au mur pour une image de 100 pouces, d’après le rapport de projection publié par ${x.p.marque}. Le meuble doit être assez profond et le mur bien plat.`
         : `À ${metres(cent)} pour une image de 100 pouces (2,21 m de large), d’après le rapport de projection publié par ${x.p.marque}.${c.zoom_optique === 'oui' ? ' Le zoom optique laisse reculer un peu plus sans changer la taille.' : ' Sans zoom optique, on règle la taille en avançant ou en reculant le projecteur.'}`,
@@ -102,20 +104,19 @@ export function texteFicheC(f: FichesSite, x: ProduitA): TexteFicheC {
   }
   const lat = v('latence_ms')
   questions.push({
-    h2: `Le ${nom} convient-il pour jouer ?`,
+    h2: `${Le(nom)} convient-il pour jouer ?`,
     p: lat
       ? `${x.p.marque} annonce ${lat} de latence${c.latence_detail ? ` (${c.latence_detail})` : ''}. ${typeof c.latence_ms === 'number' && c.latence_ms <= 20 ? 'C’est assez court pour les jeux de tir et de course.' : 'Au-dessus de 20 ms, les jeux rapides se ressentent ; pour un jeu d’aventure, cela passe.'}`
       : `${x.p.marque} ne publie pas la latence sur la fiche lue. Pour jouer en ligne, prenez un modèle qui l’annonce sous 20 ms.`,
   })
-  if (contre) questions.push({ h2: `Pour qui le ${nom} est-il un mauvais choix ?`, p: contre })
 
   const faq: { q: string; r: string }[] = []
-  faq.push({ q: `Le ${x.nom} est-il vendu sur Amazon ?`, r: `Oui, le bouton mène à la fiche Amazon exacte (ASIN ${x.p.asin}).${x.p.prix_eur && x.p.prix_lu_le ? ` ${euros(x.p.prix_eur)} au relevé du ${dateFr(x.p.prix_lu_le)}.` : ' Le prix s’affiche sur Amazon au clic.'}` })
+  faq.push({ q: `${Le(x.nom)} est-il vendu sur Amazon ?`, r: `Oui, le bouton mène à la fiche Amazon exacte (ASIN ${x.p.asin}).${x.p.prix_eur && x.p.prix_lu_le ? ` ${euros(x.p.prix_eur)} au relevé du ${dateFr(x.p.prix_lu_le)}.` : ' Le prix s’affiche sur Amazon au clic.'}` })
   const om = x.p.offres ?? []
-  if (om.length) faq.push({ q: `Où acheter le ${nom} au meilleur prix ?`, r: `${om.map((o) => `${o.marchand} : ${euros(o.prix)} au relevé du ${dateFr(o.date)}`).join(' ; ')}.${x.p.prix_eur && x.p.prix_lu_le ? ` Amazon : ${euros(x.p.prix_eur)} au relevé du ${dateFr(x.p.prix_lu_le)}.` : ''} Les prix changent souvent : celui du marchand au clic fait foi.` })
+  if (om.length) faq.push({ q: `Où acheter ${le(nom)} au meilleur prix ?`, r: `${om.map((o) => `${o.marchand} : ${euros(o.prix)} au relevé du ${dateFr(o.date)}`).join(' ; ')}.${x.p.prix_eur && x.p.prix_lu_le ? ` Amazon : ${euros(x.p.prix_eur)} au relevé du ${dateFr(x.p.prix_lu_le)}.` : ''} Les prix changent souvent : celui du marchand au clic fait foi.` })
   faq.push({ q: `Combien de lumens annonce ${x.p.marque} ?`, r: lm ? `${nf(lm)} lumens ${c.lumens_norme ?? ''}, ${lignePreuveC(x)}.` : typeof c.lumens_sans_norme === 'number' ? `${nf(c.lumens_sans_norme)} lumens, sans norme de mesure citée (${lignePreuveC(x)}) : ce chiffre ne compte pas dans la note.` : 'La luminosité n’est pas publiée sur la fiche lue.' })
   const son = v('son_w')
-  faq.push({ q: `Faut-il une barre de son avec le ${nom} ?`, r: son ? `${x.p.marque} annonce ${son} de haut-parleurs. ${typeof c.son_w === 'number' && c.son_w >= 30 ? 'Assez pour un salon ; une barre de son reste utile pour les films d’action.' : 'Pour un film ou un match dans un salon, une barre de son ou un ampli change beaucoup.'}` : `La puissance des haut-parleurs n’est pas publiée sur la fiche lue.` })
+  faq.push({ q: `Faut-il une barre de son avec ${le(nom)} ?`, r: son ? `${x.p.marque} annonce ${son} de haut-parleurs. ${typeof c.son_w === 'number' && c.son_w >= 30 ? 'Assez pour un salon ; une barre de son reste utile pour les films d’action.' : 'Pour un film ou un match dans un salon, une barre de son ou un ampli change beaucoup.'}` : `La puissance des haut-parleurs n’est pas publiée sur la fiche lue.` })
   return { pour: x.p.pourQui ?? null, contre, inconnu, questions, faq }
 }
 

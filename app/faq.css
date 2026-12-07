@@ -1,0 +1,20 @@
+/*
+ * FAQ commune (components/faq/Faq.tsx, propriétaire 07/12/2026) : la question est un H3 dans le <summary>, l'icône
+ * plus/moins remplace le triangle du navigateur. Aucune couleur en dur : l'icône suit la couleur du texte (currentColor).
+ */
+details.faq-q > summary { list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 48px; padding: 10px 0; cursor: pointer; }
+details.faq-q > summary::-webkit-details-marker { display: none; }
+details.faq-q > summary::marker { content: ''; }
+details.faq-q > summary > h3 { flex: 1; margin: 0; font-family: inherit; font-size: 1.0625rem; line-height: 1.35; font-weight: 600; letter-spacing: normal; color: inherit; text-transform: none; }
+details.faq-q:not(.acc) > summary::after {
+  content: ''; flex: none; width: 26px; height: 26px; border: 1.5px solid currentColor; border-radius: 50%; opacity: 0.75;
+  background: linear-gradient(currentColor, currentColor) center / 10px 1.5px no-repeat, linear-gradient(currentColor, currentColor) center / 1.5px 10px no-repeat;
+  transition: transform 0.2s ease;
+}
+details.faq-q:not(.acc)[open] > summary::after { background: linear-gradient(currentColor, currentColor) center / 10px 1.5px no-repeat; transform: rotate(180deg); }
+details.faq-q > summary:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+details.faq-q > :not(summary) { margin: 0 0 14px; max-width: 72ch; }
+details.faq-q + details.faq-q { border-top: 1px solid color-mix(in srgb, currentColor 14%, transparent); }
+/* QRT garde son « + » cuivre (details.acc, app/v2.css) : la question en H3 prend la police du résumé. */
+details.faq-q.acc > summary > h3 { font: inherit; }
+@media (prefers-reduced-motion: reduce) { details.faq-q:not(.acc) > summary::after { transition: none; } }
