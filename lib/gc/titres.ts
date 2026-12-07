@@ -30,10 +30,12 @@ export function chiffres(f: FichesSite, items: ProduitA[]) {
 export function titreHub(base: string, f: FichesSite, items: ProduitA[], site: string) {
   const tete = base.split(/\s:\s/)[0]
   const { n, des } = chiffres(f, items)
+  // Titre en question (« Quel est le meilleur… ? », 07/12/2026) : pas de deux-points après le point d'interrogation.
+  const sep = tete.endsWith('?') ? ' ' : ' : '
   const t = premierQuiTient(
-    n >= 2 && des !== null && `${tete} : ${n} modèles dès ${euros(des)}`,
-    n >= 2 && `${tete} : ${n} modèles`,
-    n >= 2 && `${tete} : les ${n} meilleurs`,
+    n >= 2 && des !== null && `${tete}${sep}${n} modèles dès ${euros(des)}`,
+    n >= 2 && `${tete}${sep}${n} modèles`,
+    n >= 2 && `${tete}${sep}les ${n} meilleurs`,
     des !== null && `${tete}, dès ${euros(des)}`,
     tete,
   )
