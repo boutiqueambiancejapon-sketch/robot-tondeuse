@@ -95,6 +95,18 @@ Pour chaque type : **intention**, **SEO** (titre, H1, indexation, données struc
 - SEO : Article (auteur réel), FAQ ou HowTo quand il y a des étapes ; réponse en tête (2 lignes).
 - Maillage : 1 lien vers la collection ou le classement qui achète, 2 guides voisins.
 - CRO : encart « les modèles qui règlent ce problème » (3 cartes) au milieu du texte, pas en tête ; guide offert contre e-mail.
+- **Rythme, jamais de pavé (propriétaire, 07/12/2026)** : aucun guide ne publie 3 paragraphes de suite sans bloc visuel.
+  Le gabarit C le fait seul (`lib/gc/rythme.ts`, blocs `components/gc/GuideBlocs.tsx`) : chaque H2 = bande numérotée à fond
+  alterné ; liste d'étapes « Nom = calcul. Exemple » → encadré de calcul (étapes numérotées, résultat en gros) ; produit cité
+  (lien vers sa fiche ou nom exact) → carte avec photo, prix et bouton marchand ; carrousel des modèles liés (frontmatter
+  `produits`, puis les mieux notés de la catégorie) ; graphe SVG d'une caractéristique des fiches (unité citée 3 fois, ou
+  `graphe: <id>` dans le frontmatter, `graphe: non` pour aucun) ; « À retenir » (citation `>` ou balise `<ARetenir>`), et en
+  dernier recours le plus court des paragraphes d'une suite de 3. Au moins un bloc toutes les 2 sections.
+  Balises à la main possibles : `<CarteGuide id="…" />`, `<CarrouselGuide ids="a,b,c" />`, `<GrapheGuide champ="…" ids="…" />`,
+  `<Formule>` + `<Etape formule="…" resultat="…">détail</Etape>`, `<ARetenir>…</ARetenir>` (lignes vides autour du texte).
+  Rédacteurs : écrire dès le premier jet en sections courtes (2 paragraphes, puis liste, tableau, calcul ou produit cité).
+  Contrôles : `tests/unit/gc-rythme.test.tsx` (chaque guide de chaque site du gabarit C) et, sur les pages servies,
+  `node scripts/rythme-check.mjs <base>` (refuse 3 paragraphes de suite, H1 ou 1er paragraphe absents du HTML).
 
 ### 13-15. Bons plans, code promo, saison
 - SEO : bons plans indexés par catégorie, pas de page par offre ; code promo indexé seulement avec un code réel ; saison : une page par

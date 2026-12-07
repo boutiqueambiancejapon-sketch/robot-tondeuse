@@ -1,0 +1,161 @@
+/**
+ * Blocs visuels du corps des guides du gabarit C (07/12/2026, « jamais de pavé ») : bande numérotée par H2, encadré de
+ * calcul, carte produit, carrousel de cartes, graphe SVG et encadré « À retenir ». Insérés par lib/gc/rythme.ts ou
+ * écrits à la main dans le MDX. Tout est rendu côté serveur ; couleurs par variables du thème seulement.
+ */
+import type { ReactNode } from 'react'
+import Image from 'next/image'
+import Link from 'next/link'
+import { euros, noteFr, produitsA, type ProduitA } from '@/lib/ga/donnees'
+import { carteProduit, photos } from '@/lib/gc/cartes'
+import { valeurNum } from '@/lib/gc/rythme'
+import { avecPrix, chez, offresV2, releveTxt, voir } from '@/lib/gc/v2'
+import type { FichesSite } from '@/niches/types'
+import { Carte } from './Carte'
+
+export function Bande({ n, children }: { n?: string; children: ReactNode }) {
+  const i = Number(n) || 1
+  return (
+    <section className={`g-bande g-bande-${i % 2 ? 'a' : 'b'}`}>
+      <span className="g-num" aria-hidden="true">
+        {String(i).padStart(2, '0')}
+      </span>
+      {children}
+    </section>
+  )
+}
+
+export function Formule({ children }: { children: ReactNode }) {
+  return (
+    <div className="g-formule">
+      <p className="g-eti">Le calcul, étape par étape</p>
+      <ol>{children}</ol>
+    </div>
+  )
+}
+
+export function Etape({ formule, resultat, children }: { formule?: string; resultat?: string; children?: ReactNode }) {
+  return (
+    <li>
+      <span className="g-f-txt">
+        {formule && <b className="g-f-formule">{formule}</b>}
+        {children && <span className="g-f-detail">{children}</span>}
+      </span>
+      {resultat && <strong className="g-f-res">{resultat}</strong>}
+    </li>
+  )
+}
+
+export function ARetenir({ children }: { children: ReactNode }) {
+  return (
+    <aside className="g-retenir" aria-label="À retenir">
+      <p className="g-eti">À retenir</p>
+      {children}
+    </aside>
+  )
+}
+
+const trouve = (f: FichesSite, ids: string) => {
+  const tous = produitsA(f)
+  return ids
+    .split(',')
+    .map((id) => tous.find((x) => x.p.id === id.trim()))
+    .filter((x): x is ProduitA => Boolean(x))
+}
+
+export function CarteGuide({ f, id }: { f: FichesSite; id?: string }) {
+  const x = id ? trouve(f, id)[0] : undefined
+  if (!x) return null
+  const offres = offresV2(f, x.p)
+  const b = avecPrix(offres)[0]
+  const lien = b ?? (x.p.horsVente ? undefined : offres[0])
+  const img = photos(x)[0]
+  return (
+    <div className="g-carte">
+      <Link className="g-carte-photo" href={x.href} tabIndex={-1} aria-hidden="true">
+        {img ? <Image src={img.src} alt="" width={160} height={120} loading="lazy" unoptimized /> : null}
+      </Link>
+      <div className="g-carte-corps">
+        <Link className="g-carte-nom" href={x.href}>
+          {x.nom}
+        </Link>
+        <span className="g-carte-note">{x.note.note !== null ? `${noteFr(x.note.note)}/10 au barème` : 'Pas de note'}</span>
+        {b ? (
+          <span className="g-carte-prix">
+            <strong>{euros(b.prix as number)}</strong> {chez(b.marchand)}, {releveTxt(b)}
+          </span>
+        ) : null}
+        {lien && (
+          <a className="btn btn-achat" rel="sponsored nofollow noopener" target="_blank" href={lien.go}>
+            {voir(lien.marchand)}
+          </a>
+        )}
+      </div>
+    </div>
+  )
+}
+
+export function CarrouselGuide({ f, ids }: { f: FichesSite; ids?: string }) {
+  const xs = ids ? trouve(f, ids) : []
+  if (xs.length < 3) return null
+  return (
+    <div className="g-carrousel">
+      <p className="g-eti">Les modèles liés à ce guide</p>
+      <div className="g-defile" role="list">
+        {xs.map((x) => (
+          <div role="listitem" key={x.p.id}>
+            <Carte d={{ ...carteProduit(f, x), cmp: false }} />
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+const jj = (d: string) => d.split('-').reverse().join('/')
+const periode = (l: string[]) => (!l.length ? '' : l[0] === l[l.length - 1] ? `, fiches lues le ${jj(l[0])}` : `, fiches lues entre le ${jj(l[0])} et le ${jj(l[l.length - 1])}`)
+const nf = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 2 })
+
+export function GrapheGuide({ f, champ, ids }: { f: FichesSite; champ?: string; ids?: string }) {
+  const c = f.caracteristiques.find((x) => x.id === champ)
+  if (!c || !ids) return null
+  const norme = f.caracteristiques.some((x) => x.id === `${c.id}_norme`)
+  const rangs = trouve(f, ids)
+    .map((x) => ({ x, v: valeurNum(x, c.id) }))
+    .filter((r): r is { x: ProduitA; v: number } => r.v !== null)
+    .sort((a, b) => b.v - a.v)
+    .slice(0, 8)
+  if (rangs.length < 3) return null
+  const max = Math.max(...rangs.map((r) => r.v))
+  const L = 340
+  const H = 30 + rangs.length * 40
+  const lus = rangs.flatMap((r) => r.x.p.sources.map((s) => s.lu_le)).filter(Boolean).sort()
+  return (
+    <figure className="g-graphe">
+      <figcaption className="g-eti">
+        {c.label}
+        {c.unite ? ` (${c.unite})` : ''}, selon les fiches officielles
+      </figcaption>
+      <svg viewBox={`0 0 ${L} ${H}`} role="img" aria-label={`${c.label} : ${rangs.map((r) => `${r.x.nom} ${nf.format(r.v)}`).join(', ')}`}>
+        {rangs.map((r, i) => {
+          const y = 14 + i * 40
+          const w = Math.max(4, (r.v / max) * (L - 80))
+          const n = norme ? r.x.p.caracteristiques[`${c.id}_norme`] : null
+          return (
+            <g key={r.x.p.id}>
+              <text x="0" y={y} className="g-gr-nom">
+                {r.x.nom}
+                {typeof n === 'string' && n ? ` (${n})` : ''}
+              </text>
+              <rect x="0" y={y + 6} width={w} height="14" rx="3" className={i === 0 ? 'g-gr-barre g-gr-haut' : 'g-gr-barre'} />
+              <text x={w + 6} y={y + 18} className="g-gr-val">
+                {nf.format(r.v)}
+              </text>
+            </g>
+          )
+        })}
+      </svg>
+      <p className="g-gr-source">Valeurs publiées par les fabricants{periode(lus)}.</p>
+    </figure>
+  )
+}

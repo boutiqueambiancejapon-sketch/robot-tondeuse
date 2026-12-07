@@ -1,0 +1,59 @@
+import fs from 'fs'
+import path from 'path'
+import { describe, expect, it } from 'vitest'
+import { blocs, controleRythme, etape, formuleDeListe, pourControle, produitsCites, rythmer } from '@/lib/gc/rythme'
+import { produitsA } from '@/lib/ga/donnees'
+import { dossierGuides, guideDe, guidesDe } from '@/lib/gc/guides'
+import { SITES } from '@/niches'
+
+// Guides sans pavés (propriétaire, 07/12/2026) : aucun guide ne publie 3 paragraphes de suite sans bloc visuel.
+const sitesC = Object.entries(SITES).filter(([, s]) => s.gabaritC && s.fiches)
+const RACINE = process.cwd()
+
+describe('rythme des guides : briques', () => {
+  it('découpe les blocs : paragraphes, listes, tableaux, titres', () => {
+    const b = blocs('Intro\nsuite\n\n## Titre\n\n- a\n- b\n\n| x |\n|---|\n\nFin.')
+    expect(b.map((x) => x.type)).toEqual(['p', 'h2', 'liste', 'tableau', 'p'])
+  })
+  it('compte la plus longue suite de paragraphes', () => {
+    expect(controleRythme('A.\n\nB.\n\nC.').max).toBe(3)
+    expect(controleRythme('A.\n\nB.\n\n- x\n\nC.').max).toBe(2)
+    expect(controleRythme(pourControle('A.\n\nB.\n\n<ARetenir>\n\nC.\n\n</ARetenir>')).max).toBe(2)
+  })
+  it('formule : étapes, résultat en gros, rien si ce n’est pas un calcul', () => {
+    expect(etape('- Largeur = distance ÷ rapport. À 3 m : 3 ÷ 1,2 = 2,50 m.')).toEqual({ formule: 'Largeur = distance ÷ rapport', detail: 'À 3 m : 3 ÷ 1,2 = 2,50 m.', resultat: '2,50 m' })
+    expect(etape('- Diagonale = largeur × 1,147. Ici, 2,87 m, soit 113 pouces (1 pouce = 2,54 cm).')?.resultat).toBe('113 pouces')
+    expect(etape('- Une phrase sans calcul.')).toBeNull()
+    expect(formuleDeListe('- A = b ÷ c. Ici, 2 m.\n- D = e × 2. Ici, 4 m.')).toMatch(/^<Formule>[\s\S]*<Etape formule="A = b ÷ c" resultat="2 m">/)
+    expect(formuleDeListe('- A = b ÷ c. Ici, 2 m.\n- Pas un calcul.')).toBeNull()
+  })
+})
+
+describe.each(sitesC)('rythme des guides : %s', (site, s) => {
+  const f = s.fiches!
+  const dossier = dossierGuides(site)
+  const tous = produitsA(f)
+  it('un nom court contenu dans un nom plus long ne donne pas deux produits', () => {
+    const long = tous.find((x) => tous.some((y) => y !== x && x.nom.startsWith(`${y.nom} `)))
+    if (long) expect(produitsCites(`Le ${long.nom} brille.`, tous).map((x) => x.p.id)).toEqual([long.p.id])
+  })
+  it.each(guidesDe(dossier).map((g) => [g.slug]))('%s : jamais 3 paragraphes de suite, un bloc toutes les 2 sections, aucune balise inconnue', (slug) => {
+    const { meta, content } = guideDe(dossier, slug)!
+    const out = rythmer(content, f, { produits: meta.produits, graphe: meta.graphe })
+    const c = controleRythme(pourControle(out))
+    expect(c.max, `suite de ${c.max} paragraphes : « ${c.extrait} »`).toBeLessThan(3)
+    const bandes = out.split('<Bande ').slice(1)
+    for (let i = 0; i + 1 < bandes.length; i += 2) expect(/<(CarteGuide|CarrouselGuide|GrapheGuide|Formule|ARetenir)\b/.test(bandes[i] + bandes[i + 1]), `sections ${i + 1}-${i + 2}`).toBe(true)
+    for (const id of [...out.matchAll(/<CarteGuide id="([^"]+)"/g)].map((m) => m[1])) expect(tous.some((x) => x.p.id === id), id).toBe(true)
+    expect(new Set([...out.matchAll(/<CarteGuide id="([^"]+)"/g)].map((m) => m[1])).size).toBe((out.match(/<CarteGuide /g) ?? []).length)
+  })
+})
+
+describe('code commun', () => {
+  it('aucune couleur en dur dans les blocs des guides', () => {
+    const css = fs.readFileSync(path.join(RACINE, 'styles/gabarit-c.css'), 'utf8')
+    const bloc = css.slice(css.indexOf('Guides sans pavés'))
+    expect(bloc).not.toMatch(/#[0-9a-f]{3,8}\b|rgba?\(/i)
+    expect(fs.readFileSync(path.join(RACINE, 'components/gc/GuideBlocs.tsx'), 'utf8')).not.toMatch(/#[0-9a-f]{6}\b|rgba?\(/i)
+  })
+})

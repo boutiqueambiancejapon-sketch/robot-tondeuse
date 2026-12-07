@@ -19,7 +19,7 @@ type Props = { f: FichesSite; g: Guide; content: string; tous: Guide[]; siteUrl:
 
 export async function GuideArticleC({ f, g, content, tous, siteUrl, siteName, theme }: Props) {
   const toc = extractToc(content)
-  const corps = await corpsGuide(content)
+  const corps = await corpsGuide(content, f, { produits: g.produits, graphe: g.graphe })
   const achat = produitPousse(f, g.produits)
   // Guides liés : d'abord ceux du même thème, puis les plus récents.
   const lies = guidesLies([...tous.filter((x) => x.theme === g.theme), ...tous.filter((x) => x.theme !== g.theme)], g.slug)

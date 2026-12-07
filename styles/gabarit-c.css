@@ -311,7 +311,6 @@
 .gc .g-prose p,.gc .g-prose li{max-width: 72ch;}
 .gc .g-prose p{margin-top: 12px;}
 .gc .g-prose ul,.gc .g-prose ol{display: grid; gap: 6px; padding-left: 22px; margin-top: 12px;}
-.gc .g-prose blockquote{border-left: 3px solid var(--c-mais); padding-left: 14px; margin-top: 14px; color: var(--c-doux);}
 .gc .g-prose .defile{margin-top: 16px;}
 .gc .g-achat{border: 1px solid var(--c-ligne-forte); border-radius: var(--c-r); padding: 16px; display: grid; gap: 10px;}
 .gc .g-achat .g-eti{margin: 0;}
@@ -402,3 +401,53 @@
 .gc .mag-derniers li a{flex: 1 1 100%; font-weight: 600; color: var(--c-titre); text-decoration: none; padding-left: calc(1.2em + 10px);}
 .gc .mag-derniers li a:hover{text-decoration: underline;}
 .gc .mag-date{color: var(--c-doux); font-size: .85rem;}
+
+/* Guides sans pavés (07/12/2026) : bandes numérotées, calcul, cartes, carrousel, graphe, « À retenir »
+   (components/gc/GuideBlocs.tsx, insérés par lib/gc/rythme.ts). Couleurs du thème seulement ; une niche peut
+   changer les fonds par --c-bande-a et --c-bande-b dans son theme.css. */
+.gc .g-prose .g-bande{position: relative; margin: 22px 0 0; padding: 22px 16px 22px; border-radius: var(--c-r); background: var(--c-bande-a, var(--c-lavande));}
+.gc .g-prose .g-bande-b{background: var(--c-bande-b, var(--c-plaque));}
+.gc .g-prose .g-bande > h2{margin-top: 6px;}
+.gc .g-prose .g-bande > :first-child + h2{margin-top: 6px;}
+.gc .g-num{display: inline-flex; align-items: center; justify-content: center; min-width: 40px; height: 40px; padding: 0 8px; border-radius: 999px; background: var(--c-nuit); color: var(--c-mais); font: 700 16px/1 var(--c-titre); font-variant-numeric: tabular-nums;}
+.gc .g-prose .defile{background: var(--c-blanc); border-radius: var(--c-r);}
+.gc .g-formule,.gc .g-retenir,.gc .g-carte,.gc .g-graphe,.gc .g-carrousel{margin-top: 16px;}
+.gc .g-formule{background: var(--c-nuit); color: var(--c-blanc); border-radius: var(--c-r); padding: 16px;}
+.gc .g-formule .g-eti{color: var(--c-sur-nuit);}
+.gc .g-prose .g-formule ol{list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; counter-reset: etape;}
+.gc .g-prose .g-formule li{counter-increment: etape; display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 4px 12px; align-items: start; max-width: none; padding: 12px; border-radius: 6px; background: var(--c-nuit-2);}
+.gc .g-formule li::before{content: counter(etape); grid-row: span 2; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 999px; background: var(--c-mais); color: var(--c-nuit); font-weight: 700;}
+.gc .g-f-txt{display: grid; gap: 4px; min-width: 0;}
+.gc .g-f-formule{font-size: 17px; color: var(--c-blanc);}
+.gc .g-f-detail{font-size: 15px; color: var(--c-sur-nuit);}
+.gc .g-f-res{grid-column: 2; font: 800 30px/1.1 var(--c-corps); color: var(--c-mais); font-variant-numeric: tabular-nums;}
+.gc .g-retenir{background: var(--c-mais-clair); color: var(--c-nuit); border-radius: var(--c-r); padding: 14px 16px;}
+.gc .g-retenir .g-eti{color: var(--c-nuit); margin-bottom: 4px;}
+.gc .g-prose .g-retenir p{margin-top: 0;}
+.gc .g-carte{display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 14px; align-items: center; background: var(--c-blanc); border: 1px solid var(--c-ligne); border-radius: var(--c-r); padding: 12px;}
+.gc .g-carte-photo{display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 3; background: var(--c-plaque); border-radius: 6px;}
+.gc .g-carte-photo img{width: 88%; height: 88%; object-fit: contain; mix-blend-mode: multiply;}
+.gc .g-carte-corps{display: grid; gap: 4px; min-width: 0;}
+.gc .g-carte-nom{font-weight: 700; text-decoration: none; color: var(--c-texte);}
+.gc .g-carte-nom:hover{text-decoration: underline;}
+.gc .g-carte-note,.gc .g-carte-prix{font-size: 14px; color: var(--c-doux);}
+.gc .g-carte-prix strong{font-size: 18px; color: var(--c-texte); font-variant-numeric: tabular-nums;}
+.gc .g-carte .btn{justify-self: start; margin-top: 4px;}
+.gc .g-defile{display: grid; grid-auto-flow: column; grid-auto-columns: minmax(240px, 78%); gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; overscroll-behavior-x: contain;}
+.gc .g-defile > div{scroll-snap-align: start; display: flex;}
+.gc .g-defile .carte{width: 100%;}
+.gc .g-graphe{background: var(--c-blanc); border-radius: var(--c-r); padding: 14px 16px; margin-left: 0; margin-right: 0;}
+.gc .g-graphe svg{display: block; width: 100%; max-width: 560px; height: auto; margin-top: 6px;}
+.gc .g-gr-nom{font: 600 13px var(--c-corps); fill: var(--c-texte);}
+.gc .g-gr-val{font: 700 13px var(--c-corps); fill: var(--c-texte);}
+.gc .g-gr-barre{fill: var(--c-ligne-forte);}
+.gc .g-gr-haut{fill: var(--c-mais);}
+.gc .g-prose .g-gr-source{font-size: 13px; color: var(--c-doux); margin-top: 6px;}
+@media (min-width: 720px){
+.gc .g-prose .g-bande{padding: 28px 32px;}
+.gc .g-carte{grid-template-columns: 140px minmax(0, 1fr);}
+.gc .g-defile{grid-auto-columns: minmax(240px, 42%);}
+.gc .g-prose .g-formule li{grid-template-columns: 32px minmax(0, 1fr) auto; align-items: center;}
+.gc .g-formule li::before{grid-row: auto;}
+.gc .g-f-res{grid-column: 3; text-align: right;}
+}

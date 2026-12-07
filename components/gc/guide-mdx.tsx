@@ -2,23 +2,39 @@
  * Corps MDX d'un guide du gabarit C. Compilation minimale : pas les encarts de QRT (pièces de robot tondeuse,
  * calendrier du gazon) de components/blog/compile-article. Mêmes liens et mêmes ancres de H2 que les articles de QRT
  * (lien interne, lien marchand affilié, sinon texte simple ; ancre = lib/toc.ts).
+ * Rythme (07/12/2026) : le texte passe d'abord par lib/gc/rythme.ts (bandes, formules, cartes, carrousel, graphe,
+ * « À retenir »), dont les balises sont servies par components/gc/GuideBlocs.tsx.
  */
 import type { ReactNode } from 'react'
 import { compileMDX } from 'next-mdx-remote/rsc'
 import remarkGfm from 'remark-gfm'
 import { mdxComponents } from '@/components/blog/mdx-components'
+import { rythmer, type OptionsRythme } from '@/lib/gc/rythme'
+import type { FichesSite } from '@/niches/types'
+import { ARetenir, Bande, CarrouselGuide, CarteGuide, Etape, Formule, GrapheGuide } from './GuideBlocs'
 
-const composants = {
-  a: mdxComponents.a,
-  h2: mdxComponents.h2,
-  table: ({ children }: { children: ReactNode }) => (
-    <div className="defile">
-      <table className="tableau">{children}</table>
-    </div>
-  ),
+function composants(f: FichesSite | null) {
+  return {
+    a: mdxComponents.a,
+    h2: mdxComponents.h2,
+    table: ({ children }: { children: ReactNode }) => (
+      <div className="defile">
+        <table className="tableau">{children}</table>
+      </div>
+    ),
+    // Citation Markdown (« > ») : même encadré coloré que « À retenir », jamais un liseré sur le côté.
+    blockquote: ARetenir,
+    Bande,
+    Formule,
+    Etape,
+    ARetenir,
+    CarteGuide: (p: { id?: string }) => (f ? <CarteGuide f={f} {...p} /> : null),
+    CarrouselGuide: (p: { ids?: string }) => (f ? <CarrouselGuide f={f} {...p} /> : null),
+    GrapheGuide: (p: { champ?: string; ids?: string }) => (f ? <GrapheGuide f={f} {...p} /> : null),
+  }
 }
 
-export async function corpsGuide(source: string): Promise<ReactNode> {
-  const { content } = await compileMDX({ source, options: { mdxOptions: { remarkPlugins: [remarkGfm] } }, components: composants })
+export async function corpsGuide(source: string, f: FichesSite | null = null, opts: OptionsRythme = {}): Promise<ReactNode> {
+  const { content } = await compileMDX({ source: rythmer(source, f, opts), options: { mdxOptions: { remarkPlugins: [remarkGfm] } }, components: composants(f) })
   return content
 }
