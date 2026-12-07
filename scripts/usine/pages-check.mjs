@@ -93,7 +93,7 @@ export function controler(html) {
     if (ETIQUETTES.test(h)) out.push(['intertitre-etiquette', `H${m[1]} « ${h} »`])
   }
   // FAQ (07/12/2026) : questions en H3 dans le résumé, icône stylée, JSON-LD identique ; H2 « … sur <sujet> » en alerte.
-  for (const d of controlerFaq(main + (html.match(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g) ?? []).join(''))) out.push([d.startsWith('H2') ? 'faq-h2-sujet' : 'faq-h3', d])
+  for (const d of controlerFaq(main + (html.match(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g) ?? []).join(''), { sujet: true })) out.push([d.startsWith('H2') ? 'faq-h2-sujet' : 'faq-h3', d])
   for (const m of main.matchAll(/<h([23])[\s>][\s\S]*?<\/h\1>/gi)) {
     const h = texte(m[0])
     if (!h || /^(le|la|les|l'|l’|du|des|un|une|au|aux)$/i.test(h)) out.push(['intertitre-vide', `H${m[1]} « ${h} »`])

@@ -2,7 +2,7 @@
  * Règles communes des fiches et des FAQ (propriétaire, 07/12/2026), partagées par les tests (tests/unit/fiche-avis.test.tsx)
  * et le contrôle des pages servies (scripts/usine/pages-check.mjs).
  */
-const texte = (h) => h.replace(/<[^>]+>/g, ' ').replace(/&nbsp;|&#160;/g, ' ').replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim()
+const texte = (h) => h.replace(/<[^>]+>/g, ' ').replace(/&nbsp;|&#160;/g, ' ').replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim()
 
 /** Formules de méthode qui sonnent IA, interdites sur les fiches (correction du propriétaire, 07/12/2026). */
 export const MOTS_METHODE = /\bverdicts?\b|\btests? chiffr[ée]s?\b|\bnotre test\b|\btest[ée]e?s? par nous\b|\banalyse\b|\bm[ée]thodologie\b|\ben chiffres\b|\bd[ée]cryptage\b|\bpass[ée]e?s? au crible\b|\bsous la loupe\b/i
