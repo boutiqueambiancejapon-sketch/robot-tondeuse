@@ -91,7 +91,7 @@ export function Derniers({ items, n = 8 }: { items: LienTheme[]; n?: number }) {
   return (
     <section className="mag-derniers" aria-labelledby="derniers">
       <h2 id="derniers">Derniers articles</h2>
-      <ol>
+      <ol className="mag-liste">
         {recents(items).slice(0, n).map((it) => (
           <li key={it.href}>
             <span className="mag-date">{it.date ? dateFr(it.date) : ''}</span>

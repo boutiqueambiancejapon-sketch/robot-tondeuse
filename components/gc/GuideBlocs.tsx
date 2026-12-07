@@ -29,7 +29,7 @@ export function Formule({ children }: { children: ReactNode }) {
   return (
     <div className="g-formule">
       <p className="g-eti">Le calcul, étape par étape</p>
-      <ol>{children}</ol>
+      <ol className="etapes">{children}</ol>
     </div>
   )
 }

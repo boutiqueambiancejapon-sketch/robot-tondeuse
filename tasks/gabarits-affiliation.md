@@ -107,6 +107,11 @@ Pour chaque type : **intention**, **SEO** (titre, H1, indexation, données struc
   Rédacteurs : écrire dès le premier jet en sections courtes (2 paragraphes, puis liste, tableau, calcul ou produit cité).
   Contrôles : `tests/unit/gc-rythme.test.tsx` (chaque guide de chaque site du gabarit C) et, sur les pages servies,
   `node scripts/rythme-check.mjs <base>` (refuse 3 paragraphes de suite, H1 ou 1er paragraphe absents du HTML).
+- **Listes toujours stylées (propriétaire, 07/12/2026)** : jamais la puce par défaut (Tailwind la retire, il reste un retrait
+  vide). `components/gc/Listes.tsx` : liste à puces → `puces` (pastille du thème alignée sur la 1re ligne), plus de 4 éléments
+  de 40 signes au plus → `puces grille`, liste numérotée → `nums` (numéro rond), sommaire → `nums sommaire`, calcul → `etapes`.
+  Les listes Markdown des guides reçoivent la classe seules ; un composant écrit à la main la pose lui-même. Les deux contrôles
+  ci-dessus refusent toute liste sans ces classes. Le titre est dans la colonne de gauche : le sommaire collant démarre à sa hauteur.
 
 ### 13-15. Bons plans, code promo, saison
 - SEO : bons plans indexés par catégorie, pas de page par offre ; code promo indexé seulement avec un code réel ; saison : une page par

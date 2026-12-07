@@ -11,12 +11,16 @@ import remarkGfm from 'remark-gfm'
 import { mdxComponents } from '@/components/blog/mdx-components'
 import { rythmer, type OptionsRythme } from '@/lib/gc/rythme'
 import type { FichesSite } from '@/niches/types'
+import { ListeNums, ListePuces } from './Listes'
 import { ARetenir, Bande, CarrouselGuide, CarteGuide, Etape, Formule, GrapheGuide } from './GuideBlocs'
 
 function composants(f: FichesSite | null) {
   return {
     a: mdxComponents.a,
     h2: mdxComponents.h2,
+    // Listes stylées (07/12/2026) : jamais la puce par défaut du navigateur.
+    ul: ListePuces,
+    ol: ListeNums,
     table: ({ children }: { children: ReactNode }) => (
       <div className="defile">
         <table className="tableau">{children}</table>

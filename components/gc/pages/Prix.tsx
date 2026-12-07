@@ -12,6 +12,7 @@ import { FaqHub } from '../FaqHub'
 import { LiensBudgets } from './Budgets'
 import { MAJ_PRIX } from './Hub'
 import { PageListe, Sections, TeteListe } from './Liste'
+import { classeListe } from '../Listes'
 
 const maj = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 
@@ -24,7 +25,7 @@ export function PrixC({ c, f, p }: { c: SiteC; f: FichesSite; p: PagePrix }) {
       {p.retenir.length > 0 && (
         <aside className="g-bref" aria-label="En bref">
           <p className="g-eti">En bref</p>
-          <ul>
+          <ul className={classeListe(false, p.retenir)}>
             {p.retenir.map((x) => (
               <li key={x.slice(0, 50)}>{x}</li>
             ))}

@@ -32,7 +32,7 @@
 .acc-sources { font-size: .85rem; color: var(--text-secondary); }
 .acc-bloc { margin: 28px 0; padding: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); color: var(--forest-deep); }
 .acc-bloc.acc-bloc h2 { margin: 0 0 6px; font-size: 1.2rem; }
-.acc-bloc ul { margin: 6px 0; padding-left: 1.2em; }
+.acc-bloc ul { margin: 6px 0; padding-left: 1.2em; list-style: disc; }
 @media (min-width: 760px) { .acc-grille { grid-template-columns: 1fr 1fr; } .acc-carte { grid-template-columns: 120px 1fr; } .acc-carte img, .acc-sans-photo { width: 120px; height: 120px; } }
 @media (min-width: 1200px) { .acc-grille { grid-template-columns: 1fr 1fr 1fr; } }
 .acc-apres { padding-top: 0; padding-bottom: 8px; }

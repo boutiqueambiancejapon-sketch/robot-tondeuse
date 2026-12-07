@@ -6,13 +6,14 @@ import Link from 'next/link'
 import { dateFr } from '@/lib/ga/donnees'
 import { GUIDES, texteFaq, type Guide } from '@/lib/gc/guides'
 import type { TocItem } from '@/lib/toc'
+import { classeListe } from '../Listes'
 
 export function EnBrefGuide({ points }: { points: string[] }) {
   if (!points.length) return null
   return (
     <aside className="g-bref" aria-label="En bref">
       <p className="g-eti">En bref</p>
-      <ul>
+      <ul className={classeListe(false, points)}>
         {points.map((p) => (
           <li key={p.slice(0, 60)}>{texteFaq(p)}</li>
         ))}
@@ -23,7 +24,7 @@ export function EnBrefGuide({ points }: { points: string[] }) {
 
 function Liens({ toc }: { toc: TocItem[] }) {
   return (
-    <ol>
+    <ol className="nums sommaire">
       {toc.map((t) => (
         <li key={t.id}>
           <a href={`#${t.id}`}>{texteFaq(t.text)}</a>

@@ -24,7 +24,7 @@ export function PageAccessoire({ s, soeurs, principaux, jour, jsonLd }: { s: Pag
       {p.intro.slice(0, 1).map((t) => <p key={t} className="acc-chapo">{t}</p>)}
       <section className="acc-retenir" aria-label="À retenir">
         <h2>À retenir</h2>
-        <ul>{p.retenir.map((t) => <li key={t}>{t}</li>)}</ul>
+        <ul className="puces">{p.retenir.map((t) => <li key={t}>{t}</li>)}</ul>
       </section>
       {p.intro.slice(1).map((t) => <p key={t}>{t}</p>)}
       <section>
@@ -43,7 +43,7 @@ export function PageAccessoire({ s, soeurs, principaux, jour, jsonLd }: { s: Pag
         <section key={x.h2}>
           <h2>{x.h2}</h2>
           {x.paragraphes.map((t) => <p key={t}>{t}</p>)}
-          {x.liste && <ul>{x.liste.map((t) => <li key={t}>{t}</li>)}</ul>}
+          {x.liste && <ul className="puces">{x.liste.map((t) => <li key={t}>{t}</li>)}</ul>}
         </section>
       ))}
       {(autres.length > 0 || p.liens?.length) && (
@@ -67,7 +67,7 @@ export function PageAccessoire({ s, soeurs, principaux, jour, jsonLd }: { s: Pag
       {p.sources?.length ? (
         <section className="acc-sources">
           <h2>Sources</h2>
-          <ul>{p.sources.map((x) => <li key={x.label}>{x.label}, lu le {new Date(x.lu_le).toLocaleDateString('fr-FR', { timeZone: 'Europe/Paris' })}</li>)}</ul>
+          <ul className="puces">{p.sources.map((x) => <li key={x.label}>{x.label}, lu le {new Date(x.lu_le).toLocaleDateString('fr-FR', { timeZone: 'Europe/Paris' })}</li>)}</ul>
         </section>
       ) : null}
     </main>
