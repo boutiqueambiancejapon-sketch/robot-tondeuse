@@ -31,7 +31,8 @@ for u, r in rows.items():
 COURT = {'Berceau Évolutif 7 en 1 Ovale avec Matelas': 'Berceau 7 en 1 ovale et matelas', 'Berceau Évolutif 7 en 1 Rectangulaire avec Matelas': 'Berceau 7 en 1 droit et matelas'}
 out = []
 for modele, g in sorted(groupes.items()):
-    modele_aff = COURT.get(modele, modele)
+    # « Mon Lit Cabane Lit Cabane Léna » : la fin de la marque n'est pas répétée au début du modèle.
+    modele_aff = COURT.get(modele, re.sub(r'^Lit Cabane\s+', '', modele))
     n = modele.lower()
     if re.search(r'b[ée]b[ée]|berceau|cododo', n): public = 'bebe'
     elif 'lit-double' in g['cats'] and 'cabane' not in n and 'ado' not in n and 'au sol' not in n: public = 'adulte'

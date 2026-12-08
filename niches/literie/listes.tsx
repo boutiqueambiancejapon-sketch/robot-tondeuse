@@ -53,6 +53,10 @@ export function listesLiterie(matelasSimu: (f: FichesSite) => MatelasSimu[]): Li
       return [['Fermeté', n !== null ? `${n}/10` : 'non placée'], ['Type', tx(p, 'technologie')?.split('(')[0]?.trim() ?? '–'], ['Essai', essai(p)]]
     },
     badgeMarchand: (p) => tx(p, 'badge_marchand'),
+    produit: (items) => {
+      const m = majoritaire(items, fam)
+      return m === 'lit' ? ['lit', 'lits'] : m === 'sommier' ? ['sommier', 'sommiers'] : ['matelas', 'matelas']
+    },
     outil: ({ slug, f, items }) => {
       const famille = majoritaire(items, fam)
       const pour = majoritaire(items, pub)

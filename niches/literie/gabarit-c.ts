@@ -325,7 +325,7 @@ export const gabaritC: SiteC = {
       // DataForSEO 08/12/2026 : « sommier », 33 100 recherches par mois.
       slug: 'sommier',
       court: 'Sommiers',
-      sujet: 'sommier',
+      sujet: '',
       tuile: 'Lattes, tapissier ou boxspring',
       ancre: 'famille=sommier',
       titre: 'Sommier : 10 modèles de 189 à 1 390 €, lattes à électrique',

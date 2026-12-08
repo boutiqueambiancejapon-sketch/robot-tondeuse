@@ -38,6 +38,8 @@ export type ListesC = {
   outil?: (o: { slug: string; f: FichesSite; items: ProduitA[] }) => ReactNode
   /** Produits qui vont avec (sommier sous le matelas, matelas dans le lit), ou null. */
   complement?: (o: { slug: string; f: FichesSite; items: ProduitA[] }) => { titre: string; texte: string; items: ProduitA[]; href?: string } | null
+  /** Nom du produit de la liste (« lit », « lits ») quand il diffère de celui du site (« matelas »). */
+  produit?: (items: ProduitA[]) => [string, string]
   /** Badge du marchand repris tel quel (« Nouveauté »), ou null. */
   badgeMarchand?: (p: ProduitCatalogue) => string | null
 }
