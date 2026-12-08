@@ -3,6 +3,7 @@
  * courte, filtres et grille, puis description longue et FAQ sous la grille. Sert au classement, aux usages, aux reculs
  * et aux marques : une amélioration ici profite à toutes les listes de tous les sites du gabarit.
  */
+import { profilC } from '@/lib/gc/profil'
 import type { ProduitA } from '@/lib/ga/donnees'
 import { carteProduit, donneesComparateur } from '@/lib/gc/cartes'
 import { faqHub, groupesHub } from '@/lib/gc/hub'
@@ -36,7 +37,7 @@ export function Hub({ c, f, ariane, titre, intro, items, sujet, regles, avant, a
   const questions = [...faq, ...faqHub(f, items, sujet, c.produit)].map((x) => ({ ...x, q: x.q.replace(/\s+\?/, ' ?').replace(/\s{2,}/g, ' ') }))
   return (
     <PageListe>
-      <TeteListe ariane={ariane} titre={titre} intro={intro} regles={regles} maj={items.length ? `${items.length} modèle${items.length > 1 ? 's' : ''}. ${MAJ_PRIX}` : undefined} />
+      <TeteListe ariane={ariane} titre={titre} intro={intro} regles={regles} maj={items.length ? `${items.length} modèle${items.length > 1 ? 's' : ''}. ${profilC().majPrix}` : undefined} />
       {items.length > 0 && <ListeFiltrable cartes={items.map((x) => carteProduit(f, x))} groupes={groupesHub(f, items)} tri="notes" comparer={donneesComparateur(f, items)} />}
       {avant}
       {apres}

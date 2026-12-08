@@ -9,6 +9,7 @@ import type { Enseigne } from '@/lib/offres-niche'
 import type { FichesSite, ProduitCatalogue } from '@/niches/types'
 import { enseignes } from './enseignes'
 import { largeurDe } from './salon'
+import type { AlternativeC } from './profil'
 
 const nb = (p: ProduitCatalogue, k: string) => (typeof p.caracteristiques[k] === 'number' ? (p.caracteristiques[k] as number) : null)
 const tx = (p: ProduitCatalogue, k: string) => (typeof p.caracteristiques[k] === 'string' ? (p.caracteristiques[k] as string) : '')
@@ -86,10 +87,11 @@ export function reculTxt(p: ProduitCatalogue) {
 export const prixV2 = (f: FichesSite, p: ProduitCatalogue) => avecPrix(offresV2(f, p))[0]?.prix ?? null
 
 /** Alternatives de la fiche : moins chères et bien notées, plus lumineuses ; même famille de recul (courte focale ou non). */
-export function alternatives(f: FichesSite, x: ProduitA) {
+export function alternatives(f: FichesSite, x: ProduitA, A?: AlternativeC) {
   const prix = prixV2(f, x.p)
-  const autres = produitsA(f).filter((y) => y.p.id !== x.p.id && prixV2(f, y.p) !== null && estCf(y.p) === estCf(x.p))
+  const autres = produitsA(f).filter((y) => y.p.id !== x.p.id && prixV2(f, y.p) !== null && (A ? A.meme(y.p, x.p) : estCf(y.p) === estCf(x.p)))
   const moins = prix === null ? [] : autres.filter((y) => (prixV2(f, y.p) as number) < prix && (y.note.note ?? 0) >= 6).sort((a, b) => (b.note.note ?? 0) - (a.note.note ?? 0)).slice(0, 3)
+  if (A) return { prix, moins, plus: A.liste(f, x, autres) }
   const plus = autres.filter((y) => (nb(y.p, 'lumens') ?? 0) > (nb(x.p, 'lumens') ?? 0)).sort((a, b) => (prixV2(f, a.p) as number) - (prixV2(f, b.p) as number)).slice(0, 3)
   return { prix, moins, plus }
 }

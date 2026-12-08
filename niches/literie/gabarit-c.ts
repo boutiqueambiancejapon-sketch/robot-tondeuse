@@ -1,0 +1,208 @@
+/**
+ * Quel Matelas : textes et règles du gabarit C (site de référence meilleur-videoprojecteur.fr, mêmes types de pages).
+ * Aucun essai : chaque chiffre vient d'une fiche marchand datée (catalogue.json, relevé du 08/12/2026) ou d'une source
+ * officielle citée (sécurité du couchage de bébé : HAS 2020, Santé publique France 2024-2025, décret 95-949).
+ * Ce qui change par rapport au site de référence (filtres, échelle de fermeté, simulateur, mascotte) est dans profil.tsx.
+ */
+import type { SiteC } from '@/lib/gc/types'
+import { profil } from './profil'
+
+const MATELAS = { champ: 'famille', egal: 'matelas', texte: 'matelas seulement' }
+const ADULTE = { champ: 'public', egal: 'adulte', texte: 'adulte' }
+
+export const gabaritC: SiteC = {
+  logo: ['Quel ', 'matelas'],
+  nav: [
+    { href: '/meilleur-matelas', label: 'Matelas adulte' },
+    { href: '/matelas-bebe', label: 'Bébé' },
+    { href: '/matelas-enfant', label: 'Enfant' },
+    { href: '/lit-enfant', label: 'Lits enfant' },
+    { href: '/choisir-matelas', label: 'Bien choisir' },
+  ],
+  pied: {
+    liens: [
+      { href: '/meilleur-matelas', label: 'Tous les matelas' },
+      { href: '/choisir-matelas', label: 'Bien choisir' },
+      { href: '/marques-matelas', label: 'Marques' },
+      { href: '/mentions-legales', label: 'Mentions légales' },
+    ],
+    texte: 'Les boutons « Voir chez Tediber », « Voir chez lematelas.fr » et « Voir chez Doolit » mènent aux sites des marchands. Le site n’a aucun lien partenaire avec eux pour l’instant : il ne touche rien sur vos achats, et cela ne change ni les notes ni l’ordre.',
+  },
+  accueil: {
+    title: 'Quel matelas choisir ?',
+    titreFixe: 'Quel matelas choisir ? Le simulateur de fermeté selon le poids',
+    description: 'Quel matelas choisir selon votre poids et votre position ? Simulateur de fermeté, échelle commune de 1 à 10 et matelas comparés avec leurs nuits d’essai.',
+    titre: 'Quel matelas pour votre dos ?',
+    texte: 'Entrez votre poids et votre position : le schéma montre votre colonne sur un matelas mou ou ferme, et la zone de fermeté qui la garde droite. Chaque marque dit « ferme » à sa façon : ici, tous les matelas sont placés sur la même échelle de 1 à 10.',
+    classementTitre: 'Les matelas adulte les mieux notés, au prix du jour',
+  },
+  gammes: [
+    ['tediber-matelas-hybride', 'tediber-matelas-hybride-premium', 'tediber-matelas-hybride-infinite'],
+    ['lm-simmons-sw1', 'lm-simmons-sw2'],
+    ['doolit-mae', 'doolit-dual'],
+  ],
+  produit: ['matelas', 'matelas'],
+  classement: {
+    slug: 'meilleur-matelas',
+    titre: 'Quel est le meilleur matelas ?',
+    description: 'Comparatif des meilleurs matelas adulte : fermeté sur une échelle commune, nuits d’essai, retour gratuit, garantie et prix du jour chez le marchand.',
+    intro: 'Note sur 10 de l’achat sans essayer en magasin : nuits d’essai, retour gratuit, garantie, labels, densités publiées et fabrication en France. Elle ne juge pas le confort, qu’aucune fiche ne mesure. Le confort se lit sur l’échelle de fermeté.',
+    regles: [MATELAS, ADULTE],
+    sections: [
+      { h2: 'Pourquoi le site ne note-t-il pas le confort ?', p: ['Le confort d’un matelas dépend du dormeur : son poids, sa position, ses épaules. Aucune fiche de marque ne publie une mesure de fermeté comparable d’une marque à l’autre, et le site n’essaie pas les matelas.', 'La note dit donc ce qu’on risque à acheter à distance. Un essai de 100 nuits avec retour gratuit et une garantie de 10 ans valent plus qu’un mot « ferme » sur une fiche. Le confort, lui, se lit sur l’échelle commune et dans le simulateur.'] },
+      { h2: 'Ressorts ensachés, mousse ou latex ?', p: ['Les ressorts ensachés laissent passer l’air et suivent le corps zone par zone : Simmons SW1 et SW2, Epeda Dormeur, Merinos Sweety, et les hybrides Tediber qui les couvrent de mousses.', 'La mousse seule coûte moins cher à taille égale : le Someo Aurore 300 annonce 17 cm de mousse pour 299 € en 140 × 190 au relevé du 8 décembre 2026. Le latex (Dunlopillo Lavande) est plus lourd et plus dense ; sa fiche ne publie pas sa densité.'] },
+      { h2: 'Quelle épaisseur de matelas pour un adulte ?', p: ['Les matelas adulte du site vont de 17 cm (Someo Aurore 300) à 31 cm (Tediber Hybride Infinite). L’épaisseur suit le nombre de couches, pas la fermeté : le Simmons SW2, l’un des plus fermes, fait 24 cm.', 'Vérifiez la hauteur du lit avant d’acheter un matelas épais : avec un sommier de 36 cm, un matelas de 31 cm met le couchage à 67 cm du sol.'] },
+    ],
+    faq: [
+      { q: 'Combien de nuits d’essai pour un matelas ?', r: 'Tediber et lematelas.fr annoncent 100 nuits, Doolit 60. Lisez la ligne qui suit : chez lematelas.fr, les 100 nuits donnent droit à un échange du matelas, pas à un remboursement ; le remboursement se demande sous 30 jours et le retour est à la charge du client.' },
+      { q: 'Un matelas ferme est-il meilleur pour le dos ?', r: 'Pas forcément. Trop ferme, il repousse l’épaule et la hanche d’un dormeur sur le côté et la colonne se tord. Trop mou, le bassin plonge. La bonne fermeté dépend du poids et de la position : le simulateur de l’accueil donne la zone qui garde la colonne droite.' },
+    ],
+  },
+  usages: [
+    {
+      slug: 'matelas-bebe',
+      court: 'Matelas bébé',
+      sujet: 'bébé',
+      tuile: 'Ferme, à la taille du lit',
+      ancre: 'public=bebe',
+      titre: 'Quel matelas bébé choisir ? Ferme et à la taille du lit',
+      description: 'Matelas bébé comparés : fermeté, norme NF EN 16890, labels, épaisseur, nuits d’essai et prix du jour, avec les règles de couchage de la HAS.',
+      intro: 'Un matelas bébé doit être ferme et faire exactement la taille du lit, sans rien d’autre dans le lit : c’est la règle de la Haute Autorité de santé et de Santé publique France. Les modèles de cette liste se vendent en 60 × 120 ou 70 × 140 cm.',
+      regles: [MATELAS, { champ: 'public', egal: 'bebe', texte: 'matelas de lit bébé, en 60 × 120 ou 70 × 140' }],
+      sections: [
+        { h2: 'Que dit la HAS sur le couchage de bébé ?', p: ['La fiche de la Haute Autorité de santé (validée le 5 février 2020) demande de coucher bébé sur le dos, dans un lit à barreaux, sur un matelas ferme, dans une turbulette adaptée, sans oreiller, couette, couverture ni tour de lit, dans une chambre à 18-20 °C.', 'Santé publique France ajoute, sur Santé.fr (5 décembre 2024) : « on choisit un matelas ferme, adapté aux dimensions du lit et on fixe bien le drap housse dessus ». Pour le lit parapluie : « on n’ajoute pas de matelas ».'] },
+        { h2: 'Quelle norme pour un matelas bébé ?', p: ['La norme NF EN 16890 encadre les matelas de lit d’enfant, dont un essai de fermeté. Elle n’est pas obligatoire en droit français : les matelas sont hors du décret sur les articles de puériculture.', 'Parmi les matelas de la liste, le Tediber Tedi et le Doolit Tiny citent la NF EN 16890 sur leur fiche. Les autres ne la citent pas : ça ne veut pas dire qu’ils échouent à l’essai, seulement que la marque ne l’écrit pas.'] },
+        { h2: 'Quel écart entre le matelas et le lit ?', p: ['Aucune source officielle française ne donne de chiffre. Le Bureau suisse de prévention des accidents demande 3 cm au plus entre le matelas et chaque côté du lit (fiche d’août 2016), et Santé Canada donne le même repère.', 'Le plus sûr reste d’acheter le matelas à la taille exacte du lit, au centimètre : un 60 × 120 pour un lit 60 × 120.'] },
+        { h2: 'Matelas bébé à 85 € ou à 170 € : quelle différence ?', p: ['Au relevé du 8 décembre 2026, le moins cher de la liste, L’Indispensable de lematelas.fr, coûtait 85 € en 60 × 120 pour 10 cm de mousse à 18 kg/m³. Le Tediber Tedi coûtait 169,90 € pour 13 cm et 29 kg/m³, avec trois labels cités (Oeko-Tex, CertiPUR, NF EN 16890).', 'La densité dit la tenue de la mousse dans le temps. Pour un deuxième enfant, une mousse plus dense garde mieux sa forme.'] },
+      ],
+      faq: [
+        { q: 'Faut-il un matelas bébé ferme ou souple ?', r: 'Ferme. La HAS et Santé publique France le demandent pour réduire le risque de mort inattendue du nourrisson : un matelas souple peut se creuser autour du visage d’un bébé qui se retourne.' },
+        { q: 'Peut-on réutiliser le matelas du grand frère ?', r: 'Aucune règle officielle ne l’interdit. Vérifiez qu’il est toujours ferme, sans creux, sec, et qu’il fait toujours la taille exacte du lit. Une mousse peu dense se creuse plus vite.' },
+      ],
+    },
+    {
+      slug: 'matelas-enfant',
+      court: 'Matelas enfant',
+      sujet: 'enfant',
+      tuile: 'Dès 3 ans',
+      ancre: 'public=enfant',
+      titre: 'Quel matelas enfant choisir ?',
+      description: 'Matelas enfant comparés : fermeté annoncée, épaisseur, densité, matelas évolutif ou à deux faces, nuits d’essai et prix du jour.',
+      intro: 'Après le lit à barreaux, l’enfant passe le plus souvent à un lit de 90 × 190 ou à un lit évolutif. Aucune règle officielle ne fixe la fermeté d’un matelas d’enfant après 3 ans : les marques proposent des matelas fermes, à deux faces ou évolutifs.',
+      regles: [MATELAS, { champ: 'public', egal: 'enfant', texte: 'enfant, à partir de 3 ans' }],
+      sections: [
+        { h2: 'Matelas à deux faces : à quoi ça sert ?', p: ['Doolit vend le Luny avec une face pour les enfants de moins de 30 kg (mousse à 28 kg/m³) et une face pour ceux de plus de 30 kg (35 kg/m³). Tediber vend son matelas enfant et ado avec une face ferme dès 3 ans et une face à découpes, plus moelleuse, à partir de 6 ans.', 'On retourne le matelas quand l’enfant grandit, sans en racheter un.'] },
+        { h2: 'Un matelas évolutif, c’est quoi ?', p: ['Un matelas qui s’allonge avec le lit : le Someo Aurore 100 passe de 90 × 140 à 90 × 190 cm, pour un lit évolutif qui grandit avec l’enfant. Il coûtait 159 € au relevé du 8 décembre 2026.'] },
+        { h2: 'Quelle épaisseur pour un matelas enfant ?', p: ['De 12 cm (lematelas.fr Tranquillité 2.0, Someo Aurore 100) à 18 cm (Doolit Luny). Dans un lit cabane ou un lit haut, regardez la hauteur de barrière : plus le matelas est épais, moins la barrière dépasse.'] },
+      ],
+      faq: [
+        { q: 'À quel âge passer au lit enfant ?', r: 'Aucun repère officiel français ne fixe d’âge. Le Bureau suisse de prévention des accidents donne des repères de développement : sommier au plus bas quand l’enfant s’assoit seul, barreaux retirés quand il les franchit.' },
+      ],
+    },
+    {
+      slug: 'lit-enfant',
+      court: 'Lits enfant',
+      sujet: 'enfant',
+      tuile: 'Bois, coffre, cabane',
+      ancre: 'famille=lit',
+      titre: 'Lit enfant : lit cabane, lit coffre ou lit en bois ?',
+      description: 'Lits enfant comparés : lit cabane, lit coffre, lit en bois massif, hauteur de couchage, âge conseillé, garantie et prix du jour.',
+      intro: 'Lit au ras du sol, lit coffre ou lit cabane : la hauteur de couchage décide de la sécurité. En France, un lit dont le couchage est à 60 cm du sol ou plus ne convient pas aux enfants de moins de 6 ans (décret 95-949, modifié en 1999).',
+      regles: [{ champ: 'famille', egal: 'lit', texte: 'lit' }, { champ: 'public', egal: 'enfant', texte: 'enfant' }],
+      sections: [
+        { h2: 'Quelle règle pour un lit en hauteur ?', p: ['Le décret 95-949 sur les lits superposés et les lits hauts s’applique dès que le couchage le plus haut est à 600 mm du sol ou plus. Ce couchage « ne convient pas à des enfants de moins de six ans » et le lit doit porter la mention « conforme aux exigences de sécurité ».', 'Les lits de cette liste restent bas : 25 cm de hauteur totale pour le Kanso, sommier à 28 cm pour le lit en bois Tediber et à 36 cm pour le lit coffre Tediber.'] },
+        { h2: 'Lit cabane : dès quel âge ?', p: ['lematelas.fr écrit que son lit cabane LT2020 est déconseillé aux enfants de moins de 4 ans. Aucune alerte officielle française ne vise les lits cabanes en général.', 'Santé publique France demande d’éloigner les lits des cordons de rideaux et de stores. Une guirlande accrochée au toit d’une cabane reste un cordon à portée de main.'] },
+        { h2: 'Le matelas est-il fourni ?', p: ['Non, sur aucun lit de la liste : il faut l’acheter à part, aux dimensions exactes du sommier (90 × 190 ou 90 × 200). Un matelas trop petit laisse un vide où un pied ou une main se coince.'] },
+      ],
+      faq: [
+        { q: 'Faut-il des barrières sur un lit enfant bas ?', r: 'Aucune règle ne l’impose sous 60 cm de hauteur de couchage. Pour un enfant qui bouge beaucoup la nuit, une barrière évite la chute ; un lit au ras du sol limite la hauteur de chute.' },
+      ],
+    },
+    {
+      slug: 'matelas-ferme',
+      court: 'Matelas ferme',
+      sujet: 'ferme',
+      tuile: '7/10 et plus',
+      ancre: 'fermete=f3',
+      titre: 'Matelas ferme : 7 modèles placés à 7/10 et plus',
+      description: 'Les matelas adulte annoncés fermes ou très fermes par leur marque, placés à 7/10 et plus sur l’échelle commune, avec essai, garantie et prix du jour.',
+      intro: 'Entrent ici les matelas adulte que leur marque annonce fermes ou très fermes, placés à 7/10 ou plus sur l’échelle commune du site. D’après la règle du site, ils conviennent d’abord aux dormeurs sur le ventre ou le dos et aux personnes de plus de 90 kg.',
+      regles: [MATELAS, ADULTE, { champ: 'fermete_echelle', min: 7, texte: '7/10 ou plus sur l’échelle de fermeté' }],
+      sections: [
+        { h2: 'Ferme ou très ferme : quelle différence ?', p: ['Sur l’échelle du site, « ferme » vaut 7/10 (comme un tapis de gym épais) et « très ferme » 8/10 (comme un banc rembourré). Seul le Simmons SW2 est annoncé très ferme dans cette liste.', 'Le mot vient de chaque marque : un « ferme » Simmons et un « ferme » Someo ne sont pas mesurés de la même façon. L’échelle les range à la même place parce qu’aucune mesure commune n’est publiée.'] },
+        { h2: 'Pour qui un matelas ferme est-il un mauvais choix ?', p: ['Pour un dormeur sur le côté de moins de 70 kg : l’épaule et la hanche ne s’enfoncent pas, la taille reste en l’air et la colonne se tord. La zone conseillée par le simulateur va alors de 3 à 5 sur 10.'] },
+      ],
+    },
+    {
+      slug: 'matelas-dormeur-cote',
+      court: 'Dormeur sur le côté',
+      sujet: 'pour dormir sur le côté',
+      tuile: 'Équilibré à mi-ferme',
+      titre: 'Matelas pour dormir sur le côté : équilibré à mi-ferme',
+      description: 'Les matelas adulte placés de 4 à 6 sur l’échelle de fermeté, la zone conseillée aux dormeurs sur le côté de 60 à 90 kg par le simulateur du site.',
+      intro: 'Sur le côté, l’épaule et la hanche portent tout le poids : elles doivent s’enfoncer pour que la colonne reste droite. Pour un dormeur de 60 à 90 kg, la règle du site conseille 4 à 6 sur l’échelle de fermeté. Au-delà de 90 kg, la zone monte d’un cran.',
+      regles: [MATELAS, ADULTE, { champ: 'fermete_echelle', min: 4, max: 6, texte: 'de 4 à 6 sur l’échelle de fermeté' }],
+      sections: [
+        { h2: 'Pourquoi si peu de matelas dans cette liste ?', p: ['La plupart des matelas adulte relevés le 8 décembre 2026 sont annoncés fermes. Les marques qui vendent un matelas à deux fermetés (Tediber Signature, Doolit Maé et Dual) ne sont pas placées sur l’échelle : leur fiche décrit deux faces, l’une ferme, l’autre plus souple.', 'Pour un dormeur sur le côté, ces matelas réversibles valent le coup d’œil : on dort sur la face souple et on retourne le matelas si elle ne convient pas.'] },
+      ],
+    },
+  ],
+  budgets: {
+    un: 'matelas',
+    des: 'matelas',
+    slug: 'matelas',
+    regles: [MATELAS, ADULTE],
+    atouts: [
+      { champ: 'essai_nuits', titre: 'le plus long essai chez soi', unite: 'nuits' },
+      { champ: 'garantie_ans', titre: 'la plus longue garantie', unite: 'ans' },
+    ],
+    texteAmazon: 'Ils n’ont pas de note : le site n’a pas encore lu leur fiche.',
+  },
+  reculs: [],
+  guide: {
+    slug: 'choisir-matelas',
+    titre: 'Choisir un matelas : 5 questions à se poser chez soi',
+    description: 'Poids, position, matelas actuel, essai et taille : les 5 questions à se poser avant d’acheter un matelas en ligne, avec l’échelle de fermeté commune.',
+    intro: 'On ne peut pas s’allonger sur un matelas vendu en ligne. On peut, en revanche, savoir dans quel sens changer : plus ferme ou plus souple que le matelas actuel, selon son poids et sa position. Puis compter sur l’essai à domicile.',
+    sections: [
+      { h2: 'Votre matelas actuel est-il trop mou ou trop ferme ?', p: ['Allongé sur le dos, glissez la main à plat sous le creux des reins. Si elle passe sans forcer avec de la place autour, le matelas ne porte pas le bas du dos : il est trop ferme pour vous. Si elle ne passe pas du tout, le bassin s’enfonce : il est trop mou.', 'Sur le côté, demandez à quelqu’un de regarder votre dos : la colonne doit former une ligne droite de la nuque au bassin. Si elle descend vers la taille, le matelas est trop mou ; si elle remonte, trop ferme.'] },
+      { h2: 'Votre matelas est-il affaissé ?', p: ['Posez un manche à balai ou une règle en travers du matelas, à hauteur des hanches. Un creux de plus de 2 à 3 cm sous la règle montre un matelas affaissé : en changer règle souvent plus de choses qu’une nouvelle fermeté.', 'Ce repère est une règle du site, pas une norme : un creux qui se voit et qui se sent au réveil compte plus que le chiffre.'] },
+      { h2: 'Quelle fermeté selon votre poids et votre position ?', p: ['La règle du site part de la position : 4 à 6 sur 10 sur le côté, 5 à 7 sur le dos, 6 à 8 sur le ventre. Elle descend d’un cran sous 60 kg, monte d’un cran de 90 à 110 kg et de deux au-delà.', 'À deux, on cherche la zone commune ; si elle n’existe pas, deux matelas de 80 ou 90 cm côte à côte ou un matelas à deux fermetés règlent la question.'] },
+      { h2: 'Combien de nuits d’essai faut-il ?', p: ['Le corps met plusieurs semaines à s’habituer à un nouveau matelas : Tediber conseille d’essayer 30 nuits avant de le renvoyer. Tediber et lematelas.fr annoncent 100 nuits, Doolit 60.', 'Lisez ce que couvre l’essai : retour remboursé et gratuit chez Tediber, échange seulement chez lematelas.fr, gratuité du retour non écrite chez Doolit.'] },
+      { h2: 'Quelle taille de matelas pour deux ?', p: ['140 × 190 cm laisse 70 cm de large à chaque dormeur, soit la largeur d’un lit d’enfant. 160 × 200 en laisse 80 et ajoute 10 cm de long, utile au-delà de 1,80 m.', 'Mesurez le sommier, pas l’ancien matelas : un matelas affaissé s’élargit.'] },
+      { h2: 'La densité dit-elle si un matelas est ferme ?', p: ['Non. La densité (en kg/m³) dit combien de matière contient la mousse, donc sa tenue dans le temps. Une mousse dense peut être moelleuse, comme une mousse à mémoire de forme à 50 kg/m³.', 'C’est pour cette raison que l’échelle du site place les matelas d’après le mot ou l’indice de fermeté de la marque, et jamais d’après la densité.'] },
+    ],
+  },
+  guides: {
+    titre: 'Guides pour choisir son matelas et son lit',
+    description: 'Échelle de fermeté, tests à faire sur son matelas actuel, essais et retours par marque, sécurité du couchage de bébé : les guides de Quel Matelas, sources à l’appui.',
+    intro: 'Quelle fermeté selon son poids, comment savoir si son matelas est trop mou, ce que couvrent vraiment 100 nuits d’essai, comment coucher bébé en sécurité : réponses chiffrées et sourcées.',
+    themes: [
+      { slug: 'fermete', nom: 'Fermeté', titre: 'Fermeté du matelas : comprendre et choisir', description: 'L’échelle de fermeté commune, les tests à faire chez soi et la fermeté selon le poids et la position.', intro: ['Chaque marque dit « ferme » à sa façon. Ces guides donnent une échelle commune et des tests simples pour savoir dans quel sens changer.'] },
+      { slug: 'acheter', nom: 'Acheter en ligne', titre: 'Acheter un matelas en ligne sans se tromper', description: 'Nuits d’essai, retours, garanties et reprise de l’ancien matelas, marchand par marchand.', intro: ['Acheter sans essayer en magasin, c’est compter sur l’essai à domicile. Ces guides comparent ce que chaque marchand promet vraiment.'] },
+      { slug: 'bebe-enfant', nom: 'Bébé et enfant', titre: 'Matelas et lit de bébé et d’enfant', description: 'Couchage de bébé selon la HAS, normes des lits et matelas, lits cabanes et lits hauts.', intro: ['Pour bébé et l’enfant, les règles viennent des autorités de santé et de la réglementation : elles sont citées avec leur source et leur date.'] },
+    ],
+  },
+  marques: [
+    { id: 'tediber', nom: 'Tediber', intro: 'Tediber vend en ligne ses propres matelas (hybrides ressorts ensachés et mousses, de 25 à 31 cm), des matelas bébé et enfant et des lits en bois. Ses fiches publient la densité de chaque couche, et la marque annonce 100 nuits d’essai avec retour gratuit.' },
+    { id: 'doolit', nom: 'Doolit', intro: 'Doolit vend des matelas bébé (Tiny), enfant (Luny) et adulte (Maé, Dual), souvent à deux faces de fermetés différentes. La marque annonce 60 nuits d’essai et ne vend pas de lits.' },
+    { id: 'lematelas', nom: 'lematelas.fr', intro: 'lematelas.fr est un revendeur multimarque (Simmons, Epeda, Bultex, Someo, Tempur…) qui vend aussi des matelas et lits à son nom. Ses 100 nuits donnent droit à un échange, pas à un remboursement.' },
+    { id: 'simmons', nom: 'Simmons', intro: 'Simmons fabrique en France des matelas à ressorts ensachés, dont les SW1 (ferme) et SW2 (très ferme) vendus par lematelas.fr.' },
+    { id: 'someo', nom: 'Someo', intro: 'Someo fabrique en France des matelas en mousse, dont l’Aurore 300 pour adulte et l’Aurore 100 évolutif pour enfant, vendus par lematelas.fr.' },
+  ],
+  prefixeMarque: '/matelas-',
+  indexMarques: {
+    slug: 'marques-matelas',
+    titre: 'Quelle marque de matelas choisir ? Marques et marchands',
+    description: 'Tediber, Doolit, lematelas.fr, Simmons, Someo : quelle marque de matelas choisir, avec les nuits d’essai, les retours et la garantie de chaque marchand.',
+    intro: 'Une marque qui vend en ligne promet un essai à domicile ; un revendeur multimarque propose plus de choix, avec d’autres conditions de retour. Les pages marque rangent leurs matelas par la même note sur 10.',
+  },
+  autres: {
+    slug: 'matelas-amazon',
+    titre: 'Autres matelas',
+    description: 'Les autres matelas vendus en ligne, sans note.',
+    intro: 'Les autres matelas vendus en ligne, sans note.',
+  },
+  noteMethode: 'Note sur 10 de l’achat à distance, tirée des fiches des marchands. Aucun matelas n’a été essayé par le site.',
+  profil,
+}

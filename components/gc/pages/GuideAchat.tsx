@@ -2,6 +2,7 @@
  * Achat poussé par un guide du gabarit C : carte dans la colonne collante (ordinateur) et barre collante en bas
  * (iPhone), même bouton marchand que la fiche (lien /go/, rel sponsored). Produit : lib/gc/guides.ts produitPousse.
  */
+import { profilC } from '@/lib/gc/profil'
 import Image from 'next/image'
 import Link from 'next/link'
 import { euros, noteFr, type ProduitA } from '@/lib/ga/donnees'
@@ -32,7 +33,7 @@ export function CarteAchatGuide({ x, offre }: Props) {
         <strong>{euros(offre.prix as number)}</strong> {chez(offre.marchand)}
       </p>
       <Bouton offre={offre} />
-      <p className="part">Lien partenaire : commission pour le site, même prix pour vous.</p>
+      <p className="part">{profilC().mentionLiens}</p>
     </div>
   )
 }

@@ -73,15 +73,15 @@ export type SiteC = {
   logo: [string, string]
   nav: LienMenu[]
   pied: { liens: LienMenu[]; texte: string }
-  accueil: { title: string; description: string; titre: string; texte: string; classementTitre: string }
-  classement: { slug: string; titre: string; description: string; intro: string; sections?: SectionC[]; faq?: FaqC[] }
+  accueil: { title: string; description: string; titre: string; texte: string; classementTitre: string; /** Title écrit à la main, sans chiffre calculé (quand le catalogue mêle plusieurs publics). */ titreFixe?: string }
+  classement: { slug: string; titre: string; description: string; intro: string; sections?: SectionC[]; faq?: FaqC[]; /** Produits du classement (ex. matelas seulement) ; sans règle, tout le catalogue. */ regles?: RegleC[] }
   /** Nom du produit vendu, au singulier et au pluriel (FAQ des hubs). */
   produit: [string, string]
   /** Modèles de la même gamme (ids du catalogue), montrés ensemble sur la fiche. */
   gammes: string[][]
   usages: PageUsageC[]
   /** Hubs par budget : produit, caractéristiques comparées, paliers déclarés (adresse gardée, texte en complément). */
-  budgets?: BudgetsNiche
+  budgets?: BudgetsNiche & { /** Modèles concernés par les paliers (ex. matelas adulte seulement) ; sans règle, tout le catalogue. */ regles?: RegleC[] }
   reculs: PageReculC[]
   guide: PageTexteC
   /** texte : sections rédigées en bas de la page marque, avant les sections calculées (règle des 500 mots, 05/12/2026).
@@ -102,6 +102,8 @@ export type SiteC = {
   prix?: PrixNiche & { types: { usage: string; nom: string }[]; mesures: (Omit<MesurePrix, 'champ'> & { champ?: string; regle?: RegleC })[] }
   /** Duels X vs Y servis à /comparatif/<a>-vs-<b> (lib/gc/duels.ts) : paires réellement cherchées, modèles notés seulement. */
   duels?: DuelC[]
+  /** Ce qui change d'une niche à l'autre dans les composants (lib/gc/profil.ts) ; sans lui, profil du vidéoprojecteur. */
+  profil?: import('./profil').ProfilC
 }
 
 /**

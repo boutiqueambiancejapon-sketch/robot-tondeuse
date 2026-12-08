@@ -5,16 +5,17 @@ import { majC } from '@/lib/ga/format'
 import Link from 'next/link'
 import { produitsA } from '@/lib/ga/donnees'
 import { carteAutre, carteProduit, donneesComparateur } from '@/lib/gc/cartes'
-import { adresseMarqueC, autresMarqueC, listeRecul, listeUsage, marquesServiesC, produitsMarqueC, valeursSalon } from '@/lib/gc/donnees'
+import { tientRegleC, adresseMarqueC, autresMarqueC, listeRecul, listeUsage, marquesServiesC, produitsMarqueC, valeursSalon } from '@/lib/gc/donnees'
 import { faqHub, sectionsBudget } from '@/lib/gc/hub'
 import { sectionsIndexMarques, sectionsMarque } from '@/lib/gc/marque-texte'
 import { imageA, metres } from '@/lib/gc/salon'
 import type { PageReculC, PageUsageC, SiteC } from '@/lib/gc/types'
-import { BUDGETS, TYPES, slugMarque } from '@/lib/gc/v2'
+import { slugMarque } from '@/lib/gc/v2'
+import { profilC } from '@/lib/gc/profil'
 import type { FichesSite } from '@/niches/types'
 import { Grille, ListeFiltrable } from '../Boutique'
 import { FaqHub } from '../FaqHub'
-import { Hub, MAJ_PRIX as majPrix } from './Hub'
+import { Hub } from './Hub'
 import { LienAutresC } from './Autres'
 import { AmazonHub } from './AmazonHub'
 import { LiensBudgets } from './Budgets'
@@ -23,19 +24,17 @@ import { OffresFlash } from '@/components/alertes/Alertes'
 
 
 export function ClassementC({ c, f }: { c: SiteC; f: FichesSite }) {
-  const items = produitsA(f)
+  const items = produitsA(f).filter((x) => (c.classement.regles ?? []).every((r) => tientRegleC(f, x.p, r)))
   const marques = [...new Set(items.map((x) => x.p.marque))].sort()
+  const P = profilC()
   const groupes = [
-    { nom: 'budget', titre: 'Budget', items: BUDGETS },
-    { nom: 'type', titre: 'Où le poser', items: TYPES },
-    { nom: 'image', titre: 'Définition', items: [['4k', '4K'], ['hd', '1080p']] as [string, string][] },
-    { nom: 'lumiere', titre: 'Source de lumière', items: [['laser', 'Laser'], ['led', 'LED'], ['lampe', 'Lampe']] as [string, string][] },
-    { nom: 'lum', titre: 'Luminosité (norme ISO ou ANSI)', items: [['l2000', '2 000 lumens et plus'], ['l3000', '3 000 lumens et plus']] as [string, string][] },
+    { nom: 'budget', titre: 'Budget', items: P.budgets },
+    ...P.filtres.map((g) => ({ nom: g.nom, titre: g.titre, items: g.items })),
     { nom: 'marque', titre: 'Marque', items: marques.map((m) => [slugMarque(m), m] as [string, string]) },
   ]
   return (
     <PageListe>
-      <TeteListe ariane={`Tous les ${c.produit[1]}`} titre={c.classement.titre} intro={`${c.classement.intro} Filtrez par recul, budget et lumière ; cochez 2 ou 3 modèles pour les comparer ligne à ligne.`} maj={majPrix} />
+      <TeteListe ariane={`Tous les ${c.produit[1]}`} titre={c.classement.titre} intro={`${c.classement.intro} ${P.aideListe}`} maj={P.majPrix} />
       <ListeFiltrable cartes={items.map((x) => carteProduit(f, x))} groupes={groupes} tri="notes" comparer={donneesComparateur(f, items)} />
       <LienAutresC c={c} f={f} />
       <LiensBudgets c={c} f={f} titre={`Comparatifs par budget`} />

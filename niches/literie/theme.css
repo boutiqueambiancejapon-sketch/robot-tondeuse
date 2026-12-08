@@ -1,0 +1,51 @@
+/*
+ * Thème de Quel Matelas (site literie, 08/12/2026) : DA « Nuit claire ». Idée propre au sujet : l'échelle de fermeté,
+ * du nuage (bleu ciel, moelleux) à la planche (indigo, ferme), avec l'abricot pour l'action et la menthe pour « dos
+ * aligné ». Mêmes noms de variables que le gabarit C (styles/gabarit-c.css) : seule la valeur change.
+ * Contrastes : nuit #1E2148 sur blanc (15,6:1) ; doux #55597A sur blanc (6,8:1) ; blanc sur abricot foncé #C2410C
+ * (5,2:1) ; nuit sur lune #FFD36E (11,4:1) ; menthe texte #0A7A5C sur blanc (5,5:1).
+ */
+:root {
+  --c-blanc: #FFFFFF;
+  --c-fond: #FFFFFF;
+  --c-lavande: #EEF1FB;
+  --c-nuit: #1E2148;
+  --c-doux: #55597A;
+  --c-ligne: #E3E5F0;
+  --c-ligne-forte: #C6CADC;
+  --c-plaque: #F5F6FA;
+  --c-texte: #1E2148;
+  --c-nuit-2: #2D3163;
+  --c-sur-nuit: #D2D5EE;
+  --c-mais-clair: #FFE7AE;
+  --c-menthe-texte: #0A7A5C;
+  --c-voile: rgba(30, 33, 72, .55);
+  /* Action (boutons marchands) : abricot foncé, texte blanc lisible. */
+  --c-tomate: #C2410C;
+  --c-tomate-c: #FDBA8C;
+  --c-mais: #FFD36E;
+  --c-menthe: #2BB38A;
+  --c-creme-pop: #FFF4DC;
+  --c-tomate-texte: #B23A0A;
+  /* Échelle de fermeté : du nuage à la planche (components/literie). */
+  --l-nuage: #BFD8FF;
+  --l-souple: #8DB4F5;
+  --l-mi: #5E7FD9;
+  --l-ferme: #3A4FA8;
+  --l-planche: #1E2148;
+  --l-aligne: #2BB38A;
+  --l-creuse: #E8A13A;
+  --l-casse: #D9483B;
+  --c-titre: var(--next-font-display), system-ui, sans-serif;
+  --c-corps: var(--next-font-primary), system-ui, sans-serif;
+  --c-r: 10px;
+  --c-max: 1240px;
+
+  --forest-deep: #1E2148;
+  --paper: #FFFFFF;
+  --ivory: #FFFFFF;
+  --copper: #C2410C;
+  --text-secondary: #55597A;
+  --text-muted: #55597A;
+  --line: #E3E5F0;
+}

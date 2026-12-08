@@ -5,21 +5,23 @@
 import Link from 'next/link'
 import { classementA, produitsA } from '@/lib/ga/donnees'
 import { carteProduit, donneesComparateur } from '@/lib/gc/cartes'
-import { adresseFiltreC } from '@/lib/gc/donnees'
+import { adresseFiltreC, tientRegleC } from '@/lib/gc/donnees'
 import type { SiteC } from '@/lib/gc/types'
 import { prixV2 } from '@/lib/gc/v2'
 import type { FichesSite } from '@/niches/types'
 import { Grille } from '../Boutique'
 import { groupesCriteres, GroupesHtml } from '../Entete'
 import { Salon } from '../Salon'
+import { profilC } from '@/lib/gc/profil'
 
 export function AccueilC({ c, f }: { c: SiteC; f: FichesSite }) {
-  const tous = classementA(f)
+  const tous = classementA(f).filter((x) => (c.classement.regles ?? []).every((r) => tientRegleC(f, x.p, r)))
   const top = tous.filter((x) => x.note.note !== null && prixV2(f, x.p) !== null).slice(0, 8)
   const L = `/${c.classement.slug}`
+  const P = profilC()
   return (
     <main id="main-content">
-      <Salon titre={c.accueil.titre} texte={c.accueil.texte} liste={L} courte={adresseFiltreC(c, f, 'type=cf')} />
+      {P.accueil ? P.accueil(c, f) : <Salon titre={c.accueil.titre} texte={c.accueil.texte} liste={L} courte={adresseFiltreC(c, f, 'type=cf')} />}
       <section className="bande">
         <div className="wrap">
           <div className="entete">

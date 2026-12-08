@@ -4,7 +4,7 @@
  */
 import Link from 'next/link'
 import type { SectionC } from '@/lib/gc/types'
-import { Pop } from '../Pop'
+import { Mascotte } from '../Mascotte'
 
 export function TeteListe({ ariane, titre, intro, maj, regles = [] }: { ariane: React.ReactNode; titre: string; intro: string; maj?: string; regles?: string[] }) {
   return (
@@ -19,7 +19,7 @@ export function TeteListe({ ariane, titre, intro, maj, regles = [] }: { ariane: 
           {regles.length > 0 && <p className="maj">Règle : {regles.join(' ; ')}.</p>}
           {maj && <p className="maj">{maj}</p>}
         </div>
-        <Pop pose="loupe" />
+        <Mascotte pose="loupe" />
       </div>
     </>
   )

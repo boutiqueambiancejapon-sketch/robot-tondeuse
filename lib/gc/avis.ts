@@ -12,6 +12,7 @@ import { produitsA, type ProduitA } from '@/lib/ga/donnees'
 import { dateFr, euros, noteFr } from '@/lib/ga/format'
 import type { FichesSite, TestPresse } from '@/niches/types'
 import { est4k, prixV2 } from './v2'
+import { profilC, rangC } from './profil'
 
 const nf = (n: number, d = 0) => n.toLocaleString('fr-FR', { maximumFractionDigits: d })
 const VOYELLE = /^[aeiouyàâäéèêëîïôöûüœ]/i
@@ -93,6 +94,8 @@ export type Points = { forts: string[]; defauts: string[] }
 
 /** Points forts et défauts, chacun appuyé sur un chiffre publié et sur son rang parmi les modèles du site. */
 export function pointsC(f: FichesSite, x: ProduitA): Points {
+  const P = profilC()
+  if (P.points) return P.points(f, x)
   const forts: { t: string; poids: number }[] = []
   const defauts: { t: string; poids: number }[] = []
   const quart = (n: number) => Math.max(1, Math.round(n / 4))
@@ -124,6 +127,8 @@ export function pointsC(f: FichesSite, x: ProduitA): Points {
 
 /** Pastilles du haut de fiche : 5 points clés au plus, tous publiés. */
 export function pastillesC(x: ProduitA): string[] {
+  const P = profilC()
+  if (P.pastilles) return P.pastilles(x)
   const c = x.p.caracteristiques
   const out: string[] = []
   if (typeof c.definition_px === 'number') out.push(est4k(x.p) ? '4K' : c.definition_px >= 1920 ? 'Full HD 1080p' : `${c.definition_px} px de large`)
@@ -161,10 +166,11 @@ export type Achat = { intro: string; comparaison: string | null }
 /** « Faut-il acheter le … ? » : note et rang, puis le prix face au modèle mieux noté et moins cher, s'il existe. */
 export function fautAcheterC(f: FichesSite, x: ProduitA): Achat {
   const prix = prixV2(f, x.p)
-  const notes = produitsA(f).filter((y) => y.note.note !== null)
+  const r = rangC(f, x, produitsA(f))
+  const notes = r.pairs
   const intro =
     x.note.note !== null
-      ? `${Le(x.nom)} est noté ${noteFr(x.note.note)}/10 sur le site${x.rang ? `, ${x.rang === 1 ? '1er' : `${x.rang}e`} des ${notes.length} modèles notés` : ''}${prix !== null ? `, pour ${euros(prix)} au prix du jour` : ''}.`
+      ? `${Le(x.nom)} est noté ${noteFr(x.note.note)}/10 sur le site${r.rang ? `, ${r.rang === 1 ? '1er' : `${r.rang}e`} des ${r.n} ${r.nom}` : ''}${prix !== null ? `, pour ${euros(prix)} au prix du jour` : ''}.`
       : `${Le(x.nom)} n’a pas de note : ${x.p.marque} publie trop peu de chiffres pour le comparer aux autres.${prix !== null ? ` Il coûte ${euros(prix)} au prix du jour.` : ''}`
   if (prix === null || x.note.note === null) return { intro, comparaison: null }
   const mieux = notes

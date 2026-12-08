@@ -1,0 +1,77 @@
+/*
+ * Blocs propres au site literie (Quel Matelas, 08/12/2026) : accueil avec simulateur, échelle de fermeté, simulateur
+ * d'enfoncement, coupe des matelas. Variables du thème seulement (niches/literie/theme.css). Aucun texte qui glisse au
+ * défilement ; seule transition, la couleur des crans, coupée si l'utilisateur réduit les animations.
+ */
+.gc .hero-literie{background: var(--c-nuit); color: var(--c-blanc);}
+.gc .hero-literie .wrap{display: grid; gap: 22px; padding-top: 26px; padding-bottom: 30px;}
+.gc .hero-literie h1{font: 700 30px/1.1 var(--c-titre); max-width: 18ch;}
+.gc .hero-literie .chapo{color: var(--c-sur-nuit); margin-top: 10px; max-width: 52ch;}
+@media (min-width: 900px){
+  .gc .hero-literie .wrap{grid-template-columns: 4fr 7fr; align-items: start; padding-top: 48px; padding-bottom: 52px; gap: 48px;}
+  .gc .hero-literie h1{font-size: 40px;}
+}
+
+/* Échelle de fermeté : 10 crans du nuage à la planche. */
+.gc .echelle{display: grid; gap: 10px;}
+.gc .echelle-crans{margin: 0; padding: 0; display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px;}
+.gc .echelle-crans .cran{height: 34px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; color: var(--c-nuit); transition: outline-color .2s;}
+.gc .echelle-crans.mini .cran{height: 22px; font-size: 11px;}
+.gc .echelle-crans.mini .cran:not(.zone){background: var(--c-plaque); color: var(--c-doux);}
+.gc .echelle-crans .cran-1,.gc .echelle-crans .cran-2{background: var(--l-nuage);}
+.gc .echelle-crans .cran-3,.gc .echelle-crans .cran-4{background: var(--l-souple);}
+.gc .echelle-crans .cran-5,.gc .echelle-crans .cran-6{background: var(--l-mi); color: var(--c-blanc);}
+.gc .echelle-crans .cran-7,.gc .echelle-crans .cran-8{background: var(--l-ferme); color: var(--c-blanc);}
+.gc .echelle-crans .cran-9,.gc .echelle-crans .cran-10{background: var(--l-planche); color: var(--c-blanc);}
+.gc .echelle-crans .cran.ici{outline: 3px solid var(--c-mais); outline-offset: 2px; transform: scaleY(1.15);}
+.gc .echelle-crans .cran.actuel{box-shadow: inset 0 -5px 0 var(--c-tomate-c);}
+.gc .echelle-bouts{display: flex; justify-content: space-between; font-size: 13px; color: var(--c-doux);}
+.gc .hero-literie .echelle-bouts{color: var(--c-sur-nuit);}
+.gc .echelle-txt{margin: 0;}
+.gc .echelle-actuel{display: grid; gap: 6px; padding: 12px; border-radius: var(--c-r); background: var(--c-lavande);}
+.gc .echelle-actuel p{margin: 0;}
+.gc .echelle-verdict{font-weight: 700;}
+.gc .choix{display: flex; flex-wrap: wrap; gap: 6px; align-items: flex-start;}
+.gc .choix button{font: inherit; font-size: 14px; padding: 8px 12px; border-radius: 999px; border: 1px solid var(--c-ligne-forte); background: var(--c-blanc); color: var(--c-nuit); cursor: pointer; min-height: 40px;}
+.gc .choix button[aria-pressed="true"]{background: var(--c-nuit); color: var(--c-blanc); border-color: var(--c-nuit);}
+
+/* Simulateur d'enfoncement. */
+.gc .simu{background: var(--c-blanc); color: var(--c-texte); border-radius: calc(var(--c-r) * 1.4); padding: 16px; display: grid; gap: 16px;}
+.gc .simu-entrees{display: grid; gap: 12px; align-content: start;}
+.gc .simu-dormeur{border: 0; margin: 0; padding: 0; display: grid; gap: 10px; align-content: start;}
+.gc .simu-dormeur legend{font: 700 16px var(--c-titre); margin-bottom: 6px;}
+.gc .simu-poids,.gc .simu-essai{display: grid; gap: 6px;}
+.gc .simu input[type="range"]{width: 100%; accent-color: var(--c-tomate); min-height: 32px;}
+.gc .simu-couple{display: flex; gap: 8px; align-items: center; font-weight: 600;}
+.gc .simu-couple input{width: 20px; height: 20px; accent-color: var(--c-tomate);}
+.gc .simu-sortie{display: grid; gap: 10px;}
+.gc .simu-zone{margin: 0; font-size: 17px;}
+.gc .simu-schema{width: 100%; height: auto; background: var(--c-lavande); border-radius: var(--c-r);}
+.gc .simu-schema .s-matelas{fill: var(--l-souple);}
+.gc .simu-schema .s-surface{fill: none; stroke: var(--c-blanc); stroke-width: 3;}
+.gc .simu-schema .s-corps{fill: var(--c-mais-clair);}
+.gc .simu-schema .s-corps-trait{fill: none; stroke: var(--c-mais-clair); stroke-width: 22; stroke-linecap: round;}
+.gc .simu-schema .s-colonne{fill: none; stroke-width: 4; stroke-linecap: round; stroke: var(--l-aligne);}
+.gc .simu-schema.forme-creusee .s-colonne{stroke: var(--l-creuse);}
+.gc .simu-schema.forme-cassee .s-colonne{stroke: var(--l-casse);}
+.gc .simu-schema .s-repere{stroke: var(--c-doux); stroke-width: 1; stroke-dasharray: 4 4;}
+.gc .simu-verdict{margin: 0; padding: 10px 12px; border-radius: var(--c-r); font-weight: 600; background: var(--c-plaque);}
+.gc .simu-verdict.v-alignee{background: var(--c-plaque); color: var(--c-menthe-texte);}
+.gc .simu-verdict.v-creusee,.gc .simu-verdict.v-cassee{color: var(--c-tomate-texte);}
+.gc .simu-modeles{display: grid; gap: 8px;}
+.gc .simu-titre{margin: 0; font-weight: 700;}
+.gc .simu-modele{display: grid; gap: 2px; padding: 10px 12px; border: 1px solid var(--c-ligne); border-radius: var(--c-r); color: inherit; text-decoration: none;}
+.gc .simu-modele span{color: var(--c-doux); font-size: 14px;}
+.gc .simu .lien-fort{font-weight: 700; color: var(--c-nuit);}
+@media (min-width: 900px){.gc .simu{grid-template-columns: 5fr 6fr; padding: 22px; gap: 24px; align-items: start;}}
+
+/* Coupe d'un matelas (cartes et fiche, sans photo). */
+.gc .coupe{width: 78%; height: auto; max-height: 86%;}
+.gc .carte .photo .coupe{position: absolute; inset: 8%; width: 84%; height: 84%;}
+
+/* Tableau des essais, retours et garanties. */
+.gc .tableau-essais td,.gc .tableau-essais th{vertical-align: top;}
+.gc .tableau-essais .oui{color: var(--c-menthe-texte); font-weight: 700;}
+.gc .tableau-essais .non{color: var(--c-tomate-texte); font-weight: 700;}
+
+@media (prefers-reduced-motion: reduce){.gc .echelle-crans .cran{transition: none;}}

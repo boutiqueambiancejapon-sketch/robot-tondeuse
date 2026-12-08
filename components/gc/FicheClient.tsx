@@ -9,13 +9,13 @@ import { useEffect, useState, useSyncExternalStore } from 'react'
 
 type Photo = { src: string; source: string }
 
-export function Galerie({ photos, nom }: { photos: Photo[]; nom: string }) {
+export function Galerie({ photos, nom, vide }: { photos: Photo[]; nom: string; vide?: React.ReactNode }) {
   const [i, setI] = useState(0)
   const g = photos[i]
   return (
     <div className="galerie">
-      <div className="grande">{g && <Image src={g.src} alt={`${nom}, photo ${g.source}`} width={800} height={800} priority unoptimized />}</div>
-      <p className="legende">{g ? `Photo : ${g.source}` : 'Aucune photo chez nos partenaires'}</p>
+      <div className="grande">{g ? <Image src={g.src} alt={`${nom}, photo ${g.source}`} width={800} height={800} priority unoptimized /> : vide}</div>
+      <p className="legende">{g ? `Photo : ${g.source}` : vide ? 'Schéma dessiné d’après la fiche de la marque, pas une photo' : 'Aucune photo chez nos partenaires'}</p>
       {photos.length > 1 && (
         <div className="vignettes">
           {photos.map((p, k) => (

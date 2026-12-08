@@ -132,7 +132,8 @@ const TEXTE_AMAZON = 'Ils n’ont pas de note : le site n’a pas encore lu leur
 export function hubsBudgetC(c: SiteC, f: FichesSite): PageUsageC[] {
   const b = c.budgets
   if (!b) return []
-  const modeles: ModeleBudget[] = produitsA(f).map((x) => ({ id: x.p.id, nom: x.nom, note: x.note.note, prix: prixV2(f, x.p), valeurs: x.p.caracteristiques }))
+  const dans = (p: ProduitCatalogue) => (b.regles ?? []).every((r) => tientRegleC(f, p, r))
+  const modeles: ModeleBudget[] = produitsA(f).filter((x) => dans(x.p)).map((x) => ({ id: x.p.id, nom: x.nom, note: x.note.note, prix: prixV2(f, x.p), valeurs: x.p.caracteristiques }))
   const autres: ModeleBudget[] = (f.autresAmazon ?? []).map((x) => ({ id: x.asin, nom: x.nom, note: null, prix: x.prix, valeurs: {} }))
   // Palier qui remplace un filtre de la liste générale (« #budget=b1 ») : déclaré par la niche avec `ancre`. Les paliers
   // plus bas renvoient vers ce filtre pour voir plus de modèles Amazon.
@@ -150,7 +151,7 @@ export function hubsBudgetC(c: SiteC, f: FichesSite): PageUsageC[] {
       description: h.description,
       intro: h.intro,
       ...(h.ancre !== undefined ? { ancre: h.ancre } : {}),
-      regles: [{ champ: '@prix', max: h.max - 0.01, texte: `prix du jour sous ${X}, au dernier relevé` }],
+      regles: [{ champ: '@prix', max: h.max - 0.01, texte: `prix du jour sous ${X}, au dernier relevé` }, ...(b.regles ?? [])],
       amazon: { prixSous: h.max, titre: `Les autres ${b.des} à moins de ${X} sur Amazon`, texte: b.texteAmazon ?? TEXTE_AMAZON, ancre: filtre ? aFiltre.ancre! : '', ...(h.max !== aFiltre?.max ? { lien: filtre ? `Voir les modèles Amazon jusqu’à ${euros(aFiltre.max)}` : 'Voir tous les modèles vendus sur Amazon' } : {}) },
       sections: h.sections,
       faq: h.faq,

@@ -18,6 +18,8 @@ export type CarteDonnees = {
   /** undefined : modèle Amazon sans note (fiche officielle pas lue) ; null : trop de chiffres non publiés. */
   note?: number | null
   specs: string
+  /** Visuel de la niche quand il n'y a pas de photo (coupe d'un matelas…), dessiné depuis les données publiées. */
+  visuel?: React.ReactNode
   recul?: { txt: string; r: [number, number] | null }
   image: { src: string; source: string } | null
   offres: OffreV2[]
@@ -52,14 +54,15 @@ export function Carte({ d }: { d: CarteDonnees }) {
   const sansPrix = d.horsVente ? undefined : d.offres[0]
   const data = Object.fromEntries(Object.entries(d.attrs).map(([k, v]) => [`data-${k}`, v]))
   const photo = d.image && <Image src={d.image.src} alt={`${d.nom}, photo ${d.image.source}`} width={400} height={300} loading="lazy" unoptimized />
+  const vue = photo || d.visuel || null
   return (
     <article className="carte" {...data}>
       {d.href ? (
         <Link className="photo" href={d.href} tabIndex={-1} aria-hidden="true">
-          {photo}
+          {vue}
         </Link>
       ) : (
-        <span className="photo">{photo}</span>
+        <span className="photo">{vue}</span>
       )}
       <div className="corps">
         <div className="ligne1">

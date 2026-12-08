@@ -1,0 +1,111 @@
+/**
+ * lib/gc/profil.ts — ce qui change d'une niche à l'autre dans le gabarit C (moteur produits, 08/12/2026, site literie) :
+ * filtres des listes, ligne de chiffres des cartes, repère sous les chiffres, outil de la fiche, textes calculés de la
+ * fiche, mascotte, outil de l'accueil. Sans `profil` dans niches/<site>/gabarit-c.ts, le site garde le profil du site
+ * de référence (vidéoprojecteur) : ses pages ne changent pas d'un caractère.
+ *
+ * Lu à l'appel (jamais au chargement du module) : niches/index.ts charge les niches, qui chargent lib/gc.
+ */
+import type { ReactNode } from 'react'
+import type { ProduitA } from '@/lib/ga/donnees'
+import type { FichesSite, ProduitCatalogue } from '@/niches/types'
+import { SITES, siteActif } from '@/niches'
+import type { FaqC, SiteC } from './types'
+import type { TexteFicheC } from './fiche'
+import { PROFIL_VP } from './profil-vp'
+
+/** Alternatives de la fiche : même famille (meme), puis un second groupe propre à la niche. */
+export type AlternativeC = { titreMoins: string; titre: string; vide: string; meme: (a: ProduitCatalogue, b: ProduitCatalogue) => boolean; liste: (f: FichesSite, x: ProduitA, autres: ProduitA[]) => ProduitA[]; motif: (y: ProduitA) => string }
+
+export type GroupeCritereC = { titre: string; liens: { href: string; label: string; n: number }[] }
+
+/** Un groupe de filtres des listes : clé de l'ancre (#type=ust), titre, valeurs, et le test d'un produit. */
+export type FiltreC = {
+  nom: string
+  titre: string
+  items: [string, string][]
+  test: (f: FichesSite, p: ProduitCatalogue, v: string) => boolean
+  /** Montré dans le panneau « Choisir par critère » (en-tête et accueil). */
+  panneau?: boolean
+}
+
+export type ProfilC = {
+  /** Tranches de budget du filtre (clé, libellé) et la tranche d'un prix. */
+  budgets: [string, string][]
+  budget: (prix: number | null) => string
+  /** Filtres propres à la niche (budget et marque sont communs). */
+  filtres: FiltreC[]
+  /** data-* des cartes lus par les filtres (une clé par filtre), puis ceux qui servent au tri. */
+  attrs: (p: ProduitCatalogue) => Record<string, string>
+  attrsFin?: (p: ProduitCatalogue) => Record<string, string>
+  /** Groupes du panneau « Choisir par critère » propres à la niche, dans l'ordre, budget compris (fourni). */
+  panneau?: (o: { a: (ancre: string) => string; n: (t: (p: ProduitCatalogue) => boolean) => number; budget: GroupeCritereC }) => GroupeCritereC[]
+  /** Fin de la méta-description d'une fiche (« taille d’image selon le recul ») et critères cités pour une marque. */
+  finDescFiche: string
+  criteresMarque: string
+  /** Mention sous les boutons marchands (« Liens partenaires : commission… »). */
+  mentionLiens: string
+  /** Ligne sous le titre des listes (« Prix du jour chez Amazon et la Fnac… »). */
+  majPrix: string
+  /** Groupe de comparaison d'un produit (rang « 1er sur 12 matelas adulte », moins cher aussi bien noté) ; sans lui, tout le site. */
+  groupe?: (p: ProduitCatalogue) => { cle: string; nom: string }
+  /** Tris des listes de modèles notés (clé data-*:sens, libellé) ; sans eux, ceux du site de référence. */
+  tris?: [string, string][]
+  /** Phrase d'aide sous l'intro du classement (filtres, comparateur). */
+  aideListe: string
+  /** Titre du groupe « usages » du menu et du pied (« Par usage et par recul »). */
+  titreUsages: string
+  /** Ligne de chiffres des cartes (« 4K · laser · 3 000 lumens ISO »). */
+  specs: (p: ProduitCatalogue) => string
+  /** Chiffre clé court (alternatives, duels, barre d'achat). */
+  court: (p: ProduitCatalogue) => string
+  /** Repère sous les chiffres de la carte (recul pour 100 pouces, fermeté…). */
+  repere: (p: ProduitCatalogue) => { txt: string; r: [number, number] | null } | null
+  /** Comparateur ligne à ligne (cases à cocher des cartes) : seulement si la niche a ses lignes. */
+  comparateur: boolean
+  /** FAQ calculée en plus des questions communes (prix, meilleur) d'une liste. */
+  faqListe?: (f: FichesSite, items: ProduitA[], un: string, des: string) => FaqC[]
+  /** Textes calculés de la fiche (pour qui, questions, FAQ). */
+  texteFiche?: (f: FichesSite, x: ProduitA) => TexteFicheC
+  /** Section outil de la fiche, à la place du calcul de l'image (null : section retirée). */
+  outilFiche?: (f: FichesSite, x: ProduitA) => { h2: string; contenu: ReactNode } | null
+  /** Alternatives de la fiche : titre et liste du second groupe (« plus lumineux »). */
+  alternative?: AlternativeC
+  /** Points forts et défauts de la fiche avis (sinon : règles du site de référence). */
+  points?: (f: FichesSite, x: ProduitA) => { forts: string[]; defauts: string[] }
+  /** Pastilles de la fiche avis. */
+  pastilles?: (x: ProduitA) => string[]
+  /** Sections calculées en bas d'une page marque (sinon : celles du site de référence). */
+  sectionsMarque?: (f: FichesSite, marque: string, notes: ProduitA[]) => import('./types').SectionC[]
+  /** Visuel d'un produit sans photo (carte et fiche), dessiné depuis les données publiées. */
+  visuel?: (p: ProduitCatalogue) => ReactNode
+  /** Balises propres à la niche dans les guides MDX (<Echelle />, <Simulateur />…). */
+  mdx?: (f: FichesSite | null) => Record<string, (props: Record<string, string | undefined>) => ReactNode>
+  /** Outil en tête de l'accueil, à la place du salon. */
+  accueil?: (c: SiteC, f: FichesSite) => ReactNode
+  /** Mascotte du site (logo, listes) ; sans elle, Pop. */
+  Mascotte?: (props: { pose?: string; className?: string }) => ReactNode
+  /** Dessin seul de la mascotte (sans <svg>), couleurs résolues : image carte réponse. */
+  MascotteDessin?: (props: { pose?: string; palette?: (c: string) => string }) => ReactNode
+}
+
+/** Rang d'un modèle dans son groupe (ou sur tout le site) et nombre de modèles notés comparés. */
+export function rangC(f: FichesSite, x: ProduitA, tous: ProduitA[]): { rang: number | null; n: number; nom: string; pairs: ProduitA[] } {
+  const g = profilC().groupe
+  const notes = tous.filter((y) => y.note.note !== null)
+  if (!g) return { rang: x.rang, n: notes.length, nom: 'modèles notés', pairs: notes }
+  const k = g(x.p)
+  const pairs = notes.filter((y) => g(y.p).cle === k.cle)
+  const i = pairs.findIndex((y) => y.p.id === x.p.id)
+  return { rang: x.note.note === null || i < 0 ? null : i + 1, n: pairs.length, nom: k.nom, pairs }
+}
+
+/** Profil du site dont viennent ces fiches (rendu d'un guide d'un autre site, dans les tests) ; sinon celui du site actif. */
+export function profilDeFiches(f: FichesSite | null): ProfilC {
+  const s = f ? Object.values(SITES).find((x) => x.fiches === f) : undefined
+  return s?.gabaritC ? s.gabaritC.profil ?? PROFIL_VP : profilC()
+}
+
+export function profilC(): ProfilC {
+  return siteActif.gabaritC?.profil ?? PROFIL_VP
+}

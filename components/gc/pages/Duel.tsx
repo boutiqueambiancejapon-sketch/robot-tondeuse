@@ -3,6 +3,7 @@
  * H1, chapô, « En bref », tableau côte à côte, sections calculées, prix datés avec boutons /go/ (sponsored).
  * JSON-LD Article et BreadcrumbList, fidèles au texte affiché. Rendu côté serveur, sans JS.
  */
+import { profilC } from '@/lib/gc/profil'
 import Image from 'next/image'
 import Link from 'next/link'
 import type { ProduitA } from '@/lib/ga/donnees'
@@ -124,7 +125,7 @@ export function DuelC({ t, theme, classement, siteUrl, siteName, jour }: Props) 
             <Achat nom={t.a.nom} href={t.a.href} offres={t.offresA} />
             <Achat nom={t.b.nom} href={t.b.href} offres={t.offresB} />
           </div>
-          <p className="part">Liens partenaires : commission pour le site, même prix pour vous.</p>
+          <p className="part">{profilC().mentionLiens}</p>
         </section>
         <p className="sect">
           Voir aussi : la fiche du <Link href={t.a.href}>{t.a.nom}</Link>, celle du <Link href={t.b.href}>{t.b.nom}</Link> et <Link href={classement.href}>{classement.label}</Link>.

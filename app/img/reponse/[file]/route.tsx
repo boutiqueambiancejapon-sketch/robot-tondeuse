@@ -5,6 +5,7 @@
 import { Children, Fragment, isValidElement, type ReactElement, type ReactNode } from 'react'
 import { ImageResponse } from 'next/og'
 import { PopDessin } from '@/components/gc/Pop'
+import { profilC } from '@/lib/gc/profil'
 import { guidesC } from '@/components/gc/routes'
 import { loadOgFonts } from '@/lib/og/assets'
 import { OG_FONTS } from '@/lib/og/site'
@@ -44,7 +45,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ file: s
         </div>
         <div style={{ display: 'flex', alignItems: 'flex-end' }}>
           <svg width="230" height="230" viewBox="0 0 64 64">
-            {aplatir(PopDessin({ pose: 'lunettes', palette: col }))}
+            {aplatir((profilC().MascotteDessin ?? PopDessin)({ pose: 'lunettes', palette: col }))}
           </svg>
         </div>
       </div>

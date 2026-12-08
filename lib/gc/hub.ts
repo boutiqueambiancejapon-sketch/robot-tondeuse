@@ -6,7 +6,8 @@
 import type { ProduitA } from '@/lib/ga/donnees'
 import { euros } from '@/lib/ga/format'
 import type { FaqC, SectionC } from '@/lib/gc/types'
-import { BUDGETS, TYPES, budget, est4k, lumiereV2, lumsV2, lumTxt, prixV2, slugMarque, typesV2 } from '@/lib/gc/v2'
+import { est4k, lumTxt, prixV2, slugMarque } from '@/lib/gc/v2'
+import { profilC } from '@/lib/gc/profil'
 import { noteFr } from '@/lib/note-objective'
 import type { FichesSite } from '@/niches/types'
 
@@ -15,12 +16,10 @@ type Groupe = { nom: string; titre: string; items: [string, string][] }
 /** Groupes de filtres, réduits aux valeurs présentes dans la liste ; un groupe à une seule valeur ne sert à rien. */
 export function groupesHub(f: FichesSite, items: ProduitA[]): Groupe[] {
   const marques = [...new Set(items.map((x) => x.p.marque))].sort()
+  const P = profilC()
   const tous: [Groupe, (x: ProduitA, v: string) => boolean][] = [
-    [{ nom: 'budget', titre: 'Budget', items: BUDGETS }, (x, v) => budget(prixV2(f, x.p)) === v],
-    [{ nom: 'type', titre: 'Où le poser', items: TYPES }, (x, v) => typesV2(x.p).includes(v)],
-    [{ nom: 'image', titre: 'Définition', items: [['4k', '4K'], ['hd', '1080p']] }, (x, v) => (v === '4k') === est4k(x.p)],
-    [{ nom: 'lumiere', titre: 'Source de lumière', items: [['laser', 'Laser'], ['led', 'LED'], ['lampe', 'Lampe']] }, (x, v) => lumiereV2(x.p) === v],
-    [{ nom: 'lum', titre: 'Luminosité (norme ISO ou ANSI)', items: [['l2000', '2 000 lumens et plus'], ['l3000', '3 000 lumens et plus']] }, (x, v) => lumsV2(x.p).includes(v)],
+    [{ nom: 'budget', titre: 'Budget', items: P.budgets }, (x, v) => P.budget(prixV2(f, x.p)) === v],
+    ...P.filtres.map((g): [Groupe, (x: ProduitA, v: string) => boolean] => [{ nom: g.nom, titre: g.titre, items: g.items }, (x, v) => g.test(f, x.p, v)]),
     [{ nom: 'marque', titre: 'Marque', items: marques.map((m) => [slugMarque(m), m]) }, (x, v) => slugMarque(x.p.marque) === v],
   ]
   return tous
@@ -36,6 +35,7 @@ export function faqHub(f: FichesSite, items: ProduitA[], sujet: string, produit:
   const [un0, des0] = produit
   const un = `${un0}${sujet ? ` ${sujet}` : ''}`
   const des = `${des0}${sujet ? ` ${sujet}` : ''}`
+  const P = profilC()
   const notes = items.filter((x) => x.note.note !== null).sort((a, b) => b.note.note! - a.note.note!)
   const prix = prixDe(f, items)
   const faq: FaqC[] = []
@@ -52,6 +52,7 @@ export function faqHub(f: FichesSite, items: ProduitA[], sujet: string, produit:
     const malin = n.find((x) => x !== n[0] && prixV2(f, x.p)! <= 0.85 * prixV2(f, n[0]!.p)!)
     if (malin) faq.push({ q: `Quel ${un} choisir pour dépenser moins ?`, r: `Le ${malin.nom} : ${noteFr(malin.note.note!)}/10 pour ${euros(prixV2(f, malin.p)!)}, soit ${euros(Math.round(prixV2(f, n[0]!.p)! - prixV2(f, malin.p)!))} de moins que le mieux noté.` })
   }
+  if (P.faqListe) return [...faq, ...P.faqListe(f, items, un, des)]
   const l = items.filter((x) => typeof x.p.caracteristiques.lumens === 'number').sort((a, b) => (a.p.caracteristiques.lumens as number) - (b.p.caracteristiques.lumens as number))
   if (l.length >= 2) faq.push({ q: `Quelle luminosité pour un ${un} ?`, r: `Ceux de cette liste vont de ${lumTxt(l[0]!.p)} (${l[0]!.nom}) à ${lumTxt(l[l.length - 1]!.p)} (${l[l.length - 1]!.nom}). Comparez seulement des lumens mesurés selon la même norme, ISO ou ANSI.` })
   const k4 = items.filter((x) => est4k(x.p))
@@ -61,8 +62,9 @@ export function faqHub(f: FichesSite, items: ProduitA[], sujet: string, produit:
 
 /** Description longue du classement : le mieux noté de chaque tranche de budget, avec son prix du jour. */
 export function sectionsBudget(f: FichesSite, items: ProduitA[], produit: [string, string]): SectionC[] {
-  const p = BUDGETS.flatMap(([id, label]) => {
-    const xs = items.filter((x) => x.note.note !== null && budget(prixV2(f, x.p)) === id).sort((a, b) => b.note.note! - a.note.note!)
+  const P = profilC()
+  const p = P.budgets.flatMap(([id, label]) => {
+    const xs = items.filter((x) => x.note.note !== null && P.budget(prixV2(f, x.p)) === id).sort((a, b) => b.note.note! - a.note.note!)
     const top = xs[0]
     if (!top) return []
     return [`${label} : le ${top.nom}, ${noteFr(top.note.note!)}/10 à ${euros(prixV2(f, top.p)!)}${xs.length > 1 ? `, devant ${xs.length - 1 === 1 ? `le ${xs[1]!.nom}` : `${xs.length - 1} autres modèles`}` : ''}.`]

@@ -6,7 +6,7 @@ import Link from 'next/link'
 import { noteFr, type ProduitA } from '@/lib/ga/donnees'
 import { adresseDuel, duelsServis, el } from '@/lib/gc/duels'
 import type { SiteC } from '@/lib/gc/types'
-import { lumTxt } from '@/lib/gc/v2'
+import { profilC } from '@/lib/gc/profil'
 import type { FichesSite } from '@/niches/types'
 
 export function FicheDuels({ c, f, x }: { c: SiteC; f: FichesSite; x: ProduitA }) {
@@ -24,7 +24,7 @@ export function FicheDuels({ c, f, x }: { c: SiteC; f: FichesSite; x: ProduitA }
                 <b>
                   {s.a.nom} ou {s.b.nom}&nbsp;?
                 </b>
-                <span>{el(`Le ${y.nom} est noté ${noteFr(y.note.note as number)}/10 contre ${noteFr(x.note.note as number)}/10 pour le ${x.nom}, avec ${lumTxt(y.p)} contre ${lumTxt(x.p)}. Le duel compare les deux fiches ligne à ligne, avec le prix du jour.`)}</span>
+                <span>{el(`Le ${y.nom} est noté ${noteFr(y.note.note as number)}/10 contre ${noteFr(x.note.note as number)}/10 pour le ${x.nom}, avec ${profilC().court(y.p)} contre ${profilC().court(x.p)}. Le duel compare les deux fiches ligne à ligne, avec le prix du jour.`)}</span>
               </Link>
             </li>
           )

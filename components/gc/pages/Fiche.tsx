@@ -25,6 +25,7 @@ import { Collante, Galerie, Suivi } from '../FicheClient'
 import { BlocAchat, MemeGamme } from './FicheAchat'
 import { AlertePrix, alertePrixVisible } from '@/components/alertes/Alertes'
 import { BlocAccessoires } from '@/components/accessoires/BlocAccessoires'
+import { profilC } from '@/lib/gc/profil'
 
 export function FicheC({ c, f, x }: { c: SiteC; f: FichesSite; x: ProduitA }) {
   const t = texteFicheC(f, x)
@@ -33,7 +34,9 @@ export function FicheC({ c, f, x }: { c: SiteC; f: FichesSite; x: ProduitA }) {
   const b = avecPrix(offres)[0]
   const gal = photos(x)
   const marque = c.marques.find((m) => m.nom === x.p.marque)
-  const alt = alternatives(f, x)
+  const P = profilC()
+  const A = P.alternative
+  const alt = alternatives(f, x, A)
   const presse = presseC(f, x)
   const rmin = typeof k.ratio_min === 'number' ? k.ratio_min : null
   const rmax = typeof k.ratio_max === 'number' ? k.ratio_max : rmin
@@ -45,7 +48,7 @@ export function FicheC({ c, f, x }: { c: SiteC; f: FichesSite; x: ProduitA }) {
         </nav>
         <div className="fiche-haut fiche-avis">
           <div className="fh-g">
-            <Galerie photos={gal} nom={x.nom} />
+            <Galerie photos={gal} nom={x.nom} vide={gal.length ? undefined : P.visuel?.(x.p)} />
             <PointsAvis f={f} x={x} />
           </div>
           <div className="fh-d achat">
@@ -73,25 +76,35 @@ export function FicheC({ c, f, x }: { c: SiteC; f: FichesSite; x: ProduitA }) {
             </tbody>
           </table>
           <p className="sources">
-            Sources : {x.p.sources.length ? x.p.sources.map((s) => `${s.label} (lue le ${dateFr(s.lu_le)})`).join(', ') : 'fiche officielle pas encore lue'}. ASIN Amazon {x.p.asin}.
+            Sources : {x.p.sources.length ? x.p.sources.map((s) => `${s.label} (lue le ${dateFr(s.lu_le)})`).join(', ') : 'fiche officielle pas encore lue'}{x.p.asin ? `. ASIN Amazon ${x.p.asin}.` : '.'}
           </p>
         </section>
 
+        {P.outilFiche ? (() => {
+          const o = P.outilFiche(f, x)
+          return o ? (
+            <section className="sect" id="outil">
+              <h2>{o.h2}</h2>
+              {o.contenu}
+            </section>
+          ) : null
+        })() : (
         <section className="sect">
           <h2>Quelle image dans votre pièce&nbsp;?</h2>
           {rmin && rmax ? <Calcul rmin={rmin} rmax={rmax} marque={x.p.marque} ratio={String(k.ratio ?? '')} /> : <p>{x.p.marque} ne publie pas le rapport de projection : le calcul n’est pas possible.{typeof k.image_max_po === 'number' ? ` La marque annonce une image de ${k.image_max_po} pouces au plus.` : ''} Avant de choisir le meuble ou la place, demandez la distance exacte au vendeur ou lisez le schéma d’installation de la notice.</p>}
         </section>
+        )}
 
         <section className="sect">
           <h2>Quelles alternatives {au(x.nom)}&nbsp;?</h2>
           <div className="alts">
             <div>
-              <h3>Moins chers, même recul</h3>
+              <h3>{A ? A.titreMoins : 'Moins chers, même recul'}</h3>
               {alt.moins.length ? alt.moins.map((y) => <Mini key={y.p.id} f={f} y={y} motif={`${ecart(alt.prix as number, prixV2(f, y.p) as number)} de moins · ${noteFr(y.note.note as number)}/10`} />) : <p className="doux">Aucun modèle moins cher et bien noté dans la sélection.</p>}
             </div>
             <div>
-              <h3>Plus lumineux, même recul</h3>
-              {alt.plus.length ? alt.plus.map((y) => <Mini key={y.p.id} f={f} y={y} motif={lumTxt(y.p)} />) : <p className="doux">Aucun modèle plus lumineux dans la sélection.</p>}
+              <h3>{A ? A.titre : 'Plus lumineux, même recul'}</h3>
+              {alt.plus.length ? alt.plus.map((y) => <Mini key={y.p.id} f={f} y={y} motif={A ? A.motif(y) : lumTxt(y.p)} />) : <p className="doux">{A ? A.vide : 'Aucun modèle plus lumineux dans la sélection.'}</p>}
             </div>
           </div>
         </section>

@@ -6,7 +6,8 @@ import Link from 'next/link'
 import { produitsA, type ProduitA } from '@/lib/ga/donnees'
 import { euros } from '@/lib/ga/format'
 import type { FichesSite } from '@/niches/types'
-import { avecPrix, chez, lumTxt, prixV2, releveTxt, voir, type OffreV2 } from '@/lib/gc/v2'
+import { avecPrix, chez, prixV2, releveTxt, voir, type OffreV2 } from '@/lib/gc/v2'
+import { profilC } from '@/lib/gc/profil'
 
 const livraison = (o: OffreV2) => (o.livraison === null || o.livraison === undefined ? 'livraison non indiquée' : o.livraison === 0 ? 'livraison offerte' : `livraison ${euros(o.livraison)}`)
 
@@ -59,7 +60,7 @@ export function BlocAchat({ offres, horsVente }: { offres: OffreV2[]; horsVente?
           </div>
         ))}
       </div>
-      <p className="part">Liens partenaires : commission pour le site, même prix pour vous.</p>
+      <p className="part">{profilC().mentionLiens}</p>
       <a className="alerte-lien" href="#alerte">
         Suivre le prix de ce modèle
       </a>
@@ -83,7 +84,7 @@ export function MemeGamme({ f, x, gammes }: { f: FichesSite; x: ProduitA; gammes
             <Link key={y.p.id} href={y.href} aria-current={y.p.id === x.p.id ? 'page' : undefined}>
               <b>{y.p.modele}</b>
               <span>
-                {pr !== null ? euros(pr) : 'pas de prix relevé'} · {lumTxt(y.p).replace(' lumens', ' lm')}
+                {pr !== null ? euros(pr) : 'pas de prix relevé'} · {profilC().court(y.p).replace(' lumens', ' lm')}
               </span>
             </Link>
           )

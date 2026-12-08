@@ -3,6 +3,7 @@
  * note, pastilles), points forts et défauts, « Faut-il acheter … ? » et tests publiés par la presse. Textes : lib/gc/avis.ts.
  * Le mot « test » n'apparaît que dans la section presse ; jamais d'essai du site.
  */
+import { rangC } from '@/lib/gc/profil'
 import { produitsA, type ProduitA } from '@/lib/ga/donnees'
 import { datePresse, du, fautAcheterC, le, pastillesC, pointsC, sourceLigneC } from '@/lib/gc/avis'
 import { dateFr, noteFr } from '@/lib/ga/format'
@@ -11,7 +12,7 @@ import { Non, Oui } from '../Pop'
 
 export function EnteteAvis({ f, x, presse }: { f: FichesSite; x: ProduitA; presse: TestPresse[] }) {
   const ligne = sourceLigneC(x, presse)
-  const notes = produitsA(f).filter((y) => y.note.note !== null).length
+  const r = rangC(f, x, produitsA(f))
   return (
     <div className="fh-titre">
       <div className="marque doux">{x.p.marque}</div>
@@ -23,7 +24,7 @@ export function EnteteAvis({ f, x, presse }: { f: FichesSite; x: ProduitA; press
             <span className="fh-chiffre num">
               <b>{noteFr(x.note.note)}</b>/10
             </span>
-            <span className="doux">{x.rang ? `${x.rang === 1 ? '1er' : `${x.rang}e`} sur ${notes} modèles notés` : 'au barème du site'}</span>
+            <span className="doux">{r.rang ? `${r.rang === 1 ? '1er' : `${r.rang}e`} sur ${r.n} ${r.nom}` : 'au barème du site'}</span>
           </>
         ) : (
           <span className="doux">Pas de note : trop de chiffres non publiés</span>
