@@ -129,6 +129,8 @@ export type ProduitCatalogue = {
   exemple?: boolean
   /** Offres Fnac et Cdiscount du flux Awin (lib/offres-niche.ts), relevé de moins de 3 jours. */
   offres?: OffreMarchand[]
+  /** Prix relevé taille par taille (« 160x200 ») sur la fiche du marchand : un hub par taille n'affiche que ces prix. */
+  prix_tailles?: Partial<Record<string, { prix: number; detail: string }>>
   /** Qui fournit la photo quand ce n'est pas Amazon (« Fnac »…). */
   imageSource?: string | null
   /** Relevé Amazon frais sans prix et aucune offre marchand : « pas en vente en ce moment ». */

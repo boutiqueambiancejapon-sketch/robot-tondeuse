@@ -57,7 +57,19 @@ export function tientRegleC(f: FichesSite, p: ProduitCatalogue, r: RegleC): bool
   return tientRegle(p, r)
 }
 
-export const listeUsage = (f: FichesSite, u: PageUsageC) => produitsA(f).filter((x) => u.regles.every((r) => tientRegleC(f, x.p, r)))
+/** Le modèle vu dans une taille : son offre marchand remplacée par le prix relevé dans cette taille ; null sans ce prix. */
+export function enTaille<T extends { p: ProduitCatalogue }>(x: T, taille: string): T | null {
+  const t = x.p.prix_tailles?.[taille]
+  const o = x.p.offres?.[0]
+  if (!t || !o) return null
+  return { ...x, p: { ...x.p, prix_eur: null, prix_lu_le: null, offres: [{ ...o, prix: t.prix, detail: t.detail }] } }
+}
+
+export const listeUsage = (f: FichesSite, u: PageUsageC) => {
+  const l = produitsA(f).filter((x) => u.regles.every((r) => tientRegleC(f, x.p, r)))
+  const t = u.taille
+  return t ? l.map((x) => enTaille(x, t)).filter((x): x is ProduitA => x !== null) : l
+}
 
 /** Modèles Amazon hors classement d'un hub : mêmes champs que les filtres de la page « autres », plus vendus d'abord. */
 export const autresHub = (f: FichesSite, a: AmazonHubC): AutreModele[] =>

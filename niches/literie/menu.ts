@@ -15,6 +15,9 @@ export const MENU_V2: MenuGroup[] = [
 
 export const FOOTER_V2: LienMenu[] = [
   { href: '/meilleur-matelas', label: 'Tous les matelas' },
+  { href: '/matelas-140x190', label: 'Matelas 140x190' },
+  { href: '/matelas-160x200', label: 'Matelas 160x200' },
+  { href: '/sommier', label: 'Sommiers' },
   { href: '/matelas-bebe', label: 'Matelas bébé' },
   { href: '/matelas-enfant', label: 'Matelas enfant' },
   { href: '/lit-enfant', label: 'Lits enfant' },

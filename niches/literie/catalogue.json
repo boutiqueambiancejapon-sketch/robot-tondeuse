@@ -38,7 +38,10 @@
    "t_140x190": "oui",
    "t_160x200": "oui",
    "t_60x120": null,
-   "t_70x140": null
+   "t_70x140": null,
+   "t_90x200": "oui",
+   "t_140x200": "oui",
+   "t_180x200": "oui"
   },
   "prix_eur": null,
   "prix_lu_le": null,
@@ -63,7 +66,33 @@
     "image": null,
     "stock": null
    }
-  ]
+  ],
+  "prix_tailles": {
+   "90x190": {
+    "prix": 479.9,
+    "detail": "90 × 190 · Hybride"
+   },
+   "90x200": {
+    "prix": 479.9,
+    "detail": "90 × 200 · Hybride"
+   },
+   "140x190": {
+    "prix": 742.9,
+    "detail": "140 × 190 · Hybride"
+   },
+   "140x200": {
+    "prix": 742.9,
+    "detail": "140 × 200 · Hybride"
+   },
+   "160x200": {
+    "prix": 829.9,
+    "detail": "160 × 200 · Hybride"
+   },
+   "180x200": {
+    "prix": 915.9,
+    "detail": "180 × 200 · Hybride"
+   }
+  }
  },
  {
   "id": "tediber-matelas-hybride-premium",
@@ -104,7 +133,10 @@
    "t_140x190": "oui",
    "t_160x200": "oui",
    "t_60x120": null,
-   "t_70x140": null
+   "t_70x140": null,
+   "t_90x200": "oui",
+   "t_140x200": "oui",
+   "t_180x200": "oui"
   },
   "prix_eur": null,
   "prix_lu_le": null,
@@ -129,7 +161,33 @@
     "image": null,
     "stock": null
    }
-  ]
+  ],
+  "prix_tailles": {
+   "90x190": {
+    "prix": 749.9,
+    "detail": "90 × 190 · Premium"
+   },
+   "90x200": {
+    "prix": 749.9,
+    "detail": "90 × 200 · Premium"
+   },
+   "140x190": {
+    "prix": 1149.9,
+    "detail": "140 × 190 · Premium"
+   },
+   "140x200": {
+    "prix": 1149.9,
+    "detail": "140 × 200 · Premium"
+   },
+   "160x200": {
+    "prix": 1269.9,
+    "detail": "160 × 200 · Premium"
+   },
+   "180x200": {
+    "prix": 1399.9,
+    "detail": "180 × 200 · Premium"
+   }
+  }
  },
  {
   "id": "tediber-matelas-hybride-infinite",
@@ -170,7 +228,10 @@
    "t_140x190": "oui",
    "t_160x200": "oui",
    "t_60x120": null,
-   "t_70x140": null
+   "t_70x140": null,
+   "t_90x200": "oui",
+   "t_140x200": "oui",
+   "t_180x200": "oui"
   },
   "prix_eur": null,
   "prix_lu_le": null,
@@ -195,7 +256,33 @@
     "image": null,
     "stock": null
    }
-  ]
+  ],
+  "prix_tailles": {
+   "90x190": {
+    "prix": 1139.9,
+    "detail": "90 × 190 · Infinite"
+   },
+   "90x200": {
+    "prix": 1139.9,
+    "detail": "90 × 200 · Infinite"
+   },
+   "140x190": {
+    "prix": 1649.9,
+    "detail": "140 × 190 · Infinite"
+   },
+   "140x200": {
+    "prix": 1649.9,
+    "detail": "140 × 200 · Infinite"
+   },
+   "160x200": {
+    "prix": 1839.9,
+    "detail": "160 × 200 · Infinite"
+   },
+   "180x200": {
+    "prix": 2029.9,
+    "detail": "180 × 200 · Infinite"
+   }
+  }
  },
  {
   "id": "tediber-matelas-signature",
@@ -236,7 +323,10 @@
    "t_140x190": "oui",
    "t_160x200": "oui",
    "t_60x120": null,
-   "t_70x140": null
+   "t_70x140": null,
+   "t_90x200": "oui",
+   "t_140x200": "oui",
+   "t_180x200": "oui"
   },
   "prix_eur": null,
   "prix_lu_le": null,
@@ -261,7 +351,29 @@
     "image": null,
     "stock": null
    }
-  ]
+  ],
+  "prix_tailles": {
+   "90x200": {
+    "prix": 1709.9,
+    "detail": "90 × 200 · Monobloc"
+   },
+   "140x190": {
+    "prix": 2279.9,
+    "detail": "140 × 190 · Monobloc"
+   },
+   "140x200": {
+    "prix": 2279.9,
+    "detail": "140 × 200 · Monobloc"
+   },
+   "160x200": {
+    "prix": 2709.9,
+    "detail": "160 × 200 · Monobloc"
+   },
+   "180x200": {
+    "prix": 2999.9,
+    "detail": "180 × 200 · Monobloc"
+   }
+  }
  },
  {
   "id": "tediber-matelas-enfant-ado",
@@ -302,7 +414,10 @@
    "t_140x190": "oui",
    "t_160x200": null,
    "t_60x120": null,
-   "t_70x140": null
+   "t_70x140": null,
+   "t_90x200": "oui",
+   "t_140x200": "oui",
+   "t_180x200": null
   },
   "prix_eur": null,
   "prix_lu_le": null,
@@ -327,7 +442,25 @@
     "image": null,
     "stock": null
    }
-  ]
+  ],
+  "prix_tailles": {
+   "90x190": {
+    "prix": 259.9,
+    "detail": "90 × 190 · Plus"
+   },
+   "90x200": {
+    "prix": 269.9,
+    "detail": "90 × 200 · Plus"
+   },
+   "140x190": {
+    "prix": 359.9,
+    "detail": "140 × 190 · Plus"
+   },
+   "140x200": {
+    "prix": 369.9,
+    "detail": "140 × 200 · Plus"
+   }
+  }
  },
  {
   "id": "tediber-matelas-bebe-tedi",
@@ -500,7 +633,10 @@
    "t_140x190": null,
    "t_160x200": null,
    "t_60x120": null,
-   "t_70x140": null
+   "t_70x140": null,
+   "t_90x200": "oui",
+   "t_140x200": null,
+   "t_180x200": null
   },
   "prix_eur": null,
   "prix_lu_le": null,
@@ -525,7 +661,17 @@
     "image": null,
     "stock": null
    }
-  ]
+  ],
+  "prix_tailles": {
+   "90x190": {
+    "prix": 520.0,
+    "detail": "90 × 190"
+   },
+   "90x200": {
+    "prix": 520.0,
+    "detail": "90 × 200"
+   }
+  }
  },
  {
   "id": "tediber-lit-coffre-enfant",
@@ -566,7 +712,10 @@
    "t_140x190": null,
    "t_160x200": null,
    "t_60x120": null,
-   "t_70x140": null
+   "t_70x140": null,
+   "t_90x200": "oui",
+   "t_140x200": null,
+   "t_180x200": null
   },
   "prix_eur": null,
   "prix_lu_le": null,
@@ -591,7 +740,17 @@
     "image": null,
     "stock": null
    }
-  ]
+  ],
+  "prix_tailles": {
+   "90x190": {
+    "prix": 479.9,
+    "detail": "90 × 190 · Standard"
+   },
+   "90x200": {
+    "prix": 479.9,
+    "detail": "90 × 200 · Standard"
+   }
+  }
  },
  {
   "id": "tediber-lit-bois",
@@ -632,7 +791,10 @@
    "t_140x190": "oui",
    "t_160x200": "oui",
    "t_60x120": null,
-   "t_70x140": null
+   "t_70x140": null,
+   "t_90x200": null,
+   "t_140x200": "oui",
+   "t_180x200": "oui"
   },
   "prix_eur": null,
   "prix_lu_le": null,
@@ -657,7 +819,25 @@
     "image": null,
     "stock": null
    }
-  ]
+  ],
+  "prix_tailles": {
+   "140x190": {
+    "prix": 1469.8,
+    "detail": "140 × 190 · Plus"
+   },
+   "140x200": {
+    "prix": 1469.8,
+    "detail": "140 × 200 · Plus"
+   },
+   "160x200": {
+    "prix": 1509.8,
+    "detail": "160 × 200 · Plus"
+   },
+   "180x200": {
+    "prix": 1619.8,
+    "detail": "180 × 200 · Plus"
+   }
+  }
  },
  {
   "id": "tediber-lit-coffre",
@@ -698,7 +878,10 @@
    "t_140x190": "oui",
    "t_160x200": "oui",
    "t_60x120": null,
-   "t_70x140": null
+   "t_70x140": null,
+   "t_90x200": null,
+   "t_140x200": "oui",
+   "t_180x200": "oui"
   },
   "prix_eur": null,
   "prix_lu_le": null,
@@ -723,7 +906,25 @@
     "image": null,
     "stock": null
    }
-  ]
+  ],
+  "prix_tailles": {
+   "140x190": {
+    "prix": 1129.8,
+    "detail": "140 × 190 · Plus"
+   },
+   "140x200": {
+    "prix": 1139.8,
+    "detail": "140 × 200 · Plus"
+   },
+   "160x200": {
+    "prix": 1199.8,
+    "detail": "160 × 200 · Plus"
+   },
+   "180x200": {
+    "prix": 1338.8,
+    "detail": "180 × 200 · Plus"
+   }
+  }
  },
  {
   "id": "lm-simmons-sw1",
@@ -764,7 +965,10 @@
    "t_140x190": "oui",
    "t_160x200": "oui",
    "t_60x120": null,
-   "t_70x140": null
+   "t_70x140": null,
+   "t_90x200": "oui",
+   "t_140x200": "oui",
+   "t_180x200": "oui"
   },
   "prix_eur": null,
   "prix_lu_le": null,
@@ -789,7 +993,33 @@
     "image": null,
     "stock": null
    }
-  ]
+  ],
+  "prix_tailles": {
+   "90x190": {
+    "prix": 485.0,
+    "detail": "90 × 190"
+   },
+   "90x200": {
+    "prix": 489.0,
+    "detail": "90 × 200"
+   },
+   "140x190": {
+    "prix": 599.0,
+    "detail": "140 × 190"
+   },
+   "140x200": {
+    "prix": 599.0,
+    "detail": "140 × 200"
+   },
+   "160x200": {
+    "prix": 676,
+    "detail": "160 × 200"
+   },
+   "180x200": {
+    "prix": 719,
+    "detail": "180 × 200"
+   }
+  }
  },
  {
   "id": "lm-simmons-sw2",
@@ -830,7 +1060,10 @@
    "t_140x190": "oui",
    "t_160x200": "oui",
    "t_60x120": null,
-   "t_70x140": null
+   "t_70x140": null,
+   "t_90x200": "oui",
+   "t_140x200": "oui",
+   "t_180x200": "oui"
   },
   "prix_eur": null,
   "prix_lu_le": null,
@@ -855,7 +1088,33 @@
     "image": null,
     "stock": null
    }
-  ]
+  ],
+  "prix_tailles": {
+   "90x190": {
+    "prix": 1132.5,
+    "detail": "90 × 190"
+   },
+   "90x200": {
+    "prix": 1152.5,
+    "detail": "90 × 200"
+   },
+   "140x190": {
+    "prix": 1407.0,
+    "detail": "140 × 190"
+   },
+   "140x200": {
+    "prix": 1467.0,
+    "detail": "140 × 200"
+   },
+   "160x200": {
+    "prix": 1643,
+    "detail": "160 × 200"
+   },
+   "180x200": {
+    "prix": 1703,
+    "detail": "180 × 200"
+   }
+  }
  },
  {
   "id": "lm-someo-aurore-300",
@@ -896,7 +1155,10 @@
    "t_140x190": "oui",
    "t_160x200": "oui",
    "t_60x120": null,
-   "t_70x140": null
+   "t_70x140": null,
+   "t_90x200": "oui",
+   "t_140x200": "oui",
+   "t_180x200": null
   },
   "prix_eur": null,
   "prix_lu_le": null,
@@ -921,7 +1183,29 @@
     "image": null,
     "stock": null
    }
-  ]
+  ],
+  "prix_tailles": {
+   "90x190": {
+    "prix": 219,
+    "detail": "90 × 190"
+   },
+   "90x200": {
+    "prix": 229,
+    "detail": "90 × 200"
+   },
+   "140x190": {
+    "prix": 299,
+    "detail": "140 × 190"
+   },
+   "140x200": {
+    "prix": 339,
+    "detail": "140 × 200"
+   },
+   "160x200": {
+    "prix": 415,
+    "detail": "160 × 200"
+   }
+  }
  },
  {
   "id": "lm-epeda-dormeur",
@@ -962,7 +1246,10 @@
    "t_140x190": "oui",
    "t_160x200": "oui",
    "t_60x120": null,
-   "t_70x140": null
+   "t_70x140": null,
+   "t_90x200": null,
+   "t_140x200": null,
+   "t_180x200": null
   },
   "prix_eur": null,
   "prix_lu_le": null,
@@ -987,7 +1274,17 @@
     "image": null,
     "stock": null
    }
-  ]
+  ],
+  "prix_tailles": {
+   "140x190": {
+    "prix": 824.33,
+    "detail": "140 × 190"
+   },
+   "160x200": {
+    "prix": 988.33,
+    "detail": "160 × 200"
+   }
+  }
  },
  {
   "id": "lm-dunlopillo-lavande",
@@ -1094,7 +1391,10 @@
    "t_140x190": "oui",
    "t_160x200": "oui",
    "t_60x120": null,
-   "t_70x140": null
+   "t_70x140": null,
+   "t_90x200": "oui",
+   "t_140x200": null,
+   "t_180x200": "oui"
   },
   "prix_eur": null,
   "prix_lu_le": null,
@@ -1119,7 +1419,25 @@
     "image": null,
     "stock": null
    }
-  ]
+  ],
+  "prix_tailles": {
+   "90x200": {
+    "prix": 2391.0,
+    "detail": "90 × 200 · coloris le moins cher"
+   },
+   "140x190": {
+    "prix": 3369.0,
+    "detail": "140 × 190 · coloris le moins cher"
+   },
+   "160x200": {
+    "prix": 3885,
+    "detail": "160 × 200 · coloris le moins cher"
+   },
+   "180x200": {
+    "prix": 4297,
+    "detail": "180 × 200 · coloris le moins cher"
+   }
+  }
  },
  {
   "id": "lm-merinos-sweety",
@@ -1160,7 +1478,10 @@
    "t_140x190": "oui",
    "t_160x200": "oui",
    "t_60x120": null,
-   "t_70x140": null
+   "t_70x140": null,
+   "t_90x200": null,
+   "t_140x200": null,
+   "t_180x200": null
   },
   "prix_eur": null,
   "prix_lu_le": null,
@@ -1185,7 +1506,21 @@
     "image": null,
     "stock": null
    }
-  ]
+  ],
+  "prix_tailles": {
+   "90x190": {
+    "prix": 494.67,
+    "detail": "90 × 190"
+   },
+   "140x190": {
+    "prix": 707.67,
+    "detail": "140 × 190"
+   },
+   "160x200": {
+    "prix": 921.67,
+    "detail": "160 × 200"
+   }
+  }
  },
  {
   "id": "lm-bultex-tichou",
@@ -1226,7 +1561,10 @@
    "t_140x190": null,
    "t_160x200": null,
    "t_60x120": "oui",
-   "t_70x140": "oui"
+   "t_70x140": "oui",
+   "t_90x200": null,
+   "t_140x200": null,
+   "t_180x200": null
   },
   "prix_eur": null,
   "prix_lu_le": null,
@@ -1251,7 +1589,17 @@
     "image": null,
     "stock": null
    }
-  ]
+  ],
+  "prix_tailles": {
+   "60x120": {
+    "prix": 149.0,
+    "detail": "60 × 120"
+   },
+   "70x140": {
+    "prix": 175.0,
+    "detail": "70 × 140"
+   }
+  }
  },
  {
   "id": "lm-bebe-indispensable",
@@ -1292,7 +1640,10 @@
    "t_140x190": null,
    "t_160x200": null,
    "t_60x120": "oui",
-   "t_70x140": "oui"
+   "t_70x140": "oui",
+   "t_90x200": null,
+   "t_140x200": null,
+   "t_180x200": null
   },
   "prix_eur": null,
   "prix_lu_le": null,
@@ -1317,7 +1668,17 @@
     "image": null,
     "stock": null
    }
-  ]
+  ],
+  "prix_tailles": {
+   "60x120": {
+    "prix": 85.0,
+    "detail": "60 × 120"
+   },
+   "70x140": {
+    "prix": 99.0,
+    "detail": "70 × 140"
+   }
+  }
  },
  {
   "id": "lm-bebe-bamboo",
@@ -1424,7 +1785,10 @@
    "t_140x190": null,
    "t_160x200": null,
    "t_60x120": null,
-   "t_70x140": null
+   "t_70x140": null,
+   "t_90x200": "oui",
+   "t_140x200": null,
+   "t_180x200": null
   },
   "prix_eur": null,
   "prix_lu_le": null,
@@ -1449,7 +1813,17 @@
     "image": null,
     "stock": null
    }
-  ]
+  ],
+  "prix_tailles": {
+   "90x190": {
+    "prix": 116.14,
+    "detail": "90 × 190"
+   },
+   "90x200": {
+    "prix": 116.14,
+    "detail": "90 × 200"
+   }
+  }
  },
  {
   "id": "lm-someo-aurore-100-evolutif",
@@ -1754,7 +2128,10 @@
    "t_140x190": null,
    "t_160x200": null,
    "t_60x120": "oui",
-   "t_70x140": "oui"
+   "t_70x140": "oui",
+   "t_90x200": null,
+   "t_140x200": null,
+   "t_180x200": null
   },
   "prix_eur": null,
   "prix_lu_le": null,
@@ -1779,7 +2156,17 @@
     "image": null,
     "stock": null
    }
-  ]
+  ],
+  "prix_tailles": {
+   "60x120": {
+    "prix": 159.0,
+    "detail": "60 × 120"
+   },
+   "70x140": {
+    "prix": 169.0,
+    "detail": "70 × 140"
+   }
+  }
  },
  {
   "id": "doolit-luny",
@@ -1820,7 +2207,10 @@
    "t_140x190": "oui",
    "t_160x200": null,
    "t_60x120": null,
-   "t_70x140": "oui"
+   "t_70x140": "oui",
+   "t_90x200": "oui",
+   "t_140x200": "oui",
+   "t_180x200": null
   },
   "prix_eur": null,
   "prix_lu_le": null,
@@ -1845,7 +2235,29 @@
     "image": null,
     "stock": null
    }
-  ]
+  ],
+  "prix_tailles": {
+   "70x140": {
+    "prix": 239.0,
+    "detail": "70 × 140"
+   },
+   "90x190": {
+    "prix": 289.0,
+    "detail": "90 × 190"
+   },
+   "90x200": {
+    "prix": 289.0,
+    "detail": "90 × 200"
+   },
+   "140x190": {
+    "prix": 439.0,
+    "detail": "140 × 190"
+   },
+   "140x200": {
+    "prix": 469.0,
+    "detail": "140 × 200"
+   }
+  }
  },
  {
   "id": "doolit-mae",
@@ -1886,7 +2298,10 @@
    "t_140x190": "oui",
    "t_160x200": "oui",
    "t_60x120": null,
-   "t_70x140": null
+   "t_70x140": null,
+   "t_90x200": null,
+   "t_140x200": null,
+   "t_180x200": null
   },
   "prix_eur": null,
   "prix_lu_le": null,
@@ -1911,7 +2326,17 @@
     "image": null,
     "stock": null
    }
-  ]
+  ],
+  "prix_tailles": {
+   "140x190": {
+    "prix": 490.0,
+    "detail": "140 × 190"
+   },
+   "160x200": {
+    "prix": 590.0,
+    "detail": "160 × 200"
+   }
+  }
  },
  {
   "id": "doolit-dual",
@@ -1952,7 +2377,10 @@
    "t_140x190": "oui",
    "t_160x200": "oui",
    "t_60x120": null,
-   "t_70x140": null
+   "t_70x140": null,
+   "t_90x200": null,
+   "t_140x200": null,
+   "t_180x200": "oui"
   },
   "prix_eur": null,
   "prix_lu_le": null,
@@ -1977,6 +2405,914 @@
     "image": null,
     "stock": null
    }
-  ]
+  ],
+  "prix_tailles": {
+   "140x190": {
+    "prix": 890.0,
+    "detail": "140 × 190"
+   },
+   "160x200": {
+    "prix": 990.0,
+    "detail": "160 × 200"
+   },
+   "180x200": {
+    "prix": 1090.0,
+    "detail": "180 × 200"
+   }
+  }
+ },
+ {
+  "id": "tediber-cadre-a-lattes",
+  "marque": "Tediber",
+  "modele": "Cadre à lattes",
+  "categorie": "sommiers",
+  "caracteristiques": {
+   "famille": "sommier",
+   "public": "adulte",
+   "type_lit": "sommier",
+   "technologie": "cadre à lattes",
+   "fermete_mot": null,
+   "fermete_echelle": null,
+   "fermete_detail": null,
+   "epaisseur_cm": null,
+   "densite_max_kg_m3": null,
+   "couches": null,
+   "zones": null,
+   "dimensions": "90×190, 90×200, 140×190, 140×200, 160×200",
+   "taille_prix": "140 × 190 · Standard",
+   "essai_nuits": 100,
+   "essai_detail": "100 nuits sur matelas, sommiers, lits, produits enfants… ; débutent le jour de la livraison",
+   "retour_gratuit": 1,
+   "garantie_ans": 5,
+   "certifications": null,
+   "certifications_n": null,
+   "densites_publiees": null,
+   "fabrication": "France",
+   "fabrication_fr": 1,
+   "dehoussable": null,
+   "age": null,
+   "hauteur": null,
+   "materiaux": null,
+   "citation_fermete": null,
+   "ressorts": null,
+   "mousse_seule": null,
+   "t_90x190": "oui",
+   "t_140x190": "oui",
+   "t_160x200": "oui",
+   "t_60x120": null,
+   "t_70x140": null,
+   "t_90x200": "oui",
+   "t_140x200": "oui",
+   "t_180x200": null
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": null,
+  "sources": [
+   {
+    "label": "fiche Tediber",
+    "url": "https://www.tediber.com/products/cadre-a-lattes",
+    "lu_le": "2026-12-08"
+   }
+  ],
+  "image": null,
+  "imageSource": "Tediber",
+  "offres": [
+   {
+    "marchand": "Tediber",
+    "prix": 234.9,
+    "url": "https://www.tediber.com/products/cadre-a-lattes",
+    "date": "2026-12-08",
+    "detail": "140 × 190 · Standard",
+    "image": null,
+    "stock": null
+   }
+  ],
+  "prix_tailles": {
+   "90x190": {
+    "prix": 189.9,
+    "detail": "90 × 190 · Standard"
+   },
+   "90x200": {
+    "prix": 189.9,
+    "detail": "90 × 200 · Standard"
+   },
+   "140x190": {
+    "prix": 234.9,
+    "detail": "140 × 190 · Standard"
+   },
+   "140x200": {
+    "prix": 259.9,
+    "detail": "140 × 200 · Standard"
+   },
+   "160x200": {
+    "prix": 259.9,
+    "detail": "160 × 200 · Standard"
+   }
+  }
+ },
+ {
+  "id": "tediber-sommier-tapissier",
+  "marque": "Tediber",
+  "modele": "Sommier tapissier",
+  "categorie": "sommiers",
+  "caracteristiques": {
+   "famille": "sommier",
+   "public": "adulte",
+   "type_lit": "sommier",
+   "technologie": "tapissier (livré monté)",
+   "fermete_mot": null,
+   "fermete_echelle": null,
+   "fermete_detail": null,
+   "epaisseur_cm": null,
+   "densite_max_kg_m3": null,
+   "couches": null,
+   "zones": null,
+   "dimensions": "90×190, 90×200, 140×190, 140×200, 160×200, 180×200",
+   "taille_prix": "140 × 190 · Standard",
+   "essai_nuits": 100,
+   "essai_detail": "100 nuits sur matelas, sommiers, lits, produits enfants… ; débutent le jour de la livraison",
+   "retour_gratuit": 1,
+   "garantie_ans": 5,
+   "certifications": null,
+   "certifications_n": null,
+   "densites_publiees": null,
+   "fabrication": "France et Belgique",
+   "fabrication_fr": 1,
+   "dehoussable": null,
+   "age": null,
+   "hauteur": "pieds de 15 ou 20 cm au choix",
+   "materiaux": null,
+   "citation_fermete": null,
+   "ressorts": null,
+   "mousse_seule": null,
+   "t_90x190": "oui",
+   "t_140x190": "oui",
+   "t_160x200": "oui",
+   "t_60x120": null,
+   "t_70x140": null,
+   "t_90x200": "oui",
+   "t_140x200": "oui",
+   "t_180x200": "oui"
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": null,
+  "sources": [
+   {
+    "label": "fiche Tediber",
+    "url": "https://www.tediber.com/products/sommier",
+    "lu_le": "2026-12-08"
+   }
+  ],
+  "image": null,
+  "imageSource": "Tediber",
+  "offres": [
+   {
+    "marchand": "Tediber",
+    "prix": 369.9,
+    "url": "https://www.tediber.com/products/sommier",
+    "date": "2026-12-08",
+    "detail": "140 × 190 · Standard",
+    "image": null,
+    "stock": null
+   }
+  ],
+  "prix_tailles": {
+   "90x190": {
+    "prix": 299.9,
+    "detail": "90 × 190 · Standard"
+   },
+   "90x200": {
+    "prix": 309.9,
+    "detail": "90 × 200 · Standard"
+   },
+   "140x190": {
+    "prix": 369.9,
+    "detail": "140 × 190 · Standard"
+   },
+   "140x200": {
+    "prix": 379.9,
+    "detail": "140 × 200 · Standard"
+   },
+   "160x200": {
+    "prix": 449.9,
+    "detail": "160 × 200 · Standard"
+   },
+   "180x200": {
+    "prix": 499.9,
+    "detail": "180 × 200 · Standard"
+   }
+  }
+ },
+ {
+  "id": "tediber-sommier-bois",
+  "marque": "Tediber",
+  "modele": "Sommier en bois",
+  "categorie": "sommiers",
+  "caracteristiques": {
+   "famille": "sommier",
+   "public": "adulte",
+   "type_lit": "sommier",
+   "technologie": "sommier en bois",
+   "fermete_mot": null,
+   "fermete_echelle": null,
+   "fermete_detail": null,
+   "epaisseur_cm": null,
+   "densite_max_kg_m3": null,
+   "couches": null,
+   "zones": null,
+   "dimensions": "140×190, 140×200, 160×200, 180×200",
+   "taille_prix": "140 × 190 · Standard",
+   "essai_nuits": 100,
+   "essai_detail": "100 nuits sur matelas, sommiers, lits, produits enfants… ; débutent le jour de la livraison",
+   "retour_gratuit": 1,
+   "garantie_ans": 5,
+   "certifications": null,
+   "certifications_n": null,
+   "densites_publiees": null,
+   "fabrication": "Finlande",
+   "fabrication_fr": null,
+   "dehoussable": null,
+   "age": null,
+   "hauteur": null,
+   "materiaux": "bois",
+   "citation_fermete": null,
+   "ressorts": null,
+   "mousse_seule": null,
+   "t_90x190": null,
+   "t_140x190": "oui",
+   "t_160x200": "oui",
+   "t_60x120": null,
+   "t_70x140": null,
+   "t_90x200": null,
+   "t_140x200": "oui",
+   "t_180x200": "oui"
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": null,
+  "sources": [
+   {
+    "label": "fiche Tediber",
+    "url": "https://www.tediber.com/products/sommier-bois",
+    "lu_le": "2026-12-08"
+   }
+  ],
+  "image": null,
+  "imageSource": "Tediber",
+  "offres": [
+   {
+    "marchand": "Tediber",
+    "prix": 789.9,
+    "url": "https://www.tediber.com/products/sommier-bois",
+    "date": "2026-12-08",
+    "detail": "140 × 190 · Standard",
+    "image": null,
+    "stock": null
+   }
+  ],
+  "prix_tailles": {
+   "140x190": {
+    "prix": 789.9,
+    "detail": "140 × 190 · Standard"
+   },
+   "140x200": {
+    "prix": 799.9,
+    "detail": "140 × 200 · Standard"
+   },
+   "160x200": {
+    "prix": 849.9,
+    "detail": "160 × 200 · Standard"
+   },
+   "180x200": {
+    "prix": 889.9,
+    "detail": "180 × 200 · Standard"
+   }
+  }
+ },
+ {
+  "id": "tediber-sommier-boxspring",
+  "marque": "Tediber",
+  "modele": "Sommier boxspring",
+  "categorie": "sommiers",
+  "caracteristiques": {
+   "famille": "sommier",
+   "public": "adulte",
+   "type_lit": "sommier",
+   "technologie": "boxspring",
+   "fermete_mot": null,
+   "fermete_echelle": null,
+   "fermete_detail": null,
+   "epaisseur_cm": null,
+   "densite_max_kg_m3": null,
+   "couches": null,
+   "zones": null,
+   "dimensions": "90×200, 140×190, 140×200, 160×200, 180×200",
+   "taille_prix": "140 × 190",
+   "essai_nuits": 100,
+   "essai_detail": "100 nuits sur matelas, sommiers, lits, produits enfants… ; débutent le jour de la livraison",
+   "retour_gratuit": 1,
+   "garantie_ans": null,
+   "certifications": null,
+   "certifications_n": null,
+   "densites_publiees": null,
+   "fabrication": null,
+   "fabrication_fr": null,
+   "dehoussable": null,
+   "age": null,
+   "hauteur": null,
+   "materiaux": "structure en bois massif",
+   "citation_fermete": null,
+   "ressorts": null,
+   "mousse_seule": null,
+   "t_90x190": null,
+   "t_140x190": "oui",
+   "t_160x200": "oui",
+   "t_60x120": null,
+   "t_70x140": null,
+   "t_90x200": "oui",
+   "t_140x200": "oui",
+   "t_180x200": "oui"
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": null,
+  "sources": [
+   {
+    "label": "fiche Tediber",
+    "url": "https://www.tediber.com/products/sommier-boxspring",
+    "lu_le": "2026-12-08"
+   }
+  ],
+  "image": null,
+  "imageSource": "Tediber",
+  "offres": [
+   {
+    "marchand": "Tediber",
+    "prix": 700.0,
+    "url": "https://www.tediber.com/products/sommier-boxspring",
+    "date": "2026-12-08",
+    "detail": "140 × 190",
+    "image": null,
+    "stock": null
+   }
+  ],
+  "prix_tailles": {
+   "90x200": {
+    "prix": 450.0,
+    "detail": "90 × 200"
+   },
+   "140x190": {
+    "prix": 700.0,
+    "detail": "140 × 190"
+   },
+   "140x200": {
+    "prix": 700.0,
+    "detail": "140 × 200"
+   },
+   "160x200": {
+    "prix": 800.0,
+    "detail": "160 × 200"
+   },
+   "180x200": {
+    "prix": 900.0,
+    "detail": "180 × 200"
+   }
+  }
+ },
+ {
+  "id": "tediber-sommier-electrique",
+  "marque": "Tediber",
+  "modele": "Sommier électrique",
+  "categorie": "sommiers",
+  "caracteristiques": {
+   "famille": "sommier",
+   "public": "adulte",
+   "type_lit": "sommier",
+   "technologie": "électrique (tête et pieds inclinables)",
+   "fermete_mot": null,
+   "fermete_echelle": null,
+   "fermete_detail": null,
+   "epaisseur_cm": null,
+   "densite_max_kg_m3": null,
+   "couches": null,
+   "zones": null,
+   "dimensions": "160×200, 180×200",
+   "taille_prix": "160 × 200",
+   "essai_nuits": 100,
+   "essai_detail": "100 nuits sur matelas, sommiers, lits, produits enfants… ; débutent le jour de la livraison",
+   "retour_gratuit": 1,
+   "garantie_ans": null,
+   "certifications": null,
+   "certifications_n": null,
+   "densites_publiees": null,
+   "fabrication": "France",
+   "fabrication_fr": 1,
+   "dehoussable": null,
+   "age": null,
+   "hauteur": "pieds de 20 ou 25 cm",
+   "materiaux": null,
+   "citation_fermete": null,
+   "ressorts": null,
+   "mousse_seule": null,
+   "t_90x190": null,
+   "t_140x190": null,
+   "t_160x200": "oui",
+   "t_60x120": null,
+   "t_70x140": null,
+   "t_90x200": null,
+   "t_140x200": null,
+   "t_180x200": "oui"
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": null,
+  "sources": [
+   {
+    "label": "fiche Tediber",
+    "url": "https://www.tediber.com/products/sommier-electrique",
+    "lu_le": "2026-12-08"
+   }
+  ],
+  "image": null,
+  "imageSource": "Tediber",
+  "offres": [
+   {
+    "marchand": "Tediber",
+    "prix": 1390.0,
+    "url": "https://www.tediber.com/products/sommier-electrique",
+    "date": "2026-12-08",
+    "detail": "160 × 200",
+    "image": null,
+    "stock": null
+   }
+  ],
+  "prix_tailles": {
+   "160x200": {
+    "prix": 1390.0,
+    "detail": "160 × 200"
+   },
+   "180x200": {
+    "prix": 1490.0,
+    "detail": "180 × 200"
+   }
+  }
+ },
+ {
+  "id": "lm-someo-lune",
+  "marque": "Someo",
+  "modele": "Lune 13 cm",
+  "categorie": "sommiers",
+  "caracteristiques": {
+   "famille": "sommier",
+   "public": "adulte",
+   "type_lit": "sommier",
+   "technologie": "tapissier à lattes",
+   "fermete_mot": null,
+   "fermete_echelle": null,
+   "fermete_detail": null,
+   "epaisseur_cm": null,
+   "densite_max_kg_m3": null,
+   "couches": null,
+   "zones": null,
+   "dimensions": "90×190, 90×200, 140×190, 140×200, 160×200, 180×200",
+   "taille_prix": "140 × 190 · coloris le moins cher",
+   "essai_nuits": 30,
+   "essai_detail": "30 jours pour changer d’avis (l’essai de 100 nuits de lematelas.fr ne vaut que pour les matelas)",
+   "retour_gratuit": null,
+   "garantie_ans": 5,
+   "certifications": null,
+   "certifications_n": null,
+   "densites_publiees": null,
+   "fabrication": null,
+   "fabrication_fr": null,
+   "dehoussable": null,
+   "age": null,
+   "hauteur": "13 cm",
+   "materiaux": "11 lattes en longueur 190, 12 en longueur 200",
+   "citation_fermete": null,
+   "ressorts": null,
+   "mousse_seule": null,
+   "t_90x190": "oui",
+   "t_140x190": "oui",
+   "t_160x200": "oui",
+   "t_60x120": null,
+   "t_70x140": null,
+   "t_90x200": "oui",
+   "t_140x200": "oui",
+   "t_180x200": "oui"
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": null,
+  "sources": [
+   {
+    "label": "fiche lematelas.fr",
+    "url": "https://www.lematelas.fr/sommier-tapissier-13-cm-lune-someo.html",
+    "lu_le": "2026-12-08"
+   }
+  ],
+  "image": null,
+  "imageSource": "lematelas.fr",
+  "offres": [
+   {
+    "marchand": "lematelas.fr",
+    "prix": 259,
+    "url": "https://www.lematelas.fr/sommier-tapissier-13-cm-lune-someo.html",
+    "date": "2026-12-08",
+    "detail": "140 × 190 · coloris le moins cher",
+    "image": null,
+    "stock": null
+   }
+  ],
+  "prix_tailles": {
+   "90x190": {
+    "prix": 219,
+    "detail": "90 × 190 · coloris le moins cher"
+   },
+   "90x200": {
+    "prix": 225,
+    "detail": "90 × 200 · coloris le moins cher"
+   },
+   "140x190": {
+    "prix": 259,
+    "detail": "140 × 190 · coloris le moins cher"
+   },
+   "140x200": {
+    "prix": 269,
+    "detail": "140 × 200 · coloris le moins cher"
+   },
+   "160x200": {
+    "prix": 319,
+    "detail": "160 × 200 · coloris le moins cher"
+   },
+   "180x200": {
+    "prix": 349,
+    "detail": "180 × 200 · coloris le moins cher"
+   }
+  }
+ },
+ {
+  "id": "lm-bultex-extra-plat",
+  "marque": "Bultex",
+  "modele": "Tapissier extra plat 9 cm",
+  "categorie": "sommiers",
+  "caracteristiques": {
+   "famille": "sommier",
+   "public": "adulte",
+   "type_lit": "sommier",
+   "technologie": "tapissier extra plat, lattes rapprochées au centre",
+   "fermete_mot": null,
+   "fermete_echelle": null,
+   "fermete_detail": null,
+   "epaisseur_cm": null,
+   "densite_max_kg_m3": null,
+   "couches": null,
+   "zones": null,
+   "dimensions": "90×190, 90×200, 140×190, 140×200, 160×200",
+   "taille_prix": "140 × 190",
+   "essai_nuits": 30,
+   "essai_detail": "30 jours pour changer d’avis (l’essai de 100 nuits de lematelas.fr ne vaut que pour les matelas)",
+   "retour_gratuit": null,
+   "garantie_ans": 5,
+   "certifications": null,
+   "certifications_n": null,
+   "densites_publiees": null,
+   "fabrication": "France",
+   "fabrication_fr": 1,
+   "dehoussable": null,
+   "age": null,
+   "hauteur": "9 cm",
+   "materiaux": null,
+   "citation_fermete": null,
+   "ressorts": null,
+   "mousse_seule": null,
+   "t_90x190": "oui",
+   "t_140x190": "oui",
+   "t_160x200": "oui",
+   "t_60x120": null,
+   "t_70x140": null,
+   "t_90x200": "oui",
+   "t_140x200": "oui",
+   "t_180x200": null
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": null,
+  "sources": [
+   {
+    "label": "fiche lematelas.fr",
+    "url": "https://www.lematelas.fr/sommier-tapissier-extra-plat-bultex-9-cm.html",
+    "lu_le": "2026-12-08"
+   }
+  ],
+  "image": null,
+  "imageSource": "lematelas.fr",
+  "offres": [
+   {
+    "marchand": "lematelas.fr",
+    "prix": 529.0,
+    "url": "https://www.lematelas.fr/sommier-tapissier-extra-plat-bultex-9-cm.html",
+    "date": "2026-12-08",
+    "detail": "140 × 190",
+    "image": null,
+    "stock": null
+   }
+  ],
+  "prix_tailles": {
+   "90x190": {
+    "prix": 409.0,
+    "detail": "90 × 190"
+   },
+   "90x200": {
+    "prix": 425.0,
+    "detail": "90 × 200"
+   },
+   "140x190": {
+    "prix": 529.0,
+    "detail": "140 × 190"
+   },
+   "140x200": {
+    "prix": 549.0,
+    "detail": "140 × 200"
+   },
+   "160x200": {
+    "prix": 625,
+    "detail": "160 × 200"
+   }
+  }
+ },
+ {
+  "id": "lm-simmons-d35v",
+  "marque": "Simmons",
+  "modele": "Lattes recouvertes D35V + pieds",
+  "categorie": "sommiers",
+  "caracteristiques": {
+   "famille": "sommier",
+   "public": "adulte",
+   "type_lit": "sommier",
+   "technologie": "tapissier à lattes recouvertes, soutien ferme",
+   "fermete_mot": null,
+   "fermete_echelle": null,
+   "fermete_detail": null,
+   "epaisseur_cm": null,
+   "densite_max_kg_m3": null,
+   "couches": null,
+   "zones": null,
+   "dimensions": "90×190, 90×200, 140×190, 140×200, 160×200",
+   "taille_prix": "140 × 190",
+   "essai_nuits": 30,
+   "essai_detail": "30 jours pour changer d’avis (l’essai de 100 nuits de lematelas.fr ne vaut que pour les matelas)",
+   "retour_gratuit": null,
+   "garantie_ans": 5,
+   "certifications": null,
+   "certifications_n": null,
+   "densites_publiees": null,
+   "fabrication": "France",
+   "fabrication_fr": 1,
+   "dehoussable": null,
+   "age": null,
+   "hauteur": "15 cm",
+   "materiaux": "lattes fixes ; certifié PEFC",
+   "citation_fermete": null,
+   "ressorts": null,
+   "mousse_seule": null,
+   "t_90x190": "oui",
+   "t_140x190": "oui",
+   "t_160x200": "oui",
+   "t_60x120": null,
+   "t_70x140": null,
+   "t_90x200": "oui",
+   "t_140x200": "oui",
+   "t_180x200": null
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": null,
+  "sources": [
+   {
+    "label": "fiche lematelas.fr",
+    "url": "https://www.lematelas.fr/sommier-simmons-a-lattes-recouvertes-d35v-pieds.html",
+    "lu_le": "2026-12-08"
+   }
+  ],
+  "image": null,
+  "imageSource": "lematelas.fr",
+  "offres": [
+   {
+    "marchand": "lematelas.fr",
+    "prix": 429.0,
+    "url": "https://www.lematelas.fr/sommier-simmons-a-lattes-recouvertes-d35v-pieds.html",
+    "date": "2026-12-08",
+    "detail": "140 × 190",
+    "image": null,
+    "stock": null
+   }
+  ],
+  "prix_tailles": {
+   "90x190": {
+    "prix": 369.0,
+    "detail": "90 × 190"
+   },
+   "90x200": {
+    "prix": 369.0,
+    "detail": "90 × 200"
+   },
+   "140x190": {
+    "prix": 429.0,
+    "detail": "140 × 190"
+   },
+   "140x200": {
+    "prix": 429.0,
+    "detail": "140 × 200"
+   },
+   "160x200": {
+    "prix": 469,
+    "detail": "160 × 200"
+   }
+  }
+ },
+ {
+  "id": "lm-epeda-nature-ferme",
+  "marque": "Epeda",
+  "modele": "Nature confort ferme 15 cm",
+  "categorie": "sommiers",
+  "caracteristiques": {
+   "famille": "sommier",
+   "public": "adulte",
+   "type_lit": "sommier",
+   "technologie": "tapissier à lattes, confort ferme",
+   "fermete_mot": null,
+   "fermete_echelle": null,
+   "fermete_detail": null,
+   "epaisseur_cm": null,
+   "densite_max_kg_m3": null,
+   "couches": null,
+   "zones": null,
+   "dimensions": "90×190, 90×200, 140×190, 140×200, 160×200",
+   "taille_prix": "140 × 190 · coloris le moins cher",
+   "essai_nuits": 30,
+   "essai_detail": "30 jours pour changer d’avis (l’essai de 100 nuits de lematelas.fr ne vaut que pour les matelas)",
+   "retour_gratuit": null,
+   "garantie_ans": 5,
+   "certifications": null,
+   "certifications_n": null,
+   "densites_publiees": null,
+   "fabrication": null,
+   "fabrication_fr": null,
+   "dehoussable": null,
+   "age": null,
+   "hauteur": "15 cm",
+   "materiaux": "12 ou 13 lattes massives en épicéa ; PEFC",
+   "citation_fermete": null,
+   "ressorts": null,
+   "mousse_seule": null,
+   "t_90x190": "oui",
+   "t_140x190": "oui",
+   "t_160x200": "oui",
+   "t_60x120": null,
+   "t_70x140": null,
+   "t_90x200": "oui",
+   "t_140x200": "oui",
+   "t_180x200": null
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": null,
+  "sources": [
+   {
+    "label": "fiche lematelas.fr",
+    "url": "https://www.lematelas.fr/sommier-nature-confort-ferme-15-cm-epeda.html",
+    "lu_le": "2026-12-08"
+   }
+  ],
+  "image": null,
+  "imageSource": "lematelas.fr",
+  "offres": [
+   {
+    "marchand": "lematelas.fr",
+    "prix": 566.58,
+    "url": "https://www.lematelas.fr/sommier-nature-confort-ferme-15-cm-epeda.html",
+    "date": "2026-12-08",
+    "detail": "140 × 190 · coloris le moins cher",
+    "image": null,
+    "stock": null
+   }
+  ],
+  "prix_tailles": {
+   "90x190": {
+    "prix": 439.02,
+    "detail": "90 × 190 · coloris le moins cher"
+   },
+   "90x200": {
+    "prix": 496.16,
+    "detail": "90 × 200 · coloris le moins cher"
+   },
+   "140x190": {
+    "prix": 566.58,
+    "detail": "140 × 190 · coloris le moins cher"
+   },
+   "140x200": {
+    "prix": 638.0,
+    "detail": "140 × 200 · coloris le moins cher"
+   },
+   "160x200": {
+    "prix": 708.72,
+    "detail": "160 × 200 · coloris le moins cher"
+   }
+  }
+ },
+ {
+  "id": "lm-someo-lattes-metal",
+  "marque": "Someo",
+  "modele": "Cadre à lattes métal 5 zones",
+  "categorie": "sommiers",
+  "caracteristiques": {
+   "famille": "sommier",
+   "public": "adulte",
+   "type_lit": "sommier",
+   "technologie": "cadre à lattes en métal, 5 zones, en kit",
+   "fermete_mot": null,
+   "fermete_echelle": null,
+   "fermete_detail": null,
+   "epaisseur_cm": null,
+   "densite_max_kg_m3": null,
+   "couches": null,
+   "zones": null,
+   "dimensions": "90×190, 140×190, 160×200",
+   "taille_prix": "140 × 190",
+   "essai_nuits": 30,
+   "essai_detail": "30 jours pour changer d’avis (l’essai de 100 nuits de lematelas.fr ne vaut que pour les matelas)",
+   "retour_gratuit": null,
+   "garantie_ans": 2,
+   "certifications": null,
+   "certifications_n": null,
+   "densites_publiees": null,
+   "fabrication": "France",
+   "fabrication_fr": 1,
+   "dehoussable": null,
+   "age": null,
+   "hauteur": null,
+   "materiaux": "lattes en bois multiplis ; 110 kg maximum par couchage",
+   "citation_fermete": null,
+   "ressorts": null,
+   "mousse_seule": null,
+   "t_90x190": "oui",
+   "t_140x190": "oui",
+   "t_160x200": "oui",
+   "t_60x120": null,
+   "t_70x140": null,
+   "t_90x200": null,
+   "t_140x200": null,
+   "t_180x200": null
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": null,
+  "sources": [
+   {
+    "label": "fiche lematelas.fr",
+    "url": "https://www.lematelas.fr/sommier-cadre-a-lattes-metal-en-kit-5-zones-morphologiques-someo.html",
+    "lu_le": "2026-12-08"
+   }
+  ],
+  "image": null,
+  "imageSource": "lematelas.fr",
+  "offres": [
+   {
+    "marchand": "lematelas.fr",
+    "prix": 189.0,
+    "url": "https://www.lematelas.fr/sommier-cadre-a-lattes-metal-en-kit-5-zones-morphologiques-someo.html",
+    "date": "2026-12-08",
+    "detail": "140 × 190",
+    "image": null,
+    "stock": null
+   }
+  ],
+  "prix_tailles": {
+   "90x190": {
+    "prix": 149.0,
+    "detail": "90 × 190"
+   },
+   "140x190": {
+    "prix": 189.0,
+    "detail": "140 × 190"
+   },
+   "160x200": {
+    "prix": 199.0,
+    "detail": "160 × 200"
+   }
+  }
  }
 ]

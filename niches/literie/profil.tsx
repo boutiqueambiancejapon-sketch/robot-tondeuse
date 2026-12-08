@@ -23,10 +23,10 @@ const nb = (p: ProduitCatalogue, k: string) => (typeof p.caracteristiques[k] ===
 const prixV2 = (_f: FichesSite, p: ProduitCatalogue) => (p.offres ?? []).reduce<number | null>((m, o) => (o.prix !== null && (m === null || o.prix < m) ? o.prix : m), null)
 const nf = (n: number) => n.toLocaleString('fr-FR', { maximumFractionDigits: 1 })
 const PUBLICS: [string, string][] = [['adulte', 'Adulte'], ['bebe', 'Bébé'], ['enfant', 'Enfant']]
-const FAMILLES: [string, string][] = [['matelas', 'Matelas'], ['lit', 'Lits']]
+const FAMILLES: [string, string][] = [['matelas', 'Matelas'], ['sommier', 'Sommiers'], ['lit', 'Lits']]
 const FERMETES: [string, string][] = [['f1', 'Moelleux à souple (1 à 4)'], ['f2', 'Équilibré à mi-ferme (5 et 6)'], ['f3', 'Ferme et plus (7 à 10)']]
 const TECHNOS: [string, string][] = [['mousse', 'Mousse'], ['ressorts', 'Ressorts ensachés'], ['latex', 'Latex']]
-const TAILLES: [string, string][] = [['t_90x190', '90 × 190'], ['t_140x190', '140 × 190'], ['t_160x200', '160 × 200'], ['t_60x120', '60 × 120 (bébé)'], ['t_70x140', '70 × 140 (bébé)']]
+const TAILLES: [string, string][] = [['t_90x190', '90 × 190'], ['t_90x200', '90 × 200'], ['t_140x190', '140 × 190'], ['t_140x200', '140 × 200'], ['t_160x200', '160 × 200'], ['t_180x200', '180 × 200'], ['t_60x120', '60 × 120 (bébé)'], ['t_70x140', '70 × 140 (bébé)']]
 const BUDGETS: [string, string][] = [['b1', 'Moins de 300 €'], ['b2', '300 à 700 €'], ['b3', '700 à 1 200 €'], ['b4', 'Plus de 1 200 €']]
 const budget = (v: number | null) => (v === null ? '' : v < 300 ? 'b1' : v < 700 ? 'b2' : v < 1200 ? 'b3' : 'b4')
 
@@ -167,7 +167,9 @@ export const profil: ProfilC = {
   majPrix: 'Prix relevés sur le site de chaque marchand, avec la date du relevé, dans la taille indiquée.',
   groupe: (p) => {
     const pub = String(p.caracteristiques.public ?? '')
-    const lit = p.caracteristiques.famille === 'lit'
+    const fam = String(p.caracteristiques.famille ?? 'matelas')
+    if (fam === 'sommier') return { cle: 'sommier', nom: 'sommiers notés' }
+    const lit = fam === 'lit'
     return { cle: `${lit ? 'lit' : 'matelas'}-${pub}`, nom: `${lit ? 'lits' : 'matelas'} ${publicTxt[pub] ?? ''} notés`.replace('  ', ' ') }
   },
   aideListe: 'Filtrez par public, fermeté, technologie et taille ; chaque carte donne la place du matelas sur l’échelle de fermeté commune.',

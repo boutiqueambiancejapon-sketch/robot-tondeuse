@@ -30,6 +30,11 @@ export type PageUsageC = {
   description: string
   intro: string
   regles: RegleC[]
+  /**
+   * Hub par taille (« 160x200 ») : seuls les modèles dont le prix a été relevé dans cette taille y entrent, et ce prix
+   * remplace celui de la fiche (cartes, tri, données structurées). Sans prix dans la taille, le modèle n'y est pas.
+   */
+  taille?: string
   sections: SectionC[]
   /** Complément de « vidéoprojecteur » dans la FAQ (« pour les films ») et questions rédigées en plus des calculées. */
   sujet?: string

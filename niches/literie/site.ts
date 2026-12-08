@@ -25,6 +25,7 @@ export const site: NicheConfig = {
 
   categories: [
     { slug: 'matelas', label: 'Matelas', accent: '#3A4FA8', description: 'Matelas adulte, bébé et enfant' },
+    { slug: 'sommiers', label: 'Sommiers', accent: '#2BB38A', description: 'Sommiers à lattes, tapissiers, boxsprings' },
     { slug: 'lits', label: 'Lits', accent: '#C2410C', description: 'Lits adulte, bébé et enfant' },
   ],
 
