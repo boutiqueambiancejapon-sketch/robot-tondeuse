@@ -49,11 +49,18 @@
 .gc .simu-schema{width: 100%; height: auto; background: var(--c-lavande); border-radius: var(--c-r);}
 .gc .simu-schema .s-matelas{fill: var(--l-souple);}
 .gc .simu-schema .s-surface{fill: none; stroke: var(--c-blanc); stroke-width: 3;}
-.gc .simu-schema .s-corps{fill: var(--c-mais-clair);}
-.gc .simu-schema .s-corps-trait{fill: none; stroke: var(--c-mais-clair); stroke-width: 22; stroke-linecap: round;}
-.gc .simu-schema .s-colonne{fill: none; stroke-width: 4; stroke-linecap: round; stroke: var(--l-aligne);}
-.gc .simu-schema.forme-creusee .s-colonne{stroke: var(--l-creuse);}
-.gc .simu-schema.forme-cassee .s-colonne{stroke: var(--l-casse);}
+.gc .simu-schema .s-os{fill: var(--c-creme-pop); stroke: var(--c-doux); stroke-width: 1.6;}
+.gc .simu-schema .s-cote{fill: none;}
+.gc .simu-schema .s-os-long{fill: none; stroke: var(--c-doux); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round;}
+.gc .simu-schema .s-os-long-in{fill: none; stroke: var(--c-creme-pop); stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round;}
+.gc .simu-schema .s-orbite{fill: var(--c-doux);}
+.gc .simu-schema .s-cou{fill: none; stroke: var(--c-doux); stroke-width: 3; stroke-linecap: round;}
+.gc .simu-schema .s-colonne{fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke: var(--l-aligne);}
+.gc .simu-schema .s-vertebre{fill: var(--l-aligne); stroke: var(--c-blanc); stroke-width: 1;}
+.gc .simu-schema.niv-1 .s-colonne{stroke: var(--l-creuse);}
+.gc .simu-schema.niv-1 .s-vertebre{fill: var(--l-creuse);}
+.gc .simu-schema.niv-2 .s-colonne{stroke: var(--l-casse);}
+.gc .simu-schema.niv-2 .s-vertebre{fill: var(--l-casse);}
 .gc .simu-schema .s-repere{stroke: var(--c-doux); stroke-width: 1; stroke-dasharray: 4 4;}
 .gc .simu-verdict{margin: 0; padding: 10px 12px; border-radius: var(--c-r); font-weight: 600; background: var(--c-plaque);}
 .gc .simu-verdict.v-alignee{background: var(--c-plaque); color: var(--c-menthe-texte);}

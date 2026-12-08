@@ -6,7 +6,9 @@
  * la zone, avec leur prix relevé.
  */
 import { useState } from 'react'
-import { COLONNE_TXT, NIVEAUX, POSITIONS, colonne, zone, zoneCouple, type Colonne, type Position } from '@/niches/literie/fermete'
+import { COLONNE_TXT, NIVEAUX, POSITIONS, colonne, zone, zoneCouple, type Position } from '@/niches/literie/fermete'
+import { ecart } from '@/niches/literie/squelette'
+import { Squelette } from './Squelette'
 
 export type MatelasSimu = { id: string; nom: string; href: string; n: number; note: number | null; prix: string | null }
 
@@ -28,28 +30,6 @@ function Dormeur({ kg, setKg, pos, setPos, titre }: { kg: number; setKg: (n: num
         ))}
       </div>
     </fieldset>
-  )
-}
-
-/** Schéma : matelas vu de côté, dormeur allongé, colonne en trait épais. Courbe calculée, rien d'animé au défilement. */
-function Schema({ forme, n, kg }: { forme: Colonne; n: number; kg: number }) {
-  // Enfoncement du bassin (px) : plus le matelas est mou et le dormeur lourd, plus il plonge.
-  const creux = Math.max(2, Math.min(26, (11 - n) * 2 + (kg - 60) / 8))
-  const y0 = 62
-  const bassin = forme === 'creusee' ? y0 + creux * 0.9 : forme === 'cassee' ? y0 - 4 : y0 + creux * 0.35
-  const taille = forme === 'cassee' ? y0 - 12 : forme === 'creusee' ? y0 + creux * 0.6 : y0 + creux * 0.15
-  const epaule = forme === 'cassee' ? y0 - 6 : y0 + creux * 0.3
-  const dos = `M40 ${epaule} Q 95 ${taille} 150 ${bassin} T 230 ${y0 + 2}`
-  const surface = `M10 ${y0 + 14} L40 ${epaule + 14} Q95 ${taille + 14} 150 ${bassin + 14} T230 ${y0 + 16} L270 ${y0 + 14}`
-  return (
-    <svg className={`simu-schema forme-${forme}`} viewBox="0 0 280 120" role="img" aria-label={COLONNE_TXT[forme]}>
-      <rect x="10" y={y0 + 14} width="260" height="34" rx="8" className="s-matelas" />
-      <path d={surface} className="s-surface" />
-      <circle cx="26" cy={epaule - 4} r="13" className="s-corps" />
-      <path d={dos} className="s-corps-trait" />
-      <path d={dos} className="s-colonne" />
-      <path d={`M40 ${y0} L230 ${y0}`} className="s-repere" />
-    </svg>
   )
 }
 
@@ -99,8 +79,9 @@ export function Simulateur({ matelas, classement }: { matelas: MatelasSimu[]; cl
           </span>
           <input type="range" min={1} max={10} step={1} value={n} onChange={(e) => setN(Number(e.target.value))} aria-valuetext={`fermeté ${n} sur 10`} />
         </label>
-        <Schema forme={forme} n={n} kg={kg} />
+        <Squelette pos={pos} forme={forme} ecart={ecart(n, z1)} n={n} kg={kg} titre={couple ? 'Dormeur 1' : undefined} />
         <p className={`simu-verdict v-${forme}`}>{couple ? `Dormeur 1 : ${COLONNE_TXT[forme]}` : COLONNE_TXT[forme]}</p>
+        {couple && <Squelette pos={pos2} forme={forme2} ecart={ecart(n, z2)} n={n} kg={kg2} titre="Dormeur 2" />}
         {couple && <p className={`simu-verdict v-${forme2}`}>Dormeur 2 : {COLONNE_TXT[forme2]}</p>}
         {zc && (
           <div className="simu-modeles">
