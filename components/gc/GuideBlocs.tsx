@@ -74,6 +74,11 @@ const trouve = (f: FichesSite, ids: string) => {
 export function CarteGuide({ f, id, reco }: { f: FichesSite; id?: string; reco?: string }) {
   const x = id ? trouve(f, id)[0] : undefined
   if (!x) return null
+  return <CarteModele f={f} x={x} reco={reco} />
+}
+
+/** Même carte, pour un modèle déjà choisi (une liste par taille passe son prix dans cette taille). */
+export function CarteModele({ f, x, reco }: { f: FichesSite; x: ProduitA; reco?: string }) {
   const offres = offresV2(f, x.p)
   const b = avecPrix(offres)[0]
   const lien = b ?? (x.p.horsVente ? undefined : offres[0])

@@ -11,6 +11,7 @@ import { GUIDES, guidesLies, jsonLdGuide, produitPousse, type Guide } from '@/li
 import { extractToc } from '@/lib/toc'
 import type { FichesSite } from '@/niches/types'
 import { corpsGuide } from '../guide-mdx'
+import { profilDeFiches } from '@/lib/gc/profil'
 import { FicheRecap, ModelesParEmail } from '@/components/alertes/Alertes'
 import { idsTroisModeles, TroisModeles } from '../GuideBlocs'
 import { sectionsRecap } from '@/lib/recap/fiche'
@@ -65,7 +66,7 @@ export async function GuideArticleC({ f, g, content, tous, siteUrl, siteName, th
             <EnBrefGuide points={g.aiSummary ?? []} />
             <SommaireHaut toc={toc} />
             <div className="prose g-prose">{corps}</div>
-            <TroisModeles f={f} ids={g.produits} hub={hubGuide(g.hub)} titre="3 modèles pour votre pièce" formulaire={<ModelesParEmail ids={trois} />} />
+            <TroisModeles f={f} ids={g.produits} hub={hubGuide(g.hub)} titre={profilDeFiches(f).titreTroisGuide ?? '3 modèles pour votre pièce'} formulaire={<ModelesParEmail ids={trois} />} />
             <FaqGuide faq={g.faq ?? []} />
             <FicheRecap slug={g.slug} contenu={recap} />
           </article>

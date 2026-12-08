@@ -553,3 +553,26 @@
 .gc .fiche-avis .fh-titre{margin-bottom:14px}
 .gc .fh-titre h1{font-size:32px}
 }
+
+/* ── Blocs de conversion des listes (components/gc/HubCro.tsx, 08/12/2026), seulement si profil.listes ──────────────
+   Bandes colorées alternées comme les guides, comparatif à badges, outil intégré. Couleurs du thème seulement. */
+.gc .liste .g-reco{margin: 14px 0 18px;}
+.gc .h-bande{position: relative; margin: 22px 0 0; padding: 22px 16px; border-radius: var(--c-r); background: var(--c-bande-a, var(--c-lavande));}
+.gc .h-bande-b{background: var(--c-bande-b, var(--c-plaque));}
+.gc .h-bande > h2{margin: 6px 0 10px;}
+.gc .h-bande > p{max-width: 70ch;}
+.gc .h-sections{margin-top: 10px;}
+.gc .h-bande .defile{overflow-x: auto; margin: 0 -4px; padding: 0 4px;}
+.gc .h-tableau{background: var(--c-blanc); border-radius: var(--c-r); min-width: 620px;}
+.gc .h-tableau td:first-child a{display: block;}
+.gc .h-badges{display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px;}
+.gc .h-badge{font-size: 12px; font-weight: 600; line-height: 1; padding: 5px 7px; border-radius: 4px; background: var(--c-mais-clair); color: var(--c-nuit); white-space: nowrap;}
+.gc .h-prix{white-space: nowrap;}
+.gc .h-prix strong{display: block; font-variant-numeric: tabular-nums;}
+.gc .h-voir{font-size: 13px; font-weight: 600;}
+.gc .h-outil .simu{margin-top: 10px;}
+.gc .h-outil .puces{margin: 8px 0 10px;}
+.gc .liste .g-trois{margin-top: 26px;}
+.gc .h-bande .g-defile{margin-top: 12px;}
+@media (min-width: 900px){.gc .h-bande{padding: 28px 32px;} .gc .h-tableau{min-width: 0;}}
+.gc .h-outil .simu{background: var(--c-blanc); padding: 12px; border-radius: var(--c-r);}

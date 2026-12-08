@@ -13,6 +13,7 @@ import { ListeFiltrable } from '../Boutique'
 import { FaqHub } from '../FaqHub'
 import { PageListe, Sections, TeteListe } from './Liste'
 import { OffresFlash } from '@/components/alertes/Alertes'
+import { BarreListe, ComparatifListe, ComplementListe, OutilListe, RecoListe, SectionsBandes, TroisListe } from '../HubCro'
 
 export const MAJ_PRIX = 'Prix du jour chez Amazon et la Fnac, avec l’heure du relevé. Liens partenaires.'
 
@@ -30,20 +31,47 @@ export type HubProps = {
   apres?: React.ReactNode
   sections?: SectionC[]
   faq?: FaqC[]
+  /** Adresse de la page (sans /) : choisit l'outil et les produits liés des blocs de conversion. */
+  slug?: string
 }
 
-export function Hub({ c, f, ariane, titre, intro, items, sujet, regles, avant, apres, sections = [], faq = [] }: HubProps) {
+export function Hub({ c, f, ariane, titre, intro, items, sujet, regles, avant, apres, sections = [], faq = [], slug = '' }: HubProps) {
   const [, des] = c.produit
+  const P = profilC()
   const questions = [...faq, ...faqHub(f, items, sujet, c.produit)].map((x) => ({ ...x, q: x.q.replace(/\s+\?/, ' ?').replace(/\s{2,}/g, ' ') }))
+  const L = P.listes
+  const tete = <TeteListe ariane={ariane} titre={titre} intro={intro} regles={regles} maj={items.length ? `${items.length} modèle${items.length > 1 ? 's' : ''}. ${P.majPrix}` : undefined} />
+  const grille = items.length > 0 && <ListeFiltrable cartes={items.map((x) => carteProduit(f, x))} groupes={groupesHub(f, items)} tri="notes" comparer={donneesComparateur(f, items)} />
+  const faqs = <FaqHub titre={sujet ? `Questions fréquentes sur les ${des} ${sujet}` : `Questions fréquentes sur les ${des}`} items={questions} />
+  if (L) {
+    const comp = L.complement?.({ slug, f, items }) ?? null
+    return (
+      <PageListe barre>
+        {tete}
+        <RecoListe f={f} items={items} />
+        {grille}
+        {avant}
+        <OutilListe titre="Outil">{L.outil?.({ slug, f, items }) ?? null}</OutilListe>
+        <ComparatifListe f={f} items={items} L={L} titre={`Comparatif : les ${des} ${sujet} en un coup d’œil`.replace(/\s{2,}/g, ' ')} />
+        <SectionsBandes sections={sections} />
+        {comp && <ComplementListe f={f} c={comp} />}
+        <TroisListe f={f} items={items} titre={L.trois({ slug, sujet })} />
+        {apres}
+        <OffresFlash />
+        {faqs}
+        <BarreListe f={f} items={items} />
+      </PageListe>
+    )
+  }
   return (
     <PageListe>
-      <TeteListe ariane={ariane} titre={titre} intro={intro} regles={regles} maj={items.length ? `${items.length} modèle${items.length > 1 ? 's' : ''}. ${profilC().majPrix}` : undefined} />
-      {items.length > 0 && <ListeFiltrable cartes={items.map((x) => carteProduit(f, x))} groupes={groupesHub(f, items)} tri="notes" comparer={donneesComparateur(f, items)} />}
+      {tete}
+      {grille}
       {avant}
       {apres}
       <OffresFlash />
       <Sections sections={sections} />
-      <FaqHub titre={sujet ? `Questions fréquentes sur les ${des} ${sujet}` : `Questions fréquentes sur les ${des}`} items={questions} />
+      {faqs}
     </PageListe>
   )
 }

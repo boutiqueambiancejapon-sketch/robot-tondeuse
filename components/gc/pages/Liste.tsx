@@ -41,9 +41,9 @@ export function Sections({ sections }: { sections: SectionC[] }) {
   )
 }
 
-export function PageListe({ children }: { children: React.ReactNode }) {
+export function PageListe({ children, barre }: { children: React.ReactNode; barre?: boolean }) {
   return (
-    <main id="main-content">
+    <main id="main-content" className={barre ? 'g-avec-barre' : undefined}>
       <div className="wrap liste">{children}</div>
     </main>
   )

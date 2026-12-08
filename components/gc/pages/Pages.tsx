@@ -21,26 +21,33 @@ import { AmazonHub } from './AmazonHub'
 import { LiensBudgets } from './Budgets'
 import { PageListe, Sections, TeteListe } from './Liste'
 import { OffresFlash } from '@/components/alertes/Alertes'
+import { BarreListe, ComparatifListe, OutilListe, RecoListe, SectionsBandes, TroisListe } from '../HubCro'
 
 
 export function ClassementC({ c, f }: { c: SiteC; f: FichesSite }) {
   const items = produitsA(f).filter((x) => (c.classement.regles ?? []).every((r) => tientRegleC(f, x.p, r)))
   const marques = [...new Set(items.map((x) => x.p.marque))].sort()
   const P = profilC()
+  const L = P.listes
   const groupes = [
     { nom: 'budget', titre: 'Budget', items: P.budgets },
     ...P.filtres.map((g) => ({ nom: g.nom, titre: g.titre, items: g.items })),
     { nom: 'marque', titre: 'Marque', items: marques.map((m) => [slugMarque(m), m] as [string, string]) },
   ]
   return (
-    <PageListe>
+    <PageListe barre={Boolean(L)}>
       <TeteListe ariane={`Tous les ${c.produit[1]}`} titre={c.classement.titre} intro={`${c.classement.intro} ${P.aideListe}`} maj={P.majPrix} />
+      {L && <RecoListe f={f} items={items} />}
       <ListeFiltrable cartes={items.map((x) => carteProduit(f, x))} groupes={groupes} tri="notes" comparer={donneesComparateur(f, items)} />
+      {L && <OutilListe titre="Outil">{L.outil?.({ slug: c.classement.slug, f, items }) ?? null}</OutilListe>}
+      {L && <ComparatifListe f={f} items={items} L={L} titre={`Comparatif : les ${c.produit[1]} les mieux notés`} />}
       <LienAutresC c={c} f={f} />
       <LiensBudgets c={c} f={f} titre={`Comparatifs par budget`} />
-      <Sections sections={[...sectionsBudget(f, items, c.produit), ...(c.classement.sections ?? [])]} />
+      {L ? <SectionsBandes sections={[...sectionsBudget(f, items, c.produit), ...(c.classement.sections ?? [])]} /> : <Sections sections={[...sectionsBudget(f, items, c.produit), ...(c.classement.sections ?? [])]} />}
+      {L && <TroisListe f={f} items={items} titre={L.trois({ slug: c.classement.slug, sujet: '' })} />}
       <OffresFlash />
       <FaqHub titre={`Questions fréquentes sur les ${c.produit[1]}`} items={[...(c.classement.faq ?? []), ...faqHub(f, items, '', c.produit)].map((x) => ({ ...x, q: x.q.replace(/\s+\?/, ' ?').replace(/\s{2,}/g, ' ') }))} />
+      {L && <BarreListe f={f} items={items} />}
     </PageListe>
   )
 }
@@ -51,7 +58,7 @@ export function UsageC({ c, f, u }: { c: SiteC; f: FichesSite; u: PageUsageC }) 
           {u.amazon && <AmazonHub c={c} f={f} a={u.amazon} />}
           {u.budget !== undefined && <LiensBudgets c={c} f={f} sauf={u.slug} titre="Les autres budgets" />}
         </>
-      } sections={u.sections} faq={u.faq} />
+      } sections={u.sections} faq={u.faq} slug={u.slug} />
 }
 
 export function ReculC({ c, f, r }: { c: SiteC; f: FichesSite; r: PageReculC }) {

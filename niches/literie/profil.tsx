@@ -16,6 +16,7 @@ import { Simulateur, type MatelasSimu } from '@/components/literie/Simulateur'
 import { NIVEAUX } from './fermete'
 import { TableauEssais } from '@/components/literie/TableauEssais'
 import { marchandDe } from './marchands'
+import { listesLiterie } from './listes'
 
 const tx = (p: ProduitCatalogue, k: string) => (typeof p.caracteristiques[k] === 'string' ? (p.caracteristiques[k] as string) : null)
 const nb = (p: ProduitCatalogue, k: string) => (typeof p.caracteristiques[k] === 'number' ? (p.caracteristiques[k] as number) : null)
@@ -249,6 +250,16 @@ export const profil: ProfilC = {
     TableauEssais: () => <TableauEssais />,
   }),
   accueil: (c, f) => <Accueil c={c} f={f} />,
+  listes: listesLiterie(matelasSimu),
+  titreTroisGuide: '3 modèles pour votre profil',
+  faqListe: (_f, items, un) => {
+    const faq: { q: string; r: string }[] = []
+    const places = items.filter((x) => echelleDe(x.p) !== null).sort((a, b) => echelleDe(b.p)! - echelleDe(a.p)!)
+    if (places.length >= 2) faq.push({ q: `Quel est le ${un} le plus ferme ?`, r: `${places[0]!.nom}, placé à ${echelleDe(places[0]!.p)}/10 sur l’échelle commune. Le plus moelleux de la liste est ${places[places.length - 1]!.nom}, à ${echelleDe(places[places.length - 1]!.p)}/10. ${items.length - places.length ? `${items.length - places.length} modèle${items.length - places.length > 1 ? 's ne sont' : ' n’est'} pas placé${items.length - places.length > 1 ? 's' : ''} : deux fermetés ou fermeté non publiée.` : ''}`.trim() })
+    const essais = items.map((x) => nb(x.p, 'essai_nuits')).filter((n): n is number => n !== null)
+    if (essais.length) faq.push({ q: `Peut-on essayer un ${un} chez soi ?`, r: `${essais.length} modèle${essais.length > 1 ? 's' : ''} sur ${items.length} ${essais.length > 1 ? 'ont' : 'a'} un essai à domicile publié, de ${Math.min(...essais)} à ${Math.max(...essais)} nuits. Lisez ce qu’il couvre : remboursement, ou seulement échange.${essais.length < items.length ? ' Pour les autres, les conditions sont à lire chez le marchand.' : ''}` })
+    return faq
+  },
   Mascotte: ({ pose, className }) => <Dodo pose={pose} className={className} />,
   MascotteDessin: ({ pose, palette }) => DodoDessin({ pose, palette }),
 }

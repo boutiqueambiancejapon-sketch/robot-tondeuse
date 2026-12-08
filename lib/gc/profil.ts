@@ -29,6 +29,19 @@ export type FiltreC = {
   panneau?: boolean
 }
 
+export type ListesC = {
+  /** Titre du bloc de fin (« 3 matelas pour votre profil »), selon la page. */
+  trois: (o: { slug: string; sujet: string }) => string
+  /** Colonnes du comparatif (libellé, valeur courte). */
+  colonnes: (p: ProduitCatalogue) => [string, string][]
+  /** Outil intégré à la liste (simulateur, règles de sécurité…), ou null. */
+  outil?: (o: { slug: string; f: FichesSite; items: ProduitA[] }) => ReactNode
+  /** Produits qui vont avec (sommier sous le matelas, matelas dans le lit), ou null. */
+  complement?: (o: { slug: string; f: FichesSite; items: ProduitA[] }) => { titre: string; texte: string; items: ProduitA[]; href?: string } | null
+  /** Badge du marchand repris tel quel (« Nouveauté »), ou null. */
+  badgeMarchand?: (p: ProduitCatalogue) => string | null
+}
+
 export type ProfilC = {
   /** Tranches de budget du filtre (clé, libellé) et la tranche d'un prix. */
   budgets: [string, string][]
@@ -63,6 +76,14 @@ export type ProfilC = {
   repere: (p: ProduitCatalogue) => { txt: string; r: [number, number] | null } | null
   /** Comparateur ligne à ligne (cases à cocher des cartes) : seulement si la niche a ses lignes. */
   comparateur: boolean
+  /**
+   * Blocs de conversion des listes (propriétaire, 08/12/2026 « 0 CRO ») : modèle conseillé en haut, outil intégré,
+   * comparatif à badges, produits qui vont avec, 3 modèles en fin de page et barre d'achat collante. Sans lui, la liste
+   * reste celle du site de référence.
+   */
+  listes?: ListesC
+  /** Titre du bloc « 3 modèles » en fin de guide (« 3 modèles pour votre pièce » par défaut). */
+  titreTroisGuide?: string
   /** FAQ calculée en plus des questions communes (prix, meilleur) d'une liste. */
   faqListe?: (f: FichesSite, items: ProduitA[], un: string, des: string) => FaqC[]
   /** Textes calculés de la fiche (pour qui, questions, FAQ). */
