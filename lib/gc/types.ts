@@ -84,8 +84,9 @@ export type SiteC = {
   budgets?: BudgetsNiche
   reculs: PageReculC[]
   guide: PageTexteC
-  /** texte : sections rédigées en bas de la page marque, avant les sections calculées (règle des 500 mots, 05/12/2026). */
-  marques: { id: string; nom: string; intro: string; texte?: SectionC[] }[]
+  /** texte : sections rédigées en bas de la page marque, avant les sections calculées (règle des 500 mots, 05/12/2026).
+   *  titre, description : title et méta écrits à la main quand le titre calculé ment ou rate la requête (Search Console). */
+  marques: { id: string; nom: string; intro: string; texte?: SectionC[]; titre?: string; description?: string }[]
   prefixeMarque: string
   indexMarques: { slug: string; titre: string; description: string; intro: string; sections?: SectionC[] }
   /** Liste filtrable des modèles vendus sur Amazon hors classement (lib/gc/autres.ts), sans note. */

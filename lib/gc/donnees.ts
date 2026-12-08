@@ -92,7 +92,7 @@ export const autresMarqueC = (f: FichesSite, id: string): AutreModele[] => (f.au
 /** Une marque absente du classement n'a sa page qu'avec 3 modèles ou plus sur Amazon. */
 export const MIN_AUTRES_MARQUE = 3
 
-export type MarqueServieC = { id: string; nom: string; intro: string; texte?: SectionC[]; notes: number; autres: number; nouvelle: boolean }
+export type MarqueServieC = { id: string; nom: string; intro: string; texte?: SectionC[]; titre?: string; description?: string; notes: number; autres: number; nouvelle: boolean }
 
 /** Marques servies : celles du site (au moins un modèle noté ou vendu sur Amazon), puis les marques trouvées sur Amazon. */
 export function marquesServiesC(c: SiteC, f: FichesSite): MarqueServieC[] {
