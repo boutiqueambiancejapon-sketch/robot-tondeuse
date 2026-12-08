@@ -250,6 +250,23 @@ export const gabaritC: SiteC = {
       ],
     },
     {
+      // DataForSEO 08/12/2026 : « matelas ressorts ensachés », 3 600 recherches par mois.
+      slug: 'matelas-ressorts-ensaches',
+      court: 'Ressorts ensachés',
+      sujet: 'à ressorts ensachés',
+      tuile: 'Air et soutien zone par zone',
+      ancre: 'techno=ressorts',
+      taille: '140x190',
+      titre: 'Matelas ressorts ensachés : 8 modèles de 599 à 2 280 €',
+      description: 'Matelas à ressorts ensachés : 8 modèles adulte, du Simmons SW1 aux hybrides Tediber, avec fermeté sur une échelle commune et prix en 140 × 190.',
+      intro: 'Un matelas à ressorts ensachés coûte de 599 € à 2 279,90 € en 140 × 190 dans cette liste, au relevé du 8 décembre 2026. Chaque ressort est cousu dans sa poche de tissu : il s’enfonce seul, sans tirer ses voisins.',
+      regles: [MATELAS, ADULTE, { champ: 'ressorts', egal: 'oui', texte: 'ressorts ensachés' }],
+      sections: [
+        { h2: 'Ressorts ensachés ou mousse : quelle différence au lit ?', p: ['Les ressorts laissent l’air circuler dans le cœur du matelas : utile si vous avez chaud la nuit. Ils suivent le corps point par point, alors qu’une mousse épaisse répartit l’appui sur une plus grande surface.', 'À taille égale, la mousse coûte moins cher : le Someo Aurore 300, tout en mousse, est à 299 € en 140 × 190, contre 599 € pour le Simmons SW1, le moins cher des matelas à ressorts de la liste.'] },
+        { h2: 'Hybride ou ressorts seuls ?', p: ['Un hybride pose plusieurs couches de mousse sur les ressorts. Les quatre Tediber de la liste sont des hybrides ; leur fiche publie l’épaisseur et la densité de chaque couche.', 'Le Simmons SW1 et l’Epeda Dormeur sont annoncés fermes ; le Merinos Sweety ajoute une couche de mémoire de forme.'] },
+      ],
+    },
+    {
       // DataForSEO 08/12/2026 : « sommier », 33 100 recherches par mois.
       slug: 'sommier',
       court: 'Sommiers',
