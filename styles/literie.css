@@ -3,15 +3,6 @@
  * d'enfoncement, coupe des matelas. Variables du thème seulement (niches/literie/theme.css). Aucun texte qui glisse au
  * défilement ; seule transition, la couleur des crans, coupée si l'utilisateur réduit les animations.
  */
-.gc .hero-literie{background: linear-gradient(180deg, var(--c-rose) 0%, var(--c-fond) 100%); color: var(--c-nuit);}
-.gc .hero-literie .wrap{display: grid; gap: 22px; padding-top: 26px; padding-bottom: 30px;}
-.gc .hero-literie h1{font: 700 30px/1.1 var(--c-titre); max-width: 18ch;}
-.gc .hero-literie .chapo{color: var(--c-doux); margin-top: 10px; max-width: 52ch;}
-@media (min-width: 900px){
-  .gc .hero-literie .wrap{grid-template-columns: 4fr 7fr; align-items: start; padding-top: 48px; padding-bottom: 52px; gap: 48px;}
-  .gc .hero-literie h1{font-size: 40px;}
-}
-
 /* Échelle de fermeté : 10 crans du nuage à la planche. */
 .gc .echelle{display: grid; gap: 10px;}
 .gc .echelle-crans{margin: 0; padding: 0; display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px;}
@@ -26,7 +17,6 @@
 .gc .echelle-crans .cran.ici{outline: 3px solid var(--c-tomate); outline-offset: 2px; transform: scaleY(1.15);}
 .gc .echelle-crans .cran.actuel{box-shadow: inset 0 -5px 0 var(--c-tomate-c);}
 .gc .echelle-bouts{display: flex; justify-content: space-between; font-size: 13px; color: var(--c-doux);}
-.gc .hero-literie .echelle-bouts{color: var(--c-doux);}
 .gc .echelle-txt{margin: 0;}
 .gc .echelle-actuel{display: grid; gap: 6px; padding: 12px; border-radius: var(--c-r); background: var(--c-lavande);}
 .gc .echelle-actuel p{margin: 0;}
@@ -84,22 +74,77 @@
 @media (prefers-reduced-motion: reduce){.gc .echelle-crans .cran{transition: none;}}
 
 /*
- * DA « cocooning » (propriétaire, 08/12/2026) : fond crème, en-tête clair, boutons ronds, cartes sans cadre marqué avec
- * une ombre douce. Pas de liseré latéral, pas de cadre épais, H1 de taille raisonnable.
+ * DA finale « Nuit douce + photos » (validée par le propriétaire le 08/12/2026, literie-da/final.html) : en-tête et
+ * accueil en ciel de nuit étoilé (étoiles fixes), bandes crème / bleu nuit / sable, titres Fraunces doux, boutons
+ * ronds, cartes sans cadre avec ombre douce, photos d'ambiance arrondies. Pas de liseré latéral, pas de cadre épais.
  */
 .gc{background: var(--c-fond);}
-.gc .top{background: var(--c-fond); color: var(--c-nuit); border-bottom: 1px solid var(--c-ligne);}
-.gc .logo{font-size: 17px;}
-.gc .logo b{color: var(--c-tomate);}
-.gc .nav a{color: var(--c-doux);}
-.gc .nav a:hover{color: var(--c-nuit);}
-.gc .top .crit{border-color: var(--c-ligne-forte); color: var(--c-nuit); border-radius: 999px;}
-.gc .top .burger,.gc .top button{color: var(--c-nuit);}
+.gc .top{background: var(--c-nuit); color: var(--c-fond); border-bottom: 1px solid var(--c-ligne-nuit);}
+.gc .logo{font: 600 20px/1 var(--c-titre); font-variation-settings: 'SOFT' 100;}
+.gc .logo b{color: var(--c-mais); font-weight: 600;}
+.gc .nav a{color: var(--c-sur-nuit);}
+.gc .nav a:hover{color: var(--c-fond);}
+.gc .top .crit{border-color: var(--c-ligne-nuit); color: var(--c-fond); border-radius: 999px;}
+.gc .top .burger,.gc .top button{color: var(--c-fond);}
 .gc .btn,.gc .choix button,.gc .outils select{border-radius: 999px;}
-.gc .carte{border-color: transparent; box-shadow: 0 1px 2px rgba(42, 51, 82, .06), 0 6px 20px rgba(42, 51, 82, .06);}
+.gc .btn{font-weight: 700;}
+.gc .carte{border-color: transparent; background: var(--c-blanc); box-shadow: 0 1px 2px rgba(18, 28, 58, .06), 0 6px 20px rgba(18, 28, 58, .06); border-radius: var(--c-r);}
 .gc .outils{background: var(--c-fond);}
 .gc .bande-grise{background: var(--c-lavande);}
-.gc h1,.gc h2,.gc h3{font-family: var(--c-titre); font-weight: 650; letter-spacing: -0.005em;}
-.gc .simu{box-shadow: 0 6px 24px rgba(42, 51, 82, .08);}
+.gc h1,.gc h2,.gc h3{font-family: var(--c-titre); font-weight: 600; font-variation-settings: 'SOFT' 100; letter-spacing: 0;}
+.gc .simu{box-shadow: 0 6px 24px rgba(18, 28, 58, .12);}
 .gc .simu-schema .s-surface{stroke: var(--c-fond);}
 .gc .loir-dort{width: 120px; height: 120px;}
+.gc .pied{background: var(--c-nuit);}
+
+/* Accueil : ciel de nuit (en-tête du site au-dessus), photo d'ambiance, lune, Lolo, simulateur dans un carnet. */
+.gc .lt-nuit{background: var(--c-nuit); color: var(--c-fond); position: relative; overflow: hidden;}
+.gc .lt-etoiles{position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;}
+.gc .lt-hero{position: relative; z-index: 1;}
+.gc .lt-hero .wrap{display: grid; gap: 16px; padding-top: 18px; padding-bottom: 30px;}
+.gc .lt-scene{position: relative; height: 240px;}
+.gc .lt-lune{position: absolute; right: 4%; top: 0; width: 120px; height: 120px;}
+.gc .lt-scene-ph{position: absolute; left: 0; bottom: 0; width: 82%; height: calc(100% - 28px); object-fit: cover; border-radius: 22px;}
+.gc .lt-lolo{position: absolute; right: 0; bottom: -8px; width: 104px; height: 104px;}
+.gc .lt-hero h1{font-size: 32px; line-height: 1.12; max-width: 16ch;}
+.gc .lt-hero .chapo{color: var(--c-sur-nuit); margin: 12px 0 20px; max-width: 34em;}
+.gc .lt-acts{display: flex; flex-wrap: wrap; gap: 10px; margin: 0;}
+.gc .lt-btn-nuit3{background: var(--c-nuit-3); color: var(--c-fond);}
+.gc .lt-btn-nuit3:hover{background: var(--c-nuit-2); outline: 1px solid var(--c-ligne-nuit);}
+.gc .lt-outil{position: relative; z-index: 1; padding-bottom: 44px; scroll-margin-top: 70px;}
+.gc .lt-carnet{background: var(--c-nuit-2); border-radius: 28px; padding: 14px;}
+.gc .lt-carnet .simu{box-shadow: none;}
+
+/* Bandes alternées (crème, nuit, sable), en-tête à photo en arche. */
+.gc .lt-bande{padding: 40px 0;}
+.gc .lt-b1{background: var(--c-fond); color: var(--c-texte);}
+.gc .lt-b2{background: var(--c-nuit); color: var(--c-fond);}
+.gc .lt-b3{background: var(--c-lavande); color: var(--c-texte);}
+.gc .lt-tete{display: flex; gap: 14px; align-items: center; margin-bottom: 20px;}
+.gc .lt-tete h2{font-size: 26px; line-height: 1.15; margin: 0;}
+.gc .lt-tete p{margin: 6px 0 0; color: var(--c-doux);}
+.gc .lt-arche{width: 92px; height: 118px; border-radius: 999px 999px 16px 16px; object-fit: cover; flex: none; margin-left: auto;}
+.gc .lt-photos3{display: grid; gap: 12px;}
+.gc .lt-ph3{position: relative; display: block; border-radius: 20px; overflow: hidden; text-decoration: none; color: var(--c-texte);}
+.gc .lt-ph3 img{width: 100%; height: auto; aspect-ratio: 16/10; object-fit: cover; display: block;}
+.gc .lt-ph3 span{position: absolute; left: 12px; right: 12px; bottom: 12px; background: var(--c-blanc); border-radius: 14px; padding: 10px 14px;}
+.gc .lt-ph3 b{display: block; font: 600 20px/1.2 var(--c-titre); font-variation-settings: 'SOFT' 100;}
+.gc .lt-ph3 small{font-size: 14px; color: var(--c-doux);}
+.gc .lt-ph3:hover span{background: var(--c-mais-clair);}
+.gc .lt-deux{display: grid; gap: 22px; align-items: center;}
+.gc .lt-alerte-bande .alerte{background: transparent; color: var(--c-fond); padding: 0; border: 0;}
+.gc .lt-alerte-bande .alerte p{color: var(--c-sur-nuit);}
+.gc .lt-alerte-ph{width: 100%; height: auto; aspect-ratio: 16/10; object-fit: cover; border-radius: 20px;}
+.gc .lt-credits{font-size: 13px; color: var(--c-doux); padding-top: 16px; padding-bottom: 16px; margin: 0 auto;}
+@media (min-width: 900px){
+  .gc .lt-hero .wrap{grid-template-columns: 1fr 1fr; align-items: center; padding-top: 40px; padding-bottom: 48px; gap: 48px;}
+  .gc .lt-scene{height: 360px; order: 2;}
+  .gc .lt-lune{width: 170px; height: 170px;}
+  .gc .lt-lolo{width: 140px; height: 140px;}
+  .gc .lt-hero h1{font-size: 44px;}
+  .gc .lt-carnet{padding: 24px;}
+  .gc .lt-bande{padding: 60px 0;}
+  .gc .lt-tete h2{font-size: 32px;}
+  .gc .lt-photos3{grid-template-columns: repeat(3, 1fr);}
+  .gc .lt-deux{grid-template-columns: 1fr 1fr; gap: 40px;}
+}

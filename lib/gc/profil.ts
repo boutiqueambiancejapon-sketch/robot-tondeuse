@@ -12,6 +12,7 @@ import type { FichesSite, ProduitCatalogue } from '@/niches/types'
 import { SITES, siteActif } from '@/niches'
 import type { FaqC, SiteC } from './types'
 import type { TexteFicheC } from './fiche'
+import type { PhotoAmbiance } from '@/components/gc/Ambiance'
 import { PROFIL_VP } from './profil-vp'
 
 /** Alternatives de la fiche : même famille (meme), puis un second groupe propre à la niche. */
@@ -42,6 +43,17 @@ export type ListesC = {
   produit?: (items: ProduitA[]) => [string, string]
   /** Badge du marchand repris tel quel (« Nouveauté »), ou null. */
   badgeMarchand?: (p: ProduitCatalogue) => string | null
+}
+
+/** Données des bandes de conversion de l'accueil : produits mis en avant, photos d'ambiance (avec auteur), titres. */
+export type AccueilCroC = {
+  items: (f: FichesSite) => ProduitA[]
+  conseil: { titre: string; sous: string; photo?: PhotoAmbiance }
+  pourQui: { href: string; titre: string; texte: string; photo: PhotoAmbiance }[]
+  troisTitre: string
+  photoAlerte?: PhotoAmbiance
+  /** Photos déjà montrées plus haut (en-tête de l'accueil), pour la ligne de crédits. */
+  photos: PhotoAmbiance[]
 }
 
 export type ProfilC = {
@@ -110,6 +122,8 @@ export type ProfilC = {
   mdx?: (f: FichesSite | null) => Record<string, (props: Record<string, string | undefined>) => ReactNode>
   /** Outil en tête de l'accueil, à la place du salon. */
   accueil?: (c: SiteC, f: FichesSite) => ReactNode
+  /** Bandes de conversion de l'accueil (components/gc/AccueilCro.tsx) ; sans elles, l'accueil ne change pas. */
+  accueilCro?: AccueilCroC
   /** Mascotte du site (logo, listes) ; sans elle, Pop. */
   Mascotte?: (props: { pose?: string; className?: string }) => ReactNode
   /** Dessin seul de la mascotte (sans <svg>), couleurs résolues : image carte réponse. */

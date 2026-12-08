@@ -1,4 +1,9 @@
 /*
+ * DA finale « Nuit douce + photos » validée par le propriétaire le 08/12/2026 (maquette literie-da/final.html) : bleu nuit
+ * #121C3A, crème #F6ECDD, jaune lune #F2C66D (boutons d'achat), rose plaid #E9A8A0 ; titres en Fraunces.
+ * Contrastes : texte #1B2342 sur crème 13:1 ; menthe #276A55 sur crème 5,6:1 ; doux #545C78 sur crème 5,6:1 et sur #ECDFCA 5,0:1 ; nuit sur lune 10:1 ;
+ * #C5CBE0 sur nuit 10:1.
+ * Ancien en-tête :
  * Thème de Quel Matelas (site literie, DA « cocooning » du 08/12/2026, demandée par le propriétaire d'après wopilo.com et
  * tediber.com) : crème, sable, bleu nuit doux, rose poudré ; coins arrondis, beaucoup d'air. Mascotte : Lolo le loir.
  * L'échelle de fermeté va du nuage (bleu ciel pâle, moelleux) à la planche (bleu nuit). Mêmes noms de variables que le
@@ -7,53 +12,56 @@
  * terracotta #A64B3C (5,7:1) ; nuit sur rose poudré (9,5:1) ; menthe texte #2F7A62 sur crème (4,8:1).
  */
 :root {
-  --c-blanc: #FFFFFF;
-  --c-fond: #FBF6EF;
-  --c-lavande: #F2E8DB;
-  --c-nuit: #2A3352;
-  --c-doux: #5D6178;
-  --c-ligne: #ECE2D5;
-  --c-ligne-forte: #D9CBBB;
-  --c-plaque: #F7F0E6;
-  --c-texte: #2A3352;
-  --c-nuit-2: #3A4468;
-  --c-sur-nuit: #E4E1EC;
-  --c-mais-clair: #F9E6BC;
-  --c-menthe-texte: #2F7A62;
-  --c-voile: rgba(42, 51, 82, .5);
+  --c-blanc: #FFFAF2;
+  --c-fond: #F6ECDD;
+  --c-lavande: #ECDFCA;
+  --c-nuit: #121C3A;
+  --c-doux: #545C78;
+  --c-ligne: #DDD0BB;
+  --c-ligne-forte: #C9B89D;
+  --c-plaque: #F1E5D3;
+  --c-texte: #1B2342;
+  --c-nuit-2: #1C2A52;
+  --c-sur-nuit: #C5CBE0;
+  --c-mais-clair: #F8E3B5;
+  --c-menthe-texte: #276A55;
+  --c-voile: rgba(18, 28, 58, .55);
   /* Action (boutons marchands) : terracotta rosé, texte blanc lisible. */
   --c-tomate: #A64B3C;
-  --c-tomate-c: #F3DCD6;
-  --c-mais: #F6D58E;
+  --c-tomate-c: #F6DAD5;
+  --c-mais: #F2C66D;
   --c-menthe: #6DB89C;
-  --c-creme-pop: #FDF3E4;
+  --c-creme-pop: #FFFAF2;
   --c-tomate-texte: #9A3E30;
   /* Lolo le loir et son plaid (components/literie/Dodo.tsx). */
-  --c-rose: #F3DCD6;
-  --c-rose-fort: #E2AFA6;
-  --c-loir: #A39388;
-  --c-loir-fonce: #6F6159;
-  --c-loir-ventre: #EFE6DC;
+  --c-rose: #E9A8A0;
+  --c-rose-fort: #C97F78;
+  --c-loir: #A89A8C;
+  --c-loir-fonce: #4D4250;
+  --c-loir-ventre: #EFE3D3;
   /* Échelle de fermeté : du nuage à la planche (components/literie). */
   --l-nuage: #DCE8F7;
   --l-souple: #B5CCEB;
   --l-mi: #7F9BCB;
-  --l-ferme: #4F6597;
-  --l-planche: #2A3352;
+  --l-ferme: #2A3A68;
+  --l-planche: #121C3A;
   --l-aligne: #3F9A7C;
   --l-creuse: #D9963A;
   --l-casse: #C9503F;
-  --c-titre: var(--next-font-display), system-ui, sans-serif;
+  --c-titre: var(--next-font-display), Georgia, serif;
   --c-corps: var(--next-font-primary), system-ui, sans-serif;
-  --c-r: 18px;
+  --c-r: 20px;
+  --c-nuit-3: #2A3A68;
+  --c-ligne-nuit: #2F3D68;
+  --c-creme-2: #ECDFCA;
   --c-max: 1240px;
 
-  --forest-deep: #2A3352;
-  --paper: #FBF6EF;
-  --ivory: #FFFFFF;
+  --forest-deep: #121C3A;
+  --paper: #F6ECDD;
+  --ivory: #FFFAF2;
   --copper: #A64B3C;
-  --text-secondary: #5D6178;
-  --text-muted: #5D6178;
-  --line: #ECE2D5;
+  --text-secondary: #545C78;
+  --text-muted: #545C78;
+  --line: #DDD0BB;
 }
 

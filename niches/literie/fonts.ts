@@ -1,14 +1,15 @@
 /**
- * Polices de Quel Matelas (site literie, 08/12/2026) : Bricolage Grotesque (titres, arrondie et franche) et Nunito Sans
+ * Polices de Quel Matelas (site literie, DA finale validée le 08/12/2026) : Fraunces (titres, sérif douce, axe SOFT,
+ * licence OFL, fichier latin téléchargé une fois depuis Google Fonts) et Nunito Sans
  * (texte, douce et lisible sur iPhone), fichiers servis par le site (next/font/local, aucune requête à Google).
  * Les 3 variables sont obligatoires ; la mono reprend Nunito Sans.
  */
 import localFont from 'next/font/local'
 
 export const fontDisplay = localFont({
-  src: [{ path: './fonts/bricolage.woff2', weight: '200 800', style: 'normal' }],
+  src: [{ path: './fonts/fraunces.woff2', weight: '500 700', style: 'normal' }],
   variable: '--next-font-display',
-  adjustFontFallback: 'Arial',
+  adjustFontFallback: 'Times New Roman',
   preload: true,
   display: 'swap',
 })

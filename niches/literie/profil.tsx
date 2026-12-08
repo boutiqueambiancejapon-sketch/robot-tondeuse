@@ -11,6 +11,8 @@ import type { SiteC } from '@/lib/gc/types'
 import type { FichesSite, ProduitCatalogue } from '../types'
 import { Coupe } from '@/components/literie/Coupe'
 import { Dodo, DodoDessin } from '@/components/literie/Dodo'
+import { HeroLiterie } from '@/components/literie/HeroLiterie'
+import { AMBIANCE } from './ambiance'
 import { Echelle } from '@/components/literie/Echelle'
 import { Simulateur, type MatelasSimu } from '@/components/literie/Simulateur'
 import { NIVEAUX } from './fermete'
@@ -150,17 +152,13 @@ function pastilles(x: ProduitA): string[] {
   ].filter((t): t is string => Boolean(t)).slice(0, 5)
 }
 
+const adultesA = (f: FichesSite) => produitsA(f).filter((x) => estMatelas(x.p) && x.p.caracteristiques.public === 'adulte')
+
 function Accueil({ c, f }: { c: SiteC; f: FichesSite }) {
   return (
-    <section className="hero-literie">
-      <div className="wrap">
-        <div className="hero-txt">
-          <h1>{c.accueil.titre}</h1>
-          <p className="chapo">{c.accueil.texte}</p>
-        </div>
-        <Simulateur matelas={matelasSimu(f)} classement={`/${c.classement.slug}`} />
-      </div>
-    </section>
+    <>
+      <HeroLiterie titre={c.accueil.titre} texte={c.accueil.texte} classement={`/${c.classement.slug}`} outil={<Simulateur matelas={matelasSimu(f)} classement={`/${c.classement.slug}`} />} />
+    </>
   )
 }
 
@@ -250,6 +248,18 @@ export const profil: ProfilC = {
     TableauEssais: () => <TableauEssais />,
   }),
   accueil: (c, f) => <Accueil c={c} f={f} />,
+  accueilCro: {
+    items: adultesA,
+    conseil: { titre: 'Le modèle conseillé', sous: 'Le matelas adulte le mieux noté qui a un prix relevé aujourd’hui.', photo: AMBIANCE.cote },
+    pourQui: [
+      { href: '/meilleur-matelas', titre: 'Adulte', texte: 'Toutes tailles, de 90 × 190 à 180 × 200', photo: AMBIANCE.chambre },
+      { href: '/matelas-bebe', titre: 'Bébé', texte: 'Matelas 60 × 120 et 70 × 140, règles de la HAS', photo: AMBIANCE.bebeLit },
+      { href: '/lit-cabane', titre: 'Enfant', texte: 'Lits cabanes, lits superposés, matelas 90 × 190', photo: AMBIANCE.enfant },
+    ],
+    troisTitre: '3 matelas adulte pour commencer',
+    photoAlerte: AMBIANCE.lampe,
+    photos: [AMBIANCE.couple],
+  },
   listes: listesLiterie(matelasSimu),
   titreTroisGuide: '3 modèles pour votre profil',
   faqListe: (_f, items, un) => {

@@ -12,6 +12,7 @@ import type { FichesSite } from '@/niches/types'
 import { Grille } from '../Boutique'
 import { groupesCriteres, GroupesHtml } from '../Entete'
 import { Salon } from '../Salon'
+import { AccueilCroDebut, AccueilCroFin } from '../AccueilCro'
 import { profilC } from '@/lib/gc/profil'
 
 export function AccueilC({ c, f }: { c: SiteC; f: FichesSite }) {
@@ -22,6 +23,7 @@ export function AccueilC({ c, f }: { c: SiteC; f: FichesSite }) {
   return (
     <main id="main-content">
       {P.accueil ? P.accueil(c, f) : <Salon titre={c.accueil.titre} texte={c.accueil.texte} liste={L} courte={adresseFiltreC(c, f, 'type=cf')} />}
+      {P.accueilCro ? <AccueilCroDebut f={f} a={P.accueilCro} /> : null}
       <section className="bande">
         <div className="wrap">
           <div className="entete">
@@ -44,6 +46,7 @@ export function AccueilC({ c, f }: { c: SiteC; f: FichesSite }) {
           </div>
         </div>
       </section>
+      {P.accueilCro ? <AccueilCroFin f={f} a={P.accueilCro} /> : null}
     </main>
   )
 }
