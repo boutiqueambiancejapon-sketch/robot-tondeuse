@@ -16,8 +16,15 @@ export function pointsCritere(c: CritereBareme, v: number): number {
   return Math.min(c.max, Math.max(0, ...atteints.map((p) => p.points)))
 }
 
-export function noterProduit(p: ProduitCatalogue, bareme: Bareme, unites: Record<string, string | undefined> = {}): NoteProduit {
-  const criteres: CritereNote[] = bareme.criteres.map((c) => {
+/** Barème qui note ce produit : celui de sa catégorie s'il existe, sinon celui du site. */
+export const baremePour = (bareme: Bareme, categorie: string): Bareme => bareme.parCategorie?.[categorie] ?? bareme
+
+/** Critères du barème qui visent ce produit (un critère sans objet ne compte nulle part). */
+export const criteresPour = (bareme: Bareme, p: ProduitCatalogue): CritereBareme[] => bareme.criteres.filter((c) => !c.applicable || c.applicable(p))
+
+export function noterProduit(p: ProduitCatalogue, baremeSite: Bareme, unites: Record<string, string | undefined> = {}): NoteProduit {
+  const bareme = baremePour(baremeSite, p.categorie)
+  const criteres: CritereNote[] = criteresPour(bareme, p).map((c) => {
     const brut = p.caracteristiques[c.champ]
     if (typeof brut !== 'number') return { id: c.id, titre: c.titre, points: null, max: c.max, texte: 'valeur non publiée' }
     const u = unites[c.champ] ? ` ${unites[c.champ]}` : ''

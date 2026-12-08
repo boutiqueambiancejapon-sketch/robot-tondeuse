@@ -19,6 +19,7 @@ import { NIVEAUX } from './fermete'
 import { TableauEssais } from '@/components/literie/TableauEssais'
 import { marchandDe } from './marchands'
 import { listesLiterie } from './listes'
+import { estLit, normeAttendue } from './lits'
 
 const tx = (p: ProduitCatalogue, k: string) => (typeof p.caracteristiques[k] === 'string' ? (p.caracteristiques[k] as string) : null)
 const nb = (p: ProduitCatalogue, k: string) => (typeof p.caracteristiques[k] === 'number' ? (p.caracteristiques[k] as number) : null)
@@ -112,7 +113,13 @@ function texteFiche(f: FichesSite, x: ProduitA): TexteFicheC {
   const moins = classementA(f).find((y) => y.p.id !== x.p.id && y.p.caracteristiques.public === p.caracteristiques.public && y.p.caracteristiques.famille === p.caracteristiques.famille && (prixV2(f, y.p) ?? Infinity) < (prixV2(f, p) ?? 0) - 50 && (y.note.note ?? 0) >= (x.note.note ?? 0))
   const contre = moins ? `Vous voulez dépenser moins : ${moins.nom} est noté ${noteFr(moins.note.note as number)}/10 pour ${euros(prixV2(f, moins.p) as number)}.` : essai !== null && essai < 100 ? `Vous voulez un long essai : ${m?.nom ?? p.marque} annonce ${essai} nuits, d’autres marchands en donnent 100.` : null
   const manques = x.note.manques
-  const inconnu = manques.length ? `La fiche ne publie pas : ${manques.join(', ').toLowerCase()}. Ces critères ne comptent ni pour ni contre dans la note.` : null
+  const liste = manques.join(', ').toLowerCase()
+  // Ligne de fiabilité : part des points de la note qui reposent sur une donnée publiée ; jamais de page de méthode.
+  const inconnu = x.note.note === null
+    ? `Pas de note : ${x.note.confiance} % seulement des critères sont connus${p.sources.some((s) => /catalogue/i.test(s.label)) ? ', car le site n’a lu que la page catalogue du marchand (nom, tailles, prix)' : ''}. Non publiés : ${liste}.`
+    : manques.length
+      ? `Fiabilité de la note : ${x.note.confiance} %. La fiche ne publie pas : ${liste} ; ces critères ne comptent ni pour ni contre.`
+      : `Fiabilité de la note : ${x.note.confiance} %, tous les critères sont publiés sur la fiche.`
   const pour = p.caracteristiques.famille === 'sommier' ? `Sommier ${(tx(p, 'technologie') ?? '').split(/[,(]/)[0]!.trim()}${tx(p, 'hauteur') && /^\d+ cm$/.test(tx(p, 'hauteur')!) ? ` de ${tx(p, 'hauteur')} de haut` : ''}, vendu en ${tx(p, 'dimensions')?.split(', ').length ?? 0} tailles.` : estMatelas(p) ? `Matelas ${pub}${tx(p, 'technologie') ? ` en ${tx(p, 'technologie')!.split('(')[0]!.trim()}` : ''}${nb(p, 'epaisseur_cm') ? ` de ${nf(nb(p, 'epaisseur_cm')!)} cm` : ''}.` : `Lit ${pub}${tx(p, 'materiaux') ? ` en ${tx(p, 'materiaux')!.split(/[;(]/)[0]!.trim().toLowerCase()}` : ''}.`
   return { pour, contre, inconnu, questions, faq }
 }
@@ -122,7 +129,16 @@ function points(f: FichesSite, x: ProduitA) {
   const m = marchandDe(p.offres?.[0]?.marchand ?? '')
   const forts: string[] = []
   const defauts: string[] = []
-  const essai = nb(p, 'essai_nuits')
+  const lit = estLit(p)
+  const essai = lit ? nb(p, 'lit_essai') : nb(p, 'essai_nuits')
+  if (lit) {
+    const norme = normeAttendue(p)
+    if (norme && nb(p, 'lit_norme') === 1) forts.push(`Norme ${norme.nom.split(' (')[0]} annoncée sur la fiche`)
+    else if (norme && nb(p, 'lit_norme') === 0) defauts.push(`Norme ${norme.nom.split(' (')[0]} non annoncée sur la fiche`)
+    if (nb(p, 'lit_age') === 0 && tx(p, 'age')) defauts.push('Âge conseillé sous les 6 ans exigés pour un lit en hauteur')
+    if (nb(p, 'lit_taille') === 0) defauts.push(`Matelas en taille peu courante (${tx(p, 'dimensions')})`)
+    if (nb(p, 'lit_essai') === 0 && nb(p, 'essai_nuits')) defauts.push('L’essai ne couvre que l’échange du matelas')
+  }
   if (essai && essai >= 100) forts.push(`${essai} nuits d’essai chez ${m?.nom ?? p.marque}`)
   else if (essai) defauts.push(`${essai} nuits d’essai seulement`)
   if (m?.retour?.gratuit) forts.push('Retour gratuit selon le marchand')
@@ -130,7 +146,7 @@ function points(f: FichesSite, x: ProduitA) {
   const g = nb(p, 'garantie_ans')
   if (g && g >= 10) forts.push(`Garantie de ${g} ans`)
   else if (g && g <= 2) defauts.push(`Garantie de ${g} ans`)
-  if (tx(p, 'certifications')) forts.push(`Labels : ${tx(p, 'certifications')}`)
+  if (lit ? nb(p, 'lit_label_bois') === 1 : tx(p, 'certifications')) forts.push(lit ? 'Bois certifié FSC ou PEFC' : `Labels : ${tx(p, 'certifications')}`)
   if (estMatelas(p) && p.caracteristiques.densites_publiees === 1) forts.push('Densité des mousses publiée couche par couche')
   else if (estMatelas(p)) defauts.push('Densité des mousses non publiée')
   if (p.caracteristiques.fabrication_fr === 1) forts.push('Fabriqué en France')

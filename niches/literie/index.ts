@@ -11,11 +11,13 @@ import brut from './catalogue.json'
 import { collections } from './collections'
 import { email } from './email'
 import { gabaritC } from './gabarit-c'
+import { preparerLits } from './lits'
 import { lienMarchand } from './marchands'
 import { partenaires } from './partenaires'
 import { site } from './site'
 
-const catalogue: ProduitCatalogue[] = (brut as ProduitCatalogue[]).map((p) => ({ ...p, offres: (p.offres ?? []).map((o) => ({ ...o, url: lienMarchand(o.marchand, o.url) })) }))
+// Lits : champs `lit_*` du barème des lits (niches/literie/lits.ts) et sources des normes sur les fiches concernées.
+const catalogue: ProduitCatalogue[] = preparerLits(brut as ProduitCatalogue[]).map((p) => ({ ...p, offres: (p.offres ?? []).map((o) => ({ ...o, url: lienMarchand(o.marchand, o.url) })) }))
 
 export const literie: SiteNiche = {
   id: 'literie',

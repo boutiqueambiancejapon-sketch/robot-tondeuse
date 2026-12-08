@@ -156,12 +156,19 @@ export type CritereBareme = {
   /** haut : plus la valeur est grande, mieux c'est ; bas : l'inverse (bruit, prix, poids). */
   sens: 'haut' | 'bas'
   paliers: Palier[]
+  /**
+   * Le critère vise-t-il ce produit ? Faux : critère sans objet (ni dans les points connus, ni dans le total, ni dans
+   * les manques), par exemple la norme des lits en hauteur pour un lit au ras du sol. Absent : toujours applicable.
+   */
+  applicable?: (p: ProduitCatalogue) => boolean
 }
 
 export type Bareme = {
   criteres: CritereBareme[]
   /** Sous ce pourcentage de points connus, pas de note (même règle que lib/note-objective.ts). */
   confianceMin: number
+  /** Barème propre à une catégorie de fiches (literie : « lits ») ; les autres catégories gardent celui-ci. */
+  parCategorie?: Record<string, Bareme>
 }
 
 /** Collection par critère : un filtre sur les caractéristiques (≥ 4 modèles pour ouvrir une page). */

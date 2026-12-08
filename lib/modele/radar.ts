@@ -6,6 +6,7 @@
 import { AXES, rangCentile, type SerieRadar } from '@/lib/radar'
 import type { FichesSite, ProduitCatalogue } from '@/niches/types'
 import { nomProduit } from './fiche'
+import { baremePour } from './note'
 
 export type AxeRadar = { cle: string; label: string }
 export type SerieGenerique = { id: string; nom: string; notes: Record<string, number | null>; valeurs: Record<string, string | null> }
@@ -24,11 +25,12 @@ export function seriesModele(f: FichesSite, categorie: string): SerieGenerique[]
     const v = p.caracteristiques[champ]
     return typeof v === 'number' ? v : null
   }
+  const bareme = baremePour(f.bareme, categorie)
   return produits.map((p) => {
     const notes: Record<string, number | null> = {}
     const valeurs: Record<string, string | null> = {}
-    for (const c of f.bareme.criteres) {
-      const v = num(p, c.champ)
+    for (const c of bareme.criteres) {
+      const v = c.applicable && !c.applicable(p) ? null : num(p, c.champ)
       const toutes = produits.map((x) => num(x, c.champ)).filter((x): x is number => x !== null)
       notes[c.id] = v === null ? null : rangCentile(v, toutes, c.sens === 'bas')
       valeurs[c.id] = v === null ? null : `${nf.format(v)}${unite[c.champ] ? ` ${unite[c.champ]}` : ''}`
