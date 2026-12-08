@@ -79,6 +79,10 @@ export type ProfilC = {
   sectionsMarque?: (f: FichesSite, marque: string, notes: ProduitA[]) => import('./types').SectionC[]
   /** Visuel d'un produit sans photo (carte et fiche), dessiné depuis les données publiées. */
   visuel?: (p: ProduitCatalogue) => ReactNode
+  /** Fiche : 2e maillon du fil d'Ariane selon le produit (ex. sommier → /sommier) ; sans lui, le classement. */
+  arianeFiche?: (p: ProduitCatalogue) => { href: string; label: string } | null
+  /** Fiche : lignes du tableau technique qui concernent ce produit (ids) ; sans lui, toutes. */
+  lignesFiche?: (p: ProduitCatalogue) => string[] | null
   /** Balises propres à la niche dans les guides MDX (<Echelle />, <Simulateur />…). */
   mdx?: (f: FichesSite | null) => Record<string, (props: Record<string, string | undefined>) => ReactNode>
   /** Outil en tête de l'accueil, à la place du salon. */

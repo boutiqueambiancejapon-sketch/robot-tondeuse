@@ -96,14 +96,15 @@ function texteFiche(f: FichesSite, x: ProduitA): TexteFicheC {
       })
     }
   } else {
-    questions.push({ h2: `Quel matelas pour ${x.nom} ?`, p: `Un matelas aux dimensions exactes du sommier : ${tx(p, 'dimensions') ?? 'taille non relevée'}. ${tx(p, 'materiaux') ?? ''}`.trim() })
+    if (p.caracteristiques.famille === 'sommier') questions.push({ h2: `Quel matelas poser sur ce sommier ?`, p: `Un matelas de la même taille que le sommier : ${tx(p, 'dimensions') ?? 'taille non relevée'}. La fermeté se choisit avec le simulateur, d’après votre poids et votre position.` })
+    else questions.push({ h2: `Quel matelas pour ${x.nom} ?`, p: `Un matelas aux dimensions exactes du sommier : ${tx(p, 'dimensions') ?? 'taille non relevée'}. ${tx(p, 'materiaux') ?? ''}`.trim() })
   }
   if (m?.garantie) faq.push({ q: `Quelle garantie pour ${x.nom} ?`, r: `${nb(p, 'garantie_ans') ? `${nb(p, 'garantie_ans')} ans selon la fiche. ` : ''}${m.garantie.detail}` })
   const moins = classementA(f).find((y) => y.p.id !== x.p.id && y.p.caracteristiques.public === p.caracteristiques.public && y.p.caracteristiques.famille === p.caracteristiques.famille && (prixV2(f, y.p) ?? Infinity) < (prixV2(f, p) ?? 0) - 50 && (y.note.note ?? 0) >= (x.note.note ?? 0))
   const contre = moins ? `Vous voulez dépenser moins : ${moins.nom} est noté ${noteFr(moins.note.note as number)}/10 pour ${euros(prixV2(f, moins.p) as number)}.` : essai !== null && essai < 100 ? `Vous voulez un long essai : ${m?.nom ?? p.marque} annonce ${essai} nuits, d’autres marchands en donnent 100.` : null
   const manques = x.note.manques
   const inconnu = manques.length ? `La fiche ne publie pas : ${manques.join(', ').toLowerCase()}. Ces critères ne comptent ni pour ni contre dans la note.` : null
-  const pour = estMatelas(p) ? `Matelas ${pub}${tx(p, 'technologie') ? ` en ${tx(p, 'technologie')!.split('(')[0]!.trim()}` : ''}${nb(p, 'epaisseur_cm') ? ` de ${nf(nb(p, 'epaisseur_cm')!)} cm` : ''}.` : `Lit ${pub}${tx(p, 'materiaux') ? ` en ${tx(p, 'materiaux')!.split(/[;(]/)[0]!.trim().toLowerCase()}` : ''}.`
+  const pour = p.caracteristiques.famille === 'sommier' ? `Sommier ${(tx(p, 'technologie') ?? '').split(/[,(]/)[0]!.trim()}${tx(p, 'hauteur') && /^\d+ cm$/.test(tx(p, 'hauteur')!) ? ` de ${tx(p, 'hauteur')} de haut` : ''}, vendu en ${tx(p, 'dimensions')?.split(', ').length ?? 0} tailles.` : estMatelas(p) ? `Matelas ${pub}${tx(p, 'technologie') ? ` en ${tx(p, 'technologie')!.split('(')[0]!.trim()}` : ''}${nb(p, 'epaisseur_cm') ? ` de ${nf(nb(p, 'epaisseur_cm')!)} cm` : ''}.` : `Lit ${pub}${tx(p, 'materiaux') ? ` en ${tx(p, 'materiaux')!.split(/[;(]/)[0]!.trim().toLowerCase()}` : ''}.`
   return { pour, contre, inconnu, questions, faq }
 }
 
@@ -193,6 +194,13 @@ export const profil: ProfilC = {
   repere: (p) => (estMatelas(p) ? { txt: fermeteTxt(p), r: null } : null),
   comparateur: false,
   visuel: (p) => <Coupe p={p} />,
+  arianeFiche: (p) => (p.caracteristiques.famille === 'sommier' ? { href: '/sommier', label: 'Sommiers' } : p.caracteristiques.famille === 'lit' && p.caracteristiques.public === 'enfant' ? { href: '/lit-enfant', label: 'Lits enfant' } : null),
+  lignesFiche: (p) =>
+    p.caracteristiques.famille === 'sommier'
+      ? ['technologie', 'dimensions', 'materiaux', 'hauteur', 'fabrication', 'essai_nuits', 'garantie_ans']
+      : p.caracteristiques.famille === 'lit'
+        ? ['dimensions', 'materiaux', 'hauteur', 'age', 'certifications', 'fabrication', 'essai_nuits', 'garantie_ans']
+        : null,
   texteFiche,
   points,
   pastilles,

@@ -32,6 +32,19 @@ export function Coupe({ p }: { p: ProduitCatalogue }) {
       </svg>
     )
   }
+  if (k.famille === 'sommier') {
+    // Silhouette d'un sommier : cadre, lattes, pieds (aucune mesure dessinée).
+    return (
+      <svg className="coupe coupe-lit" viewBox="0 0 200 150" role="img" aria-label="Silhouette d’un sommier à lattes">
+        <rect x="24" y="74" width="152" height="22" rx="5" style={{ fill: 'var(--l-ferme)' }} />
+        {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => (
+          <rect key={i} x={34 + i * 17.5} y="66" width="12" height="8" rx="2" style={{ fill: 'var(--l-nuage)' }} />
+        ))}
+        <rect x="34" y="96" width="8" height="22" rx="3" style={{ fill: 'var(--l-ferme)' }} />
+        <rect x="158" y="96" width="8" height="22" rx="3" style={{ fill: 'var(--l-ferme)' }} />
+      </svg>
+    )
+  }
   const cs = couchesDe(p).filter((c) => c.cm)
   const ep = typeof k.epaisseur_cm === 'number' ? k.epaisseur_cm : null
   const total = cs.reduce((s, c) => s + (c.cm ?? 0), 0) || ep || 14

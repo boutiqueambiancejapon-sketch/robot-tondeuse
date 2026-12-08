@@ -44,7 +44,7 @@ export function FicheC({ c, f, x }: { c: SiteC; f: FichesSite; x: ProduitA }) {
     <main id="main-content" data-page="fiche-avis">
       <div className="wrap">
         <nav className="ariane" aria-label="Fil d’Ariane">
-          <Link href="/">Accueil</Link> / <Link href={`/${c.classement.slug}`}>{majC(c.produit[1])}</Link> / {marque ? <Link href={adresseMarqueC(c, marque.id)}>{marque.nom}</Link> : x.p.marque}
+          <Link href="/">Accueil</Link> / {(() => { const a = P.arianeFiche?.(x.p); return a ? <Link href={a.href}>{a.label}</Link> : <Link href={`/${c.classement.slug}`}>{majC(c.produit[1])}</Link> })()} / {marque ? <Link href={adresseMarqueC(c, marque.id)}>{marque.nom}</Link> : x.p.marque}
         </nav>
         <div className="fiche-haut fiche-avis">
           <div className="fh-g">
@@ -67,7 +67,7 @@ export function FicheC({ c, f, x }: { c: SiteC; f: FichesSite; x: ProduitA }) {
           <h2>Fiche technique {du(x.nom)}</h2>
           <table className="tableau">
             <tbody>
-              {f.caracteristiques.map((ca) => (
+              {f.caracteristiques.filter((ca) => { const l = P.lignesFiche?.(x.p); return !l || l.includes(ca.id) }).map((ca) => (
                 <tr key={ca.id}>
                   <th scope="row">{ca.label}</th>
                   <td>{valeurA(f, x.p, ca.id) ?? 'non publié'}</td>
