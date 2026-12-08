@@ -134,7 +134,12 @@ export function racineC(slug: string): Page | null {
   const r = reculsServis(c, f).find((x) => x.slug === slug)
   if (r) return { meta: meta(titreHub(r.titre, f, listeRecul(f, r), niche.siteName), r.description, chemin, true), page: <ReculC c={c} f={f} r={r} /> }
   const m = marquesServiesC(c, f).find((x) => adresseMarqueC(c, x.id) === chemin)
-  if (m && m.notes) return { meta: meta(titreHub(`Meilleur ${c.produit[0]} ${m.nom} : lequel choisir ?`, f, produitsMarqueC(f, m.nom), niche.siteName), `Comparatif des ${c.produit[1]} ${m.nom} : luminosité, 4K, latence, taille d’image selon le recul et prix du jour.`, chemin, true), page: <MarqueC c={c} f={f} id={m.id} /> }
+  if (m && m.notes) {
+    // Titre et méta écrits par la niche s'ils existent (le « dès » calculé ne compte que les modèles notés).
+    const titre = m.titre ? avecSite(m.titre, niche.siteName) : titreHub(`Meilleur ${c.produit[0]} ${m.nom} : lequel choisir ?`, f, produitsMarqueC(f, m.nom), niche.siteName)
+    const description = m.description ?? `Comparatif des ${c.produit[1]} ${m.nom} : luminosité, 4K, latence, taille d’image selon le recul et prix du jour.`
+    return { meta: meta(titre, description, chemin, true), page: <MarqueC c={c} f={f} id={m.id} /> }
+  }
   // Marque sans modèle noté : page utile au visiteur, mais trop mince pour Google (règle des 500 mots, 05/12/2026).
   if (m) return { meta: { ...meta(`${majC(c.produit[0])} ${m.nom} : les modèles sur Amazon`, `Les ${m.autres} ${c.produit[1]} ${m.nom} vendus sur Amazon.fr : photo, prix relevé chaque nuit, définition et format. Sans note tant que la fiche officielle n’est pas lue.`, chemin), robots: { index: false, follow: true } }, page: <MarqueC c={c} f={f} id={m.id} /> }
   return null

@@ -2,6 +2,14 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 08/12/2026, mardi 8 h 30 (heure de Paris) — Rédaction vidéoprojecteur (premier passage)
+
+- **Search Console** (base `vp`, tables `analytics.gsc_*`) : 2 jours seulement (6 et 7/12), 2 clics, 158 impressions. Page la plus vue : `/videoprojecteur-samsung`, 31 impressions, 0 clic, position 20 à 26 (« projecteur samsung », « retroprojecteur samsung »). Puis `/videoprojecteur-4k` (18), `/videoprojecteur-plafond` (17), `/meilleur-videoprojecteur` (10, position 17,6 sur « meilleur videoprojecteur »).
+- **Fait** : page Samsung. Title avant « Meilleur vidéoprojecteur Samsung, dès 1 299 € » (faux : le Freestyle 2 est à 499 € sur la page), après « Vidéoprojecteur Samsung : The Premiere ou The Freestyle 2 ? » (59 signes) ; méta propre (152 signes) ; chapô qui répond en 2 phrases ; 2 H2 en questions (« À qui le LPU7D ne convient-il pas ? », « Pourquoi The Freestyle 2 n’a-t-il pas de note ? »), faits tirés des fiches Samsung lues le 02/12.
+- **Gabarit C** : champs facultatifs `titre` et `description` par marque (`lib/gc/types.ts`, `components/gc/routes.tsx`). Défaut noté dans `tasks/lessons.md` et `~/docs/erreurs-a-ne-plus-refaire.md`.
+- Contrôles : types OK, lint 0 erreur, tests et `source-check` OK (pre-deploy), construction vidéoprojecteur OK, `apres-build` : 0 erreur bloquante, 7 guides au rythme. Étiquette `sauvegarde-20261208-vp-samsung`.
+- **Suite (moi)** : relire la Search Console de Samsung dans 7 jours ; puis `/meilleur-videoprojecteur` et `/videoprojecteur-4k` (position 13 sur « video projecteur 4k ») ; première page neuve de la carte des intentions (`/guides/luminosite-videoprojecteur` ou un « alternative au … »). **Moteur produits** : « dès X € » des pages marque sur tous les modèles affichés, pas seulement les notés.
+
 ## 07/12/2026, lundi 23 h 20 (heure de Paris) — Moteur produits (mission du propriétaire : fiches en page avis, FAQ en H3)
 
 - **Décision** : la fiche produit devient une page « avis » de boutique, faite par le moteur pour tout site produit : H1 « Avis <modèle> », ligne « D’après la fiche <marque> et <n> tests de la presse », note, pastilles, photo, prix par enseigne, bouton, alerte prix, points forts et défauts classés face aux autres modèles du site, puis « Faut-il acheter le … ? », « Que disent les tests du … ? » (absente sans test), fiche technique, image dans la pièce, alternatives, duels, FAQ. Titres alternés « Avis X : vaut-il ses N € ? » / « X : avis, défauts et prix ». Aucune phrase de méthode.

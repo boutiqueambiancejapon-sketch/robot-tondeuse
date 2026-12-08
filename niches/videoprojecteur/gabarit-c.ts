@@ -468,7 +468,18 @@ export const gabaritC: SiteC = {
     { id: 'epson', nom: 'Epson', intro: 'Epson fabrique des projecteurs 3LCD : ultra courtes focales laser EH-LS, projecteurs à lampe EH-TW et petits Lifestudio Pop à LED (EF-61W).Sa 4K « PRO-UHD » vient d’un décalage de pixels, écrit dans ses notes.' },
     { id: 'benq', nom: 'BenQ', intro: 'BenQ publie la latence à plusieurs fréquences, de 4,2 ms en 1080p 240 Hz à 16,7 ms en 4K 60 Hz sur les TK710. Gammes W (cinéma) et TK (salon et jeux).' },
     { id: 'hisense', nom: 'Hisense', intro: 'Hisense vend des projecteurs triple laser sous VIDAA : PX3-Pro en ultra courte focale, C2 Ultra sur pied orientable.' },
-    { id: 'samsung', nom: 'Samsung', intro: 'Samsung vend The Premiere (ultra courte focale) et The Freestyle (portable orientable), sous Tizen comme ses téléviseurs.' },
+    {
+      id: 'samsung',
+      nom: 'Samsung',
+      // Titre et méta écrits le 08/12/2026 (Search Console : « projecteur samsung », « retroprojecteur samsung », position 20 à 26).
+      titre: 'Vidéoprojecteur Samsung : The Premiere ou The Freestyle 2 ?',
+      description: 'The Premiere LPU7D : ultra courte focale 4K laser, 2 500 lumens ISO, posée contre le mur. The Freestyle 2 : 0,8 kg en 1080p, orientable vers le plafond.',
+      intro: 'Pour le salon, c’est le Samsung The Premiere LPU7D : une ultra courte focale 4K laser de 2 500 lumens ISO, posée sur le meuble télé contre le mur. Pour projeter au plafond d’une chambre, The Freestyle 2 pèse 0,8 kg et pivote sur son socle, mais reste en 1080p. Les deux tournent sous Tizen, le système des téléviseurs Samsung.',
+      texte: [
+        { h2: 'À qui le Samsung The Premiere LPU7D ne convient-il pas ?', p: ['Aux joueurs, d’abord : Samsung ne publie pas sa latence, et le filtre « Jeux » du site demande 20 ms au plus. Pour une console, le BenQ TK710 annonce 16,7 ms en 4K à 60 Hz.', 'À ceux qui veulent calculer leur image avant d’acheter, ensuite : Samsung ne donne pas le rapport de projection du LPU7D, seulement une image de 120 pouces au plus. Sans ce chiffre, la distance au mur pour 100 pouces ne se calcule pas. Il pèse 9,2 kg et ne se fixe pas au plafond d’après sa fiche.'] },
+        { h2: 'Pourquoi The Freestyle 2 n’a-t-il pas de note ?', p: ['Samsung annonce 550 « LED Lumen », une unité maison qui n’est ni la norme ISO ni la norme ANSI. Le site note un projecteur seulement avec des lumens mesurés selon une norme : The Freestyle 2 reste donc sans note.', 'Sa fiche officielle, lue le 2 décembre 2026, donne un rapport de 1,2:1 (100 pouces à 2,66 m), 5 W de son et 30 dB. Samsung l’y marque « non disponible à la vente » ; Amazon et la Fnac le vendaient encore au relevé du 7 décembre.'] },
+      ],
+    },
     { id: 'tcl', nom: 'TCL', intro: 'TCL vend de petits projecteurs sous Google TV, le C1, portable sur un cardan orientable de 285°, et l’A1s, tous deux en 1080p natif. Ses fiches publient les lumens ISO mais pas la latence.' },
     { id: 'nebula', nom: 'Nebula', intro: 'Nebula (groupe Anker) vend des portables à batterie, dont le Capsule 3 Laser.' },
     { id: 'xiaomi', nom: 'Xiaomi', intro: 'Xiaomi vend le Smart Projector L1 Pro, un 1080p sous Google TV de 2 kg. Sa fiche française annonce 400 lumens ISO, avec le numéro du rapport de mesure ISO 21118.' },
