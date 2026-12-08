@@ -171,7 +171,7 @@ export function fautAcheterC(f: FichesSite, x: ProduitA): Achat {
   const intro =
     x.note.note !== null
       ? `${Le(x.nom)} est noté ${noteFr(x.note.note)}/10 sur le site${r.rang ? `, ${r.rang === 1 ? '1er' : `${r.rang}e`} des ${r.n} ${r.nom}` : ''}${prix !== null ? `, pour ${euros(prix)} au prix du jour` : ''}.`
-      : `${Le(x.nom)} n’a pas de note : ${x.p.marque} publie trop peu de chiffres pour le comparer aux autres.${prix !== null ? ` Il coûte ${euros(prix)} au prix du jour.` : ''}`
+      : `${Le(x.nom)} n’a pas de note : ${x.p.sources.length && x.p.sources.every((s) => /catalogue/i.test(s.label)) ? 'le site n’a pas encore lu sa fiche produit, seulement la page catalogue du marchand' : `${x.p.marque} publie trop peu de chiffres pour le comparer aux autres`}.${prix !== null ? ` Il coûte ${euros(prix)} au prix du jour.` : ''}`
   if (prix === null || x.note.note === null) return { intro, comparaison: null }
   const mieux = notes
     .filter((y) => y.p.id !== x.p.id && (y.note.note as number) >= (x.note.note as number))

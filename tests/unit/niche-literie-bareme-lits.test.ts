@@ -36,7 +36,7 @@ describe('barème des lits', () => {
   it('ajoute les sources des normes aux seules fiches concernées', () => {
     for (const p of lits) {
       const officielle = p.sources.some((s) => /entreprises\.gouv\.fr|sante\.fr/.test(s.url))
-      expect(officielle).toBe(normeApplicable(p))
+      expect(officielle).toBe(normeApplicable(p) && ficheLue(p))
     }
     for (const p of f.catalogue.filter((x) => x.categorie !== 'lits')) expect(p.sources.some((s) => /entreprises\.gouv\.fr/.test(s.url))).toBe(false)
   })

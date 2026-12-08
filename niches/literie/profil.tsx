@@ -113,7 +113,7 @@ function texteFiche(f: FichesSite, x: ProduitA): TexteFicheC {
   const moins = classementA(f).find((y) => y.p.id !== x.p.id && y.p.caracteristiques.public === p.caracteristiques.public && y.p.caracteristiques.famille === p.caracteristiques.famille && (prixV2(f, y.p) ?? Infinity) < (prixV2(f, p) ?? 0) - 50 && (y.note.note ?? 0) >= (x.note.note ?? 0))
   const contre = moins ? `Vous voulez dépenser moins : ${moins.nom} est noté ${noteFr(moins.note.note as number)}/10 pour ${euros(prixV2(f, moins.p) as number)}.` : essai !== null && essai < 100 ? `Vous voulez un long essai : ${m?.nom ?? p.marque} annonce ${essai} nuits, d’autres marchands en donnent 100.` : null
   const manques = x.note.manques
-  const liste = manques.join(', ').toLowerCase()
+  const liste = manques.join(', ').replace(/fsc ou pefc/, 'FSC ou PEFC')
   // Ligne de fiabilité : part des points de la note qui reposent sur une donnée publiée ; jamais de page de méthode.
   const inconnu = x.note.note === null
     ? `Pas de note : ${x.note.confiance} % seulement des critères sont connus${p.sources.some((s) => /catalogue/i.test(s.label)) ? ', car le site n’a lu que la page catalogue du marchand (nom, tailles, prix)' : ''}. Non publiés : ${liste}.`
@@ -164,7 +164,7 @@ function pastilles(x: ProduitA): string[] {
     n !== null ? `Fermeté ${n}/10` : null,
     tx(p, 'technologie')?.split('(')[0]?.trim() ?? null,
     nb(p, 'epaisseur_cm') ? `${nf(nb(p, 'epaisseur_cm')!)} cm` : null,
-    nb(p, 'essai_nuits') ? `${nb(p, 'essai_nuits')} nuits d’essai` : null,
+    (estLit(p) ? nb(p, 'lit_essai') : nb(p, 'essai_nuits')) ? `${estLit(p) ? nb(p, 'lit_essai') : nb(p, 'essai_nuits')} nuits d’essai` : null,
   ].filter((t): t is string => Boolean(t)).slice(0, 5)
 }
 

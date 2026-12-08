@@ -118,7 +118,8 @@ export function preparerLits(catalogue: ProduitCatalogue[]): ProduitCatalogue[] 
     return {
       ...p,
       caracteristiques: { ...p.caracteristiques, ...deriverLit(p, courantes) },
-      sources: [...p.sources, ...sourcesNorme(p).filter((s) => !deja.has(s.url))],
+      // Sources des normes seulement là où la fiche lue permet d'en parler (points forts, défauts, âge en hauteur).
+      sources: ficheLue(p) ? [...p.sources, ...sourcesNorme(p).filter((s) => !deja.has(s.url))] : p.sources,
     }
   })
 }
