@@ -1,7 +1,7 @@
 /**
  * Quel Matelas : site literie FR du moteur produits (décision du propriétaire du 08/12/2026 : « je valide, pas besoin
  * d'analyse, on part à fond »). Matelas et lits, adulte, bébé et enfant. Gabarit C (site de référence
- * meilleur-videoprojecteur.fr), DA « Nuit claire » (theme.css), mascotte Dodo (components/literie/Dodo.tsx).
+ * meilleur-videoprojecteur.fr), DA « cocooning » (theme.css), mascotte Lolo le loir (components/literie/Dodo.tsx).
  * Domaine à acheter par le propriétaire (5 noms proposés dans tasks/journal-equipe.md) ; jamais indexé avant l'ouverture.
  */
 import type { NicheConfig } from '../types'

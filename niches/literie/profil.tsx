@@ -1,7 +1,7 @@
 /**
  * Profil gabarit C de Quel Matelas (lib/gc/profil.ts) : filtres (public, fermeté, technologie, taille), chiffres des
  * cartes, place sur l'échelle de fermeté, outils (échelle sur la fiche, simulateur sur l'accueil), textes calculés de
- * la fiche, mascotte Dodo. Rien d'inventé : une valeur non publiée est dite non publiée.
+ * la fiche, mascotte Lolo le loir. Rien d'inventé : une valeur non publiée est dite non publiée.
  */
 import { classementA, produitsA, type ProduitA } from '@/lib/ga/donnees'
 import { dateFr, euros, noteFr } from '@/lib/ga/format'

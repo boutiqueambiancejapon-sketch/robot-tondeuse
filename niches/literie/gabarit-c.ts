@@ -146,6 +146,27 @@ export const gabaritC: SiteC = {
         { h2: 'Pourquoi si peu de matelas dans cette liste ?', p: ['La plupart des matelas adulte relevés le 8 décembre 2026 sont annoncés fermes. Les marques qui vendent un matelas à deux fermetés (Tediber Signature, Doolit Maé et Dual) ne sont pas placées sur l’échelle : leur fiche décrit deux faces, l’une ferme, l’autre plus souple.', 'Pour un dormeur sur le côté, ces matelas réversibles valent le coup d’œil : on dort sur la face souple et on retourne le matelas si elle ne convient pas.'] },
       ],
     },
+    {
+      // Mots-clés DataForSEO du 08/12/2026 : « matelas 140x190 » et ses variantes, 90 500 recherches par mois (1re tête hors marque).
+      slug: 'matelas-140x190',
+      court: 'Matelas 140 × 190',
+      sujet: 'en 140 × 190',
+      tuile: 'La taille la plus cherchée',
+      ancre: 'taille=t_140x190',
+      titre: 'Matelas 140x190 : 12 modèles de 299 à 3 369 €',
+      description: 'Matelas 140x190 comparés : 12 modèles adulte placés sur une échelle de fermeté commune, avec épaisseur, essai, garantie et prix relevé en 140 × 190.',
+      intro: 'Le 140 × 190 cm est la taille de matelas la plus cherchée en France, devant le 160 × 200. Les 12 matelas adulte de cette liste se vendent dans cette taille, et tous leurs prix ont été relevés en 140 × 190 le 8 décembre 2026 : ils se comparent donc entre eux.',
+      regles: [MATELAS, ADULTE, { champ: 't_140x190', egal: 'oui', texte: 'vendu en 140 × 190' }],
+      sections: [
+        { h2: 'Combien coûte un matelas 140x190 ?', p: ['De 299 € à 3 369 € au relevé du 8 décembre 2026. Le Someo Aurore 300 (mousse, 17 cm) ouvre la liste à 299 €. Le Simmons SW1 (ressorts ensachés, ferme) coûte 599 € et le Tediber Hybride 742,90 €.', 'Au-dessus de 1 000 € : le Tediber Hybride Premium (1 149,90 €), le Simmons SW2 (1 407 €), le Tediber Hybride Infinite (1 649,90 €), le Tediber Signature (2 279,90 €) et le Tempur Pro SmartCool (3 369 €).'] },
+        { h2: 'Un 140x190 suffit-il pour deux ?', p: ['Il laisse 70 cm de large à chaque dormeur, soit la largeur d’un lit d’enfant. Le 160 × 200 en laisse 80 et ajoute 10 cm de long, utile au-delà de 1,80 m.', 'Si vous gardez le lit et le sommier, la taille est imposée : mesurez le sommier, pas l’ancien matelas, qui a pu se tasser sur les bords.'] },
+        { h2: 'Quelle fermeté choisir à deux ?', p: ['La fermeté se choisit pour le dormeur le plus lourd, puis on vérifie que l’autre reste dans sa zone sur le simulateur. Si vos zones ne se croisent pas, deux matelas 70 × 190 côte à côte, ou un matelas à deux faces, règlent le problème.', 'Le Doolit Dual et le Doolit Maé sont réversibles, avec une face plus ferme que l’autre. Le Tediber Signature annonce une face ferme et une face mi-ferme.'] },
+      ],
+      faq: [
+        { q: 'Quelle est la différence entre 140x190 et 140x200 ?', r: '10 cm de long. Un matelas 140 × 200 ne rentre pas dans un lit 140 × 190 : il dépasse au pied ou bute contre le cadre. Tediber vend ses matelas dans les deux tailles.' },
+        { q: 'Les prix de cette page valent-ils pour les autres tailles ?', r: 'Non. Chaque prix a été relevé en 140 × 190 sur le site du marchand. Une autre taille a un autre prix : le marchand l’affiche au clic.' },
+      ],
+    },
   ],
   budgets: {
     un: 'matelas',

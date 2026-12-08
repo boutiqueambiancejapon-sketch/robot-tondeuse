@@ -3,10 +3,10 @@
  * d'enfoncement, coupe des matelas. Variables du thème seulement (niches/literie/theme.css). Aucun texte qui glisse au
  * défilement ; seule transition, la couleur des crans, coupée si l'utilisateur réduit les animations.
  */
-.gc .hero-literie{background: var(--c-nuit); color: var(--c-blanc);}
+.gc .hero-literie{background: linear-gradient(180deg, var(--c-rose) 0%, var(--c-fond) 100%); color: var(--c-nuit);}
 .gc .hero-literie .wrap{display: grid; gap: 22px; padding-top: 26px; padding-bottom: 30px;}
 .gc .hero-literie h1{font: 700 30px/1.1 var(--c-titre); max-width: 18ch;}
-.gc .hero-literie .chapo{color: var(--c-sur-nuit); margin-top: 10px; max-width: 52ch;}
+.gc .hero-literie .chapo{color: var(--c-doux); margin-top: 10px; max-width: 52ch;}
 @media (min-width: 900px){
   .gc .hero-literie .wrap{grid-template-columns: 4fr 7fr; align-items: start; padding-top: 48px; padding-bottom: 52px; gap: 48px;}
   .gc .hero-literie h1{font-size: 40px;}
@@ -20,13 +20,13 @@
 .gc .echelle-crans.mini .cran:not(.zone){background: var(--c-plaque); color: var(--c-doux);}
 .gc .echelle-crans .cran-1,.gc .echelle-crans .cran-2{background: var(--l-nuage);}
 .gc .echelle-crans .cran-3,.gc .echelle-crans .cran-4{background: var(--l-souple);}
-.gc .echelle-crans .cran-5,.gc .echelle-crans .cran-6{background: var(--l-mi); color: var(--c-blanc);}
+.gc .echelle-crans .cran-5,.gc .echelle-crans .cran-6{background: var(--l-mi); color: var(--c-nuit);}
 .gc .echelle-crans .cran-7,.gc .echelle-crans .cran-8{background: var(--l-ferme); color: var(--c-blanc);}
 .gc .echelle-crans .cran-9,.gc .echelle-crans .cran-10{background: var(--l-planche); color: var(--c-blanc);}
-.gc .echelle-crans .cran.ici{outline: 3px solid var(--c-mais); outline-offset: 2px; transform: scaleY(1.15);}
+.gc .echelle-crans .cran.ici{outline: 3px solid var(--c-tomate); outline-offset: 2px; transform: scaleY(1.15);}
 .gc .echelle-crans .cran.actuel{box-shadow: inset 0 -5px 0 var(--c-tomate-c);}
 .gc .echelle-bouts{display: flex; justify-content: space-between; font-size: 13px; color: var(--c-doux);}
-.gc .hero-literie .echelle-bouts{color: var(--c-sur-nuit);}
+.gc .hero-literie .echelle-bouts{color: var(--c-doux);}
 .gc .echelle-txt{margin: 0;}
 .gc .echelle-actuel{display: grid; gap: 6px; padding: 12px; border-radius: var(--c-r); background: var(--c-lavande);}
 .gc .echelle-actuel p{margin: 0;}
@@ -75,3 +75,24 @@
 .gc .tableau-essais .non{color: var(--c-tomate-texte); font-weight: 700;}
 
 @media (prefers-reduced-motion: reduce){.gc .echelle-crans .cran{transition: none;}}
+
+/*
+ * DA « cocooning » (propriétaire, 08/12/2026) : fond crème, en-tête clair, boutons ronds, cartes sans cadre marqué avec
+ * une ombre douce. Pas de liseré latéral, pas de cadre épais, H1 de taille raisonnable.
+ */
+.gc{background: var(--c-fond);}
+.gc .top{background: var(--c-fond); color: var(--c-nuit); border-bottom: 1px solid var(--c-ligne);}
+.gc .logo{font-size: 17px;}
+.gc .logo b{color: var(--c-tomate);}
+.gc .nav a{color: var(--c-doux);}
+.gc .nav a:hover{color: var(--c-nuit);}
+.gc .top .crit{border-color: var(--c-ligne-forte); color: var(--c-nuit); border-radius: 999px;}
+.gc .top .burger,.gc .top button{color: var(--c-nuit);}
+.gc .btn,.gc .choix button,.gc .outils select{border-radius: 999px;}
+.gc .carte{border-color: transparent; box-shadow: 0 1px 2px rgba(42, 51, 82, .06), 0 6px 20px rgba(42, 51, 82, .06);}
+.gc .outils{background: var(--c-fond);}
+.gc .bande-grise{background: var(--c-lavande);}
+.gc h1,.gc h2,.gc h3{font-family: var(--c-titre); font-weight: 650; letter-spacing: -0.005em;}
+.gc .simu{box-shadow: 0 6px 24px rgba(42, 51, 82, .08);}
+.gc .simu-schema .s-surface{stroke: var(--c-fond);}
+.gc .loir-dort{width: 120px; height: 120px;}
