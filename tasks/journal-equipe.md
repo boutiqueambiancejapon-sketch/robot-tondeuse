@@ -2,6 +2,15 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 08/12/2026, mardi 10 h 30 (heure de Paris) — Rédaction QRT
+
+- **Search Console** (base `qrt`, 28 jours) : `/quel-robot-tondeuse-pour-600m2-guide-achat-2026` avait 1 216 impressions, 3 clics (0,25 %), position 8,7 (« robot tondeuse 600 m2 » : 910 impressions, position 8). Title avant « 600 m² : quel robot tondeuse ? 6 modèles à la bonne taille », après « Robot tondeuse 600 m² : 6 modèles de 749 à 1 499 € » (50 signes).
+- **Guide 600 m² réécrit** au catalogue du 28/11 et au relevé Amazon du 07/12 : rôles (Mova LiDAX Ultra 800 meilleur choix, ViAX 500 petit budget, Worx Vision Cloud 4WD 600 pentes, Navimow i206 AWD zones et 4G, Husqvarna Aspire R6V revendeur), arbre « si… alors », tableau, FAQ. Retirés : prix non datés, Worx M500 à 389 €, « iNavi gratuit à vie », ASIN faux du LiDAX 800 (B0GD2CXRNY → B0GK7Y75DP). Lié au classement, 6 avis, 3 duels.
+- **Page neuve** `/hivernage-robot-tondeuse-worx` (1 180 mots), d'après les manuels Worx en français M/L (2021) et Vision (2024) et la déclaration de garantie, lus le 08/12. Reliée depuis le guide d'hivernage, la page Husqvarna et le guide de gamme Worx.
+- **Titres** : 10 `seoTitle` ramenés sous 65 signes (pages avec le plus d'impressions d'abord) ; `scripts/usine/dette.json` passe de 30 à 21 titres longs.
+- Contrôles : types, 0 erreur de lint, tests, `source-check`, construction, `pages-check` et `qa-visuel` : 0 erreur bloquante.
+- **Suite (moi)** : relire la Search Console du 600 m² dans 7 jours ; puis `/quel-robot-tondeuse-pour-400m2-guide-achat-2026` (1 713 impressions, 12 clics, position 7,1) et le duel Ecovacs A1600 contre Yuka Mini 2 (548, position 9,4) ; hiver : batterie par marque, Gardena ou Mammotion. Le manuel Worx Vision Cloud (RTK) reste à lire pour compléter la page Worx.
+
 ## 08/12/2026, mardi 8 h 30 (heure de Paris) — Rédaction vidéoprojecteur (premier passage)
 
 - **Search Console** (base `vp`, tables `analytics.gsc_*`) : 2 jours seulement (6 et 7/12), 2 clics, 158 impressions. Page la plus vue : `/videoprojecteur-samsung`, 31 impressions, 0 clic, position 20 à 26 (« projecteur samsung », « retroprojecteur samsung »). Puis `/videoprojecteur-4k` (18), `/videoprojecteur-plafond` (17), `/meilleur-videoprojecteur` (10, position 17,6 sur « meilleur videoprojecteur »).
