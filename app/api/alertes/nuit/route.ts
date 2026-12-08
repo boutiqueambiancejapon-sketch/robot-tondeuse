@@ -9,10 +9,10 @@
 import { timingSafeEqual } from 'node:crypto'
 import { NextResponse } from 'next/server'
 import { EVENEMENTS } from '@/lib/alertes/evenements'
-import { baisseFlash, DELAI_FLASH_JOURS, doitAlerter, evenementDuJour, retenirOffre } from '@/lib/alertes/regles'
+import { baisseFlash, cibleContient, DELAI_FLASH_JOURS, doitAlerter, evenementDuJour, retenirOffre } from '@/lib/alertes/regles'
 import { emailAlertePrix, emailOffresFlash } from '@/lib/alertes/textes'
 import { actives, basePrete, dernierFlash, historique, menage, noterEnvoi, noterPrix } from '@/lib/server/alertes/base'
-import { rubriques } from '@/lib/server/alertes/demande'
+import { rubriqueDe, rubriques } from '@/lib/server/alertes/demande'
 import { alertesOuvertes, envoyer, suivi, urlSite } from '@/lib/server/alertes/envoi'
 import { produitAlerte, produitsAlerte } from '@/lib/server/alertes/produits'
 import { siteActif } from '@/niches'
@@ -67,10 +67,10 @@ export async function POST(request: Request) {
     const noms = new Map(rubriques().map((r) => [r.id, r.nom]))
     const abonnes = await actives(site, 'offres-flash')
     for (const a of abonnes) {
-      const offres = flash.filter((o) => a.cible === 'tout' || a.cible === o.categorie).slice(0, 8)
+      const offres = flash.filter((o) => cibleContient(a.cible, o)).slice(0, 8)
       if (!offres.length || !a.email) continue
       const stop = `${urlSite()}/api/alerte/stop?j=${a.jeton}`
-      const m = emailOffresFlash(siteActif.email, { rubrique: noms.get(a.cible) ?? a.cible, evenement: evenement?.nom ?? null, offres, urlStop: stop })
+      const m = emailOffresFlash(siteActif.email, { rubrique: noms.get(a.cible) ?? rubriqueDe(a.cible)?.nom ?? a.cible, evenement: evenement?.nom ?? null, offres, urlStop: stop })
       if (await envoyer(a.email, m, 'offres-flash', stop)) {
         await noterEnvoi(site, 'flash-email', a)
         bilan.emailsFlash++

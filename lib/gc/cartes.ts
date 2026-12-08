@@ -8,6 +8,8 @@ import type { FichesSite } from '@/niches/types'
 import type { CarteDonnees } from '@/components/gc/Carte'
 import type { AutreModele } from './autres'
 import { goAmazon } from './enseignes'
+import { alertesOuvertes } from '@/lib/server/alertes/envoi'
+import { lienAlertePrix } from '@/lib/server/alertes/produits'
 import { avecPrix, budget, chez, est4k, heureFr, lumiereV2, lumsV2, lumTxt, offresV2, recul100, reculTxt, slugMarque, specsTxt, typesV2, voir } from './v2'
 
 /** Photos d'un modèle : Amazon d'abord s'il le vend, sinon la photo du marchand (flux Awin) d'abord. */
@@ -35,6 +37,7 @@ export function carteProduit(f: FichesSite, x: ProduitA): CarteDonnees {
     image: img ? { src: img.src, source: img.source.split(' ')[0] } : null,
     offres,
     horsVente: x.p.horsVente,
+    alerte: lienAlertePrix(x.p.id, x.href, alertesOuvertes()),
     attrs: {
       budget: budget(b?.prix ?? null),
       type: typesV2(x.p).join(' '),

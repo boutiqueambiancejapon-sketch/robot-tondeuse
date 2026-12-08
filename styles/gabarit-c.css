@@ -492,6 +492,27 @@
 @media (min-width: 900px){.gc .ci-modeles .g-carte{grid-template-columns: 1fr; align-content: start;} .gc .ci-modeles .g-carte-photo{max-width: 180px;} .gc .calc-image{grid-template-columns: 1fr 1fr; column-gap: 28px;} .gc .calc-image .g-eti,.gc .ci-modeles{grid-column: 1 / -1;} .gc .ci-modeles{grid-template-columns: repeat(3, minmax(0, 1fr));} .gc .ci-sous,.gc .ci-modeles > .doux{grid-column: 1 / -1;}}
 .gc .ci-modeles > .doux a{color: inherit; text-decoration: underline;}
 
+/* CRO des guides (08/12/2026) : bouton marchand + « Alerte prix » sur chaque carte, modèle conseillé dans le premier tiers,
+   « 3 modèles » en fin de guide avec le hub et l'envoi par e-mail, fiche récap à recevoir. Couleurs du thème seulement. */
+.gc .g-carte-actions{display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 4px;}
+.gc .g-carte-actions .btn{margin-top: 0;}
+.gc .g-reco{margin-top: 20px; padding: 14px; background: var(--c-mais-clair); border-radius: var(--c-r);}
+.gc .g-reco .g-eti{color: var(--c-nuit); margin-bottom: 8px;}
+.gc .g-reco .g-carte{margin-top: 0; border-color: transparent;}
+.gc .g-trois{margin-top: 32px; padding: 20px 16px; background: var(--c-lavande); border-radius: var(--c-r);}
+.gc .g-trois > h2{margin: 0 0 6px;}
+.gc .g-trois-intro{margin: 0 0 12px; color: var(--c-doux); font-size: 15px;}
+.gc .g-trois-liste{display: grid; gap: 10px;}
+.gc .g-trois-liste .g-carte{margin-top: 0;}
+.gc .g-trois-hub{margin: 14px 0 0;}
+.gc .g-trois-hub .btn{max-width: 100%; white-space: normal; text-align: center; line-height: 1.3; height: auto; min-height: 44px; padding-top: 10px; padding-bottom: 10px;}
+.gc .g-trois .alerte,.gc .calc-image .alerte,.gc .g-fiche-recap{margin: 16px 0 0; background: var(--c-blanc);}
+.gc .calc-image .alerte{grid-column: 1 / -1;}
+.gc .g-fiche-recap{padding: 18px 16px; border: 1px solid var(--c-ligne); border-radius: var(--c-r); margin-top: 28px;}
+.gc .g-fiche-recap h2{margin: 0 0 6px; font-size: 1.2rem;}
+.gc .g-fiche-recap .puces{margin: 8px 0 0;}
+@media (min-width: 900px){.gc .g-trois{padding: 24px;} .gc .g-trois-liste{grid-template-columns: repeat(3, minmax(0, 1fr));} .gc .g-trois-liste .g-carte{grid-template-columns: 1fr; align-content: start;} .gc .g-trois-liste .g-carte-photo{max-width: 200px;} .gc .g-reco .g-carte{grid-template-columns: 220px minmax(0, 1fr);}}
+
 /* ── Fiche « page avis » (propriétaire, 07/12/2026) : components/gc/pages/FicheAvis.tsx ───────────────────────────────
    iPhone : titre, photo, prix et bouton, puis points forts ; ordinateur : photo et points forts à gauche, titre et achat
    à droite (colonne collante). Pastilles à angles nets (pas de pilules), aucune couleur en dur. */

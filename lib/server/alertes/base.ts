@@ -1,6 +1,7 @@
 import 'server-only'
 import { randomBytes } from 'node:crypto'
 import type { Pool } from 'pg'
+import { HUMAN_VIEW } from '@/lib/server/dashboard/sessions'
 import { getPool } from '@/lib/server/db'
 import { SCHEMA_ALERTES } from './schema'
 import type { ChoixSeuil, Outil, PrixJour } from '@/lib/alertes/regles'
@@ -92,12 +93,12 @@ export async function actives(site: string, outil: Outil): Promise<Abonnement[]>
 }
 
 /** Marque un e-mail parti. Pour l'alerte prix et le comparatif, envoye_le rend l'envoi définitif (« une fois »). */
-export async function noterEnvoi(site: string, type: 'confirmation' | 'alerte' | 'flash' | 'flash-email' | 'comparatif', a: Pick<Abonnement, 'id' | 'outil' | 'cible'>): Promise<void> {
+export async function noterEnvoi(site: string, type: 'confirmation' | 'alerte' | 'flash' | 'flash-email' | 'comparatif' | 'fiche-guide', a: Pick<Abonnement, 'id' | 'outil' | 'cible'>): Promise<void> {
   const pool = getPool()
   if (!pool) return
   await pool.query(`INSERT INTO alertes.envois (site, type, outil, cible, abonnement) VALUES ($1,$2,$3,$4,$5)`, [site, type, a.outil, a.cible, a.id || null])
   // Alerte prix et comparatif ne partent qu'une fois : l'adresse est effacée dès l'envoi (plus rien à lui écrire).
-  if (type === 'alerte' || type === 'comparatif') await pool.query(`UPDATE alertes.abonnements SET envoye_le=now(), email=NULL WHERE id=$1`, [a.id])
+  if (type === 'alerte' || type === 'comparatif' || type === 'fiche-guide') await pool.query(`UPDATE alertes.abonnements SET envoye_le=now(), email=NULL WHERE id=$1`, [a.id])
 }
 
 /** Dernier signalement flash d'un produit sur un site (jours), pour ne pas le répéter avant 7 jours. */
@@ -151,5 +152,15 @@ export async function chiffres(site: string, jours: number) {
       .query<{ source: string; n: number }>(`SELECT props->>'source' AS source, count(*)::int AS n FROM analytics.events WHERE name='email_click' AND ts >= now() - make_interval(days => $1) GROUP BY 1`, [jours])
       .catch(() => ({ rows: [] as { source: string; n: number }[] })),
   ])
-  return { inscriptions: ins.rows, envois: Object.fromEntries(env.rows.map((e) => [e.type, e.n])) as Record<string, number>, clics: Object.fromEntries(clics.rows.map((c) => [c.source, c.n])) as Record<string, number> }
+  // Inscriptions par page (CRO, 08/12/2026) : demandes et confirmations rapportées aux vues humaines de la page.
+  const parPage = await pool
+    .query<{ page: string; demandes: number; confirmees: number; vues: number }>(
+      `WITH a AS (SELECT page, count(*)::int AS demandes, count(confirme_le)::int AS confirmees FROM alertes.abonnements WHERE site=$1 AND cree_le >= now() - make_interval(days => $2) GROUP BY 1),
+            v AS (SELECT path AS page, count(*)::int AS vues FROM analytics.hits WHERE ${HUMAN_VIEW} AND ts >= now() - make_interval(days => $2) AND path IN (SELECT page FROM a) GROUP BY 1)
+       SELECT a.page, a.demandes, a.confirmees, coalesce(v.vues, 0)::int AS vues FROM a LEFT JOIN v USING (page) ORDER BY a.demandes DESC, a.page LIMIT 20`,
+      [site, jours],
+    )
+    .then((r) => r.rows)
+    .catch(() => [] as { page: string; demandes: number; confirmees: number; vues: number }[])
+  return { parPage, inscriptions: ins.rows, envois: Object.fromEntries(env.rows.map((e) => [e.type, e.n])) as Record<string, number>, clics: Object.fromEntries(clics.rows.map((c) => [c.source, c.n])) as Record<string, number> }
 }

@@ -8,8 +8,10 @@
 import { useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
+import { AlerteForm } from '@/components/alertes/AlerteForm'
+import { cibleSelection } from '@/lib/alertes/regles'
 
-export type ModeleCalcul = { id: string; nom: string; href: string; rmin: number; rmax: number; note: string; prix: string; chez: string; releve: string; go: string; voir: string; img: string | null }
+export type ModeleCalcul = { id: string; nom: string; href: string; rmin: number; rmax: number; note: string; prix: string; chez: string; releve: string; go: string; voir: string; img: string | null; alerte: string | null }
 
 const DIAG = Math.hypot(16, 9) / 16 // diagonale / largeur en 16:9
 const fr = (v: number, d = 2) => v.toLocaleString('fr-FR', { maximumFractionDigits: d, minimumFractionDigits: d })
@@ -25,7 +27,10 @@ export function choisirModeles(modeles: ModeleCalcul[], recul: number, po: numbe
   return modeles.filter((m) => m.rmin <= r * (1 + MARGE) && m.rmax >= r * (1 - MARGE)).slice(0, n)
 }
 
-export function CalculImage({ modeles, liens }: { modeles: ModeleCalcul[]; liens: { href: string; texte: string }[] }) {
+/** `email` : nom du site et de sa lettre quand les alertes e-mail sont ouvertes ; null = pas de formulaire. */
+export type EmailCalcul = { site: string; lettre: string | null } | null
+
+export function CalculImage({ modeles, liens, email = null }: { modeles: ModeleCalcul[]; liens: { href: string; texte: string }[]; email?: EmailCalcul }) {
   const [recul, setRecul] = useState(3)
   const [po, setPo] = useState(100)
   const [rapport, setRapport] = useState(1.2)
@@ -88,9 +93,16 @@ export function CalculImage({ modeles, liens }: { modeles: ModeleCalcul[]; liens
               <span className="g-carte-prix">
                 <strong>{m.prix}</strong> {m.chez}, {m.releve}
               </span>
-              <a className="btn btn-achat" rel="sponsored nofollow noopener" target="_blank" href={m.go}>
-                {m.voir}
-              </a>
+              <span className="g-carte-actions">
+                <a className="btn btn-achat" rel="sponsored nofollow noopener" target="_blank" href={m.go}>
+                  {m.voir}
+                </a>
+                {m.alerte && (
+                  <a className="alerte-lien" href={m.alerte}>
+                    Alerte prix
+                  </a>
+                )}
+              </span>
             </div>
           </div>
         ))}
@@ -104,6 +116,24 @@ export function CalculImage({ modeles, liens }: { modeles: ModeleCalcul[]; liens
           ))}
         </p>
       </div>
+      {email && choix.length > 0 && (
+        <div className="alerte" id="calcul-email">
+          <h3 className="alerte-titre">Recevoir {choix.length === 1 ? 'ce modèle' : `ces ${choix.length} modèles`} par e-mail</h3>
+          <p>
+            Pour votre pièce ({po} pouces à {mOuCm(recul)}) : {choix.map((m) => m.nom).join(', ')}, avec leur note et leur prix du jour, en un seul e-mail. Ou bien un e-mail seulement quand l’un d’eux baisse vraiment de prix.
+          </p>
+          <AlerteForm
+            key={choix.map((m) => m.id).join(',')}
+            outil="comparatif"
+            outils={['comparatif', 'offres-flash']}
+            libelles={{ comparatif: 'ces modèles et leur prix du jour, une seule fois (aucun abonnement)', 'offres-flash': 'un e-mail seulement quand l’un d’eux baisse vraiment de prix' }}
+            cible={cibleSelection(choix.map((m) => m.id))}
+            site={email.site}
+            lettre={email.lettre}
+            bouton="Recevoir par e-mail"
+          />
+        </div>
+      )}
     </section>
   )
 }

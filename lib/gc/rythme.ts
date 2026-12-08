@@ -178,7 +178,11 @@ export function champGraphe(f: FichesSite, source: string, xs: ProduitA[], impos
 
 // ---------- Transformation ----------
 
-export type OptionsRythme = { produits?: string[]; graphe?: string }
+/** `reco` : id du modèle conseillé, posé en encart à la fin du premier tiers des sections (CRO, 08/12/2026). */
+export type OptionsRythme = { produits?: string[]; graphe?: string; reco?: string }
+
+/** Libellé de l'encart du modèle conseillé (jamais « testé » : la note vient du barème des fiches officielles). */
+export const LIBELLE_RECO = 'Le modèle conseillé pour ce guide'
 
 /** Produits liés au guide : ceux du frontmatter, complétés par les mieux notés de la même catégorie (6 au plus). */
 export function produitsLies(f: FichesSite, ids: string[] = [], n = 6): ProduitA[] {
@@ -207,6 +211,8 @@ export function rythmer(source: string, f: FichesSite | null, opts: OptionsRythm
   const lies = f ? produitsLies(f, opts.produits) : []
   const montres = new Set<string>()
   const jsx = (texte: string): Bloc => ({ type: 'jsx', texte })
+  const reco = opts.reco && tous.some((x) => x.p.id === opts.reco) ? opts.reco : null
+  if (reco) montres.add(reco)
 
   // 1. Formules et cartes des produits cités (2 cartes au plus par section, chaque produit une fois).
   for (const s of sections) {
@@ -256,6 +262,27 @@ export function rythmer(source: string, f: FichesSite | null, opts: OptionsRythm
   // Pas de carrousel encore : après la section du milieu (modèles liés au sujet du guide).
   if (!carrousel && lies.length >= 3 && sections.length >= 2) {
     sections[Math.floor((sections.length - 1) / 2)].corps.push(jsx(`<CarrouselGuide ids="${lies.map((x) => x.p.id).join(',')}" />`))
+  }
+
+  // Encart du modèle conseillé : après le premier bloc qui fait passer le tiers du texte (jamais avant le 1er intertitre).
+  if (reco) {
+    const bloc = jsx(`<CarteGuide id="${reco}" reco="${LIBELLE_RECO}" />`)
+    const long = (l: Bloc[]) => l.reduce((n, b) => n + b.texte.length, 0)
+    const total = long(intro) + sections.reduce((n, x) => n + long(x.tete) + long(x.corps), 0)
+    let cumul = long(intro)
+    let pose = false
+    for (const x of sections) {
+      cumul += long(x.tete)
+      for (let j = 0; j < x.corps.length && !pose; j++) {
+        cumul += x.corps[j].texte.length
+        if (cumul >= total / 3) {
+          x.corps.splice(j + 1, 0, bloc)
+          pose = true
+        }
+      }
+      if (pose) break
+    }
+    if (!pose) (sections[0]?.corps ?? intro).push(bloc)
   }
 
   // 4. Suites de 3 paragraphes restantes : le 3e devient « À retenir ».

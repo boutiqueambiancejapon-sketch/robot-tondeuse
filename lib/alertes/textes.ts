@@ -102,3 +102,18 @@ export function emailComparatif(
   )
   return { sujet: `Votre comparatif : ${p.modeles.length} ${e.produits} notés par ${e.expediteur}`, html, texte }
 }
+
+export function quoiFicheGuide(titre: string): string {
+  return `recevoir une seule fois la fiche récap du guide « ${titre} » en PDF, sans abonnement`
+}
+
+/** Fiche récap d'un guide : PDF joint, envoyé une fois juste après la confirmation ; l'adresse est effacée ensuite. */
+export function emailFicheGuide(e: EmailSite, p: { titre: string; urlGuide: string; fichier: string }): Email {
+  const { html, texte } = corps(
+    e,
+    [`Bonjour,`, `Voici la fiche récap du guide « ${p.titre} », en pièce jointe (${p.fichier}). Elle reprend l’essentiel du guide, une case à cocher par étape et les questions fréquentes : à imprimer ou à garder sur votre téléphone.`, `Le guide complet, avec les modèles et leur prix du jour : ${p.urlGuide}`],
+    null,
+    [`Cet e-mail ne part qu’une fois : vous n’êtes inscrit à rien et votre adresse est effacée après l’envoi.`],
+  )
+  return { sujet: `Votre fiche récap : ${p.titre}`, html, texte }
+}

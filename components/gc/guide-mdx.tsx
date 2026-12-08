@@ -32,7 +32,7 @@ function composants(f: FichesSite | null) {
     Formule,
     Etape,
     ARetenir,
-    CarteGuide: (p: { id?: string }) => (f ? <CarteGuide f={f} {...p} /> : null),
+    CarteGuide: (p: { id?: string; reco?: string }) => (f ? <CarteGuide f={f} {...p} /> : null),
     CarrouselGuide: (p: { ids?: string }) => (f ? <CarrouselGuide f={f} {...p} /> : null),
     GrapheGuide: (p: { champ?: string; ids?: string }) => (f ? <GrapheGuide f={f} {...p} /> : null),
     CalculImage: (p: { liens?: string }) => (f ? <CalculImageGuide f={f} {...p} /> : null),

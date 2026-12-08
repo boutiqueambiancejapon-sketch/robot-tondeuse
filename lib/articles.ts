@@ -45,6 +45,8 @@ export type StandaloneArticleMeta = {
   theme?: string
   /** Guides du gabarit C : caractéristique chiffrée du graphe (id de caracteristiques.ts), « non » pour aucun graphe ; sinon choix automatique (lib/gc/rythme.ts). */
   graphe?: string
+  /** Guides du gabarit C : hub de fin de guide, écrit « /adresse|texte du lien » (CRO, 08/12/2026). */
+  hub?: string
 }
 
 function withPageType(meta: StandaloneArticleMeta): StandaloneArticleMeta {
