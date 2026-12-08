@@ -27,6 +27,8 @@ const FAMILLES: [string, string][] = [['matelas', 'Matelas'], ['sommier', 'Sommi
 const FERMETES: [string, string][] = [['f1', 'Moelleux à souple (1 à 4)'], ['f2', 'Équilibré à mi-ferme (5 et 6)'], ['f3', 'Ferme et plus (7 à 10)']]
 const TECHNOS: [string, string][] = [['mousse', 'Mousse'], ['ressorts', 'Ressorts ensachés'], ['latex', 'Latex']]
 const TAILLES: [string, string][] = [['t_90x190', '90 × 190'], ['t_90x200', '90 × 200'], ['t_140x190', '140 × 190'], ['t_140x200', '140 × 200'], ['t_160x200', '160 × 200'], ['t_180x200', '180 × 200'], ['t_60x120', '60 × 120 (bébé)'], ['t_70x140', '70 × 140 (bébé)']]
+const TYPES_LIT: [string, string][] = [['cabane', 'Lit cabane'], ['superpose', 'Lit superposé'], ['mezzanine', 'Mezzanine'], ['sol', 'Lit au sol'], ['evolutif', 'Lit évolutif'], ['berceau', 'Berceau'], ['cododo', 'Cododo'], ['lit', 'Lit simple']]
+const typeLitTxt = (p: ProduitCatalogue) => TYPES_LIT.find(([k]) => k === p.caracteristiques.type_lit)?.[1] ?? null
 const BUDGETS: [string, string][] = [['b1', 'Moins de 300 €'], ['b2', '300 à 700 €'], ['b3', '700 à 1 200 €'], ['b4', 'Plus de 1 200 €']]
 const budget = (v: number | null) => (v === null ? '' : v < 300 ? 'b1' : v < 700 ? 'b2' : v < 1200 ? 'b3' : 'b4')
 
@@ -49,7 +51,11 @@ export const fermeteTxt = (p: ProduitCatalogue) => {
 }
 
 function specs(p: ProduitCatalogue): string {
-  if (!estMatelas(p)) return [tx(p, 'materiaux')?.split(/[;,(]/)[0]?.trim(), tx(p, 'dimensions')?.split(', ')[0], nb(p, 'garantie_ans') ? `garantie ${nb(p, 'garantie_ans')} ans` : null].filter(Boolean).join(' · ') || 'Lit'
+  if (!estMatelas(p)) {
+    const d = tx(p, 'dimensions')?.split(', ') ?? []
+    const tailles = d.length > 1 ? `${d.length} tailles, de ${d[0]} à ${d[d.length - 1]}` : d[0]
+    return [p.caracteristiques.famille === 'lit' ? typeLitTxt(p) : null, tx(p, 'materiaux')?.split(/[;,(]/)[0]?.trim(), tailles, nb(p, 'garantie_ans') ? `garantie ${nb(p, 'garantie_ans')} ans` : null].filter(Boolean).join(' · ') || 'Lit'
+  }
   const ep = nb(p, 'epaisseur_cm')
   return [tx(p, 'technologie')?.split('(')[0]?.trim(), ep ? `${nf(ep)} cm` : null, nb(p, 'essai_nuits') ? `${nb(p, 'essai_nuits')} nuits d’essai` : null].filter(Boolean).join(' · ')
 }
@@ -180,8 +186,9 @@ export const profil: ProfilC = {
     { nom: 'fermete', titre: 'Fermeté (échelle commune)', items: FERMETES, test: (_f, p, v) => fermeteCle(p) === v },
     { nom: 'techno', titre: 'Technologie', items: TECHNOS, test: (_f, p, v) => techno(p).includes(v) },
     { nom: 'taille', titre: 'Taille', items: TAILLES, test: (_f, p, v) => p.caracteristiques[v] === 'oui' },
+    { nom: 'type', titre: 'Type de lit', items: TYPES_LIT, test: (_f, p, v) => p.caracteristiques.type_lit === v },
   ],
-  attrs: (p) => ({ famille: String(p.caracteristiques.famille ?? ''), public: String(p.caracteristiques.public ?? ''), fermete: fermeteCle(p), techno: techno(p).join(' '), taille: TAILLES.filter(([k]) => p.caracteristiques[k] === 'oui').map(([k]) => k).join(' ') }),
+  attrs: (p) => ({ famille: String(p.caracteristiques.famille ?? ''), public: String(p.caracteristiques.public ?? ''), fermete: fermeteCle(p), techno: techno(p).join(' '), taille: TAILLES.filter(([k]) => p.caracteristiques[k] === 'oui').map(([k]) => k).join(' '), type: String(p.caracteristiques.type_lit ?? '') }),
   attrsFin: (p) => ({ ferm: echelleDe(p) === null ? '' : String(echelleDe(p)) }),
   panneau: ({ a, n, budget: b }) => [
     { titre: 'Pour qui', liens: PUBLICS.map(([k, l]) => ({ href: a(`public=${k}`), label: l, n: n((p) => p.caracteristiques.public === k) })) },
@@ -194,7 +201,7 @@ export const profil: ProfilC = {
   repere: (p) => (estMatelas(p) ? { txt: fermeteTxt(p), r: null } : null),
   comparateur: false,
   visuel: (p) => <Coupe p={p} />,
-  arianeFiche: (p) => (p.caracteristiques.famille === 'sommier' ? { href: '/sommier', label: 'Sommiers' } : p.caracteristiques.famille === 'lit' && p.caracteristiques.public === 'enfant' ? { href: '/lit-enfant', label: 'Lits enfant' } : null),
+  arianeFiche: (p) => (p.caracteristiques.famille === 'sommier' ? { href: '/sommier', label: 'Sommiers' } : p.caracteristiques.famille === 'lit' && p.caracteristiques.type_lit === 'cabane' && p.caracteristiques.public === 'enfant' ? { href: '/lit-cabane', label: 'Lit cabane' } : p.caracteristiques.famille === 'lit' && p.caracteristiques.public === 'enfant' ? { href: '/lit-enfant', label: 'Lits enfant' } : p.caracteristiques.famille === 'lit' && p.caracteristiques.public === 'bebe' ? { href: '/lit-bebe', label: 'Lit bébé' } : null),
   lignesFiche: (p) =>
     p.caracteristiques.famille === 'sommier'
       ? ['technologie', 'dimensions', 'materiaux', 'hauteur', 'fabrication', 'essai_nuits', 'garantie_ans']
