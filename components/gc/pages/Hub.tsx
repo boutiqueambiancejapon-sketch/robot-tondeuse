@@ -45,14 +45,18 @@ export function Hub({ c, f, ariane, titre, intro, items, sujet, regles, avant, a
   const faqs = <FaqHub titre={sujet ? `Questions fréquentes sur les ${des} ${sujet}` : `Questions fréquentes sur les ${des}`} items={questions} />
   if (L) {
     const comp = L.complement?.({ slug, f, items }) ?? null
+    // Longue liste (iPhone : une carte par écran) : le comparatif passe avant la grille.
+    const long = items.length > 12
+    const comparatif = <ComparatifListe f={f} items={items} L={L} titre={`Comparatif : les ${des} ${sujet} en un coup d’œil`.replace(/\s{2,}/g, ' ')} />
     return (
       <PageListe barre>
         {tete}
         <RecoListe f={f} items={items} />
+        {long && comparatif}
         {grille}
         {avant}
         <OutilListe titre="Outil">{L.outil?.({ slug, f, items }) ?? null}</OutilListe>
-        <ComparatifListe f={f} items={items} L={L} titre={`Comparatif : les ${des} ${sujet} en un coup d’œil`.replace(/\s{2,}/g, ' ')} />
+        {!long && comparatif}
         <SectionsBandes sections={sections} />
         {comp && <ComplementListe f={f} c={comp} />}
         <TroisListe f={f} items={items} titre={L.trois({ slug, sujet })} />

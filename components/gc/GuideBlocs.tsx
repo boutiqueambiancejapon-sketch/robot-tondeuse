@@ -15,6 +15,7 @@ import { alertesOuvertes } from '@/lib/server/alertes/envoi'
 import { lienAlertePrix } from '@/lib/server/alertes/produits'
 import { siteActif } from '@/niches'
 import { Carte } from './Carte'
+import { profilDeFiches } from '@/lib/gc/profil'
 import { CalculImage, type ModeleCalcul } from './CalculImage'
 
 export function Bande({ n, children }: { n?: string; children: ReactNode }) {
@@ -87,7 +88,7 @@ export function CarteModele({ f, x, reco }: { f: FichesSite; x: ProduitA; reco?:
   const carte = (
     <div className={reco ? 'g-carte g-carte-reco' : 'g-carte'}>
       <Link className="g-carte-photo" href={x.href} tabIndex={-1} aria-hidden="true">
-        {img ? <Image src={img.src} alt="" width={reco ? 220 : 160} height={reco ? 165 : 120} loading="lazy" unoptimized /> : null}
+        {img ? <Image src={img.src} alt="" width={reco ? 220 : 160} height={reco ? 165 : 120} loading="lazy" unoptimized /> : (profilDeFiches(f).visuel?.(x.p) ?? null)}
       </Link>
       <div className="g-carte-corps">
         <Link className="g-carte-nom" href={x.href}>

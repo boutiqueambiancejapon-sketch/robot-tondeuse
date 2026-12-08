@@ -23,8 +23,9 @@ const parPrix = (f: FichesSite) => (a: ProduitA, b: ProduitA) => (prix(f, a) ?? 
 /** Le modèle mis en avant : le mieux noté avec un prix, sinon le moins cher (et l'étiquette le dit). */
 export function choixReco(f: FichesSite, items: ProduitA[]): { x: ProduitA; offre: OffreV2; eti: string } | null {
   const l = avecOffre(f, items)
-  const notes = l.filter((x) => x.note.note !== null).sort(parNote(f))
-  const x = notes[0] ?? l.sort(parPrix(f))[0]
+  // Un modèle noté sous 6/10 n'est pas « conseillé » : on montre alors le moins cher, et l'étiquette le dit.
+  const notes = l.filter((x) => x.note.note !== null && x.note.note >= 6).sort(parNote(f))
+  const x = notes[0] ?? [...l].sort(parPrix(f))[0]
   if (!x) return null
   return { x, offre: avecPrix(offresV2(f, x.p))[0]!, eti: notes[0] ? `Le mieux noté de la liste, ${noteFr(x.note.note!)}/10` : 'Le moins cher de la liste' }
 }
