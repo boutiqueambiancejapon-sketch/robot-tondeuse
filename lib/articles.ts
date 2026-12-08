@@ -47,6 +47,8 @@ export type StandaloneArticleMeta = {
   graphe?: string
   /** Guides du gabarit C : hub de fin de guide, écrit « /adresse|texte du lien » (CRO, 08/12/2026). */
   hub?: string
+  /** Carte réponse indexable (règle du 08/12/2026) : { question, reponse, detail } ; lue par lib/gc/carte-reponse.ts. */
+  carteReponse?: { question: string; reponse: string; detail: string }
 }
 
 function withPageType(meta: StandaloneArticleMeta): StandaloneArticleMeta {

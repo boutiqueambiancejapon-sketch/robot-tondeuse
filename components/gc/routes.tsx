@@ -3,6 +3,7 @@
  * /[article]/[produit], plan du site). Actif seulement si le site lu a un `gabaritC` (niches/<site>/index.ts) :
  * QRT et le site aspirateur n'en ont pas et ne passent jamais ici.
  */
+import { altCarteReponse, carteReponseDe, cheminCarteReponse } from '@/lib/gc/carte-reponse'
 import { majC } from '@/lib/ga/format'
 import type { Metadata } from 'next'
 import { niche } from '@/niche.config'
@@ -98,12 +99,14 @@ function guidePageC(slug: string): Page | null {
   if (!data || data.meta.draft) return null
   const g = data.meta
   const url = `${SITE_URL}/${GUIDES}/${slug}`
+  const carte = carteReponseDe(g.carteReponse)
   return {
     meta: {
       title: { absolute: g.seoTitle ?? avecSite(g.title, niche.siteName) },
       description: g.description,
       alternates: { canonical: url },
-      openGraph: { title: g.title, description: g.description, url, siteName: niche.siteName, type: 'article', publishedTime: g.publishedAt, modifiedTime: g.updatedAt ?? g.publishedAt },
+      openGraph: { title: g.title, description: g.description, url, siteName: niche.siteName, type: 'article', publishedTime: g.publishedAt, modifiedTime: g.updatedAt ?? g.publishedAt, ...(carte ? { images: [{ url: `${SITE_URL}${cheminCarteReponse(slug)}`, width: 1200, height: 630, alt: altCarteReponse(carte) }] } : {}) },
+      ...(carte ? { twitter: { card: 'summary_large_image', images: [`${SITE_URL}${cheminCarteReponse(slug)}`] } } : {}),
     },
     page: <GuideArticleC f={gabaritC.f} g={g} content={data.content} tous={guidesC()} siteUrl={SITE_URL} siteName={niche.siteName} theme={themeDe(gabaritC.c, g.theme)} />,
   }
@@ -183,6 +186,10 @@ export function produitPageC(categorie: string, id: string): Page | null {
 const mincesC = () => [...themesC().filter((t) => !t.indexable).map((t) => `/${GUIDES}/${t.t.slug}`), ...duelsC().filter((t) => !t.indexable).map((t) => adresseDuel(t.d))]
 
 /** Plan du site du gabarit C (jamais servi tant que le site n'est pas indexable). */
+/** Images du plan du site (carte réponse des guides, 08/12/2026) : adresse de la page → adresses des images. */
+export const imagesSitemapC = (): Map<string, string[]> =>
+  new Map(guidesC().filter((g) => carteReponseDe(g.carteReponse)).map((g) => [`${SITE_URL}/${GUIDES}/${g.slug}`, [`${SITE_URL}${cheminCarteReponse(g.slug)}`]]))
+
 export const urlsSitemapC = () => {
   const minces = new Set(mincesC())
   return gabaritC ? ['/', ...slugsRacineGC().filter((s) => !marquesMincesC(gabaritC!.c, gabaritC!.f).includes(s) && !budgetsMincesC(gabaritC!.c, gabaritC!.f).includes(s) && (s !== prixServi()?.slug || prixServi()!.indexable) && (s !== GUIDES || guidesC().length >= MIN_GUIDES_INDEX)).map((s) => `/${s}`), ...pairesProduitC().map((p) => `/${p.article}/${p.produit}`).filter((u) => !minces.has(u))].map((u) => `${SITE_URL}${u === '/' ? '' : u}`) : []

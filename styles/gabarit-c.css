@@ -496,6 +496,7 @@
    « 3 modèles » en fin de guide avec le hub et l'envoi par e-mail, fiche récap à recevoir. Couleurs du thème seulement. */
 .gc .g-carte-actions{display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 4px;}
 .gc .g-carte-actions .btn{margin-top: 0;}
+.gc .g-carte-reponse{display: block; width: 100%; max-width: 720px; height: auto; margin: 14px 0 4px; border-radius: var(--c-r);}
 .gc .g-reco{margin-top: 20px; padding: 14px; background: var(--c-mais-clair); border-radius: var(--c-r);}
 .gc .g-reco .g-eti{color: var(--c-nuit); margin-bottom: 8px;}
 .gc .g-reco .g-carte{margin-top: 0; border-color: transparent;}

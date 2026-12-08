@@ -3,7 +3,9 @@
  * questions fréquentes, guides liés ; achat poussé dans la colonne collante (ordinateur) et la barre du bas (iPhone).
  * JSON-LD Article, BreadcrumbList et FAQPage : lib/gc/guides.ts jsonLdGuide. Tout est rendu côté serveur.
  */
+import Image from 'next/image'
 import Link from 'next/link'
+import { altCarteReponse, CARTE_REPONSE_TAILLE, carteReponseDe, cheminCarteReponse } from '@/lib/gc/carte-reponse'
 import { dateFr } from '@/lib/ga/donnees'
 import { GUIDES, guidesLies, jsonLdGuide, produitPousse, type Guide } from '@/lib/gc/guides'
 import { extractToc } from '@/lib/toc'
@@ -27,12 +29,13 @@ export async function GuideArticleC({ f, g, content, tous, siteUrl, siteName, th
   const corps = await corpsGuide(content, f, { produits: g.produits, graphe: g.graphe, reco: achat?.x.p.id })
   const trois = idsTroisModeles(f, g.produits)
   const recap = contenuRecap(g, content)
+  const carte = carteReponseDe(g.carteReponse)
   // Guides liés : d'abord ceux du même thème, puis les plus récents.
   const lies = guidesLies([...tous.filter((x) => x.theme === g.theme), ...tous.filter((x) => x.theme !== g.theme)], g.slug)
   const maj = g.updatedAt ?? g.publishedAt
   return (
     <main id="main-content" className={achat ? 'g-avec-barre' : undefined}>
-      {jsonLdGuide(g, { siteUrl, siteName, theme }).map((j) => (
+      {jsonLdGuide(g, { siteUrl, siteName, theme, carte: carte ? { url: cheminCarteReponse(g.slug), alt: altCarteReponse(carte) } : null }).map((j) => (
         <script key={String(j['@type'])} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(j).replace(/</g, "\\u003c") }} />
       ))}
       <div className="wrap">
@@ -50,6 +53,9 @@ export async function GuideArticleC({ f, g, content, tous, siteUrl, siteName, th
             {/* Titre dans la colonne de gauche : le sommaire collant de droite monte à sa hauteur (pas de vide à côté du H1). */}
             <header className="g-tete">
               <h1>{g.h1 ?? g.title}</h1>
+              {carte && (
+                <Image className="g-carte-reponse" src={cheminCarteReponse(g.slug)} alt={altCarteReponse(carte)} width={CARTE_REPONSE_TAILLE.width} height={CARTE_REPONSE_TAILLE.height} priority unoptimized />
+              )}
               <p className="chapo">{g.chapo ?? g.description}</p>
               <p className="maj">
                 Mis à jour le {dateFr(maj)}
