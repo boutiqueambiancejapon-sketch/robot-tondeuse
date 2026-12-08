@@ -27,7 +27,8 @@ export const metadata: Metadata = {
   robots: {
     index: siteActif.indexable,
     follow: siteActif.indexable,
-    googleBot: { index: siteActif.indexable, follow: siteActif.indexable },
+    // Carte réponse (08/12/2026) : Google peut montrer les images en grand.
+    googleBot: { index: siteActif.indexable, follow: siteActif.indexable, 'max-image-preview': 'large' },
   },
   alternates: {
     canonical: '/',

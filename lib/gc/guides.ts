@@ -50,10 +50,10 @@ export function produitPousse(f: FichesSite, ids: string[] = []): { x: ProduitA;
   return null
 }
 
-type Contexte = { siteUrl: string; siteName: string; image?: string; theme?: { slug: string; nom: string } | null }
+type Contexte = { siteUrl: string; siteName: string; image?: string; theme?: { slug: string; nom: string } | null; carte?: { url: string; alt: string } | null }
 
 /** JSON-LD de la page : Article, BreadcrumbList et FAQPage (questions et réponses identiques au texte affiché). */
-export function jsonLdGuide(g: Guide, { siteUrl, siteName, image, theme }: Contexte): Record<string, unknown>[] {
+export function jsonLdGuide(g: Guide, { siteUrl, siteName, image, theme, carte }: Contexte): Record<string, unknown>[] {
   const url = `${siteUrl}/${GUIDES}/${g.slug}`
   const editeur = { '@type': 'Organization', name: siteName, url: siteUrl }
   const img = image ?? g.featureImage
@@ -69,7 +69,12 @@ export function jsonLdGuide(g: Guide, { siteUrl, siteName, image, theme }: Conte
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
     url,
     inLanguage: 'fr-FR',
-    ...(img ? { image: img.startsWith('/') ? `${siteUrl}${img}` : img } : {}),
+    // Carte réponse (08/12/2026) : ImageObject avec sa légende ; sinon l'image du guide.
+    ...(carte
+      ? { image: { '@type': 'ImageObject', url: `${siteUrl}${carte.url}`, contentUrl: `${siteUrl}${carte.url}`, width: 1200, height: 630, caption: carte.alt } }
+      : img
+        ? { image: img.startsWith('/') ? `${siteUrl}${img}` : img }
+        : {}),
   }
   const ariane = {
     '@context': 'https://schema.org',

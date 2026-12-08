@@ -79,3 +79,23 @@ describe('guide : pas de faux bonus ni de mot interdit dans les textes ajoutés'
     }
   })
 })
+
+describe('carte réponse des guides du gabarit C (règle du 08/12/2026)', async () => {
+  const { carteReponseDe, altCarteReponse, cheminCarteReponse, paletteSite } = await import('@/lib/gc/carte-reponse')
+  it('refuse une carte incomplète ou une réponse trop longue', () => {
+    expect(carteReponseDe({ question: 'Q ?', reponse: '2 m' })).toBeNull()
+    expect(carteReponseDe({ question: 'Q ?', reponse: 'x'.repeat(30), detail: 'd' })).toBeNull()
+  })
+  it('le guide distance a sa carte, et sa réponse figure dans le texte du guide', () => {
+    const g = lireArticle('niches/videoprojecteur/articles', 'distance-taille-image-videoprojecteur')!
+    const c = carteReponseDe(g.meta.carteReponse)!
+    expect(c).not.toBeNull()
+    const esp = (t: string) => t.replace(/[\u00a0\u202f]/g, ' ')
+    expect(esp(g.content + JSON.stringify(g.meta.aiSummary))).toContain(esp(c.reponse))
+    expect(altCarteReponse(c)).toContain(c.question)
+    expect(cheminCarteReponse('distance-taille-image-videoprojecteur')).toBe('/img/reponse/distance-taille-image-videoprojecteur.png')
+  })
+  it('lit les couleurs du thème du site', () => {
+    expect(paletteSite('videoprojecteur')('nuit')).toMatch(/^#[0-9A-Fa-f]{6}$/)
+  })
+})

@@ -4,11 +4,19 @@
  */
 type Pose = 'lunettes' | 'loupe' | 'telecommande'
 
-const s = (c: string) => ({ fill: `var(--c-${c})` })
-const trait = (c: string, w: number) => ({ fill: 'none', stroke: `var(--c-${c})`, strokeWidth: w })
+const varC = (c: string) => `var(--c-${c})`
+const remplir = (couleur: (c: string) => string) => (c: string) => ({ fill: couleur(c) })
+const tracer = (couleur: (c: string) => string) => (c: string, w: number) => ({ fill: 'none', stroke: couleur(c), strokeWidth: w })
+const s = remplir(varC)
+const trait = tracer(varC)
 
-/** Dessin seul (sans <svg>), réutilisé dans la scène du salon. */
-export function PopDessin({ pose = 'lunettes' }: { pose?: Pose }) {
+/**
+ * Dessin seul (sans <svg>), réutilisé dans la scène du salon. `palette` : couleurs résolues (image carte réponse, où
+ * les variables CSS ne sont pas lues) ; sinon les variables du thème.
+ */
+export function PopDessin({ pose = 'lunettes', palette }: { pose?: Pose; palette?: (c: string) => string }) {
+  const s = remplir(palette ?? varC)
+  const trait = tracer(palette ?? varC)
   return (
     <>
       {[[14, 16, 8], [26, 10, 9], [39, 12, 8], [49, 18, 7], [20, 20, 6], [33, 19, 7]].map(([cx, cy, r]) => (

@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next'
 import { niche } from '@/niche.config'
 import { urlsSitemapA } from '@/components/ga/routes'
-import { urlsSitemapC } from '@/components/gc/routes'
+import { imagesSitemapC, urlsSitemapC } from '@/components/gc/routes'
 import { urlsSitemapAccessoires } from '@/components/accessoires/routes'
 import { getAllArticles, articleHref, getCategories } from '@/lib/blog'
 import { STUB_SLUGS } from '@/lib/stub-slugs'
@@ -21,7 +21,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const a = [...urlsSitemapA(), ...urlsSitemapC()]
   // Catégorie « accessoires » : seulement les pages ouvertes à Google (assez d'articles et 500 mots).
   if (a.length) a.push(...urlsSitemapAccessoires())
-  if (a.length) return a.map((url) => ({ url, lastModified: new Date(), changeFrequency: 'weekly' }))
+  if (a.length) {
+    // Carte réponse des guides (08/12/2026) : déclarée dans le plan du site des images.
+    const imgs = imagesSitemapC()
+    return a.map((url) => ({ url, lastModified: new Date(), changeFrequency: 'weekly', ...(imgs.get(url) ? { images: imgs.get(url) } : {}) }))
+  }
   const now = new Date()
   const entries: MetadataRoute.Sitemap = []
 
