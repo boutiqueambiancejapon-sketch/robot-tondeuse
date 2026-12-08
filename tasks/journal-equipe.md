@@ -2,6 +2,13 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 08/12/2026, mardi 21 h 05 (heure de Paris) — Croissance QRT (mission du propriétaire : 3 directions artistiques du site literie)
+
+- **Fait** : 3 maquettes statiques sur https://apercu.85-190-127-13.sslip.io/literie-da/ (page qui les montre côte à côte, puis `a.html`, `b.html`, `c.html`) : accueil (héros, outil « quel matelas pour votre dos », entrées adulte, bébé, enfant, 4 matelas) et fiche Tediber Hybride avec l’échelle de fermeté ; captures 390 et 1 440 px dans `captures/`.
+- **A Le loir malicieux** (crème, bleu nuit, Baloo 2, Lolo au trait) ; **B Chambre claire** (photos Unsplash libres, crédits en pied, sauge et miel) ; **C Nuit douce** (bleu nuit, lune, Lolo en vedette). Modèles, prix (140 × 190, 8 déc.) et fermetés du catalogue literie ; règle du simulateur reprise de `profil.tsx`.
+- Contrôles : 0 débordement, aucun bouton sur 2 lignes, contrastes ≥ 4,5 (une case corrigée dans A). Aucune image générée : Lolo et la coupe du matelas sont des dessins provisoires. Site literie non touché. Sources : `~/tools/literie-da/`.
+- **Suite** : le propriétaire choisit A, B ou C (ou un mélange). Puis **Moteur produits** applique la DA retenue sur `feat/literie-20261208` (thème, polices via next/font, poses de Lolo).
+
 ## 08/12/2026, mardi 10 h 30 (heure de Paris) — Rédaction QRT
 
 - **Search Console** (base `qrt`, 28 jours) : `/quel-robot-tondeuse-pour-600m2-guide-achat-2026` avait 1 216 impressions, 3 clics (0,25 %), position 8,7 (« robot tondeuse 600 m2 » : 910 impressions, position 8). Title avant « 600 m² : quel robot tondeuse ? 6 modèles à la bonne taille », après « Robot tondeuse 600 m² : 6 modèles de 749 à 1 499 € » (50 signes).
