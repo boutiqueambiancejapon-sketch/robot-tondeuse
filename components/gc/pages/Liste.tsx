@@ -5,8 +5,9 @@
 import Link from 'next/link'
 import type { SectionC } from '@/lib/gc/types'
 import { Mascotte } from '../Mascotte'
+import { Photo, creditsAmbiance, type PhotoAmbiance } from '../Ambiance'
 
-export function TeteListe({ ariane, titre, intro, maj, regles = [] }: { ariane: React.ReactNode; titre: string; intro: string; maj?: string; regles?: string[] }) {
+export function TeteListe({ ariane, titre, intro, maj, regles = [], photo }: { ariane: React.ReactNode; titre: string; intro: string; maj?: string; regles?: string[]; photo?: PhotoAmbiance }) {
   return (
     <>
       <nav className="ariane" aria-label="Fil d’Ariane">
@@ -18,8 +19,9 @@ export function TeteListe({ ariane, titre, intro, maj, regles = [] }: { ariane: 
           <p className="chapo">{intro}</p>
           {regles.length > 0 && <p className="maj">Règle : {regles.join(' ; ')}.</p>}
           {maj && <p className="maj">{maj}</p>}
+          {photo && <p className="maj">{creditsAmbiance([photo])}</p>}
         </div>
-        <Mascotte pose="loupe" />
+        {photo ? <Photo p={photo} className="lt-arche tete-photo" priority sizes="200px" /> : <Mascotte pose="loupe" />}
       </div>
     </>
   )

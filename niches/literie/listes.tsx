@@ -9,6 +9,7 @@ import type { ListesC } from '@/lib/gc/profil'
 import type { FichesSite, ProduitCatalogue } from '../types'
 import { Simulateur, type MatelasSimu } from '@/components/literie/Simulateur'
 import { TableauEssais } from '@/components/literie/TableauEssais'
+import { AMBIANCE } from './ambiance'
 
 const tx = (p: ProduitCatalogue, k: string) => (typeof p.caracteristiques[k] === 'string' ? (p.caracteristiques[k] as string) : null)
 const nb = (p: ProduitCatalogue, k: string) => (typeof p.caracteristiques[k] === 'number' ? (p.caracteristiques[k] as number) : null)
@@ -34,8 +35,23 @@ const parNote = (a: ProduitA, b: ProduitA) => (b.note.note ?? -1) - (a.note.note
 
 const essai = (p: ProduitCatalogue) => (nb(p, 'essai_nuits') ? `${nb(p, 'essai_nuits')} nuits` : 'non publié')
 
+/** Une photo d'ambiance par hub (DA finale) : bébé, enfant, lits superposés, sommiers, adulte par défaut. */
+function photoHub(slug: string) {
+  if (slug === 'lit-superpose') return AMBIANCE.superpose
+  if (slug === 'lit-bebe') return AMBIANCE.nursery
+  if (slug.includes('bebe')) return AMBIANCE.bebeLit
+  if (slug === 'lit-cabane') return AMBIANCE.enfant
+  if (slug.includes('enfant')) return AMBIANCE.enfant2
+  if (slug.startsWith('sommier')) return AMBIANCE.chambre
+  if (slug.includes('cote')) return AMBIANCE.cote
+  if (slug.includes('160x200') || slug.includes('180x200')) return AMBIANCE.couple
+  if (slug.includes('ferme')) return AMBIANCE.litLivre
+  return AMBIANCE.matin
+}
+
 export function listesLiterie(matelasSimu: (f: FichesSite) => MatelasSimu[]): ListesC {
   return {
+    photo: photoHub,
     trois: ({ slug, sujet }) => {
       if (slug.startsWith('sommier')) return `3 sommiers ${sujet === 'sommier' ? '' : sujet} à comparer`.replace(/\s{2,}/g, ' ')
       if (slug.startsWith('lit')) return slug === 'lit-cabane' ? '3 lits cabanes à regarder en premier' : `3 lits ${sujet} à regarder en premier`

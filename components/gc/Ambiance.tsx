@@ -18,8 +18,12 @@ export function Etoiles() {
   )
 }
 
+/** Dossier de l'aperçu statique (APERCU_BASE, next.config.ts) : next/image ne l'ajoute pas à une adresse en texte. */
+const BASE = process.env.APERCU_BASE && /^\/[a-z0-9-]+$/.test(process.env.APERCU_BASE) ? process.env.APERCU_BASE : ''
+
+/** Photos déjà en webp 1 200 px (20 à 60 ko) : servies telles quelles, ce qui marche aussi dans l'aperçu statique. */
 export function Photo({ p, className, priority, sizes = '(min-width: 900px) 40vw, 90vw' }: { p: PhotoAmbiance; className?: string; priority?: boolean; sizes?: string }) {
-  return <Image className={className} src={p.src} alt={p.alt} width={p.largeur} height={p.hauteur} sizes={sizes} priority={priority} loading={priority ? undefined : 'lazy'} />
+  return <Image className={className} src={`${BASE}${p.src}`} unoptimized alt={p.alt} width={p.largeur} height={p.hauteur} sizes={sizes} priority={priority} loading={priority ? undefined : 'lazy'} />
 }
 
 /** « Photos d'ambiance : A, B (Unsplash). Ce ne sont pas des clients. », auteurs sans doublon. */

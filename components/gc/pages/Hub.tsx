@@ -41,7 +41,7 @@ export function Hub({ c, f, ariane, titre, intro, items, sujet, regles, avant, a
   const [, des] = produit
   const questions = [...faq, ...faqHub(f, items, sujet, produit)].map((x) => ({ ...x, q: x.q.replace(/\s+\?/, ' ?').replace(/\s{2,}/g, ' ') }))
   const L = P.listes
-  const tete = <TeteListe ariane={ariane} titre={titre} intro={intro} regles={regles} maj={items.length ? `${items.length} modèle${items.length > 1 ? 's' : ''}. ${P.majPrix}` : undefined} />
+  const tete = <TeteListe ariane={ariane} titre={titre} intro={intro} regles={regles} photo={L?.photo?.(slug)} maj={items.length ? `${items.length} modèle${items.length > 1 ? 's' : ''}. ${P.majPrix}` : undefined} />
   const grille = items.length > 0 && <ListeFiltrable cartes={items.map((x) => carteProduit(f, x))} groupes={groupesHub(f, items)} tri="notes" comparer={donneesComparateur(f, items)} />
   const faqs = <FaqHub titre={sujet ? `Questions fréquentes sur les ${des} ${sujet}` : `Questions fréquentes sur les ${des}`} items={questions} />
   if (L) {
