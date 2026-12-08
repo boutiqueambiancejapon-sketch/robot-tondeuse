@@ -13,6 +13,7 @@ import { Coupe } from '@/components/literie/Coupe'
 import { Dodo, DodoDessin } from '@/components/literie/Dodo'
 import { HeroLiterie } from '@/components/literie/HeroLiterie'
 import { AMBIANCE } from './ambiance'
+import PHOTOS from './photos-produits.json'
 import { Echelle } from '@/components/literie/Echelle'
 import { Simulateur, type MatelasSimu } from '@/components/literie/Simulateur'
 import { NIVEAUX } from './fermete'
@@ -215,6 +216,8 @@ export const profil: ProfilC = {
   court: (p) => (estMatelas(p) ? fermeteTxt(p) : specs(p)),
   repere: (p) => (estMatelas(p) ? { txt: fermeteTxt(p), r: null } : null),
   comparateur: false,
+  /** Photos des marchands (accord du propriétaire, 08/12/2026), webp 800 px servis par le site ; sinon la coupe. */
+  photoProduit: (p) => (PHOTOS as Record<string, { src: string; marchand: string; largeur: number; hauteur: number }>)[p.id] ?? null,
   visuel: (p) => <Coupe p={p} />,
   arianeFiche: (p) => (p.caracteristiques.famille === 'sommier' ? { href: '/sommier', label: 'Sommiers' } : p.caracteristiques.famille === 'lit' && p.caracteristiques.type_lit === 'cabane' && p.caracteristiques.public === 'enfant' ? { href: '/lit-cabane', label: 'Lit cabane' } : p.caracteristiques.famille === 'lit' && p.caracteristiques.public === 'enfant' ? { href: '/lit-enfant', label: 'Lits enfant' } : p.caracteristiques.famille === 'lit' && p.caracteristiques.public === 'bebe' ? { href: '/lit-bebe', label: 'Lit bébé' } : null),
   lignesFiche: (p) =>

@@ -116,6 +116,8 @@ export type ProfilC = {
   pastilles?: (x: ProduitA) => string[]
   /** Sections calculées en bas d'une page marque (sinon : celles du site de référence). */
   sectionsMarque?: (f: FichesSite, marque: string, notes: ProduitA[]) => import('./types').SectionC[]
+  /** Photo du marchand servie par le site (webp local), quand le catalogue n'a pas de photo : crédit « Photo : marchand ». */
+  photoProduit?: (p: ProduitCatalogue) => { src: string; marchand: string; largeur: number; hauteur: number } | null
   /** Visuel d'un produit sans photo (carte et fiche), dessiné depuis les données publiées. */
   visuel?: (p: ProduitCatalogue) => ReactNode
   /** Fiche : 2e maillon du fil d'Ariane selon le produit (ex. sommier → /sommier) ; sans lui, le classement. */

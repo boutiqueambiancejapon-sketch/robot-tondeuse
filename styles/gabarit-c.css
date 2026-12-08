@@ -576,3 +576,10 @@
 .gc .h-bande .g-defile{margin-top: 12px;}
 @media (min-width: 900px){.gc .h-bande{padding: 28px 32px;} .gc .h-tableau{min-width: 0;}}
 .gc .h-outil .simu{background: var(--c-blanc); padding: 12px; border-radius: var(--c-r);}
+/* Crédit discret d'une photo de marchand servie par le site (profil.photoProduit, 08/12/2026). */
+.gc .g-carte-photo{position: relative;}
+.gc .photo-credit{position: absolute; right: 6px; bottom: 4px; font-size: 10px; line-height: 1.2; color: var(--c-doux); background: var(--c-plaque); padding: 1px 4px; border-radius: 3px; pointer-events: none;}
+/* Petites cartes (conseillé, carrousel, 3 modèles) : le crédit passe sous la photo, sur une ligne, sans la couvrir. */
+.gc .g-carte-photo:has(.photo-credit){flex-direction: column; gap: 2px; padding: 6px 4px 4px;}
+.gc .g-carte-photo:has(.photo-credit) img{width: 100%; height: auto; flex: 1 1 auto; min-height: 0; object-fit: contain;}
+.gc .g-carte-photo .photo-credit{position: static; background: none; padding: 0; font-size: 9px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;}

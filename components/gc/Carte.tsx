@@ -21,7 +21,8 @@ export type CarteDonnees = {
   /** Visuel de la niche quand il n'y a pas de photo (coupe d'un matelas…), dessiné depuis les données publiées. */
   visuel?: React.ReactNode
   recul?: { txt: string; r: [number, number] | null }
-  image: { src: string; source: string } | null
+  /** credit : photo d'un marchand servie par le site, créditée sous la photo. */
+  image: { src: string; source: string; credit?: boolean } | null
   offres: OffreV2[]
   horsVente?: boolean
   /** Lien vers le formulaire d'alerte prix de la fiche, ou null (alertes fermées, pas de prix du jour). */
@@ -53,16 +54,21 @@ export function Carte({ d }: { d: CarteDonnees }) {
   const b = prix[0]
   const sansPrix = d.horsVente ? undefined : d.offres[0]
   const data = Object.fromEntries(Object.entries(d.attrs).map(([k, v]) => [`data-${k}`, v]))
-  const photo = d.image && <Image src={d.image.src} alt={`${d.nom}, photo ${d.image.source}`} width={400} height={300} loading="lazy" unoptimized />
+  const photo = d.image && <Image src={d.image.src} alt={d.image.credit ? d.nom : `${d.nom}, photo ${d.image.source}`} width={400} height={300} loading="lazy" unoptimized />
+  const credit = d.image?.credit ? <span className="photo-credit">Photo : {d.image.source}</span> : null
   const vue = photo || d.visuel || null
   return (
     <article className="carte" {...data}>
       {d.href ? (
         <Link className="photo" href={d.href} tabIndex={-1} aria-hidden="true">
           {vue}
+          {credit}
         </Link>
       ) : (
-        <span className="photo">{vue}</span>
+        <span className="photo">
+          {vue}
+          {credit}
+        </span>
       )}
       <div className="corps">
         <div className="ligne1">

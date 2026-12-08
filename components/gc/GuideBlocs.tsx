@@ -88,7 +88,8 @@ export function CarteModele({ f, x, reco }: { f: FichesSite; x: ProduitA; reco?:
   const carte = (
     <div className={reco ? 'g-carte g-carte-reco' : 'g-carte'}>
       <Link className="g-carte-photo" href={x.href} tabIndex={-1} aria-hidden="true">
-        {img ? <Image src={img.src} alt="" width={reco ? 220 : 160} height={reco ? 165 : 120} loading="lazy" unoptimized /> : (profilDeFiches(f).visuel?.(x.p) ?? null)}
+        {img ? <Image src={img.src} alt={img.credit ? x.nom : ''} width={reco ? 220 : 160} height={reco ? 165 : 120} loading="lazy" unoptimized /> : (profilDeFiches(f).visuel?.(x.p) ?? null)}
+        {img?.credit ? <span className="photo-credit">Photo : {img.source}</span> : null}
       </Link>
       <div className="g-carte-corps">
         <Link className="g-carte-nom" href={x.href}>
