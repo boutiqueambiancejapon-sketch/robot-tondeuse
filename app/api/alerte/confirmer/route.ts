@@ -5,9 +5,11 @@
 import { NextResponse } from 'next/server'
 import { SIGNUP_EVENT } from '@/lib/dashboard/events'
 import { choisirComparatif } from '@/lib/alertes/regles'
-import { emailComparatif } from '@/lib/alertes/textes'
+import { emailComparatif, emailFicheGuide } from '@/lib/alertes/textes'
+import { lignesRecap, nomFichierRecap } from '@/lib/recap/fiche'
+import { pdfRecap } from '@/lib/recap/pdf'
 import { confirmer, noterEnvoi, parJeton, type Abonnement } from '@/lib/server/alertes/base'
-import { rubriques } from '@/lib/server/alertes/demande'
+import { guideRecap, rubriqueDe } from '@/lib/server/alertes/demande'
 import { ajouterALaListe, envoyer, suivi, urlSite } from '@/lib/server/alertes/envoi'
 import { produitsAlerte } from '@/lib/server/alertes/produits'
 import { recordEvent } from '@/lib/server/events'
@@ -24,20 +26,39 @@ export async function GET(request: Request) {
   if (!a) {
     const deja = await parJeton(jeton)
     // Comparatif déjà confirmé : renvoyé seulement s'il n'est jamais parti (adresse encore là), sinon « déjà envoyé ».
-    if (deja?.outil === 'comparatif' && deja.confirme_le && !deja.desinscrit_le && deja.site === siteActif.id)
-      return vers(deja.email ? ((await envoyerComparatif(deja)) ? 'comparatif' : 'erreur') : 'comparatif')
+    if (deja && UNIQUES[deja.outil] && deja.confirme_le && !deja.desinscrit_le && deja.site === siteActif.id)
+      return vers(deja.email ? ((await envoyerUnique(deja)) ? UNIQUES[deja.outil]! : 'erreur') : UNIQUES[deja.outil]!)
     return vers(deja?.confirme_le && !deja.desinscrit_le ? 'deja' : 'invalide')
   }
   if (a.site !== siteActif.id) return vers('invalide')
   if (a.lettre && a.email) await ajouterALaListe(a.email, a.outil)
   await recordEvent(request.headers, SIGNUP_EVENT, '/alerte', { source: a.outil, etape: 'confirmation' })
-  if (a.outil === 'comparatif') return vers((await envoyerComparatif(a)) ? 'comparatif' : 'erreur')
+  if (UNIQUES[a.outil]) return vers((await envoyerUnique(a)) ? UNIQUES[a.outil]! : 'erreur')
   return vers('confirmee')
+}
+
+/** Outils envoyés une seule fois, juste après la confirmation (état de la page /alerte). */
+const UNIQUES: Partial<Record<string, string>> = { comparatif: 'comparatif', 'fiche-guide': 'fiche' }
+
+const envoyerUnique = (a: Abonnement) => (a.outil === 'fiche-guide' ? envoyerFiche(a) : envoyerComparatif(a))
+
+/** Fiche récap d'un guide : PDF tiré du guide, joint à un seul e-mail, puis l'adresse est effacée. */
+async function envoyerFiche(a: Abonnement): Promise<boolean> {
+  const g = guideRecap(a.cible)
+  if (!g || !a.email) return false
+  const titre = g.meta.h1 ?? g.meta.title
+  const urlGuide = `${urlSite()}/guides/${a.cible}`
+  const lignes = lignesRecap({ titre, url: urlGuide, maj: g.meta.updatedAt ?? g.meta.publishedAt, resume: g.meta.aiSummary ?? [], faq: g.meta.faq ?? [], corps: g.content }, siteActif.email.expediteur)
+  const fichier = nomFichierRecap(a.cible)
+  const m = emailFicheGuide(siteActif.email, { titre, urlGuide: suivi(`/guides/${a.cible}`, 'fiche-guide'), fichier })
+  if (!(await envoyer(a.email, m, 'fiche-guide', null, { nom: fichier, contenu: pdfRecap(lignes, `${siteActif.email.expediteur} · ${urlGuide}`) }))) return false
+  await noterEnvoi(siteActif.id, 'fiche-guide', a)
+  return true
 }
 
 /** Comparatif : part tout de suite après la confirmation, une seule fois, puis l'adresse est effacée. */
 async function envoyerComparatif(a: Abonnement): Promise<boolean> {
-  const r = rubriques().find((x) => x.id === a.cible)
+  const r = rubriqueDe(a.cible)
   const modeles = choisirComparatif(produitsAlerte(), a.cible)
   if (!r || !modeles.length || !a.email) return false
   const m = emailComparatif(siteActif.email, {

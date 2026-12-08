@@ -2,7 +2,7 @@
    (--forest-deep, --paper, --ivory, --copper, --text-secondary, --line, définies par le thème de chaque site).
    Cadre fin de 1 px (formulaire), fond uni, aucun liseré latéral, aucune animation. */
 .alerte { margin: 28px 0; padding: 18px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); color: var(--forest-deep); }
-.alerte h2 { margin: 0 0 6px; font-size: 1.2rem; line-height: 1.25; }
+.alerte h2, .alerte .alerte-titre { margin: 0 0 6px; font-size: 1.2rem; line-height: 1.25; }
 .alerte > p { margin: 0 0 14px; color: var(--text-secondary); font-size: .95rem; line-height: 1.5; }
 .alerte-form { display: grid; gap: 12px; margin-top: 12px; }
 .alerte-seuil { display: grid; gap: 8px; margin: 0; padding: 0; border: 0; min-width: 0; }

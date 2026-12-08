@@ -8,9 +8,12 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { euros, noteFr, produitsA, type ProduitA } from '@/lib/ga/donnees'
 import { carteProduit, photos } from '@/lib/gc/cartes'
-import { valeurNum } from '@/lib/gc/rythme'
+import { produitsLies, valeurNum } from '@/lib/gc/rythme'
 import { avecPrix, chez, offresV2, releveTxt, voir } from '@/lib/gc/v2'
 import type { FichesSite } from '@/niches/types'
+import { alertesOuvertes } from '@/lib/server/alertes/envoi'
+import { lienAlertePrix } from '@/lib/server/alertes/produits'
+import { siteActif } from '@/niches'
 import { Carte } from './Carte'
 import { CalculImage, type ModeleCalcul } from './CalculImage'
 
@@ -64,17 +67,22 @@ const trouve = (f: FichesSite, ids: string) => {
     .filter((x): x is ProduitA => Boolean(x))
 }
 
-export function CarteGuide({ f, id }: { f: FichesSite; id?: string }) {
+/**
+ * Carte produit d'un guide : photo, note, prix du jour daté, bouton marchand (/go/) et lien « Alerte prix » vers la fiche.
+ * `reco` (CRO, 08/12/2026) : encart du modèle conseillé, posé dans le premier tiers du guide (lib/gc/rythme.ts).
+ */
+export function CarteGuide({ f, id, reco }: { f: FichesSite; id?: string; reco?: string }) {
   const x = id ? trouve(f, id)[0] : undefined
   if (!x) return null
   const offres = offresV2(f, x.p)
   const b = avecPrix(offres)[0]
   const lien = b ?? (x.p.horsVente ? undefined : offres[0])
   const img = photos(x)[0]
-  return (
-    <div className="g-carte">
+  const alerte = lienAlertePrix(x.p.id, x.href, alertesOuvertes())
+  const carte = (
+    <div className={reco ? 'g-carte g-carte-reco' : 'g-carte'}>
       <Link className="g-carte-photo" href={x.href} tabIndex={-1} aria-hidden="true">
-        {img ? <Image src={img.src} alt="" width={160} height={120} loading="lazy" unoptimized /> : null}
+        {img ? <Image src={img.src} alt="" width={reco ? 220 : 160} height={reco ? 165 : 120} loading="lazy" unoptimized /> : null}
       </Link>
       <div className="g-carte-corps">
         <Link className="g-carte-nom" href={x.href}>
@@ -86,14 +94,67 @@ export function CarteGuide({ f, id }: { f: FichesSite; id?: string }) {
             <strong>{euros(b.prix as number)}</strong> {chez(b.marchand)}, {releveTxt(b)}
           </span>
         ) : null}
-        {lien && (
-          <a className="btn btn-achat" rel="sponsored nofollow noopener" target="_blank" href={lien.go}>
-            {voir(lien.marchand)}
-          </a>
-        )}
+        <span className="g-carte-actions">
+          {lien && (
+            <a className="btn btn-achat" rel="sponsored nofollow noopener" target="_blank" href={lien.go}>
+              {voir(lien.marchand)}
+            </a>
+          )}
+          {alerte && (
+            <a className="alerte-lien" href={alerte}>
+              Alerte prix
+            </a>
+          )}
+        </span>
       </div>
     </div>
   )
+  if (!reco) return carte
+  return (
+    <aside className="g-reco" aria-label="Modèle conseillé pour ce guide">
+      <p className="g-eti">{reco}</p>
+      {carte}
+    </aside>
+  )
+}
+
+/**
+ * Fin de guide (CRO, 08/12/2026) : les 3 modèles notés avec prix du jour les plus proches du sujet (produits du
+ * frontmatter d'abord), le lien vers le hub qui va avec, et l'envoi de ces 3 modèles par e-mail (si les alertes sont ouvertes).
+ */
+export function TroisModeles({ f, ids = [], hub, titre, formulaire }: { f: FichesSite; ids?: string[]; hub?: { href: string; texte: string } | null; titre: string; formulaire?: ReactNode }) {
+  const xs = troisDe(f, ids)
+  if (xs.length < 3) return null
+  return (
+    <section className="g-trois" id="trois-modeles" aria-labelledby="trois-modeles-titre">
+      <h2 id="trois-modeles-titre">{titre}</h2>
+      <p className="g-trois-intro">Notés sur le même barème que le classement, avec le prix relevé le plus bas du jour.</p>
+      <div className="g-trois-liste">
+        {xs.map((x) => (
+          <CarteGuide key={x.p.id} f={f} id={x.p.id} />
+        ))}
+      </div>
+      {hub ? (
+        <p className="g-trois-hub">
+          <Link className="btn btn-ligne" href={hub.href}>
+            Voir {hub.texte}
+          </Link>
+        </p>
+      ) : null}
+      {formulaire}
+    </section>
+  )
+}
+
+/** Ids des 3 modèles de fin de guide (même règle que TroisModeles), pour la cible « selection:… » du formulaire. */
+export const idsTroisModeles = (f: FichesSite, ids: string[] = []) => troisDe(f, ids).map((x) => x.p.id)
+
+/** Les 3 modèles notés avec prix du jour : ceux cités par le guide d'abord, complétés par la catégorie, rangés par note. */
+function troisDe(f: FichesSite, ids: string[] = []): ProduitA[] {
+  return produitsLies(f, ids, 12)
+    .filter((x) => x.note.note !== null && avecPrix(offresV2(f, x.p))[0])
+    .slice(0, 3)
+    .sort((a, b) => (b.note.note as number) - (a.note.note as number))
 }
 
 export function CarrouselGuide({ f, ids }: { f: FichesSite; ids?: string }) {
@@ -167,6 +228,7 @@ export function GrapheGuide({ f, champ, ids }: { f: FichesSite; champ?: string; 
  * jour, rangés par note. Attributs en texte seulement (next-mdx-remote bloque les expressions).
  */
 export function CalculImageGuide({ f, liens = '' }: { f: FichesSite; liens?: string }) {
+  const ouvertes = alertesOuvertes()
   const nbr = (x: ProduitA, k: string) => (typeof x.p.caracteristiques[k] === 'number' ? (x.p.caracteristiques[k] as number) : null)
   const modeles: ModeleCalcul[] = produitsA(f)
     .filter((x) => x.note.note !== null && nbr(x, 'ratio_min'))
@@ -175,12 +237,13 @@ export function CalculImageGuide({ f, liens = '' }: { f: FichesSite; liens?: str
       const b = avecPrix(offresV2(f, x.p))[0]
       if (!b) return []
       const rmin = nbr(x, 'ratio_min') as number
-      return [{ id: x.p.id, nom: x.nom, href: x.href, rmin, rmax: nbr(x, 'ratio_max') ?? rmin, note: `${noteFr(x.note.note as number)}/10 au barème`, prix: euros(b.prix as number), chez: chez(b.marchand), releve: releveTxt(b), go: b.go, voir: voir(b.marchand), img: photos(x)[0]?.src ?? null }]
+      return [{ id: x.p.id, nom: x.nom, href: x.href, rmin, rmax: nbr(x, 'ratio_max') ?? rmin, note: `${noteFr(x.note.note as number)}/10 au barème`, prix: euros(b.prix as number), chez: chez(b.marchand), releve: releveTxt(b), go: b.go, voir: voir(b.marchand), img: photos(x)[0]?.src ?? null, alerte: lienAlertePrix(x.p.id, x.href, ouvertes) }]
     })
   const l = liens
     .split(',')
     .map((s) => s.split('|'))
     .filter((p) => p.length === 2 && p[0].startsWith('/'))
     .map(([href, texte]) => ({ href: href.trim(), texte: texte.trim() }))
-  return <CalculImage modeles={modeles} liens={l} />
+  const e = siteActif.email
+  return <CalculImage modeles={modeles} liens={l} email={ouvertes ? { site: e.expediteur, lettre: e.lettre } : null} />
 }

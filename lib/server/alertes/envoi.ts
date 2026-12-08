@@ -23,8 +23,8 @@ export const urlSite = () => process.env.NEXT_PUBLIC_SITE_URL ?? `https://${site
 /** Lien d'un e-mail vers le site (fiche, classement ou /go/), marqué pour compter les clics par outil. */
 export const suivi = (chemin: string, source: string) => `${urlSite()}${chemin}${chemin.includes('?') ? '&' : '?'}utm_source=${source}&utm_medium=email`
 
-/** Envoie un e-mail ; true si Brevo l'accepte. `stop` : lien de désinscription en un clic (en-tête List-Unsubscribe). */
-export async function envoyer(a: string, m: Email, tag: string, stop: string | null): Promise<boolean> {
+/** Envoie un e-mail ; true si Brevo l'accepte. `stop` : lien de désinscription en un clic (en-tête List-Unsubscribe). `piece` : fichier joint (fiche récap PDF). */
+export async function envoyer(a: string, m: Email, tag: string, stop: string | null, piece?: { nom: string; contenu: Buffer }): Promise<boolean> {
   const key = process.env.BREVO_API_KEY
   const e = siteActif.email
   if (!alertesOuvertes() || !key || !e.adresse) return false
@@ -35,6 +35,7 @@ export async function envoyer(a: string, m: Email, tag: string, stop: string | n
     htmlContent: m.html,
     textContent: m.texte,
     tags: [`${siteActif.id}:${tag}`],
+    ...(piece ? { attachment: [{ name: piece.nom, content: piece.contenu.toString('base64') }] } : {}),
     ...(stop ? { headers: { 'List-Unsubscribe': `<${stop}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' } } : {}),
   }
   try {

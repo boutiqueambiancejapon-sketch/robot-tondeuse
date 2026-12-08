@@ -49,3 +49,12 @@ export function produitsAlerte(maintenant = Date.now()): ProduitAlerte[] {
 }
 
 export const produitAlerte = (id: string) => produitsAlerte().find((p) => p.id === id) ?? null
+
+/**
+ * Lien « Alerte prix » d'une carte (guides, carrousels, listes) vers le formulaire de la fiche (#alerte-prix), ou null
+ * tant que les alertes du site sont fermées ou que le produit n'a pas de prix du jour (aucun bouton qui mène à rien).
+ */
+export function lienAlertePrix(id: string, href: string | null, ouvertes: boolean): string | null {
+  if (!ouvertes || !href) return null
+  return produitAlerte(id)?.meilleur ? `${href}#alerte-prix` : null
+}

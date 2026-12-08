@@ -22,6 +22,8 @@ export type CarteDonnees = {
   image: { src: string; source: string } | null
   offres: OffreV2[]
   horsVente?: boolean
+  /** Lien vers le formulaire d'alerte prix de la fiche, ou null (alertes fermées, pas de prix du jour). */
+  alerte?: string | null
   attrs: Record<string, string>
   cmp?: boolean
 }
@@ -111,6 +113,11 @@ export function Carte({ d }: { d: CarteDonnees }) {
               Voir la fiche
             </Link>
           ) : null}
+          {d.alerte && (
+            <a className="alerte-lien" href={d.alerte}>
+              Alerte prix
+            </a>
+          )}
           {d.cmp !== false && (
             <label className="cmp">
               <input type="checkbox" value={d.id} data-nom={d.nom} />

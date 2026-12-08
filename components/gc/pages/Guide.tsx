@@ -9,6 +9,9 @@ import { GUIDES, guidesLies, jsonLdGuide, produitPousse, type Guide } from '@/li
 import { extractToc } from '@/lib/toc'
 import type { FichesSite } from '@/niches/types'
 import { corpsGuide } from '../guide-mdx'
+import { FicheRecap, ModelesParEmail } from '@/components/alertes/Alertes'
+import { idsTroisModeles, TroisModeles } from '../GuideBlocs'
+import { sectionsRecap } from '@/lib/recap/fiche'
 import { BarreAchatGuide, CarteAchatGuide } from './GuideAchat'
 import type { ThemeServi } from '@/lib/gc/themes'
 import type { ThemeGuidesC } from '@/lib/gc/types'
@@ -19,8 +22,11 @@ type Props = { f: FichesSite; g: Guide; content: string; tous: Guide[]; siteUrl:
 
 export async function GuideArticleC({ f, g, content, tous, siteUrl, siteName, theme }: Props) {
   const toc = extractToc(content)
-  const corps = await corpsGuide(content, f, { produits: g.produits, graphe: g.graphe })
   const achat = produitPousse(f, g.produits)
+  // CRO (08/12/2026) : le modèle poussé par la barre d'achat revient en encart dans le premier tiers du corps.
+  const corps = await corpsGuide(content, f, { produits: g.produits, graphe: g.graphe, reco: achat?.x.p.id })
+  const trois = idsTroisModeles(f, g.produits)
+  const recap = contenuRecap(g, content)
   // Guides liés : d'abord ceux du même thème, puis les plus récents.
   const lies = guidesLies([...tous.filter((x) => x.theme === g.theme), ...tous.filter((x) => x.theme !== g.theme)], g.slug)
   const maj = g.updatedAt ?? g.publishedAt
@@ -53,7 +59,9 @@ export async function GuideArticleC({ f, g, content, tous, siteUrl, siteName, th
             <EnBrefGuide points={g.aiSummary ?? []} />
             <SommaireHaut toc={toc} />
             <div className="prose g-prose">{corps}</div>
+            <TroisModeles f={f} ids={g.produits} hub={hubGuide(g.hub)} titre="3 modèles pour votre pièce" formulaire={<ModelesParEmail ids={trois} />} />
             <FaqGuide faq={g.faq ?? []} />
+            <FicheRecap slug={g.slug} contenu={recap} />
           </article>
           <aside className="g-cote">
             <SommaireCote toc={toc} />
@@ -70,6 +78,20 @@ export async function GuideArticleC({ f, g, content, tous, siteUrl, siteName, th
       {achat && <BarreAchatGuide x={achat.x} offre={achat.offre} />}
     </main>
   )
+}
+
+/** Hub de fin de guide (frontmatter `hub: "/adresse|texte"`), ou null. */
+function hubGuide(h?: string): { href: string; texte: string } | null {
+  const [href, texte] = (h ?? '').split('|').map((x) => x.trim())
+  return href?.startsWith('/') && texte ? { href, texte } : null
+}
+
+/** Ce que contient la fiche récap PDF, en chiffres tirés du guide (même règle que lib/recap/fiche.ts). */
+function contenuRecap(g: Guide, content: string): string[] {
+  const n = sectionsRecap(content).length
+  const r = g.aiSummary?.length ?? 0
+  const q = g.faq?.length ?? 0
+  return [r ? `les ${r} points essentiels du guide` : '', n ? `${n} étapes à cocher, une par partie du guide` : '', q ? `${q} questions fréquentes et leurs réponses` : ''].filter(Boolean)
 }
 
 /** /guides : magazine (06/12/2026) : rubriques, à la une en bento, une rangée par rubrique, derniers articles. */

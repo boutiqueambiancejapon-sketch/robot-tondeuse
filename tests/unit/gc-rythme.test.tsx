@@ -81,3 +81,21 @@ describe('listes stylées', () => {
     for (const m of listes) expect(m[0]).toMatch(new RegExp(`class="[^"]*\\b(${CLASSES_LISTES.join('|')})\\b`))
   })
 })
+
+describe('CRO des guides (08/12/2026) : modèle conseillé dans le premier tiers', () => {
+  for (const [id, s] of sitesC) {
+    it(`${id} : chaque guide pose l'encart conseillé une fois, avant la moitié du texte`, () => {
+      const f = s.fiches!
+      const pousse = produitsA(f).find((x) => x.note.note !== null)!
+      for (const g of guidesDe(dossierGuides(id))) {
+        const data = guideDe(dossierGuides(id), g.slug)!
+        const out = rythmer(data.content, f, { produits: g.produits, graphe: g.graphe, reco: pousse.p.id })
+        const tag = `<CarteGuide id="${pousse.p.id}" reco=`
+        expect(out.split(tag).length - 1, g.slug).toBe(1)
+        expect(out.indexOf(tag) / out.length, g.slug).toBeLessThan(0.5)
+        // Le même modèle n'a pas aussi une carte simple.
+        expect(out.includes(`<CarteGuide id="${pousse.p.id}" />`), g.slug).toBe(false)
+      }
+    })
+  }
+})

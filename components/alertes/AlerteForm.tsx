@@ -17,12 +17,16 @@ const MESSAGES: Partial<Record<Statut, string>> = {
 
 const eur = (n: number) => `${new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 }).format(n)} €`
 
-type OutilForm = 'alerte-prix' | 'offres-flash' | 'comparatif'
+type OutilForm = 'alerte-prix' | 'offres-flash' | 'comparatif' | 'fiche-guide'
 
 const CHOIX_OUTILS: Record<Exclude<OutilForm, 'alerte-prix'>, string> = {
   comparatif: 'ce comparatif, une seule fois (aucun abonnement)',
   'offres-flash': 'les vraies baisses de prix sur ces modèles',
+  'fiche-guide': 'la fiche récap du guide en PDF, une seule fois',
 }
+
+/** Outils envoyés une seule fois (aucun abonnement) : texte d'accord et message de fin propres. */
+const UNIQUE = (o: OutilForm) => o === 'comparatif' || o === 'fiche-guide'
 
 export type AlerteFormProps = {
   outil: OutilForm
@@ -35,9 +39,11 @@ export type AlerteFormProps = {
   bouton: string
   /** Alerte prix : prix du jour (meilleure enseigne). */
   prix?: number
+  /** Libellés des choix, à la place de ceux par défaut (ex. « ces 3 modèles » sous le calculateur). */
+  libelles?: Partial<Record<Exclude<OutilForm, 'alerte-prix'>, string>>
 }
 
-export function AlerteForm({ outil: outilDefaut, outils, cible, site, lettre, bouton, prix }: AlerteFormProps) {
+export function AlerteForm({ outil: outilDefaut, outils, cible, site, lettre, bouton, prix, libelles }: AlerteFormProps) {
   const id = useId()
   const [outil, setOutil] = useState<OutilForm>(outils?.[0] ?? outilDefaut)
   const [email, setEmail] = useState('')
@@ -71,7 +77,7 @@ export function AlerteForm({ outil: outilDefaut, outils, cible, site, lettre, bo
     return (
       <p role="status" className="alerte-ok">
         Presque fini : un e-mail de confirmation vient de partir vers {email}.{' '}
-        {outil === 'comparatif' ? 'Le comparatif part dès que vous cliquez sur son lien.' : 'L’alerte démarre quand vous cliquez sur son lien.'} Sans clic, la demande est effacée dans 7 jours.
+        {outil === 'comparatif' ? 'Le comparatif part dès que vous cliquez sur son lien.' : outil === 'fiche-guide' ? 'La fiche récap part dès que vous cliquez sur son lien.' : 'L’alerte démarre quand vous cliquez sur son lien.'} Sans clic, la demande est effacée dans 7 jours.
       </p>
     )
 
@@ -102,7 +108,7 @@ export function AlerteForm({ outil: outilDefaut, outils, cible, site, lettre, bo
           <legend>Je veux recevoir</legend>
           {outils.map((o) => (
             <label key={o}>
-              <input type="radio" name={`${id}-outil`} checked={outil === o} onChange={() => setOutil(o)} /> {CHOIX_OUTILS[o]}
+              <input type="radio" name={`${id}-outil`} checked={outil === o} onChange={() => setOutil(o)} /> {libelles?.[o] ?? CHOIX_OUTILS[o]}
             </label>
           ))}
         </fieldset>
@@ -115,7 +121,7 @@ export function AlerteForm({ outil: outilDefaut, outils, cible, site, lettre, bo
       <label className="alerte-case">
         <input type="checkbox" checked={accord} onChange={(e) => setAccord(e.target.checked)} />
         <span>
-          {outil === 'comparatif' ? <>J’accepte de recevoir cet e-mail de {site}. Il part une fois, puis mon adresse est effacée.</> : <>J’accepte de recevoir les e-mails de {site} pour cette alerte. Je peux l’arrêter en un clic.</>} Détails dans la <Link href="/confidentialite">politique de confidentialité</Link>.
+          {UNIQUE(outil) ? <>J’accepte de recevoir cet e-mail de {site}. Il part une fois, puis mon adresse est effacée.</> : <>J’accepte de recevoir les e-mails de {site} pour cette alerte. Je peux l’arrêter en un clic.</>} Détails dans la <Link href="/confidentialite">politique de confidentialité</Link>.
         </span>
       </label>
       {lettre ? (
