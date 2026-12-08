@@ -43,6 +43,8 @@ export type ListesC = {
   produit?: (items: ProduitA[]) => [string, string]
   /** Badge du marchand repris tel quel (« Nouveauté »), ou null. */
   badgeMarchand?: (p: ProduitCatalogue) => string | null
+  /** Nuits d'essai qui comptent pour ce produit (literie : un essai limité au matelas ne vaut rien pour un lit) ; sinon essai_nuits. */
+  essaiDe?: (p: ProduitCatalogue) => number | null
   /** Photo d'ambiance en arche à côté du titre de la liste (avec son auteur, crédité sous le chapeau). */
   photo?: (slug: string) => PhotoAmbiance | undefined
 }

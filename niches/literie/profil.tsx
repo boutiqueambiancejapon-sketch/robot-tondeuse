@@ -119,7 +119,7 @@ function texteFiche(f: FichesSite, x: ProduitA): TexteFicheC {
     ? `Pas de note : ${x.note.confiance} % seulement des critères sont connus${p.sources.some((s) => /catalogue/i.test(s.label)) ? ', car le site n’a lu que la page catalogue du marchand (nom, tailles, prix)' : ''}. Non publiés : ${liste}.`
     : manques.length
       ? `Fiabilité de la note : ${x.note.confiance} %. La fiche ne publie pas : ${liste} ; ces critères ne comptent ni pour ni contre.`
-      : `Fiabilité de la note : ${x.note.confiance} %, tous les critères sont publiés sur la fiche.`
+      : `Fiabilité de la note : ${x.note.confiance} %, chaque critère a été vérifié sur la fiche.`
   const pour = p.caracteristiques.famille === 'sommier' ? `Sommier ${(tx(p, 'technologie') ?? '').split(/[,(]/)[0]!.trim()}${tx(p, 'hauteur') && /^\d+ cm$/.test(tx(p, 'hauteur')!) ? ` de ${tx(p, 'hauteur')} de haut` : ''}, vendu en ${tx(p, 'dimensions')?.split(', ').length ?? 0} tailles.` : estMatelas(p) ? `Matelas ${pub}${tx(p, 'technologie') ? ` en ${tx(p, 'technologie')!.split('(')[0]!.trim()}` : ''}${nb(p, 'epaisseur_cm') ? ` de ${nf(nb(p, 'epaisseur_cm')!)} cm` : ''}.` : `Lit ${pub}${tx(p, 'materiaux') ? ` en ${tx(p, 'materiaux')!.split(/[;(]/)[0]!.trim().toLowerCase()}` : ''}.`
   return { pour, contre, inconnu, questions, faq }
 }

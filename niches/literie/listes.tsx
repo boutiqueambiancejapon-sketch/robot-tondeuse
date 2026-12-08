@@ -33,7 +33,8 @@ function enTaille(x: ProduitA, t: string): ProduitA | null {
 }
 const parNote = (a: ProduitA, b: ProduitA) => (b.note.note ?? -1) - (a.note.note ?? -1)
 
-const essai = (p: ProduitCatalogue) => (nb(p, 'essai_nuits') ? `${nb(p, 'essai_nuits')} nuits` : 'non publié')
+// Lits : l'essai ne compte que s'il couvre le lit (champ lit_essai, niches/literie/lits.ts).
+const essai = (p: ProduitCatalogue) => (p.categorie === 'lits' && nb(p, 'lit_essai') === 0 ? 'échange du matelas seulement' : nb(p, 'essai_nuits') ? `${nb(p, 'essai_nuits')} nuits` : 'non publié')
 
 /** Une photo d'ambiance par hub (DA finale) : bébé, enfant, lits superposés, sommiers, adulte par défaut. */
 function photoHub(slug: string) {
@@ -69,6 +70,7 @@ export function listesLiterie(matelasSimu: (f: FichesSite) => MatelasSimu[]): Li
       return [['Fermeté', n !== null ? `${n}/10` : 'non placée'], ['Type', tx(p, 'technologie')?.split('(')[0]?.trim() ?? '–'], ['Essai', essai(p)]]
     },
     badgeMarchand: (p) => tx(p, 'badge_marchand'),
+    essaiDe: (p) => (p.categorie === 'lits' ? nb(p, 'lit_essai') : nb(p, 'essai_nuits')),
     produit: (items) => {
       const m = majoritaire(items, fam)
       return m === 'lit' ? ['lit', 'lits'] : m === 'sommier' ? ['sommier', 'sommiers'] : ['matelas', 'matelas']

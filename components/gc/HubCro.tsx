@@ -50,14 +50,16 @@ function badges(f: FichesSite, items: ProduitA[], L: ListesC) {
   const max = (k: string) => Math.max(...items.map((x) => (typeof x.p.caracteristiques[k] === 'number' ? (x.p.caracteristiques[k] as number) : -1)))
   const notes = l.filter((x) => x.note.note !== null).sort(parNote(f))
   const bas = [...l].sort(parPrix(f))[0]
-  const essai = max('essai_nuits')
+  const essaiDe = (p: ProduitA['p']) => (L.essaiDe ? L.essaiDe(p) : typeof p.caracteristiques.essai_nuits === 'number' ? p.caracteristiques.essai_nuits : null)
+  const essai = Math.max(-1, ...items.map((x) => essaiDe(x.p) ?? -1))
   const gar = max('garantie_ans')
   const n = (k: string, v: number) => items.filter((x) => x.p.caracteristiques[k] === v).length
+  const nEssai = items.filter((x) => essaiDe(x.p) === essai).length
   return (x: ProduitA) =>
     [
       notes[0] === x ? 'Mieux noté' : null,
       bas === x ? 'Prix le plus bas' : null,
-      essai > 0 && x.p.caracteristiques.essai_nuits === essai && n('essai_nuits', essai) <= 3 ? `${essai} nuits d’essai` : null,
+      essai > 0 && essaiDe(x.p) === essai && nEssai <= 3 ? `${essai} nuits d’essai` : null,
       gar > 0 && x.p.caracteristiques.garantie_ans === gar && n('garantie_ans', gar) <= 3 ? `Garantie ${gar} ans` : null,
       L.badgeMarchand?.(x.p) ?? null,
     ].filter((b): b is string => Boolean(b))
