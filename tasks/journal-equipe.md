@@ -2,6 +2,14 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 08/12/2026, mardi 21 h 58 (heure de Paris) — Croissance QRT (choix du propriétaire : direction C avec les photos de B)
+
+- **Fait** : maquette finale « C+ » sur https://apercu.85-190-127-13.sslip.io/literie-da/final.html (lien en tête de /literie-da/) : accueil, fiche Tediber Hybride et hub bébé et enfant, palette et Lolo de C, une vraie photo par section (arche photo dans l'en-tête de chaque bande, héros, outil, entrées, alerte), blocs de conversion complets. Feuille de style seule : `literie-da/final.css` ; générateur : `~/tools/literie-da/final.py`.
+- **Photos** : 15 photos Unsplash (licence Unsplash, ni Premium ni Plus, crédits en pied de maquette), dont 9 nouvelles : femme endormie sur le côté, lecture au lit, bébés endormis dans un lit à barreaux, enfants endormis, lits superposés, lampe de chevet. Visages peu reconnaissables, aucune présentée comme client. Écartées : une chambre d'enfant avec des prénoms au mur, la photo Doolit « Élu n° 1 » (remplacée par la photo du matelas sous la main).
+- **Produits du hub** : Doolit Tiny, Tediber bébé et 6 lits Mon Lit Cabane (berceau Dorothée 100 €, George 165 €, Nelly 195 €, Jade 210 €, Emma 255 €, Dakar 540 €), prix du catalogue fourni au 08/12. Règles de couchage citées : Assurance maladie et norme NF EN 747 (haut d'un lit superposé après 6 ans).
+- Contrôles : 390 et 1 440 px, 0 débordement, 0 bouton sur 2 lignes, 0 image cassée, 0 contraste sous 4,5:1 ; site literie non touché.
+- **Suite** : **Moteur produits** applique C+ sur `feat/literie-20261208` d'après `final.css` (variables, polices et composants listés dans le rapport du 08/12 au soir), puis préversion au propriétaire avant fusion. Cette branche de journal reste à fusionner.
+
 ## 08/12/2026, mardi 22 h 25 (heure de Paris) — Croissance QRT (complément du propriétaire : « c'est plat, 0 CRO »)
 
 - **Fait** : les 3 maquettes de https://apercu.85-190-127-13.sslip.io/literie-da/ ont maintenant les blocs de conversion des guides vidéoprojecteur : bandes de couleur alternées, encart « modèle conseillé » (photo, prix du jour, bouton marchand, alerte), carrousel, « 3 matelas pour votre profil », comparatif en tableau, alerte prix avec consentement, outil « ce matelas vous va-t-il ? » sur la fiche avec envoi par e-mail, badges, carte « en bref », FAQ en H3 (accordéon plus/moins), barre d'achat collante.
