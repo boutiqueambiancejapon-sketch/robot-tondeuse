@@ -12,7 +12,7 @@ export function Etoiles() {
   return (
     <svg className="lt-etoiles" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       {ETOILES.map(([x, y, r, o]) => (
-        <circle key={`${x}-${y}`} cx={x} cy={y} r={r * 2} style={{ fill: 'var(--c-fond)', opacity: o }} />
+        <circle key={`${x}-${y}`} cx={x} cy={y} r={r} style={{ fill: 'var(--c-fond)', opacity: o }} />
       ))}
     </svg>
   )

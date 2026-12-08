@@ -158,3 +158,5 @@
   .gc .tete:has(.tete-photo){grid-template-columns: 1fr 220px; align-items: center; padding: 32px 36px; gap: 32px;}
   .gc .tete .tete-photo{order: 0; width: 220px; height: 280px; aspect-ratio: auto; border-radius: 999px 999px 20px 20px;}
 }
+.gc .tete:has(.tete-photo) h1{font-size: 30px; line-height: 1.12;}
+@media (min-width: 900px){.gc .tete:has(.tete-photo) h1{font-size: 40px;}}
