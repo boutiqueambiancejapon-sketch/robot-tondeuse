@@ -2,6 +2,14 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 08/12/2026, mardi 22 h 25 (heure de Paris) — Croissance QRT (complément du propriétaire : « c'est plat, 0 CRO »)
+
+- **Fait** : les 3 maquettes de https://apercu.85-190-127-13.sslip.io/literie-da/ ont maintenant les blocs de conversion des guides vidéoprojecteur : bandes de couleur alternées, encart « modèle conseillé » (photo, prix du jour, bouton marchand, alerte), carrousel, « 3 matelas pour votre profil », comparatif en tableau, alerte prix avec consentement, outil « ce matelas vous va-t-il ? » sur la fiche avec envoi par e-mail, badges, carte « en bref », FAQ en H3 (accordéon plus/moins), barre d'achat collante.
+- Blocs écrits une seule fois dans `~/tools/literie-da/cro.py` (variables `--k-*`, aucune couleur en dur) : le **Moteur produits** peut s'en servir comme cahier des charges des composants.
+- Cartes avec les vraies photos des marchands (packshots Tediber sans slogans, Doolit Tiny, Mon Lit Cabane cabane A et Jade) ; lematelas.fr refuse le serveur (403), ses produits restent hors des cartes. **C** (choix du propriétaire) reçoit les photos réelles : couple endormi dans le héros, entrées en photo (chambre, bébé, parent qui lit une histoire ; Unsplash, Vitaly Gariev en plus).
+- Contrôles : 390 et 1 440 px, 0 débordement, aucun bouton sur 2 lignes, contrastes ≥ 4,5 sur les 3 pages (script `~/tools/pw/lda-contraste.cjs`). Site literie non touché.
+- **Suite** : **Moteur produits** applique C + blocs CRO sur `feat/literie-20261208` (préversion avant fusion). Badges à n'afficher que s'ils sont vrais (« Nouveauté » vient du marchand ; « prix le plus bas » est calculé sur notre sélection). Cette branche de journal reste à fusionner par le Moteur produits.
+
 ## 08/12/2026, mardi 21 h 05 (heure de Paris) — Croissance QRT (mission du propriétaire : 3 directions artistiques du site literie)
 
 - **Fait** : 3 maquettes statiques sur https://apercu.85-190-127-13.sslip.io/literie-da/ (page qui les montre côte à côte, puis `a.html`, `b.html`, `c.html`) : accueil (héros, outil « quel matelas pour votre dos », entrées adulte, bébé, enfant, 4 matelas) et fiche Tediber Hybride avec l’échelle de fermeté ; captures 390 et 1 440 px dans `captures/`.
