@@ -45,6 +45,8 @@ export type PageUsageC = {
    */
   taille?: string
   sections: SectionC[]
+  /** Complément du pluriel pour la réponse calculée en tête du chapô (« 4K » : « le mieux noté des 17 vidéoprojecteurs 4K »). */
+  reponse?: string
   /** Complément de « vidéoprojecteur » dans la FAQ (« pour les films ») et questions rédigées en plus des calculées. */
   sujet?: string
   faq?: FaqC[]
@@ -88,7 +90,8 @@ export type SiteC = {
   nav: LienMenu[]
   pied: { liens: LienMenu[]; texte: string }
   accueil: { title: string; description: string; titre: string; texte: string; classementTitre: string; /** Title écrit à la main, sans chiffre calculé (quand le catalogue mêle plusieurs publics). */ titreFixe?: string }
-  classement: { slug: string; titre: string; description: string; intro: string; sections?: SectionC[]; faq?: FaqC[]; /** Produits du classement (ex. matelas seulement) ; sans règle, tout le catalogue. */ regles?: RegleC[] }
+  /** title : balise de titre si elle doit différer du H1 (mot-clé devant, H1 en question). */
+  classement: { slug: string; titre: string; title?: string; description: string; intro: string; sections?: SectionC[]; faq?: FaqC[]; /** Produits du classement (ex. matelas seulement) ; sans règle, tout le catalogue. */ regles?: RegleC[] }
   /** Nom du produit vendu, au singulier et au pluriel (FAQ des hubs). */
   produit: [string, string]
   /** Modèles de la même gamme (ids du catalogue), montrés ensemble sur la fiche. */

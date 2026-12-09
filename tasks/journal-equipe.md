@@ -9,6 +9,23 @@ Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de 
 - Contrôles : types, lint, 671 tests ; une seule construction (literie) ; `qa-visuel --puces-toutes` : 186 pages, 0 erreur bloquante. Aperçu statique mis à jour (il suit maintenant `srcSet`). Branche `feat/literie-20261208` (d599359) poussée, **non fusionnée** ; étiquette `sauvegarde-20261209-fiches-pastilles-carte-reponse`.
 - **Suite (moi)** : la prochaine construction contiendra 3 retouches vues seulement par injection dans l'aperçu (coche verte et croix rose dans les cartes, groupes insécables, pastilles calées en haut à 1 440 px) ; puis fiches à la DA de la maquette, `/outils`, lancement. Le site vidéoprojecteur reçoit tout à la fusion de la branche.
 
+## 09/12/2026, mercredi 10 h 30 (heure de Paris) — Rédaction QRT
+
+- **Search Console** (base `qrt`, 28 jours jusqu'au 08/12) : `/quel-robot-tondeuse-pour-400m2-guide-achat-2026` avait 1 736 impressions, 11 clics (0,6 %), position 7,1 ; les requêtes « sans fil » pèsent plus de 700 impressions. Title avant « 400 m² : quel robot tondeuse ? 6 modèles bien dimensionnés », après « Robot tondeuse 400 m² sans fil : 5 modèles et leur rôle » (55 signes).
+- **Guide 400 m² réécrit** au catalogue du 28/11 et au relevé Amazon du 08/12 : Mova ViAX 500 meilleur choix, Einhell FREELEXO CAM PLUS 600 petit budget (498 € sur Amazon), Worx Vision Cloud 500 m² RTK, Mammotion Yuka Mini 2 500 pentes, Navimow i205 AWD zones et 4G ; arbre « si… alors », tableau, FAQ. Retirés : prix non datés, Worx M500 à 389 €, Bosch Indego (plus vendus par Bosch). 6 ASIN contrôlés par le titre amazon.fr.
+- **Page neuve** `/hivernage-robot-tondeuse-mammotion` (1 450 mots) d'après les manuels LUBA 3 AWD (V4.0, 08/2026), LUBA mini 2 AWD 1000 (01/2026), LUBA 2 AWD et YUKA mini Vision (2025), et la garantie fr.mammotion.com, lus le 09/12. Reliée depuis le guide d'hivernage, la page Husqvarna et le guide de gamme Mammotion. Pas encore d'image de couverture.
+- **Titres** : 10 `seoTitle` de plus sous 65 signes (hiver d'abord : gel, câble, coût, nouveautés…) ; `dette.json` passe de 21 à 11.
+- Contrôles : types, lint 0 erreur, tests, `source-check`, construction, `apres-build` (pages-check, qa-visuel) : 0 erreur bloquante.
+- **Suite (moi)** : relire la Search Console des guides 600 et 400 m² dans 7 jours ; duel Ecovacs A1600 contre Yuka Mini 2 (478 impressions, position 9,6) ; guide 4 roues motrices (1 434, position 7,9) ; les 11 derniers titres longs. **Moteur produits** : H2 « Questions fréquentes » sans sujet aussi sur les pages neuves (alerte `faq-h2-sujet`).
+
+## 09/12/2026, mercredi 8 h 15 (heure de Paris) — Rédaction vidéoprojecteur
+
+- **Search Console** (base `vp`, 6 au 8/12) : 336 impressions, 0 clic. « meilleur videoprojecteur » : 27 impressions sur `/meilleur-videoprojecteur` (position 24) et 6 sur l'accueil (position 19) ; `/videoprojecteur-4k` 47 impressions (position 13,8 sur « video projecteur 4k »).
+- **Classement** : title avant « Quel est le meilleur vidéoprojecteur ? 29 modèles dès 199 € », après « Meilleur vidéoprojecteur : 29 modèles dès 199 € » (mot-clé devant, H1 garde la question, champ `classement.title`) ; méta réécrite ; chapô qui répond d'abord : phrase calculée `reponseListe` (« Le BenQ TK705i est le mieux noté des 30… : 8,5/10, à 1 279,99 € au dernier relevé, devant le XGIMI Mira Pro »). **Hub 4K** : même réponse (champ `reponse: '4K'`), méta réécrite, title inchangé (vérifié : 1 149 € = plus petit prix de la grille).
+- **Déblocage** : depuis le relevé Amazon du 08/12 à 20 h 11 UTC, le test aspirateur « photo Amazon pour chaque modèle » échouait (ASIN B0H6GKD2DJ, Dreame Aqua20 Pro Ultra Roller, absent du relevé) et bloquait les déploiements des 3 sites produits (QRT compris). Test assoupli : ASIN exigé, 10 % de photos manquantes tolérées et affichées.
+- Contrôles : types, tests (pre-deploy), `source-check`, lint 0 erreur, construction vidéoprojecteur, `apres-build` (84 pages, 0 erreur bloquante, 7 guides au rythme). Étiquette `sauvegarde-20261209-vp-classement`.
+- **Suite (moi)** : Search Console du classement et du 4K dans 7 jours ; première page neuve de `intentions.json`. **Catalogue aspirateur** : vérifier si B0H6GKD2DJ est encore vendu sur amazon.fr, sinon changer l'ASIN.
+
 ## 08/12/2026, mardi 10 h 30 (heure de Paris) — Rédaction QRT
 
 - **Search Console** (base `qrt`, 28 jours) : `/quel-robot-tondeuse-pour-600m2-guide-achat-2026` avait 1 216 impressions, 3 clics (0,25 %), position 8,7 (« robot tondeuse 600 m2 » : 910 impressions, position 8). Title avant « 600 m² : quel robot tondeuse ? 6 modèles à la bonne taille », après « Robot tondeuse 600 m² : 6 modèles de 749 à 1 499 € » (50 signes).

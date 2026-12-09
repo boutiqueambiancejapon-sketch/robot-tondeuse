@@ -60,6 +60,21 @@ export function faqHub(f: FichesSite, items: ProduitA[], sujet: string, produit:
   return faq
 }
 
+/**
+ * Réponse directe en tête de liste (Search Console, 09/12/2026 : le chapô du classement décrivait la note sans dire
+ * quel modèle gagne). Calculée sur les notes et le dernier relevé : jamais périmée, rien d'écrit à la main.
+ * sujet : complément du pluriel (« 4K », « laser ») ; vide sur le classement.
+ */
+export function reponseListe(f: FichesSite, items: ProduitA[], sujet: string, produit: [string, string]): string {
+  const notes = items.filter((x) => x.note.note !== null).sort((a, b) => b.note.note! - a.note.note!)
+  const [a, b] = notes
+  if (!a) return ''
+  const p = prixV2(f, a.p)
+  const des = `${produit[1]}${sujet ? ` ${sujet}` : ''}`
+  const suite = b ? `, devant le ${b.nom} (${noteFr(b.note.note!)}/10)` : ''
+  return `Le ${a.nom} est le mieux noté des ${items.length} ${des} du site : ${noteFr(a.note.note!)}/10${p !== null ? `, à ${euros(p)} au dernier relevé` : ''}${suite}.`
+}
+
 /** Description longue du classement : le mieux noté de chaque tranche de budget, avec son prix du jour. */
 export function sectionsBudget(f: FichesSite, items: ProduitA[], produit: [string, string]): SectionC[] {
   const P = profilC()

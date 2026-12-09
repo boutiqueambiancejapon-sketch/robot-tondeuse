@@ -1,5 +1,5 @@
 {
-  "releve": "2026-12-07T20:10Z",
+  "releve": "2026-12-08T20:11Z",
   "produits": {
     "mammotion-luba-3-awd-5000": {
       "asin": "B0GR8MRCYC",
@@ -102,7 +102,8 @@
       "asin": "B0DT4975N8",
       "image": "https://m.media-amazon.com/images/I/31oW+1UYDCL._SL500_.jpg",
       "largeur": 500,
-      "hauteur": 500
+      "hauteur": 500,
+      "prix": 799
     },
     "segway-navimow-i205-awd": {
       "asin": "B0GRV87TPH",
@@ -222,7 +223,7 @@
       "image": "https://m.media-amazon.com/images/I/41vq-zns5BL._SL500_.jpg",
       "largeur": 500,
       "hauteur": 500,
-      "prix": 460
+      "prix": 414
     },
     "worx-landroid-l2000-wr155e": {
       "asin": "B07LFPKYC6",
@@ -248,7 +249,7 @@
       "image": "https://m.media-amazon.com/images/I/41z1jtO6YnL._SL500_.jpg",
       "largeur": 500,
       "hauteur": 361,
-      "prix": 1116.47
+      "prix": 1619.9
     },
     "worx-landroid-vision-ai-s250-wr202e": {
       "asin": "B0D9YDV4RF",
@@ -283,7 +284,7 @@
       "image": "https://m.media-amazon.com/images/I/41cl80UWosL._SL500_.jpg",
       "largeur": 500,
       "hauteur": 500,
-      "prix": 1093.03
+      "prix": 1059.22
     },
     "worx-landroid-vision-cloud-1200-m2-wr312e": {
       "asin": "B0GR5V9HVR",
@@ -372,14 +373,14 @@
       "image": "https://m.media-amazon.com/images/I/41t1mGYuDUL._SL500_.jpg",
       "largeur": 500,
       "hauteur": 386,
-      "prix": 535.65
+      "prix": 535.75
     },
     "gardena-smart-sileno-max-1500": {
       "asin": "B0DN24VR7F",
       "image": "https://m.media-amazon.com/images/I/41t1mGYuDUL._SL500_.jpg",
       "largeur": 500,
       "hauteur": 386,
-      "prix": 594.66
+      "prix": 595.56
     },
     "gardena-smart-sileno-max-800": {
       "asin": "B0DN25LKDQ",
@@ -457,7 +458,7 @@
       "image": "https://m.media-amazon.com/images/I/41uLtHNo+PL._SL500_.jpg",
       "largeur": 400,
       "hauteur": 500,
-      "prix": 1104.99
+      "prix": 799
     },
     "ecovacs-goat-a3000-lidar-pro": {
       "asin": "B0GGYYQLXL",
@@ -516,7 +517,7 @@
       "image": "https://m.media-amazon.com/images/I/41J6jurJ-9L._SL500_.jpg",
       "largeur": 500,
       "hauteur": 500,
-      "prix": 1148.04
+      "prix": 1159.02
     },
     "ecovacs-goat-g1-800": {
       "asin": "B0CQRD78P7",
@@ -541,14 +542,14 @@
       "image": "https://m.media-amazon.com/images/I/31nEdDPztsL._SL500_.jpg",
       "largeur": 500,
       "hauteur": 500,
-      "prix": 699.3
+      "prix": 998.99
     },
     "stiga-a-8v": {
       "asin": "B0GKH489HF",
       "image": "https://m.media-amazon.com/images/I/31nEdDPztsL._SL500_.jpg",
       "largeur": 500,
       "hauteur": 500,
-      "prix": 822.41
+      "prix": 1079
     },
     "stiga-a-10v": {
       "asin": "B0GKH77RLD",
@@ -597,7 +598,7 @@
       "image": "https://m.media-amazon.com/images/I/41cC4lA6JlL._SL500_.jpg",
       "largeur": 500,
       "hauteur": 500,
-      "prix": 849
+      "prix": 839
     },
     "sunseeker-v1": {
       "asin": "B0G59BMHNN",
@@ -618,7 +619,7 @@
       "image": "https://m.media-amazon.com/images/I/21ufySrur1L._SL500_.jpg",
       "largeur": 500,
       "hauteur": 500,
-      "prix": 1031.34
+      "prix": 1005.21
     },
     "mova-600-kit": {
       "asin": "B0DXFNG387",
@@ -645,7 +646,7 @@
       "image": "https://m.media-amazon.com/images/I/31QHlzMleVL._SL500_.jpg",
       "largeur": 500,
       "hauteur": 500,
-      "prix": 848
+      "prix": 748
     },
     "mova-lidax-ultra-1200": {
       "asin": "B0GK7F95NY",
@@ -698,7 +699,7 @@
       "image": "https://m.media-amazon.com/images/I/41iMcE9BeNL._SL500_.jpg",
       "largeur": 500,
       "hauteur": 500,
-      "prix": 514.43
+      "prix": 512.74
     },
     "einhell-freelexo-cam-plus-600": {
       "asin": "B0DCBVRY89",
@@ -711,7 +712,7 @@
   "accessoires": {
     "version": 1,
     "trouve": "2026-12-06T20:10Z",
-    "releve": "2026-12-07T20:10Z",
+    "releve": "2026-12-08T20:11Z",
     "rubriques": {
       "abris": [
         {
@@ -1398,7 +1399,7 @@
       },
       "B088C32FKW": {
         "image": "https://m.media-amazon.com/images/I/317AubpdEVL._SL500_.jpg",
-        "prix": 78.13
+        "prix": 83.31
       },
       "B0DW9FL2RC": {
         "image": "https://m.media-amazon.com/images/I/31KUuINiDLL._SL500_.jpg",

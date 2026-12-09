@@ -46,8 +46,9 @@ export const gabaritC: SiteC = {
   classement: {
     slug: 'meilleur-videoprojecteur',
     titre: 'Quel est le meilleur vidéoprojecteur ?',
-    description: 'Comparatif des meilleurs vidéoprojecteurs : luminosité ISO ou ANSI, 4K, latence en jeu, son et prix du jour chez Amazon et à la Fnac.',
-    intro: 'Note sur 10 tirée des fiches officielles : luminosité mesurée selon une norme (ISO ou ANSI), définition, latence en jeu, puissance des haut-parleurs et prix. Un critère non publié ne compte ni pour ni contre.',
+    title: 'Meilleur vidéoprojecteur',
+    description: 'Quel vidéoprojecteur acheter ? Chaque modèle noté sur 10 d’après sa fiche : lumens ISO ou ANSI, 4K, latence en jeu et prix du jour Fnac et Amazon.',
+    intro: 'La note vient des fiches officielles : lumens mesurés selon une norme (ISO ou ANSI), définition, latence en jeu, son et prix. Un critère non publié ne compte ni pour ni contre.',
   },
   usages: [
     {
@@ -57,7 +58,8 @@ export const gabaritC: SiteC = {
       tuile: 'Films, grande image',
       ancre: 'image=4k',
       titre: 'Meilleur vidéoprojecteur 4K',
-      description: 'Comparatif des meilleurs vidéoprojecteurs 4K : 4K native ou par décalage de pixels, lumens ISO, latence en jeu et prix du jour.',
+      reponse: '4K',
+      description: 'Vidéoprojecteur 4K : aucun modèle de la liste n’a de puce 4K native. Les lumens ISO, la pose et la latence en jeu départagent les notés, au prix du jour.',
       intro: 'Tous les modèles de cette liste affichent 3 840 × 2 160 points. Aucun n’a une puce 4K native : chacun décale ses pixels, ce que les marques écrivent dans leurs notes techniques. Ils se départagent donc sur la lumière, la pose et la latence.',
       regles: [{ champ: 'definition_px', min: 3840, texte: '4K annoncée, décalage de pixels compris' }],
       amazon: {
