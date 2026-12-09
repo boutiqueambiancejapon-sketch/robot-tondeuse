@@ -2,6 +2,15 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 09/12/2026, mercredi 10 h 30 (heure de Paris) — Rédaction QRT
+
+- **Search Console** (base `qrt`, 28 jours jusqu'au 08/12) : `/quel-robot-tondeuse-pour-400m2-guide-achat-2026` avait 1 736 impressions, 11 clics (0,6 %), position 7,1 ; les requêtes « sans fil » pèsent plus de 700 impressions. Title avant « 400 m² : quel robot tondeuse ? 6 modèles bien dimensionnés », après « Robot tondeuse 400 m² sans fil : 5 modèles et leur rôle » (55 signes).
+- **Guide 400 m² réécrit** au catalogue du 28/11 et au relevé Amazon du 08/12 : Mova ViAX 500 meilleur choix, Einhell FREELEXO CAM PLUS 600 petit budget (498 € sur Amazon), Worx Vision Cloud 500 m² RTK, Mammotion Yuka Mini 2 500 pentes, Navimow i205 AWD zones et 4G ; arbre « si… alors », tableau, FAQ. Retirés : prix non datés, Worx M500 à 389 €, Bosch Indego (plus vendus par Bosch). 6 ASIN contrôlés par le titre amazon.fr.
+- **Page neuve** `/hivernage-robot-tondeuse-mammotion` (1 450 mots) d'après les manuels LUBA 3 AWD (V4.0, 08/2026), LUBA mini 2 AWD 1000 (01/2026), LUBA 2 AWD et YUKA mini Vision (2025), et la garantie fr.mammotion.com, lus le 09/12. Reliée depuis le guide d'hivernage, la page Husqvarna et le guide de gamme Mammotion. Pas encore d'image de couverture.
+- **Titres** : 10 `seoTitle` de plus sous 65 signes (hiver d'abord : gel, câble, coût, nouveautés…) ; `dette.json` passe de 21 à 11.
+- Contrôles : types, lint 0 erreur, tests, `source-check`, construction, `apres-build` (pages-check, qa-visuel) : 0 erreur bloquante.
+- **Suite (moi)** : relire la Search Console des guides 600 et 400 m² dans 7 jours ; duel Ecovacs A1600 contre Yuka Mini 2 (478 impressions, position 9,6) ; guide 4 roues motrices (1 434, position 7,9) ; les 11 derniers titres longs. **Moteur produits** : H2 « Questions fréquentes » sans sujet aussi sur les pages neuves (alerte `faq-h2-sujet`).
+
 ## 09/12/2026, mercredi 8 h 15 (heure de Paris) — Rédaction vidéoprojecteur
 
 - **Search Console** (base `vp`, 6 au 8/12) : 336 impressions, 0 clic. « meilleur videoprojecteur » : 27 impressions sur `/meilleur-videoprojecteur` (position 24) et 6 sur l'accueil (position 19) ; `/videoprojecteur-4k` 47 impressions (position 13,8 sur « video projecteur 4k »).
