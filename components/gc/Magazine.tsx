@@ -9,11 +9,37 @@ import { dateFr } from '@/lib/ga/donnees'
 import { GUIDES } from '@/lib/gc/guides'
 import type { LienTheme, ThemeServi } from '@/lib/gc/themes'
 import { insecables } from '@/lib/gc/insecables'
+import { Mascotte } from './Mascotte'
 
 export const recents = (items: LienTheme[]) => [...items].sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''))
 
+/**
+ * Visuel de la carte : la couverture du guide (photo + mascotte dessinée, 09/12/2026), sinon les photos des modèles cités,
+ * sinon un repli dessiné (ciel de nuit et mascotte du site) : jamais un cadre vide.
+ */
 function Visuel({ it, grande }: { it: LienTheme; grande?: boolean }) {
+  const c = it.couverture
+  if (c) {
+    return (
+      <div className={`mag-visuel couv t-${it.theme?.slug ?? 'autre'}`}>
+        <Image src={c.src} alt={c.alt} width={c.width} height={c.height} sizes={grande ? '(min-width: 900px) 60vw, 100vw' : '(min-width: 900px) 30vw, 80vw'} loading="lazy" unoptimized />
+      </div>
+    )
+  }
   const imgs = (it.images ?? []).slice(0, it.duel ? 2 : grande ? 3 : 1)
+  if (!imgs.length) {
+    return (
+      <div className={`mag-visuel repli t-${it.theme?.slug ?? 'autre'}`} aria-hidden="true" data-repli="mascotte">
+        <svg className="mag-etoiles" viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice">
+          <path d="M126 14a12 12 0 1 0 10 18a10 10 0 1 1-10-18z" />
+          {[[18, 18], [44, 10], [70, 24], [100, 12], [148, 52], [22, 62], [140, 84]].map(([x, y]) => (
+            <circle key={`${x}-${y}`} cx={x} cy={y} r="1.3" />
+          ))}
+        </svg>
+        <Mascotte pose={it.duel ? 'loupe' : 'lunettes'} className="mag-mascotte" />
+      </div>
+    )
+  }
   return (
     <div className={`mag-visuel t-${it.theme?.slug ?? 'autre'}${it.duel ? ' duel' : ''}`} aria-hidden="true">
       {imgs.map((src, i) => (

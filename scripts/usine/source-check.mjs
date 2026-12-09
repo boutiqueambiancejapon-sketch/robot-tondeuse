@@ -21,7 +21,7 @@ if (!site) {
   process.exit(2)
 }
 const racine = path.resolve(path.dirname(new URL(import.meta.url).pathname), '../..')
-const DOSSIERS = { 'robot-tondeuse': ['content/articles'], videoprojecteur: ['niches/videoprojecteur/articles'], 'robot-aspirateur': [] }
+const DOSSIERS = { 'robot-tondeuse': ['content/articles'], videoprojecteur: ['niches/videoprojecteur/articles'], literie: ['niches/literie/articles'], 'robot-aspirateur': [] }
 const MODE = {
   'titre-long': 'dur',
   'titre-formule': 'dur',
@@ -32,6 +32,8 @@ const MODE = {
   'intertitre-etiquette': 'alerte',
   'moins-500-mots': 'alerte',
   'faq-sans-h3': 'dur',
+  // Couverture des guides (propriétaire, 09/12/2026) : sans image générée, la carte montre le repli dessiné.
+  'couverture-absente': 'alerte',
 }
 const FORMULES = /\(\s*20\d\d\s*\)|:\s*comparatif\b|\bcompar[ée]e?s?\b|\b(class|not)[ée]e?s sur 10\b|rang[ée]e?s par th[èe]me|guide ultime|tout ce qu.il faut savoir|\bd[ée]couvrez\b/i
 const CE_QUI = /\bce (qui|que|qu')/i
@@ -88,6 +90,20 @@ for (const d of ['app', 'components', 'lib', 'niches']) {
     const src = fs.readFileSync(path.join(racine, d, s), 'utf8')
     const e = EMOJI.exec(src)
     if (e) noter('emoji', `${d}/${s}`, `« ${e[0]} » ligne ${src.slice(0, e.index).split('\n').length}`)
+  }
+}
+
+// Couvertures des guides (09/12/2026) : un guide d'un site qui a un registre de couvertures sans image générée.
+{
+  const reg = path.join(racine, 'niches', site, 'couvertures.json')
+  const dir = path.join(racine, 'niches', site, 'articles')
+  if (fs.existsSync(reg) && fs.existsSync(dir)) {
+    const r = JSON.parse(fs.readFileSync(reg, 'utf8'))
+    for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.mdx'))) {
+      const slug = f.replace(/\.mdx$/, '')
+      if (/^(draft|brouillon):\s*true/m.test(fs.readFileSync(path.join(dir, f), 'utf8'))) continue
+      if (!r[slug] || !fs.existsSync(path.join(racine, 'public/images', site, 'guides', `${slug}.webp`))) noter('couverture-absente', slug, `lancer node scripts/gc/couvertures-guides.mjs ${site} --slug ${slug} (une image)`)
+    }
   }
 }
 

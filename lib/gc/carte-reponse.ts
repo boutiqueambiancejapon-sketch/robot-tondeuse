@@ -7,7 +7,12 @@
 import { readFileSync } from 'fs'
 import path from 'path'
 
-export type CarteReponse = { question: string; reponse: string; detail: string }
+/**
+ * Retour du propriétaire (09/12/2026, carte « bébé ») : la réponse est une phrase courte lisible en grand (« Un matelas
+ * ferme, à la taille exacte du lit »), pas un mot seul ; une ligne de détail ; la source en petite mention (« Recommandation
+ * HAS »), jamais de référence entre parenthèses ; la mascotte occupe un tiers de la carte dans une pose liée au sujet.
+ */
+export type CarteReponse = { question: string; reponse: string; detail: string; source?: string; pose?: string }
 
 export const CARTE_REPONSE_TAILLE = { width: 1200, height: 630 } as const
 
@@ -16,40 +21,16 @@ export const CARTE_REPONSE_TAILLE = { width: 1200, height: 630 } as const
  * carte large réduite à 358 px rendait la réponse trop grosse et mal coupée (« 5 à 7 sur » puis « 10 » seul).
  */
 export type FormatCarte = 'large' | 'carre'
-export const FORMATS_CARTE: Record<FormatCarte, { width: number; height: number; pad: number; mascotte: number; question: number; detail: number; pied: number; reponseMax: number }> = {
-  large: { width: 1200, height: 630, pad: 60, mascotte: 190, question: 40, detail: 34, pied: 26, reponseMax: 150 },
-  carre: { width: 1080, height: 864, pad: 72, mascotte: 230, question: 56, detail: 44, pied: 30, reponseMax: 124 },
+export const FORMATS_CARTE: Record<FormatCarte, { width: number; height: number; pad: number; mascotte: number; question: number; detail: number; pied: number; reponseMax: number; reponseMin: number }> = {
+  large: { width: 1200, height: 630, pad: 52, mascotte: 420, question: 32, detail: 28, pied: 22, reponseMax: 74, reponseMin: 44 },
+  carre: { width: 1080, height: 864, pad: 60, mascotte: 400, question: 42, detail: 34, pied: 26, reponseMax: 88, reponseMin: 56 },
 }
 /** Pas de mot seul en fin de texte : les deux derniers mots restent ensemble (« sur le ventre » et non « … le / ventre »). */
-export const sansVeuve = (t: string) => t.replace(/ (\S+)$/, '\u00a0$1').replace(/ ([?!;:])/g, '\u00a0$1')
-
-/** Écart entre la réponse et la mascotte, posées sur la même ligne. */
-export const ECART_MASCOTTE = 36
+export const sansVeuve = (t: string) => t.replace(/(\d) (?=\S)/g, '$1\u00a0').replace(/ (\S+)$/, '\u00a0$1').replace(/ ([?!;:])/g, '\u00a0$1')
 
 const INSECABLE = '\u00a0'
 const NOMBRE = /^[\d.,]+$/
 const COURT = (m: string) => m.length <= 2 && !NOMBRE.test(m)
-
-/**
- * Groupes insécables de la réponse : on ne coupe qu'entre un nombre et un mot d'au moins 3 lettres suivi d'un autre
- * nombre (« 5 à 7 | sur 10 »).
- * Toutes les autres espaces collent leurs voisins (« 5 à 7 », « sur 10 », « 2,66 m », « 6 ans »). Sans nombre, on coupe
- * partout sauf après un mot de 1 ou 2 lettres (« La main | ne passe | pas »).
- */
-export function groupesReponse(reponse: string): string[] {
-  const mots = reponse.trim().split(/\s+/)
-  const chiffre = mots.some((m) => NOMBRE.test(m))
-  const out: string[] = [mots[0]]
-  for (let i = 1; i < mots.length; i++) {
-    const a = mots[i - 1]
-    const b = mots[i]
-    const coupe = chiffre ? NOMBRE.test(a) && b.length >= 3 && !NOMBRE.test(b) && mots.slice(i + 1).some((m) => NOMBRE.test(m)) : !COURT(a)
-    if (coupe) out.push(b)
-    else out[out.length - 1] += `${INSECABLE}${b}`
-  }
-  return out
-}
-
 /** Largeur d'un texte en « em » pour la police grasse de la réponse (approximation par famille de signes). */
 export function largeurEm(t: string): number {
   let w = 0
@@ -57,38 +38,71 @@ export function largeurEm(t: string): number {
   return w
 }
 
-/**
- * Lignes et taille de la réponse pour une largeur donnée : une seule ligne si elle tient à 80 % de la taille maximale,
- * sinon deux lignes équilibrées coupées entre deux groupes. La taille s'adapte à la ligne la plus longue.
- */
-export function miseEnPageReponse(reponse: string, largeur: number, max: number): { lignes: string[]; taille: number } {
-  const g = groupesReponse(reponse)
-  const une = g.join(' ')
-  const t1 = Math.min(max, largeur / largeurEm(une))
-  if (g.length === 1 || t1 >= max * 0.8) return { lignes: [une], taille: Math.floor(t1) }
-  let mieux: { lignes: string[]; taille: number } = { lignes: [une], taille: Math.floor(t1) }
-  for (let i = 1; i < g.length; i++) {
-    const l = [g.slice(0, i).join(' '), g.slice(i).join(' ')]
-    const t = Math.min(max, largeur / Math.max(...l.map(largeurEm)))
-    if (t > mieux.taille) mieux = { lignes: l, taille: Math.floor(t) }
-  }
-  return mieux
-}
+/** Longueurs maximales : réponse lisible en grand sur 3 lignes, détail sur 2 lignes au plus, source en mention courte. */
+export const LIMITES_CARTE = { question: 90, reponse: 60, detail: 110, source: 40 } as const
 
-/** Carte du frontmatter, ou null si un champ manque ou si la réponse est trop longue pour se lire en gros. */
+/** Carte du frontmatter, ou null si un champ manque, si un texte est trop long ou porte une référence entre parenthèses. */
 export function carteReponseDe(x: unknown): CarteReponse | null {
   if (!x || typeof x !== 'object') return null
-  const { question, reponse, detail } = x as Record<string, unknown>
+  const { question, reponse, detail, source, pose } = x as Record<string, unknown>
   if (typeof question !== 'string' || typeof reponse !== 'string' || typeof detail !== 'string') return null
-  if (!question.trim() || !reponse.trim() || reponse.length > 24 || question.length > 90 || detail.length > 140) return null
-  return { question: question.trim(), reponse: reponse.trim(), detail: detail.trim() }
+  const L = LIMITES_CARTE
+  if (!question.trim() || !reponse.trim() || reponse.length > L.reponse || question.length > L.question || detail.length > L.detail) return null
+  if (source !== undefined && (typeof source !== 'string' || source.length > L.source)) return null
+  return { question: question.trim(), reponse: reponse.trim(), detail: detail.trim(), ...(typeof source === 'string' && source.trim() ? { source: source.trim() } : {}), ...(typeof pose === 'string' && pose ? { pose } : {}) }
+}
+
+/** Défauts de rédaction d'une carte (contrôle des sources) : référence entre parenthèses, réponse d'un seul mot. */
+export function defautsCarte(c: CarteReponse): string[] {
+  const d: string[] = []
+  for (const [k, v] of [['reponse', c.reponse], ['detail', c.detail]] as const) if (/\([^)]*\d{4}[^)]*\)/.test(v)) d.push(`${k} : référence entre parenthèses (mettre la source dans « source »)`)
+  if (!/\s/.test(c.reponse.trim())) d.push('reponse : un mot seul ne répond pas, écrire une phrase courte')
+  return d
+}
+
+/** Unité ou petit mot qui suit un nombre (« 6 ans », « 60 cm », « 7 sur 10 », « 100 nuits ») ; « 10 pour » se coupe. */
+const UNITE = (b: string) => { const m = b.replace(/[,.;:!?»]+$/, ''); return m.length <= 3 || /^(nuits?|mois|pouces?|euros?|kilos?|ans?)$/.test(m) }
+const COLLE_SUIVANT = (a: string, b: string) => (NOMBRE.test(a) && UNITE(b)) || COURT(a) || (a.replace(/[,.]$/, '').length <= 3 && NOMBRE.test(b)) || /^[«]$/.test(a) || /^[»?!:;]$/.test(b)
+
+/** Groupes d'une phrase de réponse : un nombre reste avec son unité, un petit mot avec le suivant (« à la », « sur 10 »). */
+export function groupesPhrase(t: string): string[] {
+  const mots = t.trim().split(/\s+/)
+  const out = [mots[0]]
+  for (let i = 1; i < mots.length; i++) {
+    if (COLLE_SUIVANT(mots[i - 1], mots[i])) out[out.length - 1] += `${INSECABLE}${mots[i]}`
+    else out.push(mots[i])
+  }
+  return out
+}
+
+/**
+ * Lignes et taille d'une phrase en gros : la plus grande taille (≤ max) pour laquelle la coupe au mot tient en `lignesMax`
+ * lignes dans `largeur`. `em` corrige la largeur de la police (sérif de titre un peu plus large que la grotesque).
+ */
+export function phraseEnGros(t: string, largeur: number, max: number, min: number, lignesMax = 3, em = 1): { lignes: string[]; taille: number } {
+  const g = groupesPhrase(t)
+  const coupe = (taille: number) => {
+    const lignes: string[] = []
+    for (const m of g) {
+      const der = lignes[lignes.length - 1]
+      if (der !== undefined && largeurEm(`${der} ${m}`) * em * taille <= largeur) lignes[lignes.length - 1] = `${der} ${m}`
+      else lignes.push(m)
+    }
+    return lignes
+  }
+  for (let taille = max; taille >= min; taille -= 2) {
+    const l = coupe(taille)
+    if (l.length <= lignesMax && l.every((x) => largeurEm(x) * em * taille <= largeur)) return { lignes: l, taille }
+  }
+  return { lignes: coupe(min), taille: min }
 }
 
 /** Adresse lisible de l'image : /img/reponse/<slug du guide>.png (large) ou <slug>-carre.png (iPhone). */
 export const cheminCarteReponse = (slug: string, format: FormatCarte = 'large') => `/img/reponse/${slug}${format === 'carre' ? '-carre' : ''}.png`
 
 /** Texte alternatif : la question puis la réponse et son détail. */
-export const altCarteReponse = (c: CarteReponse) => `${c.question} ${c.reponse}, ${c.detail}`
+export const altCarteReponse = (c: CarteReponse) => `${c.question} ${c.reponse}. ${majuscule(c.detail).replace(/\.$/, '')}.${c.source ? ` ${c.source}.` : ''}`
+const majuscule = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 
 /** Couleurs du thème du site (variables --c-* de niches/<site>/theme.css), pour l'image où le CSS n'est pas lu. */
 export function paletteSite(site: string): (nom: string) => string {

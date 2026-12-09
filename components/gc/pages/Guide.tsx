@@ -4,7 +4,7 @@
  * JSON-LD Article, BreadcrumbList et FAQPage : lib/gc/guides.ts jsonLdGuide. Tout est rendu côté serveur.
  */
 import Link from 'next/link'
-import { altCarteReponse, CARTE_REPONSE_TAILLE, carteReponseDe, cheminCarteReponse, FORMATS_CARTE } from '@/lib/gc/carte-reponse'
+import { altCarteReponse, carteReponseDe, cheminCarteReponse } from '@/lib/gc/carte-reponse'
 import { dateFr } from '@/lib/ga/donnees'
 import { GUIDES, guidesLies, jsonLdGuide, produitPousse, type Guide } from '@/lib/gc/guides'
 import { extractToc } from '@/lib/toc'
@@ -20,10 +20,9 @@ import type { ThemeGuidesC } from '@/lib/gc/types'
 import { EnBrefGuide, FaqGuide, ListeGuides, SommaireCote, SommaireHaut } from './GuideParties'
 import { Bento, CarteMag, Derniers, RangeeTheme, recents, Rubriques } from '../Magazine'
 import { insecables } from '@/lib/gc/insecables'
+import { CarteReponseImage } from '../CarteReponseImage'
 
 /** `pilier` : page servie à la racine (« Bien choisir ») avec ce gabarit ; fil d'Ariane Accueil › nom. */
-/** Dossier de l'aperçu statique (APERCU_BASE) : next/image ne l'ajoute pas à une adresse en texte (même règle que lib/gc/cartes.ts). */
-const BASE_APERCU = process.env.APERCU_BASE && /^\/[a-z0-9-]+$/.test(process.env.APERCU_BASE) ? process.env.APERCU_BASE : ''
 
 type Props = { f: FichesSite; g: Guide; content: string; tous: Guide[]; siteUrl: string; siteName: string; theme: ThemeGuidesC | null; pilier?: { chemin: string; nom: string } }
 
@@ -58,14 +57,7 @@ export async function GuideArticleC({ f, g, content, tous, siteUrl, siteName, th
             {/* Titre dans la colonne de gauche : le sommaire collant de droite monte à sa hauteur (pas de vide à côté du H1). */}
             <header className="g-tete">
               <h1>{insecables(g.h1 ?? g.title)}</h1>
-              {carte && (
-                // Carré sur iPhone, large au-delà : même dessin que l'image de partage, réponse lisible à 390 px.
-                <picture>
-                  <source media="(max-width: 640px)" srcSet={`${BASE_APERCU}${cheminCarteReponse(g.slug, 'carre')}`} width={FORMATS_CARTE.carre.width} height={FORMATS_CARTE.carre.height} />
-                  {/* eslint-disable-next-line @next/next/no-img-element -- <picture> : next/image ne gère pas deux formats d'image */}
-                  <img className="g-carte-reponse" src={`${BASE_APERCU}${cheminCarteReponse(g.slug)}`} alt={altCarteReponse(carte)} width={CARTE_REPONSE_TAILLE.width} height={CARTE_REPONSE_TAILLE.height} fetchPriority="high" />
-                </picture>
-              )}
+              {carte && <CarteReponseImage slug={g.slug} carte={carte} />}
               <p className="chapo">{g.chapo ?? g.description}</p>
               <p className="maj">
                 {pilier && !g.updatedAt ? 'Prix relevés le ' : 'Mis à jour le '}

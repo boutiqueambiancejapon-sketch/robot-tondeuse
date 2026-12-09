@@ -1,7 +1,8 @@
 /**
  * Lolo, la mascotte de Quel matelas choisir : un loir (« dormir comme un loir »), proposé par le propriétaire le 08/12/2026.
  * Il change selon la page : endormi dans son plaid avec des « z » (logo, accueil, outils), loupe sur les listes, mètre
- * ruban sur les fiches. Dessin SVG en formes simples, couleurs du thème seulement ; `palette` pour l'image carte
+ * ruban sur les fiches ; « berceau » (borde un petit lit) et « balance » (sur un pèse-personne) pour les cartes réponse ;
+ * toute autre pose = éveillé. Dessin SVG en formes simples, couleurs du thème seulement ; `palette` pour l'image carte
  * réponse, où les variables CSS ne sont pas lues. Aucune image générée.
  */
 const varC = (c: string) => `var(--c-${c})`
@@ -59,6 +60,28 @@ export function DodoDessin({ pose = 'lunettes', palette }: { pose?: string; pale
           <circle cx="49" cy="48" r="7" style={s('blanc')} />
           <circle cx="49" cy="48" r="7" style={t('nuit', 2.6)} />
           <path d="M54 53l6 6" style={t('nuit', 3.6)} />
+        </>
+      )}
+      {pose === 'berceau' && (
+        <>
+          {/* Lolo borde un petit lit à barreaux : matelas ferme et drap-housse seuls, rien d'autre dans le lit (règle HAS). */}
+          <rect x="4" y="51" width="56" height="9" rx="2" style={s('blanc')} />
+          <rect x="4" y="51" width="56" height="3" rx="1.5" style={s('loir-ventre')} />
+          <path d="M10 48v14M17 48v14M24 48v14M31 48v14M38 48v14M45 48v14M52 48v14" style={t('ligne-forte', 2.2)} />
+          <rect x="2" y="45" width="60" height="4" rx="2" style={s('ligne-forte')} />
+          <rect x="2" y="59" width="60" height="3.5" rx="1.75" style={s('ligne-forte')} />
+          <ellipse cx="22" cy="45.5" rx="3.4" ry="2.4" style={s('loir')} />
+          <ellipse cx="35" cy="45.5" rx="3.4" ry="2.4" style={s('loir')} />
+        </>
+      )}
+      {pose === 'balance' && (
+        <>
+          {/* Lolo sur un pèse-personne au cadran sans chiffres. */}
+          <rect x="10" y="54" width="42" height="8" rx="3" style={s('rose')} />
+          <circle cx="31" cy="58" r="2.8" style={s('blanc')} />
+          <path d="M31 58l1.6-1.6" style={t('nuit', .8)} />
+          <ellipse cx="22" cy="54.5" rx="4" ry="2" style={s('loir-fonce')} />
+          <ellipse cx="38" cy="54.5" rx="4" ry="2" style={s('loir-fonce')} />
         </>
       )}
       {pose === 'telecommande' && (

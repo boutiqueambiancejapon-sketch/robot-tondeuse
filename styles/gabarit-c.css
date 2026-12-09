@@ -399,6 +399,14 @@
 .gc .mag-visuel.t-comparer{border-bottom-color: var(--c-tomate);}
 .gc .mag-visuel img{width: auto; height: 100%; max-width: 46%; object-fit: contain; mix-blend-mode: multiply;}
 .gc .mag-carte.grande .mag-visuel img{max-width: 32%;}
+/* Couverture du guide (photo + mascotte, 09/12/2026) : bord à bord ; repli dessiné quand elle manque (jamais un cadre vide). */
+.gc .mag-visuel.couv{padding: 0; overflow: hidden;}
+.gc .mag-visuel.couv img{width: 100%; height: 100%; max-width: none; object-fit: cover; mix-blend-mode: normal;}
+.gc .mag-carte.grande .mag-visuel.couv img{max-width: none;}
+.gc .mag-visuel.repli{background: linear-gradient(160deg, var(--c-nuit), var(--c-nuit-2, var(--c-nuit))); overflow: hidden;}
+.gc .mag-visuel.repli .mag-etoiles{position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--c-mais);}
+.gc .mag-visuel.repli .mag-etoiles circle{opacity: .7;}
+.gc .mag-visuel.repli .mag-mascotte{position: relative; width: auto; height: 78%; max-width: 60%;}
 .gc .mag-visuel .vs{position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); background: var(--c-nuit); color: var(--c-mais); font-weight: 800; border-radius: 999px; padding: 4px 10px; font-size: .85rem;}
 .gc .mag-rangee{margin: 0 0 30px;}
 .gc .mag-rangee-tete{display: flex; justify-content: space-between; align-items: baseline; gap: 12px;}
@@ -516,6 +524,12 @@
    « 3 modèles » en fin de guide avec le hub et l'envoi par e-mail, fiche récap à recevoir. Couleurs du thème seulement. */
 .gc .g-carte-actions{display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 4px;}
 .gc .g-carte-actions .btn{margin-top: 0;}
+.gc .hub-carte-reponse{margin: 4px 0 18px;}
+/* Facettes : carte réponse et « mieux noté » côte à côte sur grand écran (pas de vide à droite de la carte). */
+.gc .hub-duo{display: grid; gap: 18px; margin: 4px 0 18px;}
+.gc .hub-duo > *{margin: 0;}
+@media (min-width: 1100px){ .gc .hub-duo{grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center;} .gc .hub-duo .g-carte-reponse{max-width: none;} }
+.gc .hub-carte-reponse .g-carte-reponse{margin: 0;}
 .gc .g-carte-reponse{display: block; width: 100%; max-width: 720px; height: auto; margin: 14px 0 4px; border-radius: var(--c-r);}
 .gc .g-tete picture{display: block;}
 .gc .g-reco{margin-top: 20px; padding: 14px; background: var(--c-mais-clair); border-radius: var(--c-r);}

@@ -7,7 +7,7 @@ import { produitsA } from '@/lib/ga/donnees'
 import { carteAutre, carteProduit, donneesComparateur } from '@/lib/gc/cartes'
 import { tientRegleC, adresseMarqueC, autresMarqueC, budgetsServis, listeRecul, listeUsage, marquesServiesC, produitsMarqueC, usagesServis, valeursSalon } from '@/lib/gc/donnees'
 import { h1Facette, rangFacette } from '@/lib/gc/facettes'
-import { faqHub, reponseListe, sectionsBudget } from '@/lib/gc/hub'
+import { carteFacette, faqHub, reponseListe, sectionsBudget } from '@/lib/gc/hub'
 import { sectionsIndexMarques, sectionsMarque } from '@/lib/gc/marque-texte'
 import { imageA, metres } from '@/lib/gc/salon'
 import type { PageReculC, PageUsageC, SiteC } from '@/lib/gc/types'
@@ -64,7 +64,7 @@ export function UsageC({ c, f, u }: { c: SiteC; f: FichesSite; u: PageUsageC }) 
           {u.amazon && <AmazonHub c={c} f={f} a={u.amazon} />}
           {u.budget !== undefined && <LiensBudgets c={c} f={f} sauf={u.slug} titre="Les autres budgets" />}
         </>
-      } sections={u.sections} faq={u.faq} slug={u.slug} />
+      } sections={u.sections} faq={u.faq} slug={u.slug} carte={carteFacette(items, u)} />
 }
 
 export function ReculC({ c, f, r }: { c: SiteC; f: FichesSite; r: PageReculC }) {
