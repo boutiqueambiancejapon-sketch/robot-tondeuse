@@ -49,7 +49,8 @@ export async function GET(_req: Request, { params }: { params: Promise<{ file: s
   const fonts = await loadOgFonts(polices ? [...polices.fichiers] : OG_FONTS)
   // Mascotte : un tiers de la largeur (large) ; à droite du détail (carré).
   const largeurTexte = carre ? F.width - 2 * F.pad : F.width - 2 * F.pad - F.mascotte - 24 + F.pad / 2
-  const rep = phraseEnGros(c.reponse, largeurTexte, F.reponseMax, F.reponseMin, 3, polices ? 0.98 : 1.04)
+  // Réponse très courte (« 2,66 m ») : une ligne, plus grande encore.
+  const rep = phraseEnGros(c.reponse, largeurTexte, c.reponse.length <= 12 ? Math.round(F.reponseMax * 1.6) : F.reponseMax, F.reponseMin, 3, polices ? 0.98 : 1.04)
   // Nom et domaine identiques (« Quel matelas choisir » = quel-matelas-choisir.com) : le domaine seul, sans redite.
   const pied = niche.domain.replace(/\.[a-z]+$/, '').replace(/-/g, ' ') === niche.siteName.toLowerCase() ? niche.domain : `${niche.siteName} · ${niche.domain}`
   const mascotte = (
