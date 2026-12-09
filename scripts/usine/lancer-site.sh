@@ -8,6 +8,7 @@
 #     --dry-run  rien n'est écrit : on lit l'état du serveur et on affiche ce qui serait fait
 #     --ouvrir   étape 6 : ouverture à Google, seulement avec l'accord écrit du propriétaire (voir plus bas) et garde-fous verts
 #     --ref      site existant dont on copie les réglages communs (défaut : videoprojecteur, le site de référence)
+#     --creneau-redacteur HH:MM  passage du rédacteur (heure de Paris) choisi à la main après lecture des tâches planifiées
 #     --redacteur  nom court du rédacteur dans le centre de contrôle (« 4 · Rédaction · <nom> ») ; défaut : nom du site
 #
 # Ce que le script fait lui-même (sans sudo) : l'étude (étape 0) et les fichiers du lancement dans deploy/lancement/<site>/
@@ -20,7 +21,7 @@ set -euo pipefail
 SITE=${1:-}; DOMAINE=${2:-}
 [[ -n "$SITE" && -n "$DOMAINE" && "$SITE" != --* && "$DOMAINE" != --* ]] || { sed -n '2,12p' "$0"; exit 2; }
 shift 2
-DRY=0; OUVRIR=0; PORT=''; BASE=''; REF=videoprojecteur; REDACTEUR=''
+DRY=0; OUVRIR=0; PORT=''; BASE=''; REF=videoprojecteur; REDACTEUR=''; SLOT_FORCE=''
 while [[ $# -gt 0 ]]; do
   case $1 in
     --dry-run) DRY=1 ;;
@@ -29,6 +30,7 @@ while [[ $# -gt 0 ]]; do
     --base) BASE=$2; shift ;;
     --ref) REF=$2; shift ;;
     --redacteur) REDACTEUR=$2; shift ;;
+    --creneau-redacteur) SLOT_FORCE=$2; shift ;;
     *) echo "Option inconnue : $1"; exit 2 ;;
   esac
   shift
@@ -150,6 +152,9 @@ if [[ "$A" == "$IP" ]]; then deja "DNS : $DOMAINE → $IP$([[ "$W" == "$IP" ]] &
 elif [[ -n "$A" ]]; then
   session "DNS : $DOMAINE pointe vers $A. Si le domaine est dans le compte Cloudflare : ~/Toutou/deploy/dns.sh lister --zone=$DOMAINE puis « modifier A @ $IP --zone=$DOMAINE --appliquer » et « ajouter CNAME www $DOMAINE --zone=$DOMAINE --appliquer »"
   info "si « zone introuvable » : le domaine n'est pas dans le compte Cloudflare, geste du propriétaire"
+elif dig +short NS "$DOMAINE" 2>/dev/null | grep -q 'ns\.cloudflare\.com'; then
+  # Domaine acheté et zone chez Cloudflare, sans adresse : la session principale pose A et www (dns.sh sauvegarde la zone avant).
+  session "DNS : bash ~/Toutou/deploy/dns.sh ajouter A @ $IP --zone=$DOMAINE --appliquer puis bash ~/Toutou/deploy/dns.sh ajouter CNAME www $DOMAINE --zone=$DOMAINE --appliquer (enregistrements « DNS only »)"
 else
   proprio "acheter $DOMAINE (ou l'ajouter au compte Cloudflare) ; ensuite la session principale pose le DNS avec ~/Toutou/deploy/dns.sh --zone=$DOMAINE"
 fi
@@ -234,7 +239,7 @@ creneau_redacteur() {
   echo 16:00
 }
 if [[ -n "$REDAC" ]]; then deja "rédacteur : $REDAC"; SLOT_REDAC=$(grep -oP 'passage \K\d\d:\d\d' <<<"$REDAC")
-else SLOT_REDAC=$(creneau_redacteur); session "créer le rédacteur « 4 · Rédaction · $REDACTEUR », passage à $SLOT_REDAC (heure de Paris) : sqlite3 $CTRL_DB < $OUT/redacteur.sql"; fi
+else SLOT_REDAC=${SLOT_FORCE:-$(creneau_redacteur)}; session "créer le rédacteur « 4 · Rédaction · $REDACTEUR », passage à $SLOT_REDAC (heure de Paris) : sqlite3 $CTRL_DB < $OUT/redacteur.sql"; fi
 
 # ======================================================================================================================
 titre "Étape 6 · ouverture à Google"
