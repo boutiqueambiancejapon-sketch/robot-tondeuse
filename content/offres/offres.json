@@ -1,8 +1,8 @@
 {
   "bosch-indego-xs-300": {
     "cdiscount": {
-      "prix": 574.96,
-      "url": "https://www.awin1.com/pclick.php?p=46921271590&a=1112904&m=6948",
+      "prix": 572.94,
+      "url": "https://www.awin1.com/pclick.php?p=46638803709&a=1112904&m=6948",
       "nom": "Robot tondeuse Indego XS 300",
       "date": "2026-12-09"
     }
@@ -95,6 +95,14 @@
       "date": "2026-12-09"
     }
   },
+  "nom:einhell freelexo cam plus 600": {
+    "cdiscount": {
+      "prix": 568.86,
+      "url": "https://www.awin1.com/pclick.php?p=46996221229&a=1112904&m=6948",
+      "nom": "Einhell Professional Robot Tondeuse FREELEXO CAM plus 600 PXC (18V 600 m²) Avec Batterie 4 0Ah et Chargeur",
+      "date": "2026-12-09"
+    }
+  },
   "nom:gardena sileno minimo 250": {
     "cdiscount": {
       "prix": 359.55,
@@ -183,6 +191,14 @@
       "date": "2026-12-09"
     }
   },
+  "nom:segway navimow i205 awd": {
+    "cdiscount": {
+      "prix": 899,
+      "url": "https://www.awin1.com/pclick.php?p=43949255404&a=1112904&m=6948",
+      "nom": "Segway Navimow i205 AWD Robot tondeuse sans fil périphérique 500 m² NRTK+Vision Cartographie automatique Trois roues motrices",
+      "date": "2026-12-09"
+    }
+  },
   "nom:segway navimow i210 lidar pro": {
     "cdiscount": {
       "prix": 1798,
@@ -224,7 +240,7 @@
     },
     "fnac": {
       "prix": 499.99,
-      "url": "https://www.awin1.com/pclick.php?p=45436157432&a=1112904&m=12665",
+      "url": "https://www.awin1.com/pclick.php?p=45438828712&a=1112904&m=12665",
       "nom": "Robot tondeuse Sunseeker V1 300 M2 Noir",
       "date": "2026-12-09"
     }
@@ -246,7 +262,7 @@
     },
     "fnac": {
       "prix": 499.99,
-      "url": "https://www.awin1.com/pclick.php?p=45436157432&a=1112904&m=12665",
+      "url": "https://www.awin1.com/pclick.php?p=45438828712&a=1112904&m=12665",
       "nom": "Robot tondeuse Sunseeker V1 300 M2 Noir",
       "date": "2026-12-09"
     }
