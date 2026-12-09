@@ -21,9 +21,10 @@ import type { ThemeGuidesC } from '@/lib/gc/types'
 import { EnBrefGuide, FaqGuide, ListeGuides, SommaireCote, SommaireHaut } from './GuideParties'
 import { Bento, CarteMag, Derniers, RangeeTheme, recents, Rubriques } from '../Magazine'
 
-type Props = { f: FichesSite; g: Guide; content: string; tous: Guide[]; siteUrl: string; siteName: string; theme: ThemeGuidesC | null }
+/** `pilier` : page servie à la racine (« Bien choisir ») avec ce gabarit ; fil d'Ariane Accueil › nom. */
+type Props = { f: FichesSite; g: Guide; content: string; tous: Guide[]; siteUrl: string; siteName: string; theme: ThemeGuidesC | null; pilier?: { chemin: string; nom: string } }
 
-export async function GuideArticleC({ f, g, content, tous, siteUrl, siteName, theme }: Props) {
+export async function GuideArticleC({ f, g, content, tous, siteUrl, siteName, theme, pilier }: Props) {
   const toc = extractToc(content)
   const achat = produitPousse(f, g.produits)
   // CRO (08/12/2026) : le modèle poussé par la barre d'achat revient en encart dans le premier tiers du corps.
@@ -36,12 +37,12 @@ export async function GuideArticleC({ f, g, content, tous, siteUrl, siteName, th
   const maj = g.updatedAt ?? g.publishedAt
   return (
     <main id="main-content" className={achat ? 'g-avec-barre' : undefined}>
-      {jsonLdGuide(g, { siteUrl, siteName, theme, carte: carte ? { url: cheminCarteReponse(g.slug), alt: altCarteReponse(carte) } : null }).map((j) => (
+      {jsonLdGuide(g, { siteUrl, siteName, theme, pilier, carte: carte ? { url: cheminCarteReponse(g.slug), alt: altCarteReponse(carte) } : null }).map((j) => (
         <script key={String(j['@type'])} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(j).replace(/</g, "\\u003c") }} />
       ))}
       <div className="wrap">
         <nav className="ariane" aria-label="Fil d’Ariane">
-          <Link href="/">Accueil</Link> / <Link href={`/${GUIDES}`}>Guides</Link>
+          <Link href="/">Accueil</Link> / {pilier ? pilier.nom : <Link href={`/${GUIDES}`}>Guides</Link>}
           {theme && (
             <>
               {' '}
@@ -59,7 +60,8 @@ export async function GuideArticleC({ f, g, content, tous, siteUrl, siteName, th
               )}
               <p className="chapo">{g.chapo ?? g.description}</p>
               <p className="maj">
-                Mis à jour le {dateFr(maj)}
+                {pilier && !g.updatedAt ? 'Prix relevés le ' : 'Mis à jour le '}
+                {dateFr(maj)}
                 {g.readingTimeMin ? ` · ${g.readingTimeMin} min de lecture` : ''}
               </p>
             </header>

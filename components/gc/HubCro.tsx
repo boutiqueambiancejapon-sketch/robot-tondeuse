@@ -183,22 +183,5 @@ export function BarreListe({ f, items }: { f: FichesSite; items: ProduitA[] }) {
   return r ? <BarreAchatGuide x={r.x} offre={r.offre} /> : null
 }
 
-/** Sections de texte en bandes colorées numérotées (même rythme que les guides). */
-export function SectionsBandes({ sections }: { sections: { h2: string; p: string[] }[] }) {
-  if (!sections.length) return null
-  return (
-    <div className="h-sections">
-      {sections.map((s, i) => (
-        <section key={s.h2} className={`h-bande h-bande-${i % 2 ? 'b' : 'a'}`}>
-          <span className="g-num" aria-hidden="true">
-            {String(i + 1).padStart(2, '0')}
-          </span>
-          <h2>{s.h2}</h2>
-          {s.p.map((p) => (
-            <p key={p.slice(0, 40)}>{p}</p>
-          ))}
-        </section>
-      ))}
-    </div>
-  )
-}
+/** Sections de texte en bandes colorées numérotées (même rythme que les guides) : le composant commun des pages. */
+export { Sections as SectionsBandes } from './pages/Liste'

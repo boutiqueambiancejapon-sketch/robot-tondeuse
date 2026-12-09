@@ -4,7 +4,7 @@ import 'server-only'
  */
 import { estOutil, idsSelection, SELECTION, seuilDe, type ChoixSeuil, type Outil } from '@/lib/alertes/regles'
 import { quoiAlertePrix, quoiComparatif, quoiFicheGuide, quoiOffresFlash } from '@/lib/alertes/textes'
-import { dossierGuides, guideDe } from '@/lib/gc/guides'
+import { dossierGuides, dossierPages, guideDe } from '@/lib/gc/guides'
 import { isValidEmail } from '@/lib/newsletter/brevo'
 import { siteActif } from '@/niches'
 import { produitAlerte, produitsAlerte } from './produits'
@@ -34,7 +34,7 @@ export function rubriqueDe(cible: string): { id: string; nom: string } | null {
 /** Guide du site actif pour la fiche récap (cible = slug du guide), ou null. */
 export function guideRecap(slug: string) {
   if (!/^[a-z0-9-]{3,100}$/.test(slug)) return null
-  return guideDe(dossierGuides(siteActif.id), slug)
+  return guideDe(dossierGuides(siteActif.id), slug) ?? guideDe(dossierPages(siteActif.id), slug)
 }
 
 export function lireDemande(d: Record<string, unknown>): DemandeLue | 'invalide' | 'consentement' | 'cible' {

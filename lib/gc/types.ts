@@ -17,7 +17,8 @@ export type RegleC = { champ: string; min?: number; max?: number; egal?: string;
 /** Modèles Amazon hors classement montrés sous la grille d'un hub (sans note), filtrés comme la page « autres ». */
 export type AmazonHubC = { format?: 'Portable' | 'Home cinéma'; definition?: '4K' | 'Full HD'; courteFocale?: boolean; prixSous?: number; titre: string; texte: string; ancre: string; /** Texte du bouton vers la page « autres » quand son filtre ne recoupe pas exactement le bloc (paliers de prix). */ lien?: string }
 
-export type SectionC = { h2: string; p: string[] }
+/** `liste` : éléments courts affichés en liste stylée après les paragraphes (jamais une suite de paragraphes d'une ligne). */
+export type SectionC = { h2: string; p: string[]; liste?: string[] }
 export type FaqC = { q: string; r: string }
 
 /** Page par usage (films, match, jeux, petit salon) : une liste triée par note, filtrée par une ou deux règles. */

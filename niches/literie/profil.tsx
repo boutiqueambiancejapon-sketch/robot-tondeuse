@@ -257,7 +257,7 @@ export const profil: ProfilC = {
         ],
       })
       const places = notes.filter((x) => echelleDe(x.p) !== null)
-      if (places.length) out.push({ h2: `Où se placent les matelas ${marque} sur l’échelle ?`, p: places.map((x) => `${x.nom} : ${echelleDe(x.p)}/10, d’après le mot « ${tx(x.p, 'fermete_mot')?.split(/[;(]/)[0]?.trim()} » de la fiche.`) })
+      if (places.length) out.push({ h2: `Où se placent les matelas ${marque} sur l’échelle ?`, p: [`${places.length} matelas ${marque} placé${places.length > 1 ? 's' : ''} sur l’échelle commune de 1 (très moelleux) à 10 (très ferme), d’après le mot de fermeté de chaque fiche.`], liste: places.map((x) => `${x.nom} : ${echelleDe(x.p)}/10, d’après le mot « ${tx(x.p, 'fermete_mot')?.split(/[;(]/)[0]?.trim()} » de la fiche.`) })
     }
     return out
   },

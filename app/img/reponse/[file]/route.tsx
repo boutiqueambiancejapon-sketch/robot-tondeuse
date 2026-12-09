@@ -6,7 +6,7 @@ import { Children, Fragment, isValidElement, type ReactElement, type ReactNode }
 import { ImageResponse } from 'next/og'
 import { PopDessin } from '@/components/gc/Pop'
 import { profilC } from '@/lib/gc/profil'
-import { guidesC } from '@/components/gc/routes'
+import { guidesC, piliersC } from '@/components/gc/routes'
 import { loadOgFonts } from '@/lib/og/assets'
 import { OG_FONTS } from '@/lib/og/site'
 import { CARTE_REPONSE_TAILLE, carteReponseDe, paletteSite } from '@/lib/gc/carte-reponse'
@@ -22,14 +22,14 @@ export const dynamic = 'force-static'
 export const dynamicParams = false
 
 export function generateStaticParams() {
-  const l = guidesC().filter((g) => carteReponseDe(g.carteReponse))
+  const l = [...guidesC(), ...piliersC()].filter((g) => carteReponseDe(g.carteReponse))
   // Un paramètre factice quand aucun guide n'a de carte (Next refuse une liste vide en export statique).
   return l.length ? l.map((g) => ({ file: `${g.slug}.png` })) : [{ file: 'aucune.png' }]
 }
 
 export async function GET(_req: Request, { params }: { params: Promise<{ file: string }> }) {
   const { file } = await params
-  const g = guidesC().find((x) => `${x.slug}.png` === file)
+  const g = [...guidesC(), ...piliersC()].find((x) => `${x.slug}.png` === file)
   const c = g ? carteReponseDe(g.carteReponse) : null
   if (!c) return new Response('Not found', { status: 404 })
   const col = paletteSite(siteActif.id)

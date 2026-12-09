@@ -3,7 +3,7 @@ import path from 'path'
 import { describe, expect, it } from 'vitest'
 import { blocs, controleRythme, etape, formuleDeListe, pourControle, produitsCites, rythmer } from '@/lib/gc/rythme'
 import { produitsA } from '@/lib/ga/donnees'
-import { dossierGuides, guideDe, guidesDe } from '@/lib/gc/guides'
+import { dossierGuides, dossierPages, guideDe, guidesDe, sectionsEnMdx } from '@/lib/gc/guides'
 import { SITES } from '@/niches'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { CLASSES_LISTES, classeListe } from '@/components/gc/Listes'
@@ -46,13 +46,46 @@ describe.each(sitesC)('rythme des guides : %s', (site, s) => {
     const c = controleRythme(pourControle(out))
     expect(c.max, `suite de ${c.max} paragraphes : « ${c.extrait} »`).toBeLessThan(3)
     const bandes = out.split('<Bande ').slice(1)
-    for (let i = 0; i + 1 < bandes.length; i += 2) expect(/<(CarteGuide|CarrouselGuide|GrapheGuide|Formule|ARetenir)\b/.test(bandes[i] + bandes[i + 1]), `sections ${i + 1}-${i + 2}`).toBe(true)
+    for (let i = 0; i + 1 < bandes.length; i += 2) expect(/<(?!Bande\b|Etape\b)[A-Z][A-Za-z]*\b/.test(bandes[i] + bandes[i + 1]), `sections ${i + 1}-${i + 2}`).toBe(true)
     for (const id of [...out.matchAll(/<CarteGuide id="([^"]+)"/g)].map((m) => m[1])) expect(tous.some((x) => x.p.id === id), id).toBe(true)
     expect(new Set([...out.matchAll(/<CarteGuide id="([^"]+)"/g)].map((m) => m[1])).size).toBe((out.match(/<CarteGuide /g) ?? []).length)
   })
 })
 
+// Pages « Bien choisir » et autres piliers (propriétaire, 09/12/2026) : /choisir-matelas est sortie en monobloc parce que le
+// contrôle ne lisait que /guides. Le pilier passe par le gabarit des guides (bandes, conseillé, 3 modèles, barre d'achat).
+describe.each(sitesC)('pages piliers : %s', (site, s) => {
+  const f = s.fiches!
+  const c = s.gabaritC!
+  const lu = guideDe(dossierPages(site), c.guide.slug)
+  const content = lu?.content ?? sectionsEnMdx(c.guide.sections)
+  it('« Bien choisir » est servie par le gabarit des guides, jamais par des sections de texte nues', () => {
+    const routes = fs.readFileSync(path.join(RACINE, 'components/gc/routes.tsx'), 'utf8')
+    expect(routes).toMatch(/slug === c\.guide\.slug\) return pilierC\(/)
+  })
+  it('« Bien choisir » : jamais 3 paragraphes de suite, un bloc toutes les 2 sections, modèle conseillé posé', () => {
+    const out = rythmer(content, f, { produits: lu?.meta.produits, graphe: lu?.meta.graphe, reco: produitsA(f).find((x) => x.note.note !== null)?.p.id })
+    const ctl = controleRythme(pourControle(out))
+    expect(ctl.max, `suite de ${ctl.max} paragraphes : « ${ctl.extrait} »`).toBeLessThan(3)
+    const bandes = out.split('<Bande ').slice(1)
+    expect(bandes.length).toBeGreaterThanOrEqual(2)
+    for (let i = 0; i + 1 < bandes.length; i += 2) expect(/<(?!Bande\b|Etape\b)[A-Z][A-Za-z]*\b/.test(bandes[i] + bandes[i + 1]), `sections ${i + 1}-${i + 2}`).toBe(true)
+    expect(out).toMatch(/<CarteGuide id="[^"]+" reco=/)
+  })
+  it.each(guidesDe(dossierPages(site)).map((g) => [g.slug]))('page pilier %s : FAQ et « En bref » présents', (slug) => {
+    const g = guideDe(dossierPages(site), slug)!.meta
+    expect((g.faq ?? []).length).toBeGreaterThanOrEqual(3)
+    expect((g.aiSummary ?? []).length).toBeGreaterThanOrEqual(3)
+  })
+})
+
 describe('code commun', () => {
+  it('les sections de texte des pages sont toujours en bandes numérotées', () => {
+    const liste = fs.readFileSync(path.join(RACINE, 'components/gc/pages/Liste.tsx'), 'utf8')
+    const sect = liste.slice(liste.indexOf('export function Sections('), liste.indexOf('export function PageListe'))
+    expect(sect).toMatch(/h-bande/)
+    expect(sect).toMatch(/g-num/)
+  })
   it('aucune couleur en dur dans les blocs des guides', () => {
     const css = fs.readFileSync(path.join(RACINE, 'styles/gabarit-c.css'), 'utf8')
     const bloc = css.slice(css.indexOf('Guides sans pavés'))

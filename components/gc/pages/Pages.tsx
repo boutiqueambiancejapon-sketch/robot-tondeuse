@@ -134,18 +134,3 @@ export function MarquesIndexC({ c, f }: { c: SiteC; f: FichesSite }) {
     </PageListe>
   )
 }
-
-export function GuideC({ c }: { c: SiteC }) {
-  const g = c.guide
-  return (
-    <PageListe>
-      <TeteListe ariane="Bien choisir" titre={g.titre} intro={g.intro} />
-      <Sections sections={g.sections} />
-      <p className="sect">
-        <Link className="btn btn-nuit" href={`/${c.classement.slug}`}>
-          Voir le classement
-        </Link>
-      </p>
-    </PageListe>
-  )
-}

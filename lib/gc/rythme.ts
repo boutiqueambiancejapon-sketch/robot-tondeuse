@@ -76,8 +76,8 @@ export function blocs(source: string): Bloc[] {
   return out
 }
 
-/** Les balises de blocs visuels du moteur, ouvrantes ou autofermantes. */
-const VISUELS = /^<(Bande|Formule|CarteGuide|CarrouselGuide|GrapheGuide|ARetenir|Image|img|figure)\b/
+/** Les balises de blocs visuels du moteur, ouvrantes ou autofermantes : blocs communs, outils de la niche (<Simulateur />, <Echelle />…), images. */
+const VISUELS = /^<([A-Z][A-Za-z]*|img|figure)\b/
 
 /** Plus longue suite de paragraphes sans bloc visuel (titre, liste, tableau, encadré, carte, graphe…). */
 export function controleRythme(source: string): { max: number; extrait: string } {

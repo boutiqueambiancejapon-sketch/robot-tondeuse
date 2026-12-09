@@ -93,7 +93,7 @@ export function PrixC({ c, f, p }: { c: SiteC; f: FichesSite; p: PagePrix }) {
           </div>
         </section>
       )}
-      <Sections sections={suite} />
+      <Sections sections={suite} depart={debut ? 2 : 1} />
       {p.modeles.length > 0 && (
         <section className="sect">
           <h2>{`Les ${des} notés, du moins cher au plus cher`}</h2>
