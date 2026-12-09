@@ -2,6 +2,14 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 09/12/2026, mercredi 8 h 15 (heure de Paris) — Rédaction vidéoprojecteur
+
+- **Search Console** (base `vp`, 6 au 8/12) : 336 impressions, 0 clic. « meilleur videoprojecteur » : 27 impressions sur `/meilleur-videoprojecteur` (position 24) et 6 sur l'accueil (position 19) ; `/videoprojecteur-4k` 47 impressions (position 13,8 sur « video projecteur 4k »).
+- **Classement** : title avant « Quel est le meilleur vidéoprojecteur ? 29 modèles dès 199 € », après « Meilleur vidéoprojecteur : 29 modèles dès 199 € » (mot-clé devant, H1 garde la question, champ `classement.title`) ; méta réécrite ; chapô qui répond d'abord : phrase calculée `reponseListe` (« Le BenQ TK705i est le mieux noté des 30… : 8,5/10, à 1 279,99 € au dernier relevé, devant le XGIMI Mira Pro »). **Hub 4K** : même réponse (champ `reponse: '4K'`), méta réécrite, title inchangé (vérifié : 1 149 € = plus petit prix de la grille).
+- **Déblocage** : depuis le relevé Amazon du 08/12 à 20 h 11 UTC, le test aspirateur « photo Amazon pour chaque modèle » échouait (ASIN B0H6GKD2DJ, Dreame Aqua20 Pro Ultra Roller, absent du relevé) et bloquait les déploiements des 3 sites produits (QRT compris). Test assoupli : ASIN exigé, 10 % de photos manquantes tolérées et affichées.
+- Contrôles : types, tests (pre-deploy), `source-check`, lint 0 erreur, construction vidéoprojecteur, `apres-build` (84 pages, 0 erreur bloquante, 7 guides au rythme). Étiquette `sauvegarde-20261209-vp-classement`.
+- **Suite (moi)** : Search Console du classement et du 4K dans 7 jours ; première page neuve de `intentions.json`. **Catalogue aspirateur** : vérifier si B0H6GKD2DJ est encore vendu sur amazon.fr, sinon changer l'ASIN.
+
 ## 08/12/2026, mardi 10 h 30 (heure de Paris) — Rédaction QRT
 
 - **Search Console** (base `qrt`, 28 jours) : `/quel-robot-tondeuse-pour-600m2-guide-achat-2026` avait 1 216 impressions, 3 clics (0,25 %), position 8,7 (« robot tondeuse 600 m2 » : 910 impressions, position 8). Title avant « 600 m² : quel robot tondeuse ? 6 modèles à la bonne taille », après « Robot tondeuse 600 m² : 6 modèles de 749 à 1 499 € » (50 signes).

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { produitsA, type ProduitA } from '@/lib/ga/donnees'
 import { adresseFiltreC, autresHub, budgetsIndexables, hubsBudgetC, listeRecul, listeUsage, marquesServiesC, produitsMarqueC, reculsServis, tientRegleC, usagesServis } from '@/lib/gc/donnees'
 import { est4k, lumiereV2, prixV2, typesV2 } from '@/lib/gc/v2'
-import { faqHub, groupesHub } from '@/lib/gc/hub'
+import { faqHub, groupesHub, reponseListe } from '@/lib/gc/hub'
 import { videoprojecteur } from '@/niches/videoprojecteur'
 
 const f = videoprojecteur.fiches!
@@ -65,4 +65,18 @@ describe('hubs vidéoprojecteur du 06/12/2026 : vraies pages à la place des fil
     const rangs = a.map((x) => x.rang ?? Infinity)
     expect(rangs).toEqual([...rangs].sort((x, y) => x - y))
   })
+})
+
+describe('réponse calculée en tête du classement et des hubs', () => {
+  it('nomme le mieux noté, sa note et le suivant, sans trou', () => {
+    const r = reponseListe(f, produitsA(f), '', c.produit)
+    expect(r).toMatch(/^Le .+ est le mieux noté des \d+ vidéoprojecteurs du site : \d+(,\d)?\/10/)
+    expect(r).not.toMatch(/undefined|null|NaN|\s{2}/)
+  })
+  it.each(c.usages.filter((u) => u.reponse).map((u) => [u.slug, u] as const))('%s : réponse propre', (_s, u) => {
+    const r = reponseListe(f, listeUsage(f, u), u.reponse!, c.produit)
+    expect(r).toContain(`vidéoprojecteurs ${u.reponse} du site`)
+    expect(r).not.toMatch(/undefined|null|NaN/)
+  })
+  it('liste vide : aucune phrase', () => expect(reponseListe(f, [], '', c.produit)).toBe(''))
 })

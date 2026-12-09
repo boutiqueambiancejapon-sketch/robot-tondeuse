@@ -6,7 +6,7 @@ import Link from 'next/link'
 import { produitsA } from '@/lib/ga/donnees'
 import { carteAutre, carteProduit, donneesComparateur } from '@/lib/gc/cartes'
 import { adresseMarqueC, autresMarqueC, listeRecul, listeUsage, marquesServiesC, produitsMarqueC, valeursSalon } from '@/lib/gc/donnees'
-import { faqHub, sectionsBudget } from '@/lib/gc/hub'
+import { faqHub, reponseListe, sectionsBudget } from '@/lib/gc/hub'
 import { sectionsIndexMarques, sectionsMarque } from '@/lib/gc/marque-texte'
 import { imageA, metres } from '@/lib/gc/salon'
 import type { PageReculC, PageUsageC, SiteC } from '@/lib/gc/types'
@@ -35,7 +35,7 @@ export function ClassementC({ c, f }: { c: SiteC; f: FichesSite }) {
   ]
   return (
     <PageListe>
-      <TeteListe ariane={`Tous les ${c.produit[1]}`} titre={c.classement.titre} intro={`${c.classement.intro} Filtrez par recul, budget et lumière ; cochez 2 ou 3 modèles pour les comparer ligne à ligne.`} maj={majPrix} />
+      <TeteListe ariane={`Tous les ${c.produit[1]}`} titre={c.classement.titre} intro={`${reponseListe(f, items, '', c.produit)} ${c.classement.intro} Filtrez par recul, budget et lumière ; cochez 2 ou 3 modèles pour les comparer ligne à ligne.`} maj={majPrix} />
       <ListeFiltrable cartes={items.map((x) => carteProduit(f, x))} groupes={groupes} tri="notes" comparer={donneesComparateur(f, items)} />
       <LienAutresC c={c} f={f} />
       <LiensBudgets c={c} f={f} titre={`Comparatifs par budget`} />
@@ -47,7 +47,10 @@ export function ClassementC({ c, f }: { c: SiteC; f: FichesSite }) {
 }
 
 export function UsageC({ c, f, u }: { c: SiteC; f: FichesSite; u: PageUsageC }) {
-  return <Hub c={c} f={f} ariane={u.court} titre={u.titre} intro={u.intro} regles={u.regles.map((r) => r.texte)} items={listeUsage(f, u)} sujet={u.sujet ?? u.court.toLowerCase()} apres={
+  const items = listeUsage(f, u)
+  // Hubs par budget : leur intro calculée nomme déjà le meilleur du palier.
+  const intro = u.budget === undefined && u.reponse ? `${reponseListe(f, items, u.reponse, c.produit)} ${u.intro}`.trim() : u.intro
+  return <Hub c={c} f={f} ariane={u.court} titre={u.titre} intro={intro} regles={u.regles.map((r) => r.texte)} items={items} sujet={u.sujet ?? u.court.toLowerCase()} apres={
         <>
           {u.amazon && <AmazonHub c={c} f={f} a={u.amazon} />}
           {u.budget !== undefined && <LiensBudgets c={c} f={f} sauf={u.slug} titre="Les autres budgets" />}

@@ -122,7 +122,7 @@ export function racineC(slug: string): Page | null {
     const m = meta(px.titre, px.description, chemin)
     return { meta: px.indexable ? m : { ...m, robots: { index: false, follow: true } }, page: <PrixC c={c} f={f} p={px} /> }
   }
-  if (slug === c.classement.slug) return { meta: meta(titreHub(c.classement.titre, f, produitsA(f), niche.siteName), c.classement.description, chemin, true), page: <ClassementC c={c} f={f} /> }
+  if (slug === c.classement.slug) return { meta: meta(titreHub(c.classement.title ?? c.classement.titre, f, produitsA(f), niche.siteName), c.classement.description, chemin, true), page: <ClassementC c={c} f={f} /> }
   if (slug === c.guide.slug) return { meta: meta(c.guide.titre, c.guide.description, chemin), page: <GuideC c={c} /> }
   if (slug === c.indexMarques.slug) return { meta: meta(c.indexMarques.titre, c.indexMarques.description, chemin), page: <MarquesIndexC c={c} f={f} /> }
   if (slug === c.autres.slug && (f.autresAmazon ?? []).length) return { meta: meta(c.autres.titre, c.autres.description, chemin), page: <AutresC c={c} f={f} /> }
