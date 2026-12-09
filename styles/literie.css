@@ -87,7 +87,10 @@
   .gc .simu-pied{grid-template-columns: auto 1fr; column-gap: 18px; align-items: baseline;}
   .gc .simu-pied small{text-align: right;}
 }
-@media (min-width: 1100px){.gc .simu-schemas.deux{grid-template-columns: 1fr 1fr; align-items: start;}}
+/* À deux : schémas côte à côte seulement si la colonne de droite est large (accueil) ; dans un guide (colonne de texte),
+   ils s'empilent et équilibrent la colonne des réglages, plus haute à deux (retour du propriétaire, 09/12/2026). */
+.gc .simu-sortie{container-type: inline-size;}
+@container (min-width: 600px){.gc .simu-schemas.deux{grid-template-columns: 1fr 1fr; align-items: start;}}
 
 /* Coupe d'un matelas (cartes et fiche, sans photo). */
 .gc .coupe{width: 78%; height: auto; max-height: 86%;}
