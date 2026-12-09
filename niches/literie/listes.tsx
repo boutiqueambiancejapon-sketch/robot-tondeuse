@@ -117,7 +117,7 @@ export function listesLiterie(matelasSimu: (f: FichesSite) => MatelasSimu[]): Li
         )
       return (
         <>
-          <h2>Essai, retour et garantie : ce que promet chaque marchand</h2>
+          <h2>Essai, retour et garantie : les promesses de chaque marchand</h2>
           <TableauEssais />
         </>
       )

@@ -95,8 +95,10 @@ if (parcours) liste = ['/']
 const vus = new Set(liste)
 let ko = 0
 let controlees = 0
-for (let i = 0; i < liste.length; i += 6) {
+for (let i = 0; i < liste.length; ) {
+  // Lot de 6 au plus ; la liste grandit pendant le parcours, on avance de la taille réelle du lot.
   const lot = liste.slice(i, i + 6)
+  i += lot.length
   const res = await Promise.all(lot.map(async (p) => ({ p, ...(await lire(p)) })))
   for (const { p, code, html } of res) {
     if (parcours) for (const h of liens(html)) if (!vus.has(h) && vus.size < 2000) {
@@ -104,6 +106,10 @@ for (let i = 0; i < liste.length; i += 6) {
         liste.push(h)
       }
     const r = controler(p, code, html)
+    if (!r && code !== 200 && !(parcours && code === 404)) {
+      ko++
+      console.log(`KO  ${p}  code ${code}`)
+    }
     if (!r) continue
     controlees++
     if (r.erreurs.length) ko++

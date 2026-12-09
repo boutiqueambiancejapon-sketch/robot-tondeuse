@@ -22,6 +22,9 @@ import { EnBrefGuide, FaqGuide, ListeGuides, SommaireCote, SommaireHaut } from '
 import { Bento, CarteMag, Derniers, RangeeTheme, recents, Rubriques } from '../Magazine'
 
 /** `pilier` : page servie à la racine (« Bien choisir ») avec ce gabarit ; fil d'Ariane Accueil › nom. */
+/** Dossier de l'aperçu statique (APERCU_BASE) : next/image ne l'ajoute pas à une adresse en texte (même règle que lib/gc/cartes.ts). */
+const BASE_APERCU = process.env.APERCU_BASE && /^\/[a-z0-9-]+$/.test(process.env.APERCU_BASE) ? process.env.APERCU_BASE : ''
+
 type Props = { f: FichesSite; g: Guide; content: string; tous: Guide[]; siteUrl: string; siteName: string; theme: ThemeGuidesC | null; pilier?: { chemin: string; nom: string } }
 
 export async function GuideArticleC({ f, g, content, tous, siteUrl, siteName, theme, pilier }: Props) {
@@ -56,7 +59,7 @@ export async function GuideArticleC({ f, g, content, tous, siteUrl, siteName, th
             <header className="g-tete">
               <h1>{g.h1 ?? g.title}</h1>
               {carte && (
-                <Image className="g-carte-reponse" src={cheminCarteReponse(g.slug)} alt={altCarteReponse(carte)} width={CARTE_REPONSE_TAILLE.width} height={CARTE_REPONSE_TAILLE.height} priority unoptimized />
+                <Image className="g-carte-reponse" src={`${BASE_APERCU}${cheminCarteReponse(g.slug)}`} alt={altCarteReponse(carte)} width={CARTE_REPONSE_TAILLE.width} height={CARTE_REPONSE_TAILLE.height} priority unoptimized />
               )}
               <p className="chapo">{g.chapo ?? g.description}</p>
               <p className="maj">

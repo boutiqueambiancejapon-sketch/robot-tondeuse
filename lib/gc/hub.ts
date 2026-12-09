@@ -69,5 +69,6 @@ export function sectionsBudget(f: FichesSite, items: ProduitA[], produit: [strin
     if (!top) return []
     return [`${label} : le ${top.nom}, ${noteFr(top.note.note!)}/10 à ${euros(prixV2(f, top.p)!)}${xs.length > 1 ? `, devant ${xs.length - 1 === 1 ? `le ${xs[1]!.nom}` : `${xs.length - 1} autres modèles`}` : ''}.`]
   })
-  return p.length >= 2 ? [{ h2: `Quel ${produit[0]} choisir selon son budget ?`, p: [...p, 'Tranches calculées sur le prix du jour : un modèle peut changer de tranche après une promotion.'] }] : []
+  // Une ligne par tranche : liste stylée, jamais une suite de paragraphes d'une ligne (règle du rythme, 09/12/2026).
+  return p.length >= 2 ? [{ h2: `Quel ${produit[0]} choisir selon son budget ?`, p: ['Tranches calculées sur le prix du jour : un modèle peut changer de tranche après une promotion.'], liste: p }] : []
 }
