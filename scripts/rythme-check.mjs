@@ -49,8 +49,9 @@ function controler(p, code, html) {
   if (h2s.length < 2 && !prose) return null
   const erreurs = []
   let max = 0
-  // Lignes d'information (date du relevé, règle de la liste, crédits photo, sources) : pas des paragraphes de texte.
-  const corps = main.replace(/<p class="(maj|sources|g-eti|photo-credit|g-gr-source)[^"]*"[^>]*>[\s\S]*?<\/p>/g, '<i></i>')
+  // Paragraphes de texte = <p> sans classe (et le chapô). Les <p> à classe sont des lignes d'interface : date du relevé,
+  // règle de la liste, crédits, lignes d'une carte produit (marque, prix, compatibilité)…
+  const corps = main.replace(/<p class="(?!chapo\b)[^"]*"[^>]*>[\s\S]*?<\/p>/g, '<i></i>')
   for (const m of corps.matchAll(/(?:<p(?:\s[^>]*)?>(?:(?!<\/p>)[\s\S])*<\/p>\s*)+/g)) max = Math.max(max, (m[0].match(/<p[\s>]/g) ?? []).length)
   if (max >= 3) erreurs.push(`${max} paragraphes de suite`)
   // Sections : du H2 au H2 suivant ; « en bande » si le numéro de bande (g-num) précède le H2.
