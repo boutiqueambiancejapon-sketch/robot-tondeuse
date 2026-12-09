@@ -208,7 +208,7 @@ export function produitPageC(categorie: string, id: string): Page | null {
   const vs = x.p.versions ?? []
   const nbTests = presseC(f, x).length
   // Description du résultat Google : prix du jour, points forts et défauts, tests de la presse s'il y en a (07/12/2026).
-  const description = `Avis ${x.nom} : prix du jour par marchand, points forts et défauts face aux autres modèles${nbTests ? `, ${nbTests} test${nbTests > 1 ? 's' : ''} de la presse résumé${nbTests > 1 ? 's' : ''}` : ''}, ${profilC().finDescFiche}.`
+  const description = profilC().descFiche?.({ nom: x.nom, categorie: x.p.categorie, nbTests }) ?? `Avis ${x.nom} : prix du jour par marchand, points forts et défauts face aux autres modèles${nbTests ? `, ${nbTests} test${nbTests > 1 ? 's' : ''} de la presse résumé${nbTests > 1 ? 's' : ''}` : ''}, ${profilC().finDescFiche}.`
   const marque = c.marques.find((m) => m.nom === x.p.marque)
   const ariane = [
     { nom: 'Accueil', url: SITE_URL },

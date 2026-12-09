@@ -324,6 +324,11 @@ export const profil: ProfilC = {
   titreUsages: 'Par public et par dormeur',
   tris: [['note:desc', 'Mieux notés'], ['prixv:asc', 'Prix croissant'], ['prixv:desc', 'Prix décroissant'], ['ferm:desc', 'Plus ferme'], ['ferm:asc', 'Plus moelleux']],
   finDescFiche: 'place sur l’échelle de fermeté commune, nuits d’essai et garantie',
+  // Fiches : la fermeté ne concerne que les matelas ; lits et sommiers parlent dimensions (09/12/2026, 160 signes au plus).
+  descFiche: ({ nom, categorie }) =>
+    categorie === 'matelas'
+      ? `Avis ${nom} : prix du jour, fermeté sur une échelle commune, points forts, défauts, nuits d’essai et garantie.`
+      : `Avis ${nom} : prix du jour, dimensions, points forts, défauts, essai et garantie selon le marchand.`,
   criteresMarque: 'fermeté sur une échelle commune, nuits d’essai, retour, garantie',
   mentionLiens: 'Liens simples vers le marchand : le site ne touche aucune commission sur cet achat.',
   majPrix: 'Prix relevés sur le site de chaque marchand, avec la date du relevé, dans la taille indiquée.',

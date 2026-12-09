@@ -161,12 +161,12 @@ export function Simulateur({ matelas, classement }: { matelas: MatelasSimu[]; cl
           )}
         </div>
       )}
-      <p className="simu-pied">
+      <div className="simu-pied">
         <a className="lien-fort" href={classement}>
           Voir tous les matelas sur l’échelle
         </a>
         <small>Règle du site, pas un avis médical : en cas de douleur au dos, demandez conseil à un médecin ou un kinésithérapeute.</small>
-      </p>
+      </div>
     </div>
   )
 }

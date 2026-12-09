@@ -191,7 +191,7 @@
 /* Tête des hubs : panneau de nuit arrondi, photo d'ambiance large sur iPhone, en arche à droite sur ordinateur. */
 .gc .tete:has(.tete-photo){background: var(--c-nuit); color: var(--c-fond); border-radius: 28px; padding: 20px; display: grid; gap: 16px; position: relative; overflow: hidden;}
 .gc .tete:has(.tete-photo) .chapo{color: var(--c-sur-nuit);}
-.gc .tete:has(.tete-photo) .maj{color: var(--c-sur-nuit);}
+.gc .tete:has(.tete-photo) .maj, .gc .tete:has(.tete-photo) .maj-liste{color: var(--c-sur-nuit);}
 .gc .tete .tete-photo{order: -1; width: 100%; height: auto; aspect-ratio: 16/9; border-radius: 20px; margin: 0;}
 @media (min-width: 900px){
   .gc .tete:has(.tete-photo){grid-template-columns: 1fr 220px; align-items: center; padding: 32px 36px; gap: 32px;}
