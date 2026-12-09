@@ -29,7 +29,7 @@
 .acc-faq { border-bottom: 1px solid var(--line); padding: 10px 0; }
 .acc-faq summary { cursor: pointer; font-weight: 600; min-height: 32px; }
 /* Pages voisines en pastilles (jamais la puce du navigateur, règle du 07/12/2026). */
-.acc-liens { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.acc-page.acc-page .acc-liens { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .acc-page .acc-liens li { max-width: none; list-style: none; }
 .acc-liens a { display: inline-block; padding: 8px 14px; border: 1px solid var(--line); border-radius: 99px; background: var(--paper); font-weight: 600; text-decoration: none; }
 .acc-sources { font-size: .85rem; color: var(--text-secondary); }
