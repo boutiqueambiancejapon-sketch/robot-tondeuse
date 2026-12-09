@@ -2,6 +2,13 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 09/12/2026, mercredi 9 h 45 (heure de Paris) — Moteur produits (retours iPhone du propriétaire, site literie)
+
+- **Décision** : la carte réponse existe en deux images tirées du même dessin, large (partage, ordinateur) et 5:4 (iPhone, sous 640 px) ; la réponse ne se coupe qu'entre deux groupes (« 5 à 7 | sur 10 »), sa taille suit la place, la mascotte est centrée sur elle. Fait sur les 7 cartes literie et la carte du site vidéoprojecteur (`lib/gc/carte-reponse.ts`, `app/img/reponse`).
+- **Fiches (gabarit C)** : chiffres clés en pastilles (note, prix dans la taille relevée, nuits d'essai, épaisseur, fermeté), fiabilité en petite pastille, points forts et défauts en pastilles vertes et roses, « Achetez-le si » carte verte, « Évitez-le si » carte rose. Literie : ces cartes décrivent un dormeur (position et poids d'après la règle de fermeté du site, couple, budget, chaleur), plus jamais la fiche reformulée.
+- Contrôles : types, lint, 671 tests ; une seule construction (literie) ; `qa-visuel --puces-toutes` : 186 pages, 0 erreur bloquante. Aperçu statique mis à jour (il suit maintenant `srcSet`). Branche `feat/literie-20261208` (d599359) poussée, **non fusionnée** ; étiquette `sauvegarde-20261209-fiches-pastilles-carte-reponse`.
+- **Suite (moi)** : la prochaine construction contiendra 3 retouches vues seulement par injection dans l'aperçu (coche verte et croix rose dans les cartes, groupes insécables, pastilles calées en haut à 1 440 px) ; puis fiches à la DA de la maquette, `/outils`, lancement. Le site vidéoprojecteur reçoit tout à la fusion de la branche.
+
 ## 08/12/2026, mardi 10 h 30 (heure de Paris) — Rédaction QRT
 
 - **Search Console** (base `qrt`, 28 jours) : `/quel-robot-tondeuse-pour-600m2-guide-achat-2026` avait 1 216 impressions, 3 clics (0,25 %), position 8,7 (« robot tondeuse 600 m2 » : 910 impressions, position 8). Title avant « 600 m² : quel robot tondeuse ? 6 modèles à la bonne taille », après « Robot tondeuse 600 m² : 6 modèles de 749 à 1 499 € » (50 signes).
