@@ -3,7 +3,8 @@
  * /[article]/[produit], plan du site). Actif seulement si le site lu a un `gabaritC` (niches/<site>/index.ts) :
  * QRT et le site aspirateur n'en ont pas et ne passent jamais ici.
  */
-import { altCarteReponse, carteReponseDe, cheminCarteReponse } from '@/lib/gc/carte-reponse'
+import { altCarteReponse, carteReponseDe, cheminCarteReponse, type CarteReponse } from '@/lib/gc/carte-reponse'
+import { carteFacette } from '@/lib/gc/hub'
 import { majC } from '@/lib/ga/format'
 import type { Metadata } from 'next'
 import { niche } from '@/niche.config'
@@ -27,6 +28,7 @@ import { themeDe, themesServis, type LienTheme } from '@/lib/gc/themes'
 import { DuelC } from './pages/Duel'
 import { PrixC } from './pages/Prix'
 import { pagePrixC } from '@/lib/gc/prix'
+import { couvertureDe } from '@/lib/gc/couvertures'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? `https://${niche.domain}`
 export const gabaritC = siteActif.gabaritC && siteActif.fiches ? { c: siteActif.gabaritC, f: siteActif.fiches } : null
@@ -60,7 +62,7 @@ export const duelsC = () => (duelsMemo ??= gabaritC ? duelsServis(gabaritC.c, ga
 const photoC = (id: string) => (gabaritC ? produitA(gabaritC.f, id)?.p.image ?? null : null)
 const liensDuels = (): LienTheme[] => duelsC().map((t) => ({ href: adresseDuel(t.d), titre: t.h1, description: t.description, date: jourDuel(), images: [t.a.p.image, t.b.p.image].filter((i): i is string => Boolean(i)) }))
 /** Thèmes du blog qui ont au moins un article (ou un duel pour « Comparer »). */
-export const themesC = () => (gabaritC ? themesServis(gabaritC.c, guidesC(), liensDuels(), photoC) : [])
+export const themesC = () => (gabaritC ? themesServis(gabaritC.c, guidesC(), liensDuels(), photoC, (slug) => couvertureDe(siteActif.id, slug)) : [])
 const jourDuel = () => (gabaritC ? Object.values(gabaritC.f.heures ?? {}).filter(Boolean).sort().pop()?.slice(0, 10) ?? new Date().toISOString().slice(0, 10) : '')
 
 /** Page « prix d'un <produit> » (lib/prix.ts) : servie dès qu'un modèle noté a un prix ; noindex sous 5. */
@@ -105,13 +107,20 @@ function guidePageC(slug: string): Page | null {
   const g = data.meta
   const url = `${SITE_URL}/${GUIDES}/${slug}`
   const carte = carteReponseDe(g.carteReponse)
+  // Image de partage (propriétaire, 09/12/2026) : la couverture du guide (photo + mascotte), sinon la carte réponse.
+  const couv = couvertureDe(siteActif.id, slug)
+  const partage = couv
+    ? { url: `${SITE_URL}${couv.src}`, width: couv.width, height: couv.height, alt: couv.alt }
+    : carte
+      ? { url: `${SITE_URL}${cheminCarteReponse(slug)}`, width: 1200, height: 630, alt: altCarteReponse(carte) }
+      : null
   return {
     meta: {
       title: { absolute: g.seoTitle ?? avecSite(g.title, niche.siteName) },
       description: g.description,
       alternates: { canonical: url },
-      openGraph: { title: g.title, description: g.description, url, siteName: niche.siteName, type: 'article', publishedTime: g.publishedAt, modifiedTime: g.updatedAt ?? g.publishedAt, ...(carte ? { images: [{ url: `${SITE_URL}${cheminCarteReponse(slug)}`, width: 1200, height: 630, alt: altCarteReponse(carte) }] } : {}) },
-      ...(carte ? { twitter: { card: 'summary_large_image', images: [`${SITE_URL}${cheminCarteReponse(slug)}`] } } : {}),
+      openGraph: { title: g.title, description: g.description, url, siteName: niche.siteName, type: 'article', publishedTime: g.publishedAt, modifiedTime: g.updatedAt ?? g.publishedAt, ...(partage ? { images: [partage] } : {}) },
+      ...(partage ? { twitter: { card: 'summary_large_image', images: [partage.url] } } : {}),
     },
     page: <GuideArticleC f={gabaritC.f} g={g} content={data.content} tous={guidesC()} siteUrl={SITE_URL} siteName={niche.siteName} theme={themeDe(gabaritC.c, g.theme)} />,
   }
@@ -151,11 +160,18 @@ export function racineC(slug: string): Page | null {
   if (slug === c.autres.slug && (f.autresAmazon ?? []).length) return { meta: meta(c.autres.titre, c.autres.description, chemin), page: <AutresC c={c} f={f} /> }
   const u = usagesServis(c, f).find((x) => x.slug === slug)
   const titreU = (x: PageUsageC) => (x.requete ? titreFacette(x.requete, f, listeUsage(f, x), niche.siteName) : titreHub(x.titre, f, listeUsage(f, x), niche.siteName))
-  if (u) return { meta: meta(titreU(u), u.description, chemin, true), page: <UsageC c={c} f={f} u={u} /> }
+  // Image de partage des facettes : leur carte réponse (09/12/2026).
+  const avecCarte = (m: Page['meta'], x: PageUsageC) => {
+    const cf = carteFacette(listeUsage(f, x), x)
+    if (!cf) return m
+    const img = { url: `${SITE_URL}${cheminCarteReponse(x.slug)}`, width: 1200, height: 630, alt: altCarteReponse(cf) }
+    return { ...m, openGraph: { ...(m.openGraph ?? {}), images: [img] }, twitter: { card: 'summary_large_image' as const, images: [img.url] } }
+  }
+  if (u) return { meta: avecCarte(meta(titreU(u), u.description, chemin, true), u), page: <UsageC c={c} f={f} u={u} /> }
   // Hub par budget : servi dès qu'il a un modèle à montrer, noindex sous 3 modèles notés (propriétaire, 06/12/2026).
   const b = budgetsServis(c, f).find((x) => x.slug === slug)
   if (b) {
-    const m = meta(titreU(b), b.description, chemin, true)
+    const m = avecCarte(meta(titreU(b), b.description, chemin, true), b)
     return { meta: budgetIndexable(f, b) ? m : { ...m, robots: { index: false, follow: true } }, page: <UsageC c={c} f={f} u={b} /> }
   }
   const r = reculsServis(c, f).find((x) => x.slug === slug)
@@ -215,9 +231,32 @@ export function produitPageC(categorie: string, id: string): Page | null {
 const mincesC = () => [...themesC().filter((t) => !t.indexable).map((t) => `/${GUIDES}/${t.t.slug}`), ...duelsC().filter((t) => !t.indexable).map((t) => adresseDuel(t.d))]
 
 /** Plan du site du gabarit C (jamais servi tant que le site n'est pas indexable). */
-/** Images du plan du site (carte réponse des guides, 08/12/2026) : adresse de la page → adresses des images. */
-export const imagesSitemapC = (): Map<string, string[]> =>
-  new Map(guidesC().filter((g) => carteReponseDe(g.carteReponse)).map((g) => [`${SITE_URL}/${GUIDES}/${g.slug}`, [`${SITE_URL}${cheminCarteReponse(g.slug)}`]]))
+/**
+ * Toutes les cartes réponse du site : guides, page « Bien choisir » et facettes « Meilleur … » (09/12/2026).
+ * chemin = adresse de la page ; slug = nom du fichier image (/img/reponse/<slug>.png).
+ */
+export function cartesReponseC(): { slug: string; chemin: string; carte: CarteReponse }[] {
+  if (!gabaritC) return []
+  const { c, f } = gabaritC
+  const guides = guidesC().flatMap((g) => {
+    const carte = carteReponseDe(g.carteReponse)
+    return carte ? [{ slug: g.slug, chemin: `/${GUIDES}/${g.slug}`, carte }] : []
+  })
+  const piliers = piliersC().flatMap((g) => {
+    const carte = carteReponseDe(g.carteReponse)
+    return carte ? [{ slug: g.slug, chemin: `/${c.guide.slug}`, carte }] : []
+  })
+  const facettes = [...usagesServis(c, f), ...budgetsServis(c, f)].flatMap((u) => {
+    const carte = carteFacette(listeUsage(f, u), u)
+    return carte ? [{ slug: u.slug, chemin: `/${u.slug}`, carte }] : []
+  })
+  const vus = new Set<string>()
+  return [...guides, ...piliers, ...facettes].filter((x) => (vus.has(x.slug) ? false : (vus.add(x.slug), true)))
+}
+export const carteDePage = (chemin: string) => cartesReponseC().find((x) => x.chemin === chemin) ?? null
+
+/** Images du plan du site (cartes réponse, 08/12/2026) : adresse de la page → adresses des images. */
+export const imagesSitemapC = (): Map<string, string[]> => new Map(cartesReponseC().map((x) => [`${SITE_URL}${x.chemin}`, [`${SITE_URL}${cheminCarteReponse(x.slug)}`]]))
 
 export const urlsSitemapC = () => {
   const minces = new Set(mincesC())

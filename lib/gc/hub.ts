@@ -9,6 +9,7 @@ import type { FaqC, SectionC } from '@/lib/gc/types'
 import { est4k, lumTxt, prixV2, slugMarque } from '@/lib/gc/v2'
 import { profilC } from '@/lib/gc/profil'
 import { noteFr } from '@/lib/note-objective'
+import { LIMITES_CARTE, type CarteReponse } from '@/lib/gc/carte-reponse'
 import type { FichesSite } from '@/niches/types'
 
 type Groupe = { nom: string; titre: string; items: [string, string][] }
@@ -86,4 +87,22 @@ export function sectionsBudget(f: FichesSite, items: ProduitA[], produit: [strin
   })
   // Une ligne par tranche : liste stylée, jamais une suite de paragraphes d'une ligne (règle du rythme, 09/12/2026).
   return p.length >= 2 ? [{ h2: `Quel ${produit[0]} choisir selon son budget ?`, p: ['Tranches calculées sur le prix du jour : un modèle peut changer de tranche après une promotion.'], liste: p }] : []
+}
+
+/**
+ * Carte réponse d'une page facette « Meilleur … » (propriétaire, 09/12/2026) : la question de la page, le mieux noté de la
+ * liste affichée en réponse, le nombre de modèles comparés en détail. Aucun prix (l'image reste en cache un jour).
+ * Null sans requête ou sans modèle noté.
+ */
+export function carteFacette(items: ProduitA[], q: { slug: string; requete?: string; quel?: string }): CarteReponse | null {
+  if (!q.requete) return null
+  const notes = items.filter((x) => x.note.note !== null).sort((a, b) => b.note.note! - a.note.note!)
+  const [a, b] = notes
+  if (!a) return null
+  const note = `${noteFr(a.note.note!)}/10`
+  const reponse = [`Le ${a.nom}, noté ${note}`, `${a.nom} : ${note}`, a.nom].find((r) => r.length <= LIMITES_CARTE.reponse)
+  if (!reponse) return null
+  const n = items.length
+  const detail = [b && `Le mieux noté des ${n} modèles de la page, devant le ${b.nom}`, n > 1 ? `Le mieux noté des ${n} modèles de la page` : 'Le seul modèle noté de la page'].find((d): d is string => Boolean(d) && d!.length <= LIMITES_CARTE.detail)!
+  return { question: q.quel ?? `Quel ${q.requete} choisir ?`, reponse, detail, pose: profilC().poseFacette?.(q.slug) ?? 'loupe' }
 }

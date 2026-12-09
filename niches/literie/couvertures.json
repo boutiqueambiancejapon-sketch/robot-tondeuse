@@ -1,0 +1,44 @@
+{
+  "couchage-bebe-matelas-securite": {
+    "alt": "Chambre de bébé tamisée, lit à barreaux en bois avec un matelas ferme et un drap-housse bien tendu, sans oreiller, couette, tour de lit ni peluche ; Lolo le loir, dessiné, lisse le drap-housse du bout de la patte, une veilleuse jaune allumée.",
+    "largeur": 1200,
+    "hauteur": 800,
+    "date": "2026-12-09",
+    "modele": "gemini-3.1-flash-image"
+  },
+  "echelle-fermete-matelas": {
+    "alt": "Chambre en bleu nuit et crème, un matelas nu posé sur un lit en bois clair ; Lolo le loir, dessiné, appuie ses deux pattes sur le matelas pour en sentir la fermeté, à côté d'une jauge dessinée qui va d'un nuage à une planche.",
+    "largeur": 1200,
+    "hauteur": 800,
+    "date": "2026-12-09",
+    "modele": "gemini-3.1-flash-image"
+  },
+  "essai-matelas-100-nuits": {
+    "alt": "Chambre lumineuse le matin : un matelas neuf livré roulé dans son carton, posé près du lit ; Lolo le loir, dessiné, tire sur le bord du matelas pour le dérouler, un croissant de lune dessiné au-dessus de lui.",
+    "largeur": 1200,
+    "hauteur": 800,
+    "date": "2026-12-09",
+    "modele": "gemini-3.1-flash-image"
+  },
+  "lit-hauteur-lit-cabane-age": {
+    "alt": "Chambre d'enfant claire avec un lit mezzanine en bois et son échelle ; Lolo le loir, dessiné, grimpe l'échelle et regarde vers le haut, un mètre ruban dessiné déroulé du sol jusqu'au couchage.",
+    "largeur": 1200,
+    "hauteur": 800,
+    "date": "2026-12-09",
+    "modele": "gemini-3.1-flash-image"
+  },
+  "matelas-trop-mou-ou-trop-ferme": {
+    "alt": "Lit défait le soir, lampe de chevet allumée ; Lolo le loir, dessiné, allongé sur le dos sur un matelas qui s'enfonce, glisse une patte sous le creux de ses reins pour tester la fermeté.",
+    "largeur": 1200,
+    "hauteur": 800,
+    "date": "2026-12-09",
+    "modele": "gemini-3.1-flash-image"
+  },
+  "quelle-fermete-matelas-poids": {
+    "alt": "Chambre au crépuscule, grand lit aux draps crème et plaid bleu nuit ; Lolo le loir, dessiné, se tient sur un pèse-personne dessiné au pied du lit, sans aucun chiffre affiché.",
+    "largeur": 1200,
+    "hauteur": 800,
+    "date": "2026-12-09",
+    "modele": "gemini-3.1-flash-image"
+  }
+}

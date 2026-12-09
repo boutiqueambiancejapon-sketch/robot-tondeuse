@@ -13,6 +13,11 @@ import { ListeFiltrable } from '../Boutique'
 import { FaqHub } from '../FaqHub'
 import { PageListe, Sections, TeteListe } from './Liste'
 import { OffresFlash } from '@/components/alertes/Alertes'
+import { niche } from '@/niche.config'
+import type { CarteReponse } from '@/lib/gc/carte-reponse'
+import { CarteReponseImage } from '../CarteReponseImage'
+
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? `https://${niche.domain}`
 import { BarreListe, ComparatifListe, ComplementListe, OutilListe, RecoListe, SectionsBandes, TroisListe } from '../HubCro'
 
 export const MAJ_PRIX = 'Prix du jour chez Amazon et la Fnac, avec l’heure du relevé. Liens partenaires.'
@@ -33,15 +38,28 @@ export type HubProps = {
   faq?: FaqC[]
   /** Adresse de la page (sans /) : choisit l'outil et les produits liés des blocs de conversion. */
   slug?: string
+  /** Carte réponse de la page (facettes « Meilleur … »), affichée sous l'en-tête. */
+  carte?: CarteReponse | null
 }
 
-export function Hub({ c, f, ariane, titre, intro, items, sujet, regles, avant, apres, sections = [], faq = [], slug = '' }: HubProps) {
+export function Hub({ c, f, ariane, titre, intro, items, sujet, regles, avant, apres, sections = [], faq = [], slug = '', carte }: HubProps) {
   const P = profilC()
   const produit = P.listes?.produit?.(items) ?? c.produit
   const [, des] = produit
   const questions = [...faq, ...faqHub(f, items, sujet, produit)].map((x) => ({ ...x, q: x.q.replace(/\s+\?/, ' ?').replace(/\s{2,}/g, ' ') }))
   const L = P.listes
-  const tete = <TeteListe ariane={ariane} titre={titre} intro={intro} regles={regles} photo={L?.photo?.(slug)} maj={items.length ? `${items.length} modèle${items.length > 1 ? 's' : ''}. ${P.majPrix}` : undefined} />
+  const tete0 = <TeteListe ariane={ariane} titre={titre} intro={intro} regles={regles} photo={L?.photo?.(slug)} maj={items.length ? `${items.length} modèle${items.length > 1 ? 's' : ''}. ${P.majPrix}` : undefined} />
+  // Carte réponse des facettes « Meilleur … » (09/12/2026) : sous l'en-tête, avant la liste.
+  const tete = carte ? (
+    <>
+      {tete0}
+      <div className="hub-carte-reponse">
+        <CarteReponseImage slug={slug} carte={carte} jsonLd={{ siteUrl: SITE_URL }} />
+      </div>
+    </>
+  ) : (
+    tete0
+  )
   const grille = items.length > 0 && <ListeFiltrable cartes={items.map((x) => carteProduit(f, x))} groupes={groupesHub(f, items)} tri="notes" comparer={donneesComparateur(f, items)} />
   const faqs = <FaqHub titre={sujet ? `Questions fréquentes sur les ${des} ${sujet}` : `Questions fréquentes sur les ${des}`} items={questions} />
   if (L) {

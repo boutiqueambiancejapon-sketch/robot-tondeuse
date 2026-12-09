@@ -6,6 +6,7 @@
  */
 import type { Guide } from './guides'
 import type { SiteC, ThemeGuidesC } from './types'
+import type { Couverture } from './couvertures'
 
 /** Plancher des pages indexables du moteur (règle des 500 mots, 05/12/2026). */
 export const MIN_MOTS = 500
@@ -14,7 +15,7 @@ export const compterMots = (...textes: string[]) => textes.join(' ').match(/[A-Z
 
 /** Élément d'une liste de thème : un article, ou un duel pour le thème qui les accueille. */
 /** Élément d'un thème du blog. images : photos des modèles cités (magazine, 06/12/2026) ; theme : rubrique d'origine. */
-export type LienTheme = { href: string; titre: string; description: string; date?: string; images?: string[]; theme?: { slug: string; nom: string }; minutes?: number; duel?: boolean }
+export type LienTheme = { href: string; titre: string; description: string; date?: string; images?: string[]; theme?: { slug: string; nom: string }; minutes?: number; duel?: boolean; couverture?: Couverture | null }
 
 export const themesC = (c: SiteC): ThemeGuidesC[] => c.guides?.themes ?? []
 export const themeDe = (c: SiteC, slug: string | undefined) => themesC(c).find((t) => t.slug === slug) ?? null
@@ -22,21 +23,22 @@ export const themeDe = (c: SiteC, slug: string | undefined) => themesC(c).find((
 /** Thème qui reçoit les duels X vs Y (« comparer ») : le premier dont le slug est « comparer ». */
 export const THEME_DUELS = 'comparer'
 
-export function elementsTheme(t: ThemeGuidesC, guides: Guide[], duels: LienTheme[], photo: (id: string) => string | null = () => null): LienTheme[] {
+/** couv : couverture 3:2 du guide (lib/gc/couvertures.ts), prioritaire sur les photos des modèles. */
+export function elementsTheme(t: ThemeGuidesC, guides: Guide[], duels: LienTheme[], photo: (id: string) => string | null = () => null, couv: (slug: string) => Couverture | null = () => null): LienTheme[] {
   const theme = { slug: t.slug, nom: t.nom }
   const articles: LienTheme[] = guides
     .filter((g) => g.theme === t.slug)
-    .map((g) => ({ href: `/guides/${g.slug}`, titre: g.h1 ?? g.title, description: g.description, date: g.updatedAt ?? g.publishedAt, minutes: g.readingTimeMin, theme, images: (g.produits ?? []).map(photo).filter((i): i is string => Boolean(i)).slice(0, 3) }))
+    .map((g) => ({ href: `/guides/${g.slug}`, titre: g.h1 ?? g.title, description: g.description, date: g.updatedAt ?? g.publishedAt, minutes: g.readingTimeMin, theme, images: (g.produits ?? []).map(photo).filter((i): i is string => Boolean(i)).slice(0, 3), couverture: couv(g.slug) }))
   return t.slug === THEME_DUELS ? [...articles, ...duels.map((d) => ({ ...d, theme, duel: true }))] : articles
 }
 
 export type ThemeServi = { t: ThemeGuidesC; items: LienTheme[]; mots: number; indexable: boolean }
 
 /** Thèmes qui ont au moins un élément, dans l'ordre du site, avec leur nombre de mots et leur indexation. */
-export function themesServis(c: SiteC, guides: Guide[], duels: LienTheme[], photo?: (id: string) => string | null): ThemeServi[] {
+export function themesServis(c: SiteC, guides: Guide[], duels: LienTheme[], photo?: (id: string) => string | null, couv?: (slug: string) => Couverture | null): ThemeServi[] {
   return themesC(c)
     .map((t) => {
-      const items = elementsTheme(t, guides, duels, photo)
+      const items = elementsTheme(t, guides, duels, photo, couv)
       // Comme ~/tools/wordcount.py : le H1 et la première phrase d'intro sont dans <header>, donc pas comptés.
       const mots = compterMots(...t.intro.slice(1), ...items.flatMap((i) => [i.titre, i.description]))
       return { t, items, mots, indexable: mots >= MIN_MOTS }

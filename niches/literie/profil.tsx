@@ -415,4 +415,17 @@ export const profil: ProfilC = {
   },
   Mascotte: ({ pose, className }) => <Dodo pose={pose} className={className} />,
   MascotteDessin: ({ pose, palette }) => DodoDessin({ pose, palette }),
+  // Titres en Fraunces, texte en Nunito Sans, comme le site (fichiers WOFF statiques de Fontsource, licence OFL).
+  policesImage: {
+    titre: 'Fraunces',
+    texte: 'Nunito Sans',
+    fichiers: [
+      { name: 'Fraunces', file: 'fraunces-latin-600-normal.woff', weight: 600 },
+      { name: 'Fraunces', file: 'fraunces-latin-700-normal.woff', weight: 700 },
+      { name: 'Nunito Sans', file: 'nunito-sans-latin-500-normal.woff', weight: 500 },
+      { name: 'Nunito Sans', file: 'nunito-sans-latin-700-normal.woff', weight: 700 },
+      { name: 'Nunito Sans', file: 'nunito-sans-latin-800-normal.woff', weight: 800 },
+    ],
+  },
+  poseFacette: (slug) => (/bebe|enfant|berceau/.test(slug) ? 'berceau' : 'loupe'),
 }

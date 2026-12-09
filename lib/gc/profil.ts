@@ -138,6 +138,13 @@ export type ProfilC = {
   Mascotte?: (props: { pose?: string; className?: string }) => ReactNode
   /** Dessin seul de la mascotte (sans <svg>), couleurs résolues : image carte réponse. */
   MascotteDessin?: (props: { pose?: string; palette?: (c: string) => string }) => ReactNode
+  /**
+   * Polices du site pour les images générées (carte réponse) : WOFF statiques de assets/og/fonts (next/og ne lit pas le
+   * WOFF2). Sans elles, les grotesques du moteur. Propriétaire 09/12/2026 : la carte reprend les polices du site.
+   */
+  policesImage?: { titre: string; texte: string; fichiers: { name: string; file: string; weight: 500 | 600 | 700 | 800 | 900 }[] }
+  /** Pose de la mascotte sur la carte réponse des pages facettes (« Meilleur … ») ; par défaut « loupe ». */
+  poseFacette?: (slug: string) => string
 }
 
 /** Rang d'un modèle dans son groupe (ou sur tout le site) et nombre de modèles notés comparés. */
