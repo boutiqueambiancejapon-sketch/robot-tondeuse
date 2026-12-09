@@ -1,0 +1,26 @@
+# Quel matelas choisir (quel-matelas-choisir.com, port 3113). Généré par scripts/usine/lancer-site.sh le 09/12/2026.
+# Fermé à Google tant que le propriétaire n'a pas dit « ouvre » : en-tête noindex ci-dessous (retiré par ouverture.sh).
+www.quel-matelas-choisir.com {
+	import sondes
+	redir https://quel-matelas-choisir.com{uri} permanent
+}
+
+quel-matelas-choisir.com {
+	import sondes
+	encode zstd gzip
+	log {
+		output stderr
+		format json
+	}
+	@cms path /admin /admin/* /api/cms/* /api/images/*
+	respond @cms 404
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		# STAGING : ligne suivante retirée à l’ouverture
+		X-Robots-Tag "noindex, nofollow"
+		-Server
+	}
+	reverse_proxy 127.0.0.1:3113
+}
