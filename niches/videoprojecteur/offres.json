@@ -1,5 +1,5 @@
 {
- "releve": "2026-12-09T19:07Z",
+ "releve": "2026-12-09T23:08Z",
  "produits": {
   "benq-tk705i": {
    "fnac": {
@@ -27,7 +27,7 @@
   },
   "benq-tk710sti": {
    "fnac": {
-    "prix": 1698.52,
+    "prix": 1698.99,
     "url": "https://www.awin1.com/pclick.php?p=45438552750&a=1112904&m=12665",
     "nom": "Vidéoprojecteur Gaming et Home Cinéma BenQ TK710STi 4K UHD Blanc",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/77/90/8d/26054775/1505-1/tsp20261102113151/Videoprojecteur-Gaming-et-Home-Cinema-BenQ-TK710STi-4K-UHD-Blanc.jpg",
@@ -123,7 +123,7 @@
   },
   "tcl-a1s": {
    "fnac": {
-    "prix": 377.13,
+    "prix": 377.18,
     "url": "https://www.awin1.com/pclick.php?p=45948128629&a=1112904&m=12665",
     "nom": "Vidéoprojecteur TCL A1s Noir et Bleu",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/25/4f/ca/30035749/1505-1/tsp20261111140655/Videoprojecteur-TCL-A1s-Noir-et-Bleu.jpg",
@@ -159,7 +159,7 @@
   },
   "xgimi-aura-2": {
    "fnac": {
-    "prix": 5418.13,
+    "prix": 5415.79,
     "url": "https://www.awin1.com/pclick.php?p=45438623012&a=1112904&m=12665",
     "nom": "Vidéoprojecteur Laser Xgimi Aura 2 Beige",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/6a/e9/6e/24045930/1505-1/tsp20260324185552/Videoprojecteur-Laser-Xgimi-Aura-2-Beige.jpg",
@@ -171,8 +171,8 @@
   },
   "xgimi-horizon-20": {
    "fnac": {
-    "prix": 1299,
-    "url": "https://www.awin1.com/pclick.php?p=45436233238&a=1112904&m=12665",
+    "prix": 1289,
+    "url": "https://www.awin1.com/pclick.php?p=45438717170&a=1112904&m=12665",
     "nom": "Vidéoprojecteur Xgimi Horizon 20 Gris et Noir",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/8e/b6/b7/28817038/1505-1.jpg",
     "ean": "6935670509369",
@@ -186,7 +186,7 @@
     "prix": 1990,
     "url": "https://www.awin1.com/pclick.php?p=45438717171&a=1112904&m=12665",
     "nom": "Vidéoprojecteur Xgimi Horizon 20 Max Gris et Noir",
-    "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/91/b6/b7/28817041/1505-1/tsp20261208174330/Videoprojecteur-Xgimi-Horizon-20-Max-Gris-et-Noir.jpg",
+    "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/91/b6/b7/28817041/1505-1.jpg",
     "ean": "6935670509895",
     "date": "2026-12-09",
     "livraison": 0,
@@ -267,7 +267,7 @@
   },
   "xiaomi-smart-projector-l1-pro": {
    "fnac": {
-    "prix": 392.55,
+    "prix": 404.59,
     "url": "https://www.awin1.com/pclick.php?p=45438623022&a=1112904&m=12665",
     "nom": "Vidéoprojecteur Xiaomi Smart Projector L1 PRO Full HD Noir",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/f6/6b/ae/28208118/1505-1.jpg",
