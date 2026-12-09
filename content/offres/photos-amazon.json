@@ -1,5 +1,5 @@
 {
-  "releve": "2026-12-08T20:11Z",
+  "releve": "2026-12-09T20:10Z",
   "produits": {
     "mammotion-luba-3-awd-5000": {
       "asin": "B0GR8MRCYC",
@@ -229,14 +229,15 @@
       "asin": "B07LFPKYC6",
       "image": "https://m.media-amazon.com/images/I/31jsCimG6uL._SL500_.jpg",
       "largeur": 500,
-      "hauteur": 500
+      "hauteur": 500,
+      "prix": 754.88
     },
     "worx-landroid-m500-plus-wr165e": {
       "asin": "B0913J9BTB",
       "image": "https://m.media-amazon.com/images/I/41vF3I50N7L._SL500_.jpg",
       "largeur": 500,
       "hauteur": 364,
-      "prix": 418.99
+      "prix": 418.97
     },
     "worx-landroid-vision-ai-l1300-wr213e": {
       "asin": "B0C4YRBKCY",
@@ -284,7 +285,7 @@
       "image": "https://m.media-amazon.com/images/I/41cl80UWosL._SL500_.jpg",
       "largeur": 500,
       "hauteur": 500,
-      "prix": 1059.22
+      "prix": 1076.85
     },
     "worx-landroid-vision-cloud-1200-m2-wr312e": {
       "asin": "B0GR5V9HVR",
@@ -346,7 +347,7 @@
       "image": "https://m.media-amazon.com/images/I/314yDE9RcWL._SL500_.jpg",
       "largeur": 500,
       "hauteur": 378,
-      "prix": 810.38
+      "prix": 810.43
     },
     "gardena-smart-sileno-free-600": {
       "asin": "B0DMF6FZ1M",
@@ -359,7 +360,7 @@
       "image": "https://m.media-amazon.com/images/I/314yDE9RcWL._SL500_.jpg",
       "largeur": 500,
       "hauteur": 378,
-      "prix": 722.23
+      "prix": 738.02
     },
     "gardena-smart-sileno-max-1000": {
       "asin": "B09M76JPSB",
@@ -458,7 +459,7 @@
       "image": "https://m.media-amazon.com/images/I/41uLtHNo+PL._SL500_.jpg",
       "largeur": 400,
       "hauteur": 500,
-      "prix": 799
+      "prix": 1236.55
     },
     "ecovacs-goat-a3000-lidar-pro": {
       "asin": "B0GGYYQLXL",
@@ -598,7 +599,7 @@
       "image": "https://m.media-amazon.com/images/I/41cC4lA6JlL._SL500_.jpg",
       "largeur": 500,
       "hauteur": 500,
-      "prix": 839
+      "prix": 849
     },
     "sunseeker-v1": {
       "asin": "B0G59BMHNN",
@@ -699,7 +700,7 @@
       "image": "https://m.media-amazon.com/images/I/41iMcE9BeNL._SL500_.jpg",
       "largeur": 500,
       "hauteur": 500,
-      "prix": 512.74
+      "prix": 508.05
     },
     "einhell-freelexo-cam-plus-600": {
       "asin": "B0DCBVRY89",
@@ -712,7 +713,7 @@
   "accessoires": {
     "version": 1,
     "trouve": "2026-12-06T20:10Z",
-    "releve": "2026-12-08T20:11Z",
+    "releve": "2026-12-09T20:10Z",
     "rubriques": {
       "abris": [
         {
@@ -1491,7 +1492,7 @@
       },
       "B086Q5XGH7": {
         "image": "https://m.media-amazon.com/images/I/419ammn2hUL._SL500_.jpg",
-        "prix": 86.54
+        "prix": 79.81
       },
       "B0GNB71V8M": {
         "image": "https://m.media-amazon.com/images/I/21K1--Q1kgL._SL500_.jpg",
@@ -1583,7 +1584,7 @@
       },
       "B0FCM3QYKB": {
         "image": "https://m.media-amazon.com/images/I/414LlmTZ5xL._SL500_.jpg",
-        "prix": 60.9
+        "prix": 58.9
       }
     }
   }
