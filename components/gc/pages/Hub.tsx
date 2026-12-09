@@ -49,16 +49,17 @@ export function Hub({ c, f, ariane, titre, intro, items, sujet, regles, avant, a
   const questions = [...faq, ...faqHub(f, items, sujet, produit)].map((x) => ({ ...x, q: x.q.replace(/\s+\?/, ' ?').replace(/\s{2,}/g, ' ') }))
   const L = P.listes
   const tete0 = <TeteListe ariane={ariane} titre={titre} intro={intro} regles={regles} photo={L?.photo?.(slug)} maj={items.length ? `${items.length} modèle${items.length > 1 ? 's' : ''}. ${P.majPrix}` : undefined} />
-  // Carte réponse des facettes « Meilleur … » (09/12/2026) : sous l'en-tête, avant la liste.
-  const tete = carte ? (
+  // Carte réponse des facettes « Meilleur … » (09/12/2026) : sous l'en-tête ; sur grand écran, à côté du « mieux noté ».
+  const carteImg = carte ? (
+    <div className="hub-carte-reponse">
+      <CarteReponseImage slug={slug} carte={carte} jsonLd={{ siteUrl: SITE_URL }} />
+    </div>
+  ) : null
+  const tete = (
     <>
       {tete0}
-      <div className="hub-carte-reponse">
-        <CarteReponseImage slug={slug} carte={carte} jsonLd={{ siteUrl: SITE_URL }} />
-      </div>
+      {carteImg}
     </>
-  ) : (
-    tete0
   )
   const grille = items.length > 0 && <ListeFiltrable cartes={items.map((x) => carteProduit(f, x))} groupes={groupesHub(f, items)} tri="notes" comparer={donneesComparateur(f, items)} />
   const faqs = <FaqHub titre={sujet ? `Questions fréquentes sur les ${des} ${sujet}` : `Questions fréquentes sur les ${des}`} items={questions} />
@@ -69,8 +70,15 @@ export function Hub({ c, f, ariane, titre, intro, items, sujet, regles, avant, a
     const comparatif = <ComparatifListe f={f} items={items} L={L} titre={`Comparatif : les ${des} ${sujet} en un coup d’œil`.replace(/\s{2,}/g, ' ')} />
     return (
       <PageListe barre>
-        {tete}
-        <RecoListe f={f} items={items} />
+        {tete0}
+        {carteImg ? (
+          <div className="hub-duo">
+            {carteImg}
+            <RecoListe f={f} items={items} />
+          </div>
+        ) : (
+          <RecoListe f={f} items={items} />
+        )}
         {long && comparatif}
         {grille}
         {avant}

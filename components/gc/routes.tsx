@@ -110,7 +110,7 @@ function guidePageC(slug: string): Page | null {
   // Image de partage (propriétaire, 09/12/2026) : la couverture du guide (photo + mascotte), sinon la carte réponse.
   const couv = couvertureDe(siteActif.id, slug)
   const partage = couv
-    ? { url: `${SITE_URL}${couv.src}`, width: couv.width, height: couv.height, alt: couv.alt }
+    ? { url: `${SITE_URL}${couv.partage ?? couv.src}`, width: couv.width, height: couv.height, alt: couv.alt }
     : carte
       ? { url: `${SITE_URL}${cheminCarteReponse(slug)}`, width: 1200, height: 630, alt: altCarteReponse(carte) }
       : null

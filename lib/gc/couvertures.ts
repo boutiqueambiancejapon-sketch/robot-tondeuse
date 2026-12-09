@@ -7,7 +7,8 @@
 import { existsSync, readFileSync } from 'fs'
 import path from 'path'
 
-export type Couverture = { src: string; alt: string; width: number; height: number }
+/** partage : copie JPEG pour l'image de partage (og:image), certains réseaux ne lisent pas le WebP. */
+export type Couverture = { src: string; alt: string; width: number; height: number; partage?: string }
 
 type Entree = { alt?: string; largeur?: number; hauteur?: number }
 
@@ -32,5 +33,6 @@ export function couvertureDe(site: string, slug: string): Couverture | null {
   const e = registre(site)[slug]
   const src = cheminCouverture(site, slug)
   if (!e?.alt || !existsSync(path.join(process.cwd(), 'public', src))) return null
-  return { src, alt: e.alt, width: e.largeur ?? 1200, height: e.hauteur ?? 800 }
+  const jpg = src.replace(/\.webp$/, '.jpg')
+  return { src, alt: e.alt, width: e.largeur ?? 1200, height: e.hauteur ?? 800, ...(existsSync(path.join(process.cwd(), 'public', jpg)) ? { partage: jpg } : {}) }
 }

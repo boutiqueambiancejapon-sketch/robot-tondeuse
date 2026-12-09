@@ -525,6 +525,10 @@
 .gc .g-carte-actions{display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 4px;}
 .gc .g-carte-actions .btn{margin-top: 0;}
 .gc .hub-carte-reponse{margin: 4px 0 18px;}
+/* Facettes : carte réponse et « mieux noté » côte à côte sur grand écran (pas de vide à droite de la carte). */
+.gc .hub-duo{display: grid; gap: 18px; margin: 4px 0 18px;}
+.gc .hub-duo > *{margin: 0;}
+@media (min-width: 1100px){ .gc .hub-duo{grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center;} .gc .hub-duo .g-carte-reponse{max-width: none;} }
 .gc .hub-carte-reponse .g-carte-reponse{margin: 0;}
 .gc .g-carte-reponse{display: block; width: 100%; max-width: 720px; height: auto; margin: 14px 0 4px; border-radius: var(--c-r);}
 .gc .g-tete picture{display: block;}

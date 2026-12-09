@@ -113,6 +113,8 @@ for (const { slug, c } of lot) {
   try {
     const b = await webp(await generer(k, invite, ref))
     await writeFile(path.join(OUT, `${slug}.webp`), b)
+    // Copie JPEG pour l'image de partage (certains réseaux ne lisent pas le WebP).
+    await writeFile(path.join(OUT, `${slug}.jpg`), await sharp(b).jpeg({ quality: 82, mozjpeg: true }).toBuffer())
     registre[slug] = { alt: c.scene, largeur: LARGEUR, hauteur: HAUTEUR, date: new Date().toISOString().slice(0, 10), modele: MODEL, ...(reprise ? { reprise: true } : registre[slug]?.reprise ? { reprise: true } : {}) }
     console.log(`✓ ${slug} (${Math.round(b.length / 1024)} Ko)`)
   } catch (e) {
