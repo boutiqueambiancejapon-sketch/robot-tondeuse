@@ -171,9 +171,13 @@
 .gc .sect{padding: 30px 0; border-top: 1px solid var(--c-ligne);}
 .gc .sect h2{margin-bottom: 14px;}
 .gc .pourqui{display: grid; grid-template-columns: 1fr; gap: 18px;}
-.gc .pourqui div{display: grid; grid-template-columns: 28px 1fr; gap: 4px 10px;}
-.gc .pourqui svg{width: 24px; height: 24px; grid-row: span 2;}
-.gc .pourqui h3{font-size: 16px;}
+.gc .pourqui .pq{padding: 16px 18px; border-radius: var(--c-r);}
+.gc .pourqui .pq-oui{background: color-mix(in srgb, var(--c-menthe) 22%, var(--c-blanc));}
+.gc .pourqui .pq-non{background: var(--c-tomate-c);}
+.gc .pourqui h3{display: flex; align-items: center; gap: 8px; font-size: 17px; margin: 0 0 8px;}
+.gc .pourqui svg{width: 24px; height: 24px; flex: none;}
+.gc .pourqui p,.gc .pourqui ul{margin: 0; font-size: 15px; line-height: 1.45;}
+.gc .pourqui ul.puces{display: grid; gap: 6px;}
 .gc .calc{display: grid; grid-template-columns: 1fr; gap: 20px;}
 .gc .calc .champs{display: grid; gap: 14px;}
 .gc .calc .res{font-size: 17px;}
@@ -538,15 +542,27 @@
 .gc .fiche-avis .galerie .grande{aspect-ratio:4 / 3}
 .gc .fh-titre h1{margin:2px 0 4px;font-size:26px}
 .gc .fh-sources{font-size:14px;margin-bottom:10px}
-.gc .fh-note{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;font-size:14px;margin-bottom:10px}
+.gc .fh-note{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;margin:0 0 10px}
 .gc .fh-chiffre{font-size:15px}
 .gc .fh-chiffre b{font-size:26px;font-weight:600}
 .gc .pastilles{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
-.gc .pastilles li{font-size:13px;font-weight:600;line-height:1;padding:7px 9px;border:1px solid var(--c-ligne-forte);border-radius:4px;background:var(--c-plaque)}
+.gc .pastilles li{font-size:13px;font-weight:600;line-height:1;padding:7px 11px;border-radius:999px;background:var(--c-plaque)}
+/* Chiffres clés en tête de fiche (propriétaire, 09/12) : pastilles colorées, note en premier. */
+.gc .fh-cles{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 8px;padding:0;list-style:none}
+.gc .fh-cles .cle{display:flex;flex-direction:column;gap:2px;padding:8px 12px;border-radius:14px;background:var(--c-mais-clair);min-width:0}
+.gc .fh-cles .cle small{font-size:12px;font-weight:600;color:var(--c-doux);line-height:1.1}
+.gc .fh-cles .cle b{font-size:18px;font-weight:700;line-height:1.1;white-space:nowrap}
+.gc .fh-cles .cle-note{background:var(--c-nuit);color:var(--c-blanc)}
+.gc .fh-cles .cle-note small{color:var(--c-sur-nuit)}
+.gc .fh-cles .cle-note b{color:var(--c-mais)}
+.gc .fh-note .fiab{display:inline-block;padding:3px 8px;border-radius:999px;font-size:12px;font-weight:600;background:color-mix(in srgb, var(--c-menthe) 22%, var(--c-blanc));color:var(--c-menthe-texte)}
 .gc .fh-points h2{font-size:18px;margin-bottom:10px}
 .gc .pf{display:grid;grid-template-columns:1fr;gap:12px}
 .gc .pf-liste{margin:0;padding:0;list-style:none;display:grid;gap:8px}
-.gc .pf-liste li{display:grid;grid-template-columns:22px 1fr;gap:8px;align-items:start;font-size:15px;line-height:1.4}
+.gc .pf-liste li{display:grid;grid-template-columns:22px 1fr;gap:8px;align-items:start;font-size:15px;line-height:1.4;padding:8px 12px;border-radius:14px}
+/* Points forts et défauts en pastilles colorées (propriétaire, 09/12). */
+.gc .pf-plus li{background:color-mix(in srgb, var(--c-menthe) 18%, var(--c-blanc))}
+.gc .pf-moins li{background:var(--c-tomate-c)}
 .gc .pf-liste svg{width:20px;height:20px;margin-top:1px}
 .gc .presse{margin:0;padding:0;list-style:none;display:grid;gap:12px}
 .gc .presse li{border:1px solid var(--c-ligne);border-radius:var(--c-r);padding:14px 16px;display:grid;gap:6px}

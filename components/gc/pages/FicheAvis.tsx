@@ -3,33 +3,44 @@
  * note, pastilles), points forts et défauts, « Faut-il acheter … ? » et tests publiés par la presse. Textes : lib/gc/avis.ts.
  * Le mot « test » n'apparaît que dans la section presse ; jamais d'essai du site.
  */
-import { rangC } from '@/lib/gc/profil'
+import { profilC, rangC } from '@/lib/gc/profil'
+import { prixV2 } from '@/lib/gc/v2'
 import { produitsA, type ProduitA } from '@/lib/ga/donnees'
 import { datePresse, du, fautAcheterC, le, pastillesC, pointsC, sourceLigneC } from '@/lib/gc/avis'
-import { dateFr, noteFr } from '@/lib/ga/format'
+import { dateFr, euros, noteFr } from '@/lib/ga/format'
 import type { FichesSite, TestPresse } from '@/niches/types'
 import { Non, Oui } from '../Pop'
 
 export function EnteteAvis({ f, x, presse }: { f: FichesSite; x: ProduitA; presse: TestPresse[] }) {
   const ligne = sourceLigneC(x, presse)
   const r = rangC(f, x, produitsA(f))
+  const P = profilC()
+  const prix = prixV2(f, x.p)
+  const chiffres = P.chiffresFiche ? P.chiffresFiche(f, x) : prix !== null ? [{ label: 'Prix du jour', valeur: euros(prix) }] : []
   return (
     <div className="fh-titre">
       <div className="marque doux">{x.p.marque}</div>
       <h1>Avis {x.nom}</h1>
       {ligne && <p className="fh-sources doux">{ligne}</p>}
-      <div className="fh-note">
-        {x.note.note !== null ? (
-          <>
-            <span className="fh-chiffre num">
-              <b>{noteFr(x.note.note)}</b>/10
-            </span>
-            <span className="doux">{r.rang ? `${r.rang === 1 ? '1er' : `${r.rang}e`} sur ${r.n} ${r.nom}` : 'au barème du site'}</span>
-          </>
-        ) : (
-          <span className="doux">Pas de note : trop de chiffres non publiés</span>
+      {/* Chiffres clés en pastilles (propriétaire, 09/12) : note, prix et chiffres publiés du profil du site. */}
+      <ul className="fh-cles" aria-label="Chiffres clés">
+        {x.note.note !== null && (
+          <li className="cle cle-note">
+            <small>Note</small>
+            <b className="num">{noteFr(x.note.note)}/10</b>
+          </li>
         )}
-      </div>
+        {chiffres.map((c) => (
+          <li key={c.label} className="cle">
+            <small>{c.label}</small>
+            <b className="num">{c.valeur}</b>
+          </li>
+        ))}
+      </ul>
+      <p className="fh-note doux">
+        {x.note.note !== null ? (r.rang ? `${r.rang === 1 ? '1er' : `${r.rang}e`} sur ${r.n} ${r.nom}` : 'Noté au barème du site') : 'Pas de note : trop de chiffres non publiés'}
+        {x.note.note !== null && <span className="fiab">Fiabilité {x.note.confiance}&nbsp;%</span>}
+      </p>
       <ul className="pastilles" aria-label="Points clés">
         {pastillesC(x).map((p) => (
           <li key={p}>{p}</li>
@@ -71,10 +82,25 @@ export function PointsAvis({ f, x }: { f: FichesSite; x: ProduitA }) {
   )
 }
 
+/** Une phrase, ou plusieurs séparées par « ; » (profils de dormeur) : la carte les affiche en liste. */
+function Profils({ t }: { t: string[] }) {
+  const maj = (y: string) => y.charAt(0).toUpperCase() + y.slice(1)
+  if (t.length === 1) return <p>{maj(t[0])}.</p>
+  return (
+    <ul className="puces">
+      {t.map((y) => (
+        <li key={y}>{maj(y)}</li>
+      ))}
+    </ul>
+  )
+}
+
 export function AcheterAvis({ f, x, pour, contre }: { f: FichesSite; x: ProduitA; pour: string | null; contre: string | null }) {
   const a = fautAcheterC(f, x)
-  // Le modèle moins cher et mieux noté est déjà cité dans la réponse : pas une deuxième fois dans « Passez votre chemin si ».
-  const non = a.comparaison && contre?.startsWith('Vous voulez dépenser moins') ? null : contre
+  const decoupe = (t: string | null) => (t ? t.split(' ; ').map((y) => y.trim().replace(/\.$/, '')).filter(Boolean) : [])
+  // Le modèle moins cher et mieux noté est déjà cité dans la réponse : pas une deuxième fois dans « Évitez-le si ».
+  const oui = decoupe(pour)
+  const non = decoupe(contre).filter((y) => !(a.comparaison && /^vous voulez dépenser moins/i.test(y)))
   return (
     <section className="sect" aria-labelledby="acheter">
       <h2 id="acheter">Faut-il acheter {le(x.nom)}&nbsp;?</h2>
@@ -82,22 +108,28 @@ export function AcheterAvis({ f, x, pour, contre }: { f: FichesSite; x: ProduitA
         {a.intro}
         {a.comparaison ? ` ${a.comparaison}` : ''}
       </p>
-      <div className="pourqui">
-        {pour && (
-          <div>
-            <Oui />
-            <h3>Achetez-le si</h3>
-            <p>{pour}</p>
-          </div>
-        )}
-        {non && (
-          <div>
-            <Non />
-            <h3>Passez votre chemin si</h3>
-            <p>{non}</p>
-          </div>
-        )}
-      </div>
+      {(oui.length > 0 || non.length > 0) && (
+        <div className="pourqui">
+          {oui.length > 0 && (
+            <div className="pq pq-oui">
+              <h3>
+                <Oui />
+                Achetez-le si
+              </h3>
+              <Profils t={oui} />
+            </div>
+          )}
+          {non.length > 0 && (
+            <div className="pq pq-non">
+              <h3>
+                <Non />
+                Évitez-le si
+              </h3>
+              <Profils t={non} />
+            </div>
+          )}
+        </div>
+      )}
     </section>
   )
 }

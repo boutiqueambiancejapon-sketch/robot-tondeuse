@@ -16,7 +16,7 @@ import { AMBIANCE } from './ambiance'
 import PHOTOS from './photos-produits.json'
 import { Echelle } from '@/components/literie/Echelle'
 import { Simulateur, type MatelasSimu } from '@/components/literie/Simulateur'
-import { NIVEAUX } from './fermete'
+import { NIVEAUX, zone, type Position } from './fermete'
 import { TableauEssais } from '@/components/literie/TableauEssais'
 import { marchandDe } from './marchands'
 import { listesLiterie } from './listes'
@@ -77,6 +77,71 @@ export function matelasSimu(f: FichesSite): MatelasSimu[] {
     })
 }
 
+
+/**
+ * « Achetez-le si » / « Évitez-le si » (propriétaire, 09/12) : un profil de dormeur réel (position, poids, couple, budget,
+ * chaleur), jamais une reformulation de la fiche. Position et poids viennent de la règle du site (zone(kg, position) de
+ * ./fermete) appliquée à la place du matelas sur l'échelle ; couple = taille 160 ou 180 vendue ; budget = prix du jour
+ * parmi les modèles du même groupe ; chaleur = ressorts ensachés (l'air circule dans le cœur, guide « Bien choisir »).
+ * Phrases séparées par « ; » : la fiche les affiche en liste.
+ */
+const POS_TXT: Record<Exclude<Position, 'mixte'>, string> = { cote: 'sur le côté', dos: 'sur le dos', ventre: 'sur le ventre' }
+const POS = Object.keys(POS_TXT) as (keyof typeof POS_TXT)[]
+const ouListe = (l: string[]) => (l.length > 1 ? `${l.slice(0, -1).join(', ')} ou ${l[l.length - 1]}` : l[0] ?? '')
+const memeGroupe = (f: FichesSite, x: ProduitA) => produitsA(f).filter((y) => y.p.caracteristiques.public === x.p.caracteristiques.public && y.p.caracteristiques.famille === x.p.caracteristiques.famille)
+const dans = (n: number, kg: number, q: keyof typeof POS_TXT) => n >= zone(kg, q)[0] && n <= zone(kg, q)[1]
+
+/** Dormeurs à qui la fermeté n convient : la tranche 60-90 kg d'abord, puis une seule exception (plus léger ou plus lourd). */
+function dormeursOui(n: number): string | null {
+  const moyen = POS.filter((q) => dans(n, 75, q))
+  const lourd = POS.filter((q) => !moyen.includes(q) && dans(n, 100, q))
+  const leger = POS.filter((q) => !moyen.includes(q) && dans(n, 50, q))
+  const base = moyen.length === 3 ? 'vous pesez de 60 à 90 kg, quelle que soit votre position' : moyen.length ? `vous dormez ${ouListe(moyen.map((q) => POS_TXT[q]))} et pesez de 60 à 90 kg` : null
+  const autre = lourd.length ? `${ouListe(lourd.map((q) => POS_TXT[q]))} au-delà de 90 kg` : leger.length ? `${ouListe(leger.map((q) => POS_TXT[q]))} sous 60 kg` : null
+  if (base && autre) return `${base}, ou ${moyen.length === 3 ? 'dormez ' : ''}${autre}`
+  return base ?? (autre ? `vous dormez ${autre}` : null)
+}
+
+/** Dormeurs de 60 à 90 kg hors de la zone conseillée : position, zone de la règle et place du matelas (2 au plus). */
+function dormeursNon(n: number): string[] {
+  return POS.filter((q) => !dans(n, 75, q))
+    .slice(0, 2)
+    .map((q) => {
+      const [a, b] = zone(75, q)
+      return `vous dormez ${POS_TXT[q]} et pesez de 60 à 90 kg : la règle du site conseille ${a} à ${b} sur 10, il est à ${n}${n > b ? ', trop ferme' : ', trop moelleux'}`
+    })
+}
+
+function profilsAchat(f: FichesSite, x: ProduitA): { pour: string | null; contre: string[] } {
+  const p = x.p
+  const c = p.caracteristiques
+  const pour: string[] = []
+  const contre: string[] = []
+  const dims = (tx(p, 'dimensions')?.split(', ') ?? []).map((d) => d.replace('×', ' × '))
+  const pr = prixV2(f, p)
+  const groupe = memeGroupe(f, x).map((y) => prixV2(f, y.p)).filter((v): v is number => v !== null).sort((u, v) => u - v)
+  const quart = groupe.length >= 4 ? groupe[Math.floor(groupe.length / 4)] : null
+  const taille = String(p.offres?.[0]?.detail ?? '').split(' · ')[0]
+  if (estMatelas(p) && c.public === 'adulte') {
+    const n = echelleDe(p)
+    if (n !== null) {
+      const oui = dormeursOui(n)
+      if (oui) pour.push(oui)
+      contre.push(...dormeursNon(n))
+    } else contre.push('vous voulez connaître la fermeté avant d’acheter : la marque ne la place pas sur une échelle chiffrée')
+    if (/ressorts/i.test(tx(p, 'technologie') ?? '')) pour.push('vous avez chaud la nuit : les ressorts laissent l’air circuler dans le matelas')
+  }
+  if (c.famille === 'sommier' && dims.length) pour.push(`votre matelas fait ${ouListe(dims)}`)
+  else if (c.public === 'adulte') {
+    const double = dims.filter((d) => /^(160|180) ×/.test(d))
+    if (double.length) pour.push(`vous dormez à deux : il existe en ${ouListe(double)}`)
+  }
+  if (c.public === 'bebe' && c.famille === 'matelas' && dims.length) pour.push(`votre lit bébé fait ${ouListe(dims)} : le matelas doit en avoir la taille exacte`)
+  if (c.public !== 'adulte' && (c.famille === 'lit' || c.public === 'enfant') && tx(p, 'age')) pour.push(`votre enfant a l’âge indiqué par ${p.marque} : ${tx(p, 'age')}`)
+  if (pr !== null && quart !== null && pr <= quart) pour.push(`votre budget s’arrête à ${euros(Math.ceil(pr / 50) * 50)}${taille ? ` en ${taille}` : ''}`)
+  return { pour: pour.length ? pour.join(' ; ') : null, contre }
+}
+
 function texteFiche(f: FichesSite, x: ProduitA): TexteFicheC {
   const p = x.p
   const m = marchandDe(p.offres?.[0]?.marchand ?? '')
@@ -121,8 +186,9 @@ function texteFiche(f: FichesSite, x: ProduitA): TexteFicheC {
     : manques.length
       ? `Fiabilité de la note : ${x.note.confiance} %. La fiche ne publie pas : ${liste} ; ces critères ne comptent ni pour ni contre.`
       : `Fiabilité de la note : ${x.note.confiance} %, chaque critère a été vérifié sur la fiche.`
-  const pour = p.caracteristiques.famille === 'sommier' ? `Sommier ${(tx(p, 'technologie') ?? '').split(/[,(]/)[0]!.trim()}${tx(p, 'hauteur') && /^\d+ cm$/.test(tx(p, 'hauteur')!) ? ` de ${tx(p, 'hauteur')} de haut` : ''}, vendu en ${tx(p, 'dimensions')?.split(', ').length ?? 0} tailles.` : estMatelas(p) ? `Matelas ${pub}${tx(p, 'technologie') ? ` en ${tx(p, 'technologie')!.split('(')[0]!.trim()}` : ''}${nb(p, 'epaisseur_cm') ? ` de ${nf(nb(p, 'epaisseur_cm')!)} cm` : ''}.` : `Lit ${pub}${tx(p, 'materiaux') ? ` en ${tx(p, 'materiaux')!.split(/[;(]/)[0]!.trim().toLowerCase()}` : ''}.`
-  return { pour, contre, inconnu, questions, faq }
+  const prof = profilsAchat(f, x)
+  const evitez = [...prof.contre, ...(contre ? [contre.replace(/\.$/, '')] : [])].join(' ; ') || null
+  return { pour: prof.pour, contre: evitez, inconnu, questions, faq }
 }
 
 function points(f: FichesSite, x: ProduitA) {
@@ -157,16 +223,32 @@ function points(f: FichesSite, x: ProduitA) {
   return { forts: forts.slice(0, 4), defauts: defauts.slice(0, 3) }
 }
 
+/** Pastilles de type sous les chiffres clés : public et technologie (les chiffres sont dans chiffresFiche). */
 function pastilles(x: ProduitA): string[] {
   const p = x.p
-  const n = echelleDe(p)
   return [
     `${(publicTxt[String(p.caracteristiques.public)] ?? '').replace(/^./, (c) => c.toUpperCase())}`,
-    n !== null ? `Fermeté ${n}/10` : null,
+    estLit(p) ? typeLitTxt(p) : null,
     tx(p, 'technologie')?.split('(')[0]?.trim() ?? null,
-    nb(p, 'epaisseur_cm') ? `${nf(nb(p, 'epaisseur_cm')!)} cm` : null,
-    (estLit(p) ? nb(p, 'lit_essai') : nb(p, 'essai_nuits')) ? `${estLit(p) ? nb(p, 'lit_essai') : nb(p, 'essai_nuits')} nuits d’essai` : null,
-  ].filter((t): t is string => Boolean(t)).slice(0, 5)
+    p.caracteristiques.fabrication_fr === 1 ? 'Fabriqué en France' : null,
+  ].filter((t): t is string => Boolean(t)).slice(0, 4)
+}
+
+/** Chiffres clés en tête de fiche (propriétaire, 09/12) : prix dans la taille relevée, nuits d'essai, épaisseur, fermeté. */
+function chiffresFiche(f: FichesSite, x: ProduitA): { label: string; valeur: string }[] {
+  const p = x.p
+  const pr = prixV2(f, p)
+  const taille = String(p.offres?.[0]?.detail ?? '').split(' · ')[0]
+  const n = echelleDe(p)
+  const essai = estLit(p) ? nb(p, 'lit_essai') : nb(p, 'essai_nuits')
+  const out: ({ label: string; valeur: string } | null)[] = [
+    pr !== null ? { label: taille ? `Prix en ${taille}` : 'Prix du jour', valeur: euros(pr) } : null,
+    essai ? { label: 'Essai', valeur: `${essai}\u00a0nuits` } : null,
+    nb(p, 'epaisseur_cm') ? { label: 'Épaisseur', valeur: `${nf(nb(p, 'epaisseur_cm')!)}\u00a0cm` } : null,
+    n !== null ? { label: 'Fermeté', valeur: `${n}/10` } : null,
+    !essai && nb(p, 'garantie_ans') ? { label: 'Garantie', valeur: `${nb(p, 'garantie_ans')}\u00a0ans` } : null,
+  ]
+  return out.filter((c): c is { label: string; valeur: string } => c !== null)
 }
 
 const adultesA = (f: FichesSite) => produitsA(f).filter((x) => estMatelas(x.p) && x.p.caracteristiques.public === 'adulte')
@@ -229,6 +311,7 @@ export const profil: ProfilC = {
   texteFiche,
   points,
   pastilles,
+  chiffresFiche,
   outilFiche: (_f, x) =>
     estMatelas(x.p)
       ? {

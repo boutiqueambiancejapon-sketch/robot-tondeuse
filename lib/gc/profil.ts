@@ -112,6 +112,8 @@ export type ProfilC = {
   alternative?: AlternativeC
   /** Points forts et défauts de la fiche avis (sinon : règles du site de référence). */
   points?: (f: FichesSite, x: ProduitA) => { forts: string[]; defauts: string[] }
+  /** Chiffres clés en tête de fiche avis, après la note (sinon : prix du jour). Valeurs publiées seulement. */
+  chiffresFiche?: (f: FichesSite, x: ProduitA) => { label: string; valeur: string }[]
   /** Pastilles de la fiche avis. */
   pastilles?: (x: ProduitA) => string[]
   /** Sections calculées en bas d'une page marque (sinon : celles du site de référence). */
