@@ -5,6 +5,7 @@
  */
 import Image from 'next/image'
 import { useState } from 'react'
+import { insecables } from '@/lib/gc/insecables'
 
 const fr = (v: number, d = 1) => v.toLocaleString('fr-FR', { maximumFractionDigits: d, minimumFractionDigits: d })
 const diag = (w: number) => w / 0.8716 / 0.0254
@@ -20,7 +21,7 @@ export function Salon({ titre, texte, liste, courte }: { titre: string; texte: s
     <section className="salon">
       <div className="wrap">
         <div>
-          <h1>{titre}</h1>
+          <h1>{insecables(titre)}</h1>
           <p className="chapo">{texte}</p>
           <div className="reglage">
             <label htmlFor="recul">

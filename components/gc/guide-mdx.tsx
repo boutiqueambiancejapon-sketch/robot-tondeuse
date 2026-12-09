@@ -10,14 +10,16 @@ import { compileMDX } from 'next-mdx-remote/rsc'
 import remarkGfm from 'remark-gfm'
 import { mdxComponents } from '@/components/blog/mdx-components'
 import { rythmer, type OptionsRythme } from '@/lib/gc/rythme'
+import { profilDeFiches } from '@/lib/gc/profil'
 import type { FichesSite } from '@/niches/types'
 import { ListeNums, ListePuces } from './Listes'
-import { ARetenir, Bande, CalculImageGuide, CarrouselGuide, CarteGuide, Etape, Formule, GrapheGuide } from './GuideBlocs'
+import { ARetenir, Bande, CalculImageGuide, CarrouselGuide, CarteGuide, Etape, Formule, GrapheGuide, GraphePrixGuide } from './GuideBlocs'
+import { insecablesNoeud } from '@/lib/gc/insecables'
 
 function composants(f: FichesSite | null) {
   return {
     a: mdxComponents.a,
-    h2: mdxComponents.h2,
+    h2: ({ children }: { children: ReactNode }) => mdxComponents.h2({ children: insecablesNoeud(children) }),
     // Listes stylées (07/12/2026) : jamais la puce par défaut du navigateur.
     ul: ListePuces,
     ol: ListeNums,
@@ -35,7 +37,10 @@ function composants(f: FichesSite | null) {
     CarteGuide: (p: { id?: string; reco?: string }) => (f ? <CarteGuide f={f} {...p} /> : null),
     CarrouselGuide: (p: { ids?: string }) => (f ? <CarrouselGuide f={f} {...p} /> : null),
     GrapheGuide: (p: { champ?: string; ids?: string }) => (f ? <GrapheGuide f={f} {...p} /> : null),
+    GraphePrix: (p: { ids?: string; tailles?: string }) => (f ? <GraphePrixGuide f={f} {...p} /> : null),
     CalculImage: (p: { liens?: string }) => (f ? <CalculImageGuide f={f} {...p} /> : null),
+    // Outils propres à la niche (lib/gc/profil.ts) : échelle de fermeté, simulateur… sur Quel matelas choisir.
+    ...(profilDeFiches(f).mdx?.(f) ?? {}),
   }
 }
 

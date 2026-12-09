@@ -3,14 +3,14 @@
  * questions fréquentes, guides liés ; achat poussé dans la colonne collante (ordinateur) et la barre du bas (iPhone).
  * JSON-LD Article, BreadcrumbList et FAQPage : lib/gc/guides.ts jsonLdGuide. Tout est rendu côté serveur.
  */
-import Image from 'next/image'
 import Link from 'next/link'
-import { altCarteReponse, CARTE_REPONSE_TAILLE, carteReponseDe, cheminCarteReponse } from '@/lib/gc/carte-reponse'
+import { altCarteReponse, CARTE_REPONSE_TAILLE, carteReponseDe, cheminCarteReponse, FORMATS_CARTE } from '@/lib/gc/carte-reponse'
 import { dateFr } from '@/lib/ga/donnees'
 import { GUIDES, guidesLies, jsonLdGuide, produitPousse, type Guide } from '@/lib/gc/guides'
 import { extractToc } from '@/lib/toc'
 import type { FichesSite } from '@/niches/types'
 import { corpsGuide } from '../guide-mdx'
+import { profilDeFiches } from '@/lib/gc/profil'
 import { FicheRecap, ModelesParEmail } from '@/components/alertes/Alertes'
 import { idsTroisModeles, TroisModeles } from '../GuideBlocs'
 import { sectionsRecap } from '@/lib/recap/fiche'
@@ -19,10 +19,15 @@ import type { ThemeServi } from '@/lib/gc/themes'
 import type { ThemeGuidesC } from '@/lib/gc/types'
 import { EnBrefGuide, FaqGuide, ListeGuides, SommaireCote, SommaireHaut } from './GuideParties'
 import { Bento, CarteMag, Derniers, RangeeTheme, recents, Rubriques } from '../Magazine'
+import { insecables } from '@/lib/gc/insecables'
 
-type Props = { f: FichesSite; g: Guide; content: string; tous: Guide[]; siteUrl: string; siteName: string; theme: ThemeGuidesC | null }
+/** `pilier` : page servie à la racine (« Bien choisir ») avec ce gabarit ; fil d'Ariane Accueil › nom. */
+/** Dossier de l'aperçu statique (APERCU_BASE) : next/image ne l'ajoute pas à une adresse en texte (même règle que lib/gc/cartes.ts). */
+const BASE_APERCU = process.env.APERCU_BASE && /^\/[a-z0-9-]+$/.test(process.env.APERCU_BASE) ? process.env.APERCU_BASE : ''
 
-export async function GuideArticleC({ f, g, content, tous, siteUrl, siteName, theme }: Props) {
+type Props = { f: FichesSite; g: Guide; content: string; tous: Guide[]; siteUrl: string; siteName: string; theme: ThemeGuidesC | null; pilier?: { chemin: string; nom: string } }
+
+export async function GuideArticleC({ f, g, content, tous, siteUrl, siteName, theme, pilier }: Props) {
   const toc = extractToc(content)
   const achat = produitPousse(f, g.produits)
   // CRO (08/12/2026) : le modèle poussé par la barre d'achat revient en encart dans le premier tiers du corps.
@@ -35,12 +40,12 @@ export async function GuideArticleC({ f, g, content, tous, siteUrl, siteName, th
   const maj = g.updatedAt ?? g.publishedAt
   return (
     <main id="main-content" className={achat ? 'g-avec-barre' : undefined}>
-      {jsonLdGuide(g, { siteUrl, siteName, theme, carte: carte ? { url: cheminCarteReponse(g.slug), alt: altCarteReponse(carte) } : null }).map((j) => (
+      {jsonLdGuide(g, { siteUrl, siteName, theme, pilier, carte: carte ? { url: cheminCarteReponse(g.slug), alt: altCarteReponse(carte) } : null }).map((j) => (
         <script key={String(j['@type'])} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(j).replace(/</g, "\\u003c") }} />
       ))}
       <div className="wrap">
         <nav className="ariane" aria-label="Fil d’Ariane">
-          <Link href="/">Accueil</Link> / <Link href={`/${GUIDES}`}>Guides</Link>
+          <Link href="/">Accueil</Link> / {pilier ? pilier.nom : <Link href={`/${GUIDES}`}>Guides</Link>}
           {theme && (
             <>
               {' '}
@@ -52,20 +57,26 @@ export async function GuideArticleC({ f, g, content, tous, siteUrl, siteName, th
           <article className="g-corps">
             {/* Titre dans la colonne de gauche : le sommaire collant de droite monte à sa hauteur (pas de vide à côté du H1). */}
             <header className="g-tete">
-              <h1>{g.h1 ?? g.title}</h1>
+              <h1>{insecables(g.h1 ?? g.title)}</h1>
               {carte && (
-                <Image className="g-carte-reponse" src={cheminCarteReponse(g.slug)} alt={altCarteReponse(carte)} width={CARTE_REPONSE_TAILLE.width} height={CARTE_REPONSE_TAILLE.height} priority unoptimized />
+                // Carré sur iPhone, large au-delà : même dessin que l'image de partage, réponse lisible à 390 px.
+                <picture>
+                  <source media="(max-width: 640px)" srcSet={`${BASE_APERCU}${cheminCarteReponse(g.slug, 'carre')}`} width={FORMATS_CARTE.carre.width} height={FORMATS_CARTE.carre.height} />
+                  {/* eslint-disable-next-line @next/next/no-img-element -- <picture> : next/image ne gère pas deux formats d'image */}
+                  <img className="g-carte-reponse" src={`${BASE_APERCU}${cheminCarteReponse(g.slug)}`} alt={altCarteReponse(carte)} width={CARTE_REPONSE_TAILLE.width} height={CARTE_REPONSE_TAILLE.height} fetchPriority="high" />
+                </picture>
               )}
               <p className="chapo">{g.chapo ?? g.description}</p>
               <p className="maj">
-                Mis à jour le {dateFr(maj)}
+                {pilier && !g.updatedAt ? 'Prix relevés le ' : 'Mis à jour le '}
+                {dateFr(maj)}
                 {g.readingTimeMin ? ` · ${g.readingTimeMin} min de lecture` : ''}
               </p>
             </header>
             <EnBrefGuide points={g.aiSummary ?? []} />
             <SommaireHaut toc={toc} />
             <div className="prose g-prose">{corps}</div>
-            <TroisModeles f={f} ids={g.produits} hub={hubGuide(g.hub)} titre="3 modèles pour votre pièce" formulaire={<ModelesParEmail ids={trois} />} />
+            <TroisModeles f={f} ids={g.produits} hub={hubGuide(g.hub)} titre={profilDeFiches(f).titreTroisGuide ?? '3 modèles pour votre pièce'} formulaire={<ModelesParEmail ids={trois} />} />
             <FaqGuide faq={g.faq ?? []} />
             <FicheRecap slug={g.slug} contenu={recap} />
           </article>
@@ -111,7 +122,7 @@ export function GuidesIndexC({ guides, themes, titre, intro }: { guides: Guide[]
           <Link href="/">Accueil</Link> / Guides
         </nav>
         <header className="g-tete">
-          <h1>{titre}</h1>
+          <h1>{insecables(titre)}</h1>
           <p className="chapo">{intro}</p>
         </header>
         <Rubriques themes={themes} />
@@ -141,7 +152,7 @@ export function ThemeC({ s, siteUrl, tous = [] }: { s: ThemeServi; siteUrl: stri
           <Link href="/">Accueil</Link> / <Link href={`/${GUIDES}`}>Guides</Link> / {s.t.nom}
         </nav>
         <header className="g-tete">
-          <h1>{s.t.titre}</h1>
+          <h1>{insecables(s.t.titre)}</h1>
           <p className="chapo">{s.t.intro[0]}</p>
         </header>
         {tous.length ? <Rubriques themes={tous} actif={s.t.slug} /> : null}

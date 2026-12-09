@@ -8,7 +8,7 @@ SITE=${1:?site}; BASE=${2:?base}
 cd "$(dirname "$0")/../.."
 ko=0
 node scripts/usine/pages-check.mjs "$BASE" --site "$SITE" || ko=1
-node scripts/usine/qa-visuel.cjs "$BASE" || ko=1
+node scripts/usine/qa-visuel.cjs "$BASE" --puces-toutes || ko=1
 # Guides du gabarit C (corps .g-prose) : rythme et listes ; sans objet sur un site sans /guides.
 if curl -sf -o /dev/null "$BASE/guides"; then node scripts/rythme-check.mjs "$BASE" || ko=1; fi
 exit $ko

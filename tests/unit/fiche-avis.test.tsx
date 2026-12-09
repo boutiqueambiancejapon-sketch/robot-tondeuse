@@ -104,3 +104,30 @@ describe('FAQ en H3 dans tout le code (propriétaire, 07/12/2026)', () => {
     expect(fautes).toEqual([])
   })
 })
+
+describe('groupes insécables des cartes « Achetez-le si » (propriétaire, 09/12)', () => {
+  it('garde ensemble les tailles, poids, prix et fermetés', async () => {
+    const { insecable } = await import('@/lib/gc/avis')
+    const t = insecable('pesez de 60 à 90 kg ; il existe en 160 × 200 ; conseille 4 à 6 sur 10 ; 1 407 € ; 100 nuits')
+    for (const g of ['60\u00a0à\u00a090\u00a0kg', '160\u00a0×\u00a0200', '6\u00a0sur\u00a010', '407\u00a0€', '100\u00a0nuits']) expect(t).toContain(g)
+  })
+})
+
+// Relecture du propriétaire (09/12/2026) : verdict concret, pas de point fort vague, pas de nombre seul en fin de ligne.
+describe.each(sitesC)('fiches « avis », verdict et nombres soudés : %s', (_site, s) => {
+  const f = s.fiches!
+  const c = s.gabaritC!
+  const pages = produitsA(f).map((x) => ({ x, html: renderToStaticMarkup(<FicheC c={c} f={f} x={x} />) }))
+  it('jamais « vaut l’écart si ses points forts comptent pour vous » ni « selon le marchand » en point fort', () => {
+    for (const { html } of pages) {
+      expect(html).not.toMatch(/vaut l’écart si ses points forts/)
+      expect(html).not.toMatch(/Retour gratuit selon le marchand/)
+    }
+  })
+  it('H1 et pastilles : aucun nombre suivi d’une espace sécable', () => {
+    for (const { html } of pages) {
+      const zones = [html.match(/<h1[^>]*>[\s\S]*?<\/h1>/)![0], ...(html.match(/<ul class="(?:pastilles|fh-cles)"[\s\S]*?<\/ul>/g) ?? [])]
+      for (const z of zones) expect(z.replace(/<[^>]+>/g, '')).not.toMatch(/\d [\p{L}€]/u)
+    }
+  })
+})

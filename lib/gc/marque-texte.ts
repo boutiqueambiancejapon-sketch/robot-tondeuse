@@ -9,6 +9,7 @@ import { euros } from '@/lib/ga/format'
 import type { AutreModele } from '@/lib/gc/autres'
 import { texteFicheC } from '@/lib/gc/fiche'
 import type { SectionC } from '@/lib/gc/types'
+import { profilC } from './profil'
 import { est4k, jourFr, lumTxt, prixV2, reculTxt, TYPES, typesV2 } from '@/lib/gc/v2'
 import { noteFr } from '@/lib/note-objective'
 import type { FichesSite } from '@/niches/types'
@@ -99,6 +100,8 @@ function autresAmazon(marque: string, autres: AutreModele[]): SectionC | null {
 
 /** Sections de bas de page d'une marque, dans l'ordre de lecture d'une page de catégorie e-commerce. */
 export function sectionsMarque(f: FichesSite, marque: string, notes: ProduitA[], autres: AutreModele[], totalNotes: number): SectionC[] {
+  const P = profilC()
+  if (P.sectionsMarque) return P.sectionsMarque(f, marque, notes)
   return [gamme(f, marque, notes, autres), meilleur(marque, notes, totalNotes), parType(marque, notes), profils(f, marque, notes), reculs(marque, notes), autresAmazon(marque, autres)].filter((s): s is SectionC => s !== null)
 }
 

@@ -17,7 +17,8 @@ export type RegleC = { champ: string; min?: number; max?: number; egal?: string;
 /** Modèles Amazon hors classement montrés sous la grille d'un hub (sans note), filtrés comme la page « autres ». */
 export type AmazonHubC = { format?: 'Portable' | 'Home cinéma'; definition?: '4K' | 'Full HD'; courteFocale?: boolean; prixSous?: number; titre: string; texte: string; ancre: string; /** Texte du bouton vers la page « autres » quand son filtre ne recoupe pas exactement le bloc (paliers de prix). */ lien?: string }
 
-export type SectionC = { h2: string; p: string[] }
+/** `liste` : éléments courts affichés en liste stylée après les paragraphes (jamais une suite de paragraphes d'une ligne). */
+export type SectionC = { h2: string; p: string[]; liste?: string[] }
 export type FaqC = { q: string; r: string }
 
 /** Page par usage (films, match, jeux, petit salon) : une liste triée par note, filtrée par une ou deux règles. */
@@ -27,9 +28,22 @@ export type PageUsageC = {
   court: string
   tuile: string
   titre: string
+  /**
+   * Requête de la facette (« matelas 180x200 », « lit cabane ») : title « Meilleur <requête> : 8 modèles de 719 à 4 297 € »
+   * et H1 alterné « Meilleur <requête> » / « Quel <requête> choisir ? » (lib/gc/facettes.ts, propriétaire 09/12/2026).
+   * L'intro doit la contenir telle quelle (test de la niche). Sans elle, `titre` sert au title et au H1.
+   */
+  requete?: string
+  /** Forme question du H1 quand « Quel <requête> choisir ? » sonne mal (« Quel matelas choisir pour dormir sur le côté ? »). */
+  quel?: string
   description: string
   intro: string
   regles: RegleC[]
+  /**
+   * Hub par taille (« 160x200 ») : seuls les modèles dont le prix a été relevé dans cette taille y entrent, et ce prix
+   * remplace celui de la fiche (cartes, tri, données structurées). Sans prix dans la taille, le modèle n'y est pas.
+   */
+  taille?: string
   sections: SectionC[]
   /** Complément du pluriel pour la réponse calculée en tête du chapô (« 4K » : « le mieux noté des 17 vidéoprojecteurs 4K »). */
   reponse?: string
@@ -72,19 +86,20 @@ export type PageTexteC = { slug: string; titre: string; description: string; int
 
 export type SiteC = {
   /** Logo en deux morceaux, le second en tomate (« Meilleur Vidéo » + « projecteur »). */
-  logo: [string, string]
+  /** Logo texte : début, mot en gras, fin facultative (« Quel <b>matelas</b> choisir »). */
+  logo: [string, string] | [string, string, string]
   nav: LienMenu[]
   pied: { liens: LienMenu[]; texte: string }
-  accueil: { title: string; description: string; titre: string; texte: string; classementTitre: string }
+  accueil: { title: string; description: string; titre: string; texte: string; classementTitre: string; /** Title écrit à la main, sans chiffre calculé (quand le catalogue mêle plusieurs publics). */ titreFixe?: string }
   /** title : balise de titre si elle doit différer du H1 (mot-clé devant, H1 en question). */
-  classement: { slug: string; titre: string; title?: string; description: string; intro: string; sections?: SectionC[]; faq?: FaqC[] }
+  classement: { slug: string; titre: string; title?: string; description: string; intro: string; sections?: SectionC[]; faq?: FaqC[]; /** Produits du classement (ex. matelas seulement) ; sans règle, tout le catalogue. */ regles?: RegleC[] }
   /** Nom du produit vendu, au singulier et au pluriel (FAQ des hubs). */
   produit: [string, string]
   /** Modèles de la même gamme (ids du catalogue), montrés ensemble sur la fiche. */
   gammes: string[][]
   usages: PageUsageC[]
   /** Hubs par budget : produit, caractéristiques comparées, paliers déclarés (adresse gardée, texte en complément). */
-  budgets?: BudgetsNiche
+  budgets?: BudgetsNiche & { /** Modèles concernés par les paliers (ex. matelas adulte seulement) ; sans règle, tout le catalogue. */ regles?: RegleC[]; /** Paliers en facettes « Meilleur <produit> à moins de X » (title et H1 de lib/gc/facettes.ts). */ meilleur?: boolean }
   reculs: PageReculC[]
   guide: PageTexteC
   /** texte : sections rédigées en bas de la page marque, avant les sections calculées (règle des 500 mots, 05/12/2026).
@@ -105,6 +120,8 @@ export type SiteC = {
   prix?: PrixNiche & { types: { usage: string; nom: string }[]; mesures: (Omit<MesurePrix, 'champ'> & { champ?: string; regle?: RegleC })[] }
   /** Duels X vs Y servis à /comparatif/<a>-vs-<b> (lib/gc/duels.ts) : paires réellement cherchées, modèles notés seulement. */
   duels?: DuelC[]
+  /** Ce qui change d'une niche à l'autre dans les composants (lib/gc/profil.ts) ; sans lui, profil du vidéoprojecteur. */
+  profil?: import('./profil').ProfilC
 }
 
 /**

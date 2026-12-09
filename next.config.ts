@@ -35,7 +35,14 @@ const REDIRECTIONS_SITE: Record<string, { source: string; destination: string; p
   ],
 }
 
+// Aperçu statique pour l'iPhone du propriétaire (apercu.85-190-127-13.sslip.io/<dossier>/), jamais en production :
+// APERCU_BASE=/literie range tout le site sous ce dossier (scripts/usine/apercu-statique.sh).
+const APERCU = process.env.APERCU_BASE && /^\/[a-z0-9-]+$/.test(process.env.APERCU_BASE) ? process.env.APERCU_BASE : undefined
+
 const nextConfig: NextConfig = {
+  ...(APERCU ? { basePath: APERCU } : {}),
+  // Build sobre en mémoire quand le serveur est chargé (BUILD_CPUS=1) : moins de workers de génération statique.
+  ...(process.env.BUILD_CPUS ? { experimental: { cpus: Math.max(1, Number(process.env.BUILD_CPUS) || 1) } } : {}),
   turbopack: {
     resolveAlias: {
       '@site-actif/fonts': `./niches/${SITE}/fonts.ts`,

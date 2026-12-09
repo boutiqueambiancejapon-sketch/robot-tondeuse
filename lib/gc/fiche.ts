@@ -9,6 +9,7 @@ import type { FichesSite } from '@/niches/types'
 import { valeursSalon } from './donnees'
 import { estUst, imageA, largeurDe, lumensVises, metres } from './salon'
 import { le, Le } from './avis'
+import { profilC } from './profil'
 
 const nf = (n: number, d = 0) => n.toLocaleString('fr-FR', { maximumFractionDigits: d })
 const ratioFr = (r: number) => `${r.toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 3 })}:1`
@@ -54,6 +55,8 @@ export function tableTailles(x: ProduitA): { lignes: LigneTaille[]; note: string
 export type TexteFicheC = { pour: string | null; contre: string | null; inconnu: string | null; questions: { h2: string; p: string }[]; faq: { q: string; r: string }[] }
 
 export function texteFicheC(f: FichesSite, x: ProduitA): TexteFicheC {
+  const P = profilC()
+  if (P.texteFiche) return P.texteFiche(f, x)
   const v = (c: string) => valeurA(f, x.p, c)
   const c = x.p.caracteristiques
   // Nom complet (marque comprise) : « le Horizon 20 Max » sans la marque se lisait comme un intertitre coupé (07/12/2026).

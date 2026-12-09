@@ -10,14 +10,24 @@ import type { AutreModele } from './autres'
 import { goAmazon } from './enseignes'
 import { alertesOuvertes } from '@/lib/server/alertes/envoi'
 import { lienAlertePrix } from '@/lib/server/alertes/produits'
-import { avecPrix, budget, chez, est4k, heureFr, lumiereV2, lumsV2, lumTxt, offresV2, recul100, reculTxt, slugMarque, specsTxt, typesV2, voir } from './v2'
+import { avecPrix, budget, chez, heureFr, lumTxt, offresV2, recul100, reculTxt, slugMarque, voir } from './v2'
+import { profilC } from './profil'
 
-/** Photos d'un modèle : Amazon d'abord s'il le vend, sinon la photo du marchand (flux Awin) d'abord. */
-export function photos(x: ProduitA): { src: string; source: string }[] {
-  const out: { src: string; source: string }[] = []
+/** Dossier de l'aperçu statique (APERCU_BASE, next.config.ts) : next/image ne l'ajoute pas à une adresse en texte. */
+const BASE = process.env.APERCU_BASE && /^\/[a-z0-9-]+$/.test(process.env.APERCU_BASE) ? process.env.APERCU_BASE : ''
+
+/** Photo d'un modèle : src prête pour <Image>, enseigne, et `credit` quand le site sert la photo d'un marchand. */
+export type PhotoModele = { src: string; source: string; credit?: boolean }
+
+/** Photos d'un modèle : Amazon d'abord s'il le vend, sinon la photo du marchand (flux Awin) d'abord, sinon la photo
+ *  du marchand servie par le site (profil.photoProduit, 08/12/2026). */
+export function photos(x: ProduitA): PhotoModele[] {
+  const out: PhotoModele[] = []
   if (x.p.image && (x.p.imageSource ?? 'Amazon') === 'Amazon') out.push({ src: x.p.image, source: 'Amazon' })
-  for (const o of x.p.offres ?? []) if (o.image && !out.some((i) => i.src === o.image)) out.push({ src: o.image, source: `${o.marchand} (flux Awin)` })
+  for (const o of x.p.offres ?? []) if (o.image && !out.some((i) => i.src === o.image)) out.push({ src: o.image, source: /awin1\.com/.test(o.url) ? `${o.marchand} (flux Awin)` : o.marchand })
   if (!x.p.prix_eur && out.length > 1 && out[0].source === 'Amazon') out.push(out.shift()!)
+  const local = out.length ? null : profilC().photoProduit?.(x.p)
+  if (local) out.push({ src: `${BASE}${local.src}`, source: local.marchand, credit: true })
   return out
 }
 
@@ -25,6 +35,7 @@ export function carteProduit(f: FichesSite, x: ProduitA): CarteDonnees {
   const offres = offresV2(f, x.p)
   const b = avecPrix(offres)[0]
   const img = photos(x)[0] ?? null
+  const P = profilC()
   return {
     id: x.p.id,
     href: x.href,
@@ -32,22 +43,20 @@ export function carteProduit(f: FichesSite, x: ProduitA): CarteDonnees {
     modele: x.p.modele,
     nom: x.nom,
     note: x.note.note,
-    specs: specsTxt(x.p),
-    recul: { txt: reculTxt(x.p), r: recul100(x.p) },
-    image: img ? { src: img.src, source: img.source.split(' ')[0] } : null,
+    specs: P.specs(x.p),
+    ...(!img && P.visuel ? { visuel: P.visuel(x.p) } : {}),
+    recul: P.repere(x.p) ?? undefined,
+    image: img ? { src: img.src, source: img.credit ? img.source : img.source.split(' ')[0], ...(img.credit ? { credit: true } : {}) } : null,
     offres,
     horsVente: x.p.horsVente,
     alerte: lienAlertePrix(x.p.id, x.href, alertesOuvertes()),
     attrs: {
-      budget: budget(b?.prix ?? null),
-      type: typesV2(x.p).join(' '),
-      image: est4k(x.p) ? '4k' : 'hd',
-      lumiere: lumiereV2(x.p),
-      lum: lumsV2(x.p).join(' '),
+      budget: P.budget(b?.prix ?? null),
+      ...P.attrs(x.p),
       marque: slugMarque(x.p.marque),
       prixv: b ? String(b.prix) : '',
       note: x.note.note === null ? '' : String(x.note.note),
-      lumens: typeof x.p.caracteristiques.lumens === 'number' ? String(x.p.caracteristiques.lumens) : '',
+      ...(P.attrsFin?.(x.p) ?? {}),
     },
   }
 }
@@ -81,6 +90,7 @@ export function carteAutre(f: FichesSite, a: AutreModele): CarteDonnees {
 
 /** Données du comparateur (lues par Outils.tsx), seulement pour les modèles notés affichés. */
 export function donneesComparateur(f: FichesSite, xs: ProduitA[]) {
+  if (!profilC().comparateur) return undefined
   return Object.fromEntries(
     xs.map((x) => {
       const b = avecPrix(offresV2(f, x.p))[0]

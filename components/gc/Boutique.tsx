@@ -5,6 +5,7 @@
 import { Carte, type CarteDonnees } from './Carte'
 import { IconeFiltre } from './Pop'
 import { OutilsListe } from './Outils'
+import { profilC } from '@/lib/gc/profil'
 
 export type GroupeFiltre = { nom: string; titre: string; items: [string, string][] }
 
@@ -59,6 +60,9 @@ const TRIS: Record<string, [string, string][]> = {
   amazon: [['rang:asc', 'Plus vendus'], ['prixv:asc', 'Prix croissant'], ['prixv:desc', 'Prix décroissant']],
 }
 
+/** Tris de la liste : ceux du profil de la niche pour les modèles notés (« Plus lumineux », « Plus ferme »…). */
+const tris = (t: keyof typeof TRIS) => (t === 'notes' ? profilC().tris ?? TRIS.notes : TRIS[t])
+
 /** Liste filtrable : filtres à gauche (plein écran sur iPhone), outils, filtres actifs, grille. */
 export function ListeFiltrable({ cartes, groupes, tri, comparer, recherche }: { cartes: CarteDonnees[]; groupes: GroupeFiltre[]; tri: keyof typeof TRIS; comparer?: object; recherche?: number }) {
   return (
@@ -104,8 +108,8 @@ export function ListeFiltrable({ cartes, groupes, tri, comparer, recherche }: { 
           <span className="compte">{cartes.length} modèles</span>
           <label>
             <span className="sr">Trier</span>
-            <select id="tri" defaultValue={TRIS[tri][0][0]}>
-              {TRIS[tri].map(([v, l]) => (
+            <select id="tri" defaultValue={tris(tri)[0][0]}>
+              {tris(tri).map(([v, l]) => (
                 <option key={v} value={v}>
                   {l}
                 </option>

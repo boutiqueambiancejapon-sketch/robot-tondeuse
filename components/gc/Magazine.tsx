@@ -8,6 +8,7 @@ import Link from 'next/link'
 import { dateFr } from '@/lib/ga/donnees'
 import { GUIDES } from '@/lib/gc/guides'
 import type { LienTheme, ThemeServi } from '@/lib/gc/themes'
+import { insecables } from '@/lib/gc/insecables'
 
 export const recents = (items: LienTheme[]) => [...items].sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''))
 
@@ -74,7 +75,7 @@ export function RangeeTheme({ s }: { s: ThemeServi }) {
   return (
     <section className="mag-rangee" aria-labelledby={`r-${s.t.slug}`}>
       <div className="mag-rangee-tete">
-        <h2 id={`r-${s.t.slug}`}>{s.t.nom}</h2>
+        <h2 id={`r-${s.t.slug}`}>{insecables(s.t.nom)}</h2>
         <Link href={`/${GUIDES}/${s.t.slug}`}>Tout voir ({s.items.length}) ›</Link>
       </div>
       <p className="mag-rangee-intro">{s.t.intro[0]}</p>

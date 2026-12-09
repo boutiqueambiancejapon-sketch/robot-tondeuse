@@ -6,7 +6,8 @@
  * Fonctions pures, sans secret, utilisables aussi dans les composants client (btoa existe partout).
  * Modèle : Toutou Gourmet (~/Toutou/lib/go.ts).
  */
-const PARTNERS = /^(www\.)?(awin1\.com|amazon\.fr|amzn\.to|amzn\.eu)$/i
+// Marchands literie (08/12/2026) : liens simples par /go/ en attendant leur programme (niches/literie/marchands.ts).
+const PARTNERS = /^(www\.)?(awin1\.com|amazon\.fr|amzn\.to|amzn\.eu|lematelas\.fr|tediber\.com|doolit\.fr|monlitcabane\.com)$/i
 
 export function isPartner(url: string): boolean {
   try {

@@ -7,6 +7,7 @@ import type { FichesSite } from '@/niches/types'
 import type { ProduitA } from '@/lib/ga/donnees'
 import { valeurA } from '@/lib/ga/donnees'
 import { lendemain } from '@/lib/jsonld-produit'
+import { profilC } from './profil'
 
 type Site = { nom: string; url: string }
 
@@ -58,7 +59,8 @@ export type ArianeC = { nom: string; url: string }[]
 export function jsonLdFicheC(f: FichesSite, x: ProduitA, site: Site, description: string, ariane: ArianeC) {
   const page = `${site.url}${x.href}`
   const id = `${page}#produit`
-  const images = [x.p.image, ...(x.p.versions ?? []).map((v) => v.image)].filter((i): i is string => Boolean(i))
+  const locale = profilC().photoProduit?.(x.p)
+  const images = [x.p.image, ...(x.p.versions ?? []).map((v) => v.image), locale ? `${site.url}${locale.src}` : null].filter((i): i is string => Boolean(i))
   const o = offres(x, page)
   const derniere = x.p.sources.map((s) => s.lu_le).filter(Boolean).sort().pop()
   const product = {

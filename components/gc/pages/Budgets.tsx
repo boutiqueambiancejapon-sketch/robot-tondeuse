@@ -12,6 +12,7 @@ import { valeurAtout } from '@/lib/budgets'
 import { noteFr } from '@/lib/note-objective'
 import type { FichesSite } from '@/niches/types'
 import { Mini } from './Mini'
+import { insecables } from '@/lib/gc/insecables'
 
 /** 3 autres modèles notés du palier, les mieux notés d'abord, et le lien vers le hub. */
 export function BudgetFiche({ c, f, x }: { c: SiteC; f: FichesSite; x: ProduitA }) {
@@ -41,7 +42,7 @@ export function LiensBudgets({ c, f, sauf, titre }: { c: SiteC; f: FichesSite; s
   if (liste.length < 2) return null
   return (
     <section className="sect">
-      <h2>{titre}</h2>
+      <h2>{insecables(titre)}</h2>
       <ul className="marge puces grille">
         {liste.map((u) => {
           const n = notesUsage(f, u).length

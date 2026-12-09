@@ -1,0 +1,2974 @@
+{
+ "_lire": "Une requête cible = une seule adresse (propriétaire, 06/12/2026). Lignes à la main : choix rédigés, gardés. Lignes avec « famille » : matrice du moteur (scripts/mots-cles/intentions.mjs, familles × entités de la niche) ; statut « a-produire » = page à écrire, « noindex » = page servie sous le seuil. Paliers de prix : adresse du moteur (lib/budgets.ts). Semrush : seulement pour ordonner les priorités.",
+ "maj": "2026-12-09",
+ "intentions": [
+  {
+   "requete": "meilleur matelas",
+   "adresse": "/meilleur-matelas",
+   "type": "classement",
+   "famille": "meilleur",
+   "statut": "servie"
+  },
+  {
+   "requete": "comparatif matelas",
+   "adresse": "/meilleur-matelas",
+   "type": "classement",
+   "famille": "meilleur",
+   "statut": "servie"
+  },
+  {
+   "requete": "classement matelas",
+   "adresse": "/meilleur-matelas",
+   "type": "classement",
+   "famille": "meilleur",
+   "statut": "servie"
+  },
+  {
+   "requete": "quel matelas choisir",
+   "adresse": "/choisir-matelas",
+   "type": "pilier",
+   "famille": "meilleur",
+   "statut": "servie"
+  },
+  {
+   "requete": "comment choisir un matelas",
+   "adresse": "/choisir-matelas",
+   "type": "pilier",
+   "famille": "meilleur",
+   "statut": "servie"
+  },
+  {
+   "requete": "meilleur matelas moins de 300 euros",
+   "adresse": "/matelas-moins-de-300-euros",
+   "type": "hub",
+   "famille": "budget",
+   "statut": "noindex"
+  },
+  {
+   "requete": "matelas moins de 300 euros",
+   "adresse": "/matelas-moins-de-300-euros",
+   "type": "hub",
+   "famille": "budget",
+   "statut": "noindex"
+  },
+  {
+   "requete": "meilleur matelas moins de 500 euros",
+   "adresse": "/matelas-moins-de-500-euros",
+   "type": "hub",
+   "famille": "budget",
+   "statut": "noindex"
+  },
+  {
+   "requete": "matelas moins de 500 euros",
+   "adresse": "/matelas-moins-de-500-euros",
+   "type": "hub",
+   "famille": "budget",
+   "statut": "noindex"
+  },
+  {
+   "requete": "meilleur matelas moins de 800 euros",
+   "adresse": "/matelas-moins-de-800-euros",
+   "type": "hub",
+   "famille": "budget",
+   "statut": "servie"
+  },
+  {
+   "requete": "matelas moins de 800 euros",
+   "adresse": "/matelas-moins-de-800-euros",
+   "type": "hub",
+   "famille": "budget",
+   "statut": "servie"
+  },
+  {
+   "requete": "meilleur matelas moins de 1000 euros",
+   "adresse": "/matelas-moins-de-1000-euros",
+   "type": "hub",
+   "famille": "budget",
+   "statut": "servie"
+  },
+  {
+   "requete": "matelas moins de 1000 euros",
+   "adresse": "/matelas-moins-de-1000-euros",
+   "type": "hub",
+   "famille": "budget",
+   "statut": "servie"
+  },
+  {
+   "requete": "meilleur matelas moins de 1500 euros",
+   "adresse": "/matelas-moins-de-1500-euros",
+   "type": "hub",
+   "famille": "budget",
+   "statut": "servie"
+  },
+  {
+   "requete": "matelas moins de 1500 euros",
+   "adresse": "/matelas-moins-de-1500-euros",
+   "type": "hub",
+   "famille": "budget",
+   "statut": "servie"
+  },
+  {
+   "requete": "meilleur matelas moins de 2000 euros",
+   "adresse": "/matelas-moins-de-2000-euros",
+   "type": "hub",
+   "famille": "budget",
+   "statut": "servie"
+  },
+  {
+   "requete": "matelas moins de 2000 euros",
+   "adresse": "/matelas-moins-de-2000-euros",
+   "type": "hub",
+   "famille": "budget",
+   "statut": "servie"
+  },
+  {
+   "requete": "meilleur matelas moins de 3000 euros",
+   "adresse": "/matelas-moins-de-3000-euros",
+   "type": "hub",
+   "famille": "budget",
+   "statut": "servie"
+  },
+  {
+   "requete": "matelas moins de 3000 euros",
+   "adresse": "/matelas-moins-de-3000-euros",
+   "type": "hub",
+   "famille": "budget",
+   "statut": "servie"
+  },
+  {
+   "requete": "matelas pas cher",
+   "adresse": "/matelas-moins-de-800-euros",
+   "type": "hub",
+   "famille": "budget",
+   "statut": "servie"
+  },
+  {
+   "requete": "meilleur matelas pas cher",
+   "adresse": "/matelas-moins-de-800-euros",
+   "type": "hub",
+   "famille": "budget",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix matelas",
+   "adresse": "/prix-matelas",
+   "type": "hub",
+   "famille": "prix",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "combien coûte un matelas",
+   "adresse": "/prix-matelas",
+   "type": "hub",
+   "famille": "prix",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "promo matelas",
+   "adresse": "/promo-matelas",
+   "type": "hub",
+   "famille": "promo",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "matelas black friday",
+   "adresse": "/promo-matelas",
+   "type": "hub",
+   "famille": "promo",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "matelas soldes",
+   "adresse": "/promo-matelas",
+   "type": "hub",
+   "famille": "promo",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "matelas Tediber",
+   "adresse": "/matelas-tediber",
+   "type": "marque",
+   "famille": "marque",
+   "statut": "servie"
+  },
+  {
+   "requete": "meilleur matelas Tediber",
+   "adresse": "/matelas-tediber",
+   "type": "marque",
+   "famille": "marque",
+   "statut": "servie"
+  },
+  {
+   "requete": "avis matelas Tediber",
+   "adresse": "/matelas-tediber",
+   "type": "marque",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "matelas Doolit",
+   "adresse": "/matelas-doolit",
+   "type": "marque",
+   "famille": "marque",
+   "statut": "servie"
+  },
+  {
+   "requete": "meilleur matelas Doolit",
+   "adresse": "/matelas-doolit",
+   "type": "marque",
+   "famille": "marque",
+   "statut": "servie"
+  },
+  {
+   "requete": "avis matelas Doolit",
+   "adresse": "/matelas-doolit",
+   "type": "marque",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "matelas lematelas.fr",
+   "adresse": "/matelas-lematelas",
+   "type": "marque",
+   "famille": "marque",
+   "statut": "servie"
+  },
+  {
+   "requete": "meilleur matelas lematelas.fr",
+   "adresse": "/matelas-lematelas",
+   "type": "marque",
+   "famille": "marque",
+   "statut": "servie"
+  },
+  {
+   "requete": "avis matelas lematelas.fr",
+   "adresse": "/matelas-lematelas",
+   "type": "marque",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "matelas Simmons",
+   "adresse": "/matelas-simmons",
+   "type": "marque",
+   "famille": "marque",
+   "statut": "servie"
+  },
+  {
+   "requete": "meilleur matelas Simmons",
+   "adresse": "/matelas-simmons",
+   "type": "marque",
+   "famille": "marque",
+   "statut": "servie"
+  },
+  {
+   "requete": "avis matelas Simmons",
+   "adresse": "/matelas-simmons",
+   "type": "marque",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "matelas Someo",
+   "adresse": "/matelas-someo",
+   "type": "marque",
+   "famille": "marque",
+   "statut": "servie"
+  },
+  {
+   "requete": "meilleur matelas Someo",
+   "adresse": "/matelas-someo",
+   "type": "marque",
+   "famille": "marque",
+   "statut": "servie"
+  },
+  {
+   "requete": "avis matelas Someo",
+   "adresse": "/matelas-someo",
+   "type": "marque",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "Tediber Hybride avis",
+   "adresse": "/matelas/tediber-matelas-hybride",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Tediber Hybride",
+   "adresse": "/matelas/tediber-matelas-hybride",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "alternative au Tediber Hybride",
+   "adresse": "/alternative-tediber-hybride",
+   "type": "article",
+   "famille": "alternative",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "Tediber Hybride Premium avis",
+   "adresse": "/matelas/tediber-matelas-hybride-premium",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Tediber Hybride Premium",
+   "adresse": "/matelas/tediber-matelas-hybride-premium",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "alternative au Tediber Hybride Premium",
+   "adresse": "/alternative-tediber-hybride-premium",
+   "type": "article",
+   "famille": "alternative",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "Tediber Matelas bébé Tedi avis",
+   "adresse": "/matelas/tediber-matelas-bebe-tedi",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Tediber Matelas bébé Tedi",
+   "adresse": "/matelas/tediber-matelas-bebe-tedi",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "alternative au Tediber Matelas bébé Tedi",
+   "adresse": "/alternative-tediber-matelas-bebe-tedi",
+   "type": "article",
+   "famille": "alternative",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "Tediber Lit bébé avis",
+   "adresse": "/lits/tediber-lit-bebe",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Tediber Lit bébé",
+   "adresse": "/lits/tediber-lit-bebe",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "alternative au Tediber Lit bébé",
+   "adresse": "/alternative-tediber-lit-bebe",
+   "type": "article",
+   "famille": "alternative",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "Tediber Cadre à lattes avis",
+   "adresse": "/sommiers/tediber-cadre-a-lattes",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Tediber Cadre à lattes",
+   "adresse": "/sommiers/tediber-cadre-a-lattes",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "alternative au Tediber Cadre à lattes",
+   "adresse": "/alternative-tediber-cadre-a-lattes",
+   "type": "article",
+   "famille": "alternative",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "Tediber Sommier tapissier avis",
+   "adresse": "/sommiers/tediber-sommier-tapissier",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Tediber Sommier tapissier",
+   "adresse": "/sommiers/tediber-sommier-tapissier",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "alternative au Tediber Sommier tapissier",
+   "adresse": "/alternative-tediber-sommier-tapissier",
+   "type": "article",
+   "famille": "alternative",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "Tediber Hybride Infinite avis",
+   "adresse": "/matelas/tediber-matelas-hybride-infinite",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Tediber Hybride Infinite",
+   "adresse": "/matelas/tediber-matelas-hybride-infinite",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "alternative au Tediber Hybride Infinite",
+   "adresse": "/alternative-tediber-hybride-infinite",
+   "type": "article",
+   "famille": "alternative",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "lematelas.fr Matelas bébé Bamboo avis",
+   "adresse": "/matelas/lm-bebe-bamboo",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix lematelas.fr Matelas bébé Bamboo",
+   "adresse": "/matelas/lm-bebe-bamboo",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "alternative au lematelas.fr Matelas bébé Bamboo",
+   "adresse": "/alternative-lematelas-fr-matelas-bebe-bamboo",
+   "type": "article",
+   "famille": "alternative",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "Tediber Sommier en bois avis",
+   "adresse": "/sommiers/tediber-sommier-bois",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Tediber Sommier en bois",
+   "adresse": "/sommiers/tediber-sommier-bois",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "alternative au Tediber Sommier en bois",
+   "adresse": "/alternative-tediber-sommier-en-bois",
+   "type": "article",
+   "famille": "alternative",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "Tediber Lit en bois enfant avis",
+   "adresse": "/lits/tediber-lit-enfant-bois",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Tediber Lit en bois enfant",
+   "adresse": "/lits/tediber-lit-enfant-bois",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "alternative au Tediber Lit en bois enfant",
+   "adresse": "/alternative-tediber-lit-en-bois-enfant",
+   "type": "article",
+   "famille": "alternative",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "Doolit Tiny avis",
+   "adresse": "/matelas/doolit-tiny",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Doolit Tiny",
+   "adresse": "/matelas/doolit-tiny",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "alternative au Doolit Tiny",
+   "adresse": "/alternative-doolit-tiny",
+   "type": "article",
+   "famille": "alternative",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "Tediber Lit en bois avis",
+   "adresse": "/lits/tediber-lit-bois",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Tediber Lit en bois",
+   "adresse": "/lits/tediber-lit-bois",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "alternative au Tediber Lit en bois",
+   "adresse": "/alternative-tediber-lit-en-bois",
+   "type": "article",
+   "famille": "alternative",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "lematelas.fr Matelas bébé L’Indispensable avis",
+   "adresse": "/matelas/lm-bebe-indispensable",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix lematelas.fr Matelas bébé L’Indispensable",
+   "adresse": "/matelas/lm-bebe-indispensable",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "alternative au lematelas.fr Matelas bébé L’Indispensable",
+   "adresse": "/alternative-lematelas-fr-matelas-bebe-l-indispensable",
+   "type": "article",
+   "famille": "alternative",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "Tediber Signature avis",
+   "adresse": "/matelas/tediber-matelas-signature",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Tediber Signature",
+   "adresse": "/matelas/tediber-matelas-signature",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "alternative au Tediber Signature",
+   "adresse": "/alternative-tediber-signature",
+   "type": "article",
+   "famille": "alternative",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "Tediber Matelas enfant et ado avis",
+   "adresse": "/matelas/tediber-matelas-enfant-ado",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Tediber Matelas enfant et ado",
+   "adresse": "/matelas/tediber-matelas-enfant-ado",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "alternative au Tediber Matelas enfant et ado",
+   "adresse": "/alternative-tediber-matelas-enfant-et-ado",
+   "type": "article",
+   "famille": "alternative",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "Doolit Luny avis",
+   "adresse": "/matelas/doolit-luny",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Doolit Luny",
+   "adresse": "/matelas/doolit-luny",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "alternative au Doolit Luny",
+   "adresse": "/alternative-doolit-luny",
+   "type": "article",
+   "famille": "alternative",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "Doolit Maé avis",
+   "adresse": "/matelas/doolit-mae",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Doolit Maé",
+   "adresse": "/matelas/doolit-mae",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "alternative au Doolit Maé",
+   "adresse": "/alternative-doolit-mae",
+   "type": "article",
+   "famille": "alternative",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "Bultex Tichou avis",
+   "adresse": "/matelas/lm-bultex-tichou",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Bultex Tichou",
+   "adresse": "/matelas/lm-bultex-tichou",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "alternative au Bultex Tichou",
+   "adresse": "/alternative-bultex-tichou",
+   "type": "article",
+   "famille": "alternative",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "Tediber Lit coffre enfant avis",
+   "adresse": "/lits/tediber-lit-coffre-enfant",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Tediber Lit coffre enfant",
+   "adresse": "/lits/tediber-lit-coffre-enfant",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "alternative au Tediber Lit coffre enfant",
+   "adresse": "/alternative-tediber-lit-coffre-enfant",
+   "type": "article",
+   "famille": "alternative",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "Simmons SW1 avis",
+   "adresse": "/matelas/lm-simmons-sw1",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Simmons SW1",
+   "adresse": "/matelas/lm-simmons-sw1",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "alternative au Simmons SW1",
+   "adresse": "/alternative-simmons-sw1",
+   "type": "article",
+   "famille": "alternative",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "Simmons SW2 avis",
+   "adresse": "/matelas/lm-simmons-sw2",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Simmons SW2",
+   "adresse": "/matelas/lm-simmons-sw2",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "alternative au Simmons SW2",
+   "adresse": "/alternative-simmons-sw2",
+   "type": "article",
+   "famille": "alternative",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "Someo Aurore 300 avis",
+   "adresse": "/matelas/lm-someo-aurore-300",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Someo Aurore 300",
+   "adresse": "/matelas/lm-someo-aurore-300",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "alternative au Someo Aurore 300",
+   "adresse": "/alternative-someo-aurore-300",
+   "type": "article",
+   "famille": "alternative",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "Merinos Sweety avis",
+   "adresse": "/matelas/lm-merinos-sweety",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Merinos Sweety",
+   "adresse": "/matelas/lm-merinos-sweety",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "alternative au Merinos Sweety",
+   "adresse": "/alternative-merinos-sweety",
+   "type": "article",
+   "famille": "alternative",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "lematelas.fr Matelas enfant Tranquillité 2.0 avis",
+   "adresse": "/matelas/lm-tdn-tranquillite-2",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix lematelas.fr Matelas enfant Tranquillité 2.0",
+   "adresse": "/matelas/lm-tdn-tranquillite-2",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "alternative au lematelas.fr Matelas enfant Tranquillité 2.0",
+   "adresse": "/alternative-lematelas-fr-matelas-enfant-tranquillite-2-0",
+   "type": "article",
+   "famille": "alternative",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "Doolit Dual avis",
+   "adresse": "/matelas/doolit-dual",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Doolit Dual",
+   "adresse": "/matelas/doolit-dual",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "alternative au Doolit Dual",
+   "adresse": "/alternative-doolit-dual",
+   "type": "article",
+   "famille": "alternative",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "Tediber Lit coffre avis",
+   "adresse": "/lits/tediber-lit-coffre",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Tediber Lit coffre",
+   "adresse": "/lits/tediber-lit-coffre",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "alternative au Tediber Lit coffre",
+   "adresse": "/alternative-tediber-lit-coffre",
+   "type": "article",
+   "famille": "alternative",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "Bultex Tapissier extra plat 9 cm avis",
+   "adresse": "/sommiers/lm-bultex-extra-plat",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Bultex Tapissier extra plat 9 cm",
+   "adresse": "/sommiers/lm-bultex-extra-plat",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "alternative au Bultex Tapissier extra plat 9 cm",
+   "adresse": "/alternative-bultex-tapissier-extra-plat-9-cm",
+   "type": "article",
+   "famille": "alternative",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "Simmons Lattes recouvertes D35V + pieds avis",
+   "adresse": "/sommiers/lm-simmons-d35v",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Simmons Lattes recouvertes D35V + pieds",
+   "adresse": "/sommiers/lm-simmons-d35v",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "alternative au Simmons Lattes recouvertes D35V + pieds",
+   "adresse": "/alternative-simmons-lattes-recouvertes-d35v-pieds",
+   "type": "article",
+   "famille": "alternative",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "lematelas.fr Lit bébé Senja avis",
+   "adresse": "/lits/lm-lit-bebe-senja",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix lematelas.fr Lit bébé Senja",
+   "adresse": "/lits/lm-lit-bebe-senja",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "alternative au lematelas.fr Lit bébé Senja",
+   "adresse": "/alternative-lematelas-fr-lit-bebe-senja",
+   "type": "article",
+   "famille": "alternative",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "Epeda Dormeur avis",
+   "adresse": "/matelas/lm-epeda-dormeur",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Epeda Dormeur",
+   "adresse": "/matelas/lm-epeda-dormeur",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "alternative à l’Epeda Dormeur",
+   "adresse": "/alternative-epeda-dormeur",
+   "type": "article",
+   "famille": "alternative",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "Dunlopillo Lavande avis",
+   "adresse": "/matelas/lm-dunlopillo-lavande",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Dunlopillo Lavande",
+   "adresse": "/matelas/lm-dunlopillo-lavande",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "alternative au Dunlopillo Lavande",
+   "adresse": "/alternative-dunlopillo-lavande",
+   "type": "article",
+   "famille": "alternative",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "lematelas.fr Lit cabane LT2020 avis",
+   "adresse": "/lits/lm-lit-cabane-lt2020",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix lematelas.fr Lit cabane LT2020",
+   "adresse": "/lits/lm-lit-cabane-lt2020",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "alternative au lematelas.fr Lit cabane LT2020",
+   "adresse": "/alternative-lematelas-fr-lit-cabane-lt2020",
+   "type": "article",
+   "famille": "alternative",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "Tempur Pro SmartCool avis",
+   "adresse": "/matelas/lm-tempur-pro-smartcool",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Tempur Pro SmartCool",
+   "adresse": "/matelas/lm-tempur-pro-smartcool",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "alternative au Tempur Pro SmartCool",
+   "adresse": "/alternative-tempur-pro-smartcool",
+   "type": "article",
+   "famille": "alternative",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "Someo Lune 13 cm avis",
+   "adresse": "/sommiers/lm-someo-lune",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Someo Lune 13 cm",
+   "adresse": "/sommiers/lm-someo-lune",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "alternative au Someo Lune 13 cm",
+   "adresse": "/alternative-someo-lune-13-cm",
+   "type": "article",
+   "famille": "alternative",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "Epeda Nature confort ferme 15 cm avis",
+   "adresse": "/sommiers/lm-epeda-nature-ferme",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Epeda Nature confort ferme 15 cm",
+   "adresse": "/sommiers/lm-epeda-nature-ferme",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "alternative à l’Epeda Nature confort ferme 15 cm",
+   "adresse": "/alternative-epeda-nature-confort-ferme-15-cm",
+   "type": "article",
+   "famille": "alternative",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "Karup Design Lit enfant Kanso avis",
+   "adresse": "/lits/lm-lit-kanso",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Karup Design Lit enfant Kanso",
+   "adresse": "/lits/lm-lit-kanso",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "alternative au Karup Design Lit enfant Kanso",
+   "adresse": "/alternative-karup-design-lit-enfant-kanso",
+   "type": "article",
+   "famille": "alternative",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "Someo Cadre à lattes métal 5 zones avis",
+   "adresse": "/sommiers/lm-someo-lattes-metal",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Someo Cadre à lattes métal 5 zones",
+   "adresse": "/sommiers/lm-someo-lattes-metal",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "alternative au Someo Cadre à lattes métal 5 zones",
+   "adresse": "/alternative-someo-cadre-a-lattes-metal-5-zones",
+   "type": "article",
+   "famille": "alternative",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "Someo Aurore 100 évolutif avis",
+   "adresse": "/matelas/lm-someo-aurore-100-evolutif",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Someo Aurore 100 évolutif",
+   "adresse": "/matelas/lm-someo-aurore-100-evolutif",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "alternative au Someo Aurore 100 évolutif",
+   "adresse": "/alternative-someo-aurore-100-evolutif",
+   "type": "article",
+   "famille": "alternative",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "Tediber Sommier boxspring avis",
+   "adresse": "/sommiers/tediber-sommier-boxspring",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Tediber Sommier boxspring",
+   "adresse": "/sommiers/tediber-sommier-boxspring",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Tediber Sommier électrique avis",
+   "adresse": "/sommiers/tediber-sommier-electrique",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Tediber Sommier électrique",
+   "adresse": "/sommiers/tediber-sommier-electrique",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Berceau Cododo Nina avis",
+   "adresse": "/lits/mlc-berceau-cododo-nina",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Berceau Cododo Nina",
+   "adresse": "/lits/mlc-berceau-cododo-nina",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Berceau Dorothée avis",
+   "adresse": "/lits/mlc-berceau-dorothee",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Berceau Dorothée",
+   "adresse": "/lits/mlc-berceau-dorothee",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Berceau Stella avis",
+   "adresse": "/lits/mlc-berceau-stella",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Berceau Stella",
+   "adresse": "/lits/mlc-berceau-stella",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Berceau 7 en 1 ovale et matelas avis",
+   "adresse": "/lits/mlc-berceau-evolutif-7-en-1-ovale-avec-matelas",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Berceau 7 en 1 ovale et matelas",
+   "adresse": "/lits/mlc-berceau-evolutif-7-en-1-ovale-avec-matelas",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Berceau 7 en 1 droit et matelas avis",
+   "adresse": "/lits/mlc-berceau-evolutif-7-en-1-rectangulaire-avec-matelas",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Berceau 7 en 1 droit et matelas",
+   "adresse": "/lits/mlc-berceau-evolutif-7-en-1-rectangulaire-avec-matelas",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Berceau Évolutif Ovale 3 en 1 avis",
+   "adresse": "/lits/mlc-berceau-evolutif-ovale-3-en-1",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Berceau Évolutif Ovale 3 en 1",
+   "adresse": "/lits/mlc-berceau-evolutif-ovale-3-en-1",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Lit Ado Caracas avis",
+   "adresse": "/lits/mlc-lit-ado-caracas",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Lit Ado Caracas",
+   "adresse": "/lits/mlc-lit-ado-caracas",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Lit Ado Séoul avis",
+   "adresse": "/lits/mlc-lit-ado-seoul",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Lit Ado Séoul",
+   "adresse": "/lits/mlc-lit-ado-seoul",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Lit Ado Tokyo avis",
+   "adresse": "/lits/mlc-lit-ado-tokyo",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Lit Ado Tokyo",
+   "adresse": "/lits/mlc-lit-ado-tokyo",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Lit Arche Bouclé avis",
+   "adresse": "/lits/mlc-lit-arche-boucle",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Lit Arche Bouclé",
+   "adresse": "/lits/mlc-lit-arche-boucle",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Lit Biarritz 2 en 1 avis",
+   "adresse": "/lits/mlc-lit-biarritz-2-en-1",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Lit Biarritz 2 en 1",
+   "adresse": "/lits/mlc-lit-biarritz-2-en-1",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Lit Brasilia Premium avis",
+   "adresse": "/lits/mlc-lit-brasilia-premium",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Lit Brasilia Premium",
+   "adresse": "/lits/mlc-lit-brasilia-premium",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Lit Brasilia Premium 20 cm avis",
+   "adresse": "/lits/mlc-lit-brasilia-premium-20-cm",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Lit Brasilia Premium 20 cm",
+   "adresse": "/lits/mlc-lit-brasilia-premium-20-cm",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Lit Brasilia Premium Duo avis",
+   "adresse": "/lits/mlc-lit-brasilia-premium-duo",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Lit Brasilia Premium Duo",
+   "adresse": "/lits/mlc-lit-brasilia-premium-duo",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Lit Brasilia Premium Tiroir avis",
+   "adresse": "/lits/mlc-lit-brasilia-premium-tiroir",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Lit Brasilia Premium Tiroir",
+   "adresse": "/lits/mlc-lit-brasilia-premium-tiroir",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Lit Brasilia Premium au sol avis",
+   "adresse": "/lits/mlc-lit-brasilia-premium-au-sol",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Lit Brasilia Premium au sol",
+   "adresse": "/lits/mlc-lit-brasilia-premium-au-sol",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Lit Bébé Classic Cot avis",
+   "adresse": "/lits/mlc-lit-bebe-classic-cot",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Lit Bébé Classic Cot",
+   "adresse": "/lits/mlc-lit-bebe-classic-cot",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Lit Bébé Gaya avis",
+   "adresse": "/lits/mlc-lit-bebe-gaya",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Lit Bébé Gaya",
+   "adresse": "/lits/mlc-lit-bebe-gaya",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Lit Bébé George avis",
+   "adresse": "/lits/mlc-lit-bebe-george",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Lit Bébé George",
+   "adresse": "/lits/mlc-lit-bebe-george",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Lit Bébé Jade avis",
+   "adresse": "/lits/mlc-lit-bebe-jade",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Lit Bébé Jade",
+   "adresse": "/lits/mlc-lit-bebe-jade",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Lit Bébé Mia avis",
+   "adresse": "/lits/mlc-lit-bebe-mia",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Lit Bébé Mia",
+   "adresse": "/lits/mlc-lit-bebe-mia",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Lit Bébé Sasha avis",
+   "adresse": "/lits/mlc-lit-bebe-sasha",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Lit Bébé Sasha",
+   "adresse": "/lits/mlc-lit-bebe-sasha",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Lit Bébé Stella avis",
+   "adresse": "/lits/mlc-lit-bebe-stella",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Lit Bébé Stella",
+   "adresse": "/lits/mlc-lit-bebe-stella",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Lit Bébé Vera avis",
+   "adresse": "/lits/mlc-lit-bebe-vera",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Lit Bébé Vera",
+   "adresse": "/lits/mlc-lit-bebe-vera",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Lit Bébé Évolutif Nadia avis",
+   "adresse": "/lits/mlc-lit-bebe-evolutif-nadia",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Lit Bébé Évolutif Nadia",
+   "adresse": "/lits/mlc-lit-bebe-evolutif-nadia",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Lit Bébé Évolutif Nelly avis",
+   "adresse": "/lits/mlc-lit-bebe-evolutif-nelly",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Lit Bébé Évolutif Nelly",
+   "adresse": "/lits/mlc-lit-bebe-evolutif-nelly",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Lit Bébé Évolutif Stella avis",
+   "adresse": "/lits/mlc-lit-bebe-evolutif-stella",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Lit Bébé Évolutif Stella",
+   "adresse": "/lits/mlc-lit-bebe-evolutif-stella",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane A avis",
+   "adresse": "/lits/mlc-lit-cabane-a",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane A",
+   "adresse": "/lits/mlc-lit-cabane-a",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane B Premium avis",
+   "adresse": "/lits/mlc-lit-cabane-b-premium",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane B Premium",
+   "adresse": "/lits/mlc-lit-cabane-b-premium",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane B Premium 20 cm avis",
+   "adresse": "/lits/mlc-lit-cabane-b-premium-20-cm",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane B Premium 20 cm",
+   "adresse": "/lits/mlc-lit-cabane-b-premium-20-cm",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane B Premium au sol avis",
+   "adresse": "/lits/mlc-lit-cabane-b-premium-au-sol",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane B Premium au sol",
+   "adresse": "/lits/mlc-lit-cabane-b-premium-au-sol",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane BT Premium avis",
+   "adresse": "/lits/mlc-lit-cabane-bt-premium",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane BT Premium",
+   "adresse": "/lits/mlc-lit-cabane-bt-premium",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Bébé Emma avis",
+   "adresse": "/lits/mlc-lit-cabane-bebe-emma",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Bébé Emma",
+   "adresse": "/lits/mlc-lit-cabane-bebe-emma",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Coeur avis",
+   "adresse": "/lits/mlc-lit-cabane-coeur",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Coeur",
+   "adresse": "/lits/mlc-lit-cabane-coeur",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane DB Premium avis",
+   "adresse": "/lits/mlc-lit-cabane-db-premium",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane DB Premium",
+   "adresse": "/lits/mlc-lit-cabane-db-premium",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane DB Premium 20 cm avis",
+   "adresse": "/lits/mlc-lit-cabane-db-premium-20-cm",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane DB Premium 20 cm",
+   "adresse": "/lits/mlc-lit-cabane-db-premium-20-cm",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane DB Premium Surélevé avis",
+   "adresse": "/lits/mlc-lit-cabane-db-premium-sureleve",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane DB Premium Surélevé",
+   "adresse": "/lits/mlc-lit-cabane-db-premium-sureleve",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane DB Premium au sol avis",
+   "adresse": "/lits/mlc-lit-cabane-db-premium-au-sol",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane DB Premium au sol",
+   "adresse": "/lits/mlc-lit-cabane-db-premium-au-sol",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane DBT Premium avis",
+   "adresse": "/lits/mlc-lit-cabane-dbt-premium",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane DBT Premium",
+   "adresse": "/lits/mlc-lit-cabane-dbt-premium",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane DK avis",
+   "adresse": "/lits/mlc-lit-cabane-dk",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane DK",
+   "adresse": "/lits/mlc-lit-cabane-dk",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane DP Premium avis",
+   "adresse": "/lits/mlc-lit-cabane-dp-premium",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane DP Premium",
+   "adresse": "/lits/mlc-lit-cabane-dp-premium",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane DP Premium 20 cm avis",
+   "adresse": "/lits/mlc-lit-cabane-dp-premium-20-cm",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane DP Premium 20 cm",
+   "adresse": "/lits/mlc-lit-cabane-dp-premium-20-cm",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane DP Premium au sol avis",
+   "adresse": "/lits/mlc-lit-cabane-dp-premium-au-sol",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane DP Premium au sol",
+   "adresse": "/lits/mlc-lit-cabane-dp-premium-au-sol",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane DPT Premium avis",
+   "adresse": "/lits/mlc-lit-cabane-dpt-premium",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane DPT Premium",
+   "adresse": "/lits/mlc-lit-cabane-dpt-premium",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane DRB avis",
+   "adresse": "/lits/mlc-lit-cabane-drb",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane DRB",
+   "adresse": "/lits/mlc-lit-cabane-drb",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane DT Premium avis",
+   "adresse": "/lits/mlc-lit-cabane-dt-premium",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane DT Premium",
+   "adresse": "/lits/mlc-lit-cabane-dt-premium",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Fusée avis",
+   "adresse": "/lits/mlc-lit-cabane-fusee",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Fusée",
+   "adresse": "/lits/mlc-lit-cabane-fusee",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane K avis",
+   "adresse": "/lits/mlc-lit-cabane-k",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane K",
+   "adresse": "/lits/mlc-lit-cabane-k",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane L Premium avis",
+   "adresse": "/lits/mlc-lit-cabane-l-premium",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane L Premium",
+   "adresse": "/lits/mlc-lit-cabane-l-premium",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane L Premium 20 cm avis",
+   "adresse": "/lits/mlc-lit-cabane-l-premium-20-cm",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane L Premium 20 cm",
+   "adresse": "/lits/mlc-lit-cabane-l-premium-20-cm",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane L Premium Surélevé avis",
+   "adresse": "/lits/mlc-lit-cabane-l-premium-sureleve",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane L Premium Surélevé",
+   "adresse": "/lits/mlc-lit-cabane-l-premium-sureleve",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane L Premium au sol avis",
+   "adresse": "/lits/mlc-lit-cabane-l-premium-au-sol",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane L Premium au sol",
+   "adresse": "/lits/mlc-lit-cabane-l-premium-au-sol",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane LT Premium avis",
+   "adresse": "/lits/mlc-lit-cabane-lt-premium",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane LT Premium",
+   "adresse": "/lits/mlc-lit-cabane-lt-premium",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Le Petit Prince ® avis",
+   "adresse": "/lits/mlc-lit-cabane-le-petit-prince",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Le Petit Prince ®",
+   "adresse": "/lits/mlc-lit-cabane-le-petit-prince",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Léna avis",
+   "adresse": "/lits/mlc-lit-cabane-lena",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Léna",
+   "adresse": "/lits/mlc-lit-cabane-lena",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Nuage avis",
+   "adresse": "/lits/mlc-lit-cabane-nuage",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Nuage",
+   "adresse": "/lits/mlc-lit-cabane-nuage",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane P avis",
+   "adresse": "/lits/mlc-lit-cabane-p",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane P",
+   "adresse": "/lits/mlc-lit-cabane-p",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane RB avis",
+   "adresse": "/lits/mlc-lit-cabane-rb",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane RB",
+   "adresse": "/lits/mlc-lit-cabane-rb",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Séoul avis",
+   "adresse": "/lits/mlc-lit-cabane-seoul",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Séoul",
+   "adresse": "/lits/mlc-lit-cabane-seoul",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Tokyo avis",
+   "adresse": "/lits/mlc-lit-cabane-tokyo",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Tokyo",
+   "adresse": "/lits/mlc-lit-cabane-tokyo",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Lit Caracas Basic avis",
+   "adresse": "/lits/mlc-lit-caracas-basic",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Lit Caracas Basic",
+   "adresse": "/lits/mlc-lit-caracas-basic",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Lit Caracas Premium avis",
+   "adresse": "/lits/mlc-lit-caracas-premium",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Lit Caracas Premium",
+   "adresse": "/lits/mlc-lit-caracas-premium",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Lit Caracas Premium Duo avis",
+   "adresse": "/lits/mlc-lit-caracas-premium-duo",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Lit Caracas Premium Duo",
+   "adresse": "/lits/mlc-lit-caracas-premium-duo",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Lit Caracas Premium Tiroir avis",
+   "adresse": "/lits/mlc-lit-caracas-premium-tiroir",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Lit Caracas Premium Tiroir",
+   "adresse": "/lits/mlc-lit-caracas-premium-tiroir",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Lit Copenhague avis",
+   "adresse": "/lits/mlc-lit-copenhague",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Lit Copenhague",
+   "adresse": "/lits/mlc-lit-copenhague",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Lit Dakar Premium avis",
+   "adresse": "/lits/mlc-lit-dakar-premium",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Lit Dakar Premium",
+   "adresse": "/lits/mlc-lit-dakar-premium",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Lit Dakar Premium 20 cm avis",
+   "adresse": "/lits/mlc-lit-dakar-premium-20-cm",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Lit Dakar Premium 20 cm",
+   "adresse": "/lits/mlc-lit-dakar-premium-20-cm",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Lit Dakar Premium Duo avis",
+   "adresse": "/lits/mlc-lit-dakar-premium-duo",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Lit Dakar Premium Duo",
+   "adresse": "/lits/mlc-lit-dakar-premium-duo",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Lit Dakar Premium Surélevé avis",
+   "adresse": "/lits/mlc-lit-dakar-premium-sureleve",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Lit Dakar Premium Surélevé",
+   "adresse": "/lits/mlc-lit-dakar-premium-sureleve",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Lit Dakar Premium Tiroir avis",
+   "adresse": "/lits/mlc-lit-dakar-premium-tiroir",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Lit Dakar Premium Tiroir",
+   "adresse": "/lits/mlc-lit-dakar-premium-tiroir",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Lit Dakar Premium au sol avis",
+   "adresse": "/lits/mlc-lit-dakar-premium-au-sol",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Lit Dakar Premium au sol",
+   "adresse": "/lits/mlc-lit-dakar-premium-au-sol",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Lit Double Bouclé avis",
+   "adresse": "/lits/mlc-lit-double-boucle",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Lit Double Bouclé",
+   "adresse": "/lits/mlc-lit-double-boucle",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Lit Faro avis",
+   "adresse": "/lits/mlc-lit-faro",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Lit Faro",
+   "adresse": "/lits/mlc-lit-faro",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Lit Genève avis",
+   "adresse": "/lits/mlc-lit-geneve",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Lit Genève",
+   "adresse": "/lits/mlc-lit-geneve",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Lit Maia avis",
+   "adresse": "/lits/mlc-lit-maia",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Lit Maia",
+   "adresse": "/lits/mlc-lit-maia",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Lit Marguerite avis",
+   "adresse": "/lits/mlc-lit-marguerite",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Lit Marguerite",
+   "adresse": "/lits/mlc-lit-marguerite",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Lit Mezzanine Brasilia Premium avis",
+   "adresse": "/lits/mlc-lit-mezzanine-brasilia-premium",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Lit Mezzanine Brasilia Premium",
+   "adresse": "/lits/mlc-lit-mezzanine-brasilia-premium",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Lit Mezzanine Dakar Premium avis",
+   "adresse": "/lits/mlc-lit-mezzanine-dakar-premium",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Lit Mezzanine Dakar Premium",
+   "adresse": "/lits/mlc-lit-mezzanine-dakar-premium",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Lit Mezzanine L Premium avis",
+   "adresse": "/lits/mlc-lit-mezzanine-l-premium",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Lit Mezzanine L Premium",
+   "adresse": "/lits/mlc-lit-mezzanine-l-premium",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Lit Nuage Bouclé avis",
+   "adresse": "/lits/mlc-lit-nuage-boucle",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Lit Nuage Bouclé",
+   "adresse": "/lits/mlc-lit-nuage-boucle",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Lit Oslo avis",
+   "adresse": "/lits/mlc-lit-oslo",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Lit Oslo",
+   "adresse": "/lits/mlc-lit-oslo",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Lit Riga avis",
+   "adresse": "/lits/mlc-lit-riga",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Lit Riga",
+   "adresse": "/lits/mlc-lit-riga",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Lit Sofia avis",
+   "adresse": "/lits/mlc-lit-sofia",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Lit Sofia",
+   "adresse": "/lits/mlc-lit-sofia",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Lit Superposé B Premium 20 cm avis",
+   "adresse": "/lits/mlc-lit-superpose-b-premium-20-cm",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Lit Superposé B Premium 20 cm",
+   "adresse": "/lits/mlc-lit-superpose-b-premium-20-cm",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Lit Superposé B Premium au sol avis",
+   "adresse": "/lits/mlc-lit-superpose-b-premium-au-sol",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Lit Superposé B Premium au sol",
+   "adresse": "/lits/mlc-lit-superpose-b-premium-au-sol",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Lit Superposé Brasilia Premium 20 cm avis",
+   "adresse": "/lits/mlc-lit-superpose-brasilia-premium-20-cm",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Lit Superposé Brasilia Premium 20 cm",
+   "adresse": "/lits/mlc-lit-superpose-brasilia-premium-20-cm",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Lit Superposé Brasilia Premium au sol avis",
+   "adresse": "/lits/mlc-lit-superpose-brasilia-premium-au-sol",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Lit Superposé Brasilia Premium au sol",
+   "adresse": "/lits/mlc-lit-superpose-brasilia-premium-au-sol",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Lit Superposé DB Premium 20 cm avis",
+   "adresse": "/lits/mlc-lit-superpose-db-premium-20-cm",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Lit Superposé DB Premium 20 cm",
+   "adresse": "/lits/mlc-lit-superpose-db-premium-20-cm",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Lit Superposé DB Premium au sol avis",
+   "adresse": "/lits/mlc-lit-superpose-db-premium-au-sol",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Lit Superposé DB Premium au sol",
+   "adresse": "/lits/mlc-lit-superpose-db-premium-au-sol",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Lit Superposé DP Premium 20 cm avis",
+   "adresse": "/lits/mlc-lit-superpose-dp-premium-20-cm",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Lit Superposé DP Premium 20 cm",
+   "adresse": "/lits/mlc-lit-superpose-dp-premium-20-cm",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Lit Superposé DP Premium au sol avis",
+   "adresse": "/lits/mlc-lit-superpose-dp-premium-au-sol",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Lit Superposé DP Premium au sol",
+   "adresse": "/lits/mlc-lit-superpose-dp-premium-au-sol",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Lit Superposé Dakar Premium 20 cm avis",
+   "adresse": "/lits/mlc-lit-superpose-dakar-premium-20-cm",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Lit Superposé Dakar Premium 20 cm",
+   "adresse": "/lits/mlc-lit-superpose-dakar-premium-20-cm",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Lit Superposé Dakar Premium au sol avis",
+   "adresse": "/lits/mlc-lit-superpose-dakar-premium-au-sol",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Lit Superposé Dakar Premium au sol",
+   "adresse": "/lits/mlc-lit-superpose-dakar-premium-au-sol",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Lit Superposé L Premium 20 cm avis",
+   "adresse": "/lits/mlc-lit-superpose-l-premium-20-cm",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Lit Superposé L Premium 20 cm",
+   "adresse": "/lits/mlc-lit-superpose-l-premium-20-cm",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Lit Superposé L Premium au sol avis",
+   "adresse": "/lits/mlc-lit-superpose-l-premium-au-sol",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Lit Superposé L Premium au sol",
+   "adresse": "/lits/mlc-lit-superpose-l-premium-au-sol",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Lit Superposé Séparable WB avis",
+   "adresse": "/lits/mlc-lit-superpose-separable-wb",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Lit Superposé Séparable WB",
+   "adresse": "/lits/mlc-lit-superpose-separable-wb",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Lit Superposé Séparable WBT avis",
+   "adresse": "/lits/mlc-lit-superpose-separable-wbt",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Lit Superposé Séparable WBT",
+   "adresse": "/lits/mlc-lit-superpose-separable-wbt",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Lit Séoul avis",
+   "adresse": "/lits/mlc-lit-seoul",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Lit Séoul",
+   "adresse": "/lits/mlc-lit-seoul",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Lit Séoul Basic 20 cm avis",
+   "adresse": "/lits/mlc-lit-seoul-basic-20-cm",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Lit Séoul Basic 20 cm",
+   "adresse": "/lits/mlc-lit-seoul-basic-20-cm",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Lit Tipi W avis",
+   "adresse": "/lits/mlc-lit-tipi-w",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Lit Tipi W",
+   "adresse": "/lits/mlc-lit-tipi-w",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Lit Tokyo avis",
+   "adresse": "/lits/mlc-lit-tokyo",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Lit Tokyo",
+   "adresse": "/lits/mlc-lit-tokyo",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Lit Tokyo Basic 20 cm avis",
+   "adresse": "/lits/mlc-lit-tokyo-basic-20-cm",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Lit Tokyo Basic 20 cm",
+   "adresse": "/lits/mlc-lit-tokyo-basic-20-cm",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Lit Vintage Lisbonne avis",
+   "adresse": "/lits/mlc-lit-vintage-lisbonne",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Lit Vintage Lisbonne",
+   "adresse": "/lits/mlc-lit-vintage-lisbonne",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Lit Vintage Porto avis",
+   "adresse": "/lits/mlc-lit-vintage-porto",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Lit Vintage Porto",
+   "adresse": "/lits/mlc-lit-vintage-porto",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Lit Voiture avis",
+   "adresse": "/lits/mlc-lit-voiture",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Lit Voiture",
+   "adresse": "/lits/mlc-lit-voiture",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Lit bébé Claire avis",
+   "adresse": "/lits/mlc-lit-bebe-claire",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Lit bébé Claire",
+   "adresse": "/lits/mlc-lit-bebe-claire",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Lit Évolutif Tipi Brasilia Premium avis",
+   "adresse": "/lits/mlc-lit-evolutif-tipi-brasilia-premium",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Lit Évolutif Tipi Brasilia Premium",
+   "adresse": "/lits/mlc-lit-evolutif-tipi-brasilia-premium",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "Mon Lit Cabane Lit Évolutif Tipi Dakar Premium avis",
+   "adresse": "/lits/mlc-lit-evolutif-tipi-dakar-premium",
+   "type": "fiche",
+   "famille": "avis",
+   "statut": "servie"
+  },
+  {
+   "requete": "prix Mon Lit Cabane Lit Évolutif Tipi Dakar Premium",
+   "adresse": "/lits/mlc-lit-evolutif-tipi-dakar-premium",
+   "type": "fiche",
+   "famille": "prix",
+   "statut": "servie"
+  },
+  {
+   "requete": "meilleur matelas bébé",
+   "adresse": "/matelas-bebe",
+   "type": "hub",
+   "famille": "caracteristique",
+   "statut": "servie"
+  },
+  {
+   "requete": "matelas bébé",
+   "adresse": "/matelas-bebe",
+   "type": "hub",
+   "famille": "caracteristique",
+   "statut": "servie"
+  },
+  {
+   "requete": "meilleur matelas enfant",
+   "adresse": "/matelas-enfant",
+   "type": "hub",
+   "famille": "caracteristique",
+   "statut": "servie"
+  },
+  {
+   "requete": "matelas enfant",
+   "adresse": "/matelas-enfant",
+   "type": "hub",
+   "famille": "caracteristique",
+   "statut": "servie"
+  },
+  {
+   "requete": "meilleur matelas cabane",
+   "adresse": "/lit-cabane",
+   "type": "hub",
+   "famille": "caracteristique",
+   "statut": "servie"
+  },
+  {
+   "requete": "matelas cabane",
+   "adresse": "/lit-cabane",
+   "type": "hub",
+   "famille": "caracteristique",
+   "statut": "servie"
+  },
+  {
+   "requete": "meilleur matelas superposé",
+   "adresse": "/lit-superpose",
+   "type": "hub",
+   "famille": "caracteristique",
+   "statut": "servie"
+  },
+  {
+   "requete": "matelas superposé",
+   "adresse": "/lit-superpose",
+   "type": "hub",
+   "famille": "caracteristique",
+   "statut": "servie"
+  },
+  {
+   "requete": "meilleur matelas ferme",
+   "adresse": "/matelas-ferme",
+   "type": "hub",
+   "famille": "caracteristique",
+   "statut": "servie"
+  },
+  {
+   "requete": "matelas ferme",
+   "adresse": "/matelas-ferme",
+   "type": "hub",
+   "famille": "caracteristique",
+   "statut": "servie"
+  },
+  {
+   "requete": "meilleur matelas pour dormir sur le côté",
+   "adresse": "/matelas-dormeur-cote",
+   "type": "hub",
+   "famille": "persona",
+   "statut": "servie"
+  },
+  {
+   "requete": "matelas pour dormir sur le côté",
+   "adresse": "/matelas-dormeur-cote",
+   "type": "hub",
+   "famille": "persona",
+   "statut": "servie"
+  },
+  {
+   "requete": "meilleur matelas en 140 × 190",
+   "adresse": "/matelas-140x190",
+   "type": "hub",
+   "famille": "caracteristique",
+   "statut": "servie"
+  },
+  {
+   "requete": "matelas en 140 × 190",
+   "adresse": "/matelas-140x190",
+   "type": "hub",
+   "famille": "caracteristique",
+   "statut": "servie"
+  },
+  {
+   "requete": "meilleur matelas en 160 × 200",
+   "adresse": "/matelas-160x200",
+   "type": "hub",
+   "famille": "caracteristique",
+   "statut": "servie"
+  },
+  {
+   "requete": "matelas en 160 × 200",
+   "adresse": "/matelas-160x200",
+   "type": "hub",
+   "famille": "caracteristique",
+   "statut": "servie"
+  },
+  {
+   "requete": "meilleur matelas en 90 × 190",
+   "adresse": "/matelas-90x190",
+   "type": "hub",
+   "famille": "caracteristique",
+   "statut": "servie"
+  },
+  {
+   "requete": "matelas en 90 × 190",
+   "adresse": "/matelas-90x190",
+   "type": "hub",
+   "famille": "caracteristique",
+   "statut": "servie"
+  },
+  {
+   "requete": "meilleur matelas en 140 × 200",
+   "adresse": "/matelas-140x200",
+   "type": "hub",
+   "famille": "caracteristique",
+   "statut": "servie"
+  },
+  {
+   "requete": "matelas en 140 × 200",
+   "adresse": "/matelas-140x200",
+   "type": "hub",
+   "famille": "caracteristique",
+   "statut": "servie"
+  },
+  {
+   "requete": "meilleur matelas en 180 × 200",
+   "adresse": "/matelas-180x200",
+   "type": "hub",
+   "famille": "caracteristique",
+   "statut": "servie"
+  },
+  {
+   "requete": "matelas en 180 × 200",
+   "adresse": "/matelas-180x200",
+   "type": "hub",
+   "famille": "caracteristique",
+   "statut": "servie"
+  },
+  {
+   "requete": "meilleur matelas à ressorts ensachés",
+   "adresse": "/matelas-ressorts-ensaches",
+   "type": "hub",
+   "famille": "caracteristique",
+   "statut": "servie"
+  },
+  {
+   "requete": "matelas à ressorts ensachés",
+   "adresse": "/matelas-ressorts-ensaches",
+   "type": "hub",
+   "famille": "caracteristique",
+   "statut": "servie"
+  },
+  {
+   "requete": "matelas ",
+   "adresse": "/sommier",
+   "type": "hub",
+   "famille": "caracteristique",
+   "statut": "servie"
+  },
+  {
+   "requete": "oreiller matelas",
+   "adresse": "/guides/oreiller-matelas",
+   "type": "article",
+   "famille": "accessoire",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "oreiller pour matelas",
+   "adresse": "/guides/oreiller-matelas",
+   "type": "article",
+   "famille": "accessoire",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "couette matelas",
+   "adresse": "/guides/couette-matelas",
+   "type": "article",
+   "famille": "accessoire",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "couette pour matelas",
+   "adresse": "/guides/couette-matelas",
+   "type": "article",
+   "famille": "accessoire",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "surmatelas matelas",
+   "adresse": "/guides/surmatelas-matelas",
+   "type": "article",
+   "famille": "accessoire",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "surmatelas pour matelas",
+   "adresse": "/guides/surmatelas-matelas",
+   "type": "article",
+   "famille": "accessoire",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "protege matelas matelas",
+   "adresse": "/guides/protege-matelas-matelas",
+   "type": "article",
+   "famille": "accessoire",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "protege matelas pour matelas",
+   "adresse": "/guides/protege-matelas-matelas",
+   "type": "article",
+   "famille": "accessoire",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "alese matelas",
+   "adresse": "/guides/alese-matelas",
+   "type": "article",
+   "famille": "accessoire",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "alese pour matelas",
+   "adresse": "/guides/alese-matelas",
+   "type": "article",
+   "famille": "accessoire",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "drap housse matelas",
+   "adresse": "/guides/drap-housse-matelas",
+   "type": "article",
+   "famille": "accessoire",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "drap housse pour matelas",
+   "adresse": "/guides/drap-housse-matelas",
+   "type": "article",
+   "famille": "accessoire",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "tour de lit matelas",
+   "adresse": "/guides/tour-de-lit-matelas",
+   "type": "article",
+   "famille": "accessoire",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "tour de lit pour matelas",
+   "adresse": "/guides/tour-de-lit-matelas",
+   "type": "article",
+   "famille": "accessoire",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "barriere de lit matelas",
+   "adresse": "/guides/barriere-de-lit-matelas",
+   "type": "article",
+   "famille": "accessoire",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "barriere de lit pour matelas",
+   "adresse": "/guides/barriere-de-lit-matelas",
+   "type": "article",
+   "famille": "accessoire",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "épaisseur matelas",
+   "adresse": "/guides/epaisseur-matelas",
+   "type": "article",
+   "famille": "definition",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "mousse la plus dense matelas",
+   "adresse": "/guides/mousse-la-plus-dense-matelas",
+   "type": "article",
+   "famille": "definition",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "essai à domicile matelas",
+   "adresse": "/guides/essai-a-domicile-matelas",
+   "type": "article",
+   "famille": "definition",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "garantie matelas",
+   "adresse": "/guides/garantie-matelas",
+   "type": "article",
+   "famille": "definition",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "comment installer un matelas",
+   "adresse": "/guides/installer-matelas",
+   "type": "article",
+   "famille": "probleme",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "comment entretenir un matelas",
+   "adresse": "/guides/entretenir-matelas",
+   "type": "article",
+   "famille": "probleme",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "comment nettoyer un matelas",
+   "adresse": "/guides/entretenir-matelas",
+   "type": "article",
+   "famille": "probleme",
+   "statut": "a-produire"
+  },
+  {
+   "requete": "matelas ne s’allume pas",
+   "adresse": "/guides/matelas-ne-s-allume-pas",
+   "type": "article",
+   "famille": "probleme",
+   "statut": "a-produire"
+  }
+ ]
+}

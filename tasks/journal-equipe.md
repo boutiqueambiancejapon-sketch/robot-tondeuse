@@ -2,6 +2,13 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 09/12/2026, mercredi 9 h 45 (heure de Paris) — Moteur produits (retours iPhone du propriétaire, site literie)
+
+- **Décision** : la carte réponse existe en deux images tirées du même dessin, large (partage, ordinateur) et 5:4 (iPhone, sous 640 px) ; la réponse ne se coupe qu'entre deux groupes (« 5 à 7 | sur 10 »), sa taille suit la place, la mascotte est centrée sur elle. Fait sur les 7 cartes literie et la carte du site vidéoprojecteur (`lib/gc/carte-reponse.ts`, `app/img/reponse`).
+- **Fiches (gabarit C)** : chiffres clés en pastilles (note, prix dans la taille relevée, nuits d'essai, épaisseur, fermeté), fiabilité en petite pastille, points forts et défauts en pastilles vertes et roses, « Achetez-le si » carte verte, « Évitez-le si » carte rose. Literie : ces cartes décrivent un dormeur (position et poids d'après la règle de fermeté du site, couple, budget, chaleur), plus jamais la fiche reformulée.
+- Contrôles : types, lint, 671 tests ; une seule construction (literie) ; `qa-visuel --puces-toutes` : 186 pages, 0 erreur bloquante. Aperçu statique mis à jour (il suit maintenant `srcSet`). Branche `feat/literie-20261208` (d599359) poussée, **non fusionnée** ; étiquette `sauvegarde-20261209-fiches-pastilles-carte-reponse`.
+- **Suite (moi)** : la prochaine construction contiendra 3 retouches vues seulement par injection dans l'aperçu (coche verte et croix rose dans les cartes, groupes insécables, pastilles calées en haut à 1 440 px) ; puis fiches à la DA de la maquette, `/outils`, lancement. Le site vidéoprojecteur reçoit tout à la fusion de la branche.
+
 ## 09/12/2026, mercredi 10 h 30 (heure de Paris) — Rédaction QRT
 
 - **Search Console** (base `qrt`, 28 jours jusqu'au 08/12) : `/quel-robot-tondeuse-pour-400m2-guide-achat-2026` avait 1 736 impressions, 11 clics (0,6 %), position 7,1 ; les requêtes « sans fil » pèsent plus de 700 impressions. Title avant « 400 m² : quel robot tondeuse ? 6 modèles bien dimensionnés », après « Robot tondeuse 400 m² sans fil : 5 modèles et leur rôle » (55 signes).

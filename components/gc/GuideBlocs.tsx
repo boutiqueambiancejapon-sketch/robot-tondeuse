@@ -15,7 +15,9 @@ import { alertesOuvertes } from '@/lib/server/alertes/envoi'
 import { lienAlertePrix } from '@/lib/server/alertes/produits'
 import { siteActif } from '@/niches'
 import { Carte } from './Carte'
+import { profilDeFiches } from '@/lib/gc/profil'
 import { CalculImage, type ModeleCalcul } from './CalculImage'
+import { insecables } from '@/lib/gc/insecables'
 
 export function Bande({ n, children }: { n?: string; children: ReactNode }) {
   const i = Number(n) || 1
@@ -74,6 +76,11 @@ const trouve = (f: FichesSite, ids: string) => {
 export function CarteGuide({ f, id, reco }: { f: FichesSite; id?: string; reco?: string }) {
   const x = id ? trouve(f, id)[0] : undefined
   if (!x) return null
+  return <CarteModele f={f} x={x} reco={reco} />
+}
+
+/** Même carte, pour un modèle déjà choisi (une liste par taille passe son prix dans cette taille). */
+export function CarteModele({ f, x, reco }: { f: FichesSite; x: ProduitA; reco?: string }) {
   const offres = offresV2(f, x.p)
   const b = avecPrix(offres)[0]
   const lien = b ?? (x.p.horsVente ? undefined : offres[0])
@@ -82,7 +89,8 @@ export function CarteGuide({ f, id, reco }: { f: FichesSite; id?: string; reco?:
   const carte = (
     <div className={reco ? 'g-carte g-carte-reco' : 'g-carte'}>
       <Link className="g-carte-photo" href={x.href} tabIndex={-1} aria-hidden="true">
-        {img ? <Image src={img.src} alt="" width={reco ? 220 : 160} height={reco ? 165 : 120} loading="lazy" unoptimized /> : null}
+        {img ? <Image src={img.src} alt={img.credit ? x.nom : ''} width={reco ? 220 : 160} height={reco ? 165 : 120} loading="lazy" unoptimized /> : (profilDeFiches(f).visuel?.(x.p) ?? null)}
+        {img?.credit ? <span className="photo-credit">Photo : {img.source}</span> : null}
       </Link>
       <div className="g-carte-corps">
         <Link className="g-carte-nom" href={x.href}>
@@ -127,7 +135,7 @@ export function TroisModeles({ f, ids = [], hub, titre, formulaire }: { f: Fiche
   if (xs.length < 3) return null
   return (
     <section className="g-trois" id="trois-modeles" aria-labelledby="trois-modeles-titre">
-      <h2 id="trois-modeles-titre">{titre}</h2>
+      <h2 id="trois-modeles-titre">{insecables(titre)}</h2>
       <p className="g-trois-intro">Notés sur le même barème que le classement, avec le prix relevé le plus bas du jour.</p>
       <div className="g-trois-liste">
         {xs.map((x) => (
@@ -218,6 +226,46 @@ export function GrapheGuide({ f, champ, ids }: { f: FichesSite; champ?: string; 
         })}
       </svg>
       <p className="g-gr-source">Valeurs publiées par les fabricants{periode(lus)}.</p>
+    </figure>
+  )
+}
+
+/**
+ * <GraphePrix ids="a,b" tailles="90x190,140x190,160x200" /> : prix relevés de chaque modèle dans chaque taille (champ
+ * prix_tailles du catalogue, 09/12/2026). Une barre par couple modèle × taille publié ; rien si moins de 3 barres.
+ */
+export function GraphePrixGuide({ f, ids, tailles }: { f: FichesSite; ids?: string; tailles?: string }) {
+  if (!ids || !tailles) return null
+  const ts = tailles.split(',').map((t) => t.trim()).filter(Boolean)
+  const xs = trouve(f, ids)
+  const rangs = xs.flatMap((x) => ts.map((t) => ({ x, t, v: x.p.prix_tailles?.[t]?.prix ?? null }))).filter((r): r is { x: ProduitA; t: string; v: number } => r.v !== null)
+  if (rangs.length < 3) return null
+  const max = Math.max(...rangs.map((r) => r.v))
+  const L = 340
+  const H = 30 + rangs.length * 40
+  const dates = xs.map((x) => avecPrix(offresV2(f, x.p))[0]?.date).filter((d): d is string => Boolean(d)).sort()
+  const taille = (t: string) => t.replace('x', ' × ')
+  return (
+    <figure className="g-graphe">
+      <figcaption className="g-eti">Prix selon la taille (€)</figcaption>
+      <svg viewBox={`0 0 ${L} ${H}`} role="img" aria-label={`Prix selon la taille : ${rangs.map((r) => `${r.x.nom} ${taille(r.t)} ${euros(r.v)}`).join(', ')}`}>
+        {rangs.map((r, i) => {
+          const y = 14 + i * 40
+          const w = Math.max(4, (r.v / max) * (L - 100))
+          return (
+            <g key={`${r.x.p.id}-${r.t}`}>
+              <text x="0" y={y} className="g-gr-nom">
+                {r.x.nom}, {taille(r.t)}
+              </text>
+              <rect x="0" y={y + 6} width={w} height="14" rx="3" className={r.v === Math.min(...rangs.map((z) => z.v)) ? 'g-gr-barre g-gr-haut' : 'g-gr-barre'} />
+              <text x={w + 6} y={y + 18} className="g-gr-val">
+                {euros(r.v)}
+              </text>
+            </g>
+          )
+        })}
+      </svg>
+      <p className="g-gr-source">Prix relevés sur les fiches des marchands{dates.length ? `, ${dates[0] === dates[dates.length - 1] ? `le ${jj(dates[0].slice(0, 10))}` : `entre le ${jj(dates[0].slice(0, 10))} et le ${jj(dates[dates.length - 1].slice(0, 10))}`}` : ''}. La barre jaune est la moins chère.</p>
     </figure>
   )
 }

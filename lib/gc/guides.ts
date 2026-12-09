@@ -16,6 +16,11 @@ export const GUIDES = 'guides'
 export type Guide = StandaloneArticleMeta
 
 export const dossierGuides = (site: string) => path.join(process.cwd(), 'niches', site, 'articles')
+/**
+ * Pages piliers rédigées en MDX (09/12/2026) : niches/<site>/pages/<slug>.mdx, servies à la racine (/<slug>, ex. la page
+ * « Bien choisir » c.guide.slug) avec le gabarit et les blocs des guides. Même frontmatter que les guides.
+ */
+export const dossierPages = (site: string) => path.join(process.cwd(), 'niches', site, 'pages')
 /** Date du frontmatter en AAAA-MM-JJ, même écrite sans guillemets (YAML la lit alors comme une date). */
 const jour = (v: unknown) => (v instanceof Date ? v.toISOString().slice(0, 10) : typeof v === 'string' ? v : '')
 const dates = (g: Guide): Guide => ({ ...g, publishedAt: jour(g.publishedAt), ...(g.updatedAt ? { updatedAt: jour(g.updatedAt) } : {}) })
@@ -25,6 +30,11 @@ export function guideDe(dossier: string, slug: string): { meta: Guide; content: 
   const g = lireArticle(dossier, slug)
   return g ? { meta: dates(g.meta), content: g.content } : null
 }
+
+/** Texte MDX tiré des sections de la config (page « Bien choisir » sans fichier MDX) : accolades et chevrons neutralisés. */
+const sur = (t: string) => t.replace(/[{}<>]/g, (ch) => ({ '{': '(', '}': ')', '<': '‹', '>': '›' })[ch]!)
+export const sectionsEnMdx = (sections: { h2: string; p: string[]; liste?: string[] }[]) =>
+  sections.map((x) => [`## ${sur(x.h2)}`, ...x.p.map(sur), ...(x.liste?.length ? [x.liste.map((l) => `- ${sur(l)}`).join('\n')] : [])].join('\n\n')).join('\n\n')
 
 /** Texte affiché d'une réponse de FAQ, repris tel quel dans le JSON-LD : gras et liens Markdown retirés. */
 export const texteFaq = (s: string) =>
@@ -50,11 +60,12 @@ export function produitPousse(f: FichesSite, ids: string[] = []): { x: ProduitA;
   return null
 }
 
-type Contexte = { siteUrl: string; siteName: string; image?: string; theme?: { slug: string; nom: string } | null; carte?: { url: string; alt: string } | null }
+/** `pilier` : page servie à la racine (/<slug>, fil d'Ariane Accueil › nom) au lieu de /guides/<slug>. */
+type Contexte = { siteUrl: string; siteName: string; image?: string; theme?: { slug: string; nom: string } | null; carte?: { url: string; alt: string } | null; pilier?: { chemin: string; nom: string } | null }
 
 /** JSON-LD de la page : Article, BreadcrumbList et FAQPage (questions et réponses identiques au texte affiché). */
-export function jsonLdGuide(g: Guide, { siteUrl, siteName, image, theme, carte }: Contexte): Record<string, unknown>[] {
-  const url = `${siteUrl}/${GUIDES}/${g.slug}`
+export function jsonLdGuide(g: Guide, { siteUrl, siteName, image, theme, carte, pilier }: Contexte): Record<string, unknown>[] {
+  const url = pilier ? `${siteUrl}${pilier.chemin}` : `${siteUrl}/${GUIDES}/${g.slug}`
   const editeur = { '@type': 'Organization', name: siteName, url: siteUrl }
   const img = image ?? g.featureImage
   const article = {
@@ -79,12 +90,17 @@ export function jsonLdGuide(g: Guide, { siteUrl, siteName, image, theme, carte }
   const ariane = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Accueil', item: siteUrl },
-      { '@type': 'ListItem', position: 2, name: 'Guides', item: `${siteUrl}/${GUIDES}` },
-      ...(theme ? [{ '@type': 'ListItem', position: 3, name: theme.nom, item: `${siteUrl}/${GUIDES}/${theme.slug}` }] : []),
-      { '@type': 'ListItem', position: theme ? 4 : 3, name: g.h1 ?? g.title, item: url },
-    ],
+    itemListElement: pilier
+      ? [
+          { '@type': 'ListItem', position: 1, name: 'Accueil', item: siteUrl },
+          { '@type': 'ListItem', position: 2, name: pilier.nom, item: url },
+        ]
+      : [
+          { '@type': 'ListItem', position: 1, name: 'Accueil', item: siteUrl },
+          { '@type': 'ListItem', position: 2, name: 'Guides', item: `${siteUrl}/${GUIDES}` },
+          ...(theme ? [{ '@type': 'ListItem', position: 3, name: theme.nom, item: `${siteUrl}/${GUIDES}/${theme.slug}` }] : []),
+          { '@type': 'ListItem', position: theme ? 4 : 3, name: g.h1 ?? g.title, item: url },
+        ],
   }
   const faq = (g.faq ?? []).filter((x) => x.q && x.a)
   const faqPage = faq.length

@@ -3,6 +3,7 @@
  * collante sur ordinateur), questions fréquentes en <details> (texte identique au JSON-LD FAQPage) et liste de guides.
  */
 import Link from 'next/link'
+import { ChevronDown } from 'lucide-react'
 import { dateFr } from '@/lib/ga/donnees'
 import { GUIDES, texteFaq, type Guide } from '@/lib/gc/guides'
 import type { TocItem } from '@/lib/toc'
@@ -40,7 +41,10 @@ export function SommaireHaut({ toc }: { toc: TocItem[] }) {
   if (toc.length < 2) return null
   return (
     <details className="g-som-haut">
-      <summary>Sommaire</summary>
+      <summary>
+        Sommaire
+        <ChevronDown className="som-chevron" aria-hidden="true" />
+      </summary>
       <nav aria-label="Sommaire">
         <Liens toc={toc} />
       </nav>

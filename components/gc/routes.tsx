@@ -9,15 +9,18 @@ import type { Metadata } from 'next'
 import { niche } from '@/niche.config'
 import { siteActif } from '@/niches'
 import { produitA, produitsA } from '@/lib/ga/donnees'
-import { adresseMarqueC, budgetIndexable, budgetsMincesC, budgetsServis, listeRecul, listeUsage, marquesMincesC, marquesServiesC, produitsMarqueC, reculsServis, slugsRacineC, usagesServis } from '@/lib/gc/donnees'
+import { profilC } from '@/lib/gc/profil'
+import { tientRegleC, adresseMarqueC, budgetIndexable, budgetsMincesC, budgetsServis, listeRecul, listeUsage, marquesMincesC, marquesServiesC, produitsMarqueC, reculsServis, slugsRacineC, usagesServis } from '@/lib/gc/donnees'
 import { avecSite, titreFiche, titreHub } from '@/lib/gc/titres'
+import { titreFacette } from '@/lib/gc/facettes'
 import { presseC } from '@/lib/gc/avis'
 import { jsonLdAccueilC, jsonLdFicheC, jsonScript } from '@/lib/gc/jsonld'
 import { AccueilC } from './pages/Accueil'
 import { FicheC } from './pages/Fiche'
 import { AutresC } from './pages/Autres'
-import { ClassementC, GuideC, MarqueC, MarquesIndexC, ReculC, UsageC } from './pages/Pages'
-import { GUIDES, dossierGuides, guideDe, guidesDe } from '@/lib/gc/guides'
+import { ClassementC, MarqueC, MarquesIndexC, ReculC, UsageC } from './pages/Pages'
+import { GUIDES, dossierGuides, dossierPages, guideDe, guidesDe, sectionsEnMdx, type Guide } from '@/lib/gc/guides'
+import type { PageUsageC, SiteC } from '@/lib/gc/types'
 import { GuideArticleC, GuidesIndexC, ThemeC } from './pages/Guide'
 import { COMPARATIF, adresseDuel, duelsServis, slugDuel, texteDuel } from '@/lib/gc/duels'
 import { themeDe, themesServis, type LienTheme } from '@/lib/gc/themes'
@@ -35,7 +38,7 @@ const meta = (titre: string, description: string, chemin: string, brut = false):
   alternates: { canonical: `${SITE_URL}${chemin}` },
 })
 
-export const metaAccueilC = (): Metadata | null => (gabaritC ? meta(titreHub(gabaritC.c.accueil.title, gabaritC.f, produitsA(gabaritC.f), niche.siteName), gabaritC.c.accueil.description, '/', true) : null)
+export const metaAccueilC = (): Metadata | null => (gabaritC ? meta(gabaritC.c.accueil.titreFixe ?? titreHub(gabaritC.c.accueil.title, gabaritC.f, produitsA(gabaritC.f), niche.siteName), gabaritC.c.accueil.description, '/', true) : null)
 export const accueilC = () =>
   gabaritC ? (
     <>
@@ -49,6 +52,8 @@ export const MIN_GUIDES_INDEX = 10
 
 /** Guides du site (niches/<site>/articles) : /guides et le plan du site seulement s'il y en a au moins un. */
 export const guidesC = () => (gabaritC ? guidesDe(dossierGuides(siteActif.id)) : [])
+/** Pages piliers en MDX (niches/<site>/pages, 09/12/2026) : « Bien choisir » rédigée comme un guide. */
+export const piliersC = () => (gabaritC ? guidesDe(dossierPages(siteActif.id)) : [])
 /** Duels servis (paires du site, deux modèles notés) et leur texte calculé. */
 let duelsMemo: ReturnType<typeof texteDuel>[] | null = null
 export const duelsC = () => (duelsMemo ??= gabaritC ? duelsServis(gabaritC.c, gabaritC.f).map((s) => texteDuel(gabaritC!.f, s)) : [])
@@ -112,6 +117,24 @@ function guidePageC(slug: string): Page | null {
   }
 }
 
+
+/**
+ * Page « Bien choisir » (/<c.guide.slug>) : même gabarit et mêmes blocs que les guides (bandes, modèle conseillé, carrousel,
+ * graphe, « À retenir », 3 modèles + e-mail, FAQ H3, barre d'achat), propriétaire 09/12/2026 : plus jamais de monobloc.
+ * Texte de niches/<site>/pages/<slug>.mdx s'il existe, sinon les sections de la config.
+ */
+function pilierC(c: SiteC, chemin: string): Page {
+  const lu = guideDe(dossierPages(siteActif.id), c.guide.slug)
+  const g: Guide = lu?.meta ?? ({ slug: c.guide.slug, title: c.guide.titre, description: c.guide.description, chapo: c.guide.intro, publishedAt: jourDuel(), readingTimeMin: 0, categorie: GUIDES } as Guide)
+  const content = lu?.content ?? sectionsEnMdx(c.guide.sections)
+  const carte = carteReponseDe(g.carteReponse)
+  const base = lu ? { ...meta(g.seoTitle ?? g.title, g.description, chemin, Boolean(g.seoTitle)) } : meta(c.guide.titre, c.guide.description, chemin)
+  return {
+    meta: carte ? { ...base, openGraph: { title: g.title, description: g.description, url: `${SITE_URL}${chemin}`, siteName: niche.siteName, type: 'article', images: [{ url: `${SITE_URL}${cheminCarteReponse(g.slug)}`, width: 1200, height: 630, alt: altCarteReponse(carte) }] }, twitter: { card: 'summary_large_image', images: [`${SITE_URL}${cheminCarteReponse(g.slug)}`] } } : base,
+    page: <GuideArticleC f={gabaritC!.f} g={g} content={content} tous={guidesC()} siteUrl={SITE_URL} siteName={niche.siteName} theme={null} pilier={{ chemin, nom: 'Bien choisir' }} />,
+  }
+}
+
 export function racineC(slug: string): Page | null {
   if (!gabaritC) return null
   const { c, f } = gabaritC
@@ -122,16 +145,17 @@ export function racineC(slug: string): Page | null {
     const m = meta(px.titre, px.description, chemin)
     return { meta: px.indexable ? m : { ...m, robots: { index: false, follow: true } }, page: <PrixC c={c} f={f} p={px} /> }
   }
-  if (slug === c.classement.slug) return { meta: meta(titreHub(c.classement.title ?? c.classement.titre, f, produitsA(f), niche.siteName), c.classement.description, chemin, true), page: <ClassementC c={c} f={f} /> }
-  if (slug === c.guide.slug) return { meta: meta(c.guide.titre, c.guide.description, chemin), page: <GuideC c={c} /> }
+  if (slug === c.classement.slug) return { meta: meta(titreHub(c.classement.title ?? c.classement.titre, f, produitsA(f).filter((x) => (c.classement.regles ?? []).every((r) => tientRegleC(f, x.p, r))), niche.siteName), c.classement.description, chemin, true), page: <ClassementC c={c} f={f} /> }
+  if (slug === c.guide.slug) return pilierC(c, chemin)
   if (slug === c.indexMarques.slug) return { meta: meta(c.indexMarques.titre, c.indexMarques.description, chemin), page: <MarquesIndexC c={c} f={f} /> }
   if (slug === c.autres.slug && (f.autresAmazon ?? []).length) return { meta: meta(c.autres.titre, c.autres.description, chemin), page: <AutresC c={c} f={f} /> }
   const u = usagesServis(c, f).find((x) => x.slug === slug)
-  if (u) return { meta: meta(titreHub(u.titre, f, listeUsage(f, u), niche.siteName), u.description, chemin, true), page: <UsageC c={c} f={f} u={u} /> }
+  const titreU = (x: PageUsageC) => (x.requete ? titreFacette(x.requete, f, listeUsage(f, x), niche.siteName) : titreHub(x.titre, f, listeUsage(f, x), niche.siteName))
+  if (u) return { meta: meta(titreU(u), u.description, chemin, true), page: <UsageC c={c} f={f} u={u} /> }
   // Hub par budget : servi dès qu'il a un modèle à montrer, noindex sous 3 modèles notés (propriétaire, 06/12/2026).
   const b = budgetsServis(c, f).find((x) => x.slug === slug)
   if (b) {
-    const m = meta(titreHub(b.titre, f, listeUsage(f, b), niche.siteName), b.description, chemin, true)
+    const m = meta(titreU(b), b.description, chemin, true)
     return { meta: budgetIndexable(f, b) ? m : { ...m, robots: { index: false, follow: true } }, page: <UsageC c={c} f={f} u={b} /> }
   }
   const r = reculsServis(c, f).find((x) => x.slug === slug)
@@ -140,7 +164,7 @@ export function racineC(slug: string): Page | null {
   if (m && m.notes) {
     // Titre et méta écrits par la niche s'ils existent (le « dès » calculé ne compte que les modèles notés).
     const titre = m.titre ? avecSite(m.titre, niche.siteName) : titreHub(`Meilleur ${c.produit[0]} ${m.nom} : lequel choisir ?`, f, produitsMarqueC(f, m.nom), niche.siteName)
-    const description = m.description ?? `Comparatif des ${c.produit[1]} ${m.nom} : luminosité, 4K, latence, taille d’image selon le recul et prix du jour.`
+    const description = m.description ?? `Comparatif des ${c.produit[1]} ${m.nom} : ${profilC().criteresMarque} et prix du jour.`
     return { meta: meta(titre, description, chemin, true), page: <MarqueC c={c} f={f} id={m.id} /> }
   }
   // Marque sans modèle noté : page utile au visiteur, mais trop mince pour Google (règle des 500 mots, 05/12/2026).
@@ -168,7 +192,7 @@ export function produitPageC(categorie: string, id: string): Page | null {
   const vs = x.p.versions ?? []
   const nbTests = presseC(f, x).length
   // Description du résultat Google : prix du jour, points forts et défauts, tests de la presse s'il y en a (07/12/2026).
-  const description = `Avis ${x.nom} : prix du jour par marchand, points forts et défauts face aux autres modèles${nbTests ? `, ${nbTests} test${nbTests > 1 ? 's' : ''} de la presse résumé${nbTests > 1 ? 's' : ''}` : ''}, taille d’image selon le recul.`
+  const description = `Avis ${x.nom} : prix du jour par marchand, points forts et défauts face aux autres modèles${nbTests ? `, ${nbTests} test${nbTests > 1 ? 's' : ''} de la presse résumé${nbTests > 1 ? 's' : ''}` : ''}, ${profilC().finDescFiche}.`
   const marque = c.marques.find((m) => m.nom === x.p.marque)
   const ariane = [
     { nom: 'Accueil', url: SITE_URL },

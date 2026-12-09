@@ -5,57 +5,66 @@ import { majC } from '@/lib/ga/format'
 import Link from 'next/link'
 import { produitsA } from '@/lib/ga/donnees'
 import { carteAutre, carteProduit, donneesComparateur } from '@/lib/gc/cartes'
-import { adresseMarqueC, autresMarqueC, listeRecul, listeUsage, marquesServiesC, produitsMarqueC, valeursSalon } from '@/lib/gc/donnees'
+import { tientRegleC, adresseMarqueC, autresMarqueC, budgetsServis, listeRecul, listeUsage, marquesServiesC, produitsMarqueC, usagesServis, valeursSalon } from '@/lib/gc/donnees'
+import { h1Facette, rangFacette } from '@/lib/gc/facettes'
 import { faqHub, reponseListe, sectionsBudget } from '@/lib/gc/hub'
 import { sectionsIndexMarques, sectionsMarque } from '@/lib/gc/marque-texte'
 import { imageA, metres } from '@/lib/gc/salon'
 import type { PageReculC, PageUsageC, SiteC } from '@/lib/gc/types'
-import { BUDGETS, TYPES, slugMarque } from '@/lib/gc/v2'
+import { slugMarque } from '@/lib/gc/v2'
+import { profilC } from '@/lib/gc/profil'
 import type { FichesSite } from '@/niches/types'
 import { Grille, ListeFiltrable } from '../Boutique'
 import { FaqHub } from '../FaqHub'
-import { Hub, MAJ_PRIX as majPrix } from './Hub'
+import { Hub } from './Hub'
 import { LienAutresC } from './Autres'
 import { AmazonHub } from './AmazonHub'
 import { LiensBudgets } from './Budgets'
 import { PageListe, Sections, TeteListe } from './Liste'
 import { OffresFlash } from '@/components/alertes/Alertes'
+import { BarreListe, ComparatifListe, OutilListe, RecoListe, SectionsBandes, TroisListe } from '../HubCro'
 
 
 export function ClassementC({ c, f }: { c: SiteC; f: FichesSite }) {
-  const items = produitsA(f)
+  const items = produitsA(f).filter((x) => (c.classement.regles ?? []).every((r) => tientRegleC(f, x.p, r)))
   const marques = [...new Set(items.map((x) => x.p.marque))].sort()
+  const P = profilC()
+  const L = P.listes
   const groupes = [
-    { nom: 'budget', titre: 'Budget', items: BUDGETS },
-    { nom: 'type', titre: 'Où le poser', items: TYPES },
-    { nom: 'image', titre: 'Définition', items: [['4k', '4K'], ['hd', '1080p']] as [string, string][] },
-    { nom: 'lumiere', titre: 'Source de lumière', items: [['laser', 'Laser'], ['led', 'LED'], ['lampe', 'Lampe']] as [string, string][] },
-    { nom: 'lum', titre: 'Luminosité (norme ISO ou ANSI)', items: [['l2000', '2 000 lumens et plus'], ['l3000', '3 000 lumens et plus']] as [string, string][] },
+    { nom: 'budget', titre: 'Budget', items: P.budgets },
+    ...P.filtres.map((g) => ({ nom: g.nom, titre: g.titre, items: g.items })),
     { nom: 'marque', titre: 'Marque', items: marques.map((m) => [slugMarque(m), m] as [string, string]) },
   ]
   return (
-    <PageListe>
-      <TeteListe ariane={`Tous les ${c.produit[1]}`} titre={c.classement.titre} intro={`${reponseListe(f, items, '', c.produit)} ${c.classement.intro} Filtrez par recul, budget et lumière ; cochez 2 ou 3 modèles pour les comparer ligne à ligne.`} maj={majPrix} />
+    <PageListe barre={Boolean(L)}>
+      <TeteListe ariane={`Tous les ${c.produit[1]}`} titre={c.classement.titre} intro={`${reponseListe(f, items, '', c.produit)} ${c.classement.intro} ${P.aideListe}`.trim()} maj={P.majPrix} />
+      {L && <RecoListe f={f} items={items} />}
       <ListeFiltrable cartes={items.map((x) => carteProduit(f, x))} groupes={groupes} tri="notes" comparer={donneesComparateur(f, items)} />
+      {L && <OutilListe titre="Outil">{L.outil?.({ slug: c.classement.slug, f, items }) ?? null}</OutilListe>}
+      {L && <ComparatifListe f={f} items={items} L={L} titre={`Comparatif : les ${c.produit[1]} les mieux notés`} />}
       <LienAutresC c={c} f={f} />
       <LiensBudgets c={c} f={f} titre={`Comparatifs par budget`} />
-      <Sections sections={[...sectionsBudget(f, items, c.produit), ...(c.classement.sections ?? [])]} />
+      {L ? <SectionsBandes sections={[...sectionsBudget(f, items, c.produit), ...(c.classement.sections ?? [])]} /> : <Sections sections={[...sectionsBudget(f, items, c.produit), ...(c.classement.sections ?? [])]} />}
+      {L && <TroisListe f={f} items={items} titre={L.trois({ slug: c.classement.slug, sujet: '' })} />}
       <OffresFlash />
       <FaqHub titre={`Questions fréquentes sur les ${c.produit[1]}`} items={[...(c.classement.faq ?? []), ...faqHub(f, items, '', c.produit)].map((x) => ({ ...x, q: x.q.replace(/\s+\?/, ' ?').replace(/\s{2,}/g, ' ') }))} />
+      {L && <BarreListe f={f} items={items} />}
     </PageListe>
   )
 }
 
 export function UsageC({ c, f, u }: { c: SiteC; f: FichesSite; u: PageUsageC }) {
+  // Facette à requête (propriétaire 09/12/2026) : H1 alterné « Meilleur … » / « Quel … choisir ? » d'une facette à l'autre.
+  const titre = u.requete ? h1Facette(u, rangFacette([...usagesServis(c, f), ...budgetsServis(c, f)], u.slug)) : u.titre
   const items = listeUsage(f, u)
   // Hubs par budget : leur intro calculée nomme déjà le meilleur du palier.
   const intro = u.budget === undefined && u.reponse ? `${reponseListe(f, items, u.reponse, c.produit)} ${u.intro}`.trim() : u.intro
-  return <Hub c={c} f={f} ariane={u.court} titre={u.titre} intro={intro} regles={u.regles.map((r) => r.texte)} items={items} sujet={u.sujet ?? u.court.toLowerCase()} apres={
+  return <Hub c={c} f={f} ariane={u.court} titre={titre} intro={intro} regles={u.regles.map((r) => r.texte)} items={items} sujet={u.sujet ?? u.court.toLowerCase()} apres={
         <>
           {u.amazon && <AmazonHub c={c} f={f} a={u.amazon} />}
           {u.budget !== undefined && <LiensBudgets c={c} f={f} sauf={u.slug} titre="Les autres budgets" />}
         </>
-      } sections={u.sections} faq={u.faq} />
+      } sections={u.sections} faq={u.faq} slug={u.slug} />
 }
 
 export function ReculC({ c, f, r }: { c: SiteC; f: FichesSite; r: PageReculC }) {
@@ -128,21 +137,6 @@ export function MarquesIndexC({ c, f }: { c: SiteC; f: FichesSite }) {
       </div>
       <Sections sections={c.indexMarques.sections ?? []} />
       <Sections sections={sectionsIndexMarques(f, marquesServiesC(c, f).map((m) => ({ nom: m.nom, notes: produitsMarqueC(f, m.nom), autres: autresMarqueC(f, m.id) })))} />
-    </PageListe>
-  )
-}
-
-export function GuideC({ c }: { c: SiteC }) {
-  const g = c.guide
-  return (
-    <PageListe>
-      <TeteListe ariane="Bien choisir" titre={g.titre} intro={g.intro} />
-      <Sections sections={g.sections} />
-      <p className="sect">
-        <Link className="btn btn-nuit" href={`/${c.classement.slug}`}>
-          Voir le classement
-        </Link>
-      </p>
     </PageListe>
   )
 }

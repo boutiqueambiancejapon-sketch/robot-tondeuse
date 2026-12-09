@@ -139,13 +139,13 @@ Idempotent : on le relance à chaque étape. Chaque ligne dit `[fait]`, `[déjà
 | 1. Base du site | niche déclarée dans `niches/index.ts` ; ligne de `~/Toutou/deploy/sites/sites.conf` (port libre suivant) ; `site@<site>` et `site-deploy@<site>.timer` ; base PostgreSQL avec `analytics`, `alertes`, `dashboard` ; `.env` partagé (réglages du site, réglages communs copiés de `--ref`, `STAGING=1`, `ALERTES_ENVOI=0`) | moteur (niche) ; session principale (`installer.sh`) |
 | 2. Caddy et DNS | bloc du domaine (journal json, en-têtes, noindex tant que fermé) ; A et www vers le serveur | session principale (`installer.sh`, `~/Toutou/deploy/dns.sh --zone=<domaine>`) ; propriétaire si le domaine n'est pas acheté |
 | 3. Mesure | `<préfixe>-seo-collect.timer` à un créneau de nuit libre (15 min d'écart avec les autres, calculé), `<préfixe>-ingest.timer` chaque minute, `/dashboard` qui répond ; jours de Search Console en base | session principale ; propriétaire (propriété Search Console, accès au tableau de bord) |
-| 4. E-mails | `listeBrevo` et `adresse` dans `niches/<site>/email.ts` (null = aucun formulaire, aucun envoi) | session principale (`brevo-liste.sh`, domaine chez Brevo) ; propriétaire pour `ALERTES_ENVOI=1` |
+| 4. E-mails | `listeBrevo` et `adresse` dans `niches/<site>/email.ts` (null = aucun formulaire, aucun envoi) | session principale (`brevo.sh`, domaine chez Brevo) ; propriétaire pour `ALERTES_ENVOI=1` |
 | 5. Rédacteur | agent du centre de contrôle avec le bloc « RÔLE DEPUIS LE 07/12/2026 » ; créneau libre (45 min d'écart, hors 10 h-11 h 45) | session principale (`redacteur.sql`) |
 | 6. Ouverture | seulement avec `--ouvrir`, l'accord écrit `deploy/lancement/<site>/accord-ouverture.txt` et `scripts/usine/pre-deploy.sh` vert : `indexable: true` (moteur), puis `ouverture.sh` (STAGING=0, noindex Caddy retiré, plan du site soumis par `scripts/usine/soumettre-sitemap.mjs`) | propriétaire (« ouvre »), moteur, session principale |
 | 7. Récapitulatif | gestes restants, par acteur ; les seuls gestes du propriétaire | — |
 
 Les fichiers serveur sont générés dans `deploy/lancement/<site>/` à partir de `deploy/lancement/_gabarits/` (unités systemd, bloc
-Caddy, `installer.sh`, `brevo-liste.sh`, `redacteur.sql`, `ouverture.sh`) : le moteur n'a pas le droit de toucher /srv, /etc,
+Caddy, `installer.sh`, `brevo.sh`, `redacteur.sql`, `ouverture.sh`) : le moteur n'a pas le droit de toucher /srv, /etc,
 PostgreSQL ni le centre de contrôle. La session principale lance `sudo bash deploy/lancement/<site>/installer.sh` (idempotent,
 aucun secret affiché : les clés passent d'un `.env` à l'autre par `grep`). Unités déjà en place gardées sous leur nom (ex. `vp-*`).
 

@@ -57,7 +57,19 @@ export function tientRegleC(f: FichesSite, p: ProduitCatalogue, r: RegleC): bool
   return tientRegle(p, r)
 }
 
-export const listeUsage = (f: FichesSite, u: PageUsageC) => produitsA(f).filter((x) => u.regles.every((r) => tientRegleC(f, x.p, r)))
+/** Le modèle vu dans une taille : son offre marchand remplacée par le prix relevé dans cette taille ; null sans ce prix. */
+export function enTaille<T extends { p: ProduitCatalogue }>(x: T, taille: string): T | null {
+  const t = x.p.prix_tailles?.[taille]
+  const o = x.p.offres?.[0]
+  if (!t || !o) return null
+  return { ...x, p: { ...x.p, prix_eur: null, prix_lu_le: null, offres: [{ ...o, prix: t.prix, detail: t.detail }] } }
+}
+
+export const listeUsage = (f: FichesSite, u: PageUsageC) => {
+  const l = produitsA(f).filter((x) => u.regles.every((r) => tientRegleC(f, x.p, r)))
+  const t = u.taille
+  return t ? l.map((x) => enTaille(x, t)).filter((x): x is ProduitA => x !== null) : l
+}
 
 /** Modèles Amazon hors classement d'un hub : mêmes champs que les filtres de la page « autres », plus vendus d'abord. */
 export const autresHub = (f: FichesSite, a: AmazonHubC): AutreModele[] =>
@@ -132,7 +144,8 @@ const TEXTE_AMAZON = 'Ils n’ont pas de note : le site n’a pas encore lu leur
 export function hubsBudgetC(c: SiteC, f: FichesSite): PageUsageC[] {
   const b = c.budgets
   if (!b) return []
-  const modeles: ModeleBudget[] = produitsA(f).map((x) => ({ id: x.p.id, nom: x.nom, note: x.note.note, prix: prixV2(f, x.p), valeurs: x.p.caracteristiques }))
+  const dans = (p: ProduitCatalogue) => (b.regles ?? []).every((r) => tientRegleC(f, p, r))
+  const modeles: ModeleBudget[] = produitsA(f).filter((x) => dans(x.p)).map((x) => ({ id: x.p.id, nom: x.nom, note: x.note.note, prix: prixV2(f, x.p), valeurs: x.p.caracteristiques }))
   const autres: ModeleBudget[] = (f.autresAmazon ?? []).map((x) => ({ id: x.asin, nom: x.nom, note: null, prix: x.prix, valeurs: {} }))
   // Palier qui remplace un filtre de la liste générale (« #budget=b1 ») : déclaré par la niche avec `ancre`. Les paliers
   // plus bas renvoient vers ce filtre pour voir plus de modèles Amazon.
@@ -150,13 +163,25 @@ export function hubsBudgetC(c: SiteC, f: FichesSite): PageUsageC[] {
       description: h.description,
       intro: h.intro,
       ...(h.ancre !== undefined ? { ancre: h.ancre } : {}),
-      regles: [{ champ: '@prix', max: h.max - 0.01, texte: `prix du jour sous ${X}, au dernier relevé` }],
+      regles: [{ champ: '@prix', max: h.max - 0.01, texte: `prix du jour sous ${X}, au dernier relevé` }, ...(b.regles ?? [])],
       amazon: { prixSous: h.max, titre: `Les autres ${b.des} à moins de ${X} sur Amazon`, texte: b.texteAmazon ?? TEXTE_AMAZON, ancre: filtre ? aFiltre.ancre! : '', ...(h.max !== aFiltre?.max ? { lien: filtre ? `Voir les modèles Amazon jusqu’à ${euros(aFiltre.max)}` : 'Voir tous les modèles vendus sur Amazon' } : {}) },
       sections: h.sections,
       faq: h.faq,
       ...(h.jumeau ? { jumeau: h.jumeau } : {}),
+      ...(b.meilleur ? facetteBudget(b.un, b.des, X, h.intro) : {}),
     }
   })
+}
+
+/**
+ * Palier en facette (propriétaire 09/12/2026) : requête « matelas à moins de 500 € » pour le title et le H1, et l'intro
+ * qui la contient telle quelle (« 6 matelas à moins de 800 € sont notés ici, de 299 € à 742,90 €. »).
+ */
+function facetteBudget(un: string, des: string, X: string, intro: string): Pick<PageUsageC, 'requete' | 'quel' | 'intro'> {
+  const texte = intro
+    .replace(`${des} notés coûtent moins de ${X}`, `${des} à moins de ${X} sont notés ici`)
+    .replace(`un seul ${un} noté coûte moins de ${X}`, `un seul ${un} à moins de ${X} est noté ici`)
+  return { requete: `${un} à moins de ${X}`, quel: `Quel ${un} choisir à moins de ${X} ?`, intro: texte.charAt(0).toUpperCase() + texte.slice(1) }
 }
 
 function budgetsDe(c: SiteC, f: FichesSite) {

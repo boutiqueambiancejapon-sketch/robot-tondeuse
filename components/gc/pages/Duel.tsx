@@ -3,6 +3,7 @@
  * H1, chapô, « En bref », tableau côte à côte, sections calculées, prix datés avec boutons /go/ (sponsored).
  * JSON-LD Article et BreadcrumbList, fidèles au texte affiché. Rendu côté serveur, sans JS.
  */
+import { profilC } from '@/lib/gc/profil'
 import Image from 'next/image'
 import Link from 'next/link'
 import type { ProduitA } from '@/lib/ga/donnees'
@@ -16,6 +17,7 @@ import { euros } from '@/lib/ga/donnees'
 import { chez, voir, type OffreV2 } from '@/lib/gc/v2'
 import { Sections } from './Liste'
 import { EnBrefGuide } from './GuideParties'
+import { insecables } from '@/lib/gc/insecables'
 
 /** Les deux modèles face à face, photo de la fiche (règle du 07/12/2026 : aucune page sans image). */
 function FaceAFace({ a, b }: { a: ProduitA; b: ProduitA }) {
@@ -84,7 +86,7 @@ export function DuelC({ t, theme, classement, siteUrl, siteName, jour }: Props) 
           )}
         </nav>
         <header className="g-tete">
-          <h1>{t.h1}</h1>
+          <h1>{insecables(t.h1)}</h1>
           <p className="chapo">{t.chapo}</p>
           <p className="maj">Chiffres des fiches officielles, prix relevés chez les marchands. Aucun des deux n’a été essayé par le site.</p>
         </header>
@@ -124,7 +126,7 @@ export function DuelC({ t, theme, classement, siteUrl, siteName, jour }: Props) 
             <Achat nom={t.a.nom} href={t.a.href} offres={t.offresA} />
             <Achat nom={t.b.nom} href={t.b.href} offres={t.offresB} />
           </div>
-          <p className="part">Liens partenaires : commission pour le site, même prix pour vous.</p>
+          <p className="part">{profilC().mentionLiens}</p>
         </section>
         <p className="sect">
           Voir aussi : la fiche du <Link href={t.a.href}>{t.a.nom}</Link>, celle du <Link href={t.b.href}>{t.b.nom}</Link> et <Link href={classement.href}>{classement.label}</Link>.

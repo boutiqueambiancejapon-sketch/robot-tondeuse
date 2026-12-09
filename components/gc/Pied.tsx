@@ -11,8 +11,10 @@ import { pagesAccessoires } from '@/lib/accessoires/pages'
 import { adresseMarqueC, budgetsIndexables, lienBudgetC, marquesServiesC, reculsServis, usagesServis } from '@/lib/gc/donnees'
 import type { SiteC } from '@/lib/gc/types'
 import { heureFr, jourFr } from '@/lib/gc/v2'
-import { Pop } from './Pop'
+import { Mascotte } from './Mascotte'
+import { profilC } from '@/lib/gc/profil'
 import { guidesC, themesC } from './routes'
+import { insecables } from '@/lib/gc/insecables'
 
 const MAX_MARQUES = 8
 
@@ -20,7 +22,7 @@ function Colonne({ titre, liens }: { titre: string; liens: { href: string; label
   if (!liens.length) return null
   return (
     <nav aria-label={titre}>
-      <h2>{titre}</h2>
+      <h2>{insecables(titre)}</h2>
       <ul className="pied-liste">
         {liens.map((l) => (
           <li key={l.href}>
@@ -52,15 +54,16 @@ export function PiedC({ c, f }: { c: SiteC; f: FichesSite }) {
     <footer className="pied">
       <div className="wrap">
         <Link className="logo" href="/">
-          <Pop />
+          <Mascotte />
           <span>
             {c.logo[0]}
             <b>{c.logo[1]}</b>
+            {c.logo[2]}
           </span>
         </Link>
         <div className="pied-cols">
           <Colonne titre="Choisir" liens={choisir} />
-          <Colonne titre="Par usage et par recul" liens={usages} />
+          <Colonne titre={profilC().titreUsages} liens={usages} />
           <Colonne titre="Accessoires" liens={pagesAccessoires().filter((x) => x.indexable).map((x) => ({ href: `/${x.p.slug}`, label: x.p.court }))} />
           <Colonne titre="Par budget" liens={[...budgetsIndexables(c, f).map((u) => ({ href: `/${u.slug}`, label: u.court })), ...(prix?.indexable ? [{ href: `/${prix.slug}`, label: 'Les prix, type par type' }] : [])]} />
           <Colonne titre="Marques" liens={marques} />

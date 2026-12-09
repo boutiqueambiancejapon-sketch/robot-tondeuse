@@ -10,7 +10,7 @@ import { jourFr } from '@/lib/gc/v2'
 import type { FichesSite } from '@/niches/types'
 import { FaqHub } from '../FaqHub'
 import { LiensBudgets } from './Budgets'
-import { MAJ_PRIX } from './Hub'
+import { profilC } from '@/lib/gc/profil'
 import { PageListe, Sections, TeteListe } from './Liste'
 import { classeListe } from '../Listes'
 
@@ -21,7 +21,7 @@ export function PrixC({ c, f, p }: { c: SiteC; f: FichesSite; p: PagePrix }) {
   const [debut, ...suite] = p.sections
   return (
     <PageListe>
-      <TeteListe ariane="Prix" titre={p.titre} intro={p.intro} maj={MAJ_PRIX} />
+      <TeteListe ariane="Prix" titre={p.titre} intro={p.intro} maj={profilC().majPrix} />
       {p.retenir.length > 0 && (
         <aside className="g-bref" aria-label="En bref">
           <p className="g-eti">En bref</p>
@@ -93,7 +93,7 @@ export function PrixC({ c, f, p }: { c: SiteC; f: FichesSite; p: PagePrix }) {
           </div>
         </section>
       )}
-      <Sections sections={suite} />
+      <Sections sections={suite} depart={debut ? 2 : 1} />
       {p.modeles.length > 0 && (
         <section className="sect">
           <h2>{`Les ${des} notés, du moins cher au plus cher`}</h2>

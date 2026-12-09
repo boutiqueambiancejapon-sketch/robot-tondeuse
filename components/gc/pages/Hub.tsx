@@ -3,6 +3,7 @@
  * courte, filtres et grille, puis description longue et FAQ sous la grille. Sert au classement, aux usages, aux reculs
  * et aux marques : une amélioration ici profite à toutes les listes de tous les sites du gabarit.
  */
+import { profilC } from '@/lib/gc/profil'
 import type { ProduitA } from '@/lib/ga/donnees'
 import { carteProduit, donneesComparateur } from '@/lib/gc/cartes'
 import { faqHub, groupesHub } from '@/lib/gc/hub'
@@ -12,6 +13,7 @@ import { ListeFiltrable } from '../Boutique'
 import { FaqHub } from '../FaqHub'
 import { PageListe, Sections, TeteListe } from './Liste'
 import { OffresFlash } from '@/components/alertes/Alertes'
+import { BarreListe, ComparatifListe, ComplementListe, OutilListe, RecoListe, SectionsBandes, TroisListe } from '../HubCro'
 
 export const MAJ_PRIX = 'Prix du jour chez Amazon et la Fnac, avec l’heure du relevé. Liens partenaires.'
 
@@ -29,20 +31,52 @@ export type HubProps = {
   apres?: React.ReactNode
   sections?: SectionC[]
   faq?: FaqC[]
+  /** Adresse de la page (sans /) : choisit l'outil et les produits liés des blocs de conversion. */
+  slug?: string
 }
 
-export function Hub({ c, f, ariane, titre, intro, items, sujet, regles, avant, apres, sections = [], faq = [] }: HubProps) {
-  const [, des] = c.produit
-  const questions = [...faq, ...faqHub(f, items, sujet, c.produit)].map((x) => ({ ...x, q: x.q.replace(/\s+\?/, ' ?').replace(/\s{2,}/g, ' ') }))
+export function Hub({ c, f, ariane, titre, intro, items, sujet, regles, avant, apres, sections = [], faq = [], slug = '' }: HubProps) {
+  const P = profilC()
+  const produit = P.listes?.produit?.(items) ?? c.produit
+  const [, des] = produit
+  const questions = [...faq, ...faqHub(f, items, sujet, produit)].map((x) => ({ ...x, q: x.q.replace(/\s+\?/, ' ?').replace(/\s{2,}/g, ' ') }))
+  const L = P.listes
+  const tete = <TeteListe ariane={ariane} titre={titre} intro={intro} regles={regles} photo={L?.photo?.(slug)} maj={items.length ? `${items.length} modèle${items.length > 1 ? 's' : ''}. ${P.majPrix}` : undefined} />
+  const grille = items.length > 0 && <ListeFiltrable cartes={items.map((x) => carteProduit(f, x))} groupes={groupesHub(f, items)} tri="notes" comparer={donneesComparateur(f, items)} />
+  const faqs = <FaqHub titre={sujet ? `Questions fréquentes sur les ${des} ${sujet}` : `Questions fréquentes sur les ${des}`} items={questions} />
+  if (L) {
+    const comp = L.complement?.({ slug, f, items }) ?? null
+    // Longue liste (iPhone : une carte par écran) : le comparatif passe avant la grille.
+    const long = items.length > 12
+    const comparatif = <ComparatifListe f={f} items={items} L={L} titre={`Comparatif : les ${des} ${sujet} en un coup d’œil`.replace(/\s{2,}/g, ' ')} />
+    return (
+      <PageListe barre>
+        {tete}
+        <RecoListe f={f} items={items} />
+        {long && comparatif}
+        {grille}
+        {avant}
+        <OutilListe titre="Outil">{L.outil?.({ slug, f, items }) ?? null}</OutilListe>
+        {!long && comparatif}
+        <SectionsBandes sections={sections} />
+        {comp && <ComplementListe f={f} c={comp} />}
+        <TroisListe f={f} items={items} titre={L.trois({ slug, sujet })} />
+        {apres}
+        <OffresFlash />
+        {faqs}
+        <BarreListe f={f} items={items} />
+      </PageListe>
+    )
+  }
   return (
     <PageListe>
-      <TeteListe ariane={ariane} titre={titre} intro={intro} regles={regles} maj={items.length ? `${items.length} modèle${items.length > 1 ? 's' : ''}. ${MAJ_PRIX}` : undefined} />
-      {items.length > 0 && <ListeFiltrable cartes={items.map((x) => carteProduit(f, x))} groupes={groupesHub(f, items)} tri="notes" comparer={donneesComparateur(f, items)} />}
+      {tete}
+      {grille}
       {avant}
       {apres}
       <OffresFlash />
       <Sections sections={sections} />
-      <FaqHub titre={sujet ? `Questions fréquentes sur les ${des} ${sujet}` : `Questions fréquentes sur les ${des}`} items={questions} />
+      {faqs}
     </PageListe>
   )
 }
