@@ -40,8 +40,12 @@ export function PageAccessoire({ s, soeurs, principaux, jour, jsonLd }: { s: Pag
         )}
       </section>
       {r.compat && <TableauMesures r={r} articles={articles} principaux={principaux.filter((x) => concerne(p, x))} marque={p.filtre?.marque} />}
-      {p.sections.map((x) => (
-        <section key={x.h2}>
+      {/* Sections en bandes numérotées à fonds alternés (règle du rythme, 09/12/2026) : jamais une suite de sections nues. */}
+      {p.sections.map((x, i) => (
+        <section key={x.h2} className={`acc-bande acc-bande-${i % 2 ? 'b' : 'a'}`}>
+          <span className="g-num acc-num" aria-hidden="true">
+            {String(i + 1).padStart(2, '0')}
+          </span>
           <h2>{x.h2}</h2>
           {x.paragraphes.map((t) => <p key={t}>{t}</p>)}
           {x.liste && <ul className="puces">{x.liste.map((t) => <li key={t}>{t}</li>)}</ul>}

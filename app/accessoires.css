@@ -41,3 +41,8 @@
 .acc-page.acc-page li { margin: 0 0 4px; }
 .acc-page.acc-page ul.acc-grille { list-style: none; padding: 0; }
 .acc-ariane { margin: 0 0 4px; }
+/* Bandes numérotées des sections (règle du rythme, 09/12/2026) : fonds alternés, cadre fin, pastille de numéro. */
+.acc-bande { margin: 22px 0 0; padding: 18px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); }
+.acc-bande-b { background: var(--ivory); }
+.acc-page.acc-page .acc-bande h2 { margin: 8px 0 10px; }
+.acc-num { display: inline-grid; place-items: center; min-width: 36px; height: 36px; padding: 0 8px; border-radius: 999px; background: var(--copper); color: var(--ivory); font-weight: 700; font-size: .95rem; }
