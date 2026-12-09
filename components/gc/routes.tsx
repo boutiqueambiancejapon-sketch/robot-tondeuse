@@ -12,6 +12,7 @@ import { produitA, produitsA } from '@/lib/ga/donnees'
 import { profilC } from '@/lib/gc/profil'
 import { tientRegleC, adresseMarqueC, budgetIndexable, budgetsMincesC, budgetsServis, listeRecul, listeUsage, marquesMincesC, marquesServiesC, produitsMarqueC, reculsServis, slugsRacineC, usagesServis } from '@/lib/gc/donnees'
 import { avecSite, titreFiche, titreHub } from '@/lib/gc/titres'
+import { titreFacette } from '@/lib/gc/facettes'
 import { presseC } from '@/lib/gc/avis'
 import { jsonLdAccueilC, jsonLdFicheC, jsonScript } from '@/lib/gc/jsonld'
 import { AccueilC } from './pages/Accueil'
@@ -19,7 +20,7 @@ import { FicheC } from './pages/Fiche'
 import { AutresC } from './pages/Autres'
 import { ClassementC, MarqueC, MarquesIndexC, ReculC, UsageC } from './pages/Pages'
 import { GUIDES, dossierGuides, dossierPages, guideDe, guidesDe, sectionsEnMdx, type Guide } from '@/lib/gc/guides'
-import type { SiteC } from '@/lib/gc/types'
+import type { PageUsageC, SiteC } from '@/lib/gc/types'
 import { GuideArticleC, GuidesIndexC, ThemeC } from './pages/Guide'
 import { COMPARATIF, adresseDuel, duelsServis, slugDuel, texteDuel } from '@/lib/gc/duels'
 import { themeDe, themesServis, type LienTheme } from '@/lib/gc/themes'
@@ -149,11 +150,12 @@ export function racineC(slug: string): Page | null {
   if (slug === c.indexMarques.slug) return { meta: meta(c.indexMarques.titre, c.indexMarques.description, chemin), page: <MarquesIndexC c={c} f={f} /> }
   if (slug === c.autres.slug && (f.autresAmazon ?? []).length) return { meta: meta(c.autres.titre, c.autres.description, chemin), page: <AutresC c={c} f={f} /> }
   const u = usagesServis(c, f).find((x) => x.slug === slug)
-  if (u) return { meta: meta(titreHub(u.titre, f, listeUsage(f, u), niche.siteName), u.description, chemin, true), page: <UsageC c={c} f={f} u={u} /> }
+  const titreU = (x: PageUsageC) => (x.requete ? titreFacette(x.requete, f, listeUsage(f, x), niche.siteName) : titreHub(x.titre, f, listeUsage(f, x), niche.siteName))
+  if (u) return { meta: meta(titreU(u), u.description, chemin, true), page: <UsageC c={c} f={f} u={u} /> }
   // Hub par budget : servi dès qu'il a un modèle à montrer, noindex sous 3 modèles notés (propriétaire, 06/12/2026).
   const b = budgetsServis(c, f).find((x) => x.slug === slug)
   if (b) {
-    const m = meta(titreHub(b.titre, f, listeUsage(f, b), niche.siteName), b.description, chemin, true)
+    const m = meta(titreU(b), b.description, chemin, true)
     return { meta: budgetIndexable(f, b) ? m : { ...m, robots: { index: false, follow: true } }, page: <UsageC c={c} f={f} u={b} /> }
   }
   const r = reculsServis(c, f).find((x) => x.slug === slug)

@@ -28,6 +28,14 @@ export type PageUsageC = {
   court: string
   tuile: string
   titre: string
+  /**
+   * Requête de la facette (« matelas 180x200 », « lit cabane ») : title « Meilleur <requête> : 8 modèles de 719 à 4 297 € »
+   * et H1 alterné « Meilleur <requête> » / « Quel <requête> choisir ? » (lib/gc/facettes.ts, propriétaire 09/12/2026).
+   * L'intro doit la contenir telle quelle (test de la niche). Sans elle, `titre` sert au title et au H1.
+   */
+  requete?: string
+  /** Forme question du H1 quand « Quel <requête> choisir ? » sonne mal (« Quel matelas choisir pour dormir sur le côté ? »). */
+  quel?: string
   description: string
   intro: string
   regles: RegleC[]
@@ -87,7 +95,7 @@ export type SiteC = {
   gammes: string[][]
   usages: PageUsageC[]
   /** Hubs par budget : produit, caractéristiques comparées, paliers déclarés (adresse gardée, texte en complément). */
-  budgets?: BudgetsNiche & { /** Modèles concernés par les paliers (ex. matelas adulte seulement) ; sans règle, tout le catalogue. */ regles?: RegleC[] }
+  budgets?: BudgetsNiche & { /** Modèles concernés par les paliers (ex. matelas adulte seulement) ; sans règle, tout le catalogue. */ regles?: RegleC[]; /** Paliers en facettes « Meilleur <produit> à moins de X » (title et H1 de lib/gc/facettes.ts). */ meilleur?: boolean }
   reculs: PageReculC[]
   guide: PageTexteC
   /** texte : sections rédigées en bas de la page marque, avant les sections calculées (règle des 500 mots, 05/12/2026).

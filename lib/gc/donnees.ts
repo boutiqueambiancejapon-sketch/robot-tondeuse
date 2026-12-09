@@ -168,8 +168,20 @@ export function hubsBudgetC(c: SiteC, f: FichesSite): PageUsageC[] {
       sections: h.sections,
       faq: h.faq,
       ...(h.jumeau ? { jumeau: h.jumeau } : {}),
+      ...(b.meilleur ? facetteBudget(b.un, b.des, X, h.intro) : {}),
     }
   })
+}
+
+/**
+ * Palier en facette (propriétaire 09/12/2026) : requête « matelas à moins de 500 € » pour le title et le H1, et l'intro
+ * qui la contient telle quelle (« 6 matelas à moins de 800 € sont notés ici, de 299 € à 742,90 €. »).
+ */
+function facetteBudget(un: string, des: string, X: string, intro: string): Pick<PageUsageC, 'requete' | 'quel' | 'intro'> {
+  const texte = intro
+    .replace(`${des} notés coûtent moins de ${X}`, `${des} à moins de ${X} sont notés ici`)
+    .replace(`un seul ${un} noté coûte moins de ${X}`, `un seul ${un} à moins de ${X} est noté ici`)
+  return { requete: `${un} à moins de ${X}`, quel: `Quel ${un} choisir à moins de ${X} ?`, intro: texte.charAt(0).toUpperCase() + texte.slice(1) }
 }
 
 function budgetsDe(c: SiteC, f: FichesSite) {
