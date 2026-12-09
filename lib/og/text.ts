@@ -64,6 +64,8 @@ function lineCount(text: string, width: number, size: number, scale: number, tra
   // Coupures possibles après une espace ou un trait d'union, comme dans le moteur de rendu.
   for (const word of text.split(/(?<=-)| +/)) {
     const next = line ? (line.endsWith('-') ? `${line}${word}` : `${line} ${word}`) : word
+    // Un mot seul plus large que la ligne déborde (« vidéoprojecteur » en très gros) : la taille ne convient pas.
+    if (textWidth(word, size, scale, tracking) > width) return Number.POSITIVE_INFINITY
     if (line && textWidth(next, size, scale, tracking) > width) {
       lines += 1
       line = word
