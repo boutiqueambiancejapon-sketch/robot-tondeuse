@@ -48,7 +48,7 @@ export default function NotFound() {
             marginBottom: 'var(--space-4)',
           }}
         >
-          Cette page n&apos;existe pas
+          Cette page n’existe pas
         </h1>
         <p
           style={{
@@ -57,7 +57,7 @@ export default function NotFound() {
             fontSize: '17px',
           }}
         >
-          La page que tu cherches a déménagé ou n&apos;existe plus.
+          Cette adresse a changé ou la page n’existe plus.
         </p>
         <Link
           href="/"
@@ -72,7 +72,7 @@ export default function NotFound() {
             fontSize: '15px',
           }}
         >
-          Retour à l&apos;accueil
+          Retour à l’accueil
         </Link>
       </div>
     </main>

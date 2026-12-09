@@ -73,6 +73,8 @@ export type ProfilC = {
   panneau?: (o: { a: (ancre: string) => string; n: (t: (p: ProduitCatalogue) => boolean) => number; budget: GroupeCritereC }) => GroupeCritereC[]
   /** Fin de la méta-description d'une fiche (« taille d’image selon le recul ») et critères cités pour une marque. */
   finDescFiche: string
+  /** Méta-description complète d'une fiche, si la niche la calcule elle-même (literie : selon la catégorie, 160 signes au plus). */
+  descFiche?: (o: { nom: string; categorie: string; nbTests: number }) => string
   criteresMarque: string
   /** Mention sous les boutons marchands (« Liens partenaires : commission… »). */
   mentionLiens: string

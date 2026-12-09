@@ -1,20 +1,22 @@
 // Contrôle visuel des sites produits (propriétaire, 07/12/2026), copié de neko-voyage/scripts/friends-ui-check.cjs et
 // scripts/usine/qa.cjs, adapté au moteur produits. Usage : node scripts/usine/qa-visuel.cjs <base> [--pages N]
 // Pages : l'accueil + une page par type d'adresse du plan du site (premier segment), N au plus (12 par défaut) ;
-// --puces-toutes : en plus, la règle puce-navigateur (puce, ::marker, triangle de <summary>) sur toutes les pages à 390 px.
+// --puces-toutes : en plus, les règles puce-navigateur (puce, ::marker, triangle de <summary>) et mot-colle sur toutes les pages à 390 px.
 // À 390 px (iPhone) et 1 440 px, sous Chromium, puis l'accueil et 2 pages sous WebKit (iPhone 13, moteur de Safari) :
 //   contraste  : texte / fond ≥ 4,5:1 (fond calculé en remontant les parents) ;
 //   bouton-2-lignes : un bouton ou lien-bouton dont le texte passe sur deux lignes ;
 //   debordement : page plus large que l'écran ;
 //   puce-navigateur : liste du contenu avec la puce par défaut, ou retrait vide sans puce graphique ;
 //   image-cassee : image non chargée ;
+//   mot-colle : bouton ou lien dont deux mots se collent à l'écran (« Voir les5 modèles », 09/12/2026) : espace en bout de
+//               texte avant un <span> dans un bouton en flex ou en grille (l'espace tombe), ou texte affiché « les5 », « de12 » ;
 //   ligne-longue : à 1 440 px, paragraphe de plus de 140 signes large de plus de 960 px (mobile étiré).
 // Règles dures (bloquent) et alertes : MODE plus bas. Code de sortie 1 si une règle dure échoue.
 const { chromium, webkit, devices } = require('/home/administrator/tools/pw/node_modules/playwright')
 const args = process.argv.slice(2)
 const BASE = (args.find((a) => !a.startsWith('--')) || 'http://127.0.0.1:3103').replace(/\/$/, '')
 const N = Number(args[args.indexOf('--pages') + 1]) || 12
-const MODE = { debordement: 'dur', 'image-cassee': 'dur', 'puce-navigateur': 'dur', 'bouton-2-lignes': 'alerte', contraste: 'alerte', 'ligne-longue': 'alerte', http: 'dur' }
+const MODE = { debordement: 'dur', 'image-cassee': 'dur', 'puce-navigateur': 'dur', 'mot-colle': 'dur', 'bouton-2-lignes': 'alerte', contraste: 'alerte', 'ligne-longue': 'alerte', http: 'dur' }
 const res = []
 const bad = (regle, m) => res.push([regle, m])
 
@@ -91,6 +93,25 @@ function audit(large) {
     const cs = getComputedStyle(sm), mk = getComputedStyle(sm, '::marker').content
     if (cs.display === 'list-item' && cs.listStyleType !== 'none' && !['""', "''", 'none'].includes(mk)) out.push(['puce-navigateur', `triangle du navigateur (${cs.listStyleType}) : ${label(sm)}`])
   }
+  // Mot collé à un chiffre dans un bouton ou un lien (« Voir les5 modèles », Boutique.tsx, 09/12/2026). Deux contrôles :
+  // 1) structure : dans un conteneur flex ou grille, l'espace qui finit (ou commence) un texte à côté d'un élément tombe ;
+  //    vrai même pour un bouton caché (tiroir des filtres fermé) ; 2) texte affiché : petit mot collé à un chiffre.
+  const MOT = /\p{L}|\d/u
+  const COLLE = /(?:^|[^\p{L}\d])(?:les|des|de|du|le|la|au|aux|en|sur|dès|pour|et|ou|avec|sans|plus|moins|par|entre|voir|tous|toutes|jusqu’à|jusqu'à)\d+|\d(?:modèles?|matelas|nuits|ans|tailles|euros|avis|lits?|sommiers?|guides?|marques?|questions)\b/iu
+  for (const el of document.querySelectorAll('a, button, summary, [role="button"]')) {
+    const d = getComputedStyle(el).display
+    if (/flex|grid/.test(d) && !(parseFloat(getComputedStyle(el).columnGap) >= 2)) {
+      const ns = [...el.childNodes].filter((n) => n.nodeType === 3 || (n.nodeType === 1 && getComputedStyle(n).display !== 'none'))
+      ns.forEach((n, i) => {
+        if (n.nodeType !== 3) return
+        const t = n.data, av = ns[i + 1], ap = ns[i - 1]
+        if (av && av.nodeType === 1 && /[ \t\n\r]$/.test(t) && MOT.test(t.trim().slice(-1)) && MOT.test((av.textContent || '').trim().charAt(0))) out.push(['mot-colle', `espace perdu avant « ${(av.textContent || '').trim().slice(0, 20)} » (${d}) : ${label(el)}`])
+        if (ap && ap.nodeType === 1 && /^[ \t\n\r]/.test(t) && MOT.test(t.trim().charAt(0)) && MOT.test((ap.textContent || '').trim().slice(-1))) out.push(['mot-colle', `espace perdu après « ${(ap.textContent || '').trim().slice(-20)} » (${d}) : ${label(el)}`])
+      })
+    }
+    const m = visible(el) && COLLE.exec(el.innerText || '')
+    if (m) out.push(['mot-colle', `« ${m[0].trim()} » affiché : ${label(el)}`])
+  }
   for (const img of document.querySelectorAll('img')) if (img.complete && img.naturalWidth === 0 && img.getAttribute('loading') !== 'lazy') out.push(['image-cassee', (img.currentSrc || img.src).slice(0, 90)])
   if (large) for (const t of document.querySelectorAll('main p, main li')) if (visible(t) && t.textContent.trim().length > 140 && t.getBoundingClientRect().width > 960 && !t.querySelector('p,li,ul,ol,div')) { out.push(['ligne-longue', `${label(t)} (${Math.round(t.getBoundingClientRect().width)} px)`]); break }
   return out
@@ -123,7 +144,7 @@ async function passe(p, u, w) {
     for (const u of toutes) {
       const r = await p.goto(BASE + u, { waitUntil: 'load', timeout: 30000 }).catch(() => null)
       if (!r || r.status() !== 200) { bad('http', `390 ${u} : HTTP ${r ? r.status() : 'erreur'}`); continue }
-      for (const [k, m] of await p.evaluate(audit, false)) if (k === 'puce-navigateur') bad(k, `390 ${u} : ${m}`)
+      for (const [k, m] of await p.evaluate(audit, false)) if (k === 'puce-navigateur' || k === 'mot-colle') bad(k, `390 ${u} : ${m}`)
     }
     await ctx.close()
     console.log(`puces : ${toutes.length} page(s) de plus contrôlée(s) à 390 px.`)

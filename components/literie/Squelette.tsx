@@ -4,7 +4,7 @@
  * position : sur le dos (visage vers le haut), sur le côté (jambes repliées), sur le ventre (visage vers le matelas).
  * Rien ne bouge au défilement ; le dessin change seulement quand on règle le simulateur.
  */
-import { COLONNE_TXT, type Colonne, type Position } from '@/niches/literie/fermete'
+import { colonneTxt, type Colonne, type Position } from '@/niches/literie/fermete'
 import { SQ, geometrie, gravite } from '@/niches/literie/squelette'
 
 type Props = { pos: Position; forme: Colonne; ecart: number; n: number; kg: number; titre?: string }
@@ -24,7 +24,7 @@ export function Squelette({ pos, forme, ecart, n, kg, titre }: Props) {
   const cheville: [number, number] = p === 'cote' ? [genou[0] + 30, sy + 4] : [genou[0] + 42, yJ]
   const pied = p === 'dos' ? `M${cheville[0]} ${cheville[1]} l5 -10` : p === 'ventre' ? `M${cheville[0]} ${cheville[1]} l9 3` : `M${cheville[0]} ${cheville[1]} l10 2`
   const matelas = `${g.surface} L312 ${SQ.dessus + 46} L8 ${SQ.dessus + 46} Z`
-  const label = `${titre ? `${titre} : ` : ''}${COLONNE_TXT[forme]}`
+  const label = colonneTxt(forme, titre)
   return (
     <svg className={`simu-schema sq niv-${gravite(ecart)}`} viewBox={`0 ${SQ.dessus - 52} ${SQ.largeur} ${SQ.hauteur - 50}`} role="img" aria-label={label}>
       <path d={matelas} className="s-matelas" />

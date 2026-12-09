@@ -22,7 +22,7 @@ const catalogue: ProduitCatalogue[] = preparerLits(brut as ProduitCatalogue[]).m
 export const literie: SiteNiche = {
   id: 'literie',
   site,
-  indexable: false,
+  indexable: true,
   partenaires,
   email,
   fiches: { catalogue, caracteristiques, bareme, collections },

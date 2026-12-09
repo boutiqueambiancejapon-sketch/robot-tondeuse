@@ -39,7 +39,8 @@ export function Collante({ children }: { children: React.ReactNode }) {
     return () => o.disconnect()
   }, [])
   return (
-    <div className={`collante${vis ? ' visible' : ''}`} aria-hidden={!vis}>
+    // Cachée : inerte (aucun lien atteignable au clavier sous aria-hidden, Lighthouse aria-hidden-focus, 09/12/2026).
+    <div className={`collante${vis ? ' visible' : ''}`} aria-hidden={!vis} inert={!vis}>
       {children}
     </div>
   )
