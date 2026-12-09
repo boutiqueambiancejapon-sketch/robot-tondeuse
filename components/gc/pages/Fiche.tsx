@@ -4,6 +4,7 @@
  * forts et défauts. Puis « Faut-il acheter … ? », tests de la presse (si publiés), fiche technique, image dans la pièce,
  * alternatives, budget, duels, questions, FAQ en H3, accessoires, suivi du prix, barre d'achat collante.
  */
+import { Sections } from './Liste'
 import Image from 'next/image'
 import Link from 'next/link'
 import { valeurA, type ProduitA } from '@/lib/ga/donnees'
@@ -113,12 +114,8 @@ export function FicheC({ c, f, x }: { c: SiteC; f: FichesSite; x: ProduitA }) {
 
         <FicheDuels c={c} f={f} x={x} />
 
-        {t.questions.map((q) => (
-          <section key={q.h2} className="sect">
-            <h2>{q.h2}</h2>
-            <p>{q.p}</p>
-          </section>
-        ))}
+        {/* Questions de la fiche en bandes numérotées (règle du rythme, 09/12/2026) : jamais une suite de sections nues. */}
+        <Sections sections={t.questions.map((q) => ({ h2: q.h2, p: [q.p] }))} />
 
         <Faq sujet={le(x.nom)} items={t.faq} id="questions" classeSection="sect" />
 
