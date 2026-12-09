@@ -178,6 +178,11 @@
 .gc .pourqui svg{width: 24px; height: 24px; flex: none;}
 .gc .pourqui p,.gc .pourqui ul{margin: 0; font-size: 15px; line-height: 1.45;}
 .gc .pourqui ul.puces{display: grid; gap: 6px;}
+/* Cartes « Achetez-le si » / « Évitez-le si » : coche blanche sur pastille verte, croix blanche sur pastille brique (09/12). */
+.gc .pq-oui .puces > li::before{background: var(--c-menthe-texte);}
+.gc .pq-oui .puces > li::after{border-color: var(--c-blanc);}
+.gc .pq-non .puces > li::before{background: var(--c-tomate);}
+.gc .pq-non .puces > li::after{content: '×'; border: 0; transform: none; left: 0; top: calc(0.775em - 10px); width: 20px; height: 20px; line-height: 19px; text-align: center; font-size: 17px; font-weight: 700; color: var(--c-blanc);}
 .gc .calc{display: grid; grid-template-columns: 1fr; gap: 20px;}
 .gc .calc .champs{display: grid; gap: 14px;}
 .gc .calc .res{font-size: 17px;}
@@ -558,7 +563,7 @@
 .gc .fh-note .fiab{display:inline-block;padding:3px 8px;border-radius:999px;font-size:12px;font-weight:600;background:color-mix(in srgb, var(--c-menthe) 22%, var(--c-blanc));color:var(--c-menthe-texte)}
 .gc .fh-points h2{font-size:18px;margin-bottom:10px}
 .gc .pf{display:grid;grid-template-columns:1fr;gap:12px}
-.gc .pf-liste{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.gc .pf-liste{margin:0;padding:0;list-style:none;display:grid;gap:8px;align-content:start}
 .gc .pf-liste li{display:grid;grid-template-columns:22px 1fr;gap:8px;align-items:start;font-size:15px;line-height:1.4;padding:8px 12px;border-radius:14px}
 /* Points forts et défauts en pastilles colorées (propriétaire, 09/12). */
 .gc .pf-plus li{background:color-mix(in srgb, var(--c-menthe) 18%, var(--c-blanc))}

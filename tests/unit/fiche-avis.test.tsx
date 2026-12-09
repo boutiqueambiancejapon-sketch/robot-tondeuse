@@ -104,3 +104,11 @@ describe('FAQ en H3 dans tout le code (propriétaire, 07/12/2026)', () => {
     expect(fautes).toEqual([])
   })
 })
+
+describe('groupes insécables des cartes « Achetez-le si » (propriétaire, 09/12)', () => {
+  it('garde ensemble les tailles, poids, prix et fermetés', async () => {
+    const { insecable } = await import('@/lib/gc/avis')
+    const t = insecable('pesez de 60 à 90 kg ; il existe en 160 × 200 ; conseille 4 à 6 sur 10 ; 1 407 € ; 100 nuits')
+    for (const g of ['60\u00a0à\u00a090\u00a0kg', '160\u00a0×\u00a0200', '6\u00a0sur\u00a010', '407\u00a0€', '100\u00a0nuits']) expect(t).toContain(g)
+  })
+})

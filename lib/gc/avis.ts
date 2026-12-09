@@ -125,6 +125,13 @@ export function pointsC(f: FichesSite, x: ProduitA): Points {
   return { forts: tri(forts).slice(0, 4), defauts: tri(defauts).slice(0, 3) }
 }
 
+/** Groupes insécables d'une phrase de fiche : « 60 à 90 kg », « 160 × 200 », « 5 à 7 sur 10 », « 1 407 € » restent sur une ligne. */
+export const insecable = (t: string) =>
+  t
+    .replace(/(\d) (×|à|sur) (\d)/g, '$1\u00a0$2\u00a0$3')
+    .replace(/(\d) (×|à|sur) (\d)/g, '$1\u00a0$2\u00a0$3')
+    .replace(/(\d) (kg|cm|€|ans|nuits)(?![\p{L}])/gu, '$1\u00a0$2')
+
 /** Pastilles du haut de fiche : 5 points clés au plus, tous publiés. */
 export function pastillesC(x: ProduitA): string[] {
   const P = profilC()

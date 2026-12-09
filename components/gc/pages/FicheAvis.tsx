@@ -6,7 +6,7 @@
 import { profilC, rangC } from '@/lib/gc/profil'
 import { prixV2 } from '@/lib/gc/v2'
 import { produitsA, type ProduitA } from '@/lib/ga/donnees'
-import { datePresse, du, fautAcheterC, le, pastillesC, pointsC, sourceLigneC } from '@/lib/gc/avis'
+import { datePresse, du, fautAcheterC, insecable, le, pastillesC, pointsC, sourceLigneC } from '@/lib/gc/avis'
 import { dateFr, euros, noteFr } from '@/lib/ga/format'
 import type { FichesSite, TestPresse } from '@/niches/types'
 import { Non, Oui } from '../Pop'
@@ -43,7 +43,7 @@ export function EnteteAvis({ f, x, presse }: { f: FichesSite; x: ProduitA; press
       </p>
       <ul className="pastilles" aria-label="Points clés">
         {pastillesC(x).map((p) => (
-          <li key={p}>{p}</li>
+          <li key={p}>{p.charAt(0).toUpperCase() + p.slice(1)}</li>
         ))}
       </ul>
     </div>
@@ -84,7 +84,7 @@ export function PointsAvis({ f, x }: { f: FichesSite; x: ProduitA }) {
 
 /** Une phrase, ou plusieurs séparées par « ; » (profils de dormeur) : la carte les affiche en liste. */
 function Profils({ t }: { t: string[] }) {
-  const maj = (y: string) => y.charAt(0).toUpperCase() + y.slice(1)
+  const maj = (y: string) => insecable(y.charAt(0).toUpperCase() + y.slice(1))
   if (t.length === 1) return <p>{maj(t[0])}.</p>
   return (
     <ul className="puces">
