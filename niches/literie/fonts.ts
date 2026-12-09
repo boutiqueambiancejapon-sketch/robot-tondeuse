@@ -1,5 +1,5 @@
 /**
- * Polices de Quel Matelas (site literie, DA finale validée le 08/12/2026) : Fraunces (titres, sérif douce, axe SOFT,
+ * Polices de Quel matelas choisir (site literie, DA finale validée le 08/12/2026) : Fraunces (titres, sérif douce, axe SOFT,
  * licence OFL, fichier latin téléchargé une fois depuis Google Fonts) et Nunito Sans
  * (texte, douce et lisible sur iPhone), fichiers servis par le site (next/font/local, aucune requête à Google).
  * Les 3 variables sont obligatoires ; la mono reprend Nunito Sans.

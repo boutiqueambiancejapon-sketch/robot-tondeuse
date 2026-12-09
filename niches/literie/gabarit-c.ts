@@ -1,5 +1,5 @@
 /**
- * Quel Matelas : textes et règles du gabarit C (site de référence meilleur-videoprojecteur.fr, mêmes types de pages).
+ * Quel matelas choisir : textes et règles du gabarit C (site de référence meilleur-videoprojecteur.fr, mêmes types de pages).
  * Aucun essai : chaque chiffre vient d'une fiche marchand datée (catalogue.json, relevé du 08/12/2026) ou d'une source
  * officielle citée (sécurité du couchage de bébé : HAS 2020, Santé publique France 2024-2025, décret 95-949).
  * Ce qui change par rapport au site de référence (filtres, échelle de fermeté, simulateur, mascotte) est dans profil.tsx.
@@ -11,7 +11,7 @@ const MATELAS = { champ: 'famille', egal: 'matelas', texte: 'matelas seulement' 
 const ADULTE = { champ: 'public', egal: 'adulte', texte: 'adulte' }
 
 export const gabaritC: SiteC = {
-  logo: ['Quel ', 'matelas'],
+  logo: ['Quel ', 'matelas', ' choisir'],
   nav: [
     { href: '/meilleur-matelas', label: 'Matelas adulte' },
     { href: '/matelas-bebe', label: 'Bébé' },
@@ -423,7 +423,7 @@ export const gabaritC: SiteC = {
   },
   guides: {
     titre: 'Guides pour choisir son matelas et son lit',
-    description: 'Échelle de fermeté, tests à faire sur son matelas actuel, essais et retours par marque, sécurité du couchage de bébé : les guides de Quel Matelas, sources à l’appui.',
+    description: 'Échelle de fermeté, tests à faire sur son matelas actuel, essais et retours par marque, sécurité du couchage de bébé : les guides de Quel matelas choisir, sources à l’appui.',
     intro: 'Quelle fermeté selon son poids, comment savoir si son matelas est trop mou, ce que couvrent vraiment 100 nuits d’essai, comment coucher bébé en sécurité : réponses chiffrées et sourcées.',
     themes: [
       { slug: 'fermete', nom: 'Fermeté', titre: 'Fermeté du matelas : comprendre et choisir', description: 'L’échelle de fermeté commune, les tests à faire chez soi et la fermeté selon le poids et la position.', intro: ['Chaque marque dit « ferme » à sa façon. Ces guides donnent une échelle commune et des tests simples pour savoir dans quel sens changer.'] },

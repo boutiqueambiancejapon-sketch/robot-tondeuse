@@ -1,5 +1,5 @@
 /**
- * Échelle de fermeté commune de Quel Matelas (demande du propriétaire du 08/12/2026) : de 1 (le plus moelleux) à 10 (le
+ * Échelle de fermeté commune de Quel matelas choisir (demande du propriétaire du 08/12/2026) : de 1 (le plus moelleux) à 10 (le
  * plus ferme), la même pour toutes les marques. Chaque marque dit « ferme » à sa façon : on place un matelas d'après
  * le mot ou l'indice que SA fiche annonce, avec la table publique ci-dessous, jamais d'après une mesure du site (aucun
  * matelas n'a été essayé). Sans mot ni indice publié, le matelas n'est pas placé et sa fiche le dit.

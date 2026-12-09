@@ -1,5 +1,5 @@
 /**
- * Blocs de conversion des listes de Quel Matelas (components/gc/HubCro.tsx, demande du propriétaire du 08/12/2026) :
+ * Blocs de conversion des listes de Quel matelas choisir (components/gc/HubCro.tsx, demande du propriétaire du 08/12/2026) :
  * outil intégré selon la page (simulateur, règles de la HAS, règle de hauteur, tableau des essais), produits qui vont
  * avec (sommier sous le matelas, matelas dans le lit), colonnes du comparatif et badge du marchand repris tel quel.
  */

@@ -1,11 +1,12 @@
 /**
- * E-mails de Quel Matelas. Aucun domaine ni liste Brevo pour l'instant (domaine à acheter par le propriétaire) :
- * adresse et liste à null, donc aucun formulaire affiché et aucun envoi.
+ * E-mails de Quel matelas choisir (quel-matelas-choisir.com). Liste Brevo et domaine d'envoi créés par
+ * deploy/lancement/literie/brevo.sh (session principale) : tant que adresse et liste valent null, aucun formulaire
+ * affiché et aucun envoi. Ensuite : adresse 'bonjour@quel-matelas-choisir.com' et le numéro de liste donné par le script.
  */
 import type { EmailSite } from '../types'
 
 export const email: EmailSite = {
-  expediteur: 'Quel Matelas',
+  expediteur: 'Quel matelas choisir',
   adresse: null,
   listeBrevo: null,
   lettre: null,

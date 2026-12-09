@@ -1,4 +1,4 @@
-# Barème des lits — Quel Matelas (document interne du moteur)
+# Barème des lits — Quel matelas choisir (document interne du moteur)
 
 Accord du propriétaire le 08/12/2026. Code : `niches/literie/lits.ts` (branché par `parCategorie.lits` dans
 `niches/literie/bareme.ts`). Tests : `tests/unit/niche-literie-bareme-lits.test.ts`.

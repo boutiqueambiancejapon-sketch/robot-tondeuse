@@ -1,5 +1,5 @@
 /**
- * Menu de secours et liens du pied de page de Quel Matelas (alias @site-actif/menu) : seulement des pages servies.
+ * Menu de secours et liens du pied de page de Quel matelas choisir (alias @site-actif/menu) : seulement des pages servies.
  */
 import type { LienMenu, MenuGroup, PiedDePage } from '../types'
 

@@ -8,6 +8,7 @@
 #     --dry-run  rien n'est écrit : on lit l'état du serveur et on affiche ce qui serait fait
 #     --ouvrir   étape 6 : ouverture à Google, seulement avec l'accord écrit du propriétaire (voir plus bas) et garde-fous verts
 #     --ref      site existant dont on copie les réglages communs (défaut : videoprojecteur, le site de référence)
+#     --redacteur  nom court du rédacteur dans le centre de contrôle (« 4 · Rédaction · <nom> ») ; défaut : nom du site
 #
 # Ce que le script fait lui-même (sans sudo) : l'étude (étape 0) et les fichiers du lancement dans deploy/lancement/<site>/
 # (unités systemd, bloc Caddy, installer.sh, SQL du rédacteur, ouverture.sh). Tout ce qui touche au serveur (/srv, /etc,
@@ -19,7 +20,7 @@ set -euo pipefail
 SITE=${1:-}; DOMAINE=${2:-}
 [[ -n "$SITE" && -n "$DOMAINE" && "$SITE" != --* && "$DOMAINE" != --* ]] || { sed -n '2,12p' "$0"; exit 2; }
 shift 2
-DRY=0; OUVRIR=0; PORT=''; BASE=''; REF=videoprojecteur
+DRY=0; OUVRIR=0; PORT=''; BASE=''; REF=videoprojecteur; REDACTEUR=''
 while [[ $# -gt 0 ]]; do
   case $1 in
     --dry-run) DRY=1 ;;
@@ -27,6 +28,7 @@ while [[ $# -gt 0 ]]; do
     --port) PORT=$2; shift ;;
     --base) BASE=$2; shift ;;
     --ref) REF=$2; shift ;;
+    --redacteur) REDACTEUR=$2; shift ;;
     *) echo "Option inconnue : $1"; exit 2 ;;
   esac
   shift
@@ -78,6 +80,7 @@ if [[ -z "$BASE" ]]; then
   [[ -n "$BASE" ]] || BASE=${SITE//-/_}
 fi
 NOM=$(grep -m1 -oP "siteName: '\K[^']+" "$NICHE/site.ts" 2>/dev/null || echo "$SITE")
+[[ -n "$REDACTEUR" ]] || REDACTEUR=$NOM
 info "port $PORT · base $BASE · unités $PREFIXE-* · réglages communs copiés de $REF · nom « $NOM »"
 
 # ======================================================================================================================
@@ -207,9 +210,9 @@ titre "Étape 4 · e-mails : liste Brevo, alertes prix"
 ADRESSE=$(grep -oP "adresse: \K[^,]+" "$NICHE/email.ts" 2>/dev/null || echo absent)
 LISTE=$(grep -oP "listeBrevo: \K[^,]+" "$NICHE/email.ts" 2>/dev/null || echo absent)
 if [[ "$LISTE" =~ ^[0-9]+$ ]]; then deja "liste Brevo n° $LISTE dans $NICHE/email.ts"
-else session "créer la liste Brevo « $NOM » : bash $OUT/brevo-liste.sh (affiche seulement son numéro) ; le moteur l'écrit dans $NICHE/email.ts (listeBrevo)"; fi
+else session "e-mails chez Brevo : sudo bash $OUT/brevo.sh (domaine ajouté, DNS posés avec dns.sh, authentification, expéditeur bonjour@$DOMAINE, liste « $NOM » ; affiche seulement le numéro de liste) ; le moteur écrit ensuite adresse et listeBrevo dans $NICHE/email.ts"; fi
 if [[ "$ADRESSE" == null || "$ADRESSE" == absent ]]; then
-  session "authentifier $DOMAINE chez Brevo (enregistrements DNS donnés par Brevo, posés avec dns.sh) ; le moteur met adresse: 'bonjour@$DOMAINE' dans $NICHE/email.ts"
+  if [[ "$LISTE" =~ ^[0-9]+$ ]]; then session "relancer sudo bash $OUT/brevo.sh (domaine pas encore authentifié) ; le moteur met adresse: 'bonjour@$DOMAINE' dans $NICHE/email.ts"; fi
 else deja "adresse d'envoi $ADRESSE"; fi
 info "tant que listeBrevo ou adresse vaut null : aucun formulaire affiché, aucun envoi (lib/server/alertes/envoi.ts)"
 proprio "dire « envoie » pour les vrais e-mails (ALERTES_ENVOI=1 dans le .env) : envoi réel = décision du propriétaire"
@@ -231,7 +234,7 @@ creneau_redacteur() {
   echo 16:00
 }
 if [[ -n "$REDAC" ]]; then deja "rédacteur : $REDAC"; SLOT_REDAC=$(grep -oP 'passage \K\d\d:\d\d' <<<"$REDAC")
-else SLOT_REDAC=$(creneau_redacteur); session "créer le rédacteur « 4 · Rédaction · $NOM », passage à $SLOT_REDAC (heure de Paris) : sqlite3 $CTRL_DB < $OUT/redacteur.sql"; fi
+else SLOT_REDAC=$(creneau_redacteur); session "créer le rédacteur « 4 · Rédaction · $REDACTEUR », passage à $SLOT_REDAC (heure de Paris) : sqlite3 $CTRL_DB < $OUT/redacteur.sql"; fi
 
 # ======================================================================================================================
 titre "Étape 6 · ouverture à Google"
@@ -264,12 +267,12 @@ fi
 titre "Fichiers du lancement ($OUT/)"
 TPL=deploy/lancement/_gabarits
 subst() { sed -e "s#@SITE@#$SITE#g" -e "s#@DOMAINE@#$DOMAINE#g" -e "s#@PORT@#$PORT#g" -e "s#@BASE@#$BASE#g" \
-  -e "s#@PREFIXE@#$PREFIXE#g" -e "s#@REF@#$REF#g" -e "s#@NOM@#$NOM#g" -e "s#@CRENEAU@#$CRENEAU#g" -e "s#@BRANCHE@#$BRANCHE#g" \
+  -e "s#@PREFIXE@#$PREFIXE#g" -e "s#@REF@#$REF#g" -e "s#@NOM@#$NOM#g" -e "s#@REDACTEUR@#$REDACTEUR#g" -e "s#@CRENEAU@#$CRENEAU#g" -e "s#@BRANCHE@#$BRANCHE#g" \
   -e "s#@SLOT@#${SLOT_REDAC:-16:00}#g" -e "s#@DATE@#$AUJ#g" -e "s#@IP@#$IP#g" "$1"; }
 for f in ingest.service ingest.timer seo-collect.service seo-collect.timer; do subst "$TPL/$f" | ecrire "$OUT/$PREFIXE-$f"; done
 subst "$TPL/site.caddy" | ecrire "$OUT/$SITE.caddy"
 subst "$TPL/installer.sh" | ecrire "$OUT/installer.sh"
-subst "$TPL/brevo-liste.sh" | ecrire "$OUT/brevo-liste.sh"
+subst "$TPL/brevo.sh" | ecrire "$OUT/brevo.sh"
 subst "$TPL/redacteur.sql" | ecrire "$OUT/redacteur.sql"
 [[ ${OUVERTURE_OK:-0} == 1 ]] && subst "$TPL/ouverture.sh" | ecrire "$OUT/ouverture.sh"
 info "à lancer par la session principale : sudo bash $OUT/installer.sh   (idempotent, n'affiche aucun secret)"

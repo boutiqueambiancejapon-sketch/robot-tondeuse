@@ -1,5 +1,5 @@
 /**
- * Quel Matelas : site literie FR du moteur produits (décision du propriétaire du 08/12/2026). Gabarit C, comme le site
+ * Quel matelas choisir : site literie FR du moteur produits (décision du propriétaire du 08/12/2026). Gabarit C, comme le site
  * de référence. Prix : relevé des pages publiques des marchands (catalogue.json, scripts/literie/convertir-catalogue.py),
  * affichés avec leur date ; boutons par /go/ selon la table des marchands (marchands.ts). Jamais indexé avant
  * l'ouverture (accord écrit du propriétaire, scripts/usine/lancer-site.sh --ouvrir).

@@ -1,5 +1,5 @@
 /**
- * Profil gabarit C de Quel Matelas (lib/gc/profil.ts) : filtres (public, fermeté, technologie, taille), chiffres des
+ * Profil gabarit C de Quel matelas choisir (lib/gc/profil.ts) : filtres (public, fermeté, technologie, taille), chiffres des
  * cartes, place sur l'échelle de fermeté, outils (échelle sur la fiche, simulateur sur l'accueil), textes calculés de
  * la fiche, mascotte Lolo le loir. Rien d'inventé : une valeur non publiée est dite non publiée.
  */

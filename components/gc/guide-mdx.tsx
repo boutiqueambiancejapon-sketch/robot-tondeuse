@@ -39,7 +39,7 @@ function composants(f: FichesSite | null) {
     GrapheGuide: (p: { champ?: string; ids?: string }) => (f ? <GrapheGuide f={f} {...p} /> : null),
     GraphePrix: (p: { ids?: string; tailles?: string }) => (f ? <GraphePrixGuide f={f} {...p} /> : null),
     CalculImage: (p: { liens?: string }) => (f ? <CalculImageGuide f={f} {...p} /> : null),
-    // Outils propres à la niche (lib/gc/profil.ts) : échelle de fermeté, simulateur… sur Quel Matelas.
+    // Outils propres à la niche (lib/gc/profil.ts) : échelle de fermeté, simulateur… sur Quel matelas choisir.
     ...(profilDeFiches(f).mdx?.(f) ?? {}),
   }
 }

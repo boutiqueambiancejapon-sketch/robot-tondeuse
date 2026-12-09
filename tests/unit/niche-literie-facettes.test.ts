@@ -21,12 +21,12 @@ describe('facettes literie', () => {
   })
   it('title « Meilleur <requête> : … », 65 signes au plus, sans formule interdite', () => {
     for (const u of toutes) {
-      const t = titreFacette(u.requete!, f, listeUsage(f, u), 'Quel Matelas')
+      const t = titreFacette(u.requete!, f, listeUsage(f, u), 'Quel matelas choisir')
       expect(t.startsWith(`Meilleur ${u.requete}`), t).toBe(true)
       expect(t.length, t).toBeLessThanOrEqual(65)
       expect(t).not.toMatch(/comparatif|\(20\d\d\)|sur 10/i)
     }
-    const t = titreFacette('matelas 180x200', f, listeUsage(f, c.usages.find((u) => u.slug === 'matelas-180x200')!), 'Quel Matelas')
+    const t = titreFacette('matelas 180x200', f, listeUsage(f, c.usages.find((u) => u.slug === 'matelas-180x200')!), 'Quel matelas choisir')
     expect(t).toMatch(/^Meilleur matelas 180x200 : \d+ modèles de [\d\s]+ à [\d\s]+ €/)
   })
   it('H1 alterné : mot-clé seul et question', () => {

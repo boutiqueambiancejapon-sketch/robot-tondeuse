@@ -1,5 +1,5 @@
 /**
- * Barème des lits de Quel Matelas (accord du propriétaire, 08/12/2026). Document interne du moteur : aucune page ni
+ * Barème des lits de Quel matelas choisir (accord du propriétaire, 08/12/2026). Document interne du moteur : aucune page ni
  * section « comment nous notons » sur le site. Règles complètes et justification : tasks/bareme-lits.md.
  *
  * Principe, comme les autres barèmes du moteur : déterministe, calculé seulement à partir des fiches des marchands,

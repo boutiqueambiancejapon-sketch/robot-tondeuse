@@ -1,5 +1,5 @@
 /**
- * Photos d'ambiance de Quel Matelas (DA finale validée le 08/12/2026) : Unsplash, licence Unsplash (ni Premium ni Plus),
+ * Photos d'ambiance de Quel matelas choisir (DA finale validée le 08/12/2026) : Unsplash, licence Unsplash (ni Premium ni Plus),
  * vérifiées le 08/12/2026 par l'agent design (~/tools/literie-da/final.py). Jamais présentées comme des clients ni des
  * témoignages ; aucune ne montre un produit d'un marchand. Fichiers dans public/images/literie/ambiance (webp 1 200 px).
  */

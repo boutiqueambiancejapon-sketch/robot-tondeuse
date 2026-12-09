@@ -1,14 +1,14 @@
 /**
- * Quel Matelas : site literie FR du moteur produits (décision du propriétaire du 08/12/2026 : « je valide, pas besoin
+ * Quel matelas choisir : site literie FR du moteur produits (décision du propriétaire du 08/12/2026 : « je valide, pas besoin
  * d'analyse, on part à fond »). Matelas et lits, adulte, bébé et enfant. Gabarit C (site de référence
  * meilleur-videoprojecteur.fr), DA « cocooning » (theme.css), mascotte Lolo le loir (components/literie/Dodo.tsx).
- * Domaine à acheter par le propriétaire (5 noms proposés dans tasks/journal-equipe.md) ; jamais indexé avant l'ouverture.
+ * Domaine quel-matelas-choisir.com, acheté par le propriétaire le 09/12/2026 ; jamais indexé avant son « ouvre ».
  */
 import type { NicheConfig } from '../types'
 
 export const site: NicheConfig = {
-  siteName: 'Quel Matelas',
-  domain: 'quel-matelas.com',
+  siteName: 'Quel matelas choisir',
+  domain: 'quel-matelas-choisir.com',
   tagline: 'Matelas et lits comparés sur une échelle de fermeté commune, pour adultes, bébés et enfants.',
 
   entity: 'matelas',

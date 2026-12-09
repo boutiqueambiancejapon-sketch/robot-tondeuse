@@ -39,6 +39,8 @@ export async function GET(_req: Request, { params }: { params: Promise<{ file: s
   // Réponse et mascotte sur la même ligne, centrées l'une sur l'autre ; la taille de la réponse suit la place restante.
   const rep = miseEnPageReponse(c.reponse, F.width - 2 * F.pad - F.mascotte - ECART_MASCOTTE, F.reponseMax)
   const col = paletteSite(siteActif.id)
+  // Nom et domaine identiques (« Quel matelas choisir » = quel-matelas-choisir.com) : le domaine seul, sans redite.
+  const piedCarte = niche.domain.replace(/\.[a-z]+$/, '').replace(/-/g, ' ') === niche.siteName.toLowerCase() ? niche.domain : `${niche.siteName} · ${niche.domain}`
   const fonts = await loadOgFonts(OG_FONTS)
   return new ImageResponse(
     (
@@ -55,7 +57,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ file: s
           </svg>
         </div>
         <div style={{ display: 'flex', fontSize: F.detail, fontWeight: 500, lineHeight: 1.3 }}>{sansVeuve(c.detail)}</div>
-        <div style={{ display: 'flex', fontSize: F.pied, fontWeight: 700, color: col('sur-nuit') }}>{`${niche.siteName} · ${niche.domain}`}</div>
+        <div style={{ display: 'flex', fontSize: F.pied, fontWeight: 700, color: col('sur-nuit') }}>{piedCarte}</div>
       </div>
     ),
     { width: F.width, height: F.height, fonts, headers: { 'Cache-Control': 'public, max-age=86400, stale-while-revalidate=604800' } },

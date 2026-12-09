@@ -86,7 +86,8 @@ export type PageTexteC = { slug: string; titre: string; description: string; int
 
 export type SiteC = {
   /** Logo en deux morceaux, le second en tomate (« Meilleur Vidéo » + « projecteur »). */
-  logo: [string, string]
+  /** Logo texte : début, mot en gras, fin facultative (« Quel <b>matelas</b> choisir »). */
+  logo: [string, string] | [string, string, string]
   nav: LienMenu[]
   pied: { liens: LienMenu[]; texte: string }
   accueil: { title: string; description: string; titre: string; texte: string; classementTitre: string; /** Title écrit à la main, sans chiffre calculé (quand le catalogue mêle plusieurs publics). */ titreFixe?: string }

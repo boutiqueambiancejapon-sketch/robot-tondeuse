@@ -1,5 +1,5 @@
 /**
- * Barème public de Quel Matelas : la note sur 10 dit si l'on peut acheter sans essayer en magasin. Elle ne juge pas le
+ * Barème public de Quel matelas choisir : la note sur 10 dit si l'on peut acheter sans essayer en magasin. Elle ne juge pas le
  * confort (aucun matelas n'a été essayé par le site) : elle compte l'essai à domicile, le retour gratuit, la garantie,
  * les labels, la transparence de la fiche (densités publiées) et la fabrication en France. Un critère non publié ne
  * compte ni pour ni contre ; sous 60 % de points connus, pas de note. Paliers posés le 08/12/2026, jamais déplacés pour

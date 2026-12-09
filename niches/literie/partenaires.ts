@@ -1,4 +1,4 @@
-/** Partenaires de Quel Matelas : aucun programme actif au 08/12/2026 (liens simples par /go/, niches/literie/marchands.ts). */
+/** Partenaires de Quel matelas choisir : aucun programme actif au 08/12/2026 (liens simples par /go/, niches/literie/marchands.ts). */
 import type { Partenaire } from '../types'
 
 export const partenaires: Partenaire[] = [

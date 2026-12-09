@@ -58,6 +58,7 @@ export function PiedC({ c, f }: { c: SiteC; f: FichesSite }) {
           <span>
             {c.logo[0]}
             <b>{c.logo[1]}</b>
+            {c.logo[2]}
           </span>
         </Link>
         <div className="pied-cols">

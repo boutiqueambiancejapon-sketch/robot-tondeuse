@@ -1,5 +1,5 @@
 /**
- * Table unique des marchands de Quel Matelas (relevé du 08/12/2026, pages publiques des marchands). Tous les boutons
+ * Table unique des marchands de Quel matelas choisir (relevé du 08/12/2026, pages publiques des marchands). Tous les boutons
  * passent par /go/ ; pour basculer un marchand en lien partenaire, on remplit `affilie` ici, sans toucher aux pages.
  * Chaque chiffre a sa source. Mon Lit Cabane : site illisible par nos outils (blocage Cloudflare) ; ses produits et prix
  * viennent des pages catalogue fournies par le propriétaire le 08/12/2026, ses conditions (essai, retour) restent à lire.

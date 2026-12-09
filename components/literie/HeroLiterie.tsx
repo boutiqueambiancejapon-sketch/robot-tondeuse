@@ -1,5 +1,5 @@
 /**
- * Haut de l'accueil de Quel Matelas, DA finale « Nuit douce + photos » validée le 08/12/2026 (literie-da/final.html) :
+ * Haut de l'accueil de Quel matelas choisir, DA finale « Nuit douce + photos » validée le 08/12/2026 (literie-da/final.html) :
  * ciel de nuit étoilé (étoiles fixes) avec photo d'ambiance, lune et Lolo, puis le simulateur dans un carnet. Les bandes
  * de conversion qui suivent sont dans components/gc/AccueilCro.tsx (données : profil.accueilCro).
  */

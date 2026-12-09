@@ -1,5 +1,5 @@
 /**
- * Lolo, la mascotte de Quel Matelas : un loir (« dormir comme un loir »), proposé par le propriétaire le 08/12/2026.
+ * Lolo, la mascotte de Quel matelas choisir : un loir (« dormir comme un loir »), proposé par le propriétaire le 08/12/2026.
  * Il change selon la page : endormi dans son plaid avec des « z » (logo, accueil, outils), loupe sur les listes, mètre
  * ruban sur les fiches. Dessin SVG en formes simples, couleurs du thème seulement ; `palette` pour l'image carte
  * réponse, où les variables CSS ne sont pas lues. Aucune image générée.
