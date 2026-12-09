@@ -3,6 +3,7 @@
  * cartes (filtrable sur le classement et la liste Amazon), contenu en plus et sections de texte.
  */
 import { classeListe } from '../Listes'
+import { insecables } from '@/lib/gc/insecables'
 import Link from 'next/link'
 import type { SectionC } from '@/lib/gc/types'
 import { Mascotte } from '../Mascotte'
@@ -17,7 +18,7 @@ export function TeteListe({ ariane, titre, intro, maj, regles = [], photo }: { a
       <div className="tete">
         <div>
           <h1>{titre}</h1>
-          <p className="chapo">{intro}</p>
+          <p className="chapo">{insecables(intro)}</p>
           {regles.length > 0 && <p className="maj">Règle : {regles.join(' ; ')}.</p>}
           {maj && <p className="maj">{maj}</p>}
           {photo && <p className="maj">{creditsAmbiance([photo])}</p>}
@@ -62,15 +63,15 @@ export function Sections({ sections, depart = 1 }: { sections: SectionC[]; depar
  * « À retenir », comme dans les guides (lib/gc/rythme.ts).
  */
 export function Paragraphes({ p }: { p: string[] }) {
-  if (p.length < 3) return <>{p.map((x) => <p key={x.slice(0, 40)}>{x}</p>)}</>
+  if (p.length < 3) return <>{p.map((x) => <p key={x.slice(0, 40)}>{insecables(x)}</p>)}</>
   if (p.every((x) => x.length <= 200)) {
     const reste = p.slice(1)
     return (
       <>
-        <p>{p[0]}</p>
+        <p>{insecables(p[0])}</p>
         <ul className={classeListe(false, reste)}>
           {reste.map((x) => (
-            <li key={x.slice(0, 40)}>{x}</li>
+            <li key={x.slice(0, 40)}>{insecables(x)}</li>
           ))}
         </ul>
       </>

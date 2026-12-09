@@ -70,6 +70,18 @@
 .gc .tableau-essais td,.gc .tableau-essais th{vertical-align: top;}
 .gc .tableau-essais .oui{color: var(--c-menthe-texte); font-weight: 700;}
 .gc .tableau-essais .non{color: var(--c-tomate-texte); font-weight: 700;}
+/* iPhone : une carte par marchand, intitulé à gauche, valeur à droite (propriétaire, 09/12/2026). */
+@media (max-width: 639px){
+  .gc .defile.essais-cartes,.gc .g-prose .defile.essais-cartes{overflow: visible; background: none; border-radius: 0;}
+  .gc .tableau-essais,.gc .tableau-essais tbody{display: block; border: 0; background: none; min-width: 0; width: 100%;}
+  .gc .tableau-essais thead{position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;}
+  .gc .tableau-essais tbody{display: grid; gap: 12px;}
+  .gc .tableau-essais tr{display: block; background: var(--c-blanc); border: 1px solid var(--c-ligne); border-radius: var(--c-r); padding: 12px 14px;}
+  .gc .tableau-essais tbody th{display: block; width: auto; color: var(--c-nuit); padding: 0 0 6px; border: 0; background: none; font: 600 18px/1.3 var(--c-titre, inherit); text-align: left;}
+  .gc .tableau-essais td{display: grid; grid-template-columns: 7.5em 1fr; gap: 10px; padding: 7px 0 0; border: 0; border-top: 1px solid var(--c-ligne); background: none; font-size: 15px; line-height: 1.45;}
+  .gc .tableau-essais td + td{margin-top: 7px;}
+  .gc .tableau-essais td::before{content: attr(data-l); color: var(--c-doux); font-size: 13px; line-height: 1.5;}
+}
 
 @media (prefers-reduced-motion: reduce){.gc .echelle-crans .cran{transition: none;}}
 

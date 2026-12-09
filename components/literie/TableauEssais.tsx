@@ -1,6 +1,8 @@
 /**
  * Le filet de sécurité (demande du propriétaire du 08/12/2026) : essai à domicile, retour, garantie, livraison et reprise,
  * marchand par marchand, chaque ligne avec sa source. Lu dans la table unique niches/literie/marchands.ts.
+ * Sur iPhone (moins de 640 px), chaque marchand devient une carte (styles/literie.css, intitulés lus dans data-l) :
+ * le tableau à 5 colonnes faisait plus de deux écrans de haut à 390 px (propriétaire, 09/12/2026).
  */
 import { MARCHANDS } from '@/niches/literie/marchands'
 
@@ -10,7 +12,7 @@ const src = (u: string) => new URL(u).hostname.replace(/^www\./, '')
 export function TableauEssais() {
   const lus = MARCHANDS.filter((m) => m.lu)
   return (
-    <div className="defile">
+    <div className="defile essais-cartes">
       <table className="tableau tableau-essais">
         <thead>
           <tr>
@@ -25,14 +27,22 @@ export function TableauEssais() {
           {lus.map((m) => (
             <tr key={m.id}>
               <th scope="row">{m.nom}</th>
-              <td>
-                <b>{m.essai?.nuits ?? '?'}</b> {m.essai?.detail}
+              <td data-l="Nuits d’essai">
+                <span>
+                  <b>{m.essai?.nuits ?? '?'}</b> {m.essai?.detail}
+                </span>
               </td>
-              <td>
-                {ouiNon(m.retour?.gratuit)} {m.retour?.detail}
+              <td data-l="Retour gratuit">
+                <span>
+                  {ouiNon(m.retour?.gratuit)} {m.retour?.detail}
+                </span>
               </td>
-              <td>{m.garantie?.detail}</td>
-              <td>{m.reprise?.detail}</td>
+              <td data-l="Garantie">
+                <span>{m.garantie?.detail}</span>
+              </td>
+              <td data-l="Reprise de l’ancien">
+                <span>{m.reprise?.detail}</span>
+              </td>
             </tr>
           ))}
         </tbody>

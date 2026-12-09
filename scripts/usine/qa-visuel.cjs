@@ -1,6 +1,7 @@
 // Contrôle visuel des sites produits (propriétaire, 07/12/2026), copié de neko-voyage/scripts/friends-ui-check.cjs et
 // scripts/usine/qa.cjs, adapté au moteur produits. Usage : node scripts/usine/qa-visuel.cjs <base> [--pages N]
-// Pages : l'accueil + une page par type d'adresse du plan du site (premier segment), N au plus (12 par défaut).
+// Pages : l'accueil + une page par type d'adresse du plan du site (premier segment), N au plus (12 par défaut) ;
+// --puces-toutes : en plus, la règle puce-navigateur (puce, ::marker, triangle de <summary>) sur toutes les pages à 390 px.
 // À 390 px (iPhone) et 1 440 px, sous Chromium, puis l'accueil et 2 pages sous WebKit (iPhone 13, moteur de Safari) :
 //   contraste  : texte / fond ≥ 4,5:1 (fond calculé en remontant les parents) ;
 //   bouton-2-lignes : un bouton ou lien-bouton dont le texte passe sur deux lignes ;
@@ -75,8 +76,20 @@ function audit(large) {
     const sl = getComputedStyle(li).listStyleType, sul = getComputedStyle(l)
     const avant = getComputedStyle(li, '::before'), marque = avant.content && avant.content !== 'none' && avant.content !== 'normal'
     const fond = getComputedStyle(li).backgroundImage !== 'none' || getComputedStyle(li).display !== 'list-item'
-    if (sl !== 'none' && getComputedStyle(li).display === 'list-item' && !marque) out.push(['puce-navigateur', `puce par défaut (${sl}) : ${label(l)}`])
+    // Rendu calculé (09/12/2026) : ::marker affiché (puce du navigateur, même si la liste a une classe), ou « puce maison »
+    // qui n'est qu'un petit rond plein de la couleur du texte, sans coche ni chiffre : le lecteur y voit la puce noire.
+    const mk = getComputedStyle(li, '::marker').content, apres = getComputedStyle(li, '::after')
+    const markerVu = getComputedStyle(li).display === 'list-item' && (sl !== 'none' || !['normal', 'none', '""', "''"].includes(mk))
+    const rondNu = marque && /^(""|'')$/.test(avant.content) && parseFloat(avant.width) <= 10 && parseFloat(avant.borderTopLeftRadius) >= parseFloat(avant.width) / 2 - 0.5 && avant.backgroundImage === 'none' && avant.maskImage in { none: 1, undefined: 1 } && (!apres.content || ['none', 'normal'].includes(apres.content)) && (() => { const a = parse(avant.backgroundColor), t = parse(getComputedStyle(li).color); return a && t && Math.abs(lum(a) - lum(t)) < 0.05 })()
+    if (markerVu && !marque) out.push(['puce-navigateur', `puce par défaut (${sl}, marker ${mk}) : ${label(l)}`])
+    else if (rondNu) out.push(['puce-navigateur', `rond plein couleur du texte, lu comme la puce du navigateur : ${label(l)}`])
     else if (sl === 'none' && !marque && !fond && parseFloat(sul.paddingLeft) >= 16 && !li.querySelector('svg, img')) out.push(['puce-navigateur', `retrait vide sans puce : ${label(l)}`])
+  }
+  // Repli <details> : jamais le triangle du navigateur (sommaire, FAQ, « voir le tableau »…), chevron dessiné à la place.
+  for (const sm of document.querySelectorAll('main summary')) {
+    if (!visible(sm)) continue
+    const cs = getComputedStyle(sm), mk = getComputedStyle(sm, '::marker').content
+    if (cs.display === 'list-item' && cs.listStyleType !== 'none' && !['""', "''", 'none'].includes(mk)) out.push(['puce-navigateur', `triangle du navigateur (${cs.listStyleType}) : ${label(sm)}`])
   }
   for (const img of document.querySelectorAll('img')) if (img.complete && img.naturalWidth === 0 && img.getAttribute('loading') !== 'lazy') out.push(['image-cassee', (img.currentSrc || img.src).slice(0, 90)])
   if (large) for (const t of document.querySelectorAll('main p, main li')) if (visible(t) && t.textContent.trim().length > 140 && t.getBoundingClientRect().width > 960 && !t.querySelector('p,li,ul,ol,div')) { out.push(['ligne-longue', `${label(t)} (${Math.round(t.getBoundingClientRect().width)} px)`]); break }
@@ -99,6 +112,21 @@ async function passe(p, u, w) {
     const p = await ctx.newPage()
     for (const u of list) await passe(p, u, w)
     await ctx.close()
+  }
+  // --puces-toutes : puces et triangles contrôlés sur TOUTES les pages du plan du site à 390 px (le 09/12/2026, la puce
+  // noire de /choisir-matelas avait échappé au contrôle par type d'adresse).
+  if (args.includes('--puces-toutes')) {
+    const x = await (await fetch(`${BASE}/sitemap.xml`)).text()
+    const toutes = [...x.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1].replace(/&amp;/g, '&')).pathname).filter((u) => !list.includes(u))
+    const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true })
+    const p = await ctx.newPage()
+    for (const u of toutes) {
+      const r = await p.goto(BASE + u, { waitUntil: 'load', timeout: 30000 }).catch(() => null)
+      if (!r || r.status() !== 200) { bad('http', `390 ${u} : HTTP ${r ? r.status() : 'erreur'}`); continue }
+      for (const [k, m] of await p.evaluate(audit, false)) if (k === 'puce-navigateur') bad(k, `390 ${u} : ${m}`)
+    }
+    await ctx.close()
+    console.log(`puces : ${toutes.length} page(s) de plus contrôlée(s) à 390 px.`)
   }
   await b.close()
   const wk = await webkit.launch()
