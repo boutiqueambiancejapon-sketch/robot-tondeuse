@@ -1,5 +1,5 @@
 {
- "releve": "2026-12-09T11:08Z",
+ "releve": "2026-12-09T15:09Z",
  "produits": {
   "benq-tk705i": {
    "fnac": {
@@ -15,7 +15,7 @@
   },
   "benq-tk710": {
    "fnac": {
-    "prix": 1453.08,
+    "prix": 1457.76,
     "url": "https://www.awin1.com/pclick.php?p=45438666852&a=1112904&m=12665",
     "nom": "Vidéoprojecteur Gaming et Home Cinéma BenQ TK710 4K UHD Blanc",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/76/90/8d/26054774/1505-1/tsp20261102113151/Videoprojecteur-Gaming-et-Home-Cinema-BenQ-TK710-4K-UHD-Blanc.jpg",
@@ -27,7 +27,7 @@
   },
   "benq-tk710sti": {
    "fnac": {
-    "prix": 1698.54,
+    "prix": 1698.52,
     "url": "https://www.awin1.com/pclick.php?p=45438552750&a=1112904&m=12665",
     "nom": "Vidéoprojecteur Gaming et Home Cinéma BenQ TK710STi 4K UHD Blanc",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/77/90/8d/26054775/1505-1/tsp20261102113151/Videoprojecteur-Gaming-et-Home-Cinema-BenQ-TK710STi-4K-UHD-Blanc.jpg",
@@ -40,12 +40,12 @@
   "benq-w2720i": {
    "fnac": {
     "prix": 1699,
-    "url": "https://www.awin1.com/pclick.php?p=45436121964&a=1112904&m=12665",
+    "url": "https://www.awin1.com/pclick.php?p=45438513809&a=1112904&m=12665",
     "nom": "Vidéoprojecteur LED BenQ W2720i 4K UHD Noir",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/7a/90/8d/26054778/1505-1/tsp20260611070700/Videoprojecteur-LED-BenQ-W2720i-4K-UHD-Noir.jpg",
     "ean": "4718755094507",
     "date": "2026-12-09",
-    "livraison": 0,
+    "livraison": 7.99,
     "stock": true
    }
   },
@@ -123,7 +123,7 @@
   },
   "tcl-a1s": {
    "fnac": {
-    "prix": 375.9,
+    "prix": 377.13,
     "url": "https://www.awin1.com/pclick.php?p=45948128629&a=1112904&m=12665",
     "nom": "Vidéoprojecteur TCL A1s Noir et Bleu",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/25/4f/ca/30035749/1505-1/tsp20261111140655/Videoprojecteur-TCL-A1s-Noir-et-Bleu.jpg",
@@ -159,7 +159,7 @@
   },
   "xgimi-aura-2": {
    "fnac": {
-    "prix": 5228.83,
+    "prix": 5418.13,
     "url": "https://www.awin1.com/pclick.php?p=45438623012&a=1112904&m=12665",
     "nom": "Vidéoprojecteur Laser Xgimi Aura 2 Beige",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/6a/e9/6e/24045930/1505-1/tsp20260324185552/Videoprojecteur-Laser-Xgimi-Aura-2-Beige.jpg",
