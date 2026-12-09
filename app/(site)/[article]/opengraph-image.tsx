@@ -30,13 +30,19 @@ function avisBase(slug: string) {
   return { pill: 'Avis', title: `Avis ${nom}`, shortTitle: nom, hook: null, meta: null, cover: undefined }
 }
 
-/** Titre de partage d'une page du gabarit C (classement, marques, guides…) : son titre Open Graph, sinon son title. */
-function titrePageC(slug: string): string | null {
+/** Titre et phrase de partage d'une page du gabarit C : titre Open Graph (sinon title), sans « | Nom du site ». */
+function partagePageC(slug: string): { titre: string; court: string; phrase: string | null } | null {
   const m = racineC(slug)?.meta
-  const t = m?.openGraph?.title ?? m?.title
-  if (typeof t === 'string') return t
-  if (t && typeof t === 'object' && 'absolute' in t && typeof t.absolute === 'string') return t.absolute
-  return null
+  const brut = m?.openGraph?.title ?? m?.title
+  const t = typeof brut === 'string' ? brut : brut && typeof brut === 'object' && 'absolute' in brut && typeof brut.absolute === 'string' ? brut.absolute : null
+  if (!t) return null
+  const titre = t.replace(/\s*[|·–-]\s*[^|·–-]*$/, (x) => (x.includes(niche.siteName) ? '' : x)).trim()
+  // Version courte : la question seule (« Quel est le meilleur matelas ? »), sinon la partie avant les deux-points.
+  const q = titre.indexOf('?')
+  const court = q > 0 ? titre.slice(0, q + 1) : titre.split(' : ')[0]
+  const d = typeof m?.description === 'string' ? m.description : null
+  const phrase = d ? (d.length > 110 ? `${d.slice(0, d.lastIndexOf(' ', 107))}…` : d) : null
+  return { titre, court, phrase }
 }
 
 export default async function Image({ params }: { params: Promise<{ article: string }> }) {
@@ -48,10 +54,10 @@ export default async function Image({ params }: { params: Promise<{ article: str
       const r = await carteReponsePng(new Request('http://localhost/'), { params: Promise.resolve({ file: `${article}.png` }) })
       if (r.ok) return pngResponseToJpeg(r)
     }
-    const titre = titrePageC(article) ?? niche.siteName
-    const [fonts] = await Promise.all([loadOgFonts(OG_FONTS)])
+    const pc = partagePageC(article)
+    const fonts = await loadOgFonts(OG_FONTS)
     const png = new ImageResponse(
-      <ShareCard theme={OG_THEME} pill={article === 'guides' ? 'Guides' : 'Comparatif'} title={titre} shortTitle={titre.split(' : ')[0]} hook={null} meta={null} photo={null} fallback={<OgFallback />} logo={<OgLogo />} />,
+      <ShareCard theme={OG_THEME} pill={article === 'guides' ? 'Guides' : 'Comparatif'} title={pc?.titre ?? niche.siteName} shortTitle={pc?.court} hook={null} meta={pc?.phrase ?? null} photo={null} fallback={<OgFallback />} logo={<OgLogo />} />,
       { ...OG_SIZE, fonts },
     )
     return pngResponseToJpeg(png)
