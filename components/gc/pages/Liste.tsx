@@ -19,9 +19,14 @@ export function TeteListe({ ariane, titre, intro, maj, regles = [], photo }: { a
         <div>
           <h1>{insecables(titre)}</h1>
           <p className="chapo">{insecables(intro)}</p>
-          {regles.length > 0 && <p className="maj">Règle : {regles.join(' ; ')}.</p>}
-          {maj && <p className="maj">{maj}</p>}
-          {photo && <p className="maj">{creditsAmbiance([photo])}</p>}
+          {/* Règle, relevé et crédit : petite liste à pastilles, pas 3 paragraphes de suite (règle du rythme, 09/12/2026). */}
+          {(regles.length > 0 || maj || photo) && (
+            <ul className="puces maj-liste">
+              {regles.length > 0 && <li>Règle : {regles.join(' ; ')}.</li>}
+              {maj && <li>{maj}</li>}
+              {photo && <li>{creditsAmbiance([photo])}</li>}
+            </ul>
+          )}
         </div>
         {photo ? <Photo p={photo} className="lt-arche tete-photo" priority sizes="200px" /> : <Mascotte pose="loupe" />}
       </div>

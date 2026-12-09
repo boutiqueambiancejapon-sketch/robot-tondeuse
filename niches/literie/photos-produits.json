@@ -1,4 +1,12 @@
 {
+ "doolit-dual": {
+  "src": "/images/literie/produits/doolit-dual.webp",
+  "marchand": "Doolit",
+  "largeur": 800,
+  "hauteur": 800,
+  "origine": "https://doolit.fr/wp-content/uploads/2024/11/Matelas-DUAL-3.jpg",
+  "lu_le": "2026-12-09"
+ },
  "doolit-luny": {
   "src": "/images/literie/produits/doolit-luny.webp",
   "marchand": "Doolit",

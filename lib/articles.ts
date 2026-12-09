@@ -19,6 +19,8 @@ export type StandaloneArticleMeta = {
   title: string
   /** Titre court affiché dans la page (H1) ; le `title` reste pour Google. */
   h1?: string
+  /** Sujet du H2 de FAQ : « Questions fréquentes sur <faqSujet> » (règle FAQ du 07/12/2026). */
+  faqSujet?: string
   /** Titre de l'onglet et de Google, 60 caractères au plus, sans le nom du site (audit du 29/11/2026). */
   seoTitle?: string
   description: string

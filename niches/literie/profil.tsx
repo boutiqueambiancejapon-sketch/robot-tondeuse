@@ -19,6 +19,7 @@ import { Simulateur, type MatelasSimu } from '@/components/literie/Simulateur'
 import { NIVEAUX, zone, type Position } from './fermete'
 import { TableauEssais } from '@/components/literie/TableauEssais'
 import { marchandDe } from './marchands'
+import { enseignesMarchands } from '@/lib/offres-niche'
 import { listesLiterie } from './listes'
 import { estLit, normeAttendue } from './lits'
 
@@ -26,6 +27,8 @@ const tx = (p: ProduitCatalogue, k: string) => (typeof p.caracteristiques[k] ===
 const nb = (p: ProduitCatalogue, k: string) => (typeof p.caracteristiques[k] === 'number' ? (p.caracteristiques[k] as number) : null)
 /** Meilleur prix daté des marchands (pas d'Amazon sur ce site) ; local pour ne pas charger lib/gc/v2 depuis les niches. */
 const prixV2 = (_f: FichesSite, p: ProduitCatalogue) => (p.offres ?? []).reduce<number | null>((m, o) => (o.prix !== null && (m === null || o.prix < m) ? o.prix : m), null)
+/** Dossier de l'aperçu statique (APERCU_BASE) : préfixe des photos servies sans optimiseur (comme lib/gc/cartes.ts). */
+const APERCU = process.env.APERCU_BASE && /^\/[a-z0-9-]+$/.test(process.env.APERCU_BASE) ? process.env.APERCU_BASE : ''
 const nf = (n: number) => n.toLocaleString('fr-FR', { maximumFractionDigits: 1 })
 const PUBLICS: [string, string][] = [['adulte', 'Adulte'], ['bebe', 'Bébé'], ['enfant', 'Enfant']]
 const FAMILLES: [string, string][] = [['matelas', 'Matelas'], ['sommier', 'Sommiers'], ['lit', 'Lits']]
@@ -67,16 +70,30 @@ function specs(p: ProduitCatalogue): string {
 
 const textePublic = (p: ProduitCatalogue) => publicTxt[String(p.caracteristiques.public)] ?? ''
 
-/** Matelas placés sur l'échelle, pour le simulateur (adulte seulement : bébé et enfant ont leurs règles de sécurité). */
+/** Matelas placés sur l'échelle, pour le simulateur (adulte seulement : bébé et enfant ont leurs règles de sécurité).
+ *  Données des cartes (09/12/2026) : photo du marchand servie par le site, note, meilleur prix daté et lien marchand /go/. */
 export function matelasSimu(f: FichesSite): MatelasSimu[] {
   return produitsA(f)
     .filter((x) => estMatelas(x.p) && x.p.caracteristiques.public === 'adulte' && echelleDe(x.p) !== null)
     .map((x) => {
-      const pr = prixV2(f, x.p)
-      return { id: x.p.id, nom: x.nom, href: x.href, n: echelleDe(x.p)!, note: x.note.note, prix: pr !== null ? `${euros(pr)} en ${String(x.p.offres?.[0]?.detail ?? '').split(' · ')[0]}` : null }
+      const offres = enseignesMarchands(x.p) // pas d'Amazon sur ce site ; lib/gc/enseignes importe niche.config (boucle)
+      const b = offres.filter((o) => o.prix !== null).sort((a, c) => (a.prix as number) - (c.prix as number))[0]
+      const lien = b ?? offres[0]
+      const ph = (PHOTOS as Record<string, { src: string; marchand: string; largeur: number; hauteur: number }>)[x.p.id]
+      return {
+        id: x.p.id,
+        nom: x.nom,
+        href: x.href,
+        n: echelleDe(x.p)!,
+        note: x.note.note,
+        noteTxt: x.note.note !== null ? `${noteFr(x.note.note)}/10` : null,
+        prix: b ? `${euros(b.prix as number)} en ${String(b.detail ?? '').split(' · ')[0].replace(/ /g, '\u00a0')}`.replace(/ en $/, '') : null,
+        releve: b?.date ? `relevé le ${b.date.slice(0, 10).split('-').reverse().slice(0, 2).join('/')}` : null,
+        photo: ph ? { src: `${APERCU}${ph.src}`, w: ph.largeur, h: ph.hauteur, credit: ph.marchand } : null,
+        go: lien && !x.p.horsVente ? { href: lien.go, label: `Voir chez ${lien.marchand}` } : null,
+      }
     })
 }
-
 
 /**
  * « Achetez-le si » / « Évitez-le si » (propriétaire, 09/12) : un profil de dormeur réel (position, poids, couple, budget,
