@@ -27,9 +27,9 @@ describe('photos produits literie', () => {
       expect(ph.origine, id).not.toMatch(/numero-1|main_slider|Slide1|LEBONSUR/)
     }
   })
-  it('le profil donne la photo, ou rien (la coupe reste)', () => {
+  it('le profil donne la photo, Doolit Dual compris (09/12)', () => {
     expect(P.photoProduit!(cat.find((x) => x.id === 'lm-simmons-sw1')!)?.marchand).toBe('lematelas.fr')
-    expect(P.photoProduit!(cat.find((x) => x.id === 'doolit-dual')!)).toBeNull()
+    expect(P.photoProduit!(cat.find((x) => x.id === 'doolit-dual')!)?.marchand).toBe('Doolit')
   })
   it('carte : texte alternatif = nom du produit, crédit « Photo : marchand »', () => {
     const html = renderToStaticMarkup(<Carte d={{ id: 'a', href: '/a', marque: 'M', modele: 'X', nom: 'M X', specs: '', image: { src: '/x.webp', source: 'Doolit', credit: true }, offres: [], attrs: {} }} />)
