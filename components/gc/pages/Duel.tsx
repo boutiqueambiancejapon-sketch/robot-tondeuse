@@ -17,6 +17,7 @@ import { euros } from '@/lib/ga/donnees'
 import { chez, voir, type OffreV2 } from '@/lib/gc/v2'
 import { Sections } from './Liste'
 import { EnBrefGuide } from './GuideParties'
+import { insecables } from '@/lib/gc/insecables'
 
 /** Les deux modèles face à face, photo de la fiche (règle du 07/12/2026 : aucune page sans image). */
 function FaceAFace({ a, b }: { a: ProduitA; b: ProduitA }) {
@@ -85,7 +86,7 @@ export function DuelC({ t, theme, classement, siteUrl, siteName, jour }: Props) 
           )}
         </nav>
         <header className="g-tete">
-          <h1>{t.h1}</h1>
+          <h1>{insecables(t.h1)}</h1>
           <p className="chapo">{t.chapo}</p>
           <p className="maj">Chiffres des fiches officielles, prix relevés chez les marchands. Aucun des deux n’a été essayé par le site.</p>
         </header>

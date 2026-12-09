@@ -11,7 +11,7 @@ export type Marchand = {
   /** Nuits d'essai à domicile, ce qu'elles couvrent et la source. */
   essai: { nuits: number | null; detail: string; source: string } | null
   /** Retour : gratuit (true), à la charge du client (false) ou non écrit (null). */
-  retour: { gratuit: boolean | null; detail: string; source: string } | null
+  retour: { gratuit: boolean | null; detail: string; source: string; /** Point fort de fiche, précis (« Retour gratuit, enlevé chez vous sur rendez-vous »). */ court?: string } | null
   garantie: { detail: string; source: string } | null
   livraison: { detail: string; source: string } | null
   reprise: { detail: string; source: string } | null
@@ -27,7 +27,7 @@ export const MARCHANDS: Marchand[] = [
     nom: 'Tediber',
     site: 'https://www.tediber.com',
     essai: { nuits: 100, detail: '100 nuits sur les matelas, sommiers, lits et produits enfants, à partir du jour de livraison.', source: 'https://www.tediber.com/pages/essai-100-nuits' },
-    retour: { gratuit: true, detail: 'Retour gratuit, reprise par transporteur sur rendez-vous ; emballage d’origine non exigé ; photos demandées pour vérifier l’état.', source: 'https://www.tediber.com/pages/retours-produits' },
+    retour: { gratuit: true, detail: 'Retour gratuit, reprise par transporteur sur rendez-vous ; emballage d’origine non exigé ; photos demandées pour vérifier l’état.', source: 'https://www.tediber.com/pages/retours-produits', court: 'Retour gratuit : Tediber vient le reprendre chez vous' },
     garantie: { detail: 'Selon la fiche : matelas adulte 10 ans, matelas bébé et enfant 5 ans, lit en bois 5 ans, lit bébé 3 ans, lit coffre 2 ans.', source: 'https://www.tediber.com/products/matelas-hybride' },
     livraison: { detail: 'Matelas seul livré gratuitement en 24 à 48 h ; avec reprise, sommier ou lit, 8 à 10 jours.', source: 'https://www.tediber.com/pages/livraison' },
     reprise: { detail: 'Reprise gratuite de l’ancienne literie, 1 pour 1, à cocher à l’achat ; les matelas bébé et enfant ne sont pas repris.', source: 'https://www.tediber.com/pages/reprise-ancienne-literie' },

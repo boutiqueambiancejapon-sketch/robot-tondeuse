@@ -14,6 +14,7 @@ import { heureFr, jourFr } from '@/lib/gc/v2'
 import { Mascotte } from './Mascotte'
 import { profilC } from '@/lib/gc/profil'
 import { guidesC, themesC } from './routes'
+import { insecables } from '@/lib/gc/insecables'
 
 const MAX_MARQUES = 8
 
@@ -21,7 +22,7 @@ function Colonne({ titre, liens }: { titre: string; liens: { href: string; label
   if (!liens.length) return null
   return (
     <nav aria-label={titre}>
-      <h2>{titre}</h2>
+      <h2>{insecables(titre)}</h2>
       <ul className="pied-liste">
         {liens.map((l) => (
           <li key={l.href}>

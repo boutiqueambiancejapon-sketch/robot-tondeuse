@@ -114,6 +114,8 @@ export type ProfilC = {
   points?: (f: FichesSite, x: ProduitA) => { forts: string[]; defauts: string[] }
   /** Chiffres clés en tête de fiche avis, après la note (sinon : prix du jour). Valeurs publiées seulement. */
   chiffresFiche?: (f: FichesSite, x: ProduitA) => { label: string; valeur: string }[]
+  /** Ce que x apporte de plus que y d'après les fiches (« 7 cm de plus », « 5 zones de soutien ») : verdict « faut-il acheter ». */
+  ecart?: (f: FichesSite, x: ProduitA, y: ProduitA) => string[]
   /** Pastilles de la fiche avis. */
   pastilles?: (x: ProduitA) => string[]
   /** Sections calculées en bas d'une page marque (sinon : celles du site de référence). */

@@ -13,6 +13,7 @@ import { dateFr, euros, noteFr } from '@/lib/ga/format'
 import type { FichesSite, TestPresse } from '@/niches/types'
 import { est4k, prixV2 } from './v2'
 import { profilC, rangC } from './profil'
+import { insecables } from './insecables'
 
 const nf = (n: number, d = 0) => n.toLocaleString('fr-FR', { maximumFractionDigits: d })
 const VOYELLE = /^[aeiouyàâäéèêëîïôöûüœ]/i
@@ -126,11 +127,7 @@ export function pointsC(f: FichesSite, x: ProduitA): Points {
 }
 
 /** Groupes insécables d'une phrase de fiche : « 60 à 90 kg », « 160 × 200 », « 5 à 7 sur 10 », « 1 407 € » restent sur une ligne. */
-export const insecable = (t: string) =>
-  t
-    .replace(/(\d) (×|à|sur) (\d)/g, '$1\u00a0$2\u00a0$3')
-    .replace(/(\d) (×|à|sur) (\d)/g, '$1\u00a0$2\u00a0$3')
-    .replace(/(\d) (kg|cm|€|ans|nuits)(?![\p{L}])/gu, '$1\u00a0$2')
+export const insecable = (t: string) => insecables(t)
 
 /** Pastilles du haut de fiche : 5 points clés au plus, tous publiés. */
 export function pastillesC(x: ProduitA): string[] {
@@ -168,6 +165,14 @@ export const datePresse = (d: string | null) => {
   return m ? `${new Date(Number(a), Number(m) - 1, 1).toLocaleDateString('fr-FR', { month: 'long' })} ${a}` : a
 }
 
+/** Ce que x apporte de plus que y, d'après les fiches : règles du profil, sinon les points forts que y n'a pas. */
+export function ecartC(f: FichesSite, x: ProduitA, y: ProduitA): string[] {
+  const P = profilC()
+  if (P.ecart) return P.ecart(f, x, y)
+  const autres = new Set(pointsC(f, y).forts.map((t) => t.split(',')[0]))
+  return pointsC(f, x).forts.map((t) => t.split(',')[0]).filter((t) => !autres.has(t) && !/€/.test(t))
+}
+
 export type Achat = { intro: string; comparaison: string | null }
 
 /** « Faut-il acheter le … ? » : note et rang, puis le prix face au modèle mieux noté et moins cher, s'il existe. */
@@ -185,10 +190,16 @@ export function fautAcheterC(f: FichesSite, x: ProduitA): Achat {
     .map((y) => ({ y, p: prixV2(f, y.p) }))
     .filter((z): z is { y: ProduitA; p: number } => z.p !== null && z.p < prix - 50)
     .sort((a, b) => a.p - b.p)[0]
-  if (mieux)
+  if (mieux) {
+    const ecart = euros(Math.round(prix - mieux.p))
+    const plus = ecartC(f, x, mieux.y)
+    const debut = `Le moins cher des modèles aussi bien notés, ${le(mieux.y.nom)} (${noteFr(mieux.y.note.note as number)}/10), coûte ${ecart} de moins.`
     return {
       intro,
-      comparaison: `Le moins cher des modèles aussi bien notés, ${le(mieux.y.nom)} (${noteFr(mieux.y.note.note as number)}/10), coûte ${euros(Math.round(prix - mieux.p))} de moins. ${Le(x.nom)} vaut l’écart si ses points forts comptent pour vous${pointsC(f, x).forts[0] ? ` : ${pointsC(f, x).forts[0].split(',')[0]}` : ''}.`,
+      comparaison: plus.length
+        ? `${debut} Pour cet écart, ${le(x.nom)} apporte d’après les fiches : ${plus.slice(0, 3).join(', ')}. Sans ce besoin, le moins cher suffit.`
+        : `${debut} Les fiches ne montrent rien de plus pour ce prix : le moins cher, aussi bien noté, est le meilleur choix.`,
     }
+  }
   return { intro, comparaison: `Aucun modèle aussi bien noté ne coûte moins cher sur le site : à ce prix, c’est le meilleur rapport entre la note et le prix.` }
 }

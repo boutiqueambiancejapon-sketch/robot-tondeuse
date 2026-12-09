@@ -14,6 +14,7 @@ import { ModelesParEmail } from '@/components/alertes/Alertes'
 import { Carte } from './Carte'
 import { CarteModele } from './GuideBlocs'
 import { BarreAchatGuide } from './pages/GuideAchat'
+import { insecables } from '@/lib/gc/insecables'
 
 const prix = (f: FichesSite, x: ProduitA) => prixV2(f, x.p)
 const avecOffre = (f: FichesSite, xs: ProduitA[]) => xs.filter((x) => avecPrix(offresV2(f, x.p))[0])
@@ -74,7 +75,7 @@ export function ComparatifListe({ f, items, L, titre }: { f: FichesSite; items: 
   const cols = L.colonnes(xs[0]!.p).map(([k]) => k)
   return (
     <section className="h-bande h-bande-b" aria-labelledby="h-comparatif">
-      <h2 id="h-comparatif">{titre}</h2>
+      <h2 id="h-comparatif">{insecables(titre)}</h2>
       <div className="defile">
         <table className="tableau h-tableau">
           <thead>
@@ -132,7 +133,7 @@ export function ComplementListe({ f, c }: { f: FichesSite; c: { titre: string; t
   if (c.items.length < 3) return null
   return (
     <section className="h-bande h-bande-a" aria-labelledby="h-complement">
-      <h2 id="h-complement">{c.titre}</h2>
+      <h2 id="h-complement">{insecables(c.titre)}</h2>
       <p>{c.texte}</p>
       <div className="g-defile" role="list">
         {c.items.slice(0, 10).map((x) => (
@@ -157,7 +158,7 @@ export function TroisListe({ f, items, titre }: { f: FichesSite; items: ProduitA
   if (xs.length < 3) return null
   return (
     <section className="g-trois" id="trois-modeles" aria-labelledby="trois-modeles-titre">
-      <h2 id="trois-modeles-titre">{titre}</h2>
+      <h2 id="trois-modeles-titre">{insecables(titre)}</h2>
       <p className="g-trois-intro">{xs.every((x) => x.note.note !== null) ? 'Les 3 mieux notés de cette page, avec leur prix relevé.' : 'Les mieux notés de cette page, puis les moins chers, avec leur prix relevé.'}</p>
       <div className="g-trois-liste">
         {xs.map((x) => (

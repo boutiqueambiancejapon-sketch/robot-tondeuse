@@ -17,6 +17,7 @@ import { siteActif } from '@/niches'
 import { Carte } from './Carte'
 import { profilDeFiches } from '@/lib/gc/profil'
 import { CalculImage, type ModeleCalcul } from './CalculImage'
+import { insecables } from '@/lib/gc/insecables'
 
 export function Bande({ n, children }: { n?: string; children: ReactNode }) {
   const i = Number(n) || 1
@@ -134,7 +135,7 @@ export function TroisModeles({ f, ids = [], hub, titre, formulaire }: { f: Fiche
   if (xs.length < 3) return null
   return (
     <section className="g-trois" id="trois-modeles" aria-labelledby="trois-modeles-titre">
-      <h2 id="trois-modeles-titre">{titre}</h2>
+      <h2 id="trois-modeles-titre">{insecables(titre)}</h2>
       <p className="g-trois-intro">Notés sur le même barème que le classement, avec le prix relevé le plus bas du jour.</p>
       <div className="g-trois-liste">
         {xs.map((x) => (

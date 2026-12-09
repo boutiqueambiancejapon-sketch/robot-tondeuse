@@ -112,3 +112,22 @@ describe('groupes insécables des cartes « Achetez-le si » (propriétaire, 09/
     for (const g of ['60\u00a0à\u00a090\u00a0kg', '160\u00a0×\u00a0200', '6\u00a0sur\u00a010', '407\u00a0€', '100\u00a0nuits']) expect(t).toContain(g)
   })
 })
+
+// Relecture du propriétaire (09/12/2026) : verdict concret, pas de point fort vague, pas de nombre seul en fin de ligne.
+describe.each(sitesC)('fiches « avis », verdict et nombres soudés : %s', (_site, s) => {
+  const f = s.fiches!
+  const c = s.gabaritC!
+  const pages = produitsA(f).map((x) => ({ x, html: renderToStaticMarkup(<FicheC c={c} f={f} x={x} />) }))
+  it('jamais « vaut l’écart si ses points forts comptent pour vous » ni « selon le marchand » en point fort', () => {
+    for (const { html } of pages) {
+      expect(html).not.toMatch(/vaut l’écart si ses points forts/)
+      expect(html).not.toMatch(/Retour gratuit selon le marchand/)
+    }
+  })
+  it('H1 et pastilles : aucun nombre suivi d’une espace sécable', () => {
+    for (const { html } of pages) {
+      const zones = [html.match(/<h1[^>]*>[\s\S]*?<\/h1>/)![0], ...(html.match(/<ul class="(?:pastilles|fh-cles)"[\s\S]*?<\/ul>/g) ?? [])]
+      for (const z of zones) expect(z.replace(/<[^>]+>/g, '')).not.toMatch(/\d [\p{L}€]/u)
+    }
+  })
+})

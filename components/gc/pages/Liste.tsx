@@ -17,7 +17,7 @@ export function TeteListe({ ariane, titre, intro, maj, regles = [], photo }: { a
       </nav>
       <div className="tete">
         <div>
-          <h1>{titre}</h1>
+          <h1>{insecables(titre)}</h1>
           <p className="chapo">{insecables(intro)}</p>
           {regles.length > 0 && <p className="maj">Règle : {regles.join(' ; ')}.</p>}
           {maj && <p className="maj">{maj}</p>}
@@ -42,7 +42,7 @@ export function Sections({ sections, depart = 1 }: { sections: SectionC[]; depar
           <span className="g-num" aria-hidden="true">
             {String(i + depart).padStart(2, '0')}
           </span>
-          <h2>{s.h2}</h2>
+          <h2>{insecables(s.h2)}</h2>
           <Paragraphes p={s.p} />
           {s.liste?.length ? (
             <ul className={classeListe(false, s.liste)}>

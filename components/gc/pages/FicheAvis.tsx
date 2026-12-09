@@ -10,6 +10,7 @@ import { datePresse, du, fautAcheterC, insecable, le, pastillesC, pointsC, sourc
 import { dateFr, euros, noteFr } from '@/lib/ga/format'
 import type { FichesSite, TestPresse } from '@/niches/types'
 import { Non, Oui } from '../Pop'
+import { insecables } from '@/lib/gc/insecables'
 
 export function EnteteAvis({ f, x, presse }: { f: FichesSite; x: ProduitA; presse: TestPresse[] }) {
   const ligne = sourceLigneC(x, presse)
@@ -20,7 +21,7 @@ export function EnteteAvis({ f, x, presse }: { f: FichesSite; x: ProduitA; press
   return (
     <div className="fh-titre">
       <div className="marque doux">{x.p.marque}</div>
-      <h1>Avis {x.nom}</h1>
+      <h1>Avis {insecables(x.nom)}</h1>
       {ligne && <p className="fh-sources doux">{ligne}</p>}
       {/* Chiffres clés en pastilles (propriétaire, 09/12) : note, prix et chiffres publiés du profil du site. */}
       <ul className="fh-cles" aria-label="Chiffres clés">
@@ -33,17 +34,17 @@ export function EnteteAvis({ f, x, presse }: { f: FichesSite; x: ProduitA; press
         {chiffres.map((c) => (
           <li key={c.label} className="cle">
             <small>{c.label}</small>
-            <b className="num">{c.valeur}</b>
+            <b className="num">{insecables(c.valeur)}</b>
           </li>
         ))}
       </ul>
       <p className="fh-note doux">
-        {x.note.note !== null ? (r.rang ? `${r.rang === 1 ? '1er' : `${r.rang}e`} sur ${r.n} ${r.nom}` : 'Noté au barème du site') : 'Pas de note : trop de chiffres non publiés'}
+        {insecables(x.note.note !== null ? (r.rang ? `${r.rang === 1 ? '1er' : `${r.rang}e`} sur ${r.n} ${r.nom}` : 'Noté au barème du site') : 'Pas de note : trop de chiffres non publiés')}
         {x.note.note !== null && <span className="fiab">Fiabilité {x.note.confiance}&nbsp;%</span>}
       </p>
       <ul className="pastilles" aria-label="Points clés">
         {pastillesC(x).map((p) => (
-          <li key={p}>{p.charAt(0).toUpperCase() + p.slice(1)}</li>
+          <li key={p}>{insecables(p.charAt(0).toUpperCase() + p.slice(1))}</li>
         ))}
       </ul>
     </div>
@@ -62,7 +63,7 @@ export function PointsAvis({ f, x }: { f: FichesSite; x: ProduitA }) {
             {forts.map((t) => (
               <li key={t}>
                 <Oui />
-                <span>{t}</span>
+                <span>{insecables(t)}</span>
               </li>
             ))}
           </ul>
@@ -72,7 +73,7 @@ export function PointsAvis({ f, x }: { f: FichesSite; x: ProduitA }) {
             {defauts.map((t) => (
               <li key={t}>
                 <Non />
-                <span>{t}</span>
+                <span>{insecables(t)}</span>
               </li>
             ))}
           </ul>
@@ -105,8 +106,8 @@ export function AcheterAvis({ f, x, pour, contre }: { f: FichesSite; x: ProduitA
     <section className="sect" aria-labelledby="acheter">
       <h2 id="acheter">Faut-il acheter {le(x.nom)}&nbsp;?</h2>
       <p className="marge">
-        {a.intro}
-        {a.comparaison ? ` ${a.comparaison}` : ''}
+        {insecables(a.intro)}
+        {a.comparaison ? ` ${insecables(a.comparaison)}` : ''}
       </p>
       {(oui.length > 0 || non.length > 0) && (
         <div className="pourqui">

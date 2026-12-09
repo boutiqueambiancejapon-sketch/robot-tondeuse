@@ -19,6 +19,7 @@ import type { ThemeServi } from '@/lib/gc/themes'
 import type { ThemeGuidesC } from '@/lib/gc/types'
 import { EnBrefGuide, FaqGuide, ListeGuides, SommaireCote, SommaireHaut } from './GuideParties'
 import { Bento, CarteMag, Derniers, RangeeTheme, recents, Rubriques } from '../Magazine'
+import { insecables } from '@/lib/gc/insecables'
 
 /** `pilier` : page servie à la racine (« Bien choisir ») avec ce gabarit ; fil d'Ariane Accueil › nom. */
 /** Dossier de l'aperçu statique (APERCU_BASE) : next/image ne l'ajoute pas à une adresse en texte (même règle que lib/gc/cartes.ts). */
@@ -56,7 +57,7 @@ export async function GuideArticleC({ f, g, content, tous, siteUrl, siteName, th
           <article className="g-corps">
             {/* Titre dans la colonne de gauche : le sommaire collant de droite monte à sa hauteur (pas de vide à côté du H1). */}
             <header className="g-tete">
-              <h1>{g.h1 ?? g.title}</h1>
+              <h1>{insecables(g.h1 ?? g.title)}</h1>
               {carte && (
                 // Carré sur iPhone, large au-delà : même dessin que l'image de partage, réponse lisible à 390 px.
                 <picture>
@@ -121,7 +122,7 @@ export function GuidesIndexC({ guides, themes, titre, intro }: { guides: Guide[]
           <Link href="/">Accueil</Link> / Guides
         </nav>
         <header className="g-tete">
-          <h1>{titre}</h1>
+          <h1>{insecables(titre)}</h1>
           <p className="chapo">{intro}</p>
         </header>
         <Rubriques themes={themes} />
@@ -151,7 +152,7 @@ export function ThemeC({ s, siteUrl, tous = [] }: { s: ThemeServi; siteUrl: stri
           <Link href="/">Accueil</Link> / <Link href={`/${GUIDES}`}>Guides</Link> / {s.t.nom}
         </nav>
         <header className="g-tete">
-          <h1>{s.t.titre}</h1>
+          <h1>{insecables(s.t.titre)}</h1>
           <p className="chapo">{s.t.intro[0]}</p>
         </header>
         {tous.length ? <Rubriques themes={tous} actif={s.t.slug} /> : null}

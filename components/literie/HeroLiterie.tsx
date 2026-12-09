@@ -8,6 +8,7 @@ import type { ReactNode } from 'react'
 import { AMBIANCE } from '@/niches/literie/ambiance'
 import { Etoiles, Photo } from '@/components/gc/Ambiance'
 import { Dodo } from './Dodo'
+import { insecables } from '@/lib/gc/insecables'
 
 export function HeroLiterie({ titre, texte, classement, outil }: { titre: string; texte: string; classement: string; outil: ReactNode }) {
   return (
@@ -24,7 +25,7 @@ export function HeroLiterie({ titre, texte, classement, outil }: { titre: string
             <Dodo pose="lunettes" className="lt-lolo" />
           </div>
           <div className="lt-hero-txt">
-            <h1>{titre}</h1>
+            <h1>{insecables(titre)}</h1>
             <p className="chapo">{texte}</p>
             <p className="lt-acts">
               <a className="btn btn-achat" href="#simulateur">

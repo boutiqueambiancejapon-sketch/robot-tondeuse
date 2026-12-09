@@ -14,11 +14,12 @@ import { profilDeFiches } from '@/lib/gc/profil'
 import type { FichesSite } from '@/niches/types'
 import { ListeNums, ListePuces } from './Listes'
 import { ARetenir, Bande, CalculImageGuide, CarrouselGuide, CarteGuide, Etape, Formule, GrapheGuide, GraphePrixGuide } from './GuideBlocs'
+import { insecablesNoeud } from '@/lib/gc/insecables'
 
 function composants(f: FichesSite | null) {
   return {
     a: mdxComponents.a,
-    h2: mdxComponents.h2,
+    h2: ({ children }: { children: ReactNode }) => mdxComponents.h2({ children: insecablesNoeud(children) }),
     // Listes stylées (07/12/2026) : jamais la puce par défaut du navigateur.
     ul: ListePuces,
     ol: ListeNums,

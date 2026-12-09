@@ -150,7 +150,7 @@ function texteFiche(f: FichesSite, x: ProduitA): TexteFicheC {
   const faq: { q: string; r: string }[] = []
   const questions: { h2: string; p: string }[] = []
   const essai = nb(p, 'essai_nuits')
-  if (m?.essai) faq.push({ q: `Peut-on essayer ${x.nom} chez soi ?`, r: `${m.nom} annonce ${m.essai.nuits} nuits : ${m.essai.detail.replace(/^\d+ nuits ?/, '').replace(/^\(|\)$/g, '').trim() || 'à partir de la livraison'} ${m.retour ? (m.retour.gratuit ? 'Le retour est gratuit selon le marchand.' : m.retour.gratuit === false ? 'Le retour est à la charge du client.' : 'La gratuité du retour n’est pas écrite.') : ''}`.trim() })
+  if (m?.essai) faq.push({ q: `Peut-on essayer ${x.nom} chez soi ?`, r: `${m.nom} annonce ${m.essai.nuits} nuits : ${m.essai.detail.replace(/^\d+ nuits ?/, '').replace(/^\(|\)$/g, '').trim() || 'à partir de la livraison'} ${m.retour ? (m.retour.gratuit ? m.retour.detail : m.retour.gratuit === false ? 'Le retour est à la charge du client.' : 'La gratuité du retour n’est pas écrite.') : ''}`.trim() })
   const o = p.offres?.[0]
   if (o) faq.push({ q: `Combien coûte ${x.nom} ?`, r: `${euros(o.prix)} en ${String(o.detail ?? '').split(' · ')[0] || 'taille de référence'} chez ${o.marchand}, au relevé du ${dateFr(o.date)}. Tailles vendues : ${tx(p, 'dimensions') ?? 'non relevées'}. Le prix du marchand au clic fait foi.` })
   if (estMatelas(p)) {
@@ -208,7 +208,7 @@ function points(f: FichesSite, x: ProduitA) {
   }
   if (essai && essai >= 100) forts.push(`${essai} nuits d’essai chez ${m?.nom ?? p.marque}`)
   else if (essai) defauts.push(`${essai} nuits d’essai seulement`)
-  if (m?.retour?.gratuit) forts.push('Retour gratuit selon le marchand')
+  if (m?.retour?.gratuit) forts.push(m.retour.court ?? `Retour gratuit chez ${m.nom}`)
   else if (m?.retour?.gratuit === false) defauts.push('Retour à la charge du client')
   const g = nb(p, 'garantie_ans')
   if (g && g >= 10) forts.push(`Garantie de ${g} ans`)
@@ -221,6 +221,46 @@ function points(f: FichesSite, x: ProduitA) {
   const pr = prixV2(f, p)
   if (pr !== null && pr >= 1500) defauts.push(`${euros(pr)} en taille de référence`)
   return { forts: forts.slice(0, 4), defauts: defauts.slice(0, 3) }
+}
+
+/** Ce que x apporte de plus que y d'après les deux fiches (verdict « faut-il acheter »), du plus concret au moins concret. */
+function ecart(_f: FichesSite, x: ProduitA, y: ProduitA): string[] {
+  const a = x.p
+  const b = y.p
+  const out: string[] = []
+  const plus = (k: string, seuil: number, txt: (u: number, v: number | null) => string) => {
+    const u = nb(a, k)
+    const v = nb(b, k)
+    if (u !== null && (v === null ? u > 0 : u - v >= seuil)) out.push(txt(u, v))
+  }
+  const contre = (v: number | null, unite: string) => (v === null ? ' (non publié sur l’autre)' : ` contre ${nf(v)}\u00a0${unite}`)
+  const zones = (p: ProduitCatalogue) => Number(/(\d+)\s*zones/.exec(tx(p, 'zones') ?? '')?.[1] ?? 0)
+  const couches = (p: ProduitCatalogue) => (tx(p, 'couches') ?? '').split(' ; ').filter(Boolean).length
+  if (estMatelas(a)) {
+    if (tx(a, 'ressorts') === 'oui' && tx(b, 'ressorts') !== 'oui') out.push('des ressorts ensachés sous les mousses')
+    if (zones(a) > zones(b)) out.push(`un soutien en ${zones(a)}\u00a0zones${zones(b) ? ` contre ${zones(b)}` : ''}`)
+    plus('epaisseur_cm', 2, (u, v) => `${nf(u)}\u00a0cm d’épaisseur${contre(v, 'cm')}`)
+    const memoire = (p: ProduitCatalogue) => /mémoire de forme/i.test(tx(p, 'couches') ?? '')
+    if (memoire(a) && !memoire(b)) out.push('une couche à mémoire de forme')
+    if (couches(a) - couches(b) >= 1 && couches(b) > 0) out.push(`${couches(a)}\u00a0couches contre ${couches(b)}`)
+    plus('densite_max_kg_m3', 5, (u, v) => `une mousse à ${u}\u00a0kg/m³${contre(v, 'kg/m³')}`)
+  } else if (estLit(a)) {
+    if (nb(a, 'lit_norme') === 1 && nb(b, 'lit_norme') !== 1) out.push('la norme de sécurité annoncée')
+    if (nb(a, 'lit_label_bois') === 1 && nb(b, 'lit_label_bois') !== 1) out.push('du bois certifié FSC ou PEFC')
+  }
+  plus('garantie_ans', 2, (u, v) => `une garantie de ${u}\u00a0ans${contre(v, 'ans')}`)
+  plus(estLit(a) ? 'lit_essai' : 'essai_nuits', 30, (u, v) => `${u}\u00a0nuits d’essai${contre(v, 'nuits')}`)
+  if (a.caracteristiques.fabrication_fr === 1 && b.caracteristiques.fabrication_fr !== 1) out.push('une fabrication en France')
+  if (tx(a, 'dehoussable') === 'oui' && tx(b, 'dehoussable') !== 'oui') out.push('une housse qui s’enlève')
+  const ma = marchandDe(a.offres?.[0]?.marchand ?? '')
+  const mb = marchandDe(b.offres?.[0]?.marchand ?? '')
+  if (ma?.retour?.gratuit && !mb?.retour?.gratuit) out.push('le retour gratuit')
+  // Fermeté différente : pas un avantage, un profil (« plus ferme, pour le dos ou le ventre »).
+  const fa = echelleDe(a)
+  const fb = echelleDe(b)
+  if (estMatelas(a) && fa !== null && fb !== null && fa !== fb)
+    out.push(`une fermeté ${fa > fb ? 'plus ferme, pour dormir sur le dos ou le ventre' : 'plus douce, pour dormir sur le côté'} (${fa}/10 contre ${fb}/10)`)
+  return out
 }
 
 /** Pastilles de type sous les chiffres clés : public et technologie (les chiffres sont dans chiffresFiche). */
@@ -312,6 +352,7 @@ export const profil: ProfilC = {
   points,
   pastilles,
   chiffresFiche,
+  ecart,
   outilFiche: (_f, x) =>
     estMatelas(x.p)
       ? {

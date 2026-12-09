@@ -10,12 +10,13 @@ import type { FichesSite } from '@/niches/types'
 import { AlertePrix, alertePrixVisible } from '@/components/alertes/Alertes'
 import { RecoListe, TroisListe, choixReco } from './HubCro'
 import { Photo, creditsAmbiance, type PhotoAmbiance } from './Ambiance'
+import { insecables } from '@/lib/gc/insecables'
 
 export function TeteBande({ titre, sous, photo, id }: { titre: string; sous?: string; photo?: PhotoAmbiance; id?: string }) {
   return (
     <div className="lt-tete">
       <div>
-        <h2 id={id}>{titre}</h2>
+        <h2 id={id}>{insecables(titre)}</h2>
         {sous ? <p>{sous}</p> : null}
       </div>
       {photo ? <Photo p={photo} className="lt-arche" sizes="120px" /> : null}

@@ -8,6 +8,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { euros, noteFr } from '@/lib/ga/format'
 import { avecPrix, chez, plusBas, releveTxt, voir, type OffreV2 } from '@/lib/gc/v2'
+import { insecables } from '@/lib/gc/insecables'
 
 export type CarteDonnees = {
   id: string
@@ -74,7 +75,7 @@ export function Carte({ d }: { d: CarteDonnees }) {
         <div className="ligne1">
           <div>
             <div className="marque">{d.marque}</div>
-            <h3>{d.href ? <Link href={d.href}>{d.modele}</Link> : d.modele}</h3>
+            <h3>{d.href ? <Link href={d.href}>{insecables(d.modele)}</Link> : insecables(d.modele)}</h3>
           </div>
           <div className="note">
             {typeof d.note === 'number' ? (
@@ -87,11 +88,11 @@ export function Carte({ d }: { d: CarteDonnees }) {
             )}
           </div>
         </div>
-        <p className="specs">{d.specs}</p>
+        <p className="specs">{insecables(d.specs)}</p>
         {d.recul && (
           <p className="recul">
             {d.recul.r && <MiniEcran r={d.recul.r} />}
-            <span>{d.recul.txt}</span>
+            <span>{insecables(d.recul.txt)}</span>
           </p>
         )}
         <div className="prix">
