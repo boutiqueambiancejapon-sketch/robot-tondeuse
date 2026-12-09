@@ -24,7 +24,7 @@ const decode = (t) => {
 /** Liens absolus du site (« /x ») ramenés sous le dossier ; liens /go/ remplacés par l'adresse du marchand. */
 function reecrire(html) {
   return html
-    .replace(/(href|src)="\/(?!\/)([^"]*)"/g, (m, a, p) => {
+    .replace(/(href|src|srcset)="\/(?!\/)([^"]*)"/g, (m, a, p) => {
       const chemin = `/${p}`
       const sous = chemin.startsWith(`${base}/`) || chemin === base ? chemin : `${base}${chemin}`
       const go = sous.match(new RegExp(`^${base}/go/([A-Za-z0-9_-]+)`))
@@ -60,7 +60,7 @@ while (file.length) {
     mkdirSync(dossier, { recursive: true })
     writeFileSync(path.join(dossier, 'index.html'), reecrire(html))
     pages++
-    for (const m of html.matchAll(/(?:href|src)="(\/[^"#?]*)/g)) {
+    for (const m of html.matchAll(/(?:href|src|srcset)="(\/[^"#?]*)/g)) {
       let p = m[1]
       if (p.startsWith('/_next/') || p.startsWith(`${base}/_next/`) || p.includes('/go/') || p.startsWith('/api/')) continue
       if (!p.startsWith(base)) p = `${base}${p}`

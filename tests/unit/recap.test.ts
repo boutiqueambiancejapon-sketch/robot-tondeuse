@@ -95,6 +95,25 @@ describe('carte réponse des guides du gabarit C (règle du 08/12/2026)', async 
     expect(altCarteReponse(c)).toContain(c.question)
     expect(cheminCarteReponse('distance-taille-image-videoprojecteur')).toBe('/img/reponse/distance-taille-image-videoprojecteur.png')
   })
+  it('coupe la réponse entre deux groupes insécables, jamais « 10 » seul (propriétaire, 09/12)', async () => {
+    const { groupesReponse, miseEnPageReponse, FORMATS_CARTE, ECART_MASCOTTE } = await import('@/lib/gc/carte-reponse')
+    const nb = (l: string[]) => l.map((t) => t.replace(/\u00a0/g, '~'))
+    expect(nb(groupesReponse('5 à 7 sur 10'))).toEqual(['5~à~7', 'sur~10'])
+    expect(nb(groupesReponse('2,66 m'))).toEqual(['2,66~m'])
+    expect(nb(groupesReponse('6 ans'))).toEqual(['6~ans'])
+    expect(nb(groupesReponse('La main ne passe pas'))).toEqual(['La~main', 'ne~passe', 'pas'])
+    for (const fm of ['large', 'carre'] as const) {
+      const F = FORMATS_CARTE[fm]
+      const larg = F.width - 2 * F.pad - F.mascotte - ECART_MASCOTTE
+      for (const r of ['5 à 7 sur 10', '4 à 6 sur 10', 'La main ne passe pas', 'Pas partout', '7 sur 10', 'Ferme']) {
+        const m = miseEnPageReponse(r, larg, F.reponseMax)
+        expect(m.lignes.length).toBeLessThanOrEqual(2)
+        expect(m.taille).toBeLessThanOrEqual(F.reponseMax)
+        expect(m.taille).toBeGreaterThanOrEqual(60)
+        for (const l of m.lignes) expect(l.replace(/\u00a0/g, ' ')).not.toMatch(/^\d+$/)
+      }
+    }
+  })
   it('lit les couleurs du thème du site', () => {
     expect(paletteSite('videoprojecteur')('nuit')).toMatch(/^#[0-9A-Fa-f]{6}$/)
   })
