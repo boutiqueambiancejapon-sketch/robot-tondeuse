@@ -40,8 +40,10 @@ describe.each(sitesC)('fiches « avis » : %s', (_site, s) => {
       const t = titreFiche(f, x, 'Site')
       expect(t.length, t).toBeLessThanOrEqual(65)
       expect(t, t).not.toMatch(/\btest/i)
-      expect(t.startsWith(`Avis ${x.nom}`) || t.startsWith(`${x.nom} : avis`), t).toBe(true)
-      formes.add(t.startsWith('Avis') ? 'question' : 'liste')
+      expect(t.startsWith(`Avis ${x.nom}`) || t.startsWith(`${x.nom} : avis`) || t.startsWith(`${x.nom} : vaut-il`) || t.startsWith(`${x.nom} : bon achat`) || t.startsWith(`${x.nom} : quel avis`), t).toBe(true)
+      // Règle du 06/12 : un chiffre ou une question, même pour un nom long (« Mon Lit Cabane Lit Dakar Premium Tiroir », 09/12).
+      expect(/\d|\?/.test(t), t).toBe(true)
+      formes.add(t.includes('?') ? 'question' : 'liste')
     }
     expect(formes.size).toBe(2)
   })

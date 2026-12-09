@@ -52,8 +52,10 @@ export function titreFiche(f: FichesSite, x: ProduitA, site: string) {
   const i = f.catalogue.findIndex((p) => p.id === x.p.id)
   const question = prix !== null && `Avis ${x.nom} : vaut-il ses ${euros(prix)} ?`
   const liste = `${x.nom} : avis, défauts et prix`
-  // Titre sans chiffre ni question (« XGIMI Mira Pro : avis, défauts et prix ») : la question passe devant (règle du 06/12).
-  const ordre = i % 2 === 0 || !/\d/.test(liste) ? [question, liste] : [liste, question]
-  const t = premierQuiTient(...ordre, `Avis ${x.nom} : vaut-il son prix ?`, `${x.nom} : avis et défauts`, `Avis ${x.nom}`)
+  // Titre sans chiffre ni question (« XGIMI Mira Pro : avis, défauts et prix ») : toutes les questions passent devant (règle
+  // du 06/12) ; nom long (« Mon Lit Cabane Lit Dakar Premium Tiroir ») : la question sans « Avis » tient encore (09/12/2026).
+  const questions = [question, prix !== null && `${x.nom} : vaut-il ses ${euros(prix)} ?`, `Avis ${x.nom} : vaut-il son prix ?`, `${x.nom} : vaut-il son prix ?`, `${x.nom} : bon achat ?`, `${x.nom} : quel avis ?`, `${x.nom} : avis ?`]
+  const ordre = !/\d/.test(liste) ? [...questions, liste] : i % 2 === 0 ? [question, liste, ...questions] : [liste, ...questions]
+  const t = premierQuiTient(...ordre, `${x.nom} : avis et défauts`, `Avis ${x.nom}`)
   return avecSite(t, site)
 }
