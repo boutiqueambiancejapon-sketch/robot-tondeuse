@@ -96,7 +96,7 @@ export function ListeFiltrable({ cartes, groupes, tri, comparer, recherche }: { 
           </fieldset>
         ))}
         <button className="btn btn-nuit fermer-filtres" type="button">
-          Voir les <span className="compte">{cartes.length} modèles</span>
+          Voir les{'\u00a0'}<span className="compte">{cartes.length} modèles</span>
         </button>
       </aside>
       <div>
