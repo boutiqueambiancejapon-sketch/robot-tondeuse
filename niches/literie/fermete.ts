@@ -94,8 +94,12 @@ export type Colonne = 'alignee' | 'creusee' | 'cassee'
 export function colonne(n: number, z: [number, number]): Colonne {
   return n < z[0] ? 'creusee' : n > z[1] ? 'cassee' : 'alignee'
 }
-export const COLONNE_TXT: Record<Colonne, string> = {
-  alignee: 'Colonne alignée : épaules et bassin s’enfoncent juste assez, le dos reste droit.',
-  creusee: 'Colonne creusée : le bassin, plus lourd, plonge et le bas du dos se cambre comme dans un hamac.',
-  cassee: 'Colonne cassée : le matelas repousse l’épaule et la hanche, la taille ne touche plus et le dos se tord.',
+/** Verdict du schéma : titre court (« colonne alignée ») puis la phrase ; jamais deux deux-points de suite (09/12/2026). */
+export const COLONNE_TITRE: Record<Colonne, string> = { alignee: 'colonne alignée', creusee: 'colonne creusée', cassee: 'colonne cassée' }
+export const COLONNE_PHRASE: Record<Colonne, string> = {
+  alignee: 'Épaules et bassin s’enfoncent juste assez, le dos reste droit.',
+  creusee: 'Le bassin, plus lourd, plonge et le bas du dos se cambre comme dans un hamac.',
+  cassee: 'Le matelas repousse l’épaule et la hanche, la taille ne touche plus et le dos se tord.',
 }
+/** « Colonne alignée. Épaules… » ou « Dormeur 2 · colonne alignée. Épaules… » (texte alternatif du schéma). */
+export const colonneTxt = (c: Colonne, qui?: string) => `${qui ? `${qui} · ${COLONNE_TITRE[c]}` : COLONNE_TITRE[c].replace(/^c/, 'C')}. ${COLONNE_PHRASE[c]}`

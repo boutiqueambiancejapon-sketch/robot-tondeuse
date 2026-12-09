@@ -63,12 +63,12 @@ export function SommaireCote({ toc }: { toc: TocItem[] }) {
   )
 }
 
-export function FaqGuide({ faq }: { faq: { q: string; a: string }[] }) {
+export function FaqGuide({ faq, sujet }: { faq: { q: string; a: string }[]; sujet?: string }) {
   const qs = faq.filter((x) => x.q && x.a)
   if (!qs.length) return null
   return (
     <section className="sect" id="questions">
-      <h2>Questions fréquentes</h2>
+      <h2>{sujet ? `Questions fréquentes sur ${sujet}` : 'Questions fréquentes'}</h2>
       <FaqQuestions items={qs.map((x) => ({ q: texteFaq(x.q), r: texteFaq(x.a) }))} />
     </section>
   )

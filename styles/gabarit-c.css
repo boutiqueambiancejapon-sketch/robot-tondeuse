@@ -49,6 +49,10 @@
 .gc .tete .pop{width: 58px; height: 58px; flex: none; margin-left: auto;}
 .gc .chapo{font-size: 16px; color: var(--c-doux); max-width: 62ch; margin-top: 8px;}
 .gc .maj{font-size: 13px; color: var(--c-doux); margin-top: 8px;}
+.gc .puces.maj-liste{font-size: 13px; color: var(--c-doux); margin: 10px 0 0; gap: 4px;}
+.gc .puces.maj-liste > li{padding-left: 18px; line-height: 1.45;}
+.gc .puces.maj-liste > li::before{width: 8px; height: 8px; top: calc(0.725em - 4px); left: 3px; border-radius: 2px; transform: rotate(45deg); background: var(--c-mais);}
+.gc .puces.maj-liste > li::after{content: none;}
 .gc .btn{display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border-radius: 6px;
   font: 600 15px var(--c-corps); text-decoration: none; border: 0; cursor: pointer; white-space: nowrap;}
 .gc .btn-achat{background: var(--c-mais); color: var(--c-nuit);}

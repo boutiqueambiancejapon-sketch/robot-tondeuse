@@ -77,7 +77,7 @@ export async function GuideArticleC({ f, g, content, tous, siteUrl, siteName, th
             <SommaireHaut toc={toc} />
             <div className="prose g-prose">{corps}</div>
             <TroisModeles f={f} ids={g.produits} hub={hubGuide(g.hub)} titre={profilDeFiches(f).titreTroisGuide ?? '3 modèles pour votre pièce'} formulaire={<ModelesParEmail ids={trois} />} />
-            <FaqGuide faq={g.faq ?? []} />
+            <FaqGuide faq={g.faq ?? []} sujet={g.faqSujet} />
             <FicheRecap slug={g.slug} contenu={recap} />
           </article>
           <aside className="g-cote">

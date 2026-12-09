@@ -52,15 +52,42 @@
 .gc .simu-schema.niv-2 .s-colonne{stroke: var(--l-casse);}
 .gc .simu-schema.niv-2 .s-vertebre{fill: var(--l-casse);}
 .gc .simu-schema .s-repere{stroke: var(--c-doux); stroke-width: 1; stroke-dasharray: 4 4;}
-.gc .simu-verdict{margin: 0; padding: 10px 12px; border-radius: var(--c-r); font-weight: 600; background: var(--c-plaque);}
-.gc .simu-verdict.v-alignee{background: var(--c-plaque); color: var(--c-menthe-texte);}
+.gc .simu-verdict{margin: 0; padding: 10px 12px; border-radius: var(--c-r); background: var(--c-plaque); display: grid; gap: 2px;}
+.gc .simu-verdict b{font-weight: 700;}
+.gc .simu-verdict.v-alignee{color: var(--c-menthe-texte);}
 .gc .simu-verdict.v-creusee,.gc .simu-verdict.v-cassee{color: var(--c-tomate-texte);}
-.gc .simu-modeles{display: grid; gap: 8px;}
-.gc .simu-titre{margin: 0; font-weight: 700;}
-.gc .simu-modele{display: grid; gap: 2px; padding: 10px 12px; border: 1px solid var(--c-ligne); border-radius: var(--c-r); color: inherit; text-decoration: none;}
-.gc .simu-modele span{color: var(--c-doux); font-size: 14px;}
+.gc .simu-haut{display: grid; gap: 16px;}
+.gc .simu-schemas,.gc .simu-schema-bloc{display: grid; gap: 10px;}
+/* Les 3 matelas de la zone : cartes en ligne sur mobile, grille de 3 sur toute la largeur dès la tablette. */
+.gc .simu-modeles{display: grid; gap: 10px; border-top: 1px solid var(--c-ligne); padding-top: 14px;}
+.gc .simu-titre{margin: 0; font: 600 19px/1.25 var(--c-titre); font-variation-settings: 'SOFT' 100;}
+.gc .simu-cartes{display: grid; gap: 10px;}
+.gc .simu-carte{display: grid; grid-template-columns: 96px 1fr; grid-template-areas: "ph nom" "ph chi" "ph prix" "btn btn"; column-gap: 12px; row-gap: 4px; padding: 12px; border: 1px solid var(--c-ligne); border-radius: var(--c-r); background: var(--c-blanc); align-content: start;}
+.gc .simu-carte-photo{grid-area: ph; position: relative; display: flex; align-items: center; justify-content: center; background: var(--c-plaque); border-radius: calc(var(--c-r) * .7); overflow: hidden; aspect-ratio: 4/3; align-self: start;}
+.gc .simu-carte-photo img{width: 100%; height: 100%; object-fit: contain; display: block;}
+.gc .simu-carte-photo .photo-credit{font-size: 9px;}
+@media (max-width: 759px){.gc .simu-carte-photo{overflow: visible; margin-bottom: 14px;} .gc .simu-carte-photo .photo-credit{top: 100%; bottom: auto; right: 0; left: 0; text-align: center; background: none; padding: 2px 0 0;}}
+.gc .simu-carte-nom{grid-area: nom; font-weight: 700; color: var(--c-nuit); text-decoration: none; line-height: 1.25;}
+.gc .simu-carte-nom:hover{text-decoration: underline;}
+.gc .simu-carte-chiffres{grid-area: chi; font-size: 14px; color: var(--c-doux);}
+.gc .simu-carte-chiffres b{color: var(--c-nuit);}
+.gc .simu-carte-prix{grid-area: prix; display: flex; flex-wrap: wrap; column-gap: 6px; align-items: baseline;}
+.gc .simu-carte-prix small{font-size: 13px; color: var(--c-doux);}
+.gc .simu-carte .btn{grid-area: btn; margin-top: 8px; justify-content: center; text-align: center;}
+.gc .simu-pied{margin: 0; display: grid; gap: 6px;}
+.gc .simu-pied small{font-size: 13px; line-height: 1.4; color: var(--c-doux);}
 .gc .simu .lien-fort{font-weight: 700; color: var(--c-nuit);}
-@media (min-width: 900px){.gc .simu{grid-template-columns: 5fr 6fr; padding: 22px; gap: 24px; align-items: start;}}
+@media (min-width: 760px){
+  .gc .simu{padding: 22px; gap: 22px;}
+  .gc .simu-haut{grid-template-columns: minmax(250px, 4fr) 7fr; gap: 28px; align-items: start;}
+  .gc .simu-entrees{position: sticky; top: 84px;}
+  .gc .simu-cartes{grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px;}
+  .gc .simu-carte{grid-template-columns: 1fr; grid-template-areas: "ph" "nom" "chi" "prix" "btn"; grid-template-rows: auto auto auto 1fr auto;}
+  .gc .simu-carte-photo{aspect-ratio: 4/3; margin-bottom: 6px;}
+  .gc .simu-pied{grid-template-columns: auto 1fr; column-gap: 18px; align-items: baseline;}
+  .gc .simu-pied small{text-align: right;}
+}
+@media (min-width: 1100px){.gc .simu-schemas.deux{grid-template-columns: 1fr 1fr; align-items: start;}}
 
 /* Coupe d'un matelas (cartes et fiche, sans photo). */
 .gc .coupe{width: 78%; height: auto; max-height: 86%;}
@@ -110,7 +137,7 @@
 .gc .pied{background: var(--c-nuit);}
 
 /* Accueil : ciel de nuit (en-tête du site au-dessus), photo d'ambiance, lune, Lolo, simulateur dans un carnet. */
-.gc .lt-nuit{background: var(--c-nuit); color: var(--c-fond); position: relative; overflow: hidden;}
+.gc .lt-nuit{background: var(--c-nuit); color: var(--c-fond); position: relative; overflow: hidden; overflow: clip;}
 .gc .lt-etoiles{position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none;}
 .gc .lt-hero{position: relative; z-index: 1;}
 .gc .lt-hero .wrap{display: grid; gap: 16px; padding-top: 18px; padding-bottom: 30px;}
