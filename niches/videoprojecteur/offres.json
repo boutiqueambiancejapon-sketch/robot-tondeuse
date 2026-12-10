@@ -1,5 +1,5 @@
 {
- "releve": "2026-12-10T11:09Z",
+ "releve": "2026-12-10T15:09Z",
  "produits": {
   "benq-tk705i": {
    "fnac": {
@@ -40,12 +40,12 @@
   "benq-w2720i": {
    "fnac": {
     "prix": 1699,
-    "url": "https://www.awin1.com/pclick.php?p=45438513809&a=1112904&m=12665",
+    "url": "https://www.awin1.com/pclick.php?p=45436121964&a=1112904&m=12665",
     "nom": "Vidéoprojecteur LED BenQ W2720i 4K UHD Noir",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/7a/90/8d/26054778/1505-1/tsp20260611070700/Videoprojecteur-LED-BenQ-W2720i-4K-UHD-Noir.jpg",
     "ean": "4718755094507",
     "date": "2026-12-10",
-    "livraison": 7.99,
+    "livraison": 0,
     "stock": true
    }
   },
@@ -123,7 +123,7 @@
   },
   "tcl-a1s": {
    "fnac": {
-    "prix": 377.18,
+    "prix": 375.9,
     "url": "https://www.awin1.com/pclick.php?p=45948128629&a=1112904&m=12665",
     "nom": "Vidéoprojecteur TCL A1s Noir et Bleu",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/25/4f/ca/30035749/1505-1/tsp20261111140655/Videoprojecteur-TCL-A1s-Noir-et-Bleu.jpg",
@@ -147,7 +147,7 @@
   },
   "valerion-visionmaster-pro2": {
    "fnac": {
-    "prix": 1998.99,
+    "prix": 1798.99,
     "url": "https://www.awin1.com/pclick.php?p=45438713987&a=1112904&m=12665",
     "nom": "Vidéoprojecteur Valerion VisionMaster Pro 2 Noir",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/ea/bb/ac/28097514/1505-1.jpg",
@@ -159,7 +159,7 @@
   },
   "xgimi-aura-2": {
    "fnac": {
-    "prix": 5415.65,
+    "prix": 5418.53,
     "url": "https://www.awin1.com/pclick.php?p=45438623012&a=1112904&m=12665",
     "nom": "Vidéoprojecteur Laser Xgimi Aura 2 Beige",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/6a/e9/6e/24045930/1505-1/tsp20260324185552/Videoprojecteur-Laser-Xgimi-Aura-2-Beige.jpg",
@@ -195,7 +195,7 @@
   },
   "xgimi-horizon-s-max": {
    "fnac": {
-    "prix": 1875.87,
+    "prix": 1875.99,
     "url": "https://www.awin1.com/pclick.php?p=45438623013&a=1112904&m=12665",
     "nom": "Vidéoprojecteur Xgimi Horizon S Max 4K UHD Blanc",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/fa/bd/9d/27115002/1505-1/tsp20261008195302/Videoprojecteur-Xgimi-Horizon-S-Max-4K-UHD-Blanc.jpg",
