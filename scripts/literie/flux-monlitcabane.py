@@ -277,6 +277,10 @@ def main():
         for k in cles:
             p['caracteristiques'].setdefault(k, None)
         p.setdefault('prix_tailles', None)
+    # Champs des sous-hubs (au sol, tiroir, gigogne, évolutif) recalculés après chaque relevé (lits-derives.py).
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('lits_derives', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'lits-derives.py'))
+    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); m.appliquer(cat)
     json.dump(cat, open(CAT, 'w'), ensure_ascii=False, indent=1)
     json.dump(dict(date=date, photos=a_convertir), open(os.path.join(cache, 'a-convertir.json'), 'w'), ensure_ascii=False, indent=1)
     absents = [p['id'] for p in cat if p['id'].startswith('mlc-') and p['id'] not in groupes and p['id'] not in maj and p['id'] not in nouveaux]

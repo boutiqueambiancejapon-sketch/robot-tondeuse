@@ -36,6 +36,7 @@ export function tientRegle(p: ProduitCatalogue, r: RegleC): boolean {
   const v = p.caracteristiques[r.champ]
   if (v === null || v === undefined) return false
   if (r.egal !== undefined) return v === r.egal
+  if (r.dans !== undefined) return typeof v === 'string' && r.dans.includes(v)
   if (typeof v !== 'number') return false
   if (r.min !== undefined && v < r.min) return false
   if (r.max !== undefined && v > r.max) return false
@@ -167,6 +168,7 @@ export function hubsBudgetC(c: SiteC, f: FichesSite): PageUsageC[] {
       amazon: { prixSous: h.max, titre: `Les autres ${b.des} à moins de ${X} sur Amazon`, texte: b.texteAmazon ?? TEXTE_AMAZON, ancre: filtre ? aFiltre.ancre! : '', ...(h.max !== aFiltre?.max ? { lien: filtre ? `Voir les modèles Amazon jusqu’à ${euros(aFiltre.max)}` : 'Voir tous les modèles vendus sur Amazon' } : {}) },
       sections: h.sections,
       faq: h.faq,
+      ...(b.perimetre ? { perimetre: b.perimetre.replace('{X}', X) } : {}),
       ...(h.jumeau ? { jumeau: h.jumeau } : {}),
       ...(b.meilleur ? facetteBudget(b.un, b.des, X, h.intro) : {}),
     }
@@ -215,6 +217,12 @@ export function lienBudgetC<L extends { href: string; label: string }>(c: SiteC,
 }
 /** Adresses des paliers en noindex : hors plan du site. */
 export const budgetsMincesC = (c: SiteC, f: FichesSite) => budgetsServis(c, f).filter((u) => !budgetIndexable(f, u)).map((u) => u.slug)
+/** Sous-hub (`parent`) : indexé à partir de 3 modèles notés, comme un palier ; une page sans parent reste indexée. */
+export const usageIndexable = (f: FichesSite, u: PageUsageC) => !u.parent || u.dejaIndexe === true || notesUsage(f, u).length >= MIN_LISTE
+/** Adresses des sous-hubs en noindex : hors plan du site. */
+export const usagesMincesC = (c: SiteC, f: FichesSite) => usagesServis(c, f).filter((u) => !usageIndexable(f, u)).map((u) => u.slug)
+/** Sous-hubs servis d'une page (pastilles en tête de la parente et des sœurs). */
+export const sousHubsC = (c: SiteC, f: FichesSite, parent: string) => usagesServis(c, f).filter((u) => u.parent === parent)
 export const reculsServis = (c: SiteC, f: FichesSite) => c.reculs.filter((r) => listeRecul(f, r).length >= MIN_LISTE)
 
 export function slugsRacineC(c: SiteC, f: FichesSite): string[] {

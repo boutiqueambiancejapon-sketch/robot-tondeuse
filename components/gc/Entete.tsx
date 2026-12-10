@@ -7,7 +7,7 @@ import Link from 'next/link'
 import type { FichesSite } from '@/niches/types'
 import { produitsA } from '@/lib/ga/donnees'
 import { pagePrixC } from '@/lib/gc/prix'
-import { adresseFiltreC, adresseMarqueC, budgetsIndexables, lienBudgetC, marquesServiesC, notesUsage, reculsServis, usagesServis } from '@/lib/gc/donnees'
+import { adresseFiltreC, adresseMarqueC, budgetsIndexables, lienBudgetC, marquesServiesC, notesUsage, reculsServis, usagesServis, usageIndexable } from '@/lib/gc/donnees'
 import type { SiteC } from '@/lib/gc/types'
 import { prixV2 } from '@/lib/gc/v2'
 import { profilC, type GroupeCritereC } from '@/lib/gc/profil'
@@ -43,7 +43,7 @@ export function groupesCriteres(c: SiteC, f: FichesSite, avecGuides = true): Gro
   if (avecGuides)
     g.push({
       titre: P.titreUsages,
-      liens: [...usagesServis(c, f).map((u) => ({ href: `/${u.slug}`, label: u.court, n: 0 })), ...reculsServis(c, f).map((r) => ({ href: `/${r.slug}`, label: `Recul : ${r.court}`, n: 0 })), { href: `/${c.guide.slug}`, label: 'Bien choisir', n: 0 }],
+      liens: [...usagesServis(c, f).filter((u) => usageIndexable(f, u)).map((u) => ({ href: `/${u.slug}`, label: u.court, n: 0 })), ...reculsServis(c, f).map((r) => ({ href: `/${r.slug}`, label: `Recul : ${r.court}`, n: 0 })), { href: `/${c.guide.slug}`, label: 'Bien choisir', n: 0 }],
     })
   // Blog à thèmes (06/12/2026) : un lien par thème qui a au moins un article ou un duel, jamais vers un thème vide.
   const themes = themesC()

@@ -11,7 +11,7 @@ import { niche } from '@/niche.config'
 import { siteActif } from '@/niches'
 import { produitA, produitsA } from '@/lib/ga/donnees'
 import { profilC } from '@/lib/gc/profil'
-import { tientRegleC, adresseMarqueC, budgetIndexable, budgetsMincesC, budgetsServis, listeRecul, listeUsage, marquesMincesC, marquesServiesC, produitsMarqueC, reculsServis, slugsRacineC, usagesServis } from '@/lib/gc/donnees'
+import { tientRegleC, adresseMarqueC, budgetIndexable, budgetsMincesC, usageIndexable, usagesMincesC, budgetsServis, listeRecul, listeUsage, marquesMincesC, marquesServiesC, produitsMarqueC, reculsServis, slugsRacineC, usagesServis } from '@/lib/gc/donnees'
 import { avecSite, titreFiche, titreHub } from '@/lib/gc/titres'
 import { titreFacette } from '@/lib/gc/facettes'
 import { presseC } from '@/lib/gc/avis'
@@ -167,7 +167,11 @@ export function racineC(slug: string): Page | null {
     const img = { url: `${SITE_URL}${cheminCarteReponse(x.slug)}`, width: 1200, height: 630, alt: altCarteReponse(cf) }
     return { ...m, openGraph: { ...(m.openGraph ?? {}), images: [img] }, twitter: { card: 'summary_large_image' as const, images: [img.url] } }
   }
-  if (u) return { meta: avecCarte(meta(titreU(u), u.description, chemin, true), u), page: <UsageC c={c} f={f} u={u} /> }
+  if (u) {
+    // Sous-hub sous 3 modèles notés : servi, mais noindex et hors plan du site (propriétaire, 10/12/2026).
+    const m = avecCarte(meta(titreU(u), u.description, chemin, true), u)
+    return { meta: usageIndexable(f, u) ? m : { ...m, robots: { index: false, follow: true } }, page: <UsageC c={c} f={f} u={u} /> }
+  }
   // Hub par budget : servi dès qu'il a un modèle à montrer, noindex sous 3 modèles notés (propriétaire, 06/12/2026).
   const b = budgetsServis(c, f).find((x) => x.slug === slug)
   if (b) {
@@ -260,5 +264,5 @@ export const imagesSitemapC = (): Map<string, string[]> => new Map(cartesReponse
 
 export const urlsSitemapC = () => {
   const minces = new Set(mincesC())
-  return gabaritC ? ['/', ...slugsRacineGC().filter((s) => !marquesMincesC(gabaritC!.c, gabaritC!.f).includes(s) && !budgetsMincesC(gabaritC!.c, gabaritC!.f).includes(s) && (s !== prixServi()?.slug || prixServi()!.indexable) && (s !== GUIDES || guidesC().length >= MIN_GUIDES_INDEX)).map((s) => `/${s}`), ...pairesProduitC().map((p) => `/${p.article}/${p.produit}`).filter((u) => !minces.has(u))].map((u) => `${SITE_URL}${u === '/' ? '' : u}`) : []
+  return gabaritC ? ['/', ...slugsRacineGC().filter((s) => !marquesMincesC(gabaritC!.c, gabaritC!.f).includes(s) && !budgetsMincesC(gabaritC!.c, gabaritC!.f).includes(s) && !usagesMincesC(gabaritC!.c, gabaritC!.f).includes(s) && (s !== prixServi()?.slug || prixServi()!.indexable) && (s !== GUIDES || guidesC().length >= MIN_GUIDES_INDEX)).map((s) => `/${s}`), ...pairesProduitC().map((p) => `/${p.article}/${p.produit}`).filter((u) => !minces.has(u))].map((u) => `${SITE_URL}${u === '/' ? '' : u}`) : []
 }

@@ -9,7 +9,7 @@ import type { SectionC } from '@/lib/gc/types'
 import { Mascotte } from '../Mascotte'
 import { Photo, creditsAmbiance, type PhotoAmbiance } from '../Ambiance'
 
-export function TeteListe({ ariane, titre, intro, maj, regles = [], photo }: { ariane: React.ReactNode; titre: string; intro: string; maj?: string; regles?: string[]; photo?: PhotoAmbiance }) {
+export function TeteListe({ ariane, titre, intro, maj, regles = [], perimetre, photo }: { ariane: React.ReactNode; titre: string; intro: string; maj?: string; regles?: string[]; /** Phrase écrite par la niche, à la place de « Règle : … » (10/12/2026). */ perimetre?: string; photo?: PhotoAmbiance }) {
   return (
     <>
       <nav className="ariane" aria-label="Fil d’Ariane">
@@ -20,9 +20,9 @@ export function TeteListe({ ariane, titre, intro, maj, regles = [], photo }: { a
           <h1>{insecables(titre)}</h1>
           <p className="chapo">{insecables(intro)}</p>
           {/* Règle, relevé et crédit : petite liste à pastilles, pas 3 paragraphes de suite (règle du rythme, 09/12/2026). */}
-          {(regles.length > 0 || maj || photo) && (
+          {(regles.length > 0 || perimetre || maj || photo) && (
             <ul className="puces maj-liste">
-              {regles.length > 0 && <li>Règle : {regles.join(' ; ')}.</li>}
+              {perimetre ? <li>{insecables(perimetre)}</li> : regles.length > 0 && <li>Règle : {regles.join(' ; ')}.</li>}
               {maj && <li>{maj}</li>}
               {photo && <li>{creditsAmbiance([photo])}</li>}
             </ul>

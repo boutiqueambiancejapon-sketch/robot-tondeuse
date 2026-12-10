@@ -12,7 +12,7 @@ import type { LienMenu } from '@/niches/types'
  * des caractéristiques : `@prix` (prix du jour, le plus bas des enseignes), `@type` (clé de pose : ust, cf, portable…,
  * avec `egal`) et `@lumiere` (laser, led ou lampe, avec `egal`).
  */
-export type RegleC = { champ: string; min?: number; max?: number; egal?: string; texte: string }
+export type RegleC = { champ: string; min?: number; max?: number; egal?: string; /** Une valeur parmi celles-ci (« berceau » ou « cododo »). */ dans?: string[]; texte: string }
 
 /** Modèles Amazon hors classement montrés sous la grille d'un hub (sans note), filtrés comme la page « autres ». */
 export type AmazonHubC = { format?: 'Portable' | 'Home cinéma'; definition?: '4K' | 'Full HD'; courteFocale?: boolean; prixSous?: number; titre: string; texte: string; ancre: string; /** Texte du bouton vers la page « autres » quand son filtre ne recoupe pas exactement le bloc (paliers de prix). */ lien?: string }
@@ -39,6 +39,21 @@ export type PageUsageC = {
   description: string
   intro: string
   regles: RegleC[]
+  /**
+   * Phrase affichée sous le chapô à la place de « Règle : <textes des règles> » (« Lits cabanes et tipis pour enfant,
+   * au sol ou surélevés. »), quand les textes des règles sont des étiquettes et non des critères lisibles (10/12/2026).
+   */
+  perimetre?: string
+  /**
+   * Sous-hub (propriétaire, 10/12/2026 : « Meilleur lit enfant cabane » sous « Meilleur lit enfant ») : adresse de la page
+   * parente, sans /. Fil d'Ariane et JSON-LD à 3 niveaux ; pastilles des sous-hubs en tête de la parente et des sœurs ;
+   * noindex et hors plan du site sous 3 modèles notés (comme les paliers de budget).
+   */
+  parent?: string
+  /** Sous-hub déjà indexé avant de devenir sous-hub (/lit-cabane, /lit-superpose) : reste indexé même sous 3 modèles notés. */
+  dejaIndexe?: boolean
+  /** Libellé de la pastille dans la rangée des sous-hubs (« Cabane ») ; sinon `court`. */
+  pastille?: string
   /**
    * Hub par taille (« 160x200 ») : seuls les modèles dont le prix a été relevé dans cette taille y entrent, et ce prix
    * remplace celui de la fiche (cartes, tri, données structurées). Sans prix dans la taille, le modèle n'y est pas.
@@ -101,7 +116,7 @@ export type SiteC = {
   gammes: string[][]
   usages: PageUsageC[]
   /** Hubs par budget : produit, caractéristiques comparées, paliers déclarés (adresse gardée, texte en complément). */
-  budgets?: BudgetsNiche & { /** Modèles concernés par les paliers (ex. matelas adulte seulement) ; sans règle, tout le catalogue. */ regles?: RegleC[]; /** Paliers en facettes « Meilleur <produit> à moins de X » (title et H1 de lib/gc/facettes.ts). */ meilleur?: boolean }
+  budgets?: BudgetsNiche & { /** Modèles concernés par les paliers (ex. matelas adulte seulement) ; sans règle, tout le catalogue. */ regles?: RegleC[]; /** Paliers en facettes « Meilleur <produit> à moins de X » (title et H1 de lib/gc/facettes.ts). */ meilleur?: boolean; /** Phrase de périmètre des paliers, « {X} » = le palier (« Matelas adulte à moins de {X} au prix du jour. »). */ perimetre?: string }
   reculs: PageReculC[]
   guide: PageTexteC
   /** texte : sections rédigées en bas de la page marque, avant les sections calculées (règle des 500 mots, 05/12/2026).

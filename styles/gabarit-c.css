@@ -638,3 +638,11 @@
 .gc .g-carte-photo:has(.photo-credit){flex-direction: column; gap: 2px; padding: 6px 4px 4px;}
 .gc .g-carte-photo:has(.photo-credit) img{width: 100%; height: auto; flex: 1 1 auto; min-height: 0; object-fit: contain;}
 .gc .g-carte-photo .photo-credit{position: static; background: none; padding: 0; font-size: 9px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;}
+/* Sous-hubs d'une facette en pastilles (10/12/2026) : jamais la puce du navigateur, elles passent à la ligne sur iPhone. */
+.gc .sous-hubs{margin: 12px 0 4px;}
+.gc .sous-hubs ul{list-style: none; margin: 0; padding: 0 0 4px; display: flex; flex-wrap: wrap; gap: 8px;}
+.gc .sous-hubs li{margin: 0; padding: 0;}
+.gc .sous-hubs li::before, .gc .sous-hubs li::after{content: none;}
+.gc .sous-hubs a{display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid var(--c-ligne); border-radius: 999px; color: var(--c-texte); font-weight: 600; font-size: 14.5px; text-decoration: none; white-space: nowrap;}
+.gc .sous-hubs a:hover{border-color: var(--c-ligne-forte);}
+.gc .sous-hubs a[aria-current]{background: var(--c-nuit); border-color: var(--c-nuit); color: var(--c-blanc);}

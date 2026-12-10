@@ -25,7 +25,11 @@ export const MAJ_PRIX = 'Prix du jour chez Amazon et la Fnac, avec l’heure du 
 export type HubProps = {
   c: SiteC
   f: FichesSite
-  ariane: string
+  ariane: React.ReactNode
+  /** Phrase de périmètre de la liste (remplace « Règle : … »). */
+  perimetre?: string
+  /** Bloc sous l'en-tête, avant la carte réponse (pastilles des sous-hubs). */
+  sousTete?: React.ReactNode
   titre: string
   intro: string
   items: ProduitA[]
@@ -42,13 +46,13 @@ export type HubProps = {
   carte?: CarteReponse | null
 }
 
-export function Hub({ c, f, ariane, titre, intro, items, sujet, regles, avant, apres, sections = [], faq = [], slug = '', carte }: HubProps) {
+export function Hub({ c, f, ariane, perimetre, sousTete, titre, intro, items, sujet, regles, avant, apres, sections = [], faq = [], slug = '', carte }: HubProps) {
   const P = profilC()
   const produit = P.listes?.produit?.(items) ?? c.produit
   const [, des] = produit
   const questions = [...faq, ...faqHub(f, items, sujet, produit)].map((x) => ({ ...x, q: x.q.replace(/\s+\?/, ' ?').replace(/\s{2,}/g, ' ') }))
   const L = P.listes
-  const tete0 = <TeteListe ariane={ariane} titre={titre} intro={intro} regles={regles} photo={L?.photo?.(slug)} maj={items.length ? `${items.length} modèle${items.length > 1 ? 's' : ''}. ${P.majPrix}` : undefined} />
+  const tete0 = <TeteListe ariane={ariane} titre={titre} intro={intro} regles={regles} perimetre={perimetre} photo={L?.photo?.(slug)} maj={items.length ? `${items.length} modèle${items.length > 1 ? 's' : ''}. ${P.majPrix}` : undefined} />
   // Carte réponse des facettes « Meilleur … » (09/12/2026) : sous l'en-tête ; sur grand écran, à côté du « mieux noté ».
   const carteImg = carte ? (
     <div className="hub-carte-reponse">
@@ -58,6 +62,7 @@ export function Hub({ c, f, ariane, titre, intro, items, sujet, regles, avant, a
   const tete = (
     <>
       {tete0}
+      {sousTete}
       {carteImg}
     </>
   )
@@ -71,6 +76,7 @@ export function Hub({ c, f, ariane, titre, intro, items, sujet, regles, avant, a
     return (
       <PageListe barre>
         {tete0}
+        {sousTete}
         {carteImg ? (
           <div className="hub-duo">
             {carteImg}
