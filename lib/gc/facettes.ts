@@ -3,7 +3,8 @@
  * donne la requête de la page (`PageUsageC.requete`). Demande du propriétaire du 09/12/2026 : une page comparative vise
  * l'intention « meilleur », et « Meilleur matelas 180x200 » contient aussi « matelas 180x200 ».
  *   title : « Meilleur matelas 180x200 : 8 modèles de 719 à 4 297 € », sinon « … : 8 modèles dès 719 € », 65 signes au plus ;
- *   H1 : en alternance d'une facette à l'autre, « Meilleur matelas 180x200 » ou « Quel matelas 180x200 choisir ? ».
+ *   H1 : toujours « Meilleur matelas 180x200 », et premier H2 = la question « Quel matelas 180x200 choisir ? »
+ *   (propriétaire 10/12/2026, ~/docs/guide-titres-et-texte.md § 3 : les deux formulations de recherche sont couvertes).
  * Les chiffres sont ceux de la liste affichée (modèles listés, prix du jour dans la taille de la page). Sans requête, la page
  * garde son titre (site vidéoprojecteur).
  */
@@ -31,21 +32,17 @@ export function titreFacette(requete: string, f: FichesSite, items: ProduitA[], 
   return avecSite(t, site)
 }
 
-/** Facettes à requête, dans l'ordre du site (usages puis budgets) : sert à alterner la forme du H1. */
-export function h1Facette(u: PageUsageC, rang: number) {
-  if (!u.requete) return u.titre
-  if (rang < 0) return `Meilleur ${u.requete}`
-  return rang % 2 === 0 ? `Meilleur ${u.requete}` : (u.quel ?? `Quel ${u.requete} choisir ?`)
+/** H1 d'une facette à requête : toujours « Meilleur <requête> » (10/12/2026). Sans requête, le titre de la page. */
+export function h1Facette(u: PageUsageC) {
+  return u.requete ? `Meilleur ${u.requete}` : u.titre
 }
 
 /**
- * Rang d'une facette parmi celles qui ont une requête (usages servis puis budgets servis). Un hub à sous-hubs et ses
- * sous-hubs (« Meilleur lit enfant cabane », 10/12/2026) gardent toujours « Meilleur … » (rang -1) et ne comptent pas
- * dans l'alternance : les H1 des autres facettes ne bougent pas quand un sous-hub apparaît.
+ * Premier H2 d'une page « Meilleur … » : la variante question (« Quel lit cabane choisir pour un enfant ? »). `quel` quand
+ * « Quel <requête> choisir ? » sonne mal ; une page sans requête n'a de question que si la niche l'écrit dans `quel`
+ * et que son H1 commence par « Meilleur ».
  */
-export const rangFacette = (toutes: PageUsageC[], slug: string) => {
-  const famille = (x: PageUsageC) => Boolean(x.parent) || toutes.some((y) => y.parent === x.slug)
-  const u = toutes.find((x) => x.slug === slug)
-  if (u && famille(u)) return -1
-  return toutes.filter((x) => x.requete && !famille(x)).findIndex((x) => x.slug === slug)
+export function questionFacette(u: PageUsageC): string | null {
+  if (u.requete) return u.quel ?? `Quel ${u.requete} choisir ?`
+  return u.quel && /^Meilleure?s?\s/.test(u.titre) ? u.quel : null
 }

@@ -16,6 +16,7 @@ import { OffresFlash } from '@/components/alertes/Alertes'
 import { niche } from '@/niche.config'
 import type { CarteReponse } from '@/lib/gc/carte-reponse'
 import { CarteReponseImage } from '../CarteReponseImage'
+import { insecables } from '@/lib/gc/insecables'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? `https://${niche.domain}`
 import { BarreListe, ComparatifListe, ComplementListe, OutilListe, RecoListe, SectionsBandes, TroisListe } from '../HubCro'
@@ -44,9 +45,11 @@ export type HubProps = {
   slug?: string
   /** Carte réponse de la page (facettes « Meilleur … »), affichée sous l'en-tête. */
   carte?: CarteReponse | null
+  /** Premier H2 des pages « Meilleur … » : la variante question (« Quel lit cabane choisir pour un enfant ? »), 10/12/2026. */
+  question?: string | null
 }
 
-export function Hub({ c, f, ariane, perimetre, sousTete, titre, intro, items, sujet, regles, avant, apres, sections = [], faq = [], slug = '', carte }: HubProps) {
+export function Hub({ c, f, ariane, perimetre, sousTete, titre, intro, items, sujet, regles, avant, apres, sections = [], faq = [], slug = '', carte, question }: HubProps) {
   const P = profilC()
   const produit = P.listes?.produit?.(items) ?? c.produit
   const [, des] = produit
@@ -59,11 +62,21 @@ export function Hub({ c, f, ariane, perimetre, sousTete, titre, intro, items, su
       <CarteReponseImage slug={slug} carte={carte} jsonLd={{ siteUrl: SITE_URL }} />
     </div>
   ) : null
+  // Premier H2 (10/12/2026) : au-dessus de la liste, pas collé à la carte réponse qui porte déjà la question.
+  // Une phrase sous la question : jamais deux intertitres de suite (le comparatif suit sur les longues listes).
+  const annonce = items.length > 12 ? `Les 6 premiers en un tableau, puis les ${items.length} modèles à filtrer par budget.` : items.length > 1 ? `Les ${items.length} modèles de la page, à filtrer par budget et à trier par note ou par prix.` : null
+  const h2Question = question ? (
+    <>
+      <h2 className="hub-question">{insecables(question)}</h2>
+      {annonce && <p className="hub-question-annonce">{insecables(annonce)}</p>}
+    </>
+  ) : null
   const tete = (
     <>
       {tete0}
       {sousTete}
       {carteImg}
+      {h2Question}
     </>
   )
   const grille = items.length > 0 && <ListeFiltrable cartes={items.map((x) => carteProduit(f, x))} groupes={groupesHub(f, items)} tri="notes" comparer={donneesComparateur(f, items)} />
@@ -85,6 +98,7 @@ export function Hub({ c, f, ariane, perimetre, sousTete, titre, intro, items, su
         ) : (
           <RecoListe f={f} items={items} />
         )}
+        {h2Question}
         {long && comparatif}
         {grille}
         {avant}
