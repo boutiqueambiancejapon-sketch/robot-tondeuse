@@ -2,6 +2,14 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 10/12/2026, jeudi 8 h 15 (heure de Paris) — Rédaction vidéoprojecteur
+
+- **Search Console** (base `vp`, 6 au 9/12) : 482 impressions, 0 clic. Pages : Samsung 106 (position 25,5), 4K 75 (41), plafond 59 (38), classement 46 (35 ; « meilleur videoprojecteur » 15,5). Aucune page en position 4 à 20 avec du volume : le classement et le 4K, retouchés hier, attendent 7 jours.
+- **Plafond** (`/videoprojecteur-plafond`, 59 impressions sur « projecteur plafond » et « videoprojecteur plafond ») : title avant « Vidéoprojecteur à fixer au plafond : 15 modèles dès 199 € », après « Vidéoprojecteur au plafond : 15 modèles dès 199 € » (48 signes) ; méta réécrite ; chapô qui nomme d'abord le BenQ TK705i (8,5/10) ; 2 H2 en questions (bruit au-dessus du canapé, image projetée sur le plafond). Gabarit C : champ `reponse` ajouté aux pages « recul ».
+- **Page neuve** `/guides/bruit-videoprojecteur` (thème Comprendre, ~1 000 mots) : 23 fiches sur 30 donnent un niveau sonore, de 24 à 36 dB en mode normal ; tableau normal/éco (Epson, BenQ, ViewSonic) relu sur les fiches le 10/12 ; XGIMI mesure les Mira en « mode faible bruit » ; graphe, carte réponse, FAQ. Intention passée à « servie ».
+- Contrôles : types, 689 tests, `source-check`, lint 0 erreur, construction, `apres-build` (85 pages, 0 erreur bloquante). Étiquette `sauvegarde-20261210-vp-plafond-bruit`.
+- **Suite (moi)** : Search Console du classement, du 4K et du plafond vers le 16/12 ; page neuve suivante : `poids-videoprojecteur` ou une « alternative au BenQ TK705i ». **Moteur produits** : H2 « Questions fréquentes » sans sujet sur les 8 guides VP (alerte `faq-h2-sujet`).
+
 ## 09/12/2026, mercredi 9 h 45 (heure de Paris) — Moteur produits (retours iPhone du propriétaire, site literie)
 
 - **Décision** : la carte réponse existe en deux images tirées du même dessin, large (partage, ordinateur) et 5:4 (iPhone, sous 640 px) ; la réponse ne se coupe qu'entre deux groupes (« 5 à 7 | sur 10 »), sa taille suit la place, la mascotte est centrée sur elle. Fait sur les 7 cartes literie et la carte du site vidéoprojecteur (`lib/gc/carte-reponse.ts`, `app/img/reponse`).
