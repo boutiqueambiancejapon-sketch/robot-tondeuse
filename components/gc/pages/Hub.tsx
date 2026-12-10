@@ -63,7 +63,14 @@ export function Hub({ c, f, ariane, perimetre, sousTete, titre, intro, items, su
     </div>
   ) : null
   // Premier H2 (10/12/2026) : au-dessus de la liste, pas collé à la carte réponse qui porte déjà la question.
-  const h2Question = question ? <h2 className="hub-question">{insecables(question)}</h2> : null
+  // Une phrase sous la question : jamais deux intertitres de suite (le comparatif suit sur les longues listes).
+  const annonce = items.length > 12 ? `Les 6 premiers en un tableau, puis les ${items.length} modèles à filtrer par budget.` : items.length > 1 ? `Les ${items.length} modèles de la page, à filtrer par budget et à trier par note ou par prix.` : null
+  const h2Question = question ? (
+    <>
+      <h2 className="hub-question">{insecables(question)}</h2>
+      {annonce && <p className="hub-question-annonce">{insecables(annonce)}</p>}
+    </>
+  ) : null
   const tete = (
     <>
       {tete0}

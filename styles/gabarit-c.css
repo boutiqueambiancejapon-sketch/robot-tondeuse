@@ -528,7 +528,8 @@
    « 3 modèles » en fin de guide avec le hub et l'envoi par e-mail, fiche récap à recevoir. Couleurs du thème seulement. */
 .gc .g-carte-actions{display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 4px;}
 .gc .g-carte-actions .btn{margin-top: 0;}
-.gc .hub-question{margin: 18px 0 10px; font-size: clamp(1.2rem, 1.05rem + .6vw, 1.5rem); line-height: 1.25;}
+.gc .hub-question-annonce{margin: 0 0 14px;}
+.gc .hub-question{margin: 18px 0 6px; font-size: clamp(1.2rem, 1.05rem + .6vw, 1.5rem); line-height: 1.25;}
 .gc .hub-carte-reponse{margin: 4px 0 18px;}
 /* Facettes : carte réponse et « mieux noté » côte à côte sur grand écran (pas de vide à droite de la carte). */
 .gc .hub-duo{display: grid; gap: 18px; margin: 4px 0 18px;}
