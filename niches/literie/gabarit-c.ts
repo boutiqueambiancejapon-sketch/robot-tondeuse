@@ -109,6 +109,7 @@ export const gabaritC: SiteC = {
     {
       slug: 'lit-enfant',
       court: 'Lits enfant',
+      pastille: 'Tous les lits enfant',
       sujet: 'enfant',
       tuile: 'Bois, coffre, cabane',
       ancre: 'famille=lit',
@@ -239,6 +240,7 @@ export const gabaritC: SiteC = {
     {
       slug: 'lit-bebe',
       court: 'Lit bébé',
+      pastille: 'Tous les lits bébé',
       sujet: 'bébé',
       tuile: 'À barreaux, évolutif, berceau',
       ancre: 'public=bebe',

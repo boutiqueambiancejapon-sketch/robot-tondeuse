@@ -15,7 +15,7 @@ export function PastillesSousHubs({ c, f, u }: { c: SiteC; f: FichesSite; u: Pag
   const parent = c.usages.find((x) => x.slug === parentSlug)
   const enfants = sousHubsC(c, f, parentSlug)
   if (!parent || !enfants.length) return null
-  const liens = [{ slug: parent.slug, label: `Tous les ${parent.court.toLowerCase()}` }, ...enfants.map((x) => ({ slug: x.slug, label: x.pastille ?? x.court }))]
+  const liens = [{ slug: parent.slug, label: parent.pastille ?? `Tous les ${parent.court.toLowerCase()}` }, ...enfants.map((x) => ({ slug: x.slug, label: x.pastille ?? x.court }))]
   return (
     <nav className="sous-hubs" aria-label={`${parent.court} : choisir un type`}>
       <ul className="pastilles-liens">

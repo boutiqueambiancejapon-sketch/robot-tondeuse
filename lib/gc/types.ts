@@ -52,7 +52,7 @@ export type PageUsageC = {
   parent?: string
   /** Sous-hub déjà indexé avant de devenir sous-hub (/lit-cabane, /lit-superpose) : reste indexé même sous 3 modèles notés. */
   dejaIndexe?: boolean
-  /** Libellé de la pastille dans la rangée des sous-hubs (« Cabane ») ; sinon `court`. */
+  /** Libellé de la pastille dans la rangée des sous-hubs (« Cabane », « Tous les lits bébé » pour la parente) ; sinon `court`. */
   pastille?: string
   /**
    * Hub par taille (« 160x200 ») : seuls les modèles dont le prix a été relevé dans cette taille y entrent, et ce prix
