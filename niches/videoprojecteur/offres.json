@@ -1,5 +1,5 @@
 {
- "releve": "2026-12-10T19:11Z",
+ "releve": "2026-12-10T23:07Z",
  "produits": {
   "benq-tk705i": {
    "fnac": {
@@ -40,12 +40,12 @@
   "benq-w2720i": {
    "fnac": {
     "prix": 1699,
-    "url": "https://www.awin1.com/pclick.php?p=45438513809&a=1112904&m=12665",
+    "url": "https://www.awin1.com/pclick.php?p=45436121964&a=1112904&m=12665",
     "nom": "Vidéoprojecteur LED BenQ W2720i 4K UHD Noir",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/7a/90/8d/26054778/1505-1/tsp20260611070700/Videoprojecteur-LED-BenQ-W2720i-4K-UHD-Noir.jpg",
     "ean": "4718755094507",
     "date": "2026-12-10",
-    "livraison": 7.99,
+    "livraison": 0,
     "stock": true
    }
   },
