@@ -1,5 +1,5 @@
 {
- "releve": "2026-12-10T15:09Z",
+ "releve": "2026-12-10T19:11Z",
  "produits": {
   "benq-tk705i": {
    "fnac": {
@@ -40,12 +40,12 @@
   "benq-w2720i": {
    "fnac": {
     "prix": 1699,
-    "url": "https://www.awin1.com/pclick.php?p=45436121964&a=1112904&m=12665",
+    "url": "https://www.awin1.com/pclick.php?p=45438513809&a=1112904&m=12665",
     "nom": "Vidéoprojecteur LED BenQ W2720i 4K UHD Noir",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/7a/90/8d/26054778/1505-1/tsp20260611070700/Videoprojecteur-LED-BenQ-W2720i-4K-UHD-Noir.jpg",
     "ean": "4718755094507",
     "date": "2026-12-10",
-    "livraison": 0,
+    "livraison": 7.99,
     "stock": true
    }
   },
@@ -159,7 +159,7 @@
   },
   "xgimi-aura-2": {
    "fnac": {
-    "prix": 5418.53,
+    "prix": 5270.73,
     "url": "https://www.awin1.com/pclick.php?p=45438623012&a=1112904&m=12665",
     "nom": "Vidéoprojecteur Laser Xgimi Aura 2 Beige",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/6a/e9/6e/24045930/1505-1/tsp20260324185552/Videoprojecteur-Laser-Xgimi-Aura-2-Beige.jpg",
