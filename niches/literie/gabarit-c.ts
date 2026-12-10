@@ -29,7 +29,7 @@ export const gabaritC: SiteC = {
       { href: '/marques-matelas', label: 'Marques' },
       { href: '/mentions-legales', label: 'Mentions légales' },
     ],
-    texte: 'Les boutons « Voir chez Tediber », « Voir chez lematelas.fr », « Voir chez Doolit » et « Voir chez Mon Lit Cabane » mènent aux sites des marchands. Le site n’a aucun lien partenaire avec eux pour l’instant : il ne touche rien sur vos achats, et cela ne change ni les notes ni l’ordre.',
+    texte: 'Les boutons « Voir chez Mon Lit Cabane » sont des liens partenaires : si vous achetez, le site touche une commission, sans surcoût pour vous. Les boutons « Voir chez Tediber », « Voir chez lematelas.fr » et « Voir chez Doolit » mènent aux sites des marchands sans lien partenaire. Aucun lien ne change les notes ni l’ordre des matelas.',
   },
   accueil: {
     title: 'Quel matelas choisir ?',
