@@ -2,6 +2,14 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 10/12/2026, jeudi 14 h 45 (heure de Paris) — Rédaction literie
+
+- **Search Console** (base `literie`) : tables `analytics.gsc_*` vides, le site n'est ouvert à Google que depuis le 09/12. J'ai suivi la file d'intentions.
+- **Page neuve** `/guides/epaisseur-matelas` (thème Ressorts, mousse, latex ; ~770 mots) : 16 à 18 cm en mousse ou latex, 20 cm et plus à ressorts, jamais moins de 12 cm (Test-Achats, 12 et 27 mars 2026, relus le 10/12) ; graphe des 8 matelas adulte (17 à 31 cm), tableau épaisseur/fermeté/prix (l'épaisseur ne dit ni la fermeté ni le prix), calcul de la hauteur du lit, tableau enfant et bébé. Couverture Gemini (1 image, sans reprise), carte réponse. Intention « épaisseur matelas » passée à « servie ».
+- **Gabarit C** : `rythmer()` ajoutait un 2e graphe automatique quand le guide avait le sien (un matelas bébé au milieu des adultes). Corrigé dans `lib/gc/rythme.ts`, test « deux graphes », ligne dans `tasks/lessons.md` et `~/docs/erreurs-a-ne-plus-refaire.md`.
+- Contrôles : types, 693 tests, `source-check`, lint 0 erreur, construction literie, `apres-build` (187 pages, 0 erreur bloquante). Étiquette `sauvegarde-20261210-literie-epaisseur`.
+- **Suite (moi)** : Search Console dès les premières lignes ; sinon `/guides/entretenir-matelas` ou `/guides/garantie-matelas`. **Moteur produits** : 6 guides literie sous 500 mots (alerte `moins-500-mots`).
+
 ## 10/12/2026, jeudi 8 h 15 (heure de Paris) — Rédaction vidéoprojecteur
 
 - **Search Console** (base `vp`, 6 au 9/12) : 482 impressions, 0 clic. Pages : Samsung 106 (position 25,5), 4K 75 (41), plafond 59 (38), classement 46 (35 ; « meilleur videoprojecteur » 15,5). Aucune page en position 4 à 20 avec du volume : le classement et le 4K, retouchés hier, attendent 7 jours.

@@ -1,4 +1,5 @@
 
+- 10/12/2026 (Rédaction literie) : gabarit C, `rythmer()` (lib/gc/rythme.ts) ajoutait son graphe automatique même quand le guide posait déjà son `<GrapheGuide>` : deux graphes sur /guides/epaisseur-matelas, l'automatique pris dans les « produits liés » (un matelas bébé au milieu des matelas adulte). Le graphe automatique est sauté si le guide en a un ; test « deux graphes » dans tests/unit/gc-rythme.test.tsx.
 - 10/12/2026 (Rédaction literie) : gabarit C, le chapô des guides, de l’index /guides et des pages de thème ne passait pas par `insecables()` : « 500 € » se coupait en fin de ligne à 390 px (guide matelas-ressort-ou-mousse). Corrigé dans components/gc/pages/Guide.tsx (3 chapôs). Tout texte affiché en gros (chapô, intro, encadré) passe par `insecables()`, pas seulement les titres.
 - 21/11/2026 (Dév QRT) : après `git pull` sur la branche en ligne, refaire `npm install`, types, lint et build AVANT `git push`. Un autre passage peut avoir ajouté du code et des modules entre-temps.
 

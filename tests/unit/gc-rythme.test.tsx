@@ -49,6 +49,8 @@ describe.each(sitesC)('rythme des guides : %s', (site, s) => {
     for (let i = 0; i + 1 < bandes.length; i += 2) expect(/<(?!Bande\b|Etape\b)[A-Z][A-Za-z]*\b/.test(bandes[i] + bandes[i + 1]), `sections ${i + 1}-${i + 2}`).toBe(true)
     for (const id of [...out.matchAll(/<CarteGuide id="([^"]+)"/g)].map((m) => m[1])) expect(tous.some((x) => x.p.id === id), id).toBe(true)
     expect(new Set([...out.matchAll(/<CarteGuide id="([^"]+)"/g)].map((m) => m[1])).size).toBe((out.match(/<CarteGuide /g) ?? []).length)
+    // 10/12/2026 : un guide qui pose son propre graphe n'en reçoit pas un second, automatique.
+    expect((out.match(/<GrapheGuide /g) ?? []).length, 'deux graphes').toBeLessThan(2)
   })
 })
 
