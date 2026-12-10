@@ -331,7 +331,14 @@ export const profil: ProfilC = {
       ? `Avis ${nom} : prix du jour, fermeté sur une échelle commune, points forts, défauts, nuits d’essai et garantie.`
       : `Avis ${nom} : prix du jour, dimensions, points forts, défauts, essai et garantie selon le marchand.`,
   criteresMarque: 'fermeté sur une échelle commune, nuits d’essai, retour, garantie',
-  mentionLiens: 'Liens simples vers le marchand : le site ne touche aucune commission sur cet achat.',
+  // Mon Lit Cabane en lien partenaire depuis le 10/12/2026 (niches/literie/marchands.ts) : la mention dit vrai pour les
+  // marchands affichés dans le bloc, jamais « aucune commission » à côté d'un lien partenaire.
+  mentionLiens: (ms) => {
+    const part = ms.filter((m) => marchandDe(m)?.affilie)
+    if (!part.length) return 'Liens simples vers le marchand : le site ne touche aucune commission sur cet achat.'
+    if (part.length === ms.length) return 'Lien partenaire : si vous achetez, le site touche une commission, sans surcoût pour vous.'
+    return `Lien ${part.join(', ')} partenaire (commission pour le site, sans surcoût pour vous) ; les autres liens sont simples, sans commission.`
+  },
   majPrix: 'Prix relevés sur le site de chaque marchand, avec la date du relevé, dans la taille indiquée.',
   groupe: (p) => {
     const pub = String(p.caracteristiques.public ?? '')
