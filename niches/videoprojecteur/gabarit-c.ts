@@ -379,13 +379,20 @@ export const gabaritC: SiteC = {
       slug: 'videoprojecteur-plafond',
       court: 'Au plafond',
       sujet: 'à fixer au plafond',
-      titre: 'Vidéoprojecteur à fixer au plafond',
-      description: 'Les vidéoprojecteurs du site dont la fiche officielle prévoit la fixation au plafond, avec la taille d’image selon le recul.',
+      // Search Console 06-09/12/2026 : « projecteur plafond » et « videoprojecteur plafond » (44 impressions, position 35 à 43) ;
+      // l'ancien titre « … à fixer au plafond » séparait les deux mots. « projecteur image plafond » : position 4,5.
+      titre: 'Vidéoprojecteur au plafond',
+      reponse: 'à fixer au plafond',
+      description: 'Vidéoprojecteur au plafond : les modèles dont la fiche prévoit la fixation, la distance au mur pour 100 pouces et le prix du jour Amazon et Fnac.',
       intro: 'Fixé au plafond, le projecteur libère la table basse. Entrent ici les modèles dont la fiche prévoit la fixation au plafond (projection inversée) et qui donnent 80 pouces ou plus à 3 m.',
       distances: [2.5, 3, 3.5, 4],
       decide: [3],
       pose: 'plafond',
-      sections: [{ h2: 'Que prévoir avant de percer ?', p: ['Un support adapté (vérifiez s’il est fourni), une prise au plafond et un câble HDMI assez long. Le poids publié sur chaque fiche dit quel support prendre.'] }],
+      sections: [
+        { h2: 'Que prévoir avant de percer ?', p: ['Un support adapté (vérifiez s’il est fourni), une prise au plafond et un câble HDMI assez long. Le poids publié sur chaque fiche dit quel support prendre.'] },
+        { h2: 'Le ventilateur s’entend-il au-dessus du canapé ?', p: ['Oui, si le projecteur est fixé juste au-dessus des têtes. Les fiches officielles annoncent 26 dB pour le BenQ TK705i et 32 dB pour l’Epson EH-TW7100 en mode normal : 6 dB d’écart, qui s’entendent dans un dialogue calme.', 'Fixez-le plutôt au-dessus du mur du fond et réglez la taille avec le zoom. Le XGIMI Horizon S Max et le Valerion VisionMaster Pro2 ne publient aucun niveau sonore.'] },
+        { h2: 'Peut-on projeter l’image sur le plafond ?', p: ['Oui, avec un projecteur orientable posé au sol ou sur une table de nuit, pour un film allongé. Le Samsung The Freestyle 2 pivote sur son socle et pèse 0,8 kg, mais reste en 1080p. Cette liste garde les projecteurs fixés au plafond et tournés vers le mur.'] },
+      ],
     },
   ],
   guide: {

@@ -101,7 +101,7 @@ export function ReculC({ c, f, r }: { c: SiteC; f: FichesSite; r: PageReculC }) 
       <p className="sources">Diagonale au plus grand angle, calculée avec le rapport de projection publié et bornée par la taille d’image maximale annoncée.</p>
     </section>
   )
-  return <Hub c={c} f={f} ariane={`Recul : ${r.court}`} titre={r.titre} intro={r.intro} items={items} sujet={r.sujet ?? `avec ${r.court.toLowerCase()} de recul`} avant={tableau} sections={r.sections} faq={r.faq} />
+  return <Hub c={c} f={f} ariane={`Recul : ${r.court}`} titre={r.titre} intro={r.reponse ? `${reponseListe(f, items, r.reponse, c.produit)} ${r.intro}`.trim() : r.intro} items={items} sujet={r.sujet ?? `avec ${r.court.toLowerCase()} de recul`} avant={tableau} sections={r.sections} faq={r.faq} />
 }
 
 export function MarqueC({ c, f, id }: { c: SiteC; f: FichesSite; id: string }) {

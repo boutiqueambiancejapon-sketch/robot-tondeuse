@@ -77,6 +77,8 @@ export type PageReculC = {
   /** mur : ultra courte focale seulement ; salon : les autres ; plafond : fixation au plafond publiée. */
   pose: 'mur' | 'salon' | 'plafond'
   sections: SectionC[]
+  /** Complément du pluriel pour la réponse calculée en tête du chapô (« au plafond »), comme sur les pages d'usage. */
+  reponse?: string
   sujet?: string
   faq?: FaqC[]
   ancre?: string
