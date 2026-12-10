@@ -166,6 +166,8 @@ export function hubsBudgetC(c: SiteC, f: FichesSite): PageUsageC[] {
       ...(h.ancre !== undefined ? { ancre: h.ancre } : {}),
       regles: [{ champ: '@prix', max: h.max - 0.01, texte: `prix du jour sous ${X}, au dernier relevé` }, ...(b.regles ?? [])],
       amazon: { prixSous: h.max, titre: `Les autres ${b.des} à moins de ${X} sur Amazon`, texte: b.texteAmazon ?? TEXTE_AMAZON, ancre: filtre ? aFiltre.ancre! : '', ...(h.max !== aFiltre?.max ? { lien: filtre ? `Voir les modèles Amazon jusqu’à ${euros(aFiltre.max)}` : 'Voir tous les modèles vendus sur Amazon' } : {}) },
+      // Question du premier H2 si le titre du palier est en « Meilleur … » (10/12/2026) ; la facette la reprend.
+      quel: `Quel ${b.un} choisir à moins de ${X} ?`,
       sections: h.sections,
       faq: h.faq,
       ...(b.perimetre ? { perimetre: b.perimetre.replace('{X}', X) } : {}),

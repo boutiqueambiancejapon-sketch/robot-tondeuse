@@ -1,8 +1,8 @@
-/** Pages facettes du site literie en « Meilleur … » (propriétaire, 09/12/2026) : title, H1 alterné, requête dans l'intro. */
+/** Pages facettes du site literie en « Meilleur … » (propriétaire, 09/12/2026) : title, H1 « Meilleur … », premier H2 en question, requête dans l'intro. */
 import { describe, expect, it } from 'vitest'
 import { SITES } from '@/niches'
 import { budgetsServis, listeUsage, usagesServis } from '@/lib/gc/donnees'
-import { h1Facette, rangFacette, titreFacette } from '@/lib/gc/facettes'
+import { h1Facette, questionFacette, titreFacette } from '@/lib/gc/facettes'
 import type { SiteC } from '@/lib/gc/types'
 import type { FichesSite } from '@/niches/types'
 
@@ -29,10 +29,14 @@ describe('facettes literie', () => {
     const t = titreFacette('matelas 180x200', f, listeUsage(f, c.usages.find((u) => u.slug === 'matelas-180x200')!), 'Quel matelas choisir')
     expect(t).toMatch(/^Meilleur matelas 180x200 : \d+ modèles de [\d\s]+ à [\d\s]+ €/)
   })
-  it('H1 alterné : mot-clé seul et question', () => {
-    const h = toutes.map((u) => h1Facette(u, rangFacette(toutes, u.slug)))
-    expect(h.filter((x) => x.startsWith('Meilleur ')).length).toBeGreaterThan(5)
-    expect(h.filter((x) => x.startsWith('Quel ') && x.endsWith('?')).length).toBeGreaterThan(5)
-    for (const x of h) expect(x).not.toMatch(/\d+ modèles/)
+  it('H1 « Meilleur <requête> » et premier H2 en question (10/12/2026)', () => {
+    for (const u of toutes) {
+      expect(h1Facette(u)).toBe(`Meilleur ${u.requete}`)
+      const q = questionFacette(u)
+      expect(q, u.slug).toMatch(/^(Quel|Quelle|Berceau ou cododo)\b.*\?$/)
+      expect(q!.length, q!).toBeLessThanOrEqual(70)
+      expect(q).not.toMatch(/\d+ modèles/)
+    }
+    expect(questionFacette(toutes.find((u) => u.slug === 'lit-cabane')!)).toBe('Quel lit cabane choisir pour un enfant ?')
   })
 })

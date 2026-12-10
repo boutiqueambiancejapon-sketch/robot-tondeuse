@@ -7,7 +7,8 @@ describe('insecables', () => {
     expect(insecables('100 nuits d’essai, 1 090 €')).toBe('100 nuits d’essai, 1 090 €')
   })
   it('soude le nombre au mot suivant et les groupes « 4 sur 10 », « 60 à 90 » (propriétaire, 09/12)', () => {
-    expect(insecables('Quel matelas choisir ? 5 questions avant d’acheter')).toBe('Quel matelas choisir ? 5\u00a0questions avant d’acheter')
+    expect(insecables('Quel matelas choisir ? 5 questions avant d’acheter')).toBe('Quel matelas choisir\u202f? 5\u00a0questions avant d’acheter')
+    expect(insecables('Quel lit cabane choisir pour un enfant ?')).toBe('Quel lit cabane choisir pour un enfant\u202f?')
     expect(insecables('les 3 meilleurs')).toBe('les 3\u00a0meilleurs')
     expect(insecables('noté 4 sur 10, de 60 à 90 kg')).toBe('noté 4\u00a0sur\u00a010, de 60\u00a0à\u00a090\u00a0kg')
   })

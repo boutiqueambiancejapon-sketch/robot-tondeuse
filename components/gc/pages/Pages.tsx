@@ -5,8 +5,8 @@ import { majC } from '@/lib/ga/format'
 import Link from 'next/link'
 import { produitsA } from '@/lib/ga/donnees'
 import { carteAutre, carteProduit, donneesComparateur } from '@/lib/gc/cartes'
-import { tientRegleC, adresseMarqueC, autresMarqueC, budgetsServis, listeRecul, listeUsage, marquesServiesC, produitsMarqueC, usagesServis, valeursSalon } from '@/lib/gc/donnees'
-import { h1Facette, rangFacette } from '@/lib/gc/facettes'
+import { tientRegleC, adresseMarqueC, autresMarqueC, listeRecul, listeUsage, marquesServiesC, produitsMarqueC, valeursSalon } from '@/lib/gc/donnees'
+import { h1Facette, questionFacette } from '@/lib/gc/facettes'
 import { carteFacette, faqHub, reponseListe, sectionsBudget } from '@/lib/gc/hub'
 import { sectionsIndexMarques, sectionsMarque } from '@/lib/gc/marque-texte'
 import { imageA, metres } from '@/lib/gc/salon'
@@ -58,8 +58,8 @@ export function ClassementC({ c, f }: { c: SiteC; f: FichesSite }) {
 }
 
 export function UsageC({ c, f, u }: { c: SiteC; f: FichesSite; u: PageUsageC }) {
-  // Facette à requête (propriétaire 09/12/2026) : H1 alterné « Meilleur … » / « Quel … choisir ? » d'une facette à l'autre.
-  const titre = u.requete ? h1Facette(u, rangFacette([...usagesServis(c, f), ...budgetsServis(c, f)], u.slug)) : u.titre
+  // Page « Meilleur … » (propriétaire 10/12/2026) : H1 « Meilleur X », premier H2 « Quel X choisir ? ».
+  const titre = h1Facette(u)
   const items = listeUsage(f, u)
   // Hubs par budget : leur intro calculée nomme déjà le meilleur du palier.
   const intro = u.budget === undefined && u.reponse ? `${reponseListe(f, items, u.reponse, c.produit)} ${u.intro}`.trim() : u.intro
@@ -68,7 +68,7 @@ export function UsageC({ c, f, u }: { c: SiteC; f: FichesSite; u: PageUsageC }) 
           {u.amazon && <AmazonHub c={c} f={f} a={u.amazon} />}
           {u.budget !== undefined && <LiensBudgets c={c} f={f} sauf={u.slug} titre="Les autres budgets" />}
         </>
-      } sections={u.sections} faq={u.faq} slug={u.slug} carte={carteFacette(items, u)} />
+      } sections={u.sections} faq={u.faq} slug={u.slug} carte={carteFacette(items, u)} question={questionFacette(u)} />
 }
 
 export function ReculC({ c, f, r }: { c: SiteC; f: FichesSite; r: PageReculC }) {

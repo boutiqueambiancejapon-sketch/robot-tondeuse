@@ -30,11 +30,14 @@ export type PageUsageC = {
   titre: string
   /**
    * Requête de la facette (« matelas 180x200 », « lit cabane ») : title « Meilleur <requête> : 8 modèles de 719 à 4 297 € »
-   * et H1 alterné « Meilleur <requête> » / « Quel <requête> choisir ? » (lib/gc/facettes.ts, propriétaire 09/12/2026).
+   * H1 « Meilleur <requête> » et premier H2 « Quel <requête> choisir ? » (lib/gc/facettes.ts, propriétaire 10/12/2026).
    * L'intro doit la contenir telle quelle (test de la niche). Sans elle, `titre` sert au title et au H1.
    */
   requete?: string
-  /** Forme question du H1 quand « Quel <requête> choisir ? » sonne mal (« Quel matelas choisir pour dormir sur le côté ? »). */
+  /**
+   * Premier H2 des pages « Meilleur … », en question, quand « Quel <requête> choisir ? » sonne mal (« Quel matelas choisir
+   * pour dormir sur le côté ? »). Sans requête, il ne s'affiche que si `titre` commence par « Meilleur ».
+   */
   quel?: string
   description: string
   intro: string
