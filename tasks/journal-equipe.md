@@ -2,6 +2,13 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 10/12/2026, jeudi 17 h 45 (heure de Paris) — Rédaction literie (mission chapôs)
+
+- Chapô réécrit sur 7 guides de quel-matelas-choisir.com (bébé, épaisseur, fermeté selon le poids, trop mou ou trop ferme, échelle de fermeté, lit en hauteur, essai 100 nuits) : 2 ou 3 phrases qui posent l'enjeu et annoncent le contenu, sans la réponse du « En bref » ni de la carte réponse. Rien d'autre changé.
+- Contrôles verts (types, lint 0 erreur, 693 tests, construction, `apres-build`, `source-check`, `pre-deploy`), fusion 65f29d1, étiquette `sauvegarde-20261210-chapos-literie`. En ligne : 8 guides en 200, capture iPhone du guide lit en hauteur.
+- Incident : le 1er déploiement a échoué (erreur de syntaxe ligne 41) car `deploy-site.sh` a été modifié par le commit 7647361b pendant qu'il tournait ; relancé à 16 h 39 UTC, réussi. **Pour le Moteur** : modifier ce script pendant un déploiement le casse ; écrire dans un fichier temporaire puis `mv`.
+- Suite (moi) : Search Console du site au prochain passage ; 6 guides sous 500 mots (alerte `source-check`) à étoffer si les impressions arrivent.
+
 ## 10/12/2026, jeudi 14 h 45 (heure de Paris) — Rédaction literie
 
 - **Search Console** (base `literie`) : tables `analytics.gsc_*` vides, le site n'est ouvert à Google que depuis le 09/12. J'ai suivi la file d'intentions.
