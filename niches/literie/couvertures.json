@@ -27,6 +27,13 @@
     "date": "2026-12-09",
     "modele": "gemini-3.1-flash-image"
   },
+  "matelas-ressort-ou-mousse": {
+    "alt": "Chambre en bleu nuit et crème le soir, deux matelas posés côte à côte sur un lit en bois clair, l’un ouvert sur un rang de ressorts ensachés, l’autre coupé en tranche sur des couches de mousse ; Lolo le loir, dessiné, assis entre les deux, appuie une patte sur chaque matelas pour comparer.",
+    "largeur": 1200,
+    "hauteur": 800,
+    "date": "2026-12-10",
+    "modele": "gemini-3.1-flash-image"
+  },
   "matelas-trop-mou-ou-trop-ferme": {
     "alt": "Lit défait le soir, lampe de chevet allumée ; Lolo le loir, dessiné, allongé sur le dos sur un matelas qui s'enfonce, glisse une patte sous le creux de ses reins pour tester la fermeté.",
     "largeur": 1200,

@@ -58,7 +58,7 @@ export async function GuideArticleC({ f, g, content, tous, siteUrl, siteName, th
             <header className="g-tete">
               <h1>{insecables(g.h1 ?? g.title)}</h1>
               {carte && <CarteReponseImage slug={g.slug} carte={carte} />}
-              <p className="chapo">{g.chapo ?? g.description}</p>
+              <p className="chapo">{insecables(g.chapo ?? g.description)}</p>
               <p className="maj">
                 {pilier && !g.updatedAt ? 'Prix relevés le ' : 'Mis à jour le '}
                 {dateFr(maj)}
@@ -115,7 +115,7 @@ export function GuidesIndexC({ guides, themes, titre, intro }: { guides: Guide[]
         </nav>
         <header className="g-tete">
           <h1>{insecables(titre)}</h1>
-          <p className="chapo">{intro}</p>
+          <p className="chapo">{insecables(intro)}</p>
         </header>
         <Rubriques themes={themes} />
         <Bento items={recents(tous.filter((x) => !x.duel)).concat(recents(tous.filter((x) => x.duel)))} />
@@ -145,7 +145,7 @@ export function ThemeC({ s, siteUrl, tous = [] }: { s: ThemeServi; siteUrl: stri
         </nav>
         <header className="g-tete">
           <h1>{insecables(s.t.titre)}</h1>
-          <p className="chapo">{s.t.intro[0]}</p>
+          <p className="chapo">{insecables(s.t.intro[0])}</p>
         </header>
         {tous.length ? <Rubriques themes={tous} actif={s.t.slug} /> : null}
         <Bento items={recents(s.items)} desc />
