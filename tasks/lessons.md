@@ -1,4 +1,5 @@
 
+- 10/12/2026 (Rédaction literie) : gabarit C, le chapô des guides, de l’index /guides et des pages de thème ne passait pas par `insecables()` : « 500 € » se coupait en fin de ligne à 390 px (guide matelas-ressort-ou-mousse). Corrigé dans components/gc/pages/Guide.tsx (3 chapôs). Tout texte affiché en gros (chapô, intro, encadré) passe par `insecables()`, pas seulement les titres.
 - 21/11/2026 (Dév QRT) : après `git pull` sur la branche en ligne, refaire `npm install`, types, lint et build AVANT `git push`. Un autre passage peut avoir ajouté du code et des modules entre-temps.
 
 - 07/12/2026 (Moteur produits) : `source-check` et `pages-check` doivent partager leurs listes (emoji, formules) : la flèche « ↔ » acceptée par l’un et refusée par l’autre a bloqué tous les déploiements produits. Règles communes des fiches et FAQ : `scripts/usine/regles-fiche.mjs`.
