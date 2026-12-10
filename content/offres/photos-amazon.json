@@ -1,5 +1,5 @@
 {
-  "releve": "2026-12-09T20:10Z",
+  "releve": "2026-12-10T20:10Z",
   "produits": {
     "mammotion-luba-3-awd-5000": {
       "asin": "B0GR8MRCYC",
@@ -230,14 +230,14 @@
       "image": "https://m.media-amazon.com/images/I/31jsCimG6uL._SL500_.jpg",
       "largeur": 500,
       "hauteur": 500,
-      "prix": 754.88
+      "prix": 754.89
     },
     "worx-landroid-m500-plus-wr165e": {
       "asin": "B0913J9BTB",
       "image": "https://m.media-amazon.com/images/I/41vF3I50N7L._SL500_.jpg",
       "largeur": 500,
       "hauteur": 364,
-      "prix": 418.97
+      "prix": 391.61
     },
     "worx-landroid-vision-ai-l1300-wr213e": {
       "asin": "B0C4YRBKCY",
@@ -292,14 +292,14 @@
       "image": "https://m.media-amazon.com/images/I/41VHLTc+LLL._SL500_.jpg",
       "largeur": 500,
       "hauteur": 500,
-      "prix": 1231.22
+      "prix": 1285.86
     },
     "worx-landroid-vision-cloud-1800-m2-wr318e": {
       "asin": "B0GJZPSVMZ",
       "image": "https://m.media-amazon.com/images/I/41qr5WeEmzL._SL500_.jpg",
       "largeur": 500,
       "hauteur": 500,
-      "prix": 1234.24
+      "prix": 1288.88
     },
     "worx-landroid-vision-cloud-300-m2-wr303e": {
       "asin": "B0GR5X9XVZ",
@@ -313,7 +313,7 @@
       "image": "https://m.media-amazon.com/images/I/41qr5WeEmzL._SL500_.jpg",
       "largeur": 500,
       "hauteur": 500,
-      "prix": 1925.24
+      "prix": 1979.88
     },
     "worx-landroid-vision-cloud-400-m2-wr304e": {
       "asin": "B0GR5J1ZQF",
@@ -333,21 +333,21 @@
       "image": "https://m.media-amazon.com/images/I/41Pj1vrwc3L._SL500_.jpg",
       "largeur": 500,
       "hauteur": 500,
-      "prix": 882.22
+      "prix": 936.86
     },
     "worx-landroid-vision-cloud-800-m2-wr308e": {
       "asin": "B0GK135DMY",
       "image": "https://m.media-amazon.com/images/I/41gUDE2XnML._SL500_.jpg",
       "largeur": 500,
       "hauteur": 500,
-      "prix": 879.24
+      "prix": 933.88
     },
     "gardena-smart-sileno-free-1200": {
       "asin": "B0DMFBW76F",
       "image": "https://m.media-amazon.com/images/I/314yDE9RcWL._SL500_.jpg",
       "largeur": 500,
       "hauteur": 378,
-      "prix": 810.43
+      "prix": 826.37
     },
     "gardena-smart-sileno-free-600": {
       "asin": "B0DMF6FZ1M",
@@ -374,14 +374,14 @@
       "image": "https://m.media-amazon.com/images/I/41t1mGYuDUL._SL500_.jpg",
       "largeur": 500,
       "hauteur": 386,
-      "prix": 535.75
+      "prix": 630.74
     },
     "gardena-smart-sileno-max-1500": {
       "asin": "B0DN24VR7F",
       "image": "https://m.media-amazon.com/images/I/41t1mGYuDUL._SL500_.jpg",
       "largeur": 500,
       "hauteur": 386,
-      "prix": 595.56
+      "prix": 602.05
     },
     "gardena-smart-sileno-max-800": {
       "asin": "B0DN25LKDQ",
@@ -459,7 +459,7 @@
       "image": "https://m.media-amazon.com/images/I/41uLtHNo+PL._SL500_.jpg",
       "largeur": 400,
       "hauteur": 500,
-      "prix": 1236.55
+      "prix": 1240.51
     },
     "ecovacs-goat-a3000-lidar-pro": {
       "asin": "B0GGYYQLXL",
@@ -606,7 +606,7 @@
       "image": "https://m.media-amazon.com/images/I/41K2dYOYiiL._SL500_.jpg",
       "largeur": 500,
       "hauteur": 500,
-      "prix": 379
+      "prix": 399
     },
     "sunseeker-v3": {
       "asin": "B0DX75M86F",
@@ -700,20 +700,20 @@
       "image": "https://m.media-amazon.com/images/I/41iMcE9BeNL._SL500_.jpg",
       "largeur": 500,
       "hauteur": 500,
-      "prix": 508.05
+      "prix": 511.14
     },
     "einhell-freelexo-cam-plus-600": {
       "asin": "B0DCBVRY89",
       "image": "https://m.media-amazon.com/images/I/41drYIxxVZL._SL500_.jpg",
       "largeur": 500,
       "hauteur": 500,
-      "prix": 498.43
+      "prix": 492.94
     }
   },
   "accessoires": {
     "version": 1,
     "trouve": "2026-12-06T20:10Z",
-    "releve": "2026-12-09T20:10Z",
+    "releve": "2026-12-10T20:10Z",
     "rubriques": {
       "abris": [
         {
@@ -1396,7 +1396,7 @@
     "produits": {
       "B0FXLPZ5KT": {
         "image": "https://m.media-amazon.com/images/I/31ZdBxouNeL._SL500_.jpg",
-        "prix": 115.26
+        "prix": 145.15
       },
       "B088C32FKW": {
         "image": "https://m.media-amazon.com/images/I/317AubpdEVL._SL500_.jpg",

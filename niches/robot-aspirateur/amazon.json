@@ -1,5 +1,5 @@
 {
- "releve": "2026-12-09T20:10Z",
+ "releve": "2026-12-10T20:10Z",
  "produits": {
   "B0G4NC8KN7": {
    "image": "https://m.media-amazon.com/images/I/41sW0HxyIZL._SL500_.jpg",
@@ -23,11 +23,11 @@
   },
   "B0FS16B394": {
    "image": "https://m.media-amazon.com/images/I/31TWasn0gdL._SL500_.jpg",
-   "prix": 479
+   "prix": null
   },
   "B0F9FG46ZR": {
    "image": "https://m.media-amazon.com/images/I/31W3chK9-nL._SL500_.jpg",
-   "prix": 451.01
+   "prix": 500.75
   },
   "B0DWK6P2GH": {
    "image": "https://m.media-amazon.com/images/I/31oGgq5rwyL._SL500_.jpg",
@@ -63,7 +63,7 @@
   },
   "B0GQTFHB2N": {
    "image": "https://m.media-amazon.com/images/I/31V6d3nzJXL._SL500_.jpg",
-   "prix": null
+   "prix": 298
   },
   "B0H8257F6C": {
    "image": "https://m.media-amazon.com/images/I/415DaFM1lAL._SL500_.jpg",
