@@ -13,6 +13,7 @@ import { Coupe } from '@/components/literie/Coupe'
 import { Dodo, DodoDessin } from '@/components/literie/Dodo'
 import { HeroLiterie } from '@/components/literie/HeroLiterie'
 import { AMBIANCE } from './ambiance'
+import { caracteristiques } from './caracteristiques'
 import PHOTOS from './photos-produits.json'
 import { Echelle } from '@/components/literie/Echelle'
 import { Simulateur, type MatelasSimu } from '@/components/literie/Simulateur'
@@ -368,8 +369,8 @@ export const profil: ProfilC = {
     p.caracteristiques.famille === 'sommier'
       ? ['technologie', 'dimensions', 'materiaux', 'hauteur', 'fabrication', 'essai_nuits', 'garantie_ans']
       : p.caracteristiques.famille === 'lit'
-        ? ['dimensions', 'materiaux', 'hauteur', 'age', 'certifications', 'fabrication', 'essai_nuits', 'garantie_ans']
-        : null,
+        ? ['dimensions', 'materiaux', 'hauteur', 'age', 'options_lit', 'certifications', 'fabrication', 'essai_nuits', 'garantie_ans']
+        : caracteristiques.map((c) => c.id).filter((id) => id !== 'options_lit'),
   texteFiche,
   points,
   pastilles,

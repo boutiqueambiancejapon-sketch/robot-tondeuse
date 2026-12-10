@@ -212,16 +212,18 @@
   "marchand": "Mon Lit Cabane",
   "largeur": 800,
   "hauteur": 533,
-  "origine": "https://monlitcabane.com/113016-large_default/berceau-evolutif-7-en-1-ovale-avec-matelas-naturel.jpg",
-  "lu_le": "2026-12-08"
+  "origine": "https://monlitcabane.com/118053/berceau-evolutif-7-en-1-ovale-avec-matelas-blanc.jpg",
+  "origine_flux": "https://monlitcabane.com/118053/berceau-evolutif-7-en-1-ovale-avec-matelas-blanc.jpg",
+  "lu_le": "2026-12-10"
  },
  "mlc-berceau-evolutif-7-en-1-rectangulaire-avec-matelas": {
   "src": "/images/literie/produits/mlc-berceau-evolutif-7-en-1-rectangulaire-avec-matelas.webp",
   "marchand": "Mon Lit Cabane",
   "largeur": 800,
   "hauteur": 533,
-  "origine": "https://monlitcabane.com/106260-large_default/berceau-evolutif-7-en-1-rectangulaire-avec-matelas-naturel.jpg",
-  "lu_le": "2026-12-08"
+  "origine": "https://monlitcabane.com/106260/berceau-evolutif-7-en-1-rectangulaire-avec-matelas-naturel.jpg",
+  "origine_flux": "https://monlitcabane.com/106260/berceau-evolutif-7-en-1-rectangulaire-avec-matelas-naturel.jpg",
+  "lu_le": "2026-12-10"
  },
  "mlc-berceau-evolutif-ovale-3-en-1": {
   "src": "/images/literie/produits/mlc-berceau-evolutif-ovale-3-en-1.webp",
@@ -252,24 +254,27 @@
   "marchand": "Mon Lit Cabane",
   "largeur": 800,
   "hauteur": 533,
-  "origine": "https://monlitcabane.com/115995-large_default/lit-ado-seoul-140x200cm-naturel.jpg",
-  "lu_le": "2026-12-08"
+  "origine": "https://monlitcabane.com/115995/lit-ado-seoul-140x200cm-naturel.jpg",
+  "origine_flux": "https://monlitcabane.com/115995/lit-ado-seoul-140x200cm-naturel.jpg",
+  "lu_le": "2026-12-10"
  },
  "mlc-lit-ado-tokyo": {
   "src": "/images/literie/produits/mlc-lit-ado-tokyo.webp",
   "marchand": "Mon Lit Cabane",
   "largeur": 800,
   "hauteur": 533,
-  "origine": "https://monlitcabane.com/115990-large_default/lit-ado-tokyo-140x200cm-naturel.jpg",
-  "lu_le": "2026-12-08"
+  "origine": "https://monlitcabane.com/115990/lit-ado-tokyo-140x200cm-naturel.jpg",
+  "origine_flux": "https://monlitcabane.com/115990/lit-ado-tokyo-140x200cm-naturel.jpg",
+  "lu_le": "2026-12-10"
  },
  "mlc-lit-arche-boucle": {
   "src": "/images/literie/produits/mlc-lit-arche-boucle.webp",
   "marchand": "Mon Lit Cabane",
   "largeur": 800,
   "hauteur": 533,
-  "origine": "https://monlitcabane.com/115192-large_default/lit-arche-boucle-90x190-cm-sandshell.jpg",
-  "lu_le": "2026-12-08"
+  "origine": "https://monlitcabane.com/113900/lit-arche-boucle-90x190-cm-gris.jpg",
+  "origine_flux": "https://monlitcabane.com/113900/lit-arche-boucle-90x190-cm-gris.jpg",
+  "lu_le": "2026-12-10"
  },
  "mlc-lit-bebe-claire": {
   "src": "/images/literie/produits/mlc-lit-bebe-claire.webp",
@@ -283,17 +288,19 @@
   "src": "/images/literie/produits/mlc-lit-bebe-classic-cot.webp",
   "marchand": "Mon Lit Cabane",
   "largeur": 800,
-  "hauteur": 533,
-  "origine": "https://monlitcabane.com/85269-large_default/lit-bebe-classic-cot-60x120cm-vintage.jpg",
-  "lu_le": "2026-12-08"
+  "hauteur": 534,
+  "origine": "https://monlitcabane.com/85269/lit-bebe-classic-cot-60x120cm-vintage.jpg",
+  "origine_flux": "https://monlitcabane.com/85269/lit-bebe-classic-cot-60x120cm-vintage.jpg",
+  "lu_le": "2026-12-10"
  },
  "mlc-lit-bebe-evolutif-nadia": {
   "src": "/images/literie/produits/mlc-lit-bebe-evolutif-nadia.webp",
   "marchand": "Mon Lit Cabane",
   "largeur": 800,
   "hauteur": 533,
-  "origine": "https://monlitcabane.com/107338-large_default/lit-bebe-evolutif-nadia-70x140-cm-naturel.jpg",
-  "lu_le": "2026-12-08"
+  "origine": "https://monlitcabane.com/107338/lit-bebe-evolutif-nadia-70x140-cm-naturel.jpg",
+  "origine_flux": "https://monlitcabane.com/107338/lit-bebe-evolutif-nadia-70x140-cm-naturel.jpg",
+  "lu_le": "2026-12-10"
  },
  "mlc-lit-bebe-evolutif-nelly": {
   "src": "/images/literie/produits/mlc-lit-bebe-evolutif-nelly.webp",
@@ -308,16 +315,18 @@
   "marchand": "Mon Lit Cabane",
   "largeur": 800,
   "hauteur": 533,
-  "origine": "https://monlitcabane.com/118096-large_default/lit-bebe-evolutif-stella-70x140-cm-blanc.jpg",
-  "lu_le": "2026-12-08"
+  "origine": "https://monlitcabane.com/114233/lit-bebe-evolutif-stella-70x140-cm-vintage.jpg",
+  "origine_flux": "https://monlitcabane.com/114233/lit-bebe-evolutif-stella-70x140-cm-vintage.jpg",
+  "lu_le": "2026-12-10"
  },
  "mlc-lit-bebe-gaya": {
   "src": "/images/literie/produits/mlc-lit-bebe-gaya.webp",
   "marchand": "Mon Lit Cabane",
   "largeur": 800,
   "hauteur": 533,
-  "origine": "https://monlitcabane.com/116245-large_default/lit-bebe-gaya-60x120-cm-vintage.jpg",
-  "lu_le": "2026-12-08"
+  "origine": "https://monlitcabane.com/116245/lit-bebe-gaya-60x120-cm-vintage.jpg",
+  "origine_flux": "https://monlitcabane.com/116245/lit-bebe-gaya-60x120-cm-vintage.jpg",
+  "lu_le": "2026-12-10"
  },
  "mlc-lit-bebe-george": {
   "src": "/images/literie/produits/mlc-lit-bebe-george.webp",
@@ -332,8 +341,9 @@
   "marchand": "Mon Lit Cabane",
   "largeur": 800,
   "hauteur": 533,
-  "origine": "https://monlitcabane.com/117610-large_default/lit-bebe-jade-70x140-cm-naturel.jpg",
-  "lu_le": "2026-12-08"
+  "origine": "https://monlitcabane.com/117622/lit-bebe-jade-70x140-cm-vintage.jpg",
+  "origine_flux": "https://monlitcabane.com/117622/lit-bebe-jade-70x140-cm-vintage.jpg",
+  "lu_le": "2026-12-10"
  },
  "mlc-lit-bebe-mia": {
   "src": "/images/literie/produits/mlc-lit-bebe-mia.webp",
@@ -356,16 +366,18 @@
   "marchand": "Mon Lit Cabane",
   "largeur": 800,
   "hauteur": 533,
-  "origine": "https://monlitcabane.com/101513-large_default/lit-bebe-stella-60x120-cm-blanc.jpg",
-  "lu_le": "2026-12-08"
+  "origine": "https://monlitcabane.com/101513/lit-bebe-stella-60x120-cm-blanc.jpg",
+  "origine_flux": "https://monlitcabane.com/101513/lit-bebe-stella-60x120-cm-blanc.jpg",
+  "lu_le": "2026-12-10"
  },
  "mlc-lit-bebe-vera": {
   "src": "/images/literie/produits/mlc-lit-bebe-vera.webp",
   "marchand": "Mon Lit Cabane",
   "largeur": 800,
   "hauteur": 533,
-  "origine": "https://monlitcabane.com/115862-large_default/lit-bebe-vera-60x120-cm-naturel.jpg",
-  "lu_le": "2026-12-08"
+  "origine": "https://monlitcabane.com/115862/lit-bebe-vera-60x120-cm-naturel.jpg",
+  "origine_flux": "https://monlitcabane.com/115862/lit-bebe-vera-60x120-cm-naturel.jpg",
+  "lu_le": "2026-12-10"
  },
  "mlc-lit-biarritz-2-en-1": {
   "src": "/images/literie/produits/mlc-lit-biarritz-2-en-1.webp",
@@ -404,8 +416,9 @@
   "marchand": "Mon Lit Cabane",
   "largeur": 800,
   "hauteur": 533,
-  "origine": "https://monlitcabane.com/102739-large_default/lit-brasilia-premium-duo-90x190cm.jpg",
-  "lu_le": "2026-12-08"
+  "origine": "https://monlitcabane.com/102739/lit-brasilia-premium-duo-90x190cm.jpg",
+  "origine_flux": "https://monlitcabane.com/102739/lit-brasilia-premium-duo-90x190cm.jpg",
+  "lu_le": "2026-12-10"
  },
  "mlc-lit-brasilia-premium-tiroir": {
   "src": "/images/literie/produits/mlc-lit-brasilia-premium-tiroir.webp",
@@ -428,16 +441,18 @@
   "marchand": "Mon Lit Cabane",
   "largeur": 800,
   "hauteur": 533,
-  "origine": "https://monlitcabane.com/110904-large_default/lit-cabane-b-premium-80x160cm.jpg",
-  "lu_le": "2026-12-08"
+  "origine": "https://monlitcabane.com/95987/lit-cabane-b-premium-140x200cm.jpg",
+  "origine_flux": "https://monlitcabane.com/95987/lit-cabane-b-premium-140x200cm.jpg",
+  "lu_le": "2026-12-10"
  },
  "mlc-lit-cabane-b-premium-20-cm": {
   "src": "/images/literie/produits/mlc-lit-cabane-b-premium-20-cm.webp",
   "marchand": "Mon Lit Cabane",
   "largeur": 800,
   "hauteur": 533,
-  "origine": "https://monlitcabane.com/101623-large_default/lit-cabane-b-premium-20cm-90x190cm.jpg",
-  "lu_le": "2026-12-08"
+  "origine": "https://monlitcabane.com/101563/lit-cabane-b-premium-20cm-90x190cm-vintage.jpg",
+  "origine_flux": "https://monlitcabane.com/101563/lit-cabane-b-premium-20cm-90x190cm-vintage.jpg",
+  "lu_le": "2026-12-10"
  },
  "mlc-lit-cabane-b-premium-au-sol": {
   "src": "/images/literie/produits/mlc-lit-cabane-b-premium-au-sol.webp",
@@ -452,8 +467,9 @@
   "marchand": "Mon Lit Cabane",
   "largeur": 800,
   "hauteur": 533,
-  "origine": "https://monlitcabane.com/101982-large_default/lit-cabane-bebe-emma-70x140-cm-naturel.jpg",
-  "lu_le": "2026-12-08"
+  "origine": "https://monlitcabane.com/101703/lit-cabane-bebe-emma-70x140-cm-vintage.jpg",
+  "origine_flux": "https://monlitcabane.com/101703/lit-cabane-bebe-emma-70x140-cm-vintage.jpg",
+  "lu_le": "2026-12-10"
  },
  "mlc-lit-cabane-bt-premium": {
   "src": "/images/literie/produits/mlc-lit-cabane-bt-premium.webp",
@@ -500,8 +516,9 @@
   "marchand": "Mon Lit Cabane",
   "largeur": 800,
   "hauteur": 533,
-  "origine": "https://monlitcabane.com/98167-large_default/lit-cabane-db-premium-sureleve-90x190cm.jpg",
-  "lu_le": "2026-12-08"
+  "origine": "https://monlitcabane.com/98167/lit-cabane-db-premium-sureleve-90x190cm.jpg",
+  "origine_flux": "https://monlitcabane.com/98167/lit-cabane-db-premium-sureleve-90x190cm.jpg",
+  "lu_le": "2026-12-10"
  },
  "mlc-lit-cabane-dbt-premium": {
   "src": "/images/literie/produits/mlc-lit-cabane-dbt-premium.webp",
@@ -588,16 +605,18 @@
   "marchand": "Mon Lit Cabane",
   "largeur": 800,
   "hauteur": 533,
-  "origine": "https://monlitcabane.com/110951-large_default/lit-cabane-l-premium-70x140cm.jpg",
-  "lu_le": "2026-12-08"
+  "origine": "https://monlitcabane.com/95892/lit-cabane-l-premium-140x200cm.jpg",
+  "origine_flux": "https://monlitcabane.com/95892/lit-cabane-l-premium-140x200cm.jpg",
+  "lu_le": "2026-12-10"
  },
  "mlc-lit-cabane-l-premium-20-cm": {
   "src": "/images/literie/produits/mlc-lit-cabane-l-premium-20-cm.webp",
   "marchand": "Mon Lit Cabane",
   "largeur": 800,
   "hauteur": 533,
-  "origine": "https://monlitcabane.com/112190-large_default/lit-cabane-l-premium-20cm-90x190cm.jpg",
-  "lu_le": "2026-12-08"
+  "origine": "https://monlitcabane.com/114605/lit-cabane-l-premium-20cm-90x190cm-vintage.jpg",
+  "origine_flux": "https://monlitcabane.com/114605/lit-cabane-l-premium-20cm-90x190cm-vintage.jpg",
+  "lu_le": "2026-12-10"
  },
  "mlc-lit-cabane-l-premium-au-sol": {
   "src": "/images/literie/produits/mlc-lit-cabane-l-premium-au-sol.webp",
@@ -612,16 +631,18 @@
   "marchand": "Mon Lit Cabane",
   "largeur": 800,
   "hauteur": 533,
-  "origine": "https://monlitcabane.com/98194-large_default/lit-cabane-l-premium-sureleve-90x190cm.jpg",
-  "lu_le": "2026-12-08"
+  "origine": "https://monlitcabane.com/98194/lit-cabane-l-premium-sureleve-90x190cm.jpg",
+  "origine_flux": "https://monlitcabane.com/98194/lit-cabane-l-premium-sureleve-90x190cm.jpg",
+  "lu_le": "2026-12-10"
  },
  "mlc-lit-cabane-le-petit-prince": {
   "src": "/images/literie/produits/mlc-lit-cabane-le-petit-prince.webp",
   "marchand": "Mon Lit Cabane",
   "largeur": 800,
   "hauteur": 533,
-  "origine": "https://monlitcabane.com/95386-large_default/lit-cabane-le-petit-prince-.jpg",
-  "lu_le": "2026-12-08"
+  "origine": "https://monlitcabane.com/95386/lit-cabane-le-petit-prince-.jpg",
+  "origine_flux": "https://monlitcabane.com/95386/lit-cabane-le-petit-prince-.jpg",
+  "lu_le": "2026-12-10"
  },
  "mlc-lit-cabane-lena": {
   "src": "/images/literie/produits/mlc-lit-cabane-lena.webp",
@@ -668,16 +689,18 @@
   "marchand": "Mon Lit Cabane",
   "largeur": 800,
   "hauteur": 533,
-  "origine": "https://monlitcabane.com/110984-large_default/lit-cabane-seoul-90x190cm.jpg",
-  "lu_le": "2026-12-08"
+  "origine": "https://monlitcabane.com/110984/lit-cabane-seoul-90x190cm.jpg",
+  "origine_flux": "https://monlitcabane.com/110984/lit-cabane-seoul-90x190cm.jpg",
+  "lu_le": "2026-12-10"
  },
  "mlc-lit-cabane-tokyo": {
   "src": "/images/literie/produits/mlc-lit-cabane-tokyo.webp",
   "marchand": "Mon Lit Cabane",
   "largeur": 800,
   "hauteur": 533,
-  "origine": "https://monlitcabane.com/110983-large_default/lit-cabane-tokyo-90x190-cm-naturel.jpg",
-  "lu_le": "2026-12-08"
+  "origine": "https://monlitcabane.com/110983/lit-cabane-tokyo-90x190-cm-naturel.jpg",
+  "origine_flux": "https://monlitcabane.com/110983/lit-cabane-tokyo-90x190-cm-naturel.jpg",
+  "lu_le": "2026-12-10"
  },
  "mlc-lit-caracas-basic": {
   "src": "/images/literie/produits/mlc-lit-caracas-basic.webp",
@@ -700,8 +723,9 @@
   "marchand": "Mon Lit Cabane",
   "largeur": 800,
   "hauteur": 533,
-  "origine": "https://monlitcabane.com/102727-large_default/lit-caracas-premium-duo-90x190cm.jpg",
-  "lu_le": "2026-12-08"
+  "origine": "https://monlitcabane.com/102727/lit-caracas-premium-duo-90x190cm.jpg",
+  "origine_flux": "https://monlitcabane.com/102727/lit-caracas-premium-duo-90x190cm.jpg",
+  "lu_le": "2026-12-10"
  },
  "mlc-lit-caracas-premium-tiroir": {
   "src": "/images/literie/produits/mlc-lit-caracas-premium-tiroir.webp",
@@ -740,24 +764,27 @@
   "marchand": "Mon Lit Cabane",
   "largeur": 800,
   "hauteur": 533,
-  "origine": "https://monlitcabane.com/112676-large_default/lit-dakar-premium-au-sol-90x190cm.jpg",
-  "lu_le": "2026-12-08"
+  "origine": "https://monlitcabane.com/109782/lit-dakar-premium-au-sol-90x190cm-vintage.jpg",
+  "origine_flux": "https://monlitcabane.com/109782/lit-dakar-premium-au-sol-90x190cm-vintage.jpg",
+  "lu_le": "2026-12-10"
  },
  "mlc-lit-dakar-premium-duo": {
   "src": "/images/literie/produits/mlc-lit-dakar-premium-duo.webp",
   "marchand": "Mon Lit Cabane",
   "largeur": 800,
   "hauteur": 533,
-  "origine": "https://monlitcabane.com/98271-large_default/lit-dakar-premium-duo-90x190cm.jpg",
-  "lu_le": "2026-12-08"
+  "origine": "https://monlitcabane.com/98271/lit-dakar-premium-duo-90x190cm.jpg",
+  "origine_flux": "https://monlitcabane.com/98271/lit-dakar-premium-duo-90x190cm.jpg",
+  "lu_le": "2026-12-10"
  },
  "mlc-lit-dakar-premium-sureleve": {
   "src": "/images/literie/produits/mlc-lit-dakar-premium-sureleve.webp",
   "marchand": "Mon Lit Cabane",
   "largeur": 800,
   "hauteur": 533,
-  "origine": "https://monlitcabane.com/95079-large_default/lit-dakar-premium-sureleve-90x190cm.jpg",
-  "lu_le": "2026-12-08"
+  "origine": "https://monlitcabane.com/95079/lit-dakar-premium-sureleve-90x190cm.jpg",
+  "origine_flux": "https://monlitcabane.com/95079/lit-dakar-premium-sureleve-90x190cm.jpg",
+  "lu_le": "2026-12-10"
  },
  "mlc-lit-dakar-premium-tiroir": {
   "src": "/images/literie/produits/mlc-lit-dakar-premium-tiroir.webp",
@@ -772,8 +799,9 @@
   "marchand": "Mon Lit Cabane",
   "largeur": 800,
   "hauteur": 533,
-  "origine": "https://monlitcabane.com/115580-large_default/lit-double-boucle-140x200-cm-sandshell.jpg",
-  "lu_le": "2026-12-08"
+  "origine": "https://monlitcabane.com/115580/lit-double-boucle-140x200-cm-sandshell.jpg",
+  "origine_flux": "https://monlitcabane.com/115580/lit-double-boucle-140x200-cm-sandshell.jpg",
+  "lu_le": "2026-12-10"
  },
  "mlc-lit-evolutif-tipi-brasilia-premium": {
   "src": "/images/literie/produits/mlc-lit-evolutif-tipi-brasilia-premium.webp",
@@ -796,8 +824,9 @@
   "marchand": "Mon Lit Cabane",
   "largeur": 800,
   "hauteur": 533,
-  "origine": "https://monlitcabane.com/112369-large_default/lit-faro-90x190-cm-naturel.jpg",
-  "lu_le": "2026-12-08"
+  "origine": "https://monlitcabane.com/117958/lit-faro-90x190-cm-vintage.jpg",
+  "origine_flux": "https://monlitcabane.com/117958/lit-faro-90x190-cm-vintage.jpg",
+  "lu_le": "2026-12-10"
  },
  "mlc-lit-geneve": {
   "src": "/images/literie/produits/mlc-lit-geneve.webp",
@@ -836,8 +865,9 @@
   "marchand": "Mon Lit Cabane",
   "largeur": 800,
   "hauteur": 533,
-  "origine": "https://monlitcabane.com/95076-large_default/lit-mezzanine-dakar-premium-90x190cm.jpg",
-  "lu_le": "2026-12-08"
+  "origine": "https://monlitcabane.com/95076/lit-mezzanine-dakar-premium-90x190cm.jpg",
+  "origine_flux": "https://monlitcabane.com/95076/lit-mezzanine-dakar-premium-90x190cm.jpg",
+  "lu_le": "2026-12-10"
  },
  "mlc-lit-mezzanine-l-premium": {
   "src": "/images/literie/produits/mlc-lit-mezzanine-l-premium.webp",
@@ -852,8 +882,9 @@
   "marchand": "Mon Lit Cabane",
   "largeur": 800,
   "hauteur": 533,
-  "origine": "https://monlitcabane.com/114822-large_default/lit-nuage-boucle-90x190-cm-sandshell.jpg",
-  "lu_le": "2026-12-08"
+  "origine": "https://monlitcabane.com/114822/lit-nuage-boucle-90x190-cm-sandshell.jpg",
+  "origine_flux": "https://monlitcabane.com/114822/lit-nuage-boucle-90x190-cm-sandshell.jpg",
+  "lu_le": "2026-12-10"
  },
  "mlc-lit-oslo": {
   "src": "/images/literie/produits/mlc-lit-oslo.webp",
@@ -876,96 +907,108 @@
   "marchand": "Mon Lit Cabane",
   "largeur": 800,
   "hauteur": 533,
-  "origine": "https://monlitcabane.com/112344-large_default/lit-seoul-90x190cm.jpg",
-  "lu_le": "2026-12-08"
+  "origine": "https://monlitcabane.com/112344/lit-seoul-90x190cm.jpg",
+  "origine_flux": "https://monlitcabane.com/112344/lit-seoul-90x190cm.jpg",
+  "lu_le": "2026-12-10"
  },
  "mlc-lit-seoul-basic-20-cm": {
   "src": "/images/literie/produits/mlc-lit-seoul-basic-20-cm.webp",
   "marchand": "Mon Lit Cabane",
   "largeur": 800,
   "hauteur": 533,
-  "origine": "https://monlitcabane.com/112398-large_default/lit-seoul-basic-20cm-90x190cm.jpg",
-  "lu_le": "2026-12-08"
+  "origine": "https://monlitcabane.com/112398/lit-seoul-basic-20cm-90x190cm.jpg",
+  "origine_flux": "https://monlitcabane.com/112398/lit-seoul-basic-20cm-90x190cm.jpg",
+  "lu_le": "2026-12-10"
  },
  "mlc-lit-sofia": {
   "src": "/images/literie/produits/mlc-lit-sofia.webp",
   "marchand": "Mon Lit Cabane",
   "largeur": 800,
   "hauteur": 533,
-  "origine": "https://monlitcabane.com/91838-large_default/lit-sofia-90x190cm.jpg",
-  "lu_le": "2026-12-08"
+  "origine": "https://monlitcabane.com/91838/lit-sofia-90x190cm.jpg",
+  "origine_flux": "https://monlitcabane.com/91838/lit-sofia-90x190cm.jpg",
+  "lu_le": "2026-12-10"
  },
  "mlc-lit-superpose-b-premium-20-cm": {
   "src": "/images/literie/produits/mlc-lit-superpose-b-premium-20-cm.webp",
   "marchand": "Mon Lit Cabane",
   "largeur": 800,
   "hauteur": 533,
-  "origine": "https://monlitcabane.com/97846-large_default/lit-superpose-b-premium-20cm-90x190cm.jpg",
-  "lu_le": "2026-12-08"
+  "origine": "https://monlitcabane.com/97846/lit-superpose-b-premium-20cm-90x190cm.jpg",
+  "origine_flux": "https://monlitcabane.com/97846/lit-superpose-b-premium-20cm-90x190cm.jpg",
+  "lu_le": "2026-12-10"
  },
  "mlc-lit-superpose-b-premium-au-sol": {
   "src": "/images/literie/produits/mlc-lit-superpose-b-premium-au-sol.webp",
   "marchand": "Mon Lit Cabane",
   "largeur": 800,
   "hauteur": 533,
-  "origine": "https://monlitcabane.com/116234-large_default/lit-superpose-b-premium-au-sol-90x190cm.jpg",
-  "lu_le": "2026-12-08"
+  "origine": "https://monlitcabane.com/116234/lit-superpose-b-premium-au-sol-90x190cm.jpg",
+  "origine_flux": "https://monlitcabane.com/116234/lit-superpose-b-premium-au-sol-90x190cm.jpg",
+  "lu_le": "2026-12-10"
  },
  "mlc-lit-superpose-brasilia-premium-20-cm": {
   "src": "/images/literie/produits/mlc-lit-superpose-brasilia-premium-20-cm.webp",
   "marchand": "Mon Lit Cabane",
   "largeur": 800,
   "hauteur": 533,
-  "origine": "https://monlitcabane.com/104118-large_default/lit-superpose-brasilia-premium-20cm-90x190cm.jpg",
-  "lu_le": "2026-12-08"
+  "origine": "https://monlitcabane.com/104118/lit-superpose-brasilia-premium-20cm-90x190cm.jpg",
+  "origine_flux": "https://monlitcabane.com/104118/lit-superpose-brasilia-premium-20cm-90x190cm.jpg",
+  "lu_le": "2026-12-10"
  },
  "mlc-lit-superpose-brasilia-premium-au-sol": {
   "src": "/images/literie/produits/mlc-lit-superpose-brasilia-premium-au-sol.webp",
   "marchand": "Mon Lit Cabane",
   "largeur": 800,
   "hauteur": 533,
-  "origine": "https://monlitcabane.com/103514-large_default/lit-superpose-brasilia-premium-au-sol-90x190cm.jpg",
-  "lu_le": "2026-12-08"
+  "origine": "https://monlitcabane.com/103514/lit-superpose-brasilia-premium-au-sol-90x190cm.jpg",
+  "origine_flux": "https://monlitcabane.com/103514/lit-superpose-brasilia-premium-au-sol-90x190cm.jpg",
+  "lu_le": "2026-12-10"
  },
  "mlc-lit-superpose-dakar-premium-20-cm": {
   "src": "/images/literie/produits/mlc-lit-superpose-dakar-premium-20-cm.webp",
   "marchand": "Mon Lit Cabane",
   "largeur": 800,
   "hauteur": 533,
-  "origine": "https://monlitcabane.com/97926-large_default/lit-superpose-dakar-premium-20cm-90x190cm.jpg",
-  "lu_le": "2026-12-08"
+  "origine": "https://monlitcabane.com/97926/lit-superpose-dakar-premium-20cm-90x190cm.jpg",
+  "origine_flux": "https://monlitcabane.com/97926/lit-superpose-dakar-premium-20cm-90x190cm.jpg",
+  "lu_le": "2026-12-10"
  },
  "mlc-lit-superpose-dakar-premium-au-sol": {
   "src": "/images/literie/produits/mlc-lit-superpose-dakar-premium-au-sol.webp",
   "marchand": "Mon Lit Cabane",
   "largeur": 800,
   "hauteur": 533,
-  "origine": "https://monlitcabane.com/97929-large_default/lit-superpose-dakar-premium-au-sol-90x190cm.jpg",
-  "lu_le": "2026-12-08"
+  "origine": "https://monlitcabane.com/97929/lit-superpose-dakar-premium-au-sol-90x190cm.jpg",
+  "origine_flux": "https://monlitcabane.com/97929/lit-superpose-dakar-premium-au-sol-90x190cm.jpg",
+  "lu_le": "2026-12-10"
  },
  "mlc-lit-superpose-db-premium-20-cm": {
   "src": "/images/literie/produits/mlc-lit-superpose-db-premium-20-cm.webp",
   "marchand": "Mon Lit Cabane",
   "largeur": 800,
   "hauteur": 533,
-  "origine": "https://monlitcabane.com/101596-large_default/lit-superpose-db-premium-20cm-90x190cm.jpg",
-  "lu_le": "2026-12-08"
+  "origine": "https://monlitcabane.com/101596/lit-superpose-db-premium-20cm-90x190cm.jpg",
+  "origine_flux": "https://monlitcabane.com/101596/lit-superpose-db-premium-20cm-90x190cm.jpg",
+  "lu_le": "2026-12-10"
  },
  "mlc-lit-superpose-db-premium-au-sol": {
   "src": "/images/literie/produits/mlc-lit-superpose-db-premium-au-sol.webp",
   "marchand": "Mon Lit Cabane",
   "largeur": 800,
   "hauteur": 533,
-  "origine": "https://monlitcabane.com/97864-large_default/lit-superpose-db-premium-au-sol-90x190cm.jpg",
-  "lu_le": "2026-12-08"
+  "origine": "https://monlitcabane.com/97864/lit-superpose-db-premium-au-sol-90x190cm.jpg",
+  "origine_flux": "https://monlitcabane.com/97864/lit-superpose-db-premium-au-sol-90x190cm.jpg",
+  "lu_le": "2026-12-10"
  },
  "mlc-lit-superpose-dp-premium-20-cm": {
   "src": "/images/literie/produits/mlc-lit-superpose-dp-premium-20-cm.webp",
   "marchand": "Mon Lit Cabane",
   "largeur": 800,
   "hauteur": 533,
-  "origine": "https://monlitcabane.com/102462-large_default/lit-superpose-dp-premium-20cm-90x190cm.jpg",
-  "lu_le": "2026-12-08"
+  "origine": "https://monlitcabane.com/97871/lit-superpose-dp-premium-20cm-90x190cm.jpg",
+  "origine_flux": "https://monlitcabane.com/97871/lit-superpose-dp-premium-20cm-90x190cm.jpg",
+  "lu_le": "2026-12-10"
  },
  "mlc-lit-superpose-dp-premium-au-sol": {
   "src": "/images/literie/produits/mlc-lit-superpose-dp-premium-au-sol.webp",
@@ -988,8 +1031,9 @@
   "marchand": "Mon Lit Cabane",
   "largeur": 800,
   "hauteur": 533,
-  "origine": "https://monlitcabane.com/97855-large_default/lit-superpose-l-premium-au-sol-90x190cm.jpg",
-  "lu_le": "2026-12-08"
+  "origine": "https://monlitcabane.com/97855/lit-superpose-l-premium-au-sol-90x190cm.jpg",
+  "origine_flux": "https://monlitcabane.com/97855/lit-superpose-l-premium-au-sol-90x190cm.jpg",
+  "lu_le": "2026-12-10"
  },
  "mlc-lit-superpose-separable-wb": {
   "src": "/images/literie/produits/mlc-lit-superpose-separable-wb.webp",
@@ -1020,16 +1064,18 @@
   "marchand": "Mon Lit Cabane",
   "largeur": 800,
   "hauteur": 533,
-  "origine": "https://monlitcabane.com/112341-large_default/lit-tokyo-90x190cm-naturel.jpg",
-  "lu_le": "2026-12-08"
+  "origine": "https://monlitcabane.com/112341/lit-tokyo-90x190cm-naturel.jpg",
+  "origine_flux": "https://monlitcabane.com/112341/lit-tokyo-90x190cm-naturel.jpg",
+  "lu_le": "2026-12-10"
  },
  "mlc-lit-tokyo-basic-20-cm": {
   "src": "/images/literie/produits/mlc-lit-tokyo-basic-20-cm.webp",
   "marchand": "Mon Lit Cabane",
   "largeur": 800,
   "hauteur": 533,
-  "origine": "https://monlitcabane.com/112669-large_default/lit-tokyo-basic-20cm-90x190cm.jpg",
-  "lu_le": "2026-12-08"
+  "origine": "https://monlitcabane.com/112669/lit-tokyo-basic-20cm-90x190cm.jpg",
+  "origine_flux": "https://monlitcabane.com/112669/lit-tokyo-basic-20cm-90x190cm.jpg",
+  "lu_le": "2026-12-10"
  },
  "mlc-lit-vintage-lisbonne": {
   "src": "/images/literie/produits/mlc-lit-vintage-lisbonne.webp",
@@ -1052,8 +1098,9 @@
   "marchand": "Mon Lit Cabane",
   "largeur": 800,
   "hauteur": 533,
-  "origine": "https://monlitcabane.com/84707-large_default/lit-voiture-90x190-cm.jpg",
-  "lu_le": "2026-12-08"
+  "origine": "https://monlitcabane.com/84707/lit-voiture-90x190-cm.jpg",
+  "origine_flux": "https://monlitcabane.com/84707/lit-voiture-90x190-cm.jpg",
+  "lu_le": "2026-12-10"
  },
  "tediber-cadre-a-lattes": {
   "src": "/images/literie/produits/tediber-cadre-a-lattes.webp",

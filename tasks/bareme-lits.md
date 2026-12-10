@@ -21,7 +21,7 @@ fiabilité et les points forts et défauts ; les sources des normes vont dans le
 | Sécurité | Âge minimum (`lit_age`) | âge écrit sur la fiche ; lit en hauteur annoncé avant 6 ans (décret 95-949, art. 6) = 0 | 0,75 |
 | Sécurité | Hauteurs chiffrées (`lit_hauteurs`) | hauteur de couchage ou de barrière en cm sur la fiche | 0,75 |
 | Dimensions | Taille de matelas courante (`lit_taille`) | au moins une taille vendue par 3 marques de matelas du catalogue (calcul) | 1 |
-| Matériaux | Bois massif (`lit_bois`) | massif = 1 ; massif + particules/MDF/aggloméré/mélaminé/contreplaqué = 0,5 ; sinon 0 | 1 |
+| Matériaux | Bois massif (`lit_bois`) | massif = 1 ; massif + particules/MDF/aggloméré/mélaminé/contreplaqué/contrecollé = 0,5 ; sinon 0 | 1 |
 | Matériaux | Bois certifié (`lit_label_bois`) | FSC ou PEFC nommé (« bois certifié » sans nom ne compte pas) | 0,5 |
 | Usages | Lit évolutif ou rangement (`lit_usages`) | nombre d'usages : évolutif, hauteur réglable, tiroir/coffre, second couchage, séparable ; 1 = 0,5, 2 et plus = 1 | 1 |
 | Service | Garantie (`garantie_ans`) | 3 ans 0,5 ; 5 ans 1 ; 10 ans 1,25 ; 2 ans (garantie légale) 0 | 1,25 |

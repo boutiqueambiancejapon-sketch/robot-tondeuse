@@ -91,7 +91,7 @@ export function deriverLit(p: ProduitCatalogue, courantes: Set<string>): Record<
     lit_age: age !== null ? (litEnHauteur(p) && age < 6 ? 0 : 1) : absent,
     lit_hauteurs: /\d+\s*cm/i.test(txt(p, 'hauteur')) ? 1 : absent,
     lit_taille: tailles.length ? (tailles.some((d) => courantes.has(d.trim())) ? 1 : 0) : null,
-    lit_bois: mat ? (/massif/i.test(mat) ? (/particule|\bMDF\b|agglom[ée]r|m[ée]lamin|contreplaqu/i.test(mat) ? 0.5 : 1) : 0) : null,
+    lit_bois: mat ? (/massif/i.test(mat) ? (/particule|\bMDF\b|agglom[ée]r|m[ée]lamin|contreplaqu|contrecoll/i.test(mat) ? 0.5 : 1) : 0) : null,
     lit_label_bois: /FSC|PEFC/i.test(certif) ? 1 : absent,
     lit_usages: usages > 0 ? usages : absent,
     // L'essai ne compte que s'il couvre le lit (« matelas uniquement » : 0).
