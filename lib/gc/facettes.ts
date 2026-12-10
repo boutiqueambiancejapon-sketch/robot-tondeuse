@@ -34,8 +34,18 @@ export function titreFacette(requete: string, f: FichesSite, items: ProduitA[], 
 /** Facettes à requête, dans l'ordre du site (usages puis budgets) : sert à alterner la forme du H1. */
 export function h1Facette(u: PageUsageC, rang: number) {
   if (!u.requete) return u.titre
+  if (rang < 0) return `Meilleur ${u.requete}`
   return rang % 2 === 0 ? `Meilleur ${u.requete}` : (u.quel ?? `Quel ${u.requete} choisir ?`)
 }
 
-/** Rang d'une facette parmi celles qui ont une requête (usages servis puis budgets servis). */
-export const rangFacette = (toutes: PageUsageC[], slug: string) => toutes.filter((x) => x.requete).findIndex((x) => x.slug === slug)
+/**
+ * Rang d'une facette parmi celles qui ont une requête (usages servis puis budgets servis). Un hub à sous-hubs et ses
+ * sous-hubs (« Meilleur lit enfant cabane », 10/12/2026) gardent toujours « Meilleur … » (rang -1) et ne comptent pas
+ * dans l'alternance : les H1 des autres facettes ne bougent pas quand un sous-hub apparaît.
+ */
+export const rangFacette = (toutes: PageUsageC[], slug: string) => {
+  const famille = (x: PageUsageC) => Boolean(x.parent) || toutes.some((y) => y.parent === x.slug)
+  const u = toutes.find((x) => x.slug === slug)
+  if (u && famille(u)) return -1
+  return toutes.filter((x) => x.requete && !famille(x)).findIndex((x) => x.slug === slug)
+}

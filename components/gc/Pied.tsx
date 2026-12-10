@@ -8,7 +8,7 @@ import type { FichesSite } from '@/niches/types'
 import { FOOTER_V2 } from '@site-actif/menu'
 import { pagePrixC } from '@/lib/gc/prix'
 import { pagesAccessoires } from '@/lib/accessoires/pages'
-import { adresseMarqueC, budgetsIndexables, lienBudgetC, marquesServiesC, reculsServis, usagesServis } from '@/lib/gc/donnees'
+import { adresseMarqueC, budgetsIndexables, lienBudgetC, marquesServiesC, reculsServis, usagesServis, usageIndexable } from '@/lib/gc/donnees'
 import type { SiteC } from '@/lib/gc/types'
 import { heureFr, jourFr } from '@/lib/gc/v2'
 import { Mascotte } from './Mascotte'
@@ -44,7 +44,7 @@ export function PiedC({ c, f }: { c: SiteC; f: FichesSite }) {
   const rel = Object.entries(f.heures ?? {})
     .filter(([m]) => m !== 'Cdiscount')
     .map(([m, iso]) => `${m} le ${jourFr(iso)} à ${heureFr(iso)}`)
-  const usages = [...usagesServis(c, f).map((u) => ({ href: `/${u.slug}`, label: u.court })), ...reculsServis(c, f).map((r) => ({ href: `/${r.slug}`, label: `Recul : ${r.court}` }))]
+  const usages = [...usagesServis(c, f).filter((u) => usageIndexable(f, u)).map((u) => ({ href: `/${u.slug}`, label: u.court })), ...reculsServis(c, f).map((r) => ({ href: `/${r.slug}`, label: `Recul : ${r.court}` }))]
   const marques = marquesServiesC(c, f)
     .filter((m) => m.notes)
     .sort((a, b) => b.notes - a.notes)

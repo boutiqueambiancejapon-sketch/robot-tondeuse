@@ -20,6 +20,10 @@ import { Hub } from './Hub'
 import { LienAutresC } from './Autres'
 import { AmazonHub } from './AmazonHub'
 import { LiensBudgets } from './Budgets'
+import { ArianeJsonLd, PastillesSousHubs, arianeUsage } from './SousHubs'
+import { niche } from '@/niche.config'
+
+const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? `https://${niche.domain}`
 import { PageListe, Sections, TeteListe } from './Liste'
 import { OffresFlash } from '@/components/alertes/Alertes'
 import { BarreListe, ComparatifListe, OutilListe, RecoListe, SectionsBandes, TroisListe } from '../HubCro'
@@ -59,7 +63,7 @@ export function UsageC({ c, f, u }: { c: SiteC; f: FichesSite; u: PageUsageC }) 
   const items = listeUsage(f, u)
   // Hubs par budget : leur intro calculée nomme déjà le meilleur du palier.
   const intro = u.budget === undefined && u.reponse ? `${reponseListe(f, items, u.reponse, c.produit)} ${u.intro}`.trim() : u.intro
-  return <Hub c={c} f={f} ariane={u.court} titre={titre} intro={intro} regles={u.regles.map((r) => r.texte)} items={items} sujet={u.sujet ?? u.court.toLowerCase()} apres={
+  return <Hub c={c} f={f} ariane={arianeUsage(c, u)} perimetre={u.perimetre} sousTete={<><ArianeJsonLd c={c} u={u} siteUrl={SITE_URL} /><PastillesSousHubs c={c} f={f} u={u} /></>} titre={titre} intro={intro} regles={u.regles.map((r) => r.texte)} items={items} sujet={u.sujet ?? u.court.toLowerCase()} apres={
         <>
           {u.amazon && <AmazonHub c={c} f={f} a={u.amazon} />}
           {u.budget !== undefined && <LiensBudgets c={c} f={f} sauf={u.slug} titre="Les autres budgets" />}

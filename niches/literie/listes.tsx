@@ -38,7 +38,8 @@ const essai = (p: ProduitCatalogue) => (p.categorie === 'lits' && nb(p, 'lit_ess
 
 /** Une photo d'ambiance par hub (DA finale) : bébé, enfant, lits superposés, sommiers, adulte par défaut. */
 function photoHub(slug: string) {
-  if (slug === 'lit-superpose') return AMBIANCE.superpose
+  if (slug === 'lit-superpose' || slug === 'lit-mezzanine') return AMBIANCE.superpose
+  if (slug === 'berceau-cododo') return AMBIANCE.bebeDort
   if (slug === 'lit-bebe') return AMBIANCE.nursery
   if (slug.includes('bebe')) return AMBIANCE.bebeLit
   if (slug === 'lit-cabane') return AMBIANCE.enfant
@@ -55,6 +56,9 @@ export function listesLiterie(matelasSimu: (f: FichesSite) => MatelasSimu[]): Li
     photo: photoHub,
     trois: ({ slug, sujet }) => {
       if (slug.startsWith('sommier')) return `3 sommiers ${sujet === 'sommier' ? '' : sujet} à comparer`.replace(/\s{2,}/g, ' ')
+      if (slug === 'berceau-cododo') return '3 berceaux et cododos à regarder en premier'
+      if (slug === 'lit-superpose') return '3 lits superposés à regarder en premier'
+      if (slug === 'lit-bebe-evolutif') return '3 lits bébé évolutifs à regarder en premier'
       if (slug.startsWith('lit')) return slug === 'lit-cabane' ? '3 lits cabanes à regarder en premier' : `3 lits ${sujet} à regarder en premier`
       if (slug === 'matelas-bebe' || slug === 'matelas-enfant') return `3 matelas ${sujet} à regarder en premier`
       return sujet.startsWith('pour') ? `3 matelas ${sujet}` : `3 matelas ${sujet} pour votre profil`.replace(/\s{2,}/g, ' ')
@@ -73,6 +77,8 @@ export function listesLiterie(matelasSimu: (f: FichesSite) => MatelasSimu[]): Li
     essaiDe: (p) => (p.categorie === 'lits' ? nb(p, 'lit_essai') : nb(p, 'essai_nuits')),
     produit: (items) => {
       const m = majoritaire(items, fam)
+      // Berceaux et cododo seuls (sous-hub de /lit-bebe) : « le meilleur berceau », pas « le meilleur lit ».
+      if (m === 'lit' && items.length && items.every((x) => ['berceau', 'cododo'].includes(String(x.p.caracteristiques.type_lit)))) return ['berceau', 'berceaux']
       return m === 'lit' ? ['lit', 'lits'] : m === 'sommier' ? ['sommier', 'sommiers'] : ['matelas', 'matelas']
     },
     outil: ({ slug, f, items }) => {
