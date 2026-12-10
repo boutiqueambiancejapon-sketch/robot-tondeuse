@@ -18,6 +18,7 @@ export const caracteristiques: Caracteristique[] = [
   { id: 'materiaux', label: 'Matériaux' },
   { id: 'hauteur', label: 'Hauteur, barrières' },
   { id: 'age', label: 'Âge conseillé' },
+  { id: 'options_lit', label: 'Options, matelas' },
   { id: 'dehoussable', label: 'Déhoussable' },
   { id: 'certifications', label: 'Labels' },
   { id: 'fabrication', label: 'Fabrication' },

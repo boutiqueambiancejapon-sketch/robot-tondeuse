@@ -76,8 +76,9 @@ export type ProfilC = {
   /** Méta-description complète d'une fiche, si la niche la calcule elle-même (literie : selon la catégorie, 160 signes au plus). */
   descFiche?: (o: { nom: string; categorie: string; nbTests: number }) => string
   criteresMarque: string
-  /** Mention sous les boutons marchands (« Liens partenaires : commission… »). */
-  mentionLiens: string
+  /** Mention sous les boutons marchands (« Liens partenaires : commission… ») ; fonction quand elle dépend des marchands
+   *  affichés (literie : un seul marchand partenaire, 10/12/2026). Lire par mentionLiens(). */
+  mentionLiens: string | ((marchands: string[]) => string)
   /** Ligne sous le titre des listes (« Prix du jour chez Amazon et la Fnac… »). */
   majPrix: string
   /** Groupe de comparaison d'un produit (rang « 1er sur 12 matelas adulte », moins cher aussi bien noté) ; sans lui, tout le site. */
@@ -168,4 +169,10 @@ export function profilDeFiches(f: FichesSite | null): ProfilC {
 
 export function profilC(): ProfilC {
   return siteActif.gabaritC?.profil ?? PROFIL_VP
+}
+
+/** Mention sous les boutons d'achat, pour les marchands affichés dans le bloc. */
+export function mentionLiens(marchands: string[]): string {
+  const m = profilC().mentionLiens
+  return typeof m === 'function' ? m([...new Set(marchands)]) : m
 }

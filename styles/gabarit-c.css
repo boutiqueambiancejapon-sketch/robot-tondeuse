@@ -539,6 +539,10 @@
 .gc .g-reco{margin-top: 20px; padding: 14px; background: var(--c-mais-clair); border-radius: var(--c-r);}
 .gc .g-reco .g-eti{color: var(--c-nuit); margin-bottom: 8px;}
 .gc .g-reco .g-carte{margin-top: 0; border-color: transparent;}
+/* 10/12/2026 : « Voir chez Mon Lit Cabane » (nom de marchand long) dépassait la carte mise en avant à 390 px : la carte
+   passe sur une colonne sur téléphone, et un bouton de carte ne dépasse jamais sa colonne (il passe à la ligne en dernier recours). */
+@media (max-width: 519px){.gc .g-reco .g-carte{grid-template-columns: 1fr;} .gc .g-reco .g-carte-photo{max-width: 220px;}}
+.gc .g-carte-corps .btn{max-width: 100%; white-space: normal; text-align: center;}
 .gc .g-trois{margin-top: 32px; padding: 20px 16px; background: var(--c-lavande); border-radius: var(--c-r);}
 .gc .g-trois > h2{margin: 0 0 6px;}
 .gc .g-trois-intro{margin: 0 0 12px; color: var(--c-doux); font-size: 15px;}

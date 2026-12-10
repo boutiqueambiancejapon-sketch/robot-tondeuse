@@ -105,7 +105,9 @@ export function CarteModele({ f, x, reco }: { f: FichesSite; x: ProduitA; reco?:
         <span className="g-carte-actions">
           {lien && (
             <a className="btn btn-achat" rel="sponsored nofollow noopener" target="_blank" href={lien.go}>
-              {voir(lien.marchand)}
+              {/* Nom de marchand long (« Mon Lit Cabane », 10/12/2026) : le bouton sortait de la carte à 390 px ; la ligne de
+                  prix juste au-dessus nomme déjà le marchand. */}
+              {b && b.marchand === lien.marchand && lien.marchand.length > 12 ? 'Voir l’offre' : voir(lien.marchand)}
             </a>
           )}
           {alerte && (

@@ -7,7 +7,7 @@ import { produitsA, type ProduitA } from '@/lib/ga/donnees'
 import { euros } from '@/lib/ga/format'
 import type { FichesSite } from '@/niches/types'
 import { avecPrix, chez, prixV2, releveTxt, voir, type OffreV2 } from '@/lib/gc/v2'
-import { profilC } from '@/lib/gc/profil'
+import { mentionLiens, profilC } from '@/lib/gc/profil'
 
 const livraison = (o: OffreV2) => (o.livraison === null || o.livraison === undefined ? 'livraison non indiquée' : o.livraison === 0 ? 'livraison offerte' : `livraison ${euros(o.livraison)}`)
 
@@ -60,7 +60,7 @@ export function BlocAchat({ offres, horsVente }: { offres: OffreV2[]; horsVente?
           </div>
         ))}
       </div>
-      <p className="part">{profilC().mentionLiens}</p>
+      <p className="part">{mentionLiens(offres.map((o) => o.marchand))}</p>
       <a className="alerte-lien" href="#alerte">
         Suivre le prix de ce modèle
       </a>
