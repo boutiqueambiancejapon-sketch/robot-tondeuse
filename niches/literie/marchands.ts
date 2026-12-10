@@ -67,7 +67,13 @@ export const MARCHANDS: Marchand[] = [
     garantie: null,
     livraison: null,
     reprise: null,
-    programme: { reseau: 'Tradedoubler (Royaume-Uni, Allemagne, Italie, Espagne, Autriche)', taux: null, source: 'https://directory.tradedoubler.com/en/programs/377548-monlitcabane-AT', note: 'Aucun programme français trouvé ; taux non publiés.' },
+    programme: { reseau: 'Programme partenaire direct de Mon Lit Cabane', taux: null, source: null, note: 'Inscription du propriétaire le 10/12/2026 : lien partenaire = paramètre ae=447 sur toute page du site.' },
+    // Lien partenaire du propriétaire (10/12/2026) : le paramètre ae=447 s'ajoute à l'adresse exacte du produit.
+    affilie: (url) => {
+      const u = new URL(url)
+      u.searchParams.set('ae', '447')
+      return u.toString()
+    },
     lu: false,
   },
 ]
