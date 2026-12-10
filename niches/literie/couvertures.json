@@ -13,6 +13,13 @@
     "date": "2026-12-09",
     "modele": "gemini-3.1-flash-image"
   },
+  "epaisseur-matelas": {
+    "alt": "Chambre en bleu nuit et crème le soir, un matelas épais posé sur un lit en bois clair, son bord bien visible ; Lolo le loir, dessiné, déroule un mètre ruban dessiné le long de la tranche du matelas, du sommier jusqu’au drap.",
+    "largeur": 1200,
+    "hauteur": 800,
+    "date": "2026-12-10",
+    "modele": "gemini-3.1-flash-image"
+  },
   "essai-matelas-100-nuits": {
     "alt": "Chambre lumineuse le matin : un matelas neuf livré roulé dans son carton, posé près du lit ; Lolo le loir, dessiné, tire sur le bord du matelas pour le dérouler, un croissant de lune dessiné au-dessus de lui.",
     "largeur": 1200,

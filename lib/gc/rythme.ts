@@ -232,8 +232,10 @@ export function rythmer(source: string, f: FichesSite | null, opts: OptionsRythm
     s.corps = corps
   }
 
-  // 2. Graphe : dans la section qui cite le plus l'unité, après son premier bloc.
-  const champ = f ? champGraphe(f, source, lies, opts.graphe) : null
+  // 2. Graphe : dans la section qui cite le plus l'unité, après son premier bloc. Jamais si le guide pose déjà
+  // son propre <GrapheGuide> (10/12/2026 : /guides/epaisseur-matelas sortait avec deux graphes, l'automatique
+  // mêlant un matelas bébé aux matelas adulte choisis par le rédacteur).
+  const champ = f && !/<GrapheGuide\b/.test(source) ? champGraphe(f, source, lies, opts.graphe) : null
   if (f && champ && sections.length) {
     const unite = f.caracteristiques.find((c) => c.id === champ)?.unite ?? ''
     const compte = (s: Section) => (s.corps.map((b) => b.texte).join(' ').match(new RegExp(echappe(unite), 'gi')) ?? []).length
