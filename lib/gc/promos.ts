@@ -345,7 +345,7 @@ export function pageBF(c: SiteC, f: FichesSite): PagePromoC | null {
   return {
     type: 'bf',
     slug: slugBF(c),
-    title: `Black Friday ${un} : ${pluriel(items.length, 'modèle')} suivis chaque jour`.slice(0, 65),
+    title: `Black Friday ${un} : ${pluriel(l.filter((x) => x.offre).length, 'prix', 'prix')} suivis chaque jour`.slice(0, 65),
     h1: `Black Friday ${un}`,
     question: `Quand a lieu le prochain Black Friday ?`,
     description: `Black Friday ${un} : date du prochain (${dateLongue(prochain.date)}), prix du jour de ${pluriel(items.length, 'modèle')} notés comparés à leur prix habituel, page par marque.`.slice(0, 160),
@@ -367,7 +367,7 @@ export function pageBF(c: SiteC, f: FichesSite): PagePromoC | null {
       faqVraie(),
       faqCode(un),
     ],
-    carte: { question: 'Quand a lieu le prochain Black Friday ?', reponse: `Le ${dateJour(prochain.date)}`.slice(0, 60), detail: `Cyber Monday le ${dateLongue(prochain.cyberMonday)}. ${pluriel(items.length, 'modèle')} suivis chaque jour`.slice(0, 110) },
+    carte: { question: 'Quand a lieu le prochain Black Friday ?', reponse: `Le ${dateJour(prochain.date)}`.slice(0, 60), detail: `Cyber Monday le ${dateLongue(prochain.cyberMonday)}. ${pluriel(l.filter((x) => x.offre).length, 'prix', 'prix')} suivis chaque jour`.slice(0, 110) },
     indexable: items.length >= 5,
   }
 }
@@ -435,7 +435,7 @@ export function pageCadeau(c: SiteC, f: FichesSite): (PagePromoC & { budgets: Gr
       ...profils.map((g) => ({ q: g.question, r: `${g.items[0]!.nom}, noté ${noteFr(g.items[0]!.note.note!)}/10, à ${euros(prixJour(f, g.items[0]!)!)} au prix du jour. ${g.phrase}` })),
       { q: `Le site indique-t-il le délai de livraison avant Noël ?`, r: `Non : le site relève les prix, pas les stocks ni les délais. Le délai annoncé se lit chez le marchand au moment de payer.` },
     ],
-    carte: { question: `Quel ${un} offrir ?`, reponse: top ? `${top.nom} sous ${euros(plafond)}`.slice(0, 60) : `Un modèle noté, selon le budget`, detail: `Le mieux noté sous ${euros(plafond)} au prix du jour${sommet && sommet.p.id !== top?.p.id ? ` ; tous prix : ${sommet.nom}` : ''}`.slice(0, 110) },
+    carte: { question: `Quel ${un} offrir ?`, reponse: sommet ? `${sommet.nom}, le mieux noté`.slice(0, 60) : `Un modèle noté, selon le budget`, detail: sommet ? `${noteFr(sommet.note.note!)}/10 à ${euros(prixJour(f, sommet)!)} ; sous ${euros(plafond)} : ${top ? top.nom : 'aucun modèle noté'}`.slice(0, 110) : `Modèles notés par budget et par profil` },
     indexable: all.length >= 5,
     budgets,
     profils,
