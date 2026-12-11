@@ -179,7 +179,7 @@
 .gc .enseigne .det{grid-column: 1 / -1; font-size: 13px; color: var(--c-doux); display: flex; justify-content: space-between; gap: 10px; align-items: center;}
 .gc .enseigne .det a{font-weight: 600; color: var(--c-texte); font-size: 14px; white-space: nowrap;}
 .gc .alerte-lien{display: inline-block; margin-top: 12px; font-size: 14px; font-weight: 600;}
-.gc .alerte-lien.act-mini{display: inline-flex; margin-top: 0; text-decoration: none;}
+.gc .alerte-lien.act-mini{display: inline-flex; margin-top: 0; font-weight: 500; text-decoration: none;}
 .gc .versions{margin-top: 16px;}
 .gc .versions p{font-size: 14px; font-weight: 600; margin-bottom: 8px;}
 .gc .versions .choix{display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px;}
