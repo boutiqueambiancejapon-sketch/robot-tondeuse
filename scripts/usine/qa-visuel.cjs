@@ -7,6 +7,7 @@
 //   bouton-2-lignes : un bouton ou lien-bouton dont le texte passe sur deux lignes ;
 //   debordement : page plus large que l'écran ;
 //   bouton-deborde : bouton plus large qu'un de ses conteneurs (carte, colonne) : il sort de la carte (10/12/2026) ;
+//   carte-deborde : élément d'une carte produit (texte, case, lien) qui sort de la carte, même masqué (11/12/2026) ;
 //   puce-navigateur : liste du contenu avec la puce par défaut, ou retrait vide sans puce graphique ;
 //   image-cassee : image non chargée ;
 //   mot-colle : bouton ou lien dont deux mots se collent à l'écran (« Voir les5 modèles », 09/12/2026) : espace en bout de
@@ -17,7 +18,7 @@ const { chromium, webkit, devices } = require('/home/administrator/tools/pw/node
 const args = process.argv.slice(2)
 const BASE = (args.find((a) => !a.startsWith('--')) || 'http://127.0.0.1:3103').replace(/\/$/, '')
 const N = Number(args[args.indexOf('--pages') + 1]) || 12
-const MODE = { debordement: 'dur', 'bouton-deborde': 'dur', 'image-cassee': 'dur', 'puce-navigateur': 'dur', 'mot-colle': 'dur', 'bouton-2-lignes': 'alerte', contraste: 'alerte', 'ligne-longue': 'alerte', http: 'dur' }
+const MODE = { debordement: 'dur', 'bouton-deborde': 'dur', 'carte-deborde': 'dur', 'image-cassee': 'dur', 'puce-navigateur': 'dur', 'mot-colle': 'dur', 'bouton-2-lignes': 'alerte', contraste: 'alerte', 'ligne-longue': 'alerte', http: 'dur' }
 const res = []
 const bad = (regle, m) => res.push([regle, m])
 
@@ -79,6 +80,17 @@ function audit(large) {
       const s = getComputedStyle(e)
       if (s.display === 'contents' || /auto|scroll/.test(s.overflowX)) break
       if (e.getBoundingClientRect().width + 1 < w) { out.push(['bouton-deborde', `${label(b)} (${Math.round(w)} px) dans ${label(e)} (${Math.round(e.getBoundingClientRect().width)} px)`]); break }
+    }
+  }
+  // carte-deborde (11/12/2026) : aucun élément du corps d'une carte produit ne sort de la carte (la case « Comparer » était
+  // coupée hors de la carte à 1 440 px : la carte masque ce qui dépasse, donc la page ne déborde pas et rien ne le voyait).
+  for (const c of document.querySelectorAll('main .carte, main .g-carte')) {
+    if (!visible(c)) continue
+    const cr = c.getBoundingClientRect()
+    for (const e of c.querySelectorAll('.corps *, .g-carte-corps *')) {
+      if (!visible(e) || e.closest('.photo')) continue
+      const r = e.getBoundingClientRect()
+      if (r.right > cr.right + 1 || r.left < cr.left - 1) { out.push(['carte-deborde', `${label(e)} sort de la carte ${label(c).slice(0, 60)}`]); break }
     }
   }
   if (document.documentElement.scrollWidth > innerWidth + 1) out.push(['debordement', `page plus large que l'écran (${document.documentElement.scrollWidth} > ${innerWidth})`])
@@ -154,7 +166,7 @@ async function passe(p, u, w) {
     for (const u of toutes) {
       const r = await p.goto(BASE + u, { waitUntil: 'load', timeout: 30000 }).catch(() => null)
       if (!r || r.status() !== 200) { bad('http', `390 ${u} : HTTP ${r ? r.status() : 'erreur'}`); continue }
-      for (const [k, m] of await p.evaluate(audit, false)) if (k === 'puce-navigateur' || k === 'mot-colle' || k === 'bouton-deborde') bad(k, `390 ${u} : ${m}`)
+      for (const [k, m] of await p.evaluate(audit, false)) if (k === 'puce-navigateur' || k === 'mot-colle' || k === 'bouton-deborde' || k === 'carte-deborde') bad(k, `390 ${u} : ${m}`)
     }
     await ctx.close()
     console.log(`puces : ${toutes.length} page(s) de plus contrôlée(s) à 390 px.`)

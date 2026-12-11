@@ -18,6 +18,7 @@ import { Carte } from './Carte'
 import { profilDeFiches } from '@/lib/gc/profil'
 import { CalculImage, type ModeleCalcul } from './CalculImage'
 import { insecables } from '@/lib/gc/insecables'
+import { AlerteMini } from './AlerteMini'
 
 export function Bande({ n, children }: { n?: string; children: ReactNode }) {
   const i = Number(n) || 1
@@ -110,11 +111,7 @@ export function CarteModele({ f, x, reco }: { f: FichesSite; x: ProduitA; reco?:
               {b && b.marchand === lien.marchand && lien.marchand.length > 12 ? 'Voir l’offre' : voir(lien.marchand)}
             </a>
           )}
-          {alerte && (
-            <a className="alerte-lien" href={alerte}>
-              Alerte prix
-            </a>
-          )}
+          {alerte && <AlerteMini href={alerte} />}
         </span>
       </div>
     </div>

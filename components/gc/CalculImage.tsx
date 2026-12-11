@@ -10,6 +10,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { AlerteForm } from '@/components/alertes/AlerteForm'
 import { cibleSelection } from '@/lib/alertes/regles'
+import { AlerteMini } from './AlerteMini'
 
 export type ModeleCalcul = { id: string; nom: string; href: string; rmin: number; rmax: number; note: string; prix: string; chez: string; releve: string; go: string; voir: string; img: string | null; alerte: string | null }
 
@@ -97,11 +98,7 @@ export function CalculImage({ modeles, liens, email = null }: { modeles: ModeleC
                 <a className="btn btn-achat" rel="sponsored nofollow noopener" target="_blank" href={m.go}>
                   {m.voir}
                 </a>
-                {m.alerte && (
-                  <a className="alerte-lien" href={m.alerte}>
-                    Alerte prix
-                  </a>
-                )}
+                {m.alerte && <AlerteMini href={m.alerte} />}
               </span>
             </div>
           </div>
