@@ -6,7 +6,7 @@ import { Bell } from 'lucide-react'
 
 export function AlerteMini({ href }: { href: string }) {
   return (
-    <a className="mini alerte-lien" href={href}>
+    <a className="act-mini alerte-lien" href={href}>
       <Bell size={14} strokeWidth={2.2} aria-hidden="true" />
       Alerte prix
     </a>

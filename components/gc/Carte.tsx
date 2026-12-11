@@ -132,7 +132,7 @@ export function Carte({ d }: { d: CarteDonnees }) {
             <div className="actions-sec">
               {d.alerte && <AlerteMini href={d.alerte} />}
               {d.cmp !== false && (
-                <label className="mini cmp">
+                <label className="act-mini cmp">
                   <input type="checkbox" value={d.id} data-nom={d.nom} />
                   <span className="case" aria-hidden="true">
                     <Check size={12} strokeWidth={3} />
