@@ -7,8 +7,8 @@ import type { EmailSite } from '../types'
 
 export const email: EmailSite = {
   expediteur: 'Quel matelas choisir',
-  adresse: null,
-  listeBrevo: null,
+  adresse: 'bonjour@quel-matelas-choisir.com',
+  listeBrevo: 14,
   lettre: null,
   rythme: 'une fois par mois au plus',
   produit: 'matelas',
