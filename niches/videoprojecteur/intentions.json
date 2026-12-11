@@ -1706,31 +1706,31 @@
   },
   {
    "requete": "lampe vidéoprojecteur",
-   "adresse": "/guides/lampe-videoprojecteur",
+   "adresse": "/guides/ampoule-videoprojecteur",
    "type": "article",
    "famille": "accessoire",
-   "statut": "a-produire"
+   "statut": "servie"
   },
   {
    "requete": "lampe pour vidéoprojecteur",
-   "adresse": "/guides/lampe-videoprojecteur",
+   "adresse": "/guides/ampoule-videoprojecteur",
    "type": "article",
    "famille": "accessoire",
-   "statut": "a-produire"
+   "statut": "servie"
   },
   {
    "requete": "ampoule vidéoprojecteur",
    "adresse": "/guides/ampoule-videoprojecteur",
    "type": "article",
    "famille": "accessoire",
-   "statut": "a-produire"
+   "statut": "servie"
   },
   {
    "requete": "ampoule pour vidéoprojecteur",
    "adresse": "/guides/ampoule-videoprojecteur",
    "type": "article",
    "famille": "accessoire",
-   "statut": "a-produire"
+   "statut": "servie"
   },
   {
    "requete": "télécommande vidéoprojecteur",
