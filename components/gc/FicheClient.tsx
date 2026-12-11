@@ -58,8 +58,8 @@ const abonner = (f: () => void) => {
 const eur = (n: number) => `${n.toLocaleString('fr-FR', { maximumFractionDigits: 2 })} €`
 const jour = (iso: string) => iso.slice(0, 10).split('-').reverse().join('/')
 
-/** « Suivre le prix » : garde le prix du jour dans ce navigateur ; au retour, dit s'il a baissé ou monté. */
-export function Suivi({ id, prix, date }: { id: string; prix: number | null; date: string | null }) {
+/** Prix gardé dans ce navigateur pour ce modèle, ou null. */
+function useSuivi(id: string) {
   const cle = `gc-suivi-${id}`
   const brut = useSyncExternalStore(
     abonner,
@@ -78,9 +78,33 @@ export function Suivi({ id, prix, date }: { id: string; prix: number | null; dat
   } catch {
     s = null
   }
+  return { cle, s }
+}
+
+const phraseSuivi = (s: { prix: number; date: string } | null, prix: number) => {
+  if (!s) return null
+  const d = Math.round(s.prix - prix)
+  return d > 0
+    ? `Il a baissé de ${eur(d)} depuis votre visite du ${jour(s.date)}.`
+    : d < 0
+      ? `Il a monté de ${eur(-d)} depuis votre visite du ${jour(s.date)}.`
+      : `Même prix que lors de votre visite du ${jour(s.date)}.`
+}
+
+/** Sous le prix du jour : l'évolution depuis la dernière visite, seulement si ce modèle est suivi dans ce navigateur. */
+export function SuiviRappel({ id, prix }: { id: string; prix: number }) {
+  const phrase = phraseSuivi(useSuivi(id).s, prix)
+  return phrase ? <p className="suivi-rappel">Prix suivi&nbsp;: {phrase}</p> : null
+}
+
+/**
+ * « Suivre sans e-mail » (dans la fenêtre d'alerte prix) : garde le prix du jour dans ce navigateur ; au retour, la fiche
+ * dit sous le prix s'il a baissé ou monté.
+ */
+export function Suivi({ id, prix, date }: { id: string; prix: number | null; date: string | null }) {
+  const { cle, s } = useSuivi(id)
   if (!prix || !date) return <p className="doux">Pas de prix relevé aujourd’hui : rien à suivre pour l’instant.</p>
-  const d = s ? Math.round(s.prix - prix) : 0
-  const phrase = !s ? null : d > 0 ? `Il a baissé de ${eur(d)} depuis votre visite du ${jour(s.date)}.` : d < 0 ? `Il a monté de ${eur(-d)} depuis votre visite du ${jour(s.date)}.` : `Même prix que lors de votre visite du ${jour(s.date)}.`
+  const phrase = phraseSuivi(s, prix)
   const basculer = () => {
     try {
       if (s) localStorage.removeItem(cle)
@@ -92,8 +116,8 @@ export function Suivi({ id, prix, date }: { id: string; prix: number | null; dat
   }
   return (
     <div className="suivi">
-      <button className="btn btn-nuit" type="button" aria-pressed={Boolean(s)} onClick={basculer}>
-        {s ? 'Ne plus suivre le prix' : 'Suivre le prix'}
+      <button className="suivi-btn" type="button" aria-pressed={Boolean(s)} onClick={basculer}>
+        {s ? 'Ne plus suivre dans ce navigateur' : 'Suivre sans e-mail, dans ce navigateur'}
       </button>
       {phrase && (
         <p aria-live="polite">

@@ -668,3 +668,40 @@
 .gc .alerte-rassure{margin: 0; font-size: 13px; line-height: 1.45; color: var(--c-doux);}
 .gc .alerte .alerte-ok,.gc .alerte .alerte-err{color: var(--c-texte);}
 @media (min-width: 900px){.gc .alerte{padding: 24px 28px;} .gc .alerte-btn{justify-self: start; padding: 0 24px;}}
+/* Fenêtre d'alerte prix des fiches (retour du propriétaire, 11/12/2026) : feuille qui monte du bas sur téléphone,
+   fenêtre centrée sur ordinateur ; le clic n'emmène plus en bas de fiche. Mouvement coupé par prefers-reduced-motion. */
+.gc button.alerte-lien{background: none; border: 0; padding: 10px 0; min-height: 44px; color: var(--c-texte); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; font-family: var(--c-corps); text-align: left;}
+.gc .collante .t button.alerte-lien{padding: 0; min-height: 0; font-size: 13px;}
+.gc .meilleur button.alerte-lien{display: block; margin: 4px 0 0;}
+.gc .suivi-rappel{margin: 10px 0 0; font-size: 14px; font-weight: 600; color: var(--c-texte);}
+.gc dialog.alerte-modale{width: 100%; max-width: 100%; max-height: 92dvh; margin: auto 0 0; border-radius: var(--c-r) var(--c-r) 0 0; background: var(--c-blanc); color: var(--c-texte); overflow-y: auto; overscroll-behavior: contain;}
+.gc .alerte-modale[open]{animation: alerte-monte .22s ease-out;}
+.gc .alerte-modale-boite{padding: 0 16px calc(20px + env(safe-area-inset-bottom)); display: grid; gap: 14px; font-family: var(--c-corps);}
+.gc .alerte-modale-haut{position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 -16px; padding: 10px 8px 10px 16px; background: var(--c-blanc); border-bottom: 1px solid var(--c-ligne);}
+.gc .alerte-modale-titre{margin: 0; font-size: 17px; font-weight: 700;}
+.gc .alerte-modale-fermer{display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; color: var(--c-texte); cursor: pointer;}
+.gc .alerte-modale-fermer:hover{background: var(--c-plaque);}
+.gc .alerte-modale-produit{display: flex; gap: 12px; align-items: center; min-width: 0;}
+.gc .alerte-modale-produit img{flex: none; width: 56px; height: 56px; object-fit: contain; background: var(--c-plaque); border-radius: 6px;}
+.gc .alerte-modale-produit div{display: grid; gap: 2px; min-width: 0;}
+.gc .alerte-modale-produit b{font-size: 16px; line-height: 1.3; overflow-wrap: anywhere;}
+.gc .alerte-modale-produit span{font-size: 14px; color: var(--c-doux); line-height: 1.4;}
+.gc .alerte-modale-quoi{margin: 0; font-size: 14px; line-height: 1.5; color: var(--c-doux);}
+.gc .alerte-modale .alerte-form{margin: 0; max-width: none;}
+.gc .alerte-modale .alerte-btn{width: 100%;}
+.gc .alerte-modale-sans{display: grid; gap: 6px; padding-top: 12px; border-top: 1px solid var(--c-ligne);}
+.gc .alerte-modale-sans p{margin: 0; font-size: 13px; line-height: 1.45; color: var(--c-doux);}
+.gc .alerte-modale-sans .suivi{gap: 6px;}
+.gc .alerte-modale-sans .suivi p{font-size: 14px; color: var(--c-texte);}
+.gc .suivi-btn{background: none; border: 0; padding: 8px 0; min-height: 40px; font: 600 14px var(--c-corps); color: var(--c-texte); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; text-align: left;}
+.gc .alerte-modale-sans.seul{border-top: 0; padding-top: 0;}
+.gc .alerte-modale-sans.seul p{font-size: 15px; color: var(--c-texte);}
+.gc .alerte-modale-sans.seul .suivi-btn{min-height: 48px; padding: 0 20px; border-radius: 6px; background: var(--c-nuit); color: var(--c-blanc); text-decoration: none;}
+@keyframes alerte-monte{from{transform: translateY(40px); opacity: 0;} to{transform: none; opacity: 1;}}
+@media (min-width: 640px){
+.gc dialog.alerte-modale{width: min(480px, calc(100vw - 48px)); max-height: 88vh; margin: auto; border-radius: var(--c-r);}
+.gc .alerte-modale-boite{padding: 0 24px 24px;}
+.gc .alerte-modale-haut{margin: 0 -24px; padding: 10px 12px 10px 24px;}
+}
+@media (prefers-reduced-motion: reduce){.gc .alerte-modale[open]{animation: none;}}
+html:has(dialog.alerte-modale[open]){overflow: hidden;}

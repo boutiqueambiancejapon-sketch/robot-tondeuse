@@ -2,7 +2,8 @@
  * Fiche d'un vidéoprojecteur du gabarit C en « page avis » de boutique (propriétaire, 07/12/2026). Au-dessus de la ligne
  * de flottaison : H1 « Avis … », sources, note, pastilles, photos, prix du jour par enseigne, bouton, alerte prix, points
  * forts et défauts. Puis « Faut-il acheter … ? », tests de la presse (si publiés), fiche technique, image dans la pièce,
- * alternatives, budget, duels, questions, FAQ en H3, accessoires, suivi du prix, barre d'achat collante.
+ * alternatives, budget, duels, questions, FAQ en H3, accessoires, barre d'achat collante. L'alerte prix (e-mail ou
+ * navigateur) s'ouvre en fenêtre depuis le bloc prix et la barre collante (11/12/2026), sans défiler.
  */
 import { Sections } from './Liste'
 import Image from 'next/image'
@@ -22,9 +23,9 @@ import { Mini } from './Mini'
 import { alternatives, avecPrix, chez, ecart, lumTxt, offresV2, prixV2 } from '@/lib/gc/v2'
 import type { FichesSite } from '@/niches/types'
 import { Calcul } from '../Calcul'
-import { Collante, Galerie, Suivi } from '../FicheClient'
+import { Collante, Galerie } from '../FicheClient'
 import { BlocAchat, MemeGamme } from './FicheAchat'
-import { AlertePrix, alertePrixVisible } from '@/components/alertes/Alertes'
+import { FicheAlerte, libelleAlerte } from './FicheAlerte'
 import { BlocAccessoires } from '@/components/accessoires/BlocAccessoires'
 import { profilC } from '@/lib/gc/profil'
 
@@ -45,7 +46,12 @@ export function FicheC({ c, f, x }: { c: SiteC; f: FichesSite; x: ProduitA }) {
     <main id="main-content" data-page="fiche-avis">
       <div className="wrap">
         <nav className="ariane" aria-label="Fil d’Ariane">
-          <Link href="/">Accueil</Link> / {(() => { const a = P.arianeFiche?.(x.p); return a ? <Link href={a.href}>{a.label}</Link> : <Link href={`/${c.classement.slug}`}>{majC(c.produit[1])}</Link> })()} / {marque ? <Link href={adresseMarqueC(c, marque.id)}>{marque.nom}</Link> : x.p.marque}
+          <Link href="/">Accueil</Link> /{' '}
+          {(() => {
+            const a = P.arianeFiche?.(x.p)
+            return a ? <Link href={a.href}>{a.label}</Link> : <Link href={`/${c.classement.slug}`}>{majC(c.produit[1])}</Link>
+          })()}{' '}
+          / {marque ? <Link href={adresseMarqueC(c, marque.id)}>{marque.nom}</Link> : x.p.marque}
         </nav>
         <div className="fiche-haut fiche-avis">
           <div className="fh-g">
@@ -54,7 +60,7 @@ export function FicheC({ c, f, x }: { c: SiteC; f: FichesSite; x: ProduitA }) {
           </div>
           <div className="fh-d achat">
             <EnteteAvis f={f} x={x} presse={presse} />
-            <BlocAchat offres={offres} horsVente={x.p.horsVente} />
+            <BlocAchat id={x.p.id} offres={offres} horsVente={x.p.horsVente} alerte={b?.date ? libelleAlerte(x.p.id) : null} />
             <MemeGamme f={f} x={x} gammes={c.gammes} />
           </div>
         </div>
@@ -68,32 +74,48 @@ export function FicheC({ c, f, x }: { c: SiteC; f: FichesSite; x: ProduitA }) {
           <h2>Fiche technique {du(x.nom)}</h2>
           <table className="tableau">
             <tbody>
-              {f.caracteristiques.filter((ca) => { const l = P.lignesFiche?.(x.p); return !l || l.includes(ca.id) }).map((ca) => (
-                <tr key={ca.id}>
-                  <th scope="row">{ca.label}</th>
-                  <td>{valeurA(f, x.p, ca.id) ?? 'non publié'}</td>
-                </tr>
-              ))}
+              {f.caracteristiques
+                .filter((ca) => {
+                  const l = P.lignesFiche?.(x.p)
+                  return !l || l.includes(ca.id)
+                })
+                .map((ca) => (
+                  <tr key={ca.id}>
+                    <th scope="row">{ca.label}</th>
+                    <td>{valeurA(f, x.p, ca.id) ?? 'non publié'}</td>
+                  </tr>
+                ))}
             </tbody>
           </table>
           <p className="sources">
-            Sources : {x.p.sources.length ? x.p.sources.map((s) => `${s.label} (lue le ${dateFr(s.lu_le)})`).join(', ') : 'fiche officielle pas encore lue'}{x.p.asin ? `. ASIN Amazon ${x.p.asin}.` : '.'}
+            Sources : {x.p.sources.length ? x.p.sources.map((s) => `${s.label} (lue le ${dateFr(s.lu_le)})`).join(', ') : 'fiche officielle pas encore lue'}
+            {x.p.asin ? `. ASIN Amazon ${x.p.asin}.` : '.'}
           </p>
         </section>
 
-        {P.outilFiche ? (() => {
-          const o = P.outilFiche(f, x)
-          return o ? (
-            <section className="sect" id="outil">
-              <h2>{o.h2}</h2>
-              {o.contenu}
-            </section>
-          ) : null
-        })() : (
-        <section className="sect">
-          <h2>Quelle image dans votre pièce&nbsp;?</h2>
-          {rmin && rmax ? <Calcul rmin={rmin} rmax={rmax} marque={x.p.marque} ratio={String(k.ratio ?? '')} /> : <p>{x.p.marque} ne publie pas le rapport de projection : le calcul n’est pas possible.{typeof k.image_max_po === 'number' ? ` La marque annonce une image de ${k.image_max_po} pouces au plus.` : ''} Avant de choisir le meuble ou la place, demandez la distance exacte au vendeur ou lisez le schéma d’installation de la notice.</p>}
-        </section>
+        {P.outilFiche ? (
+          (() => {
+            const o = P.outilFiche(f, x)
+            return o ? (
+              <section className="sect" id="outil">
+                <h2>{o.h2}</h2>
+                {o.contenu}
+              </section>
+            ) : null
+          })()
+        ) : (
+          <section className="sect">
+            <h2>Quelle image dans votre pièce&nbsp;?</h2>
+            {rmin && rmax ? (
+              <Calcul rmin={rmin} rmax={rmax} marque={x.p.marque} ratio={String(k.ratio ?? '')} />
+            ) : (
+              <p>
+                {x.p.marque} ne publie pas le rapport de projection : le calcul n’est pas possible.
+                {typeof k.image_max_po === 'number' ? ` La marque annonce une image de ${k.image_max_po} pouces au plus.` : ''} Avant de choisir le meuble ou la place, demandez la distance exacte au
+                vendeur ou lisez le schéma d’installation de la notice.
+              </p>
+            )}
+          </section>
         )}
 
         <section className="sect">
@@ -101,11 +123,19 @@ export function FicheC({ c, f, x }: { c: SiteC; f: FichesSite; x: ProduitA }) {
           <div className="alts">
             <div>
               <h3>{A ? A.titreMoins : 'Moins chers, même recul'}</h3>
-              {alt.moins.length ? alt.moins.map((y) => <Mini key={y.p.id} f={f} y={y} motif={`${ecart(alt.prix as number, prixV2(f, y.p) as number)} de moins · ${noteFr(y.note.note as number)}/10`} />) : <p className="doux">Aucun modèle moins cher et bien noté dans la sélection.</p>}
+              {alt.moins.length ? (
+                alt.moins.map((y) => <Mini key={y.p.id} f={f} y={y} motif={`${ecart(alt.prix as number, prixV2(f, y.p) as number)} de moins · ${noteFr(y.note.note as number)}/10`} />)
+              ) : (
+                <p className="doux">Aucun modèle moins cher et bien noté dans la sélection.</p>
+              )}
             </div>
             <div>
               <h3>{A ? A.titre : 'Plus lumineux, même recul'}</h3>
-              {alt.plus.length ? alt.plus.map((y) => <Mini key={y.p.id} f={f} y={y} motif={A ? A.motif(y) : lumTxt(y.p)} />) : <p className="doux">{A ? A.vide : 'Aucun modèle plus lumineux dans la sélection.'}</p>}
+              {alt.plus.length ? (
+                alt.plus.map((y) => <Mini key={y.p.id} f={f} y={y} motif={A ? A.motif(y) : lumTxt(y.p)} />)
+              ) : (
+                <p className="doux">{A ? A.vide : 'Aucun modèle plus lumineux dans la sélection.'}</p>
+              )}
             </div>
           </div>
         </section>
@@ -119,15 +149,9 @@ export function FicheC({ c, f, x }: { c: SiteC; f: FichesSite; x: ProduitA }) {
 
         <Faq sujet={le(x.nom)} items={t.faq} id="questions" classeSection="sect" />
 
-        <AlertePrix id={x.p.id} />
         <BlocAccessoires id={x.p.id} />
-
-        <section className="sect" id="alerte">
-          <h2>Suivre le prix sans e-mail</h2>
-          <p className="marge">Ce bouton garde le prix du jour {du(x.nom)} dans votre navigateur ; à votre retour, la fiche dit s’il a baissé.</p>
-          <Suivi id={x.p.id} prix={b?.prix ?? null} date={b?.date ?? null} />
-        </section>
       </div>
+      {b?.date && <FicheAlerte id={x.p.id} nom={x.nom} img={gal[0]?.src ?? null} prix={b.prix as number} marchand={b.marchand} date={b.date as string} />}
       {b && (
         <Collante>
           <div className="wrap">
@@ -137,10 +161,10 @@ export function FicheC({ c, f, x }: { c: SiteC; f: FichesSite; x: ProduitA }) {
               <span>
                 {euros(b.prix as number)} {chez(b.marchand)}
               </span>
-              {alertePrixVisible(x.p.id) && (
-                <a className="alerte-lien" href="#alerte-prix">
-                  Alerte prix
-                </a>
+              {b.date && (
+                <button type="button" className="alerte-lien" data-ouvre-alerte aria-haspopup="dialog">
+                  {libelleAlerte(x.p.id, true)}
+                </button>
               )}
             </div>
             <a className="btn btn-achat" rel="sponsored nofollow noopener" target="_blank" href={b.go}>
