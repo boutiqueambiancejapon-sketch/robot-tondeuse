@@ -9,6 +9,7 @@
 import { avecAmazon, maintenantCatalogue, releveFrais, type ReleveAmazon } from '@/lib/ga/amazon'
 import { autresModeles, type ReleveAvecAutres } from '@/lib/gc/autres'
 import { avecOffres, type ReleveOffres } from '@/lib/offres-niche'
+import type { LigneHistorique } from '@/lib/deals-detection'
 import type { ProduitCatalogue, SiteNiche, TestPresse } from '../types'
 import releve from './amazon.json'
 import { bareme } from './bareme'
@@ -18,6 +19,7 @@ import { collections } from './collections'
 import { gabaritC } from './gabarit-c'
 import offres from './offres.json'
 import presse from './presse.json'
+import historique from './historique-prix.json'
 import { email } from './email'
 import { partenaires } from './partenaires'
 import { site } from './site'
@@ -34,6 +36,7 @@ export const videoprojecteur: SiteNiche = {
   email,
   fiches: { catalogue, caracteristiques, bareme, collections, autresAmazon: autresModeles(releve as ReleveAvecAutres, catalogue, maintenant),
     presse: presse as Record<string, TestPresse[]>,
+    historique: historique as LigneHistorique[],
     heures: { Amazon: (releve as ReleveAmazon).releve, Fnac: (offres as ReleveOffres).releve, Cdiscount: (offres as ReleveOffres).releve },
   },
   gabaritC,

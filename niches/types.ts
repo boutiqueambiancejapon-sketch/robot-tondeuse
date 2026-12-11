@@ -200,6 +200,8 @@ export type FichesSite = {
   heures?: Record<string, string>
   /** Tests publiés par la presse, par modèle (niches/<site>/presse.json) : section « Que disent les tests du … ? ». */
   presse?: Record<string, TestPresse[]>
+  /** Prix Fnac et Cdiscount jour par jour (niches/<site>/historique-prix.json) : pages Promo et Black Friday (lib/gc/promos.ts). */
+  historique?: import('../lib/deals-detection').LigneHistorique[]
 }
 
 /** Un test publié par un média (jamais un essai du site) : lien, date de publication, date de lecture, une phrase. */

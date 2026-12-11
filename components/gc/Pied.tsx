@@ -13,7 +13,8 @@ import type { SiteC } from '@/lib/gc/types'
 import { heureFr, jourFr } from '@/lib/gc/v2'
 import { Mascotte } from './Mascotte'
 import { profilC } from '@/lib/gc/profil'
-import { guidesC, themesC } from './routes'
+import { guidesC, promosC, themesC } from './routes'
+import { enSaisonBF, jourReference } from '@/lib/gc/promos'
 import { insecables } from '@/lib/gc/insecables'
 
 const MAX_MARQUES = 8
@@ -32,6 +33,15 @@ function Colonne({ titre, liens }: { titre: string; liens: { href: string; label
       </ul>
     </nav>
   )
+}
+
+/** Colonne « Promos » (11/12/2026) : promos par marque, Black Friday, idée cadeau ; Black Friday en tête de septembre au Cyber Monday. */
+function liensPromosPied(c: SiteC, f: FichesSite) {
+  const ps = promosC().filter((p) => p.indexable && p.type !== 'bf-marque')
+  const label = (p: (typeof ps)[number]) => (p.type === 'promo' ? `Promo ${p.marque!.nom}` : p.type === 'bf' ? 'Black Friday' : 'Idée cadeau')
+  const saison = enSaisonBF(jourReference(f))
+  if (!c.promos) return []
+  return [...ps].sort((a, b) => (saison ? Number(b.type === 'bf') - Number(a.type === 'bf') : 0)).map((p) => ({ href: `/${p.slug}`, label: label(p) }))
 }
 
 export function PiedC({ c, f }: { c: SiteC; f: FichesSite }) {
@@ -67,6 +77,7 @@ export function PiedC({ c, f }: { c: SiteC; f: FichesSite }) {
           <Colonne titre="Accessoires" liens={pagesAccessoires().filter((x) => x.indexable).map((x) => ({ href: `/${x.p.slug}`, label: x.p.court }))} />
           <Colonne titre="Par budget" liens={[...budgetsIndexables(c, f).map((u) => ({ href: `/${u.slug}`, label: u.court })), ...(prix?.indexable ? [{ href: `/${prix.slug}`, label: 'Les prix, type par type' }] : [])]} />
           <Colonne titre="Marques" liens={marques} />
+          <Colonne titre="Promos" liens={liensPromosPied(c, f)} />
           <Colonne titre="Guides" liens={themesC().map((t) => ({ href: `/guides/${t.t.slug}`, label: t.t.nom }))} />
         </div>
         <p>

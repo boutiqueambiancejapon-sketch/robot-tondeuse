@@ -47,13 +47,19 @@ export type HubProps = {
   carte?: CarteReponse | null
   /** Premier H2 des pages « Meilleur … » : la variante question (« Quel lit cabane choisir pour un enfant ? »), 10/12/2026. */
   question?: string | null
+  /** Phrase sous le premier H2 (remplace l'annonce calculée) et bloc placé juste après, avant la grille (pages promo). */
+  annonce?: string
+  avantGrille?: React.ReactNode
+  /** Questions calculées des hubs (meilleur, moins cher…) : coupées sur les pages qui ont leur propre intention. */
+  faqCalculee?: boolean
+  titreFaq?: string
 }
 
-export function Hub({ c, f, ariane, perimetre, sousTete, titre, intro, items, sujet, regles, avant, apres, sections = [], faq = [], slug = '', carte, question }: HubProps) {
+export function Hub({ c, f, ariane, perimetre, sousTete, titre, intro, items, sujet, regles, avant, apres, sections = [], faq = [], slug = '', carte, question, annonce: annonceDonnee, avantGrille, faqCalculee = true, titreFaq }: HubProps) {
   const P = profilC()
   const produit = P.listes?.produit?.(items) ?? c.produit
   const [, des] = produit
-  const questions = [...faq, ...faqHub(f, items, sujet, produit)].map((x) => ({ ...x, q: x.q.replace(/\s+\?/, ' ?').replace(/\s{2,}/g, ' ') }))
+  const questions = [...faq, ...(faqCalculee ? faqHub(f, items, sujet, produit) : [])].map((x) => ({ ...x, q: x.q.replace(/\s+\?/, ' ?').replace(/\s{2,}/g, ' ') }))
   const L = P.listes
   const tete0 = <TeteListe ariane={ariane} titre={titre} intro={intro} regles={regles} perimetre={perimetre} photo={L?.photo?.(slug)} maj={items.length ? `${items.length} modèle${items.length > 1 ? 's' : ''}. ${P.majPrix}` : undefined} />
   // Carte réponse des facettes « Meilleur … » (09/12/2026) : sous l'en-tête ; sur grand écran, à côté du « mieux noté ».
@@ -64,11 +70,12 @@ export function Hub({ c, f, ariane, perimetre, sousTete, titre, intro, items, su
   ) : null
   // Premier H2 (10/12/2026) : au-dessus de la liste, pas collé à la carte réponse qui porte déjà la question.
   // Une phrase sous la question : jamais deux intertitres de suite (le comparatif suit sur les longues listes).
-  const annonce = items.length > 12 ? `Les 6 premiers en un tableau, puis les ${items.length} modèles à filtrer par budget.` : items.length > 1 ? `Les ${items.length} modèles de la page, à filtrer par budget et à trier par note ou par prix.` : null
+  const annonce = annonceDonnee ?? (items.length > 12 ? `Les 6 premiers en un tableau, puis les ${items.length} modèles à filtrer par budget.` : items.length > 1 ? `Les ${items.length} modèles de la page, à filtrer par budget et à trier par note ou par prix.` : null)
   const h2Question = question ? (
     <>
       <h2 className="hub-question">{insecables(question)}</h2>
       {annonce && <p className="hub-question-annonce">{insecables(annonce)}</p>}
+      {avantGrille}
     </>
   ) : null
   const tete = (
@@ -80,7 +87,7 @@ export function Hub({ c, f, ariane, perimetre, sousTete, titre, intro, items, su
     </>
   )
   const grille = items.length > 0 && <ListeFiltrable cartes={items.map((x) => carteProduit(f, x))} groupes={groupesHub(f, items)} tri="notes" comparer={donneesComparateur(f, items)} />
-  const faqs = <FaqHub titre={sujet ? `Questions fréquentes sur les ${des} ${sujet}` : `Questions fréquentes sur les ${des}`} items={questions} />
+  const faqs = <FaqHub titre={titreFaq ?? (sujet ? `Questions fréquentes sur les ${des} ${sujet}` : `Questions fréquentes sur les ${des}`)} items={questions} />
   if (L) {
     const comp = L.complement?.({ slug, f, items }) ?? null
     // Longue liste (iPhone : une carte par écran) : le comparatif passe avant la grille.

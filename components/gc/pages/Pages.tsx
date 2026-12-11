@@ -26,6 +26,7 @@ import { niche } from '@/niche.config'
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? `https://${niche.domain}`
 import { PageListe, Sections, TeteListe } from './Liste'
 import { OffresFlash } from '@/components/alertes/Alertes'
+import { LiensPromos } from './Promos'
 import { BarreListe, ComparatifListe, OutilListe, RecoListe, SectionsBandes, TroisListe } from '../HubCro'
 
 
@@ -47,6 +48,7 @@ export function ClassementC({ c, f }: { c: SiteC; f: FichesSite }) {
       {L && <OutilListe titre="Outil">{L.outil?.({ slug: c.classement.slug, f, items }) ?? null}</OutilListe>}
       {L && <ComparatifListe f={f} items={items} L={L} titre={`Comparatif : les ${c.produit[1]} les mieux notés`} />}
       <LienAutresC c={c} f={f} />
+      <LiensPromos c={c} f={f} />
       <LiensBudgets c={c} f={f} titre={`Comparatifs par budget`} />
       {L ? <SectionsBandes sections={[...sectionsBudget(f, items, c.produit), ...(c.classement.sections ?? [])]} /> : <Sections sections={[...sectionsBudget(f, items, c.produit), ...(c.classement.sections ?? [])]} />}
       {L && <TroisListe f={f} items={items} titre={L.trois({ slug: c.classement.slug, sujet: '' })} />}
@@ -121,7 +123,7 @@ export function MarqueC({ c, f, id }: { c: SiteC; f: FichesSite; id: string }) {
       <Grille cartes={autres.map((a) => carteAutre(f, a))} />
     </section>
   ) : null
-  return <Hub c={c} ariane={m.nom} sujet={m.nom} titre={m.notes ? `Meilleur ${c.produit[0]} ${m.nom} : lequel choisir ?` : `${majC(c.produit[0])} ${m.nom} : les modèles sur Amazon`} intro={m.intro} items={produitsMarqueC(f, m.nom)} f={f} apres={grille} sections={[...(m.texte ?? []), ...sectionsMarque(f, m.nom, produitsMarqueC(f, m.nom), autres, produitsA(f).length)]} />
+  return <Hub c={c} ariane={m.nom} sujet={m.nom} sousTete={m.notes ? <LiensPromos c={c} f={f} marque={{ id: m.id, nom: m.nom }} surMarque /> : undefined} titre={m.notes ? `Meilleur ${c.produit[0]} ${m.nom} : lequel choisir ?` : `${majC(c.produit[0])} ${m.nom} : les modèles sur Amazon`} intro={m.intro} items={produitsMarqueC(f, m.nom)} f={f} apres={grille} sections={[...(m.texte ?? []), ...sectionsMarque(f, m.nom, produitsMarqueC(f, m.nom), autres, produitsA(f).length)]} />
 }
 
 export function MarquesIndexC({ c, f }: { c: SiteC; f: FichesSite }) {
