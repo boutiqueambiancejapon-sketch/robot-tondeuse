@@ -54,14 +54,14 @@ export async function POST(request: Request) {
   }
 
   const evenement = evenementDuJour(EVENEMENTS, jour)
-  const flash: { id: string; categorie: string; nom: string; prix: number; reference: number; marchand: string; date: string; url: string }[] = []
+  const flash: { id: string; categorie: string; marque: string | null; nom: string; prix: number; reference: number; marchand: string; date: string; url: string }[] = []
   for (const p of produits) {
     if (p.note === null || !p.meilleur) continue
     const b = baisseFlash(await historique(site, p.id), jour, p.meilleur.prix)
     if (!retenirOffre(b, evenement) || !b) continue
     const dernier = await dernierFlash(site, p.id)
     if (dernier && Date.now() - dernier.getTime() < DELAI_FLASH_JOURS * 86_400_000) continue
-    flash.push({ id: p.id, categorie: p.categorie, nom: p.nom, prix: p.meilleur.prix, reference: b.reference, marchand: p.meilleur.marchand, date: p.meilleur.date, url: suivi(p.meilleur.go, 'offres-flash') })
+    flash.push({ id: p.id, categorie: p.categorie, marque: p.marque, nom: p.nom, prix: p.meilleur.prix, reference: b.reference, marchand: p.meilleur.marchand, date: p.meilleur.date, url: suivi(p.meilleur.go, 'offres-flash') })
   }
   if (flash.length) {
     const noms = new Map(rubriques().map((r) => [r.id, r.nom]))

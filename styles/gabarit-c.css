@@ -648,3 +648,23 @@
 .gc .sous-hubs a{display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid var(--c-ligne); border-radius: 999px; color: var(--c-texte); font-weight: 600; font-size: 14.5px; text-decoration: none; white-space: nowrap;}
 .gc .sous-hubs a:hover{border-color: var(--c-ligne-forte);}
 .gc .sous-hubs a[aria-current]{background: var(--c-nuit); border-color: var(--c-nuit); color: var(--c-blanc);}
+
+/* Alerte prix et alertes e-mail dans la DA du gabarit C (11/12/2026) : app/alertes.css garde les couleurs de QRT,
+   ici seules les variables du site (--c-*) ; pas de liseré latéral ni de cadre épais. */
+.gc .alerte{margin: 28px 0; padding: 20px 16px; border: 1px solid var(--c-ligne); border-radius: var(--c-r); background: var(--c-plaque); color: var(--c-texte);}
+.gc .alerte h2,.gc .alerte .alerte-titre{margin: 0 0 6px; font-size: 1.25rem; line-height: 1.25; color: var(--c-texte);}
+.gc .alerte > p{margin: 0 0 12px; color: var(--c-doux); font-size: 15px; line-height: 1.5; max-width: 62ch;}
+.gc .alerte-form{gap: 12px; max-width: 520px;}
+.gc .alerte-champ{color: var(--c-texte); font-size: 15px;}
+.gc .alerte-champ input{min-height: 48px; border: 1px solid var(--c-ligne-forte); border-radius: 6px; background: var(--c-blanc); color: var(--c-texte); font: 16px var(--c-corps);}
+.gc .alerte-montant{display: flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 700;}
+.gc .alerte-montant input{flex: 0 0 140px; width: 140px; font-weight: 700; font-variant-numeric: tabular-nums;}
+.gc .alerte-sous small{font-size: 13px; font-weight: 400; color: var(--c-doux);}
+.gc .alerte-case{color: var(--c-doux); font-size: 14px;}
+.gc .alerte-case input{accent-color: var(--c-nuit);}
+.gc .alerte-btn{min-height: 48px; border-radius: 6px; background: var(--c-nuit); color: var(--c-blanc); font: 600 16px var(--c-corps);}
+.gc .alerte-btn:hover{opacity: .92;}
+.gc .collante .t .alerte-lien{margin: 0 0 0 10px;}
+.gc .alerte-rassure{margin: 0; font-size: 13px; line-height: 1.45; color: var(--c-doux);}
+.gc .alerte .alerte-ok,.gc .alerte .alerte-err{color: var(--c-texte);}
+@media (min-width: 900px){.gc .alerte{padding: 24px 28px;} .gc .alerte-btn{justify-self: start; padding: 0 24px;}}

@@ -33,7 +33,10 @@ export async function POST(request: Request) {
   const page = refererPath(request.headers)
   const jeton = await enregistrer({ site: siteActif.id, ...d, page })
   if (!jeton) return reply(503, 'ferme')
-  const ok = await envoyer(d.email, emailConfirmation(siteActif.email, d.quoi, `${urlSite()}/api/alerte/confirmer?j=${jeton}`), 'confirmation', null)
+  // Alertes suivies (prix, promos) : lien d'arrêt dès la confirmation. Envois uniques (comparatif, fiche) : rien à arrêter.
+  const suivie = d.outil === 'alerte-prix' || d.outil === 'offres-flash'
+  const stop = suivie ? `${urlSite()}/api/alerte/stop?j=${jeton}` : undefined
+  const ok = await envoyer(d.email, emailConfirmation(siteActif.email, d.quoi, `${urlSite()}/api/alerte/confirmer?j=${jeton}`, stop), 'confirmation', null)
   if (!ok) return reply(502, 'erreur')
   await recordEvent(request.headers, SIGNUP_EVENT, page, { source: d.outil, etape: 'demande' })
   return reply(200, 'ok')

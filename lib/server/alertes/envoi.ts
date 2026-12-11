@@ -11,6 +11,26 @@ import type { Email } from '@/lib/alertes/textes'
 
 const API = 'https://api.brevo.com/v3'
 
+/**
+ * Mode essai (11/12/2026) : ALERTES_ESSAI=<dossier> remplace Brevo par l'écriture de chaque e-mail dans ce dossier
+ * (HTML, texte, en-têtes). Aucun appel réseau, aucune liste touchée. Sert à vérifier le circuit complet avant d'ouvrir
+ * l'envoi (scripts/alertes/essai.sh) ; ne peut qu'empêcher un envoi, jamais en provoquer un.
+ */
+const dossierEssai = () => process.env.ALERTES_ESSAI || null
+
+async function ecrireEssai(dossier: string, a: string, m: Email, tag: string, stop: string | null): Promise<boolean> {
+  const { mkdir, writeFile } = await import('node:fs/promises')
+  const { join } = await import('node:path')
+  await mkdir(dossier, { recursive: true })
+  const base = join(dossier, `${new Date().toISOString().replace(/[:.]/g, '-')}-${siteActif.id}-${tag}`)
+  const e = siteActif.email
+  const entete = { de: `${e.expediteur} <${e.adresse}>`, a, sujet: m.sujet, tag: `${siteActif.id}:${tag}`, listUnsubscribe: stop }
+  await writeFile(`${base}.html`, `<!-- ${JSON.stringify(entete).replace(/--/g, '- -')} -->\n${m.html}\n`)
+  await writeFile(`${base}.txt`, `${m.texte}\n`)
+  await writeFile(`${base}.json`, `${JSON.stringify(entete, null, 2)}\n`)
+  return true
+}
+
 /** Les formulaires s'affichent et les e-mails partent seulement si tout est réglé pour ce site. */
 export function alertesOuvertes(): boolean {
   const e = siteActif.email
@@ -28,6 +48,8 @@ export async function envoyer(a: string, m: Email, tag: string, stop: string | n
   const key = process.env.BREVO_API_KEY
   const e = siteActif.email
   if (!alertesOuvertes() || !key || !e.adresse) return false
+  const essai = dossierEssai()
+  if (essai) return ecrireEssai(essai, a, m, tag, stop)
   const corps = {
     sender: { name: e.expediteur, email: e.adresse },
     to: [{ email: a }],
@@ -58,6 +80,7 @@ export async function ajouterALaListe(a: string, source: string): Promise<boolea
   const key = process.env.BREVO_API_KEY
   const liste = siteActif.email.listeBrevo
   if (!key || liste === null) return false
+  if (dossierEssai()) return true
   try {
     const res = await fetch(`${API}/contacts`, {
       method: 'POST',

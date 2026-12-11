@@ -6,16 +6,20 @@
  */
 import { useId, useState, type FormEvent } from 'react'
 import Link from 'next/link'
+import { seuilPropose } from '@/lib/alertes/regles'
 
 type Statut = 'repos' | 'envoi' | 'ok' | 'invalide' | 'consentement' | 'cible' | 'erreur'
 const MESSAGES: Partial<Record<Statut, string>> = {
   invalide: 'Cette adresse e-mail ne semble pas valide.',
   consentement: 'Cochez la case d’accord pour continuer.',
-  cible: 'Ce prix n’est pas possible : choisissez un montant sous le prix du jour.',
+  cible: 'Ce montant n’est pas possible : choisissez un prix sous le prix du jour.',
   erreur: 'La demande n’est pas passée. Réessayez dans quelques minutes.',
 }
 
-const eur = (n: number) => `${new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 }).format(n)} €`
+/** Réassurance sous le bouton de l'alerte prix (demande du propriétaire, 11/12/2026). */
+export const RASSURANCE = 'Double confirmation par e-mail, désinscription en un clic, et votre adresse ne sert à rien d’autre.'
+
+const eur = (n: number) => `${new Intl.NumberFormat('fr-FR', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 }).format(n)} €`
 
 type OutilForm = 'alerte-prix' | 'offres-flash' | 'comparatif' | 'fiche-guide'
 
@@ -47,8 +51,7 @@ export function AlerteForm({ outil: outilDefaut, outils, cible, site, lettre, bo
   const id = useId()
   const [outil, setOutil] = useState<OutilForm>(outils?.[0] ?? outilDefaut)
   const [email, setEmail] = useState('')
-  const [choix, setChoix] = useState<'actuel' | 'moins10' | 'choisi'>('moins10')
-  const [seuil, setSeuil] = useState('')
+  const [seuil, setSeuil] = useState(prix ? String(seuilPropose(prix)) : '')
   const [accord, setAccord] = useState(false)
   const [abo, setAbo] = useState(false)
   const [website, setWebsite] = useState('')
@@ -56,13 +59,15 @@ export function AlerteForm({ outil: outilDefaut, outils, cible, site, lettre, bo
 
   async function envoyer(e: FormEvent) {
     e.preventDefault()
+    const montant = Number(seuil.replace(/\s/g, '').replace(',', '.'))
+    if (outil === 'alerte-prix' && prix && !(montant > 0 && montant < prix)) return setStatut('cible')
     if (!accord) return setStatut('consentement')
     setStatut('envoi')
     try {
       const res = await fetch('/api/alerte', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ outil, cible, choix, seuil: Number(seuil.replace(/\s/g, '').replace(',', '.')), email, consentement: true, lettre: abo, website }),
+        body: JSON.stringify({ outil, cible, choix: 'choisi', seuil: montant, email, consentement: true, lettre: abo, website }),
         credentials: 'omit',
       })
       const data = (await res.json().catch(() => ({}))) as { statut?: string }
@@ -84,24 +89,14 @@ export function AlerteForm({ outil: outilDefaut, outils, cible, site, lettre, bo
   return (
     <form onSubmit={envoyer} noValidate className="alerte-form">
       {outil === 'alerte-prix' && prix ? (
-        <fieldset className="alerte-seuil">
-          <legend>Me prévenir quand le prix</legend>
-          <label>
-            <input type="radio" name={`${id}-choix`} checked={choix === 'actuel'} onChange={() => setChoix('actuel')} /> descend sous {eur(prix)}
-          </label>
-          <label>
-            <input type="radio" name={`${id}-choix`} checked={choix === 'moins10'} onChange={() => setChoix('moins10')} /> baisse de 10&nbsp;% ({eur(Math.floor(prix * 0.9))} ou moins)
-          </label>
-          <label>
-            <input type="radio" name={`${id}-choix`} checked={choix === 'choisi'} onChange={() => setChoix('choisi')} /> atteint mon prix
-          </label>
-          {choix === 'choisi' && (
-            <label className="alerte-champ">
-              <span>Mon prix en euros</span>
-              <input type="text" inputMode="numeric" autoComplete="off" value={seuil} onChange={(e) => setSeuil(e.target.value)} placeholder={String(Math.floor(prix * 0.85))} />
-            </label>
-          )}
-        </fieldset>
+        <label className="alerte-champ alerte-sous">
+          <span>Prévenez-moi quand le prix passe sous</span>
+          <span className="alerte-montant">
+            <input type="text" inputMode="numeric" autoComplete="off" aria-describedby={`${id}-jour`} value={seuil} onChange={(e) => setSeuil(e.target.value)} />
+            <span aria-hidden="true">€</span>
+          </span>
+          <small id={`${id}-jour`}>Proposé : 10&nbsp;% sous le prix du jour ({eur(prix)}). Modifiable.</small>
+        </label>
       ) : null}
       {outils && outils.length > 1 ? (
         <fieldset className="alerte-seuil">
@@ -133,6 +128,7 @@ export function AlerteForm({ outil: outilDefaut, outils, cible, site, lettre, bo
       <button type="submit" disabled={statut === 'envoi'} className="alerte-btn">
         {statut === 'envoi' ? 'Envoi…' : bouton}
       </button>
+      {outil === 'alerte-prix' ? <p className="alerte-rassure">{RASSURANCE}</p> : null}
       {MESSAGES[statut] && (
         <p role="alert" className="alerte-err">
           {MESSAGES[statut]}
