@@ -1,7 +1,7 @@
 'use client'
 /**
- * Formulaire d'alerte e-mail commun aux sites du moteur (alerte prix, offres flash). Jamais en fenêtre surgissante :
- * il est posé dans la page, sous les prix ou sous un classement. Case de consentement jamais cochée d'avance, case
+ * Formulaire d'alerte e-mail commun aux sites du moteur (alerte prix, offres flash). Jamais en fenêtre qui surgit seule :
+ * il est posé dans la page, ou dans la fenêtre d'alerte prix que le visiteur ouvre lui-même (fiches du gabarit C). Case de consentement jamais cochée d'avance, case
  * « lettre » facultative et séparée, champ piège caché. Rien ne part avant le clic dans l'e-mail de confirmation.
  */
 import { useId, useState, type FormEvent } from 'react'
@@ -45,9 +45,11 @@ export type AlerteFormProps = {
   prix?: number
   /** Libellés des choix, à la place de ceux par défaut (ex. « ces 3 modèles » sous le calculateur). */
   libelles?: Partial<Record<Exclude<OutilForm, 'alerte-prix'>, string>>
+  /** Fenêtre d'alerte prix : le champ e-mail avant le montant (ordre demandé par le propriétaire, 11/12/2026). */
+  emailDabord?: boolean
 }
 
-export function AlerteForm({ outil: outilDefaut, outils, cible, site, lettre, bouton, prix, libelles }: AlerteFormProps) {
+export function AlerteForm({ outil: outilDefaut, outils, cible, site, lettre, bouton, prix, libelles, emailDabord }: AlerteFormProps) {
   const id = useId()
   const [outil, setOutil] = useState<OutilForm>(outils?.[0] ?? outilDefaut)
   const [email, setEmail] = useState('')
@@ -67,7 +69,16 @@ export function AlerteForm({ outil: outilDefaut, outils, cible, site, lettre, bo
       const res = await fetch('/api/alerte', {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ outil, cible, choix: 'choisi', seuil: montant, email, consentement: true, lettre: abo, website }),
+        body: JSON.stringify({
+          outil,
+          cible,
+          choix: 'choisi',
+          seuil: montant,
+          email,
+          consentement: true,
+          lettre: abo,
+          website,
+        }),
         credentials: 'omit',
       })
       const data = (await res.json().catch(() => ({}))) as { statut?: string }
@@ -82,22 +93,30 @@ export function AlerteForm({ outil: outilDefaut, outils, cible, site, lettre, bo
     return (
       <p role="status" className="alerte-ok">
         Presque fini : un e-mail de confirmation vient de partir vers {email}.{' '}
-        {outil === 'comparatif' ? 'Le comparatif part dès que vous cliquez sur son lien.' : outil === 'fiche-guide' ? 'La fiche récap part dès que vous cliquez sur son lien.' : 'L’alerte démarre quand vous cliquez sur son lien.'} Sans clic, la demande est effacée dans 7 jours.
+        {outil === 'comparatif'
+          ? 'Le comparatif part dès que vous cliquez sur son lien.'
+          : outil === 'fiche-guide'
+            ? 'La fiche récap part dès que vous cliquez sur son lien.'
+            : 'L’alerte démarre quand vous cliquez sur son lien.'}{' '}
+        Sans clic, la demande est effacée dans 7 jours.
       </p>
     )
 
+  const champSeuil =
+    outil === 'alerte-prix' && prix ? (
+      <label className="alerte-champ alerte-sous">
+        <span>Prévenez-moi quand le prix passe sous</span>
+        <span className="alerte-montant">
+          <input type="text" inputMode="numeric" autoComplete="off" aria-describedby={`${id}-jour`} value={seuil} onChange={(e) => setSeuil(e.target.value)} />
+          <span aria-hidden="true">€</span>
+        </span>
+        <small id={`${id}-jour`}>Proposé : 10&nbsp;% sous le prix du jour ({eur(prix)}). Modifiable.</small>
+      </label>
+    ) : null
+
   return (
     <form onSubmit={envoyer} noValidate className="alerte-form">
-      {outil === 'alerte-prix' && prix ? (
-        <label className="alerte-champ alerte-sous">
-          <span>Prévenez-moi quand le prix passe sous</span>
-          <span className="alerte-montant">
-            <input type="text" inputMode="numeric" autoComplete="off" aria-describedby={`${id}-jour`} value={seuil} onChange={(e) => setSeuil(e.target.value)} />
-            <span aria-hidden="true">€</span>
-          </span>
-          <small id={`${id}-jour`}>Proposé : 10&nbsp;% sous le prix du jour ({eur(prix)}). Modifiable.</small>
-        </label>
-      ) : null}
+      {emailDabord ? null : champSeuil}
       {outils && outils.length > 1 ? (
         <fieldset className="alerte-seuil">
           <legend>Je veux recevoir</legend>
@@ -112,11 +131,17 @@ export function AlerteForm({ outil: outilDefaut, outils, cible, site, lettre, bo
         <span>Votre adresse e-mail</span>
         <input type="email" required autoComplete="email" placeholder="vous@exemple.fr" value={email} onChange={(e) => setEmail(e.target.value)} />
       </label>
+      {emailDabord ? champSeuil : null}
       <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" hidden value={website} onChange={(e) => setWebsite(e.target.value)} />
       <label className="alerte-case">
         <input type="checkbox" checked={accord} onChange={(e) => setAccord(e.target.checked)} />
         <span>
-          {UNIQUE(outil) ? <>J’accepte de recevoir cet e-mail de {site}. Il part une fois, puis mon adresse est effacée.</> : <>J’accepte de recevoir les e-mails de {site} pour cette alerte. Je peux l’arrêter en un clic.</>} Détails dans la <Link href="/confidentialite">politique de confidentialité</Link>.
+          {UNIQUE(outil) ? (
+            <>J’accepte de recevoir cet e-mail de {site}. Il part une fois, puis mon adresse est effacée.</>
+          ) : (
+            <>J’accepte de recevoir les e-mails de {site} pour cette alerte. Je peux l’arrêter en un clic.</>
+          )}{' '}
+          Détails dans la <Link href="/confidentialite">politique de confidentialité</Link>.
         </span>
       </label>
       {lettre ? (

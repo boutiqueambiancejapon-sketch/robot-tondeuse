@@ -48,6 +48,14 @@ describe('alerte prix des fiches', () => {
   })
 
   it('garde-fou : les fiches des gabarits A et C posent l’alerte prix', () => {
-    for (const f of ['components/gc/pages/Fiche.tsx', 'components/ga/pages/Fiche.tsx']) expect(readFileSync(f, 'utf8'), f).toContain('<AlertePrix')
+    expect(readFileSync('components/ga/pages/Fiche.tsx', 'utf8')).toContain('<AlertePrix')
+    // Gabarit C : en fenêtre (retour du propriétaire, 11/12/2026), ouverte par des boutons, jamais par une ancre qui fait défiler.
+    const c = readFileSync('components/gc/pages/Fiche.tsx', 'utf8') + readFileSync('components/gc/pages/FicheAchat.tsx', 'utf8')
+    expect(c).toContain('<FicheAlerte')
+    expect(c).toContain('data-ouvre-alerte')
+    expect(c).not.toMatch(/href="#alerte/)
+    const m = readFileSync('components/gc/AlerteModale.tsx', 'utf8')
+    // showModal : Échap et fond inerte natifs ; boucle de Tab ; clic sur le fond.
+    for (const x of ['showModal', "'Tab'", 'e.target === e.currentTarget']) expect(m, x).toContain(x)
   })
 })

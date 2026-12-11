@@ -14,6 +14,7 @@
  *   visuel   : une page indexable sans aucune image dans le contenu = erreur (image produit, carrousel, graphe svg…).
  *   faq      : chaque question de FAQ en H3 dans <summary>, icône stylée (faq-q), JSON-LD FAQPage = questions affichées.
  *   fiche    : H1 « Avis … », ni « verdict », « analyse », « méthodologie », « test chiffré »… ; intertitre vide (« Le »).
+ *   alerte-ancre : fiche dont l'alerte prix fait défiler la page au lieu d'ouvrir sa fenêtre (11/12/2026).
  *   mots     : page indexable sous 500 mots dans le contenu = erreur (noindex obligatoire, règle moteur produits).
  * Chaque règle est « dur » (bloque) ou « alerte » (liste seulement). Une règle neuve trop bruyante passe en alerte ici,
  * avec la liste, jusqu'à correction des pages : voir MODE plus bas.
@@ -40,6 +41,7 @@ export const MODE = {
   'copy-methode': 'dur',
   'intertitre-vide': 'dur',
   'fiche-h1': 'dur',
+  'alerte-ancre': 'dur',
   http: 'dur',
 }
 
@@ -104,6 +106,10 @@ export function controler(html) {
     const hors = texte(main.replace(/<section[^>]*aria-labelledby="presse"[\s\S]*?<\/section>/, '').replace(/<p class="fh-sources[^"]*">[^<]*<\/p>/, ''))
     const mm = MOTS_METHODE.exec(hors) ?? /\btests?\b/i.exec(hors)
     if (mm) out.push(['copy-methode', `« …${hors.slice(Math.max(0, mm.index - 40), mm.index + 40)}… »`])
+    // Alerte prix en fenêtre (retour du propriétaire, 11/12/2026) : aucun lien qui fait défiler vers le bas de la fiche,
+    // et tout bouton d'alerte a sa fenêtre <dialog id="alerte-prix"> dans la page.
+    if (/href="#alerte/.test(main)) out.push(['alerte-ancre', 'lien d’alerte vers une ancre (la page défile au lieu d’ouvrir la fenêtre)'])
+    if (/data-ouvre-alerte/.test(html) && !/<dialog[^>]*id="alerte-prix"/.test(html)) out.push(['alerte-ancre', 'bouton d’alerte sans fenêtre <dialog id="alerte-prix">'])
   }
   const zones = [html.match(/<header[\s>][\s\S]*?<\/header>/i)?.[0] ?? '', main, html.match(/<footer[\s>][\s\S]*?<\/footer>/i)?.[0] ?? '']
   for (const z of zones) {

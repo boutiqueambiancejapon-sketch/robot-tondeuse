@@ -8,10 +8,12 @@ import { euros } from '@/lib/ga/format'
 import type { FichesSite } from '@/niches/types'
 import { avecPrix, chez, prixV2, releveTxt, voir, type OffreV2 } from '@/lib/gc/v2'
 import { mentionLiens, profilC } from '@/lib/gc/profil'
+import { SuiviRappel } from '../FicheClient'
 
 const livraison = (o: OffreV2) => (o.livraison === null || o.livraison === undefined ? 'livraison non indiquée' : o.livraison === 0 ? 'livraison offerte' : `livraison ${euros(o.livraison)}`)
 
-export function BlocAchat({ offres, horsVente }: { offres: OffreV2[]; horsVente?: boolean }) {
+/** `alerte` : libellé du bouton qui ouvre la fenêtre d'alerte prix (components/gc/AlerteModale), seulement avec un prix. */
+export function BlocAchat({ id, offres, horsVente, alerte }: { id: string; offres: OffreV2[]; horsVente?: boolean; alerte: string | null }) {
   const p = avecPrix(offres)
   const b = p[0]
   if (!b)
@@ -24,9 +26,6 @@ export function BlocAchat({ offres, horsVente }: { offres: OffreV2[]; horsVente?
             {voir(offres[0].marchand)}
           </a>
         )}
-        <a className="alerte-lien" href="#alerte">
-          Suivre le prix de ce modèle
-        </a>
       </div>
     )
   return (
@@ -60,10 +59,13 @@ export function BlocAchat({ offres, horsVente }: { offres: OffreV2[]; horsVente?
           </div>
         ))}
       </div>
+      <SuiviRappel id={id} prix={b.prix as number} />
+      {alerte && (
+        <button type="button" className="alerte-lien" data-ouvre-alerte aria-haspopup="dialog">
+          {alerte}
+        </button>
+      )}
       <p className="part">{mentionLiens(offres.map((o) => o.marchand))}</p>
-      <a className="alerte-lien" href="#alerte">
-        Suivre le prix de ce modèle
-      </a>
     </div>
   )
 }
