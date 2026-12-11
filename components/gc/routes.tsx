@@ -29,6 +29,8 @@ import { DuelC } from './pages/Duel'
 import { PrixC } from './pages/Prix'
 import { pagePrixC } from '@/lib/gc/prix'
 import { couvertureDe } from '@/lib/gc/couvertures'
+import { pagesPromoC, type PagePromoC } from '@/lib/gc/promos'
+import { CadeauC, PromoC } from './pages/Promos'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? `https://${niche.domain}`
 export const gabaritC = siteActif.gabaritC && siteActif.fiches ? { c: siteActif.gabaritC, f: siteActif.fiches } : null
@@ -68,7 +70,18 @@ const jourDuel = () => (gabaritC ? Object.values(gabaritC.f.heures ?? {}).filter
 /** Page « prix d'un <produit> » (lib/prix.ts) : servie dès qu'un modèle noté a un prix ; noindex sous 5. */
 const prixC = () => (gabaritC ? pagePrixC(gabaritC.c, gabaritC.f) : null)
 const prixServi = () => (prixC()?.modeles.length ? prixC() : null)
-export const slugsRacineGC = () => (gabaritC ? [...slugsRacineC(gabaritC.c, gabaritC.f), ...(prixServi() ? [prixServi()!.slug] : []), ...(guidesC().length ? [GUIDES] : [])] : [])
+/** Pages Promo / Black Friday (+ marque) et Idée cadeau (lib/gc/promos.ts, 11/12/2026) ; noindex sous 3 modèles notés. */
+let promosMemo: PagePromoC[] | null = null
+export const promosC = () => (promosMemo ??= gabaritC ? pagesPromoC(gabaritC.c, gabaritC.f) : [])
+export const slugsRacineGC = () => (gabaritC ? [...slugsRacineC(gabaritC.c, gabaritC.f), ...(prixServi() ? [prixServi()!.slug] : []), ...(guidesC().length ? [GUIDES] : []), ...promosC().map((p) => p.slug)] : [])
+
+function promoPageC(p: PagePromoC): Page {
+  const { c, f } = gabaritC!
+  const chemin = `/${p.slug}`
+  const img = { url: `${SITE_URL}${cheminCarteReponse(p.slug)}`, width: 1200, height: 630, alt: altCarteReponse(p.carte) }
+  const m: Metadata = { ...meta(p.title, p.description, chemin, true), openGraph: { title: p.title, description: p.description, url: `${SITE_URL}${chemin}`, siteName: niche.siteName, type: 'website', images: [img] }, twitter: { card: 'summary_large_image', images: [img.url] } }
+  return { meta: p.indexable ? m : { ...m, robots: { index: false, follow: true } }, page: p.type === 'cadeau' ? <CadeauC c={c} f={f} /> : <PromoC c={c} f={f} p={p} /> }
+}
 
 function indexGuidesC(): Page | null {
   const guides = guidesC()
@@ -149,6 +162,8 @@ export function racineC(slug: string): Page | null {
   const { c, f } = gabaritC
   const chemin = `/${slug}`
   if (slug === GUIDES) return indexGuidesC()
+  const promo = promosC().find((p) => p.slug === slug)
+  if (promo) return promoPageC(promo)
   const px = prixServi()
   if (px && slug === px.slug) {
     const m = meta(px.titre, px.description, chemin)
@@ -232,7 +247,7 @@ export function produitPageC(categorie: string, id: string): Page | null {
 }
 
 /** Thèmes et duels en noindex (sous 500 mots) : hors plan du site. */
-const mincesC = () => [...themesC().filter((t) => !t.indexable).map((t) => `/${GUIDES}/${t.t.slug}`), ...duelsC().filter((t) => !t.indexable).map((t) => adresseDuel(t.d))]
+const mincesC = () => [...promosC().filter((p) => !p.indexable).map((p) => `/${p.slug}`), ...themesC().filter((t) => !t.indexable).map((t) => `/${GUIDES}/${t.t.slug}`), ...duelsC().filter((t) => !t.indexable).map((t) => adresseDuel(t.d))]
 
 /** Plan du site du gabarit C (jamais servi tant que le site n'est pas indexable). */
 /**
@@ -254,8 +269,9 @@ export function cartesReponseC(): { slug: string; chemin: string; carte: CarteRe
     const carte = carteFacette(listeUsage(f, u), u)
     return carte ? [{ slug: u.slug, chemin: `/${u.slug}`, carte }] : []
   })
+  const promos = promosC().map((p) => ({ slug: p.slug, chemin: `/${p.slug}`, carte: p.carte }))
   const vus = new Set<string>()
-  return [...guides, ...piliers, ...facettes].filter((x) => (vus.has(x.slug) ? false : (vus.add(x.slug), true)))
+  return [...guides, ...piliers, ...facettes, ...promos].filter((x) => (vus.has(x.slug) ? false : (vus.add(x.slug), true)))
 }
 export const carteDePage = (chemin: string) => cartesReponseC().find((x) => x.chemin === chemin) ?? null
 
@@ -264,5 +280,5 @@ export const imagesSitemapC = (): Map<string, string[]> => new Map(cartesReponse
 
 export const urlsSitemapC = () => {
   const minces = new Set(mincesC())
-  return gabaritC ? ['/', ...slugsRacineGC().filter((s) => !marquesMincesC(gabaritC!.c, gabaritC!.f).includes(s) && !budgetsMincesC(gabaritC!.c, gabaritC!.f).includes(s) && !usagesMincesC(gabaritC!.c, gabaritC!.f).includes(s) && (s !== prixServi()?.slug || prixServi()!.indexable) && (s !== GUIDES || guidesC().length >= MIN_GUIDES_INDEX)).map((s) => `/${s}`), ...pairesProduitC().map((p) => `/${p.article}/${p.produit}`).filter((u) => !minces.has(u))].map((u) => `${SITE_URL}${u === '/' ? '' : u}`) : []
+  return gabaritC ? ['/', ...slugsRacineGC().filter((s) => !marquesMincesC(gabaritC!.c, gabaritC!.f).includes(s) && !budgetsMincesC(gabaritC!.c, gabaritC!.f).includes(s) && !usagesMincesC(gabaritC!.c, gabaritC!.f).includes(s) && (s !== prixServi()?.slug || prixServi()!.indexable) && (s !== GUIDES || guidesC().length >= MIN_GUIDES_INDEX) && !minces.has(`/${s}`)).map((s) => `/${s}`), ...pairesProduitC().map((p) => `/${p.article}/${p.produit}`).filter((u) => !minces.has(u))].map((u) => `${SITE_URL}${u === '/' ? '' : u}`) : []
 }

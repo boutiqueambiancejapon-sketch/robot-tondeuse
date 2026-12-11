@@ -540,5 +540,19 @@ export const gabaritC: SiteC = {
       },
     ],
   },
+  // Pages Promo / Black Friday + marque et Idée cadeau (propriétaire, 11/12/2026) : lancement progressif, XGIMI, Epson et
+  // BenQ d'abord ; Samsung, Hisense et TCL à ajouter quand elles auront 3 modèles notés (rédaction VP).
+  promos: {
+    marques: ['xgimi', 'epson', 'benq'],
+    cadeau: {
+      budgets: [300, 500, 1000],
+      profils: [
+        { nom: 'Pour un ado qui joue', usage: 'videoprojecteur-gaming', question: 'Quel vidéoprojecteur offrir à un ado qui joue ?', phrase: 'Pour un ado qui joue sur console : 20 ms de latence ou moins annoncés en mode Jeu, mesure à lire sur chaque fiche.', lien: 'Tous les vidéoprojecteurs pour jouer' },
+        { nom: 'Pour un cinéphile', usage: 'videoprojecteur-4k', question: 'Quel vidéoprojecteur offrir à un cinéphile ?', phrase: 'Pour les films : une image 4K, décalage de pixels compris, et des lumens normés pour garder le contraste.', lien: 'Tous les vidéoprojecteurs 4K' },
+        { nom: 'Pour un petit salon', usage: 'videoprojecteur-courte-focale', question: 'Quel vidéoprojecteur offrir pour un petit salon ?', phrase: 'Pour une pièce sans grand recul : une courte focale fait une grande image à moins de 1,5 m du mur.', lien: 'Tous les vidéoprojecteurs courte focale' },
+        { nom: 'Pour un nomade', usage: 'videoprojecteur-portable', question: 'Quel vidéoprojecteur offrir à un nomade ?', phrase: 'Pour le jardin, la chambre ou les vacances : un portable, avec batterie intégrée ou annoncé portable par la marque.', lien: 'Tous les vidéoprojecteurs portables' },
+      ],
+    },
+  },
   noteMethode: 'Note sur 10 tirée des fiches des fabricants. Aucun projecteur n’a été essayé par le site.',
 }
