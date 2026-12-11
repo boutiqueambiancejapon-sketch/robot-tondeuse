@@ -6,9 +6,11 @@
  */
 import Image from 'next/image'
 import Link from 'next/link'
+import { Check } from 'lucide-react'
 import { euros, noteFr } from '@/lib/ga/format'
 import { avecPrix, chez, plusBas, releveTxt, voir, type OffreV2 } from '@/lib/gc/v2'
 import { insecables } from '@/lib/gc/insecables'
+import { AlerteMini } from './AlerteMini'
 
 export type CarteDonnees = {
   id: string
@@ -113,6 +115,9 @@ export function Carte({ d }: { d: CarteDonnees }) {
             <span className="sans-prix">{d.horsVente ? 'Aucun prix chez nos partenaires : pas en vente en ce moment.' : 'Prix affiché chez le marchand au clic.'}</span>
           )}
         </div>
+        {/* Pied de carte (retour du propriétaire, 11/12/2026 : « pas très pro ») : bouton marchand en pleine largeur, puis
+            une ligne secondaire de 2 petits boutons de même hauteur. Le garde-fou carte-deborde de qa-visuel refuse tout
+            élément qui sort de la carte. */}
         <div className="actions">
           {b ? (
             <Btn href={b.go}>{voir(b.marchand)}</Btn>
@@ -123,16 +128,19 @@ export function Carte({ d }: { d: CarteDonnees }) {
               Voir la fiche
             </Link>
           ) : null}
-          {d.alerte && (
-            <a className="alerte-lien" href={d.alerte}>
-              Alerte prix
-            </a>
-          )}
-          {d.cmp !== false && (
-            <label className="cmp">
-              <input type="checkbox" value={d.id} data-nom={d.nom} />
-              Comparer
-            </label>
+          {(d.alerte || d.cmp !== false) && (
+            <div className="actions-sec">
+              {d.alerte && <AlerteMini href={d.alerte} />}
+              {d.cmp !== false && (
+                <label className="act-mini cmp">
+                  <input type="checkbox" value={d.id} data-nom={d.nom} />
+                  <span className="case" aria-hidden="true">
+                    <Check size={12} strokeWidth={3} />
+                  </span>
+                  Comparer
+                </label>
+              )}
+            </div>
           )}
         </div>
       </div>
