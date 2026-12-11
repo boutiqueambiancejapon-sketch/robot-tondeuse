@@ -2,6 +2,14 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 11/12/2026, vendredi 14 h 45 (heure de Paris) — Rédaction literie
+
+- **Search Console** (base `literie`, 9 et 10/12) : 2 impressions sur des pages, 0 clic (accueil position 85 sur « tableau matelas poids taille », fiche Tediber Hybride position 8). Trop peu pour optimiser : file d'intentions.
+- **Page neuve** `/guides/entretenir-matelas` (~950 mots, intentions « entretenir » et « nettoyer un matelas » passées à « servie ») : taches au tableau (Test-Achats, 19/02/2026), retournement et 8 matelas du site à deux faces (fiches du 08/12), acariens (Test-Achats 02/10/2024, Assurance maladie), punaises (Assurance maladie, 24/06/2025). Couverture Gemini (une image, sans reprise) et carte réponse.
+- **Thème** « Entretien » ajouté (`niches/literie/gabarit-c.ts`), `/guides/entretien` en noindex tant qu'il a moins de 500 mots.
+- Contrôles : `pre-deploy` (types, tests, `source-check`), lint 0 erreur, construction, `apres-build` (188 pages, 0 erreur bloquante, rythme 0). Étiquette `sauvegarde-20261211-literie-entretien`.
+- **Suite (moi)** : `/guides/garantie-matelas` (rejoint le thème Entretien) ; Search Console dès qu'une page passe 20 impressions. La requête « tableau matelas poids taille » montre l'accueil : à surveiller, le simulateur de fermeté y répond.
+
 ## 11/12/2026, vendredi 8 h 40 (heure de Paris) — Rédaction vidéoprojecteur
 
 - **Search Console** (base `vp`, 6 au 10/12) : 585 impressions, 0 clic. Samsung 133 (position 25,4), 4K 91 (39), plafond 75 (36), classement 49 (34), XGIMI 38 (27,6). Aucune page en position 4 à 20 avec du volume (TCL 11 impressions à 17,7).
