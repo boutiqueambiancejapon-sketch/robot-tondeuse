@@ -408,8 +408,9 @@
   "marchand": "Mon Lit Cabane",
   "largeur": 800,
   "hauteur": 533,
-  "origine": "https://monlitcabane.com/112672-large_default/lit-brasilia-premium-au-sol-90x190cm.jpg",
-  "lu_le": "2026-12-08"
+  "origine": "https://monlitcabane.com/112665/lit-brasilia-premium-au-sol-90x190-cm-vintage.jpg",
+  "origine_flux": "https://monlitcabane.com/112665/lit-brasilia-premium-au-sol-90x190-cm-vintage.jpg",
+  "lu_le": "2026-12-11"
  },
  "mlc-lit-brasilia-premium-duo": {
   "src": "/images/literie/produits/mlc-lit-brasilia-premium-duo.webp",
@@ -500,8 +501,9 @@
   "marchand": "Mon Lit Cabane",
   "largeur": 800,
   "hauteur": 533,
-  "origine": "https://monlitcabane.com/116212-large_default/lit-cabane-db-premium-20cm-90x190cm.jpg",
-  "lu_le": "2026-12-08"
+  "origine": "https://monlitcabane.com/101986/lit-cabane-db-premium-20cm-90x190cm-vintage.jpg",
+  "origine_flux": "https://monlitcabane.com/101986/lit-cabane-db-premium-20cm-90x190cm-vintage.jpg",
+  "lu_le": "2026-12-11"
  },
  "mlc-lit-cabane-db-premium-au-sol": {
   "src": "/images/literie/produits/mlc-lit-cabane-db-premium-au-sol.webp",
@@ -549,8 +551,9 @@
   "marchand": "Mon Lit Cabane",
   "largeur": 800,
   "hauteur": 533,
-  "origine": "https://monlitcabane.com/116218-large_default/lit-cabane-dp-premium-20cm-90x190cm.jpg",
-  "lu_le": "2026-12-08"
+  "origine": "https://monlitcabane.com/101614/lit-cabane-dp-premium-20cm-90x190cm-vintage.jpg",
+  "origine_flux": "https://monlitcabane.com/101614/lit-cabane-dp-premium-20cm-90x190cm-vintage.jpg",
+  "lu_le": "2026-12-11"
  },
  "mlc-lit-cabane-dp-premium-au-sol": {
   "src": "/images/literie/produits/mlc-lit-cabane-dp-premium-au-sol.webp",
@@ -882,9 +885,9 @@
   "marchand": "Mon Lit Cabane",
   "largeur": 800,
   "hauteur": 533,
-  "origine": "https://monlitcabane.com/114822/lit-nuage-boucle-90x190-cm-sandshell.jpg",
-  "origine_flux": "https://monlitcabane.com/114822/lit-nuage-boucle-90x190-cm-sandshell.jpg",
-  "lu_le": "2026-12-10"
+  "origine": "https://monlitcabane.com/113641/lit-nuage-boucle-90x190-cm-coconut-milk.jpg",
+  "origine_flux": "https://monlitcabane.com/113641/lit-nuage-boucle-90x190-cm-coconut-milk.jpg",
+  "lu_le": "2026-12-11"
  },
  "mlc-lit-oslo": {
   "src": "/images/literie/produits/mlc-lit-oslo.webp",
@@ -1023,8 +1026,9 @@
   "marchand": "Mon Lit Cabane",
   "largeur": 800,
   "hauteur": 533,
-  "origine": "https://monlitcabane.com/97857-large_default/lit-superpose-l-premium-20cm-90x190cm.jpg",
-  "lu_le": "2026-12-08"
+  "origine": "https://monlitcabane.com/97857/lit-superpose-l-premium-20cm-90x190cm.jpg",
+  "origine_flux": "https://monlitcabane.com/97857/lit-superpose-l-premium-20cm-90x190cm.jpg",
+  "lu_le": "2026-12-11"
  },
  "mlc-lit-superpose-l-premium-au-sol": {
   "src": "/images/literie/produits/mlc-lit-superpose-l-premium-au-sol.webp",

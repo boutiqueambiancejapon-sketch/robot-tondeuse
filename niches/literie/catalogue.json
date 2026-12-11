@@ -4372,7 +4372,7 @@
    {
     "label": "fiche produit Mon Lit Cabane",
     "url": "https://monlitcabane.com/fr/lit-bebe/7419-berceau-evolutif-7-en-1-ovale-avec-matelas-blanc.html",
-    "lu_le": "2026-12-10"
+    "lu_le": "2026-12-11"
    }
   ],
   "image": null,
@@ -4383,7 +4383,7 @@
     "marchand": "Mon Lit Cabane",
     "prix": 540.0,
     "url": "https://monlitcabane.com/fr/lit-bebe/7419-berceau-evolutif-7-en-1-ovale-avec-matelas-blanc.html",
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "detail": "Blanc",
     "image": null,
     "stock": null
@@ -4459,7 +4459,7 @@
    {
     "label": "fiche produit Mon Lit Cabane",
     "url": "https://monlitcabane.com/fr/lit-bebe/9091-berceau-evolutif-7-en-1-rectangulaire-avec-matelas-naturel.html",
-    "lu_le": "2026-12-10"
+    "lu_le": "2026-12-11"
    }
   ],
   "image": null,
@@ -4470,7 +4470,7 @@
     "marchand": "Mon Lit Cabane",
     "prix": 550.0,
     "url": "https://monlitcabane.com/fr/lit-bebe/9091-berceau-evolutif-7-en-1-rectangulaire-avec-matelas-naturel.html",
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "detail": "Naturel",
     "image": null,
     "stock": null
@@ -4725,7 +4725,7 @@
    {
     "label": "fiche produit Mon Lit Cabane",
     "url": "https://monlitcabane.com/fr/lit-double/10476-lit-ado-seoul-140x200cm-naturel.html",
-    "lu_le": "2026-12-10"
+    "lu_le": "2026-12-11"
    }
   ],
   "image": null,
@@ -4741,7 +4741,7 @@
     "marchand": "Mon Lit Cabane",
     "prix": 330.0,
     "url": "https://monlitcabane.com/fr/lit-double/10476-lit-ado-seoul-140x200cm-naturel.html",
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "detail": "140 × 200 · Naturel",
     "image": null,
     "stock": null
@@ -4817,7 +4817,7 @@
    {
     "label": "fiche produit Mon Lit Cabane",
     "url": "https://monlitcabane.com/fr/lit-double/10485-lit-ado-tokyo-140x200cm-naturel.html",
-    "lu_le": "2026-12-10"
+    "lu_le": "2026-12-11"
    }
   ],
   "image": null,
@@ -4833,7 +4833,7 @@
     "marchand": "Mon Lit Cabane",
     "prix": 330.0,
     "url": "https://monlitcabane.com/fr/lit-double/10485-lit-ado-tokyo-140x200cm-naturel.html",
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "detail": "140 × 200 · Naturel",
     "image": null,
     "stock": null
@@ -4909,7 +4909,7 @@
    {
     "label": "fiche produit Mon Lit Cabane",
     "url": "https://monlitcabane.com/fr/lit-tapisse/10794-lit-arche-boucle-90x190-cm-gris.html",
-    "lu_le": "2026-12-10"
+    "lu_le": "2026-12-11"
    }
   ],
   "image": null,
@@ -4925,7 +4925,7 @@
     "marchand": "Mon Lit Cabane",
     "prix": 380.0,
     "url": "https://monlitcabane.com/fr/lit-tapisse/10794-lit-arche-boucle-90x190-cm-gris.html",
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "detail": "90 × 190 · Gris",
     "image": null,
     "stock": null
@@ -5309,7 +5309,7 @@
    {
     "label": "fiche produit Mon Lit Cabane",
     "url": "https://monlitcabane.com/fr/lit-simple-en-livraison-rapide/9729-lit-brasilia-premium-duo-90x190cm.html",
-    "lu_le": "2026-12-10"
+    "lu_le": "2026-12-11"
    }
   ],
   "image": null,
@@ -5325,7 +5325,7 @@
     "marchand": "Mon Lit Cabane",
     "prix": 400.0,
     "url": "https://monlitcabane.com/fr/lit-simple-en-livraison-rapide/9729-lit-brasilia-premium-duo-90x190cm.html",
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "detail": "90 × 190",
     "image": null,
     "stock": null
@@ -5482,7 +5482,7 @@
    "fabrication_fr": null,
    "dehoussable": null,
    "age": null,
-   "hauteur": null,
+   "hauteur": "Barrières de 34 cm ; couchage au sol",
    "materiaux": null,
    "citation_fermete": null,
    "ressorts": null,
@@ -5507,7 +5507,7 @@
    "t_90x160": null,
    "t_90x180": null,
    "t_90x200": null,
-   "options_lit": null,
+   "options_lit": "Matelas Perséphone en option",
    "couchage_sol": "oui",
    "tiroir": null,
    "gigogne": null,
@@ -5519,38 +5519,26 @@
   "asin": null,
   "sources": [
    {
-    "label": "catalogue Mon Lit Cabane (pages fournies par le propriétaire)",
-    "url": "https://monlitcabane.com/fr/lit-simple-en-livraison-rapide/7108-lit-brasilia-premium-au-sol-90x190cm.html",
-    "lu_le": "2026-12-08"
+    "label": "fiche produit Mon Lit Cabane",
+    "url": "https://monlitcabane.com/fr/lit-brasilia-premium/9709-lit-brasilia-premium-au-sol-90x190-cm-vintage.html",
+    "lu_le": "2026-12-11"
    }
   ],
   "image": null,
   "imageSource": "Mon Lit Cabane",
   "prix_tailles": {
-   "140x200": {
-    "prix": 400.0,
-    "detail": "140 × 200"
-   },
    "90x190": {
-    "prix": 330.0,
-    "detail": "90 × 190"
-   },
-   "120x190": {
-    "prix": 380.0,
-    "detail": "120 × 190"
-   },
-   "140x190": {
-    "prix": 400.0,
-    "detail": "140 × 190"
+    "prix": 370.0,
+    "detail": "90 × 190 · Vintage"
    }
   },
   "offres": [
    {
     "marchand": "Mon Lit Cabane",
-    "prix": 330.0,
-    "url": "https://monlitcabane.com/fr/lit-simple-en-livraison-rapide/7108-lit-brasilia-premium-au-sol-90x190cm.html",
-    "date": "2026-12-08",
-    "detail": "90 × 190",
+    "prix": 370.0,
+    "url": "https://monlitcabane.com/fr/lit-brasilia-premium/9709-lit-brasilia-premium-au-sol-90x190-cm-vintage.html",
+    "date": "2026-12-11",
+    "detail": "90 × 190 · Vintage",
     "image": null,
     "stock": null
    }
@@ -5625,7 +5613,7 @@
    {
     "label": "fiche produit Mon Lit Cabane",
     "url": "https://monlitcabane.com/fr/berceaux-lits/8019-lit-bebe-classic-cot-60x120cm-vintage.html",
-    "lu_le": "2026-12-10"
+    "lu_le": "2026-12-11"
    }
   ],
   "image": null,
@@ -5641,7 +5629,7 @@
     "marchand": "Mon Lit Cabane",
     "prix": 240.0,
     "url": "https://monlitcabane.com/fr/berceaux-lits/8019-lit-bebe-classic-cot-60x120cm-vintage.html",
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "detail": "60 × 120 · Vintage",
     "image": null,
     "stock": null
@@ -5717,7 +5705,7 @@
    {
     "label": "fiche produit Mon Lit Cabane",
     "url": "https://monlitcabane.com/fr/lit-gaya/11017-lit-bebe-gaya-60x120-cm-vintage.html",
-    "lu_le": "2026-12-10"
+    "lu_le": "2026-12-11"
    }
   ],
   "image": null,
@@ -5733,7 +5721,7 @@
     "marchand": "Mon Lit Cabane",
     "prix": 330.0,
     "url": "https://monlitcabane.com/fr/lit-gaya/11017-lit-bebe-gaya-60x120-cm-vintage.html",
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "detail": "60 × 120 · Noyer",
     "image": null,
     "stock": null
@@ -5901,7 +5889,7 @@
    {
     "label": "fiche produit Mon Lit Cabane",
     "url": "https://monlitcabane.com/fr/berceaux-lits/11159-lit-bebe-jade-70x140-cm-vintage.html",
-    "lu_le": "2026-12-10"
+    "lu_le": "2026-12-11"
    }
   ],
   "image": null,
@@ -5917,7 +5905,7 @@
     "marchand": "Mon Lit Cabane",
     "prix": 230.0,
     "url": "https://monlitcabane.com/fr/berceaux-lits/11159-lit-bebe-jade-70x140-cm-vintage.html",
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "detail": "70 × 140 · Vintage",
     "image": null,
     "stock": null
@@ -6177,7 +6165,7 @@
    {
     "label": "fiche produit Mon Lit Cabane",
     "url": "https://monlitcabane.com/fr/berceaux-lits/6711-lit-bebe-stella-60x120-cm-blanc-5904730931021.html",
-    "lu_le": "2026-12-10"
+    "lu_le": "2026-12-11"
    }
   ],
   "image": null,
@@ -6193,7 +6181,7 @@
     "marchand": "Mon Lit Cabane",
     "prix": 250.0,
     "url": "https://monlitcabane.com/fr/berceaux-lits/6711-lit-bebe-stella-60x120-cm-blanc-5904730931021.html",
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "detail": "60 × 120 · Blanc",
     "image": null,
     "stock": null
@@ -6269,7 +6257,7 @@
    {
     "label": "fiche produit Mon Lit Cabane",
     "url": "https://monlitcabane.com/fr/berceaux-lits/10822-lit-bebe-vera-60x120-cm-naturel.html",
-    "lu_le": "2026-12-10"
+    "lu_le": "2026-12-11"
    }
   ],
   "image": null,
@@ -6285,7 +6273,7 @@
     "marchand": "Mon Lit Cabane",
     "prix": 185.0,
     "url": "https://monlitcabane.com/fr/berceaux-lits/10822-lit-bebe-vera-60x120-cm-naturel.html",
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "detail": "60 × 120 · Naturel",
     "image": null,
     "stock": null
@@ -6361,7 +6349,7 @@
    {
     "label": "fiche produit Mon Lit Cabane",
     "url": "https://monlitcabane.com/fr/berceaux-lits/10436-lit-bebe-evolutif-nadia-70x140-cm-naturel.html",
-    "lu_le": "2026-12-10"
+    "lu_le": "2026-12-11"
    }
   ],
   "image": null,
@@ -6377,7 +6365,7 @@
     "marchand": "Mon Lit Cabane",
     "prix": 250.0,
     "url": "https://monlitcabane.com/fr/berceaux-lits/10436-lit-bebe-evolutif-nadia-70x140-cm-naturel.html",
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "detail": "70 × 140 · Naturel",
     "image": null,
     "stock": null
@@ -6545,7 +6533,7 @@
    {
     "label": "fiche produit Mon Lit Cabane",
     "url": "https://monlitcabane.com/fr/berceaux-lits/6715-lit-bebe-evolutif-stella-70x140-cm-vintage-5904730931885.html",
-    "lu_le": "2026-12-10"
+    "lu_le": "2026-12-11"
    }
   ],
   "image": null,
@@ -6561,7 +6549,7 @@
     "marchand": "Mon Lit Cabane",
     "prix": 320.0,
     "url": "https://monlitcabane.com/fr/berceaux-lits/6715-lit-bebe-evolutif-stella-70x140-cm-vintage-5904730931885.html",
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "detail": "70 × 140 · Vintage",
     "image": null,
     "stock": null
@@ -6745,7 +6733,7 @@
    {
     "label": "fiche produit Mon Lit Cabane",
     "url": "https://monlitcabane.com/fr/lit-double/5377-lit-cabane-b-premium-140x200cm.html",
-    "lu_le": "2026-12-10"
+    "lu_le": "2026-12-11"
    }
   ],
   "image": null,
@@ -6761,7 +6749,7 @@
     "marchand": "Mon Lit Cabane",
     "prix": 510.0,
     "url": "https://monlitcabane.com/fr/lit-double/5377-lit-cabane-b-premium-140x200cm.html",
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "detail": "140 × 200",
     "image": null,
     "stock": null
@@ -6837,7 +6825,7 @@
    {
     "label": "fiche produit Mon Lit Cabane",
     "url": "https://monlitcabane.com/fr/lit-cabane-en-livraison-rapide/9690-lit-cabane-b-premium-20cm-90x190cm-vintage.html",
-    "lu_le": "2026-12-10"
+    "lu_le": "2026-12-11"
    }
   ],
   "image": null,
@@ -6853,7 +6841,7 @@
     "marchand": "Mon Lit Cabane",
     "prix": 410.0,
     "url": "https://monlitcabane.com/fr/lit-cabane-en-livraison-rapide/9690-lit-cabane-b-premium-20cm-90x190cm-vintage.html",
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "detail": "90 × 190 · Vintage",
     "image": null,
     "stock": null
@@ -7145,7 +7133,7 @@
    {
     "label": "fiche produit Mon Lit Cabane",
     "url": "https://monlitcabane.com/fr/berceaux-lits/9848-lit-cabane-bebe-emma-70x140-cm-vintage.html",
-    "lu_le": "2026-12-10"
+    "lu_le": "2026-12-11"
    }
   ],
   "image": null,
@@ -7161,7 +7149,7 @@
     "marchand": "Mon Lit Cabane",
     "prix": 275.0,
     "url": "https://monlitcabane.com/fr/berceaux-lits/9848-lit-cabane-bebe-emma-70x140-cm-vintage.html",
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "detail": "70 × 140 · Vintage",
     "image": null,
     "stock": null
@@ -7390,8 +7378,8 @@
    "fabrication_fr": null,
    "dehoussable": null,
    "age": null,
-   "hauteur": null,
-   "materiaux": null,
+   "hauteur": "Barrières de 34 cm ; espace sous le lit : 20 cm",
+   "materiaux": "Pin ; bois non traité",
    "citation_fermete": null,
    "ressorts": null,
    "mousse_seule": null,
@@ -7415,7 +7403,7 @@
    "t_90x160": null,
    "t_90x180": null,
    "t_90x200": null,
-   "options_lit": null,
+   "options_lit": "Matelas Perséphone en option",
    "couchage_sol": null,
    "tiroir": null,
    "gigogne": null,
@@ -7427,26 +7415,26 @@
   "asin": null,
   "sources": [
    {
-    "label": "catalogue Mon Lit Cabane (pages fournies par le propriétaire)",
-    "url": "https://monlitcabane.com/fr/lit-cabane-en-livraison-rapide/7583-lit-cabane-db-premium-20cm-90x190cm.html",
-    "lu_le": "2026-12-08"
+    "label": "fiche produit Mon Lit Cabane",
+    "url": "https://monlitcabane.com/fr/lit-cabane-en-livraison-rapide/9674-lit-cabane-db-premium-20cm-90x190cm-vintage.html",
+    "lu_le": "2026-12-11"
    }
   ],
   "image": null,
   "imageSource": "Mon Lit Cabane",
   "prix_tailles": {
    "90x190": {
-    "prix": 370.0,
-    "detail": "90 × 190"
+    "prix": 410.0,
+    "detail": "90 × 190 · Vintage"
    }
   },
   "offres": [
    {
     "marchand": "Mon Lit Cabane",
-    "prix": 370.0,
-    "url": "https://monlitcabane.com/fr/lit-cabane-en-livraison-rapide/7583-lit-cabane-db-premium-20cm-90x190cm.html",
-    "date": "2026-12-08",
-    "detail": "90 × 190",
+    "prix": 410.0,
+    "url": "https://monlitcabane.com/fr/lit-cabane-en-livraison-rapide/9674-lit-cabane-db-premium-20cm-90x190cm-vintage.html",
+    "date": "2026-12-11",
+    "detail": "90 × 190 · Vintage",
     "image": null,
     "stock": null
    }
@@ -7521,7 +7509,7 @@
    {
     "label": "fiche produit Mon Lit Cabane",
     "url": "https://monlitcabane.com/fr/lit-sureleve-en-livraison-rapide/9652-lit-cabane-db-premium-sureleve-90x190cm.html",
-    "lu_le": "2026-12-10"
+    "lu_le": "2026-12-11"
    }
   ],
   "image": null,
@@ -7537,7 +7525,7 @@
     "marchand": "Mon Lit Cabane",
     "prix": 420.0,
     "url": "https://monlitcabane.com/fr/lit-sureleve-en-livraison-rapide/9652-lit-cabane-db-premium-sureleve-90x190cm.html",
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "detail": "90 × 190",
     "image": null,
     "stock": null
@@ -7994,8 +7982,8 @@
    "fabrication_fr": null,
    "dehoussable": null,
    "age": null,
-   "hauteur": null,
-   "materiaux": null,
+   "hauteur": "Barrières de 34 cm ; espace sous le lit : 20 cm",
+   "materiaux": "Pin ; bois non traité",
    "citation_fermete": null,
    "ressorts": null,
    "mousse_seule": null,
@@ -8019,7 +8007,7 @@
    "t_90x160": null,
    "t_90x180": null,
    "t_90x200": null,
-   "options_lit": null,
+   "options_lit": "Matelas Perséphone en option",
    "couchage_sol": null,
    "tiroir": null,
    "gigogne": null,
@@ -8031,26 +8019,26 @@
   "asin": null,
   "sources": [
    {
-    "label": "catalogue Mon Lit Cabane (pages fournies par le propriétaire)",
-    "url": "https://monlitcabane.com/fr/lit-cabane-en-livraison-rapide/8580-lit-cabane-dp-premium-20cm-90x190cm.html",
-    "lu_le": "2026-12-08"
+    "label": "fiche produit Mon Lit Cabane",
+    "url": "https://monlitcabane.com/fr/lit-cabane-en-livraison-rapide/9677-lit-cabane-dp-premium-20cm-90x190cm-vintage.html",
+    "lu_le": "2026-12-11"
    }
   ],
   "image": null,
   "imageSource": "Mon Lit Cabane",
   "prix_tailles": {
    "90x190": {
-    "prix": 370.0,
-    "detail": "90 × 190"
+    "prix": 410.0,
+    "detail": "90 × 190 · Vintage"
    }
   },
   "offres": [
    {
     "marchand": "Mon Lit Cabane",
-    "prix": 370.0,
-    "url": "https://monlitcabane.com/fr/lit-cabane-en-livraison-rapide/8580-lit-cabane-dp-premium-20cm-90x190cm.html",
-    "date": "2026-12-08",
-    "detail": "90 × 190",
+    "prix": 410.0,
+    "url": "https://monlitcabane.com/fr/lit-cabane-en-livraison-rapide/9677-lit-cabane-dp-premium-20cm-90x190cm-vintage.html",
+    "date": "2026-12-11",
+    "detail": "90 × 190 · Vintage",
     "image": null,
     "stock": null
    }
@@ -8749,7 +8737,7 @@
    {
     "label": "fiche produit Mon Lit Cabane",
     "url": "https://monlitcabane.com/fr/lit-double/5382-lit-cabane-l-premium-140x200cm.html",
-    "lu_le": "2026-12-10"
+    "lu_le": "2026-12-11"
    }
   ],
   "image": null,
@@ -8765,7 +8753,7 @@
     "marchand": "Mon Lit Cabane",
     "prix": 510.0,
     "url": "https://monlitcabane.com/fr/lit-double/5382-lit-cabane-l-premium-140x200cm.html",
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "detail": "140 × 200",
     "image": null,
     "stock": null
@@ -8841,7 +8829,7 @@
    {
     "label": "fiche produit Mon Lit Cabane",
     "url": "https://monlitcabane.com/fr/lit-cabane-en-livraison-rapide/9727-lit-cabane-l-premium-20cm-90x190cm-vintage.html",
-    "lu_le": "2026-12-10"
+    "lu_le": "2026-12-11"
    }
   ],
   "image": null,
@@ -8857,7 +8845,7 @@
     "marchand": "Mon Lit Cabane",
     "prix": 410.0,
     "url": "https://monlitcabane.com/fr/lit-cabane-en-livraison-rapide/9727-lit-cabane-l-premium-20cm-90x190cm-vintage.html",
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "detail": "90 × 190 · Vintage",
     "image": null,
     "stock": null
@@ -8933,7 +8921,7 @@
    {
     "label": "fiche produit Mon Lit Cabane",
     "url": "https://monlitcabane.com/fr/lit-sureleve-en-livraison-rapide/9615-lit-cabane-l-premium-sureleve-90x190cm.html",
-    "lu_le": "2026-12-10"
+    "lu_le": "2026-12-11"
    }
   ],
   "image": null,
@@ -8949,7 +8937,7 @@
     "marchand": "Mon Lit Cabane",
     "prix": 420.0,
     "url": "https://monlitcabane.com/fr/lit-sureleve-en-livraison-rapide/9615-lit-cabane-l-premium-sureleve-90x190cm.html",
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "detail": "90 × 190",
     "image": null,
     "stock": null
@@ -9241,7 +9229,7 @@
    {
     "label": "fiche produit Mon Lit Cabane",
     "url": "https://monlitcabane.com/fr/lit-cabane-en-livraison-rapide/6805-lit-cabane-le-petit-prince-.html",
-    "lu_le": "2026-12-10"
+    "lu_le": "2026-12-11"
    }
   ],
   "image": null,
@@ -9257,7 +9245,7 @@
     "marchand": "Mon Lit Cabane",
     "prix": 390.0,
     "url": "https://monlitcabane.com/fr/lit-cabane-en-livraison-rapide/6805-lit-cabane-le-petit-prince-.html",
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "detail": "90 × 190",
     "image": null,
     "stock": null
@@ -9713,7 +9701,7 @@
    {
     "label": "fiche produit Mon Lit Cabane",
     "url": "https://monlitcabane.com/fr/lit-cabane-seoul/10453-lit-cabane-seoul-90x190cm.html",
-    "lu_le": "2026-12-10"
+    "lu_le": "2026-12-11"
    }
   ],
   "image": null,
@@ -9729,7 +9717,7 @@
     "marchand": "Mon Lit Cabane",
     "prix": 470.0,
     "url": "https://monlitcabane.com/fr/lit-cabane-seoul/10453-lit-cabane-seoul-90x190cm.html",
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "detail": "90 × 190 · Naturel",
     "image": null,
     "stock": null
@@ -9805,7 +9793,7 @@
    {
     "label": "fiche produit Mon Lit Cabane",
     "url": "https://monlitcabane.com/fr/lit-cabane-tokyo/10394-lit-cabane-tokyo-90x190-cm-naturel.html",
-    "lu_le": "2026-12-10"
+    "lu_le": "2026-12-11"
    }
   ],
   "image": null,
@@ -9821,7 +9809,7 @@
     "marchand": "Mon Lit Cabane",
     "prix": 470.0,
     "url": "https://monlitcabane.com/fr/lit-cabane-tokyo/10394-lit-cabane-tokyo-90x190-cm-naturel.html",
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "detail": "90 × 190 · Naturel",
     "image": null,
     "stock": null
@@ -10113,7 +10101,7 @@
    {
     "label": "fiche produit Mon Lit Cabane",
     "url": "https://monlitcabane.com/fr/lit-simple-en-livraison-rapide/9182-lit-caracas-premium-duo-90x190cm.html",
-    "lu_le": "2026-12-10"
+    "lu_le": "2026-12-11"
    }
   ],
   "image": null,
@@ -10129,7 +10117,7 @@
     "marchand": "Mon Lit Cabane",
     "prix": 350.0,
     "url": "https://monlitcabane.com/fr/lit-simple-en-livraison-rapide/9182-lit-caracas-premium-duo-90x190cm.html",
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "detail": "90 × 190",
     "image": null,
     "stock": null
@@ -10617,7 +10605,7 @@
    {
     "label": "fiche produit Mon Lit Cabane",
     "url": "https://monlitcabane.com/fr/lit-simple-en-livraison-rapide/9728-lit-dakar-premium-duo-90x190cm.html",
-    "lu_le": "2026-12-10"
+    "lu_le": "2026-12-11"
    }
   ],
   "image": null,
@@ -10633,7 +10621,7 @@
     "marchand": "Mon Lit Cabane",
     "prix": 400.0,
     "url": "https://monlitcabane.com/fr/lit-simple-en-livraison-rapide/9728-lit-dakar-premium-duo-90x190cm.html",
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "detail": "90 × 190",
     "image": null,
     "stock": null
@@ -10709,7 +10697,7 @@
    {
     "label": "fiche produit Mon Lit Cabane",
     "url": "https://monlitcabane.com/fr/lit-simple-en-livraison-rapide/9807-lit-dakar-premium-sureleve-90x190cm.html",
-    "lu_le": "2026-12-10"
+    "lu_le": "2026-12-11"
    }
   ],
   "image": null,
@@ -10725,7 +10713,7 @@
     "marchand": "Mon Lit Cabane",
     "prix": 380.0,
     "url": "https://monlitcabane.com/fr/lit-simple-en-livraison-rapide/9807-lit-dakar-premium-sureleve-90x190cm.html",
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "detail": "90 × 190",
     "image": null,
     "stock": null
@@ -10925,7 +10913,7 @@
    {
     "label": "fiche produit Mon Lit Cabane",
     "url": "https://monlitcabane.com/fr/lit-dakar-premium/9712-lit-dakar-premium-au-sol-90x190cm-vintage.html",
-    "lu_le": "2026-12-10"
+    "lu_le": "2026-12-11"
    }
   ],
   "image": null,
@@ -10945,7 +10933,7 @@
     "marchand": "Mon Lit Cabane",
     "prix": 370.0,
     "url": "https://monlitcabane.com/fr/lit-dakar-premium/9712-lit-dakar-premium-au-sol-90x190cm-vintage.html",
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "detail": "90 × 190 · Vintage",
     "image": null,
     "stock": null
@@ -11021,7 +11009,7 @@
    {
     "label": "fiche produit Mon Lit Cabane",
     "url": "https://monlitcabane.com/fr/lit-double/11050-lit-double-boucle-140x200-cm-sandshell.html",
-    "lu_le": "2026-12-10"
+    "lu_le": "2026-12-11"
    }
   ],
   "image": null,
@@ -11037,7 +11025,7 @@
     "marchand": "Mon Lit Cabane",
     "prix": 550.0,
     "url": "https://monlitcabane.com/fr/lit-double/11050-lit-double-boucle-140x200-cm-sandshell.html",
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "detail": "140 × 200 · Sandshell",
     "image": null,
     "stock": null
@@ -11113,7 +11101,7 @@
    {
     "label": "fiche produit Mon Lit Cabane",
     "url": "https://monlitcabane.com/fr/lit-faro/11108-lit-faro-90x190-cm-vintage.html",
-    "lu_le": "2026-12-10"
+    "lu_le": "2026-12-11"
    }
   ],
   "image": null,
@@ -11129,7 +11117,7 @@
     "marchand": "Mon Lit Cabane",
     "prix": 500.0,
     "url": "https://monlitcabane.com/fr/lit-faro/11108-lit-faro-90x190-cm-vintage.html",
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "detail": "90 × 190 · Vintage",
     "image": null,
     "stock": null
@@ -11577,7 +11565,7 @@
    {
     "label": "fiche produit Mon Lit Cabane",
     "url": "https://monlitcabane.com/fr/lit-mezzanine-dakar-premium/9805-lit-mezzanine-dakar-premium-90x190cm.html",
-    "lu_le": "2026-12-10"
+    "lu_le": "2026-12-11"
    }
   ],
   "image": null,
@@ -11593,7 +11581,7 @@
     "marchand": "Mon Lit Cabane",
     "prix": 420.0,
     "url": "https://monlitcabane.com/fr/lit-mezzanine-dakar-premium/9805-lit-mezzanine-dakar-premium-90x190cm.html",
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "detail": "90 × 190",
     "image": null,
     "stock": null
@@ -11760,8 +11748,8 @@
   "sources": [
    {
     "label": "fiche produit Mon Lit Cabane",
-    "url": "https://monlitcabane.com/fr/lit-tapisse/10978-lit-nuage-boucle-90x190-cm-sandshell.html",
-    "lu_le": "2026-12-10"
+    "url": "https://monlitcabane.com/fr/lit-tapisse/10790-lit-nuage-boucle-90x190-cm-coconut-milk.html",
+    "lu_le": "2026-12-11"
    }
   ],
   "image": null,
@@ -11769,16 +11757,16 @@
   "prix_tailles": {
    "90x190": {
     "prix": 390.0,
-    "detail": "90 × 190 · Sandshell"
+    "detail": "90 × 190 · Coconut Milk"
    }
   },
   "offres": [
    {
     "marchand": "Mon Lit Cabane",
     "prix": 390.0,
-    "url": "https://monlitcabane.com/fr/lit-tapisse/10978-lit-nuage-boucle-90x190-cm-sandshell.html",
-    "date": "2026-12-10",
-    "detail": "90 × 190 · Sandshell",
+    "url": "https://monlitcabane.com/fr/lit-tapisse/10790-lit-nuage-boucle-90x190-cm-coconut-milk.html",
+    "date": "2026-12-11",
+    "detail": "90 × 190 · Coconut Milk",
     "image": null,
     "stock": null
    }
@@ -12037,7 +12025,7 @@
    {
     "label": "fiche produit Mon Lit Cabane",
     "url": "https://monlitcabane.com/fr/lit-simple-en-livraison-rapide/9682-lit-sofia-90x190cm.html",
-    "lu_le": "2026-12-10"
+    "lu_le": "2026-12-11"
    }
   ],
   "image": null,
@@ -12053,7 +12041,7 @@
     "marchand": "Mon Lit Cabane",
     "prix": 290.0,
     "url": "https://monlitcabane.com/fr/lit-simple-en-livraison-rapide/9682-lit-sofia-90x190cm.html",
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "detail": "90 × 190",
     "image": null,
     "stock": null
@@ -12129,7 +12117,7 @@
    {
     "label": "fiche produit Mon Lit Cabane",
     "url": "https://monlitcabane.com/fr/lit-cabane-superpose-b-premium/9580-lit-superpose-b-premium-20cm-90x190cm.html",
-    "lu_le": "2026-12-10"
+    "lu_le": "2026-12-11"
    }
   ],
   "image": null,
@@ -12145,7 +12133,7 @@
     "marchand": "Mon Lit Cabane",
     "prix": 580.0,
     "url": "https://monlitcabane.com/fr/lit-cabane-superpose-b-premium/9580-lit-superpose-b-premium-20cm-90x190cm.html",
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "detail": "90 × 190",
     "image": null,
     "stock": null
@@ -12221,7 +12209,7 @@
    {
     "label": "fiche produit Mon Lit Cabane",
     "url": "https://monlitcabane.com/fr/lit-cabane-superpose-b-premium/9620-lit-superpose-b-premium-au-sol-90x190cm.html",
-    "lu_le": "2026-12-10"
+    "lu_le": "2026-12-11"
    }
   ],
   "image": null,
@@ -12237,7 +12225,7 @@
     "marchand": "Mon Lit Cabane",
     "prix": 580.0,
     "url": "https://monlitcabane.com/fr/lit-cabane-superpose-b-premium/9620-lit-superpose-b-premium-au-sol-90x190cm.html",
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "detail": "90 × 190",
     "image": null,
     "stock": null
@@ -12313,7 +12301,7 @@
    {
     "label": "fiche produit Mon Lit Cabane",
     "url": "https://monlitcabane.com/fr/lit-superpose-mezzanine-en-livraison-rapide/10193-lit-superpose-brasilia-premium-20cm-90x190cm.html",
-    "lu_le": "2026-12-10"
+    "lu_le": "2026-12-11"
    }
   ],
   "image": null,
@@ -12329,7 +12317,7 @@
     "marchand": "Mon Lit Cabane",
     "prix": 540.0,
     "url": "https://monlitcabane.com/fr/lit-superpose-mezzanine-en-livraison-rapide/10193-lit-superpose-brasilia-premium-20cm-90x190cm.html",
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "detail": "90 × 190",
     "image": null,
     "stock": null
@@ -12405,7 +12393,7 @@
    {
     "label": "fiche produit Mon Lit Cabane",
     "url": "https://monlitcabane.com/fr/lit-superpose-brasilia/10192-lit-superpose-brasilia-premium-au-sol-90x190cm.html",
-    "lu_le": "2026-12-10"
+    "lu_le": "2026-12-11"
    }
   ],
   "image": null,
@@ -12421,7 +12409,7 @@
     "marchand": "Mon Lit Cabane",
     "prix": 540.0,
     "url": "https://monlitcabane.com/fr/lit-superpose-brasilia/10192-lit-superpose-brasilia-premium-au-sol-90x190cm.html",
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "detail": "90 × 190",
     "image": null,
     "stock": null
@@ -12497,7 +12485,7 @@
    {
     "label": "fiche produit Mon Lit Cabane",
     "url": "https://monlitcabane.com/fr/lit-cabane-superpose-dbt-premium-avec-tiroir/6755-lit-superpose-db-premium-20cm-90x190cm.html",
-    "lu_le": "2026-12-10"
+    "lu_le": "2026-12-11"
    }
   ],
   "image": null,
@@ -12513,7 +12501,7 @@
     "marchand": "Mon Lit Cabane",
     "prix": 580.0,
     "url": "https://monlitcabane.com/fr/lit-cabane-superpose-dbt-premium-avec-tiroir/6755-lit-superpose-db-premium-20cm-90x190cm.html",
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "detail": "90 × 190",
     "image": null,
     "stock": null
@@ -12589,7 +12577,7 @@
    {
     "label": "fiche produit Mon Lit Cabane",
     "url": "https://monlitcabane.com/fr/lit-cabane-superpose-db-premium/9253-lit-superpose-db-premium-au-sol-90x190cm.html",
-    "lu_le": "2026-12-10"
+    "lu_le": "2026-12-11"
    }
   ],
   "image": null,
@@ -12605,7 +12593,7 @@
     "marchand": "Mon Lit Cabane",
     "prix": 580.0,
     "url": "https://monlitcabane.com/fr/lit-cabane-superpose-db-premium/9253-lit-superpose-db-premium-au-sol-90x190cm.html",
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "detail": "90 × 190",
     "image": null,
     "stock": null
@@ -12681,7 +12669,7 @@
    {
     "label": "fiche produit Mon Lit Cabane",
     "url": "https://monlitcabane.com/fr/lit-cabane-superpose-dp-premium/9619-lit-superpose-dp-premium-20cm-90x190cm.html",
-    "lu_le": "2026-12-10"
+    "lu_le": "2026-12-11"
    }
   ],
   "image": null,
@@ -12697,7 +12685,7 @@
     "marchand": "Mon Lit Cabane",
     "prix": 580.0,
     "url": "https://monlitcabane.com/fr/lit-cabane-superpose-dp-premium/9619-lit-superpose-dp-premium-20cm-90x190cm.html",
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "detail": "90 × 190",
     "image": null,
     "stock": null
@@ -12865,7 +12853,7 @@
    {
     "label": "fiche produit Mon Lit Cabane",
     "url": "https://monlitcabane.com/fr/lit-superpose-dakar-premium/9783-lit-superpose-dakar-premium-20cm-90x190cm.html",
-    "lu_le": "2026-12-10"
+    "lu_le": "2026-12-11"
    }
   ],
   "image": null,
@@ -12881,7 +12869,7 @@
     "marchand": "Mon Lit Cabane",
     "prix": 540.0,
     "url": "https://monlitcabane.com/fr/lit-superpose-dakar-premium/9783-lit-superpose-dakar-premium-20cm-90x190cm.html",
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "detail": "90 × 190",
     "image": null,
     "stock": null
@@ -12957,7 +12945,7 @@
    {
     "label": "fiche produit Mon Lit Cabane",
     "url": "https://monlitcabane.com/fr/lit-superpose-dakar-premium/9784-lit-superpose-dakar-premium-au-sol-90x190cm.html",
-    "lu_le": "2026-12-10"
+    "lu_le": "2026-12-11"
    }
   ],
   "image": null,
@@ -12973,7 +12961,7 @@
     "marchand": "Mon Lit Cabane",
     "prix": 540.0,
     "url": "https://monlitcabane.com/fr/lit-superpose-dakar-premium/9784-lit-superpose-dakar-premium-au-sol-90x190cm.html",
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "detail": "90 × 190",
     "image": null,
     "stock": null
@@ -13009,9 +12997,9 @@
    "fabrication": null,
    "fabrication_fr": null,
    "dehoussable": null,
-   "age": null,
-   "hauteur": null,
-   "materiaux": null,
+   "age": "lit du haut dès 6 ans, lit du bas dès 3 ans",
+   "hauteur": "Barrières de 34 cm ; couchage du bas à 20 cm du sol ; cadre du haut à 110 cm du sol",
+   "materiaux": "Pin ; bois non traité ; sommier inclus",
    "citation_fermete": null,
    "ressorts": null,
    "mousse_seule": null,
@@ -13035,9 +13023,9 @@
    "t_90x160": null,
    "t_90x180": null,
    "t_90x200": null,
-   "options_lit": null,
+   "options_lit": "Matelas de 8 à 13 cm d’épaisseur ; tiroir de rangement ou tiroir-lit en option",
    "couchage_sol": null,
-   "tiroir": null,
+   "tiroir": "option",
    "gigogne": null,
    "evolutif": null
   },
@@ -13047,9 +13035,9 @@
   "asin": null,
   "sources": [
    {
-    "label": "catalogue Mon Lit Cabane (pages fournies par le propriétaire)",
+    "label": "fiche produit Mon Lit Cabane",
     "url": "https://monlitcabane.com/fr/lit-cabane-superpose-lt-premium-avec-tiroir/9368-lit-superpose-l-premium-20cm-90x190cm.html",
-    "lu_le": "2026-12-08"
+    "lu_le": "2026-12-11"
    }
   ],
   "image": null,
@@ -13065,7 +13053,7 @@
     "marchand": "Mon Lit Cabane",
     "prix": 580.0,
     "url": "https://monlitcabane.com/fr/lit-cabane-superpose-lt-premium-avec-tiroir/9368-lit-superpose-l-premium-20cm-90x190cm.html",
-    "date": "2026-12-08",
+    "date": "2026-12-11",
     "detail": "90 × 190",
     "image": null,
     "stock": null
@@ -13141,7 +13129,7 @@
    {
     "label": "fiche produit Mon Lit Cabane",
     "url": "https://monlitcabane.com/fr/lit-cabane-superpose-l-premium/6493-lit-superpose-l-premium-au-sol-90x190cm.html",
-    "lu_le": "2026-12-10"
+    "lu_le": "2026-12-11"
    }
   ],
   "image": null,
@@ -13157,7 +13145,7 @@
     "marchand": "Mon Lit Cabane",
     "prix": 580.0,
     "url": "https://monlitcabane.com/fr/lit-cabane-superpose-l-premium/6493-lit-superpose-l-premium-au-sol-90x190cm.html",
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "detail": "90 × 190",
     "image": null,
     "stock": null
@@ -13465,7 +13453,7 @@
    {
     "label": "fiche produit Mon Lit Cabane",
     "url": "https://monlitcabane.com/fr/lit-seoul/9106-lit-seoul-90x190cm.html",
-    "lu_le": "2026-12-10"
+    "lu_le": "2026-12-11"
    }
   ],
   "image": null,
@@ -13481,7 +13469,7 @@
     "marchand": "Mon Lit Cabane",
     "prix": 390.0,
     "url": "https://monlitcabane.com/fr/lit-seoul/9106-lit-seoul-90x190cm.html",
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "detail": "90 × 190 · Naturel",
     "image": null,
     "stock": null
@@ -13557,7 +13545,7 @@
    {
     "label": "fiche produit Mon Lit Cabane",
     "url": "https://monlitcabane.com/fr/lit-seoul/9419-lit-seoul-basic-20cm-90x190cm.html",
-    "lu_le": "2026-12-10"
+    "lu_le": "2026-12-11"
    }
   ],
   "image": null,
@@ -13573,7 +13561,7 @@
     "marchand": "Mon Lit Cabane",
     "prix": 240.0,
     "url": "https://monlitcabane.com/fr/lit-seoul/9419-lit-seoul-basic-20cm-90x190cm.html",
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "detail": "90 × 190 · Naturel",
     "image": null,
     "stock": null
@@ -13741,7 +13729,7 @@
    {
     "label": "fiche produit Mon Lit Cabane",
     "url": "https://monlitcabane.com/fr/lit-tokyo/9105-lit-tokyo-90x190cm-naturel.html",
-    "lu_le": "2026-12-10"
+    "lu_le": "2026-12-11"
    }
   ],
   "image": null,
@@ -13757,7 +13745,7 @@
     "marchand": "Mon Lit Cabane",
     "prix": 390.0,
     "url": "https://monlitcabane.com/fr/lit-tokyo/9105-lit-tokyo-90x190cm-naturel.html",
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "detail": "90 × 190 · Naturel",
     "image": null,
     "stock": null
@@ -13833,7 +13821,7 @@
    {
     "label": "fiche produit Mon Lit Cabane",
     "url": "https://monlitcabane.com/fr/lit-tokyo/9420-lit-tokyo-basic-20cm-90x190cm.html",
-    "lu_le": "2026-12-10"
+    "lu_le": "2026-12-11"
    }
   ],
   "image": null,
@@ -13849,7 +13837,7 @@
     "marchand": "Mon Lit Cabane",
     "prix": 240.0,
     "url": "https://monlitcabane.com/fr/lit-tokyo/9420-lit-tokyo-basic-20cm-90x190cm.html",
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "detail": "90 × 190 · Naturel",
     "image": null,
     "stock": null
@@ -14109,7 +14097,7 @@
    {
     "label": "fiche produit Mon Lit Cabane",
     "url": "https://monlitcabane.com/fr/lit-voiture/9215-lit-voiture-90x190-cm.html",
-    "lu_le": "2026-12-10"
+    "lu_le": "2026-12-11"
    }
   ],
   "image": null,
@@ -14125,7 +14113,7 @@
     "marchand": "Mon Lit Cabane",
     "prix": 320.0,
     "url": "https://monlitcabane.com/fr/lit-voiture/9215-lit-voiture-90x190-cm.html",
-    "date": "2026-12-10",
+    "date": "2026-12-11",
     "detail": "90 × 190",
     "image": null,
     "stock": null

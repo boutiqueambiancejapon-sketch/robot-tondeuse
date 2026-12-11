@@ -1,10 +1,10 @@
 {
- "releve": "2026-12-11T19:08Z",
+ "releve": "2026-12-11T23:08Z",
  "produits": {
   "benq-tk705i": {
    "fnac": {
-    "prix": 1299,
-    "url": "https://www.awin1.com/pclick.php?p=45436121960&a=1112904&m=12665",
+    "prix": 1297.44,
+    "url": "https://www.awin1.com/pclick.php?p=45438504947&a=1112904&m=12665",
     "nom": "Vidéoprojecteur Lifestyle DLP BenQ TK705i 4K UHD Gris",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/27/dc/b7/28826663/1505-1/tsp20261008152356/Videoprojecteur-Lifestyle-DLP-BenQ-TK705i-4K-UHD-Gris.jpg",
     "ean": "4718755096327",
@@ -27,7 +27,7 @@
   },
   "benq-tk710sti": {
    "fnac": {
-    "prix": 1625.95,
+    "prix": 1625.96,
     "url": "https://www.awin1.com/pclick.php?p=45438552750&a=1112904&m=12665",
     "nom": "Vidéoprojecteur Gaming et Home Cinéma BenQ TK710STi 4K UHD Blanc",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/77/90/8d/26054775/1505-1/tsp20261102113151/Videoprojecteur-Gaming-et-Home-Cinema-BenQ-TK710STi-4K-UHD-Blanc.jpg",
@@ -159,7 +159,7 @@
   },
   "xgimi-aura-2": {
    "fnac": {
-    "prix": 5240.83,
+    "prix": 5243.17,
     "url": "https://www.awin1.com/pclick.php?p=45438623012&a=1112904&m=12665",
     "nom": "Vidéoprojecteur Laser Xgimi Aura 2 Beige",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/6a/e9/6e/24045930/1505-1/tsp20260324185552/Videoprojecteur-Laser-Xgimi-Aura-2-Beige.jpg",
@@ -195,7 +195,7 @@
   },
   "xgimi-horizon-s-max": {
    "fnac": {
-    "prix": 1875.87,
+    "prix": 1809.46,
     "url": "https://www.awin1.com/pclick.php?p=45438623013&a=1112904&m=12665",
     "nom": "Vidéoprojecteur Xgimi Horizon S Max 4K UHD Blanc",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/fa/bd/9d/27115002/1505-1/tsp20261008195302/Videoprojecteur-Xgimi-Horizon-S-Max-4K-UHD-Blanc.jpg",
@@ -234,7 +234,7 @@
     "prix": 339,
     "url": "https://www.awin1.com/pclick.php?p=45438622903&a=1112904&m=12665",
     "nom": "Vidéoprojecteur Xgimi MoGo 2 Pro Bundle Gen 2 Noir",
-    "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/8d/b6/b7/28817037/1505-1/tsp20261210144514/Videoprojecteur-Xgimi-MoGo-2-Pro-Bundle-Gen-2-Noir.jpg",
+    "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/8d/b6/b7/28817037/1505-1/tsp20261211084852/Videoprojecteur-Xgimi-MoGo-2-Pro-Bundle-Gen-2-Noir.jpg",
     "ean": "6935670508690",
     "date": "2026-12-11",
     "livraison": 0,
@@ -267,7 +267,7 @@
   },
   "xiaomi-smart-projector-l1-pro": {
    "fnac": {
-    "prix": 408.99,
+    "prix": 409.03,
     "url": "https://www.awin1.com/pclick.php?p=45438623022&a=1112904&m=12665",
     "nom": "Vidéoprojecteur Xiaomi Smart Projector L1 PRO Full HD Noir",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/f6/6b/ae/28208118/1505-1.jpg",
