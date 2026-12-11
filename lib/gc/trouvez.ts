@@ -19,15 +19,15 @@ export type CarteTrouvez = { href: string; label: string; n: number; detail?: st
 export type OngletTrouvez = { id: string; titre: string; cartes: CarteTrouvez[]; tout: { href: string; label: string } }
 /** Choix de la niche : groupe du panneau (titre), titre de l'onglet, icône Lucide de chaque carte (dans l'ordre). */
 /** plus : pages ajoutées à la fin de l'onglet (slug de hub ou ancre du classement « techno=latex »), comptées comme les autres. */
-export type OngletChoixC = { groupe: string; titre?: string; icones?: string[]; plus?: { lien: string; label: string; icone?: string }[] } | { marques: true; titre?: string }
+/** cartes : par libellé du panneau, icône Lucide, libellé plus court et ligne de détail. */
+export type OngletChoixC = { groupe: string; titre?: string; cartes?: Record<string, { icone?: string; label?: string; detail?: string }>; plus?: { lien: string; label: string; icone?: string }[] } | { marques: true; titre?: string }
 
 const MAX = 6
 
 export function ongletsTrouvez(c: SiteC, f: FichesSite): OngletTrouvez[] {
   const P = profilC()
-  const choix: OngletChoixC[] = P.trouvez ?? [{ groupe: 'Budget' }, { groupe: 'Où le poser', titre: 'Pièce et usage', icones: ['Ruler', 'PanelBottom', 'Sofa', 'Projector', 'Backpack'] }, { marques: true }]
+  const choix: OngletChoixC[] = P.trouvez ?? [{ groupe: 'Budget' }, { groupe: 'Où le poser', titre: 'Pièce et usage', cartes: { 'Courte focale, ultra comprise': { icone: 'Ruler' }, 'Ultra courte focale': { icone: 'PanelBottom' }, 'Longue focale (salon)': { icone: 'Sofa' }, 'Sur pied orientable': { icone: 'Projector' }, Portable: { icone: 'Backpack' } } }, { marques: true }]
   const groupes = groupesCriteres(c, f, false)
-  const liste = { href: `/${c.classement.slug}`, label: `Les ${produitsA(f).length} ${c.produit[1]}` }
   const vus = new Set<string>()
   // Nombre affiché = celui de la page d'arrivée : une page hub (usage, budget) montre listeUsage, une page recul listeRecul ; un filtre du classement
   // (#type=salon) montre le compte du panneau. La page « prix » n'est pas une liste : pas de carte.
@@ -52,6 +52,8 @@ export function ongletsTrouvez(c: SiteC, f: FichesSite): OngletTrouvez[] {
     return t ? classes.filter(t).length : 0
   }
   const prix = pagePrixC(c, f)?.slug
+  // « Tout voir » : le classement, avec le nombre qu'il affiche (literie : 13 matelas, pas les 148 produits du catalogue).
+  const liste = { href: `/${c.classement.slug}`, label: `Les ${classes.length} ${c.produit[1]} du classement` }
   const out: OngletTrouvez[] = []
   for (const o of choix.slice(0, 3)) {
     if ('marques' in o) {
@@ -71,7 +73,7 @@ export function ongletsTrouvez(c: SiteC, f: FichesSite): OngletTrouvez[] {
     const g = groupes.find((x) => x.titre === o.groupe)
     if (!g) continue
     const ajouts = (o.plus ?? []).map((x) => ({ href: x.lien.includes('=') ? adresseFiltreC(c, f, x.lien) : `/${x.lien}`, label: x.label, n: 0, icone: x.icone }))
-    const cartes = [...g.liens.map((l, i) => ({ ...l, icone: o.icones?.[i] })), ...ajouts]
+    const cartes = [...g.liens.map((l) => ({ ...l, ...o.cartes?.[l.label] })), ...ajouts]
       .map((l) => ({ ...l, n: compte(l.href) }))
       .filter((l) => l.n > 0 && l.href.startsWith('/') && !vus.has(l.href) && !(prix && l.href === `/${prix}`))
       .slice(0, MAX)

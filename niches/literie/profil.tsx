@@ -359,9 +359,22 @@ export const profil: ProfilC = {
   attrs: (p) => ({ famille: String(p.caracteristiques.famille ?? ''), public: String(p.caracteristiques.public ?? ''), fermete: fermeteCle(p), techno: techno(p).join(' '), taille: TAILLES.filter(([k]) => p.caracteristiques[k] === 'oui').map(([k]) => k).join(' '), type: String(p.caracteristiques.type_lit ?? '') }),
   attrsFin: (p) => ({ ferm: echelleDe(p) === null ? '' : String(echelleDe(p)) }),
   trouvez: [
-    { groupe: 'Pour qui', icones: ['User', 'Baby', 'Smile'], plus: [{ lien: 'matelas-dormeur-cote', label: 'Dormeur sur le côté', icone: 'BedSingle' }, { lien: 'lit-enfant', label: 'Lits enfant', icone: 'Tent' }, { lien: 'lit-bebe', label: 'Lit bébé', icone: 'Baby' }] },
-    { groupe: 'Fermeté', titre: 'Fermeté et matière', icones: ['Cloud', 'Feather', 'Mountain'], plus: [{ lien: 'matelas-ressorts-ensaches', label: 'Ressorts ensachés', icone: 'Layers' }, { lien: 'techno=mousse', label: 'Mousse', icone: 'Cloud' }, { lien: 'techno=latex', label: 'Latex', icone: 'Feather' }] },
-    { groupe: 'Taille', icones: ['BedSingle', 'BedSingle', 'BedDouble', 'BedDouble', 'BedDouble', 'BedDouble', 'Baby', 'Baby'] },
+    {
+      groupe: 'Pour qui',
+      cartes: { Adulte: { icone: 'User' }, Bébé: { icone: 'Baby' }, Enfant: { icone: 'Smile' } },
+      plus: [{ lien: 'matelas-dormeur-cote', label: 'Dormeur sur le côté', icone: 'BedSingle' }, { lien: 'lit-enfant', label: 'Lits enfant', icone: 'Tent' }, { lien: 'lit-bebe', label: 'Lit bébé', icone: 'Moon' }],
+    },
+    {
+      groupe: 'Fermeté',
+      titre: 'Fermeté et matière',
+      cartes: {
+        'Moelleux à souple (1 à 4)': { icone: 'Cloud', label: 'Moelleux à souple', detail: '1 à 4 sur l’échelle' },
+        'Équilibré à mi-ferme (5 et 6)': { icone: 'Scale', label: 'Équilibré', detail: '5 et 6 sur l’échelle' },
+        'Ferme et plus (7 à 10)': { icone: 'Mountain', label: 'Ferme', detail: '7 à 10 sur l’échelle' },
+      },
+      plus: [{ lien: 'matelas-ressorts-ensaches', label: 'Ressorts ensachés', icone: 'Layers' }, { lien: 'techno=mousse', label: 'Mousse', icone: 'Feather' }, { lien: 'techno=latex', label: 'Latex', icone: 'Leaf' }],
+    },
+    { groupe: 'Taille', cartes: Object.fromEntries(TAILLES.map(([, l]) => [l, { icone: l.startsWith('90') ? 'BedSingle' : l.includes('bébé') ? 'Baby' : 'BedDouble' }])) },
   ],
   panneau: ({ a, n, budget: b }) => [
     { titre: 'Pour qui', liens: PUBLICS.map(([k, l]) => ({ href: a(`public=${k}`), label: l, n: n((p) => p.caracteristiques.public === k) })) },
