@@ -14,7 +14,7 @@ import { chez } from '@/lib/gc/v2'
 import type { FichesSite } from '@/niches/types'
 import { AlertePromos } from '@/components/alertes/Alertes'
 import { niche } from '@/niche.config'
-import { Grille } from '../Boutique'
+import { Carte } from '../Carte'
 import { CarteReponseImage } from '../CarteReponseImage'
 import { FaqHub } from '../FaqHub'
 import { classeListe } from '../Listes'
@@ -107,13 +107,15 @@ export function PromoC({ c, f, p }: { c: SiteC; f: FichesSite; p: PagePromoC }) 
       <TableauPrix lignes={p.lignes} bf={p.type === 'promo' ? undefined : annee} />
       <p className="sources">{`Prix habituel : médiane des prix relevés chaque jour à la Fnac et chez Cdiscount sur les 30 jours précédents (nombre de jours entre parenthèses). Prix Amazon du jour seulement. Liens partenaires.`}</p>
       {marques.length > 0 && (
-        <ul className="pastilles-liens">
-          {marques.map((m) => (
-            <li key={m.id}>
-              <Link href={`/${slugBFMarque(m.id)}`}>{`Black Friday ${m.nom}`}</Link>
-            </li>
-          ))}
-        </ul>
+        <nav className="sous-hubs" aria-label="Black Friday par marque">
+          <ul className="pastilles-liens">
+            {marques.map((m) => (
+              <li key={m.id}>
+                <Link href={`/${slugBFMarque(m.id)}`}>{`Black Friday ${m.nom}`}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       )}
     </>
   )
@@ -153,7 +155,14 @@ export function CadeauC({ c, f }: { c: SiteC; f: FichesSite }) {
     <section key={titre} className="sect">
       <h2>{insecables(titre)}</h2>
       <p>{insecables(g.phrase)}</p>
-      <Grille cartes={g.items.map((x) => carteProduit(f, x))} />
+      {/* Défilement horizontal sur iPhone (une carte par écran sinon : 21 cartes à faire défiler), 3 colonnes au-delà. */}
+      <div className="g-defile cadeau-defile" role="list">
+        {g.items.map((x) => (
+          <div role="listitem" key={x.p.id}>
+            <Carte d={{ ...carteProduit(f, x), cmp: false }} />
+          </div>
+        ))}
+      </div>
       {g.lien && (
         <p className="marge">
           <Link href={g.lien.href}>{g.lien.label}</Link>

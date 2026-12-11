@@ -264,7 +264,7 @@ export function pagePromoMarque(c: SiteC, f: FichesSite, id: string): PagePromoC
       question: `Où trouver un ${sujet} en promo ?`.slice(0, 90),
       reponse: b.baisses.length ? `${pluriel(b.baisses.length, 'vraie baisse')} ce jour` : 'Aucune vraie baisse ce jour',
       detail: moins ? `Le moins cher : ${moins.x.nom} à ${euros(moins.offre!.prix!)}, ${chez(moins.offre!.marchand)}`.slice(0, 110) : `Prix suivis chaque jour chez la Fnac et Cdiscount`,
-      source: `Relevé du ${dateLongue(b.jour)}`.slice(0, 40),
+      source: `Relevé du ${b.jour.slice(8, 10)}/${b.jour.slice(5, 7)}`,
     },
     indexable: n >= MIN_NOTES_MARQUE,
   }

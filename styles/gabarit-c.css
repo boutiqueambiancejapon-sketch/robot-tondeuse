@@ -705,3 +705,6 @@
 }
 @media (prefers-reduced-motion: reduce){.gc .alerte-modale[open]{animation: none;}}
 html:has(dialog.alerte-modale[open]){overflow: hidden;}
+
+/* Page « Idée cadeau » (11/12/2026) : cartes en défilement horizontal sur iPhone, 3 colonnes sur grand écran. */
+@media (min-width: 900px){ .gc .cadeau-defile{grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible;} }
