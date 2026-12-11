@@ -57,7 +57,8 @@ for (const [marchand, f] of parMarchand) {
   const n1 = await nuit()
   ok(n1.envoi === true && sql(`SELECT envoye_le IS NULL FROM alertes.abonnements WHERE jeton='${lit(ligne[3])}'`) === 't', `4 nuit, prix au-dessus du seuil : aucune alerte pour ce modèle (prix notés ${n1.prix})`)
   // Le prix relevé passe sous le seuil : on remonte le seuil au prix du jour (même effet, sans toucher au catalogue).
-  sql(`UPDATE alertes.abonnements SET seuil=prix_depart WHERE jeton='${lit(ligne[3])}'`)
+  // Essai seulement : prix de la demande remonté de 10 % et daté d'une semaine plus tôt, pour voir l'ancien prix barré.
+  sql(`UPDATE alertes.abonnements SET seuil=prix_depart, prix_depart=round(prix_depart*1.1, 2), cree_le=cree_le - interval '7 days' WHERE jeton='${lit(ligne[3])}'`)
   const av2 = emails().length
   const n2 = await nuit()
   const alerte = emails().slice(av2).map((x) => ({ x, j: JSON.parse(readFileSync(join(dossier, x), 'utf8')) })).find(({ j }) => j.tag.endsWith(':alerte-prix') && j.a === email)

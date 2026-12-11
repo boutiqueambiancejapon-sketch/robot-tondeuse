@@ -14,4 +14,6 @@ export const email: EmailSite = {
   produit: 'matelas',
   produits: 'matelas',
   genre: 'm',
+  // Thème « Nuit douce » (niches/literie/theme.css) : bandeau nuit, fond crème, bouton jaune lune, baisse en menthe.
+  habillage: { bandeau: '#121C3A', bandeauTexte: '#FFFAF2', fond: '#F6ECDD', carte: '#FFFAF2', texte: '#1B2342', doux: '#545C78', ligne: '#DDD0BB', bouton: '#F2C66D', boutonTexte: '#121C3A', baisse: '#276A55', titre: "Georgia, 'Times New Roman', serif" },
 }

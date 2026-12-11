@@ -12,10 +12,12 @@ import { toGo } from '@/lib/go'
 import { releveAmazonValide } from '@/lib/photos-produits'
 import { BASE, hrefRobot } from '@/lib/server/avis-base'
 import { addAffiliateTag } from '@/lib/utils/affiliate'
+import { profilC } from '@/lib/gc/profil'
 import { siteActif } from '@/niches'
 
 export type PrixAlerte = { prix: number; marchand: string; go: string; date: string }
-export type ProduitAlerte = { id: string; nom: string; href: string; note: number | null; categorie: string; marque: string | null; meilleur: PrixAlerte | null }
+/** `photo` : adresse de la photo pour les e-mails (complète, ou chemin du site à préfixer par l'adresse du site). */
+export type ProduitAlerte = { id: string; nom: string; href: string; note: number | null; categorie: string; marque: string | null; meilleur: PrixAlerte | null; photo: string | null }
 
 type ReleveQrt = { releve: string; produits: Record<string, { asin?: string; prix?: number }> }
 
@@ -28,7 +30,18 @@ export function produitsAlerte(maintenant = Date.now()): ProduitAlerte[] {
   if (f) {
     liste = produitsA(f).map((x) => {
       const e = enseignes(x.p).find((o) => o.prix !== null && o.date)
-      return { id: x.p.id, nom: x.nom, href: x.href, note: x.note.note, categorie: x.p.categorie, marque: x.p.marque ?? null, meilleur: e ? { prix: e.prix as number, marchand: e.marchand, go: e.go, date: (e.date as string).slice(0, 10) } : null }
+      // Même ordre que la galerie de la fiche (lib/gc/cartes.ts photos(), pas importé : boucle d'imports) : Amazon, marchand, photo servie par le site.
+      const photo = x.p.image ?? (x.p.offres ?? []).find((o) => o.image)?.image ?? (siteActif.gabaritC ? (profilC().photoProduit?.(x.p)?.src ?? null) : null)
+      return {
+        id: x.p.id,
+        nom: x.nom,
+        href: x.href,
+        note: x.note.note,
+        categorie: x.p.categorie,
+        marque: x.p.marque ?? null,
+        meilleur: e ? { prix: e.prix as number, marchand: e.marchand, go: e.go, date: (e.date as string).slice(0, 10) } : null,
+        photo,
+      }
     })
   } else {
     const rel = photosAmazon as ReleveQrt
@@ -41,7 +54,7 @@ export function produitsAlerte(maintenant = Date.now()): ProduitAlerte[] {
       const a = rel.produits[r.id]
       if (amazonFrais && a?.prix && r.asin) offres.push({ prix: a.prix, marchand: 'Amazon', go: toGo(addAffiliateTag(`https://www.amazon.fr/dp/${r.asin}`)), date: rel.releve.slice(0, 10) })
       offres.sort((x, y) => x.prix - y.prix)
-      return [{ id: r.id, nom: fiche.nom, href, note: fiche.note.note, categorie: 'robots', marque: r.marque ?? null, meilleur: offres[0] ?? null }]
+      return [{ id: r.id, nom: fiche.nom, href, note: fiche.note.note, categorie: 'robots', marque: r.marque ?? null, meilleur: offres[0] ?? null, photo: null }]
     })
   }
   cache = { t: maintenant, liste }
@@ -58,4 +71,20 @@ export const produitAlerte = (id: string) => produitsAlerte().find((p) => p.id =
 export function lienAlertePrix(id: string, href: string | null, ouvertes: boolean): string | null {
   if (!ouvertes || !href) return null
   return produitAlerte(id)?.meilleur ? `${href}#alerte-prix` : null
+}
+
+/**
+ * Le marchand a-t-il un lien partenaire actif sur ce site (niches/<site>/partenaires.ts) ? Sert à n'écrire « lien
+ * partenaire » dans un e-mail que s'il est vrai (Tediber n'est pas partenaire de la literie, 11/12/2026). Le flux Awin
+ * de Quel Robot Tondeuse (partenaire « Awin ») couvre la Fnac et Cdiscount. Inconnu = non.
+ */
+export function marchandPartenaire(marchand: string, partenaires = siteActif.partenaires): boolean {
+  const n = (s: string) =>
+    s
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase()
+      .trim()
+  if (partenaires.some((p) => p.actif && n(p.nom) === n(marchand))) return true
+  return ['fnac', 'cdiscount'].includes(n(marchand)) && partenaires.some((p) => p.actif && p.id === 'awin')
 }

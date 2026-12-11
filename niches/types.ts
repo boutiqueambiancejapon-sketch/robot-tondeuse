@@ -255,6 +255,25 @@ export type EmailSite = {
   produits: string
   /** Les modèles (« ce robot », « ce vidéoprojecteur ») : genre du mot. */
   genre: 'm' | 'f'
+  /** Couleurs des e-mails, recopiées du thème du site (theme.css) : un lecteur d'e-mails ne lit pas les variables CSS.
+   *  Sans elles, un habillage neutre (lib/alertes/textes.ts). */
+  habillage?: HabillageEmail
+}
+
+/** Habillage des e-mails d'un site (11/12/2026) : bandeau du logo, fond, carte, textes, bouton d'achat, pastille de baisse. */
+export type HabillageEmail = {
+  bandeau: string
+  bandeauTexte: string
+  fond: string
+  carte: string
+  texte: string
+  doux: string
+  ligne: string
+  bouton: string
+  boutonTexte: string
+  baisse: string
+  /** Police des titres (pile de polices système : les polices du site ne se chargent pas dans Gmail). */
+  titre: string
 }
 
 /** Lien du menu de secours ou du pied de page d'un site (niches/<site>/menu.ts). */
