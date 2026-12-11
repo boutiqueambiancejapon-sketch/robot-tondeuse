@@ -15,7 +15,7 @@ import { addAffiliateTag } from '@/lib/utils/affiliate'
 import { siteActif } from '@/niches'
 
 export type PrixAlerte = { prix: number; marchand: string; go: string; date: string }
-export type ProduitAlerte = { id: string; nom: string; href: string; note: number | null; categorie: string; meilleur: PrixAlerte | null }
+export type ProduitAlerte = { id: string; nom: string; href: string; note: number | null; categorie: string; marque: string | null; meilleur: PrixAlerte | null }
 
 type ReleveQrt = { releve: string; produits: Record<string, { asin?: string; prix?: number }> }
 
@@ -28,7 +28,7 @@ export function produitsAlerte(maintenant = Date.now()): ProduitAlerte[] {
   if (f) {
     liste = produitsA(f).map((x) => {
       const e = enseignes(x.p).find((o) => o.prix !== null && o.date)
-      return { id: x.p.id, nom: x.nom, href: x.href, note: x.note.note, categorie: x.p.categorie, meilleur: e ? { prix: e.prix as number, marchand: e.marchand, go: e.go, date: (e.date as string).slice(0, 10) } : null }
+      return { id: x.p.id, nom: x.nom, href: x.href, note: x.note.note, categorie: x.p.categorie, marque: x.p.marque ?? null, meilleur: e ? { prix: e.prix as number, marchand: e.marchand, go: e.go, date: (e.date as string).slice(0, 10) } : null }
     })
   } else {
     const rel = photosAmazon as ReleveQrt
@@ -41,7 +41,7 @@ export function produitsAlerte(maintenant = Date.now()): ProduitAlerte[] {
       const a = rel.produits[r.id]
       if (amazonFrais && a?.prix && r.asin) offres.push({ prix: a.prix, marchand: 'Amazon', go: toGo(addAffiliateTag(`https://www.amazon.fr/dp/${r.asin}`)), date: rel.releve.slice(0, 10) })
       offres.sort((x, y) => x.prix - y.prix)
-      return [{ id: r.id, nom: fiche.nom, href, note: fiche.note.note, categorie: 'robots', meilleur: offres[0] ?? null }]
+      return [{ id: r.id, nom: fiche.nom, href, note: fiche.note.note, categorie: 'robots', marque: r.marque ?? null, meilleur: offres[0] ?? null }]
     })
   }
   cache = { t: maintenant, liste }

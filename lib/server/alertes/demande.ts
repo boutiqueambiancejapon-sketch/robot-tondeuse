@@ -2,7 +2,7 @@ import 'server-only'
 /**
  * Lecture d'une demande d'alerte (POST /api/alerte) : outil, cible connue du site, seuil possible. Rien d'autre n'est gardé.
  */
-import { estOutil, idsSelection, SELECTION, seuilDe, type ChoixSeuil, type Outil } from '@/lib/alertes/regles'
+import { cibleContient, estOutil, idsSelection, marqueDe, SELECTION, seuilDe, type ChoixSeuil, type Outil } from '@/lib/alertes/regles'
 import { quoiAlertePrix, quoiComparatif, quoiFicheGuide, quoiOffresFlash } from '@/lib/alertes/textes'
 import { dossierGuides, dossierPages, guideDe } from '@/lib/gc/guides'
 import { isValidEmail } from '@/lib/newsletter/brevo'
@@ -27,6 +27,11 @@ export function rubriqueDe(cible: string): { id: string; nom: string } | null {
     const ps = ids.map((id) => produitAlerte(id))
     if (!ids.length || ps.some((p) => !p || p.note === null)) return null
     return { id: cible, nom: `ces ${ps.length} ${siteActif.email.produits} : ${et(ps.map((p) => p!.nom))}` }
+  }
+  const m = marqueDe(cible)
+  if (m !== null) {
+    const ps = produitsAlerte().filter((p) => p.note !== null && cibleContient(cible, p))
+    return ps.length ? { id: cible, nom: `les ${siteActif.email.produits} ${ps[0].marque} notés de ${siteActif.email.expediteur}` } : null
   }
   return rubriques().find((x) => x.id === cible) ?? null
 }

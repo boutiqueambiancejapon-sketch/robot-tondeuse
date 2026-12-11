@@ -9,6 +9,8 @@ export type Email = { sujet: string; html: string; texte: string }
 
 const eur = (n: number) => `${new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 2 }).format(n)} €`
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+/** « à la Fnac », « chez Amazon » : le marchand dans la phrase. */
+const chez = (m: string) => (m === 'Fnac' ? 'à la Fnac' : `chez ${m}`)
 const jourFr = (iso: string) => iso.slice(0, 10).split('-').reverse().join('/')
 
 function corps(e: EmailSite, paragraphes: string[], bouton: { texte: string; url: string } | null, pied: string[]): { html: string; texte: string } {
@@ -28,12 +30,12 @@ function corps(e: EmailSite, paragraphes: string[], bouton: { texte: string; url
 const lienStop = (url: string) => `Pour arrêter cette alerte : <a href="${esc(url)}">${esc(url)}</a>`
 
 /** Demande de confirmation (double confirmation) : rien ne part tant que le lien n'est pas ouvert. */
-export function emailConfirmation(e: EmailSite, quoi: string, urlConfirmer: string): Email {
+export function emailConfirmation(e: EmailSite, quoi: string, urlConfirmer: string, urlStop?: string): Email {
   const { html, texte } = corps(
     e,
     [`Bonjour,`, `Vous avez demandé sur ${e.expediteur} : ${quoi}.`, `Pour l’activer, ouvrez le lien ci-dessous. Sans clic de votre part, la demande est effacée dans 7 jours et vous ne recevrez rien.`],
     { texte: 'Confirmer ma demande', url: urlConfirmer },
-    [`Vous n’avez rien demandé ? Ignorez cet e-mail.`],
+    [`Vous n’avez rien demandé ? Ignorez cet e-mail.`, ...(urlStop ? [`Votre adresse sert seulement à cette alerte. ${lienStop(urlStop)}`] : [])],
   )
   return { sujet: `Confirmez votre demande sur ${e.expediteur}`, html, texte }
 }
@@ -53,11 +55,11 @@ export function emailAlertePrix(e: EmailSite, p: { nom: string; prix: number; ma
     e,
     [
       `Bonjour,`,
-      `Le ${p.nom} est à ${eur(p.prix)} chez ${p.marchand}, prix relevé le ${jourFr(p.date)}. Votre seuil était de ${eur(p.seuil)}.`,
+      `Le ${p.nom} est à ${eur(p.prix)} ${chez(p.marchand)}, prix relevé le ${jourFr(p.date)}. Votre seuil était de ${eur(p.seuil)}.`,
       `Les prix changent souvent : vérifiez le montant affiché chez le marchand avant de payer.`,
       `Sa fiche, avec sa note et ses autres prix : ${p.urlFiche}`,
     ],
-    { texte: `Voir l’offre chez ${p.marchand}`, url: p.urlOffre },
+    { texte: `Voir l’offre ${chez(p.marchand)}`, url: p.urlOffre },
     [`Cette alerte ne part qu’une fois : elle est maintenant arrêtée. Le lien vers le marchand est un lien partenaire : le site touche une commission si vous achetez, sans changer votre prix.`, lienStop(p.urlStop)],
   )
   return { sujet: `${p.nom} : ${eur(p.prix)}, sous votre seuil`, html, texte }
@@ -68,7 +70,7 @@ export function emailOffresFlash(
   e: EmailSite,
   p: { rubrique: string; evenement: string | null; offres: { nom: string; prix: number; reference: number; marchand: string; date: string; url: string }[]; urlStop: string },
 ): Email {
-  const lignes = p.offres.map((o) => `${o.nom} : ${eur(o.prix)} chez ${o.marchand} le ${jourFr(o.date)}, contre ${eur(o.reference)} au plus haut des 30 derniers jours (−${Math.round((1 - o.prix / o.reference) * 100)} %). ${o.url}`)
+  const lignes = p.offres.map((o) => `${o.nom} : ${eur(o.prix)} ${chez(o.marchand)} le ${jourFr(o.date)}, contre ${eur(o.reference)} au plus haut des 30 derniers jours (−${Math.round((1 - o.prix / o.reference) * 100)} %). ${o.url}`)
   const intro = p.evenement ? `Pendant ${p.evenement}, voici les baisses relevées sur ${p.rubrique} :` : `Voici les baisses d’au moins 15 % relevées sur ${p.rubrique} :`
   const { html, texte } = corps(e, [`Bonjour,`, intro, ...lignes, `Les prix changent souvent : vérifiez le montant affiché chez le marchand avant de payer.`], null, [
     `Les liens vers les marchands sont des liens partenaires : le site touche une commission si vous achetez, sans changer votre prix.`,
@@ -88,7 +90,7 @@ export function emailComparatif(
   p: { rubrique: string; modeles: { nom: string; note: number; prix: number; marchand: string; date: string; urlOffre: string; urlFiche: string }[]; urlClassement: string },
 ): Email {
   const note = (n: number) => new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 1 }).format(n)
-  const lignes = p.modeles.map((m, i) => `${i + 1}. ${m.nom} : note ${note(m.note)}/10, ${eur(m.prix)} chez ${m.marchand} le ${jourFr(m.date)}. Offre : ${m.urlOffre} · Fiche : ${m.urlFiche}`)
+  const lignes = p.modeles.map((m, i) => `${i + 1}. ${m.nom} : note ${note(m.note)}/10, ${eur(m.prix)} ${chez(m.marchand)} le ${jourFr(m.date)}. Offre : ${m.urlOffre} · Fiche : ${m.urlFiche}`)
   const { html, texte } = corps(
     e,
     [

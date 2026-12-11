@@ -1,0 +1,53 @@
+/**
+ * Alerte prix sur toutes les fiches (demande du propriétaire, 11/12/2026) : seuil proposé à −10 % et modifiable,
+ * réassurance sous le bouton, lien d'arrêt dès la confirmation, cible « marque » pour les pages Promo + marque.
+ */
+import { readFileSync } from 'node:fs'
+import { describe, expect, it } from 'vitest'
+import { render, screen } from '@testing-library/react'
+import { AlerteForm, RASSURANCE } from '@/components/alertes/AlerteForm'
+import { cibleContient, cibleMarque, doitAlerter, marqueDe, seuilDe, seuilPropose } from '@/lib/alertes/regles'
+import { emailConfirmation } from '@/lib/alertes/textes'
+
+const e = { expediteur: 'Site essai', adresse: 'bonjour@exemple.fr', listeBrevo: 1, lettre: null, rythme: 'une fois par mois au plus', produit: 'produit', produits: 'produits', genre: 'm' as const }
+
+describe('alerte prix des fiches', () => {
+  it('propose 10 % sous le prix du jour, en euros entiers, et le serveur accepte ce montant', () => {
+    expect(seuilPropose(1299)).toBe(1169)
+    expect(seuilPropose(89.9)).toBe(80)
+    expect(seuilDe('choisi', 1299, seuilPropose(1299))).toBe(1169)
+    expect(doitAlerter({ choix: 'choisi', seuil: 1169 }, 1169)).toBe(true)
+    expect(doitAlerter({ choix: 'choisi', seuil: 1169 }, 1170)).toBe(false)
+  })
+
+  it('le formulaire affiche le montant proposé, modifiable, et la phrase de réassurance', () => {
+    render(<AlerteForm outil="alerte-prix" cible="x" site="Site essai" lettre={null} bouton="Créer l’alerte prix" prix={1299} />)
+    expect(screen.getByText('Prévenez-moi quand le prix passe sous')).toBeTruthy()
+    const champ = screen.getByDisplayValue('1169') as HTMLInputElement
+    expect(champ.readOnly).toBe(false)
+    expect(screen.getByText(RASSURANCE)).toBeTruthy()
+    expect(RASSURANCE).toMatch(/double confirmation/i)
+    expect(RASSURANCE).toMatch(/un clic/)
+    expect(RASSURANCE).toMatch(/rien d’autre/)
+  })
+
+  it('l’e-mail de confirmation d’une alerte porte déjà son lien d’arrêt', () => {
+    const m = emailConfirmation(e, 'être prévenu', 'https://x/api/alerte/confirmer?j=a', 'https://x/api/alerte/stop?j=a')
+    expect(m.html).toContain('https://x/api/alerte/stop?j=a')
+    expect(m.texte).toContain('https://x/api/alerte/stop?j=a')
+    expect(emailConfirmation(e, 'recevoir le comparatif', 'https://x/c').html).not.toContain('/stop')
+  })
+
+  it('cible marque : même marque sans casse ni accents, jamais une autre', () => {
+    const c = cibleMarque('Épéda')
+    expect(marqueDe(c)).toBe('Épéda')
+    expect(cibleContient(c, { id: 'a', categorie: 'matelas', marque: 'EPEDA' })).toBe(true)
+    expect(cibleContient(c, { id: 'a', categorie: 'matelas', marque: 'Emma' })).toBe(false)
+    expect(cibleContient(c, { id: 'a', categorie: 'matelas' })).toBe(false)
+    expect(cibleContient('tout', { id: 'a', categorie: 'matelas', marque: 'Emma' })).toBe(true)
+  })
+
+  it('garde-fou : les fiches des gabarits A et C posent l’alerte prix', () => {
+    for (const f of ['components/gc/pages/Fiche.tsx', 'components/ga/pages/Fiche.tsx']) expect(readFileSync(f, 'utf8'), f).toContain('<AlertePrix')
+  })
+})

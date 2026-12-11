@@ -3,11 +3,14 @@
  * s'affiche tant que les alertes du site ne sont pas ouvertes (lib/server/alertes/envoi.ts), ni pour un produit sans
  * prix du jour. L'ancre #alerte-prix sert au lien de la barre d'achat.
  */
-import { AlerteForm } from './AlerteForm'
-import { cibleSelection, TAILLE_COMPARATIF } from '@/lib/alertes/regles'
+import { AlerteForm, RASSURANCE } from './AlerteForm'
+import { cibleContient, cibleMarque, cibleSelection, TAILLE_COMPARATIF } from '@/lib/alertes/regles'
 import { alertesOuvertes } from '@/lib/server/alertes/envoi'
-import { produitAlerte } from '@/lib/server/alertes/produits'
+import { produitAlerte, produitsAlerte } from '@/lib/server/alertes/produits'
 import { siteActif } from '@/niches'
+
+const CHEZ: Record<string, string> = { Amazon: 'chez Amazon', Fnac: 'à la Fnac', Cdiscount: 'chez Cdiscount' }
+const chezMarchand = (m: string) => CHEZ[m] ?? `chez ${m}`
 
 /** Vrai si la fiche de ce produit montre l'alerte prix (pour le lien de la barre d'achat). */
 export const alertePrixVisible = (id: string) => alertesOuvertes() && Boolean(produitAlerte(id)?.meilleur)
@@ -18,10 +21,10 @@ export function AlertePrix({ id }: { id: string }) {
   if (!p?.meilleur) return null
   const e = siteActif.email
   return (
-    <section className="alerte" id="alerte-prix" aria-labelledby="alerte-prix-titre">
-      <h2 id="alerte-prix-titre">Prévenez-moi quand le prix baisse</h2>
+    <section className="alerte alerte-prix" id="alerte-prix" aria-labelledby="alerte-prix-titre" data-produit={p.id} data-marchand={p.meilleur.marchand}>
+      <h2 id="alerte-prix-titre">Être prévenu quand le prix baisse</h2>
       <p>
-        Prix du jour : {new Intl.NumberFormat('fr-FR').format(p.meilleur.prix)}&nbsp;€ chez {p.meilleur.marchand}. Un seul e-mail, le jour où le prix passe sous votre seuil, puis l’alerte s’arrête.
+        Prix du jour&nbsp;: {new Intl.NumberFormat('fr-FR').format(p.meilleur.prix)}&nbsp;€ {chezMarchand(p.meilleur.marchand)}, relevé le {p.meilleur.date.split('-').reverse().join('/')}. Un seul e-mail, le jour où le prix relevé passe sous votre montant, puis l’alerte s’arrête.
       </p>
       <AlerteForm outil="alerte-prix" cible={p.id} site={e.expediteur} lettre={e.lettre} bouton="Créer l’alerte prix" prix={p.meilleur.prix} />
     </section>
@@ -87,6 +90,28 @@ export function FicheRecap({ slug, contenu }: { slug: string; contenu: string[] 
         ))}
       </ul>
       <AlerteForm outil="fiche-guide" cible={slug} site={e.expediteur} lettre={e.lettre} bouton="Recevoir la fiche en PDF" />
+    </section>
+  )
+}
+
+/**
+ * Pages « Promo / Black Friday + marque » (demande du propriétaire, 11/12/2026) : les vraies baisses de prix des modèles
+ * notés d'une marque (au moins 15 % sur 30 jours, 10 % pendant un événement daté), ou de tout le site sans marque.
+ * Masqué tant que les alertes du site sont fermées, ou si la marque n'a aucun modèle noté.
+ */
+export function AlertePromos({ marque }: { marque?: string }) {
+  if (!alertesOuvertes()) return null
+  const e = siteActif.email
+  const cible = marque ? cibleMarque(marque) : 'tout'
+  if (marque && !produitsAlerte().some((p) => p.note !== null && cibleContient(cible, p))) return null
+  return (
+    <section className="alerte" id="alerte-promos" aria-labelledby="alerte-promos-titre">
+      <h2 id="alerte-promos-titre">Être prévenu des promos{marque ? ` ${marque}` : ''}</h2>
+      <p>
+        Un e-mail seulement quand un {e.produit} noté{marque ? ` de ${marque}` : ''} baisse vraiment&nbsp;: au moins 15&nbsp;% sous son plus haut prix des 30 derniers jours, ou 10&nbsp;% pendant les grandes promotions datées (Black Friday, soldes). Aucune autre publicité.
+      </p>
+      <AlerteForm outil="offres-flash" cible={cible} site={e.expediteur} lettre={e.lettre} bouton="Être prévenu des promos" />
+      <p className="alerte-rassure">{RASSURANCE}</p>
     </section>
   )
 }

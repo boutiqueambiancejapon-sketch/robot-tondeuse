@@ -34,10 +34,13 @@ export type ChoixSeuil = 'actuel' | 'moins10' | 'choisi'
 export function seuilDe(choix: ChoixSeuil, prixDuJour: number | null, choisi?: number | null): number | null {
   if (prixDuJour === null || !(prixDuJour > 0)) return null
   if (choix === 'actuel') return Math.round(prixDuJour * 100) / 100
-  if (choix === 'moins10') return Math.floor(prixDuJour * 0.9)
+  if (choix === 'moins10') return seuilPropose(prixDuJour)
   if (typeof choisi !== 'number' || !Number.isFinite(choisi) || choisi <= 0 || choisi >= prixDuJour) return null
   return Math.floor(choisi)
 }
+
+/** Seuil proposé sur la fiche (modifiable par le visiteur) : 10 % sous le prix du jour, en euros entiers. */
+export const seuilPropose = (prixDuJour: number) => Math.floor(prixDuJour * 0.9)
 
 /** L'alerte part-elle ? Prix strictement sous le seuil pour « actuel », sous ou égal pour un seuil choisi. */
 export function doitAlerter(a: { choix: ChoixSeuil; seuil: number }, prix: number | null): boolean {
@@ -103,8 +106,18 @@ export function idsSelection(cible: string): string[] {
   const ids = [...new Set(cible.slice(SELECTION.length).split(',').map((x) => x.trim()).filter(Boolean))]
   return ids.length <= MAX_SELECTION ? ids : []
 }
-/** Une offre flash concerne-t-elle cette cible (tout, une catégorie, ou une sélection de modèles) ? */
-export const cibleContient = (cible: string, o: { id: string; categorie: string }) => cible === 'tout' || cible === o.categorie || idsSelection(cible).includes(o.id)
+/** Cible « marque » (pages Promo + marque, 11/12/2026) : `marque:<Nom>`, comparée sans casse ni accents. */
+export const MARQUE = 'marque:'
+const pli = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim()
+export const cibleMarque = (nom: string) => `${MARQUE}${nom.trim()}`.slice(0, 120)
+export const marqueDe = (cible: string): string | null => (cible.startsWith(MARQUE) && cible.length > MARQUE.length ? cible.slice(MARQUE.length) : null)
+
+/** Une offre flash concerne-t-elle cette cible (tout, une catégorie, une marque, ou une sélection de modèles) ? */
+export const cibleContient = (cible: string, o: { id: string; categorie: string; marque?: string | null }) => {
+  const m = marqueDe(cible)
+  if (m !== null) return Boolean(o.marque) && pli(o.marque as string) === pli(m)
+  return cible === 'tout' || cible === o.categorie || idsSelection(cible).includes(o.id)
+}
 
 /** Nombre de modèles du comparatif envoyé par e-mail. */
 export const TAILLE_COMPARATIF = 10
