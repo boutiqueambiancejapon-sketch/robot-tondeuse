@@ -97,8 +97,8 @@
   },
   "nom:gardena sileno minimo 250": {
     "cdiscount": {
-      "prix": 372.92,
-      "url": "https://www.awin1.com/pclick.php?p=47022158303&a=1112904&m=6948",
+      "prix": 355.6,
+      "url": "https://www.awin1.com/pclick.php?p=47020291818&a=1112904&m=6948",
       "nom": "GARDENA Tondeuse robot SILENO minimo 250 – Connexion Bluetooth® – Surface tonte max 250m² – Triple lames pivotantes (15201-26)",
       "date": "2026-12-11"
     }
@@ -140,6 +140,14 @@
       "prix": 949,
       "url": "https://www.awin1.com/pclick.php?p=44047748686&a=1112904&m=6948",
       "nom": "MAMMOTION YUKA mini 2 1000 Robot Tondeuse sans Fil Périmétrique avec Garage Jusqu’à 1000 m² Navigation 360° LiDAR",
+      "date": "2026-12-11"
+    }
+  },
+  "nom:mammotion yuka mini 700": {
+    "cdiscount": {
+      "prix": 649,
+      "url": "https://www.awin1.com/pclick.php?p=47101979487&a=1112904&m=6948",
+      "nom": "Robot Tondeuse Mammotion YUKA Mini 700 Sans Fil Périphérique NetRTK+Vision Jusqu’à 700 m² à 1100 m² avec Module 4G et Station RTK",
       "date": "2026-12-11"
     }
   },
