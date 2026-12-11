@@ -359,8 +359,8 @@ export const profil: ProfilC = {
   attrs: (p) => ({ famille: String(p.caracteristiques.famille ?? ''), public: String(p.caracteristiques.public ?? ''), fermete: fermeteCle(p), techno: techno(p).join(' '), taille: TAILLES.filter(([k]) => p.caracteristiques[k] === 'oui').map(([k]) => k).join(' '), type: String(p.caracteristiques.type_lit ?? '') }),
   attrsFin: (p) => ({ ferm: echelleDe(p) === null ? '' : String(echelleDe(p)) }),
   trouvez: [
-    { groupe: 'Pour qui', icones: ['User', 'Baby', 'Smile'] },
-    { groupe: 'Fermeté', icones: ['Cloud', 'Feather', 'Mountain'] },
+    { groupe: 'Pour qui', icones: ['User', 'Baby', 'Smile'], plus: [{ lien: 'matelas-dormeur-cote', label: 'Dormeur sur le côté', icone: 'BedSingle' }, { lien: 'lit-enfant', label: 'Lits enfant', icone: 'Tent' }, { lien: 'lit-bebe', label: 'Lit bébé', icone: 'Baby' }] },
+    { groupe: 'Fermeté', titre: 'Fermeté et matière', icones: ['Cloud', 'Feather', 'Mountain'], plus: [{ lien: 'matelas-ressorts-ensaches', label: 'Ressorts ensachés', icone: 'Layers' }, { lien: 'techno=mousse', label: 'Mousse', icone: 'Cloud' }, { lien: 'techno=latex', label: 'Latex', icone: 'Feather' }] },
     { groupe: 'Taille', icones: ['BedSingle', 'BedSingle', 'BedDouble', 'BedDouble', 'BedDouble', 'BedDouble', 'Baby', 'Baby'] },
   ],
   panneau: ({ a, n, budget: b }) => [

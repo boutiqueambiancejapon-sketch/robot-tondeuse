@@ -6,10 +6,10 @@
  */
 import Image from 'next/image'
 import { useState, type KeyboardEvent } from 'react'
-import { Armchair, Backpack, Baby, BedDouble, BedSingle, Cloud, Coins, Feather, Gem, Layers, Mountain, PanelBottom, PiggyBank, Projector, Ruler, Smile, Sofa, User, Wallet, type LucideIcon } from 'lucide-react'
+import { Armchair, Backpack, Baby, BedDouble, BedSingle, Cloud, Coins, Feather, Gem, Layers, Mountain, PanelBottom, PiggyBank, Projector, Ruler, Smile, Sofa, Tent, User, Wallet, type LucideIcon } from 'lucide-react'
 import type { OngletTrouvez } from '@/lib/gc/trouvez'
 
-const ICONES: Record<string, LucideIcon> = { Armchair, Backpack, Baby, BedDouble, BedSingle, Cloud, Coins, Feather, Gem, Layers, Mountain, PanelBottom, PiggyBank, Projector, Ruler, Smile, Sofa, User, Wallet }
+const ICONES: Record<string, LucideIcon> = { Armchair, Backpack, Baby, BedDouble, BedSingle, Cloud, Coins, Feather, Gem, Layers, Mountain, PanelBottom, PiggyBank, Projector, Ruler, Smile, Sofa, Tent, User, Wallet }
 const PAR_DEFAUT = ['PiggyBank', 'Wallet', 'Coins', 'Gem', 'Gem', 'Gem']
 
 export function TrouvezLeVotre({ titre, onglets }: { titre: string; onglets: OngletTrouvez[] }) {

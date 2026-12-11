@@ -7,17 +7,19 @@
  */
 import type { FichesSite } from '@/niches/types'
 import { produitsA, classementA } from '@/lib/ga/donnees'
-import { adresseMarqueC, budgetsServis, listeRecul, listeUsage, marquesServiesC, produitsMarqueC, reculsServis, usagesServis } from './donnees'
+import { adresseFiltreC, adresseMarqueC, budgetsServis, listeRecul, listeUsage, marquesServiesC, produitsMarqueC, reculsServis, tientRegleC, usagesServis } from './donnees'
 import { photos } from './cartes'
 import { pagePrixC } from './prix'
 import { profilC } from './profil'
+import { prixV2 } from './v2'
 import type { SiteC } from './types'
 import { groupesCriteres } from '@/components/gc/Entete'
 
 export type CarteTrouvez = { href: string; label: string; n: number; detail?: string; icone?: string; photo?: string }
 export type OngletTrouvez = { id: string; titre: string; cartes: CarteTrouvez[]; tout: { href: string; label: string } }
 /** Choix de la niche : groupe du panneau (titre), titre de l'onglet, icône Lucide de chaque carte (dans l'ordre). */
-export type OngletChoixC = { groupe: string; titre?: string; icones?: string[] } | { marques: true; titre?: string }
+/** plus : pages ajoutées à la fin de l'onglet (slug de hub ou ancre du classement « techno=latex »), comptées comme les autres. */
+export type OngletChoixC = { groupe: string; titre?: string; icones?: string[]; plus?: { lien: string; label: string; icone?: string }[] } | { marques: true; titre?: string }
 
 const MAX = 6
 
@@ -31,10 +33,23 @@ export function ongletsTrouvez(c: SiteC, f: FichesSite): OngletTrouvez[] {
   // (#type=salon) montre le compte du panneau. La page « prix » n'est pas une liste : pas de carte.
   const hubs = new Map([...usagesServis(c, f), ...budgetsServis(c, f)].map((u) => [`/${u.slug}`, u]))
   const reculs = new Map(reculsServis(c, f).map((r) => [`/${r.slug}`, r]))
-  const compte = (href: string, n: number) => {
+  // Filtre du classement (#public=adulte) : compté dans la liste du classement (literie : matelas seulement), pas dans
+  // tout le catalogue (lits et sommiers compris), avec le même test que les filtres de la page.
+  const classes = produitsA(f).filter((x) => (c.classement.regles ?? []).every((r) => tientRegleC(f, x.p, r)))
+  const testAncre = (k: string, v: string) => {
+    if (k === 'budget') return (x: (typeof classes)[number]) => P.budget(prixV2(f, x.p)) === v
+    const filtre = P.filtres.find((y) => y.nom === k)
+    return filtre ? (x: (typeof classes)[number]) => filtre.test(f, x.p, v) : null
+  }
+  const compte = (href: string) => {
     const u = hubs.get(href)
+    if (u) return listeUsage(f, u).length
     const r = reculs.get(href)
-    return u ? listeUsage(f, u).length : r ? listeRecul(f, r).length : n
+    if (r) return listeRecul(f, r).length
+    const [chemin, ancre] = href.split('#')
+    const [k, v] = (ancre ?? '').split('=')
+    const t = chemin === `/${c.classement.slug}` && k && v ? testAncre(k, v) : null
+    return t ? classes.filter(t).length : 0
   }
   const prix = pagePrixC(c, f)?.slug
   const out: OngletTrouvez[] = []
@@ -55,8 +70,9 @@ export function ongletsTrouvez(c: SiteC, f: FichesSite): OngletTrouvez[] {
     }
     const g = groupes.find((x) => x.titre === o.groupe)
     if (!g) continue
-    const cartes = g.liens
-      .map((l, i) => ({ ...l, n: compte(l.href, l.n), icone: o.icones?.[i] }))
+    const ajouts = (o.plus ?? []).map((x) => ({ href: x.lien.includes('=') ? adresseFiltreC(c, f, x.lien) : `/${x.lien}`, label: x.label, n: 0, icone: x.icone }))
+    const cartes = [...g.liens.map((l, i) => ({ ...l, icone: o.icones?.[i] })), ...ajouts]
+      .map((l) => ({ ...l, n: compte(l.href) }))
       .filter((l) => l.n > 0 && l.href.startsWith('/') && !vus.has(l.href) && !(prix && l.href === `/${prix}`))
       .slice(0, MAX)
     cartes.forEach((l) => vus.add(l.href))
