@@ -358,6 +358,11 @@ export const profil: ProfilC = {
   ],
   attrs: (p) => ({ famille: String(p.caracteristiques.famille ?? ''), public: String(p.caracteristiques.public ?? ''), fermete: fermeteCle(p), techno: techno(p).join(' '), taille: TAILLES.filter(([k]) => p.caracteristiques[k] === 'oui').map(([k]) => k).join(' '), type: String(p.caracteristiques.type_lit ?? '') }),
   attrsFin: (p) => ({ ferm: echelleDe(p) === null ? '' : String(echelleDe(p)) }),
+  trouvez: [
+    { groupe: 'Pour qui', icones: ['User', 'Baby', 'Smile'] },
+    { groupe: 'Fermeté', icones: ['Cloud', 'Feather', 'Mountain'] },
+    { groupe: 'Taille', icones: ['BedSingle', 'BedSingle', 'BedDouble', 'BedDouble', 'BedDouble', 'BedDouble', 'Baby', 'Baby'] },
+  ],
   panneau: ({ a, n, budget: b }) => [
     { titre: 'Pour qui', liens: PUBLICS.map(([k, l]) => ({ href: a(`public=${k}`), label: l, n: n((p) => p.caracteristiques.public === k) })) },
     { titre: 'Fermeté', liens: FERMETES.map(([k, l]) => ({ href: a(`fermete=${k}`), label: l, n: n((p) => fermeteCle(p) === k) })) },
