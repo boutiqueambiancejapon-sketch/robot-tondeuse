@@ -722,3 +722,29 @@ html:has(dialog.alerte-modale[open]){overflow: hidden;}
 
 /* Page « Idée cadeau » (11/12/2026) : cartes en défilement horizontal sur iPhone, 3 colonnes sur grand écran. */
 @media (min-width: 900px){ .gc .cadeau-defile{grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible;} }
+
+/* « Trouvez le vôtre » (accueil, 11/12/2026) : onglets défilants sur iPhone, cartes colorées en 2 colonnes, puis 3 et 6. */
+.gc .trouvez h2{margin-bottom: 14px;}
+.gc .tlv-onglets{display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin: 0 -18px 16px; padding: 2px 18px;}
+.gc .tlv-onglets::-webkit-scrollbar{display: none;}
+.gc .tlv-onglets button{flex: none; min-height: 44px; padding: 0 18px; border-radius: 999px; border: 1px solid var(--c-ligne-forte); background: var(--c-blanc);
+  color: var(--c-texte); font: 600 15px/1 var(--c-corps); cursor: pointer; white-space: nowrap;}
+.gc .tlv-onglets button[aria-selected=true]{background: var(--c-nuit); border-color: var(--c-nuit); color: var(--c-blanc);}
+.gc .tlv-onglets button:focus-visible{outline: 2px solid var(--c-nuit); outline-offset: 2px;}
+.gc .tlv-panneau{--tlv-fond: color-mix(in srgb, var(--c-mais) 22%, var(--c-blanc)); --tlv-bulle: var(--c-mais);}
+.gc .tlv-teinte-1{--tlv-fond: color-mix(in srgb, var(--c-menthe) 18%, var(--c-blanc)); --tlv-bulle: color-mix(in srgb, var(--c-menthe) 55%, var(--c-blanc));}
+.gc .tlv-teinte-2{--tlv-fond: color-mix(in srgb, var(--c-tomate) 10%, var(--c-blanc)); --tlv-bulle: color-mix(in srgb, var(--c-tomate) 30%, var(--c-blanc));}
+.gc .tlv-cartes{list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;}
+.gc .tlv-cartes li{margin: 0; padding: 0; min-width: 0;}
+.gc .tlv-carte{display: grid; gap: 6px; align-content: start; height: 100%; min-width: 0; padding: 14px; border-radius: var(--c-r); background: var(--tlv-fond);
+  color: var(--c-texte); text-decoration: none; border: 1px solid transparent;}
+.gc .tlv-carte:hover{border-color: var(--c-ligne-forte);}
+.gc .tlv-visuel{width: 44px; height: 44px; border-radius: 50%; background: var(--tlv-bulle); display: inline-flex; align-items: center; justify-content: center; color: var(--c-nuit);}
+.gc .tlv-photo{width: 64px; height: 48px; border-radius: 8px; background: var(--c-blanc);}
+.gc .tlv-photo img{width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; padding: 4px;}
+.gc .tlv-label{font: 600 16px/1.25 var(--c-corps); overflow-wrap: anywhere;}
+.gc .tlv-n{font-size: 14px; color: var(--c-doux); font-variant-numeric: tabular-nums; display: grid;}
+.gc .tlv-detail{font-size: 13px;}
+.gc .tlv-tout{display: inline-flex; align-items: center; min-height: 44px; margin-top: 12px; font-weight: 600; font-size: 15px;}
+@media (min-width: 700px){ .gc .tlv-cartes{grid-template-columns: repeat(3, minmax(0, 1fr));} .gc .tlv-onglets{margin: 0 0 18px; padding: 2px 0;} }
+@media (min-width: 1100px){ .gc .tlv-cartes{grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));} }

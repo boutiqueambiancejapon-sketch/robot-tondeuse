@@ -133,6 +133,8 @@ export type ProfilC = {
   lignesFiche?: (p: ProduitCatalogue) => string[] | null
   /** Balises propres à la niche dans les guides MDX (<Echelle />, <Simulateur />…). */
   mdx?: (f: FichesSite | null) => Record<string, (props: Record<string, string | undefined>) => ReactNode>
+  /** Onglets du bloc « Trouvez le vôtre » de l'accueil (lib/gc/trouvez.ts), 3 au plus ; sans eux : budget, pièce, marque. */
+  trouvez?: import('./trouvez').OngletChoixC[]
   /** Outil en tête de l'accueil, à la place du salon. */
   accueil?: (c: SiteC, f: FichesSite) => ReactNode
   /** Bandes de conversion de l'accueil (components/gc/AccueilCro.tsx) ; sans elles, l'accueil ne change pas. */

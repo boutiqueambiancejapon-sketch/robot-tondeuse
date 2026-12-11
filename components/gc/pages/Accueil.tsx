@@ -1,6 +1,6 @@
 /**
  * Accueil du gabarit C, boutique V2 (préversion validée le 02/12/2026) : le salon (l'image grandit avec le recul),
- * les 8 mieux notés au prix du jour avec le comparateur, puis le choix par critère avec le nombre de modèles.
+ * les 8 mieux notés au prix du jour avec le comparateur, puis « Trouvez le vôtre » (onglets de cartes, 11/12/2026) avec le nombre de modèles.
  */
 import Link from 'next/link'
 import { classementA, produitsA } from '@/lib/ga/donnees'
@@ -10,7 +10,8 @@ import type { SiteC } from '@/lib/gc/types'
 import { prixV2 } from '@/lib/gc/v2'
 import type { FichesSite } from '@/niches/types'
 import { Grille } from '../Boutique'
-import { groupesCriteres, GroupesHtml } from '../Entete'
+import { TrouvezLeVotre } from '../TrouvezLeVotre'
+import { ongletsTrouvez } from '@/lib/gc/trouvez'
 import { Salon } from '../Salon'
 import { AccueilCroDebut, AccueilCroFin } from '../AccueilCro'
 import { profilC } from '@/lib/gc/profil'
@@ -36,16 +37,7 @@ export function AccueilC({ c, f }: { c: SiteC; f: FichesSite }) {
           <Grille cartes={top.map((x) => carteProduit(f, x))} quatre comparer={donneesComparateur(f, top)} />
         </div>
       </section>
-      <section className="bande bande-grise">
-        <div className="wrap">
-          <div className="entete">
-            <h2>Choisir par critère</h2>
-          </div>
-          <div className="criteres">
-            <GroupesHtml groupes={groupesCriteres(c, f)} />
-          </div>
-        </div>
-      </section>
+      <TrouvezLeVotre titre="Trouvez le vôtre" onglets={ongletsTrouvez(c, f)} />
       {P.accueilCro ? <AccueilCroFin f={f} a={P.accueilCro} /> : null}
     </main>
   )
