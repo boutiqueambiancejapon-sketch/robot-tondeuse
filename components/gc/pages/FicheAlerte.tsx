@@ -5,18 +5,16 @@
  */
 import Image from 'next/image'
 import { AlerteForm } from '@/components/alertes/AlerteForm'
-import { alertesOuvertes } from '@/lib/server/alertes/envoi'
+import { alertePrixVisible } from '@/components/alertes/Alertes'
 import { produitAlerte } from '@/lib/server/alertes/produits'
-import { euros } from '@/lib/ga/format'
+import { dateFr, euros } from '@/lib/ga/format'
 import { chez } from '@/lib/gc/v2'
 import { siteActif } from '@/niches'
 import { AlerteModale } from '../AlerteModale'
 import { Suivi } from '../FicheClient'
 
-const jour = (iso: string) => iso.slice(0, 10).split('-').reverse().join('/')
-
 /** Vrai si la fiche propose l'alerte par e-mail (sinon : suivi dans le navigateur seulement). */
-export const alerteEmailFiche = (id: string) => alertesOuvertes() && Boolean(produitAlerte(id)?.meilleur)
+export const alerteEmailFiche = alertePrixVisible
 
 /** Libellé des boutons qui ouvrent la fenêtre (bloc prix, barre collante). */
 export const libelleAlerte = (id: string, court = false) =>
@@ -34,7 +32,7 @@ export function FicheAlerte({ id, nom, img, prix, marchand, date }: { id: string
         <div>
           <b>{nom}</b>
           <span>
-            Prix du jour&nbsp;: {euros(jourPrix.prix)} {chez(jourPrix.marchand)}, relevé le {jour(jourPrix.date)}
+            Prix du jour&nbsp;: {euros(jourPrix.prix)} {chez(jourPrix.marchand)}, relevé le {dateFr(jourPrix.date)}
           </span>
         </div>
       </div>

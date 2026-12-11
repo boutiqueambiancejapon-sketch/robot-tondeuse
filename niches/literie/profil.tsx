@@ -168,7 +168,7 @@ function texteFiche(f: FichesSite, x: ProduitA): TexteFicheC {
   const faq: { q: string; r: string }[] = []
   const questions: { h2: string; p: string }[] = []
   const essai = nb(p, 'essai_nuits')
-  if (m?.essai) faq.push({ q: `Peut-on essayer ${x.nom} chez soi ?`, r: `${m.nom} annonce ${m.essai.nuits} nuits : ${m.essai.detail.replace(/^\d+ nuits ?/, '').replace(/^\(|\)$/g, '').trim() || 'à partir de la livraison'} ${m.retour ? (m.retour.gratuit ? m.retour.detail : m.retour.gratuit === false ? 'Le retour est à la charge du client.' : 'La gratuité du retour n’est pas écrite.') : ''}`.trim() })
+  if (m?.essai) faq.push({ q: `Peut-on essayer ${x.nom} chez soi ?`, r: `${m.nom} annonce ${m.essai.nuits} nuits : ${m.essai.detail || 'à partir de la livraison'} ${m.retour ? (m.retour.gratuit ? m.retour.detail : m.retour.gratuit === false ? 'Le retour est à la charge du client.' : 'La gratuité du retour n’est pas écrite.') : ''}`.trim() })
   const o = p.offres?.[0]
   if (o) faq.push({ q: `Combien coûte ${x.nom} ?`, r: `${euros(o.prix)} en ${String(o.detail ?? '').split(' · ')[0] || 'taille de référence'} chez ${o.marchand}, au relevé du ${dateFr(o.date)}. Tailles vendues : ${tx(p, 'dimensions') ?? 'non relevées'}. Le prix du marchand au clic fait foi.` })
   if (estMatelas(p)) {

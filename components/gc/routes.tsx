@@ -3,7 +3,7 @@
  * /[article]/[produit], plan du site). Actif seulement si le site lu a un `gabaritC` (niches/<site>/index.ts) :
  * QRT et le site aspirateur n'en ont pas et ne passent jamais ici.
  */
-import { altCarteReponse, carteReponseDe, cheminCarteReponse, type CarteReponse } from '@/lib/gc/carte-reponse'
+import { altCarteReponse, carteReponseDe, cheminCarteReponse, FORMATS_CARTE, type CarteReponse } from '@/lib/gc/carte-reponse'
 import { carteFacette } from '@/lib/gc/hub'
 import { majC } from '@/lib/ga/format'
 import type { Metadata } from 'next'
@@ -33,6 +33,8 @@ import { pagesPromoC, type PagePromoC } from '@/lib/gc/promos'
 import { CadeauC, PromoC } from './pages/Promos'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? `https://${niche.domain}`
+/** Image de partage d'une page à carte réponse (format large) : une seule construction pour toutes les pages. */
+const imageCarte = (slug: string, carte: CarteReponse) => ({ url: `${SITE_URL}${cheminCarteReponse(slug)}`, width: FORMATS_CARTE.large.width, height: FORMATS_CARTE.large.height, alt: altCarteReponse(carte) })
 export const gabaritC = siteActif.gabaritC && siteActif.fiches ? { c: siteActif.gabaritC, f: siteActif.fiches } : null
 
 type Page = { meta: Metadata; page: React.ReactNode }
@@ -55,16 +57,21 @@ export const accueilC = () =>
 export const MIN_GUIDES_INDEX = 10
 
 /** Guides du site (niches/<site>/articles) : /guides et le plan du site seulement s'il y en a au moins un. */
-export const guidesC = () => (gabaritC ? guidesDe(dossierGuides(siteActif.id)) : [])
+// Listes lues une seule fois par processus (construction ou serveur) : le contenu ne change qu'à la mise en ligne.
+// Avant (11/12/2026), chaque page relisait tous les guides 3 fois (en-tête, pied, page) et chaque image les cartes.
+let guidesMemo: ReturnType<typeof guidesDe> | null = null
+export const guidesC = () => (guidesMemo ??= gabaritC ? guidesDe(dossierGuides(siteActif.id)) : [])
 /** Pages piliers en MDX (niches/<site>/pages, 09/12/2026) : « Bien choisir » rédigée comme un guide. */
-export const piliersC = () => (gabaritC ? guidesDe(dossierPages(siteActif.id)) : [])
+let piliersMemo: ReturnType<typeof guidesDe> | null = null
+export const piliersC = () => (piliersMemo ??= gabaritC ? guidesDe(dossierPages(siteActif.id)) : [])
 /** Duels servis (paires du site, deux modèles notés) et leur texte calculé. */
 let duelsMemo: ReturnType<typeof texteDuel>[] | null = null
 export const duelsC = () => (duelsMemo ??= gabaritC ? duelsServis(gabaritC.c, gabaritC.f).map((s) => texteDuel(gabaritC!.f, s)) : [])
 const photoC = (id: string) => (gabaritC ? produitA(gabaritC.f, id)?.p.image ?? null : null)
 const liensDuels = (): LienTheme[] => duelsC().map((t) => ({ href: adresseDuel(t.d), titre: t.h1, description: t.description, date: jourDuel(), images: [t.a.p.image, t.b.p.image].filter((i): i is string => Boolean(i)) }))
 /** Thèmes du blog qui ont au moins un article (ou un duel pour « Comparer »). */
-export const themesC = () => (gabaritC ? themesServis(gabaritC.c, guidesC(), liensDuels(), photoC, (slug) => couvertureDe(siteActif.id, slug)) : [])
+let themesMemo: ReturnType<typeof themesServis> | null = null
+export const themesC = () => (themesMemo ??= gabaritC ? themesServis(gabaritC.c, guidesC(), liensDuels(), photoC, (slug) => couvertureDe(siteActif.id, slug)) : [])
 const jourDuel = () => (gabaritC ? Object.values(gabaritC.f.heures ?? {}).filter(Boolean).sort().pop()?.slice(0, 10) ?? new Date().toISOString().slice(0, 10) : '')
 
 /** Page « prix d'un <produit> » (lib/prix.ts) : servie dès qu'un modèle noté a un prix ; noindex sous 5. */
@@ -78,7 +85,7 @@ export const slugsRacineGC = () => (gabaritC ? [...slugsRacineC(gabaritC.c, gaba
 function promoPageC(p: PagePromoC): Page {
   const { c, f } = gabaritC!
   const chemin = `/${p.slug}`
-  const img = { url: `${SITE_URL}${cheminCarteReponse(p.slug)}`, width: 1200, height: 630, alt: altCarteReponse(p.carte) }
+  const img = imageCarte(p.slug, p.carte)
   const m: Metadata = { ...meta(p.title, p.description, chemin, true), openGraph: { title: p.title, description: p.description, url: `${SITE_URL}${chemin}`, siteName: niche.siteName, type: 'website', images: [img] }, twitter: { card: 'summary_large_image', images: [img.url] } }
   return { meta: p.indexable ? m : { ...m, robots: { index: false, follow: true } }, page: p.type === 'cadeau' ? <CadeauC c={c} f={f} /> : <PromoC c={c} f={f} p={p} /> }
 }
@@ -125,7 +132,7 @@ function guidePageC(slug: string): Page | null {
   const partage = couv
     ? { url: `${SITE_URL}${couv.partage ?? couv.src}`, width: couv.width, height: couv.height, alt: couv.alt }
     : carte
-      ? { url: `${SITE_URL}${cheminCarteReponse(slug)}`, width: 1200, height: 630, alt: altCarteReponse(carte) }
+      ? imageCarte(slug, carte)
       : null
   return {
     meta: {
@@ -152,7 +159,7 @@ function pilierC(c: SiteC, chemin: string): Page {
   const carte = carteReponseDe(g.carteReponse)
   const base = lu ? { ...meta(g.seoTitle ?? g.title, g.description, chemin, Boolean(g.seoTitle)) } : meta(c.guide.titre, c.guide.description, chemin)
   return {
-    meta: carte ? { ...base, openGraph: { title: g.title, description: g.description, url: `${SITE_URL}${chemin}`, siteName: niche.siteName, type: 'article', images: [{ url: `${SITE_URL}${cheminCarteReponse(g.slug)}`, width: 1200, height: 630, alt: altCarteReponse(carte) }] }, twitter: { card: 'summary_large_image', images: [`${SITE_URL}${cheminCarteReponse(g.slug)}`] } } : base,
+    meta: carte ? { ...base, openGraph: { title: g.title, description: g.description, url: `${SITE_URL}${chemin}`, siteName: niche.siteName, type: 'article', images: [imageCarte(g.slug, carte)] }, twitter: { card: 'summary_large_image', images: [imageCarte(g.slug, carte).url] } } : base,
     page: <GuideArticleC f={gabaritC!.f} g={g} content={content} tous={guidesC()} siteUrl={SITE_URL} siteName={niche.siteName} theme={null} pilier={{ chemin, nom: 'Bien choisir' }} />,
   }
 }
@@ -179,7 +186,7 @@ export function racineC(slug: string): Page | null {
   const avecCarte = (m: Page['meta'], x: PageUsageC) => {
     const cf = carteFacette(listeUsage(f, x), x)
     if (!cf) return m
-    const img = { url: `${SITE_URL}${cheminCarteReponse(x.slug)}`, width: 1200, height: 630, alt: altCarteReponse(cf) }
+    const img = imageCarte(x.slug, cf)
     return { ...m, openGraph: { ...(m.openGraph ?? {}), images: [img] }, twitter: { card: 'summary_large_image' as const, images: [img.url] } }
   }
   if (u) {
@@ -224,7 +231,6 @@ export function produitPageC(categorie: string, id: string): Page | null {
   const { c, f } = gabaritC
   const x = produitA(f, id)
   if (!x || x.p.categorie !== categorie) return null
-  const vs = x.p.versions ?? []
   const nbTests = presseC(f, x).length
   // Description du résultat Google : prix du jour, points forts et défauts, tests de la presse s'il y en a (07/12/2026).
   const description = profilC().descFiche?.({ nom: x.nom, categorie: x.p.categorie, nbTests }) ?? `Avis ${x.nom} : prix du jour par marchand, points forts et défauts face aux autres modèles${nbTests ? `, ${nbTests} test${nbTests > 1 ? 's' : ''} de la presse résumé${nbTests > 1 ? 's' : ''}` : ''}, ${profilC().finDescFiche}.`
@@ -254,7 +260,10 @@ const mincesC = () => [...promosC().filter((p) => !p.indexable).map((p) => `/${p
  * Toutes les cartes réponse du site : guides, page « Bien choisir » et facettes « Meilleur … » (09/12/2026).
  * chemin = adresse de la page ; slug = nom du fichier image (/img/reponse/<slug>.png).
  */
-export function cartesReponseC(): { slug: string; chemin: string; carte: CarteReponse }[] {
+type CarteDePageC = { slug: string; chemin: string; carte: CarteReponse }
+let cartesMemo: CarteDePageC[] | null = null
+export const cartesReponseC = (): CarteDePageC[] => (cartesMemo ??= listerCartesReponseC())
+function listerCartesReponseC(): CarteDePageC[] {
   if (!gabaritC) return []
   const { c, f } = gabaritC
   const guides = guidesC().flatMap((g) => {
@@ -273,12 +282,17 @@ export function cartesReponseC(): { slug: string; chemin: string; carte: CarteRe
   const vus = new Set<string>()
   return [...guides, ...piliers, ...facettes, ...promos].filter((x) => (vus.has(x.slug) ? false : (vus.add(x.slug), true)))
 }
-export const carteDePage = (chemin: string) => cartesReponseC().find((x) => x.chemin === chemin) ?? null
 
 /** Images du plan du site (cartes réponse, 08/12/2026) : adresse de la page → adresses des images. */
 export const imagesSitemapC = (): Map<string, string[]> => new Map(cartesReponseC().map((x) => [`${SITE_URL}${x.chemin}`, [`${SITE_URL}${cheminCarteReponse(x.slug)}`]]))
 
 export const urlsSitemapC = () => {
+  if (!gabaritC) return []
+  const { c, f } = gabaritC
   const minces = new Set(mincesC())
-  return gabaritC ? ['/', ...slugsRacineGC().filter((s) => !marquesMincesC(gabaritC!.c, gabaritC!.f).includes(s) && !budgetsMincesC(gabaritC!.c, gabaritC!.f).includes(s) && !usagesMincesC(gabaritC!.c, gabaritC!.f).includes(s) && (s !== prixServi()?.slug || prixServi()!.indexable) && (s !== GUIDES || guidesC().length >= MIN_GUIDES_INDEX) && !minces.has(`/${s}`)).map((s) => `/${s}`), ...pairesProduitC().map((p) => `/${p.article}/${p.produit}`).filter((u) => !minces.has(u))].map((u) => `${SITE_URL}${u === '/' ? '' : u}`) : []
+  const exclus = new Set([...marquesMincesC(c, f), ...budgetsMincesC(c, f), ...usagesMincesC(c, f)])
+  const px = prixServi()
+  const guidesOk = guidesC().length >= MIN_GUIDES_INDEX
+  const racine = slugsRacineGC().filter((s) => !exclus.has(s) && (s !== px?.slug || px.indexable) && (s !== GUIDES || guidesOk) && !minces.has(`/${s}`))
+  return ['/', ...racine.map((s) => `/${s}`), ...pairesProduitC().map((p) => `/${p.article}/${p.produit}`).filter((u) => !minces.has(u))].map((u) => `${SITE_URL}${u === '/' ? '' : u}`)
 }

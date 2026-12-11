@@ -6,6 +6,7 @@
  */
 import { useId, useState, type FormEvent } from 'react'
 import Link from 'next/link'
+import { euros } from '@/lib/ga/format'
 import { seuilPropose } from '@/lib/alertes/regles'
 
 type Statut = 'repos' | 'envoi' | 'ok' | 'invalide' | 'consentement' | 'cible' | 'erreur'
@@ -19,7 +20,6 @@ const MESSAGES: Partial<Record<Statut, string>> = {
 /** Réassurance sous le bouton de l'alerte prix (demande du propriétaire, 11/12/2026). */
 export const RASSURANCE = 'Double confirmation par e-mail, désinscription en un clic, et votre adresse ne sert à rien d’autre.'
 
-const eur = (n: number) => `${new Intl.NumberFormat('fr-FR', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 }).format(n)} €`
 
 type OutilForm = 'alerte-prix' | 'offres-flash' | 'comparatif' | 'fiche-guide'
 
@@ -110,7 +110,7 @@ export function AlerteForm({ outil: outilDefaut, outils, cible, site, lettre, bo
           <input type="text" inputMode="numeric" autoComplete="off" aria-describedby={`${id}-jour`} value={seuil} onChange={(e) => setSeuil(e.target.value)} />
           <span aria-hidden="true">€</span>
         </span>
-        <small id={`${id}-jour`}>Proposé : 10&nbsp;% sous le prix du jour ({eur(prix)}). Modifiable.</small>
+        <small id={`${id}-jour`}>Proposé : 10&nbsp;% sous le prix du jour ({euros(prix)}). Modifiable.</small>
       </label>
     ) : null
 
