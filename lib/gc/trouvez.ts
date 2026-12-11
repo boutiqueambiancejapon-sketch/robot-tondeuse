@@ -7,7 +7,7 @@
  */
 import type { FichesSite } from '@/niches/types'
 import { produitsA, classementA } from '@/lib/ga/donnees'
-import { adresseMarqueC, budgetsServis, listeUsage, marquesServiesC, produitsMarqueC, usagesServis } from './donnees'
+import { adresseMarqueC, budgetsServis, listeRecul, listeUsage, marquesServiesC, produitsMarqueC, reculsServis, usagesServis } from './donnees'
 import { photos } from './cartes'
 import { pagePrixC } from './prix'
 import { profilC } from './profil'
@@ -27,12 +27,14 @@ export function ongletsTrouvez(c: SiteC, f: FichesSite): OngletTrouvez[] {
   const groupes = groupesCriteres(c, f, false)
   const liste = { href: `/${c.classement.slug}`, label: `Les ${produitsA(f).length} ${c.produit[1]}` }
   const vus = new Set<string>()
-  // Nombre affiché = celui de la page d'arrivée : une page hub (usage, budget) montre listeUsage ; un filtre du classement
+  // Nombre affiché = celui de la page d'arrivée : une page hub (usage, budget) montre listeUsage, une page recul listeRecul ; un filtre du classement
   // (#type=salon) montre le compte du panneau. La page « prix » n'est pas une liste : pas de carte.
   const hubs = new Map([...usagesServis(c, f), ...budgetsServis(c, f)].map((u) => [`/${u.slug}`, u]))
+  const reculs = new Map(reculsServis(c, f).map((r) => [`/${r.slug}`, r]))
   const compte = (href: string, n: number) => {
     const u = hubs.get(href)
-    return u ? listeUsage(f, u).length : n
+    const r = reculs.get(href)
+    return u ? listeUsage(f, u).length : r ? listeRecul(f, r).length : n
   }
   const prix = pagePrixC(c, f)?.slug
   const out: OngletTrouvez[] = []
