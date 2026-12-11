@@ -92,8 +92,10 @@ function QrtFallback() {
 
 // ─── Autres sites du moteur ───────────────────────────────────────────────
 
-const col = paletteSite(siteActif.id)
-const polices = OG_QRT ? undefined : profilC().policesImage
+/** Palette du site (theme.css), lue une fois au chargement du module : images de partage et cartes réponse. */
+export const col = paletteSite(siteActif.id)
+/** Polices propres au site pour les images (sinon les grotesques du moteur). */
+export const polices = OG_QRT ? undefined : profilC().policesImage
 
 export const OG_FONTS: OgFontDef[] = OG_QRT ? QRT_FONTS : polices ? [...polices.fichiers] : QRT_FONTS
 
@@ -116,7 +118,7 @@ export const OG_THEME: OgTheme = OG_QRT
     }
 
 /** L'image n'accepte que des éléments SVG simples : le dessin est déplié (fragments compris) en une liste plate. */
-function aplatir(n: ReactNode): ReactNode[] {
+export function aplatir(n: ReactNode): ReactNode[] {
   return Children.toArray(n).flatMap((x) => (isValidElement(x) && x.type === Fragment ? aplatir((x as ReactElement<{ children?: ReactNode }>).props.children) : [x]))
 }
 

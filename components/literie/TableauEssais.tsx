@@ -7,20 +7,6 @@
 import { MARCHANDS } from '@/niches/literie/marchands'
 
 const ouiNon = (v: boolean | null | undefined) => (v === true ? <span className="oui">Oui</span> : v === false ? <span className="non">Non</span> : <span>Non écrit</span>)
-/**
- * « 100 nuits » en gras puis la suite du détail, sans répéter le chiffre (propriétaire, 11/12/2026 : « 100 100 nuits »).
- * Le détail commence souvent par le même nombre de nuits : on le retire avant d'afficher le reste.
- */
-function nuitsEnGras(nuits: number | null | undefined, detail: string | null | undefined) {
-  if (nuits == null) return <>{detail ?? 'Non écrit'}</>
-  const reste = (detail ?? '').replace(new RegExp(`^\\s*${nuits}\\s*nuits?\\b[\\s,:]*`, 'i'), '')
-  return (
-    <>
-      <b>{nuits} nuits</b> {reste}
-    </>
-  )
-}
-
 const src = (u: string) => new URL(u).hostname.replace(/^www\./, '')
 
 export function TableauEssais() {
@@ -42,7 +28,7 @@ export function TableauEssais() {
             <tr key={m.id}>
               <th scope="row">{m.nom}</th>
               <td data-l="Nuits d’essai">
-                <span>{nuitsEnGras(m.essai?.nuits, m.essai?.detail)}</span>
+                <span>{m.essai?.nuits != null ? <><b>{m.essai.nuits} nuits</b> {m.essai.detail}</> : (m.essai?.detail ?? 'Non écrit')}</span>
               </td>
               <td data-l="Retour gratuit">
                 <span>

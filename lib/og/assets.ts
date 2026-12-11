@@ -12,7 +12,19 @@ const ROOT = process.cwd()
 type Weight = 400 | 500 | 600 | 700 | 800 | 900
 export type OgFontDef = { name: string; file: string; weight: Weight }
 
-export async function loadOgFonts(defs: OgFontDef[]) {
+/**
+ * Polices des images de partage, lues une seule fois par jeu de fichiers : satori met en cache les polices analysées
+ * selon le tableau reçu (WeakMap) ; renvoyer le même tableau évite de relire et réanalyser les WOFF à chaque image.
+ */
+const polices = new Map<string, ReturnType<typeof lirePolices>>()
+export function loadOgFonts(defs: OgFontDef[]) {
+  const cle = defs.map((d) => `${d.file}:${d.weight}`).join('|')
+  let p = polices.get(cle)
+  if (!p) polices.set(cle, (p = lirePolices(defs)))
+  return p
+}
+
+async function lirePolices(defs: OgFontDef[]) {
   return Promise.all(
     defs.map(async (d) => ({
       name: d.name,

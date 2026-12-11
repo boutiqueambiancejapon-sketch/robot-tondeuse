@@ -5,21 +5,13 @@
  * le domaine en petit. Fond nuit du site avec un ciel étoilé discret. Construite au build (aucun appel payant).
  * Pages : guides, page « Bien choisir », facettes « Meilleur … » (cartesReponseC).
  */
-import { Children, Fragment, isValidElement, type ReactElement, type ReactNode } from 'react'
 import { ImageResponse } from 'next/og'
-import { PopDessin } from '@/components/gc/Pop'
-import { profilC } from '@/lib/gc/profil'
 import { cartesReponseC } from '@/components/gc/routes'
 import { loadOgFonts } from '@/lib/og/assets'
-import { OG_FONTS } from '@/lib/og/site'
-import { sansVeuve, cheminCarteReponse, FORMATS_CARTE, paletteSite, phraseEnGros, type FormatCarte } from '@/lib/gc/carte-reponse'
+import { col, OG_FONTS, OG_THEME, OgMascotte, polices } from '@/lib/og/site'
+import { sansVeuve, cheminCarteReponse, FORMATS_CARTE, phraseEnGros, type FormatCarte } from '@/lib/gc/carte-reponse'
 import { niche } from '@/niche.config'
-import { siteActif } from '@/niches'
 
-/** L'image n'accepte que des éléments SVG simples : on déplie le dessin (fragments compris) en une liste plate. */
-function aplatir(n: ReactNode): ReactNode[] {
-  return Children.toArray(n).flatMap((x) => (isValidElement(x) && x.type === Fragment ? aplatir((x as ReactElement<{ children?: ReactNode }>).props.children) : [x]))
-}
 
 export const dynamic = 'force-static'
 export const dynamicParams = false
@@ -41,23 +33,16 @@ export async function GET(_req: Request, { params }: { params: Promise<{ file: s
   if (!c) return new Response('Not found', { status: 404 })
   const fm: FormatCarte = carre ? 'carre' : 'large'
   const F = FORMATS_CARTE[fm]
-  const P = profilC()
-  const col = paletteSite(siteActif.id)
-  const polices = P.policesImage
-  const titre = polices?.titre ?? 'Schibsted Grotesk'
-  const texte = polices?.texte ?? 'Hanken Grotesk'
-  const fonts = await loadOgFonts(polices ? [...polices.fichiers] : OG_FONTS)
+  const titre = OG_THEME.display
+  const texte = OG_THEME.body
+  const fonts = await loadOgFonts(OG_FONTS)
   // Mascotte : un tiers de la largeur (large) ; à droite du détail (carré).
   const largeurTexte = carre ? F.width - 2 * F.pad : F.width - 2 * F.pad - F.mascotte - 24 + F.pad / 2
   // Réponse très courte (« 2,66 m ») : une ligne, plus grande encore.
   const rep = phraseEnGros(c.reponse, largeurTexte, c.reponse.length <= 12 ? Math.round(F.reponseMax * 1.6) : F.reponseMax, F.reponseMin, 3, polices ? 0.98 : 1.04)
   // Nom et domaine identiques (« Quel matelas choisir » = quel-matelas-choisir.com) : le domaine seul, sans redite.
   const pied = niche.domain.replace(/\.[a-z]+$/, '').replace(/-/g, ' ') === niche.siteName.toLowerCase() ? niche.domain : `${niche.siteName} · ${niche.domain}`
-  const mascotte = (
-    <svg width={F.mascotte} height={F.mascotte} viewBox="0 0 64 64">
-      {aplatir(P.MascotteDessin ? P.MascotteDessin({ pose: c.pose ?? 'regard', palette: col }) : PopDessin({ pose: 'lunettes', palette: col }))}
-    </svg>
-  )
+  const mascotte = <OgMascotte size={F.mascotte} pose={c.pose ?? 'regard'} />
   const question = <div style={{ display: 'flex', fontFamily: texte, fontSize: F.question, fontWeight: 700, lineHeight: 1.2, color: col('blanc') }}>{sansVeuve(c.question)}</div>
   const reponse = (
     <div style={{ display: 'flex', flexDirection: 'column', marginTop: carre ? 22 : 18 }}>
