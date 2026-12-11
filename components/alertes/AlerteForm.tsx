@@ -19,7 +19,7 @@ const MESSAGES: Partial<Record<Statut, string>> = {
 /** Réassurance sous le bouton de l'alerte prix (demande du propriétaire, 11/12/2026). */
 export const RASSURANCE = 'Double confirmation par e-mail, désinscription en un clic, et votre adresse ne sert à rien d’autre.'
 
-const eur = (n: number) => `${new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 2 }).format(n)} €`
+const eur = (n: number) => `${new Intl.NumberFormat('fr-FR', { minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 }).format(n)} €`
 
 type OutilForm = 'alerte-prix' | 'offres-flash' | 'comparatif' | 'fiche-guide'
 

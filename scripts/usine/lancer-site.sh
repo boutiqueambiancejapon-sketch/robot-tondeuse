@@ -220,6 +220,7 @@ if [[ "$ADRESSE" == null || "$ADRESSE" == absent ]]; then
   if [[ "$LISTE" =~ ^[0-9]+$ ]]; then session "relancer sudo bash $OUT/brevo.sh (domaine pas encore authentifié) ; le moteur met adresse: 'bonjour@$DOMAINE' dans $NICHE/email.ts"; fi
 else deja "adresse d'envoi $ADRESSE"; fi
 info "tant que listeBrevo ou adresse vaut null : aucun formulaire affiché, aucun envoi (lib/server/alertes/envoi.ts)"
+info "alerte prix sur chaque fiche dès le lancement (règle du 11/12/2026) ; essai complet sans envoi : bash scripts/alertes/essai.sh pg-start, puis build et run $SITE ; ALERTES_ENVOI=1 seulement après un e-mail d’essai accepté par le propriétaire"
 proprio "dire « envoie » pour les vrais e-mails (ALERTES_ENVOI=1 dans le .env) : envoi réel = décision du propriétaire"
 
 # ======================================================================================================================

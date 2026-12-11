@@ -24,7 +24,7 @@ export function AlertePrix({ id }: { id: string }) {
     <section className="alerte alerte-prix" id="alerte-prix" aria-labelledby="alerte-prix-titre" data-produit={p.id} data-marchand={p.meilleur.marchand}>
       <h2 id="alerte-prix-titre">Être prévenu quand le prix baisse</h2>
       <p>
-        Prix du jour&nbsp;: {new Intl.NumberFormat('fr-FR').format(p.meilleur.prix)}&nbsp;€ {chezMarchand(p.meilleur.marchand)}, relevé le {p.meilleur.date.split('-').reverse().join('/')}. Un seul e-mail, le jour où le prix relevé passe sous votre montant, puis l’alerte s’arrête.
+        Prix du jour&nbsp;: {new Intl.NumberFormat('fr-FR', { minimumFractionDigits: Number.isInteger(p.meilleur.prix) ? 0 : 2, maximumFractionDigits: 2 }).format(p.meilleur.prix)}&nbsp;€ {chezMarchand(p.meilleur.marchand)}, relevé le {p.meilleur.date.split('-').reverse().join('/')}. Un seul e-mail, le jour où le prix relevé passe sous votre montant, puis l’alerte s’arrête.
       </p>
       <AlerteForm outil="alerte-prix" cible={p.id} site={e.expediteur} lettre={e.lettre} bouton="Créer l’alerte prix" prix={p.meilleur.prix} />
     </section>

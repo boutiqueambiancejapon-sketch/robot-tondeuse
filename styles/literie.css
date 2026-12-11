@@ -176,6 +176,10 @@
 .gc .lt-deux{display: grid; gap: 22px; align-items: center;}
 .gc .lt-alerte-bande .alerte{background: transparent; color: var(--c-fond); padding: 0; border: 0;}
 .gc .lt-alerte-bande .alerte p{color: var(--c-sur-nuit);}
+.gc .lt-alerte-bande .alerte h2,.gc .lt-alerte-bande .alerte-champ{color: var(--c-fond);}
+.gc .lt-alerte-bande .alerte-sous small,.gc .lt-alerte-bande .alerte-case,.gc .lt-alerte-bande .alerte-rassure,.gc .lt-alerte-bande .alerte .alerte-ok,.gc .lt-alerte-bande .alerte .alerte-err{color: var(--c-sur-nuit);}
+.gc .lt-alerte-bande .alerte-case input{accent-color: var(--c-mais);}
+.gc .lt-alerte-bande .alerte-btn{background: var(--c-mais); color: var(--c-nuit);}
 .gc .lt-alerte-ph{width: 100%; height: auto; aspect-ratio: 16/10; object-fit: cover; border-radius: 20px;}
 .gc .lt-credits{font-size: 13px; color: var(--c-doux); padding-top: 16px; padding-bottom: 16px; margin: 0 auto;}
 @media (min-width: 900px){
