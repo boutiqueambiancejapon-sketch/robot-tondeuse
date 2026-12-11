@@ -57,13 +57,58 @@ describe('e-mails et réglages par site', () => {
     const tout = [
       emailConfirmation(e, 'test', 'https://x/c'),
       emailAlertePrix(e, { nom: 'BenQ W2720i', prix: 1290, marchand: 'Fnac', date: '2026-12-06', seuil: 1300, urlOffre: 'https://x/go/a', urlFiche: 'https://x/f', urlStop: 'https://x/s' }),
-      emailOffresFlash(e, { rubrique: 'tout', evenement: null, offres: [{ nom: 'A', prix: 850, reference: 1000, marchand: 'Amazon', date: '2026-12-06', url: 'https://x/go/b' }], urlStop: 'https://x/s' }),
+      emailOffresFlash(e, {
+        rubrique: 'tout',
+        evenement: null,
+        offres: [{ nom: 'A', prix: 850, reference: 1000, marchand: 'Amazon', date: '2026-12-06', url: 'https://x/go/b' }],
+        urlStop: 'https://x/s',
+      }),
     ]
     for (const m of tout) {
       expect(m.html + m.texte + m.sujet).not.toMatch(/jardin|tondeuse|testé|notre test/i)
-      expect(m.html).not.toMatch(/#[0-9a-f]{3,6}\b|rgb\(/i)
+      // Couleurs : seulement celles du thème du site (habillage) et le blanc.
+      const permises = new Set([...Object.values(e.habillage ?? {}), '#FFFFFF'].map((x) => String(x).toUpperCase()))
+      for (const c of m.html.match(/#[0-9a-f]{6}\b/gi) ?? []) expect(permises.has(c.toUpperCase())).toBe(true)
     }
     expect(tout[1].texte).toContain('https://x/s')
+  })
+  it('prix à deux décimales, ancien prix barré daté, aucune adresse brute', () => {
+    const m = emailAlertePrix(
+      { ...e, url: 'https://x' },
+      {
+        nom: 'Lit A',
+        prix: 742.9,
+        marchand: 'Tediber',
+        date: '2026-12-11',
+        seuil: 750.5,
+        urlOffre: 'https://x/go/a',
+        urlFiche: 'https://x/f',
+        urlStop: 'https://x/s',
+        avant: { prix: 829, date: '2026-12-01' },
+      },
+    )
+    expect(m.html).toContain('742,90')
+    expect(m.html).toContain('750,50')
+    expect(m.html).not.toMatch(/742,9[^0]/)
+    expect(m.html).toContain('<s>829')
+    expect(m.html).toContain('01/12/2026')
+    expect(m.html).toContain('Voir l’offre chez Tediber')
+    // Les liens sont des boutons ou des mots : aucune adresse affichée en clair dans le HTML.
+    expect(m.html.replace(/<[^>]+>/g, '')).not.toMatch(/https?:\/\//)
+    expect(m.texte).toContain('https://x/s')
+  })
+  it('mention « lien partenaire » seulement pour un marchand partenaire actif', async () => {
+    const { marchandPartenaire } = await import('@/lib/server/alertes/produits')
+    const lit = SITES.literie.partenaires
+    expect(marchandPartenaire('Tediber', lit)).toBe(false)
+    expect(marchandPartenaire('lematelas.fr', lit)).toBe(false)
+    expect(marchandPartenaire('Mon Lit Cabane', lit)).toBe(true)
+    for (const m of ['Amazon', 'Fnac', 'Cdiscount']) expect(marchandPartenaire(m, SITES.videoprojecteur.partenaires)).toBe(true)
+    expect(marchandPartenaire('Fnac', SITES['robot-tondeuse'].partenaires)).toBe(true)
+    expect(marchandPartenaire('Darty', SITES.videoprojecteur.partenaires)).toBe(false)
+    const base = { nom: 'Lit A', prix: 742.9, marchand: 'Tediber', date: '2026-12-11', seuil: 750, urlOffre: 'https://x/go/a', urlFiche: 'https://x/f', urlStop: 'https://x/s' }
+    expect(emailAlertePrix(e, base).html + emailAlertePrix(e, base).texte).not.toMatch(/partenaire|commission/i)
+    expect(emailAlertePrix(e, { ...base, marchand: 'Amazon', partenaire: true }).html).toMatch(/Lien partenaire chez Amazon/)
   })
   it('chaque site a ses réglages ; pas d’envoi sans adresse et liste', () => {
     for (const s of Object.values(SITES)) {
@@ -87,7 +132,11 @@ describe('comparatif par e-mail', () => {
   })
   it('e-mail sans abonnement ni « testé »', async () => {
     const { emailComparatif } = await import('@/lib/alertes/textes')
-    const m = emailComparatif(SITES.videoprojecteur.email, { rubrique: 'les robots notés', modeles: [{ nom: 'Robot A', note: 8.4, prix: 1299, marchand: 'Amazon', date: '2026-12-06', urlOffre: 'https://x/go/a', urlFiche: 'https://x/a' }], urlClassement: 'https://x/' })
+    const m = emailComparatif(SITES.videoprojecteur.email, {
+      rubrique: 'les robots notés',
+      modeles: [{ nom: 'Robot A', note: 8.4, prix: 1299, marchand: 'Amazon', date: '2026-12-06', urlOffre: 'https://x/go/a', urlFiche: 'https://x/a' }],
+      urlClassement: 'https://x/',
+    })
     expect(m.texte).toContain('8,4/10')
     expect(m.texte).toContain('06/12/2026')
     expect(m.texte).toMatch(/ne part qu’une fois/)

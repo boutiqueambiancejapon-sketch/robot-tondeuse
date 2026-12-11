@@ -54,9 +54,9 @@ export async function enregistrer(d: Demande): Promise<string | null> {
   return jeton
 }
 
-export type Abonnement = { id: number; site: string; outil: Outil; cible: string; choix: ChoixSeuil | null; seuil: number | null; email: string | null; jeton: string; page: string | null; lettre: boolean; confirme_le: Date | null; desinscrit_le: Date | null }
+export type Abonnement = { id: number; site: string; outil: Outil; cible: string; choix: ChoixSeuil | null; seuil: number | null; email: string | null; jeton: string; page: string | null; lettre: boolean; confirme_le: Date | null; desinscrit_le: Date | null; prix_depart: number | null; cree_le: string | null }
 
-const COLONNES = 'id, site, outil, cible, choix, seuil::float8 AS seuil, email, jeton, page, lettre, confirme_le, desinscrit_le'
+const COLONNES = 'id, site, outil, cible, choix, seuil::float8 AS seuil, email, jeton, page, lettre, confirme_le, desinscrit_le, prix_depart::float8 AS prix_depart, cree_le::date::text AS cree_le'
 
 export async function parJeton(jeton: string): Promise<Abonnement | null> {
   const pool = getPool()

@@ -7,7 +7,7 @@ import 'server-only'
  */
 import { getPool } from '@/lib/server/db'
 import { siteActif } from '@/niches'
-import type { Email } from '@/lib/alertes/textes'
+import type { Email, SiteEmail } from '@/lib/alertes/textes'
 
 const API = 'https://api.brevo.com/v3'
 
@@ -39,6 +39,12 @@ export function alertesOuvertes(): boolean {
 
 /** Adresse publique du site, pour les liens des e-mails. */
 export const urlSite = () => process.env.NEXT_PUBLIC_SITE_URL ?? `https://${siteActif.site.domain}`
+
+/** Réglages e-mail du site actif avec son adresse publique (logo et lien du bandeau des e-mails). */
+export const siteEmail = (): SiteEmail => ({ ...siteActif.email, url: urlSite() })
+
+/** Photo d'un produit pour un e-mail : adresse complète (photo marchand) ou chemin du site rendu complet. */
+export const photoEmail = (photo: string | null): string | null => (!photo ? null : /^https:\/\//.test(photo) ? photo : photo.startsWith('/') ? `${urlSite()}${photo}` : null)
 
 /** Lien d'un e-mail vers le site (fiche, classement ou /go/), marqué pour compter les clics par outil. */
 export const suivi = (chemin: string, source: string) => `${urlSite()}${chemin}${chemin.includes('?') ? '&' : '?'}utm_source=${source}&utm_medium=email`

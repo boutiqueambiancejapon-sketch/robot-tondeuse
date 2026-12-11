@@ -13,4 +13,6 @@ export const email: EmailSite = {
   produit: 'vidéoprojecteur',
   produits: 'vidéoprojecteurs',
   genre: 'm',
+  // Thème « Soirée canapé » (niches/videoprojecteur/theme.css) : bandeau nuit, fond lavande, bouton maïs, baisse en menthe.
+  habillage: { bandeau: '#1B1640', bandeauTexte: '#FFFFFF', fond: '#EEEDFF', carte: '#FFFFFF', texte: '#1B1640', doux: '#5C5878', ligne: '#E4E2EC', bouton: '#FFC53D', boutonTexte: '#1B1640', baisse: '#0B7A63', titre: 'Arial, Helvetica, sans-serif' },
 }

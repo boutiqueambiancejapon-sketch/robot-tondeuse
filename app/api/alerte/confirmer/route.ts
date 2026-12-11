@@ -10,8 +10,8 @@ import { lignesRecap, nomFichierRecap } from '@/lib/recap/fiche'
 import { pdfRecap } from '@/lib/recap/pdf'
 import { confirmer, noterEnvoi, parJeton, type Abonnement } from '@/lib/server/alertes/base'
 import { guideRecap, rubriqueDe } from '@/lib/server/alertes/demande'
-import { ajouterALaListe, envoyer, suivi, urlSite } from '@/lib/server/alertes/envoi'
-import { produitsAlerte } from '@/lib/server/alertes/produits'
+import { ajouterALaListe, envoyer, siteEmail, suivi, urlSite } from '@/lib/server/alertes/envoi'
+import { marchandPartenaire, produitsAlerte } from '@/lib/server/alertes/produits'
 import { recordEvent } from '@/lib/server/events'
 import { siteActif } from '@/niches'
 
@@ -50,7 +50,7 @@ async function envoyerFiche(a: Abonnement): Promise<boolean> {
   const urlGuide = `${urlSite()}/guides/${a.cible}`
   const lignes = lignesRecap({ titre, url: urlGuide, maj: g.meta.updatedAt ?? g.meta.publishedAt, resume: g.meta.aiSummary ?? [], faq: g.meta.faq ?? [], corps: g.content }, siteActif.email.expediteur)
   const fichier = nomFichierRecap(a.cible)
-  const m = emailFicheGuide(siteActif.email, { titre, urlGuide: suivi(`/guides/${a.cible}`, 'fiche-guide'), fichier })
+  const m = emailFicheGuide(siteEmail(), { titre, urlGuide: suivi(`/guides/${a.cible}`, 'fiche-guide'), fichier })
   if (!(await envoyer(a.email, m, 'fiche-guide', null, { nom: fichier, contenu: pdfRecap(lignes, `${siteActif.email.expediteur} · ${urlGuide}`) }))) return false
   await noterEnvoi(siteActif.id, 'fiche-guide', a)
   return true
@@ -61,9 +61,18 @@ async function envoyerComparatif(a: Abonnement): Promise<boolean> {
   const r = rubriqueDe(a.cible)
   const modeles = choisirComparatif(produitsAlerte(), a.cible)
   if (!r || !modeles.length || !a.email) return false
-  const m = emailComparatif(siteActif.email, {
+  const m = emailComparatif(siteEmail(), {
     rubrique: r.nom,
-    modeles: modeles.map((p) => ({ nom: p.nom, note: p.note as number, prix: p.meilleur!.prix, marchand: p.meilleur!.marchand, date: p.meilleur!.date, urlOffre: suivi(p.meilleur!.go, 'comparatif'), urlFiche: suivi(p.href, 'comparatif') })),
+    modeles: modeles.map((p) => ({
+      nom: p.nom,
+      note: p.note as number,
+      prix: p.meilleur!.prix,
+      marchand: p.meilleur!.marchand,
+      date: p.meilleur!.date,
+      urlOffre: suivi(p.meilleur!.go, 'comparatif'),
+      urlFiche: suivi(p.href, 'comparatif'),
+      partenaire: marchandPartenaire(p.meilleur!.marchand),
+    })),
     urlClassement: suivi(a.page && a.page.startsWith('/') ? a.page : '/', 'comparatif'),
   })
   if (!(await envoyer(a.email, m, 'comparatif', null))) return false
