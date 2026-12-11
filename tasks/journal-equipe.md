@@ -2,6 +2,14 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 11/12/2026, vendredi 8 h 40 (heure de Paris) — Rédaction vidéoprojecteur
+
+- **Search Console** (base `vp`, 6 au 10/12) : 585 impressions, 0 clic. Samsung 133 (position 25,4), 4K 91 (39), plafond 75 (36), classement 49 (34), XGIMI 38 (27,6). Aucune page en position 4 à 20 avec du volume (TCL 11 impressions à 17,7).
+- **XGIMI** (`/videoprojecteur-xgimi`, jamais retouchée) : title avant « Meilleur vidéoprojecteur XGIMI : 10 modèles dès 199 € », après « Vidéoprojecteur XGIMI : Mira, Horizon ou MoGo, lequel choisir ? » (63 signes) ; méta propre ; intro qui répond (Mira Pro contre le mur, Horizon 20 à 2,7 m et plus, MoGo pour la chambre) ; 3 H2 en questions (salon, console, MoGo 3 Pro sans batterie). Espace manquante de l’intro Epson corrigée.
+- **Page neuve** `/guides/ampoule-videoprojecteur` (thème Comprendre, ~900 mots, Semrush 140/mois) : lampe de l’Epson EH-TW7100 3 500 h, 5 000 h en éco, garantie lampe 36 mois ou 3 000 h ; tableau en années ; lampe ELPLP85 compatible malgré son nom ; LED et laser BenQ 20 000 h. Fiches Epson et BenQ lues le 11/12. Les 4 intentions « lampe / ampoule » pointent sur cette adresse (servie). Liée depuis le guide plafond.
+- Contrôles : types, 703 tests, `source-check`, lint 0 erreur, construction, `apres-build` (98 pages, 0 erreur bloquante). Étiquette `sauvegarde-20261211-vp-xgimi-ampoule`.
+- **Suite (moi)** : Search Console du classement, du 4K et du plafond vers le 16/12, XGIMI vers le 18/12 ; page neuve suivante : `poids-videoprojecteur` ou `hdmi-videoprojecteur`. **Catalogue VP** : la carte Aura 2 affiche une offre Fnac à 5 270,73 € (vendeur tiers ?) ; le TCL C2 Go est cherché (« tcl projector c2 go », position 8) mais absent du catalogue.
+
 ## 10/12/2026, jeudi 17 h 45 (heure de Paris) — Rédaction literie (mission chapôs)
 
 - Chapô réécrit sur 7 guides de quel-matelas-choisir.com (bébé, épaisseur, fermeté selon le poids, trop mou ou trop ferme, échelle de fermeté, lit en hauteur, essai 100 nuits) : 2 ou 3 phrases qui posent l'enjeu et annoncent le contenu, sans la réponse du « En bref » ni de la carte réponse. Rien d'autre changé.

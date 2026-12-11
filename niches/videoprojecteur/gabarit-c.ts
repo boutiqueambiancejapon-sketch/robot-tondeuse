@@ -475,8 +475,20 @@ export const gabaritC: SiteC = {
   },
   duels,
   marques: [
-    { id: 'xgimi', nom: 'XGIMI', intro: 'XGIMI vend des ultra courtes focales (Mira, Aura 2), des projecteurs de salon (Horizon) et des portables (MoGo). Les fiches françaises publient les lumens ISO et le rapport de projection.' },
-    { id: 'epson', nom: 'Epson', intro: 'Epson fabrique des projecteurs 3LCD : ultra courtes focales laser EH-LS, projecteurs à lampe EH-TW et petits Lifestudio Pop à LED (EF-61W).Sa 4K « PRO-UHD » vient d’un décalage de pixels, écrit dans ses notes.' },
+    {
+      id: 'xgimi',
+      nom: 'XGIMI',
+      // Titre, méta et texte écrits le 11/12/2026 (Search Console : « videoprojecteur xgimi », position 26 à 28). Faits : fiches fr.xgimi.com lues les 2 et 6/12/2026.
+      titre: 'Vidéoprojecteur XGIMI : Mira, Horizon ou MoGo, lequel choisir ?',
+      description: 'XGIMI Mira Pro : 100 pouces à 39 cm du mur, 3 000 lumens ISO. Horizon 20 : zoom optique, 3 ms en 4K. MoGo 4 Laser : 2,5 h sur batterie.',
+      intro: 'Contre le mur, sur le meuble télé, le XGIMI Mira Pro donne 100 pouces à 39 cm avec 3 000 lumens ISO : c’est le mieux noté de la marque. Si le canapé fait face au mur à 2,7 m ou plus, l’Horizon 20 garde 3 200 lumens ISO et ajoute un zoom optique. Les MoGo, en 1080p, vont dans la chambre ou au jardin.',
+      texte: [
+        { h2: 'Mira Pro ou Horizon 20 : lequel pour votre salon ?', p: ['Le Mira Pro se pose au pied du mur, avec un rapport de 0,175:1. Il n’a pas de zoom optique : pour agrandir l’image, on le recule de quelques centimètres sur le meuble, qui doit donc être assez profond.', 'L’Horizon 20 se place derrière le canapé ou au plafond, sa fiche prévoyant la fixation. Son zoom de 1,2 à 1,5:1 donne 100 pouces entre 2,66 m et 3,32 m du mur, sans déplacer le projecteur. Les deux affichent une 4K par décalage de pixels, d’après leurs fiches.'] },
+        { h2: 'Quel XGIMI pour jouer sur console ?', p: ['Le Mira, le Mira Pro, l’Horizon 20 et l’Horizon 20 Max annoncent 1 ms en 1080p à 240 Hz, en mode Jeu. En 4K à 60 Hz, le rythme d’une PS5, seuls les deux Horizon publient un chiffre : 3 ms.', 'Les MoGo annoncent 20 à 27 ms en 1080p à 60 Hz, avec la correction automatique du trapèze coupée. Activée, elle porte le délai jusqu’à 60 ms d’après XGIMI.'] },
+        { h2: 'Pourquoi éviter le MoGo 3 Pro pour projeter dehors ?', p: ['Il pèse 1,1 kg mais n’a pas de batterie : il faut une prise, ou un bloc externe vendu à part. Il n’était plus en vente chez Amazon ni à la Fnac au relevé du 10/12. Pour le jardin, le MoGo 4 Laser annonce 2,5 h de vidéo en mode Éco, avec 550 lumens ISO.', 'Autre piège, le bruit. XGIMI annonce 28 dB pour les Mira, mais mesurés en « mode faible bruit » d’après la fiche, ce qui ne se compare pas au mode normal des autres marques.'] },
+      ],
+    },
+    { id: 'epson', nom: 'Epson', intro: 'Epson fabrique des projecteurs 3LCD : ultra courtes focales laser EH-LS, projecteurs à lampe EH-TW et petits Lifestudio Pop à LED (EF-61W). Sa 4K « PRO-UHD » vient d’un décalage de pixels, écrit dans ses notes.' },
     { id: 'benq', nom: 'BenQ', intro: 'BenQ publie la latence à plusieurs fréquences, de 4,2 ms en 1080p 240 Hz à 16,7 ms en 4K 60 Hz sur les TK710. Gammes W (cinéma) et TK (salon et jeux).' },
     { id: 'hisense', nom: 'Hisense', intro: 'Hisense vend des projecteurs triple laser sous VIDAA : PX3-Pro en ultra courte focale, C2 Ultra sur pied orientable.' },
     {
