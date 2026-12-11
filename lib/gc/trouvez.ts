@@ -7,8 +7,9 @@
  */
 import type { FichesSite } from '@/niches/types'
 import { produitsA, classementA } from '@/lib/ga/donnees'
-import { adresseMarqueC, marquesServiesC } from './donnees'
+import { adresseMarqueC, budgetsServis, listeUsage, marquesServiesC, produitsMarqueC, usagesServis } from './donnees'
 import { photos } from './cartes'
+import { pagePrixC } from './prix'
 import { profilC } from './profil'
 import type { SiteC } from './types'
 import { groupesCriteres } from '@/components/gc/Entete'
@@ -26,6 +27,14 @@ export function ongletsTrouvez(c: SiteC, f: FichesSite): OngletTrouvez[] {
   const groupes = groupesCriteres(c, f, false)
   const liste = { href: `/${c.classement.slug}`, label: `Les ${produitsA(f).length} ${c.produit[1]}` }
   const vus = new Set<string>()
+  // Nombre affiché = celui de la page d'arrivée : une page hub (usage, budget) montre listeUsage ; un filtre du classement
+  // (#type=salon) montre le compte du panneau. La page « prix » n'est pas une liste : pas de carte.
+  const hubs = new Map([...usagesServis(c, f), ...budgetsServis(c, f)].map((u) => [`/${u.slug}`, u]))
+  const compte = (href: string, n: number) => {
+    const u = hubs.get(href)
+    return u ? listeUsage(f, u).length : n
+  }
+  const prix = pagePrixC(c, f)?.slug
   const out: OngletTrouvez[] = []
   for (const o of choix.slice(0, 3)) {
     if ('marques' in o) {
@@ -36,8 +45,8 @@ export function ongletsTrouvez(c: SiteC, f: FichesSite): OngletTrouvez[] {
         .slice(0, MAX)
         .map((m) => {
           const top = tous.find((x) => x.p.marque === m.nom && photos(x)[0])
-          const n = m.notes + m.autres
-          return { href: adresseMarqueC(c, m.id), label: m.nom, n, detail: m.autres ? `dont ${m.notes} noté${m.notes > 1 ? 's' : ''}` : undefined, photo: top ? photos(top)[0]?.src : undefined }
+          // La page marque liste les modèles notés ; les modèles Amazon sans note n'y sont pas comptés (XGIMI : 10, pas 12).
+          return { href: adresseMarqueC(c, m.id), label: m.nom, n: produitsMarqueC(f, m.nom).length, photo: top ? photos(top)[0]?.src : undefined }
         })
       out.push({ id: 'marque', titre: o.titre ?? 'Marque', cartes, tout: { href: `/${c.indexMarques.slug}`, label: 'Toutes les marques' } })
       continue
@@ -45,8 +54,8 @@ export function ongletsTrouvez(c: SiteC, f: FichesSite): OngletTrouvez[] {
     const g = groupes.find((x) => x.titre === o.groupe)
     if (!g) continue
     const cartes = g.liens
-      .map((l, i) => ({ ...l, icone: o.icones?.[i] }))
-      .filter((l) => l.n > 0 && !vus.has(l.href))
+      .map((l, i) => ({ ...l, n: compte(l.href, l.n), icone: o.icones?.[i] }))
+      .filter((l) => l.n > 0 && l.href.startsWith('/') && !vus.has(l.href) && !(prix && l.href === `/${prix}`))
       .slice(0, MAX)
     cartes.forEach((l) => vus.add(l.href))
     if (cartes.length >= 2) out.push({ id: o.groupe.toLowerCase().replace(/[^a-z]+/g, '-'), titre: o.titre ?? g.titre, cartes, tout: liste })
