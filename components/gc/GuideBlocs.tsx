@@ -197,7 +197,7 @@ export function GrapheGuide({ f, champ, ids }: { f: FichesSite; champ?: string; 
   if (rangs.length < 3) return null
   const max = Math.max(...rangs.map((r) => r.v))
   const L = 340
-  const H = 30 + rangs.length * 40
+  const H = 16 + rangs.length * 40
   const lus = rangs.flatMap((r) => r.x.p.sources.map((s) => s.lu_le)).filter(Boolean).sort()
   return (
     <figure className="g-graphe">
@@ -241,7 +241,7 @@ export function GraphePrixGuide({ f, ids, tailles }: { f: FichesSite; ids?: stri
   if (rangs.length < 3) return null
   const max = Math.max(...rangs.map((r) => r.v))
   const L = 340
-  const H = 30 + rangs.length * 40
+  const H = 16 + rangs.length * 40
   const dates = xs.map((x) => avecPrix(offresV2(f, x.p))[0]?.date).filter((d): d is string => Boolean(d)).sort()
   const taille = (t: string) => t.replace('x', ' × ')
   return (

@@ -134,3 +134,21 @@ describe('CRO des guides (08/12/2026) : modèle conseillé dans le premier tiers
     })
   }
 })
+
+describe('placement et typographie des blocs ajoutés (12/12/2026)', () => {
+  it('ne coupe jamais une phrase qui annonce sa liste', async () => {
+    const { suite } = await import('@/lib/gc/rythme')
+    const l = suite([{ type: 'p', texte: 'Ensuite :' }, { type: 'jsx', texte: '<GrapheGuide />' }, { type: 'liste', texte: '1. a\n2. b' }])
+    expect(l.map((b) => b.type)).toEqual(['p', 'liste', 'jsx'])
+  })
+  it('met une espace insécable avant ; : ? !', async () => {
+    const { typo } = await import('@/lib/gc/rythme')
+    expect(typo([{ type: 'liste', texte: '1. tamponnez ;' }])[0].texte).toBe('1. tamponnez ;')
+    expect(typo([{ type: 'jsx', texte: '<A b="x ;" />' }])[0].texte).toBe('<A b="x ;" />')
+  })
+  it('reconnaît le sujet d\'une caractéristique dans le texte', async () => {
+    const { sujet } = await import('@/lib/gc/rythme')
+    expect('La garantie court 10 ans'.match(sujet('Garantie (ans)'))?.length).toBe(1)
+    expect('Lavez la housse tous les 3 ans'.match(sujet('Garantie (ans)'))).toBeNull()
+  })
+})
