@@ -112,8 +112,9 @@ export function controler(html) {
   }
   // Tout bouton d'alerte, sur toute page (classements de Quel Robot Tondeuse : une fenêtre par robot, 11/12/2026), a sa
   // fenêtre : sans valeur, <dialog id="alerte-prix"> ; avec une valeur, le <dialog data-cle="<valeur>">.
-  for (const m of html.matchAll(/data-ouvre-alerte(?:="([^"]*)")?/g)) {
-    const v = m[1] ?? ''
+  // Attribut HTML seulement (espace devant, guillemet après le =) : pas les données React de la page (\"data-ouvre-alerte\":…).
+  for (const m of html.matchAll(/\sdata-ouvre-alerte="([^"]*)"/g)) {
+    const v = m[1]
     const ok = v ? html.includes(`data-cle="${v}"`) : /<dialog[^>]*id="alerte-prix"/.test(html)
     if (!ok) out.push(['alerte-ancre', `bouton d’alerte « ${v || 'fiche'} » sans sa fenêtre <dialog>`])
   }
