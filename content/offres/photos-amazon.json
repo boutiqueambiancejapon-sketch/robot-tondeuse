@@ -1,5 +1,5 @@
 {
-  "releve": "2026-12-11T20:10Z",
+  "releve": "2026-12-12T20:10Z",
   "produits": {
     "mammotion-luba-3-awd-5000": {
       "asin": "B0GR8MRCYC",
@@ -223,7 +223,7 @@
       "image": "https://m.media-amazon.com/images/I/41vq-zns5BL._SL500_.jpg",
       "largeur": 500,
       "hauteur": 500,
-      "prix": 345
+      "prix": 476.77
     },
     "worx-landroid-l2000-wr155e": {
       "asin": "B07LFPKYC6",
@@ -237,7 +237,7 @@
       "image": "https://m.media-amazon.com/images/I/41vF3I50N7L._SL500_.jpg",
       "largeur": 500,
       "hauteur": 364,
-      "prix": 419
+      "prix": 418.99
     },
     "worx-landroid-vision-ai-l1300-wr213e": {
       "asin": "B0C4YRBKCY",
@@ -285,7 +285,7 @@
       "image": "https://m.media-amazon.com/images/I/41cl80UWosL._SL500_.jpg",
       "largeur": 500,
       "hauteur": 500,
-      "prix": 1111.21
+      "prix": 1114.71
     },
     "worx-landroid-vision-cloud-1200-m2-wr312e": {
       "asin": "B0GR5V9HVR",
@@ -347,7 +347,7 @@
       "image": "https://m.media-amazon.com/images/I/314yDE9RcWL._SL500_.jpg",
       "largeur": 500,
       "hauteur": 378,
-      "prix": 802.15
+      "prix": 803.56
     },
     "gardena-smart-sileno-free-600": {
       "asin": "B0DMF6FZ1M",
@@ -618,7 +618,7 @@
       "image": "https://m.media-amazon.com/images/I/21ufySrur1L._SL500_.jpg",
       "largeur": 500,
       "hauteur": 500,
-      "prix": 1005.21
+      "prix": 1005.48
     },
     "mova-600-kit": {
       "asin": "B0DXFNG387",
@@ -698,7 +698,7 @@
       "image": "https://m.media-amazon.com/images/I/41iMcE9BeNL._SL500_.jpg",
       "largeur": 500,
       "hauteur": 500,
-      "prix": 510.53
+      "prix": 511.09
     },
     "einhell-freelexo-cam-plus-600": {
       "asin": "B0DCBVRY89",
@@ -711,7 +711,7 @@
   "accessoires": {
     "version": 1,
     "trouve": "2026-12-06T20:10Z",
-    "releve": "2026-12-11T20:10Z",
+    "releve": "2026-12-12T20:10Z",
     "rubriques": {
       "abris": [
         {
