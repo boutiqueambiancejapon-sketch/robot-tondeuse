@@ -109,7 +109,13 @@ export function controler(html) {
     // Alerte prix en fenêtre (retour du propriétaire, 11/12/2026) : aucun lien qui fait défiler vers le bas de la fiche,
     // et tout bouton d'alerte a sa fenêtre <dialog id="alerte-prix"> dans la page.
     if (/href="#alerte/.test(main)) out.push(['alerte-ancre', 'lien d’alerte vers une ancre (la page défile au lieu d’ouvrir la fenêtre)'])
-    if (/data-ouvre-alerte/.test(html) && !/<dialog[^>]*id="alerte-prix"/.test(html)) out.push(['alerte-ancre', 'bouton d’alerte sans fenêtre <dialog id="alerte-prix">'])
+  }
+  // Tout bouton d'alerte, sur toute page (classements de Quel Robot Tondeuse : une fenêtre par robot, 11/12/2026), a sa
+  // fenêtre : sans valeur, <dialog id="alerte-prix"> ; avec une valeur, le <dialog data-cle="<valeur>">.
+  for (const m of html.matchAll(/data-ouvre-alerte(?:="([^"]*)")?/g)) {
+    const v = m[1] ?? ''
+    const ok = v ? html.includes(`data-cle="${v}"`) : /<dialog[^>]*id="alerte-prix"/.test(html)
+    if (!ok) out.push(['alerte-ancre', `bouton d’alerte « ${v || 'fiche'} » sans sa fenêtre <dialog>`])
   }
   const zones = [html.match(/<header[\s>][\s\S]*?<\/header>/i)?.[0] ?? '', main, html.match(/<footer[\s>][\s\S]*?<\/footer>/i)?.[0] ?? '']
   for (const z of zones) {
