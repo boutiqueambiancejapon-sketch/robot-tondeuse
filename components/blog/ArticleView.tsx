@@ -63,11 +63,9 @@ type Props = {
   note?: ReactNode
   /** Duels : radar à 2 tracés et seules différences (DuelArticle), sous la carte « Notre choix ». */
   duel?: ReactNode
-  /** Robot dont la fenêtre d'alerte prix est sur la page : bouton cloche dans la barre d'achat collante. */
-  alerte?: { id: string; libelle: string }
 }
 
-export function ArticleView({ slug, meta, catLabel, toc, related, children, after, produits = [], radar, note, duel, alerte }: Props) {
+export function ArticleView({ slug, meta, catLabel, toc, related, children, after, produits = [], radar, note, duel }: Props) {
   const authorSlug = niche.author.slug || 'auteur'
   const authorName = niche.author.name || 'Auteur'
   // Ligne d'achat du haut et barre du bas : seulement sur les guides d'achat et les comparatifs (D8).
@@ -147,7 +145,7 @@ export function ArticleView({ slug, meta, catLabel, toc, related, children, afte
       </div>
 
       {/* Seul élément collé en bas de l'écran. Dans <main> : les styles V2 ne valent que sous .v2. */}
-      {buyLinks ? <StickyCTA items={buyLinks} message={meta.stickyCtaMessage} alerte={alerte} /> : null}
+      {buyLinks ? <StickyCTA items={buyLinks} message={meta.stickyCtaMessage} /> : null}
     </main>
   )
 }

@@ -3,15 +3,13 @@
  * prix du jour daté, « L'essentiel en 30 secondes » et détail du barème (tasks/collections-v1.md § 3 ter).
  * Server Component, sans JavaScript ni animation. Les ids note-resume et essentiel-liste servent au speakable.
  */
-import type { ReactNode } from 'react'
 import type { FicheNote } from '@/lib/fiche-note'
 import { dateFr } from '@/lib/fiche-note'
 import { CONFIANCE_MIN_NOTE, noteFr } from '@/lib/note-objective'
 
 const nf = new Intl.NumberFormat('fr-FR')
 
-/** `alerte` : bouton « Être prévenu d'une baisse de prix », posé juste sous le prix du jour (components/alertes/AlerteQrt.tsx). */
-export function NoteFiche({ fiche, alerte }: { fiche: FicheNote; alerte?: ReactNode }) {
+export function NoteFiche({ fiche }: { fiche: FicheNote }) {
   const { note, rang, offres, essentiel, nom, robot } = fiche
   const jour = offres.find((o) => o.prix !== null && o.date !== null) as { prix: number; date: string; marchand: string } | undefined
   return (
@@ -45,7 +43,6 @@ export function NoteFiche({ fiche, alerte }: { fiche: FicheNote; alerte?: ReactN
           </span>
         ) : null}
       </p>
-      {alerte}
       <p className="note-conf">
         Confiance {note.confiance} %{note.manques.length ? ` : ${note.manques.join(', ')}` : ' : toutes les caractéristiques du barème sont publiées'}.
         {' '}{note.note !== null ? `Note calculée sur la fiche de ${robot.marque}, sans essai.` : `Données lues sur la fiche de ${robot.marque}.`}

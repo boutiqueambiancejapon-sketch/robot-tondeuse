@@ -11,7 +11,6 @@ import { ficheNote } from '@/lib/fiche-note'
 import { toGo } from '@/lib/go'
 import { releveAmazonValide } from '@/lib/photos-produits'
 import { BASE, hrefRobot } from '@/lib/server/avis-base'
-import { photoProduit } from '@/lib/server/photos-produits'
 import { addAffiliateTag } from '@/lib/utils/affiliate'
 import { profilC } from '@/lib/gc/profil'
 import { siteActif } from '@/niches'
@@ -55,7 +54,7 @@ export function produitsAlerte(maintenant = Date.now()): ProduitAlerte[] {
       const a = rel.produits[r.id]
       if (amazonFrais && a?.prix && r.asin) offres.push({ prix: a.prix, marchand: 'Amazon', go: toGo(addAffiliateTag(`https://www.amazon.fr/dp/${r.asin}`)), date: rel.releve.slice(0, 10) })
       offres.sort((x, y) => x.prix - y.prix)
-      return [{ id: r.id, nom: fiche.nom, href, note: fiche.note.note, categorie: 'robots', marque: r.marque ?? null, meilleur: offres[0] ?? null, photo: photoProduit(r.id)?.src ?? null }]
+      return [{ id: r.id, nom: fiche.nom, href, note: fiche.note.note, categorie: 'robots', marque: r.marque ?? null, meilleur: offres[0] ?? null, photo: null }]
     })
   }
   cache = { t: maintenant, liste }

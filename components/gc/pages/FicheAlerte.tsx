@@ -20,34 +20,13 @@ export const alerteEmailFiche = alertePrixVisible
 export const libelleAlerte = (id: string, court = false) =>
   alerteEmailFiche(id) ? (court ? 'Alerte prix' : 'Être prévenu d’une baisse de prix') : court ? 'Suivre le prix' : 'Suivre le prix de ce modèle'
 
-/** `cle`, `principale`, `classe` : voir AlerteModale (plusieurs fenêtres sur une page, habillage du gabarit). */
-export function FicheAlerte({
-  id,
-  nom,
-  img,
-  prix,
-  marchand,
-  date,
-  cle,
-  principale,
-  classe,
-}: {
-  id: string
-  nom: string
-  img: string | null
-  prix: number
-  marchand: string
-  date: string
-  cle?: string
-  principale?: boolean
-  classe?: string
-}) {
+export function FicheAlerte({ id, nom, img, prix, marchand, date }: { id: string; nom: string; img: string | null; prix: number; marchand: string; date: string }) {
   const email = alerteEmailFiche(id)
   const p = email ? produitAlerte(id)?.meilleur : null
   const e = siteActif.email
   const jourPrix = p ?? { prix, marchand, date }
   return (
-    <AlerteModale titre={email ? 'Alerte prix' : 'Suivre le prix'} produit={p ? id : undefined} marchand={p?.marchand} cle={cle} principale={principale} classe={classe}>
+    <AlerteModale titre={email ? 'Alerte prix' : 'Suivre le prix'} produit={p ? id : undefined} marchand={p?.marchand}>
       <div className="alerte-modale-produit">
         {img && <Image src={img} alt="" width={56} height={56} unoptimized />}
         <div>

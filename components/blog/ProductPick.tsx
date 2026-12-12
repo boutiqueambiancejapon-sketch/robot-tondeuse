@@ -1,4 +1,3 @@
-import type { ReactNode } from 'react'
 import Image from 'next/image'
 import { AffiliateLink } from '@/components/ui/AffiliateLink'
 import { amazonHref } from '@/lib/utils/affiliate'
@@ -16,12 +15,10 @@ type Props = {
   image?: string
   badge?: string
   hook?: string
-  /** Bouton « Alerte prix » (classements et guides de Quel Robot Tondeuse), sous le prix. */
-  alerte?: ReactNode
 }
 
 /** Encart produit d'un article : photo, nom, prix indicatif et bouton marchand. Sans état, utilisable partout. */
-export function ProductPick({ name, price, url, image, badge, hook, alerte }: Props) {
+export function ProductPick({ name, price, url, image, badge, hook }: Props) {
   // Si le même robot est aussi dans un flux Cdiscount ou Fnac, un bouton par vendeur, avec le prix relevé.
   const autres = offresRelevees(name)
   return (
@@ -41,7 +38,6 @@ export function ProductPick({ name, price, url, image, badge, hook, alerte }: Pr
         <div className="buy-prices">
           <PriceRows name={name} amazonUrl={url} amazonPrice={price} />
           <p className="dated">{MENTION_PRIX}</p>
-          {alerte}
         </div>
       ) : (
         <>
@@ -52,7 +48,6 @@ export function ProductPick({ name, price, url, image, badge, hook, alerte }: Pr
             </AffiliateLink>
           </div>
           <p className="dated">{MENTION_PRIX}</p>
-          {alerte}
         </>
       )}
     </aside>

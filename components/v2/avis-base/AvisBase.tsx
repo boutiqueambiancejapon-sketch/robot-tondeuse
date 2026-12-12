@@ -4,7 +4,7 @@
  * mauvais choix, alternatives, questions, auteur. Server Component : tout se lit sans JavaScript. Aucun essai affirmé.
  */
 import { PageTitle } from '@/components/v2/PageTitle'
-import { BoutonAlerteAvis, FenetreAlerteQrt } from '@/components/alertes/AlerteQrt'
+import { AlertePrix } from '@/components/alertes/Alertes'
 import { AuthorByline } from '@/components/ui/AuthorByline'
 import { ArticleEnd } from '@/components/blog/ArticleEnd'
 import { NoteFiche } from '@/components/v2/note/NoteFiche'
@@ -81,7 +81,7 @@ export function AvisBase({ d }: { d: DonneesAvis }) {
         {g ? <p>{introGamme(g.nom, g.robots).join(' ')}</p> : null}
         <PhotoFiche produit={d.photo} />
         {g ? <VariantesGamme robots={g.robots} slug={g.slug} /> : null}
-        <NoteFiche fiche={d.fiche} alerte={<BoutonAlerteAvis id={r.id} />} />
+        <NoteFiche fiche={d.fiche} />
         <JardinFiche robots={versions.map((x) => ({ id: x.id, nom: x.id === r.id ? nom : nomRobot(x), surface_m2: x.surface_m2, pente_pct: x.pente_pct }))} />
 
         <section className="art-sec" aria-labelledby="offres-titre">
@@ -90,7 +90,7 @@ export function AvisBase({ d }: { d: DonneesAvis }) {
           </h2>
           <OffresMarchands offres={d.offres} place="avis-base-offres" />
         </section>
-        <FenetreAlerteQrt id={r.id} principale />
+        <AlertePrix id={r.id} />
 
         <RadarFiche robots={versions} />
 

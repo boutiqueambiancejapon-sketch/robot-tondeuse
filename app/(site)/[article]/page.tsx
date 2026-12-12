@@ -23,10 +23,7 @@ import { RadarFiche } from '@/components/v2/radar/RadarFiche'
 import { ficheNote } from '@/lib/fiche-note'
 import { jsonLdProduit } from '@/lib/jsonld-produit'
 import { NoteFiche } from '@/components/v2/note/NoteFiche'
-import { OffresFlash } from '@/components/alertes/Alertes'
-import { alerteAvis, alertesCartes, BoutonAlerteAvis, FenetreAlerteQrt, robotDuNom } from '@/components/alertes/AlerteQrt'
-import { libelleAlerte } from '@/components/gc/pages/FicheAlerte'
-import { wording } from '@/components/blog/sticky-wording'
+import { AlertePrix, OffresFlash } from '@/components/alertes/Alertes'
 import { getProduct } from '@/lib/products'
 import { siteActif } from '@/niches'
 import { estClassement, metaClassement, PageClassement, slugsClassement } from './classement-modele'
@@ -140,27 +137,11 @@ export default async function StandaloneArticlePage({ params }: { params: Params
 
   const { meta, content } = data
   const toc = extractToc(content)
+  const { body, end } = await compileArticle(content, meta)
+
   const robots = robotsDeLaFiche(meta.base)
   // Note sur 10 et données Product : toutes les fiches reliées à la base (accord du propriétaire, 28/11/2026).
   const fiche = robots[0] ? ficheNote(robots[0], CATALOGUE) : null
-  const cites = produitsCites(content)
-  // Alerte prix (11/12/2026) : fenêtre principale de l'avis, et une fenêtre par robot des encarts (alerte e-mail ouverte).
-  const avis = alerteAvis(fiche?.robot.id)
-  const cartes = alertesCartes(cites.map((c) => c.name))
-  const fenetres = cartes.filter((id) => id !== avis)
-  const { body, end } = await compileArticle(content, meta, cartes)
-  // Barre collante : le robot de l'avis, sinon celui du premier lien marchand s'il a sa fenêtre sur la page.
-  const premier = meta.stickyCta?.[0]
-  const idBarre = avis ?? (premier ? robotDuNom(wording(premier.label, meta.stickyCtaMessage).title) : null)
-  const alerteBarre = idBarre && (idBarre === avis || cartes.includes(idBarre)) ? { id: idBarre, libelle: libelleAlerte(idBarre) } : undefined
-  const modales = (
-    <>
-      {avis ? <FenetreAlerteQrt id={avis} principale /> : null}
-      {fenetres.map((id) => (
-        <FenetreAlerteQrt key={id} id={id} />
-      ))}
-    </>
-  )
   const imageProduit = fiche ? getProduct(fiche.robot.id)?.image : undefined
   const catLabel = CATEGORY_LABELS[meta.categorie] ?? meta.categorie
   const related = getRelatedArticles(meta.categorie, slug, 3)
@@ -227,6 +208,7 @@ export default async function StandaloneArticlePage({ params }: { params: Params
       : []),
   ]
 
+  const cites = produitsCites(content)
   const duelRobots = robotsDuDuel(slug, cites)
 
   return (
@@ -234,7 +216,7 @@ export default async function StandaloneArticlePage({ params }: { params: Params
       {jsonLd.map((schema, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       ))}
-      <ArticleView duel={duelRobots ? <DuelArticle robots={duelRobots} /> : null} produits={cites} slug={slug} meta={meta} catLabel={catLabel} toc={toc} related={related} alerte={alerteBarre} after={slug === CLASSEMENT_GLOBAL ? <>{end}<AutresFiches produits={cites} contenu={content} /><OffresFlash />{modales}</> : <>{end}{fiche ? <BlocAccessoires id={fiche.robot.id} /> : null}{modales}</>} radar={robots.length ? <RadarFiche robots={robots} /> : null} note={fiche ? <><VariantesGamme robots={robots as RobotBase[]} slug={slug} /><NoteFiche fiche={fiche} alerte={avis ? <BoutonAlerteAvis id={avis} /> : null} /><JardinFiche robots={robots.map((r) => ({ id: r.id, nom: nomRobot(r), surface_m2: r.surface_m2, pente_pct: r.pente_pct }))} /></> : null}>
+      <ArticleView duel={duelRobots ? <DuelArticle robots={duelRobots} /> : null} produits={cites} slug={slug} meta={meta} catLabel={catLabel} toc={toc} related={related} after={slug === CLASSEMENT_GLOBAL ? <>{end}<AutresFiches produits={cites} contenu={content} /><OffresFlash /></> : <>{end}{fiche ? <BlocAccessoires id={fiche.robot.id} /> : null}</>} radar={robots.length ? <RadarFiche robots={robots} /> : null} note={fiche ? <><VariantesGamme robots={robots as RobotBase[]} slug={slug} /><NoteFiche fiche={fiche} /><AlertePrix id={fiche.robot.id} /><JardinFiche robots={robots.map((r) => ({ id: r.id, nom: nomRobot(r), surface_m2: r.surface_m2, pente_pct: r.pente_pct }))} /></> : null}>
         {body}
       </ArticleView>
     </>

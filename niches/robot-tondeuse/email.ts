@@ -13,7 +13,4 @@ export const email: EmailSite = {
   produit: 'robot',
   produits: 'robots',
   genre: 'm',
-  // Couleurs du design V2 (app/v2.css, .v2) : bandeau mousse (l'icône du site, vert très sombre, s'y détache), encre,
-  // papier, blanc cassé, filet, cuivre du bouton, mousse pour la baisse.
-  habillage: { bandeau: '#2F6B3C', bandeauTexte: '#FFFEFB', fond: '#F7F3EA', carte: '#FFFEFB', texte: '#12211B', doux: '#56655B', ligne: '#DDD5C3', bouton: '#C44F23', boutonTexte: '#FFFEFB', baisse: '#2F6B3C', titre: 'Arial, Helvetica, sans-serif' },
 }
