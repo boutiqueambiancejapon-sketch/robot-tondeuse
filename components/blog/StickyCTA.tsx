@@ -13,9 +13,11 @@ type Props = {
   items?: StickyCTAItem[]
   /** Phrase d'accroche de l'article, affichée quand le lien n'a pas de nom de produit. */
   message?: string
+  /** Robot dont la fenêtre d'alerte prix est sur la page (components/alertes/AlerteQrt.tsx) : petit bouton cloche. */
+  alerte?: { id: string; libelle: string }
 }
 
-export function StickyCTA({ items, message }: Props) {
+export function StickyCTA({ items, message, alerte }: Props) {
   const [visible, setVisible] = useState(false)
 
   useEffect(() => {
@@ -37,9 +39,19 @@ export function StickyCTA({ items, message }: Props) {
         <b>{title}</b>
         <span>Lien partenaire · prix à vérifier</span>
       </div>
-      <a className="btn" href={href} rel={rel} target="_blank">
-        {button}
-      </a>
+      <div className="buybar-a">
+        {alerte ? (
+          <button type="button" className="buybar-alerte" data-ouvre-alerte={alerte.id} aria-haspopup="dialog" aria-label={alerte.libelle} title={alerte.libelle}>
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+              <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+            </svg>
+          </button>
+        ) : null}
+        <a className="btn" href={href} rel={rel} target="_blank">
+          {button}
+        </a>
+      </div>
     </div>
   )
 }
