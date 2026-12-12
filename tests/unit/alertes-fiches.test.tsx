@@ -58,4 +58,19 @@ describe('alerte prix des fiches', () => {
     // showModal : Échap et fond inerte natifs ; boucle de Tab ; clic sur le fond.
     for (const x of ['showModal', "'Tab'", 'e.target === e.currentTarget']) expect(m, x).toContain(x)
   })
+  it('garde-fou : Quel Robot Tondeuse ouvre la même fenêtre sur ses avis, ses encarts et sa barre collante (11/12/2026)', () => {
+    const page = readFileSync('app/(site)/[article]/page.tsx', 'utf8')
+    const avis = readFileSync('components/v2/avis-base/AvisBase.tsx', 'utf8')
+    for (const f of [page, avis]) {
+      expect(f).toContain('<FenetreAlerteQrt')
+      expect(f).toContain('<BoutonAlerteAvis')
+      expect(f).not.toContain('<AlertePrix ')
+    }
+    expect(readFileSync('components/blog/StickyCTA.tsx', 'utf8')).toContain('data-ouvre-alerte')
+    expect(readFileSync('components/blog/ProductCTA.tsx', 'utf8')).toContain('<BoutonAlerteCarte')
+    // Une fenêtre par robot : chacune répond à sa clé (data-cle), la principale garde id="alerte-prix".
+    const m = readFileSync('components/gc/AlerteModale.tsx', 'utf8')
+    expect(m).toContain('data-cle={cle}')
+    expect(m).toContain('`${ANCRE}-${cle}`')
+  })
 })

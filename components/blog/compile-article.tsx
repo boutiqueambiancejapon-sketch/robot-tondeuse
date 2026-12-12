@@ -11,12 +11,14 @@ import { chooseEncarts, isMerchantUrl } from '@/lib/utils/encarts'
 import type { PageType } from '@/lib/utils/page-type'
 import { pieceForSlug } from '@/lib/utils/pieces'
 import { Encart } from './Encart'
+import { ProductCTA, type ProductCTAProps } from './ProductCTA'
 import { mdxComponents } from './mdx-components'
 import type { StickyCTAItem } from './sticky-wording'
 
 type Meta = { slug: string; pageType: PageType; stickyCta?: StickyCTAItem[]; stickyCtaMessage?: string; dossier?: string }
 
-export async function compileArticle(content: string, meta: Meta): Promise<{ body: ReactNode; end: ReactNode }> {
+/** `alertes` : robots dont la fenêtre d'alerte prix est sur la page ; leur encart ProductCTA reçoit le bouton « Alerte prix ». */
+export async function compileArticle(content: string, meta: Meta, alertes: string[] = []): Promise<{ body: ReactNode; end: ReactNode }> {
   const merchant = meta.stickyCta?.find((item) => isMerchantUrl(item.url))
   // Un article d'une rubrique à dossier (robots de piscine) ne reçoit ni pièce de robot tondeuse ni calendrier du gazon.
   const horsPelouse = Boolean(meta.dossier)
@@ -29,6 +31,7 @@ export async function compileArticle(content: string, meta: Meta): Promise<{ bod
     },
     components: {
       ...mdxComponents,
+      ...(alertes.length ? { ProductCTA: (p: ProductCTAProps) => <ProductCTA {...p} alertes={alertes} /> } : {}),
       EncartMilieu: () => <Encart kind={encarts.milieu} merchant={merchant} message={meta.stickyCtaMessage} piece={piece} />,
     },
   })
