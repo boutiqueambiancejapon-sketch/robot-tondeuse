@@ -141,6 +141,8 @@ export function formuleDeListe(liste: string): string | null {
 // ---------- Produits cités ----------
 
 const echappe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+/** Premier mot porteur du libellé d'une caractéristique (« Garantie » pour « Garantie (ans) »), cherché sans casse. */
+export const sujet = (label: string): RegExp => new RegExp(`(^|[^\\p{L}])${echappe((label.match(/\p{L}{4,}/u)?.[0] ?? label).toLowerCase())}`, 'giu')
 
 /** Produits du catalogue cités dans un bloc : lien vers la fiche ou nom complet (marque + modèle). */
 export function produitsCites(texte: string, tous: ProduitA[]): ProduitA[] {
@@ -170,6 +172,9 @@ export function champGraphe(f: FichesSite, source: string, xs: ProduitA[], impos
   let best: { id: string; n: number } | null = null
   for (const c of f.caracteristiques) {
     if (!c.unite || c.id.startsWith('prix') || !ok(c.id)) continue
+    // L'unité seule ne suffit pas (« ans », « cm » reviennent partout) : le guide doit parler de la caractéristique
+    // (12/12/2026 : un graphe « garantie (ans) » posé dans « Comment enlever une tache ? »).
+    if (!(source.match(sujet(c.label)) ?? []).length) continue
     const n = (source.match(new RegExp(`(^|[^\\p{L}])${echappe(c.unite)}(?![\\p{L}])`, 'giu')) ?? []).length
     if (n >= 3 && (!best || n > best.n)) best = { id: c.id, n }
   }
@@ -198,6 +203,22 @@ type Section = { tete: Bloc[]; corps: Bloc[]; ajouts: Set<number> }
 const estVisuel = (b: Bloc) => b.type === 'jsx' && VISUELS.test(b.texte)
 
 /** Corps MDX à rythme : bandes, formules, cartes, carrousel, graphe et encadrés (voir l'en-tête du fichier). */
+/** Un bloc ajouté ne coupe jamais une phrase qui annonce sa liste (« Ensuite : » puis les étapes) : il passe après la liste. */
+export function suite(l: Bloc[]): Bloc[] {
+  const out = [...l]
+  for (let i = 1; i < out.length - 1; i++) {
+    if (out[i].type === 'jsx' && /:\s*$/.test(out[i - 1].texte) && (out[i + 1].type === 'liste' || out[i + 1].type === 'tableau')) {
+      ;[out[i], out[i + 1]] = [out[i + 1], out[i]]
+    }
+  }
+  return out
+}
+
+/** Typographie française : espace insécable avant ; : ? ! dans les paragraphes et les listes (le « ; » ne part plus seul à la ligne). */
+export function typo(l: Bloc[]): Bloc[] {
+  return l.map((b) => (b.type === 'p' || b.type === 'liste' ? { ...b, texte: b.texte.replace(/ ([;:?!])(?=\s|$)/g, '\u00a0$1') } : b))
+}
+
 export function rythmer(source: string, f: FichesSite | null, opts: OptionsRythme = {}): string {
   const bs = blocs(source)
   const intro: Bloc[] = []
@@ -238,10 +259,12 @@ export function rythmer(source: string, f: FichesSite | null, opts: OptionsRythm
   const champ = f && !/<GrapheGuide\b/.test(source) ? champGraphe(f, source, lies, opts.graphe) : null
   if (f && champ && sections.length) {
     const unite = f.caracteristiques.find((c) => c.id === champ)?.unite ?? ''
-    const compte = (s: Section) => (s.corps.map((b) => b.texte).join(' ').match(new RegExp(echappe(unite), 'gi')) ?? []).length
+    const label = f.caracteristiques.find((c) => c.id === champ)?.label ?? ''
+    const txt = (s: Section) => [...s.tete, ...s.corps].map((b) => b.texte).join(' ')
+    const compte = (s: Section) => (txt(s).match(sujet(label)) ?? []).length * 10 + (txt(s).match(new RegExp(echappe(unite), 'gi')) ?? []).length
     const s = sections.reduce((a, b) => (compte(b) > compte(a) ? b : a), sections[0])
     const ids = lies.filter((x) => valeurNum(x, champ) !== null).map((x) => x.p.id)
-    s.corps.splice(Math.min(1, s.corps.length), 0, jsx(`<GrapheGuide champ="${champ}" ids="${ids.join(',')}" />`))
+    if ((txt(s).match(sujet(label)) ?? []).length) s.corps.splice(Math.min(1, s.corps.length), 0, jsx(`<GrapheGuide champ="${champ}" ids="${ids.join(',')}" />`))
   }
 
   // 3. Au moins un bloc toutes les 2 sections : carrousel d'abord (une fois, s'il reste 3 modèles), puis cartes.
@@ -299,7 +322,7 @@ export function rythmer(source: string, f: FichesSite | null, opts: OptionsRythm
     return out
   }
 
-  const texte = (l: Bloc[]) => l.map((b) => b.texte).join('\n\n')
+  const texte = (l: Bloc[]) => typo(suite(l)).map((b) => b.texte).join('\n\n')
   const parties = [texte(casser(intro))]
   sections.forEach((s, i) => {
     parties.push(`<Bande n="${i + 1}">\n\n${texte([...s.tete, ...casser(s.corps)])}\n\n</Bande>`)
