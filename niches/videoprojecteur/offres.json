@@ -1,9 +1,9 @@
 {
- "releve": "2026-12-12T03:08Z",
+ "releve": "2026-12-12T07:08Z",
  "produits": {
   "benq-tk705i": {
    "fnac": {
-    "prix": 1297.44,
+    "prix": 1289.6,
     "url": "https://www.awin1.com/pclick.php?p=45438504947&a=1112904&m=12665",
     "nom": "Vidéoprojecteur Lifestyle DLP BenQ TK705i 4K UHD Gris",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/27/dc/b7/28826663/1505-1/tsp20261008152356/Videoprojecteur-Lifestyle-DLP-BenQ-TK705i-4K-UHD-Gris.jpg",
@@ -15,13 +15,13 @@
   },
   "benq-tk710": {
    "fnac": {
-    "prix": 1461.94,
+    "prix": 1460.91,
     "url": "https://www.awin1.com/pclick.php?p=45438666852&a=1112904&m=12665",
     "nom": "Vidéoprojecteur Gaming et Home Cinéma BenQ TK710 4K UHD Blanc",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/76/90/8d/26054774/1505-1/tsp20261102113151/Videoprojecteur-Gaming-et-Home-Cinema-BenQ-TK710-4K-UHD-Blanc.jpg",
     "ean": "4718755093548",
     "date": "2026-12-12",
-    "livraison": 0,
+    "livraison": 3.99,
     "stock": true
    }
   },
@@ -159,7 +159,7 @@
   },
   "xgimi-aura-2": {
    "fnac": {
-    "prix": 5243.17,
+    "prix": 5243.98,
     "url": "https://www.awin1.com/pclick.php?p=45438623012&a=1112904&m=12665",
     "nom": "Vidéoprojecteur Laser Xgimi Aura 2 Beige",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/6a/e9/6e/24045930/1505-1/tsp20260324185552/Videoprojecteur-Laser-Xgimi-Aura-2-Beige.jpg",
@@ -171,8 +171,8 @@
   },
   "xgimi-horizon-20": {
    "fnac": {
-    "prix": 1289,
-    "url": "https://www.awin1.com/pclick.php?p=45438717170&a=1112904&m=12665",
+    "prix": 1299,
+    "url": "https://www.awin1.com/pclick.php?p=45436233238&a=1112904&m=12665",
     "nom": "Vidéoprojecteur Xgimi Horizon 20 Gris et Noir",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/8e/b6/b7/28817038/1505-1/tsp20261209144700/Videoprojecteur-Xgimi-Horizon-20-Gris-et-Noir.jpg",
     "ean": "6935670509369",
@@ -195,7 +195,7 @@
   },
   "xgimi-horizon-s-max": {
    "fnac": {
-    "prix": 1809.46,
+    "prix": 1875.87,
     "url": "https://www.awin1.com/pclick.php?p=45438623013&a=1112904&m=12665",
     "nom": "Vidéoprojecteur Xgimi Horizon S Max 4K UHD Blanc",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/fa/bd/9d/27115002/1505-1/tsp20261008195302/Videoprojecteur-Xgimi-Horizon-S-Max-4K-UHD-Blanc.jpg",
@@ -262,18 +262,6 @@
     "ean": "6935670510051",
     "date": "2026-12-12",
     "livraison": 0,
-    "stock": true
-   }
-  },
-  "xiaomi-smart-projector-l1-pro": {
-   "fnac": {
-    "prix": 409.03,
-    "url": "https://www.awin1.com/pclick.php?p=45438623022&a=1112904&m=12665",
-    "nom": "Vidéoprojecteur Xiaomi Smart Projector L1 PRO Full HD Noir",
-    "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/f6/6b/ae/28208118/1505-1.jpg",
-    "ean": "6941812702048",
-    "date": "2026-12-12",
-    "livraison": 3.99,
     "stock": true
    }
   }
