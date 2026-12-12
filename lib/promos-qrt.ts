@@ -147,7 +147,7 @@ export function pagePromoQrt(marque: string): PagePromoQrt | null {
   const sujet = `robot tondeuse ${marque}`
   const title = `Promo ${marque} : ${pluriel(n, 'robot tondeuse', 'robots tondeuses')} au vrai prix`
   const liens = [
-    { href: `/robot-tondeuse-${kebab(marque)}`, label: `Tous les robots ${marque}` },
+    { href: `/robots-tondeuses?marque=${kebab(marque)}`, label: `Tous les robots ${marque}` },
     ...(brand ? [{ href: `/black-friday-robot-tondeuse/${brand.slug}`, label: `Black Friday ${marque}` }, { href: `/code-promo/${brand.slug}`, label: `Code promo ${marque}` }] : []),
     { href: `/${SLUG_CADEAU_QRT}`, label: 'Idée cadeau' },
     { href: '/deals', label: 'Bons plans' },
