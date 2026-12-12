@@ -10,7 +10,7 @@ import { enseignes } from '@/lib/gc/enseignes'
 import { ficheNote } from '@/lib/fiche-note'
 import { toGo } from '@/lib/go'
 import { releveAmazonValide } from '@/lib/photos-produits'
-import { BASE, hrefRobot } from '@/lib/server/avis-base'
+import { BASE, hrefsRobots } from '@/lib/server/avis-base'
 import { photoProduit } from '@/lib/server/photos-produits'
 import { addAffiliateTag } from '@/lib/utils/affiliate'
 import { profilC } from '@/lib/gc/profil'
@@ -47,8 +47,10 @@ export function produitsAlerte(maintenant = Date.now()): ProduitAlerte[] {
   } else {
     const rel = photosAmazon as ReleveQrt
     const amazonFrais = releveAmazonValide(rel.releve, maintenant)
+    // hrefsRobots lit les avis une seule fois (hrefRobot les relit à chaque robot : 50 s pour la base).
+    const hrefs = hrefsRobots(BASE.map((r) => r.id))
     liste = BASE.flatMap((r) => {
-      const href = hrefRobot(r.id)
+      const href = hrefs.get(r.id)
       if (!href) return []
       const fiche = ficheNote(r, BASE)
       const offres: PrixAlerte[] = fiche.offres.filter((o) => o.prix && o.date).map((o) => ({ prix: o.prix as number, marchand: o.marchand, go: toGo(o.url), date: (o.date as string).slice(0, 10) }))

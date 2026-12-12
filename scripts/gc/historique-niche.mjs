@@ -15,15 +15,34 @@ if (!/^[a-z0-9-]+$/.test(site ?? '')) {
   console.error('Usage : node scripts/gc/historique-niche.mjs <site> [--git]')
   process.exit(1)
 }
-const OFFRES = `niches/${site}/offres.json`
-const SORTIE = `niches/${site}/historique-prix.json`
+// Quel Robot Tondeuse (gabarit A, 12/12/2026) : relevé dans content/offres/offres.json, un prix daté par offre
+// ({ <clé>: { cdiscount: { prix, date }, fnac: … } }) ; l'historique va dans content/offres/.
+const QRT = site === 'robot-tondeuse'
+const OFFRES = QRT ? 'content/offres/offres.json' : `niches/${site}/offres.json`
+const SORTIE = QRT ? 'content/offres/historique-fnac-cdiscount.json' : `niches/${site}/historique-prix.json`
 if (!existsSync(OFFRES)) {
   console.error(`${OFFRES} absent : rien n'est écrit.`)
   process.exit(1)
 }
 
 /** Ajoute un relevé (contenu de offres.json) à l'historique, daté du jour du relevé. */
-const ajouter = (histo, r) => (r?.releve && r.produits ? ajouterReleve(histo, r.produits, r.releve.slice(0, 10), JOURS_HISTO) : histo)
+const ajouterNiche = (histo, r) => (r?.releve && r.produits ? ajouterReleve(histo, r.produits, r.releve.slice(0, 10), JOURS_HISTO) : histo)
+/** QRT : chaque offre porte sa date. Une ligne par (clé, marchand, jour) : le dernier relevé du jour remplace le précédent,
+ *  sans effacer les autres produits du même jour (une offre ancienne non rafraîchie garde sa date d'origine). */
+function ajouterQrt(histo, r) {
+  const lignes = new Map(histo.map((l) => [`${l.cle}|${l.marchand}|${l.quand}`, l]))
+  for (const [cle, parMarchand] of Object.entries(r ?? {})) {
+    for (const [marchand, o] of Object.entries(parMarchand ?? {})) {
+      if (!o?.date || typeof o.prix !== 'number' || !(o.prix > 0)) continue
+      const quand = o.date.slice(0, 10)
+      lignes.set(`${cle}|${marchand}|${quand}`, { cle, marchand, prix: o.prix, quand })
+    }
+  }
+  const dernier = [...lignes.values()].reduce((m, l) => (l.quand > m ? l.quand : m), '')
+  const limite = dernier ? new Date(Date.parse(dernier) - JOURS_HISTO * 86_400_000).toISOString().slice(0, 10) : ''
+  return [...lignes.values()].filter((l) => l.quand >= limite).sort((a, b) => a.quand.localeCompare(b.quand) || a.cle.localeCompare(b.cle) || a.marchand.localeCompare(b.marchand))
+}
+const ajouter = QRT ? ajouterQrt : ajouterNiche
 
 let histo = []
 if (mode === '--git') {

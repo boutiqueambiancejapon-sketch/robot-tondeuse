@@ -10,6 +10,8 @@ import { PISCINE_DOSSIER } from '@/lib/utils/piscine'
 import { PRODUIT_SLUGS } from '@/lib/comparateur'
 import { avisBaseIndexables } from '@/lib/server/avis-base'
 import { marquesIndexables } from '@/lib/server/marques-base'
+import { pageCadeauQrt, pagesPromoQrt } from '@/lib/promos-qrt'
+import { cheminCarteReponse } from '@/lib/gc/carte-reponse'
 import { PROMO_BRANDS, PROMOS_CHECKED_AT, getBlackFridayBrands } from '@/lib/promos'
 
 const SITE_URL =
@@ -107,6 +109,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   )
   for (const brand of PROMO_BRANDS) {
     entries.push({ url: `${SITE_URL}/code-promo/${brand.slug}`, lastModified: new Date(brand.checkedAt), changeFrequency: 'weekly', priority: 0.6 })
+  }
+  // Promo + marque et Idée cadeau (lib/promos-qrt.ts, 12/12/2026) : pages indexables seulement.
+  for (const p of [...pagesPromoQrt(), pageCadeauQrt()].filter((x) => x.indexable)) {
+    entries.push({ url: `${SITE_URL}/${p.slug}`, lastModified: now, changeFrequency: 'daily', priority: 0.7, images: [`${SITE_URL}${cheminCarteReponse(p.slug)}`] })
   }
   for (const brand of getBlackFridayBrands()) {
     entries.push({ url: `${SITE_URL}/black-friday-robot-tondeuse/${brand.slug}`, lastModified: new Date(brand.checkedAt), changeFrequency: 'weekly', priority: 0.6 })

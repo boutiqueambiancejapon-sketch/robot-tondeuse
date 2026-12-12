@@ -52,4 +52,21 @@
     &.fiche-print .season { background: none; padding: 0; grid-template-columns: minmax(0, 1fr); }
     &.fiche-print .season img { display: none; }
   }
+
+  /* Pages Promo + marque et Idée cadeau (lib/promos-qrt.ts, 12/12/2026). */
+  .promo-chapo { font-size: 18px; line-height: 1.55; margin: 0; }
+  .promo-bref { background: var(--sage); border-radius: var(--r); padding: 16px 18px; }
+  .promo-eti { font-family: var(--f-d); font-weight: 700; margin: 0 0 8px; }
+  .promo-bref ul { list-style: none; margin: 0; padding: 0; }
+  .promo-bref li { position: relative; padding-left: 20px; line-height: 1.5; }
+  .promo-bref li + li { margin-top: 8px; }
+  .promo-bref li::before { content: ''; position: absolute; left: 2px; top: 0.55em; width: 8px; height: 8px; border-radius: 50%; background: var(--moss); }
+  .promo-pastilles { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .promo-pastilles a { display: inline-block; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--white); color: var(--ink); text-decoration: none; font-size: 15px; }
+  .promo-pastilles a:hover { border-color: var(--moss); }
+  .promo-carte img { display: block; width: 100%; height: auto; border-radius: var(--r); }
+  .promo-bande { background: var(--sage-2); border-radius: var(--r); padding: 18px; }
+  .promo-bande p { margin: 8px 0 0; line-height: 1.55; }
+  .promo-cards .alerte-ouvre-carte { margin: 0 12px 12px; }
+  @media (min-width: 720px) { .promo-cards { grid-template-columns: repeat(3, 1fr); } }
 }

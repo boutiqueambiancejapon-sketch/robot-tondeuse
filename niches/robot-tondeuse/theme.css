@@ -3,3 +3,15 @@
  * app/globals.css (:root) : ce fichier ne surcharge donc rien. Un autre site met ici ses propres variables,
  * et seulement des variables (voir niches/_modele/theme.css).
  */
+
+/* Cartes réponse (/img/reponse, pages Promo et Idée cadeau, 12/12/2026) : fond forêt de l'Atelier Vert au lieu de la nuit
+ * par défaut du moteur (lue par paletteSite, lib/gc/carte-reponse.ts ; sans effet sur les pages). */
+:root {
+  --c-nuit: #12211b;
+  --c-nuit-2: #17301f;
+  --c-nuit-3: #2f6b3c;
+  --c-sur-nuit: #e3ecd9;
+  --c-mais: #c6f26b;
+  --c-mais-clair: #cfdec3;
+  --c-blanc: #f7f3ea;
+}

@@ -145,7 +145,13 @@ export type SiteC = {
    * pour les marques listées (ids de `marques`, lancement progressif), hub Black Friday, et « Idée cadeau » par budget
    * (paliers en euros) et par profil (une page d'usage existante + la phrase et la question de la FAQ).
    */
-  promos?: { marques: string[]; cadeau?: { budgets: number[]; profils: { nom: string; usage: string; phrase: string; question: string; lien: string }[] } }
+  promos?: {
+    marques: string[]
+    /** Ce qui décide du bon modèle, au pluriel (« la pièce, le recul et l’usage ») : page Black Friday. */
+    criteres?: string
+    /** Textes propres à la niche (aucun texte de niche dans lib/gc/promos.ts) : profils résumés pour la méta, section « Comment choisir ». */
+    cadeau?: { budgets: number[]; motsProfils: string; choisir: SectionC; profils: { nom: string; usage: string; phrase: string; question: string; lien: string }[] }
+  }
   /** Ce qui change d'une niche à l'autre dans les composants (lib/gc/profil.ts) ; sans lui, profil du vidéoprojecteur. */
   profil?: import('./profil').ProfilC
 }
