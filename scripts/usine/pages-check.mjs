@@ -114,7 +114,7 @@ export function controler(html) {
   // fenêtre : sans valeur, <dialog id="alerte-prix"> ; avec une valeur, le <dialog data-cle="<valeur>">.
   // Attribut HTML seulement (espace devant, guillemet après le =) : pas les données React de la page (\"data-ouvre-alerte\":…).
   for (const m of html.matchAll(/\sdata-ouvre-alerte="([^"]*)"/g)) {
-    const v = m[1]
+    const v = m[1] === 'true' ? '' : m[1]
     const ok = v ? html.includes(`data-cle="${v}"`) : /<dialog[^>]*id="alerte-prix"/.test(html)
     if (!ok) out.push(['alerte-ancre', `bouton d’alerte « ${v || 'fiche'} » sans sa fenêtre <dialog>`])
   }

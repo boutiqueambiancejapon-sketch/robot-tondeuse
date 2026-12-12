@@ -54,7 +54,10 @@ export function AlerteModale({
     const clic = (e: MouseEvent) => {
       const b = (e.target as HTMLElement).closest<HTMLElement>('[data-ouvre-alerte]')
       if (!b) return
-      const v = b.getAttribute('data-ouvre-alerte') ?? ''
+      // React écrit un attribut booléen `data-ouvre-alerte` sous la forme « true » (boutons des fiches du gabarit C) :
+      // « true » ou vide = bouton sans clé, pour la fenêtre principale (incident du 12/12/2026 sur la literie).
+      const brut = b.getAttribute('data-ouvre-alerte') ?? ''
+      const v = brut === 'true' ? '' : brut
       if (!(v === (cle ?? '') || (idFenetre === ANCRE && v === ''))) return
       e.preventDefault()
       ouvrir(b)
