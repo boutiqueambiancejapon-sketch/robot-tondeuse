@@ -23,7 +23,7 @@ const csp = [
 ].join('; ')
 
 // Pages propres à Quel Robot Tondeuse : fermées (404) sur les autres sites du moteur, qui ne servent que leurs pages.
-const PAGES_QRT = ['auteurs', 'black-friday-robot-tondeuse', 'blog', 'calculateur-rentabilite-robot-tondeuse', 'calendrier-du-gazon', 'choisir', 'code-promo', 'comparatifs', 'comparer', 'deals', 'fiche-hivernage-robot-tondeuse', 'marques', 'quiz', 'robot-piscine', 'robots-tondeuses', 'simulateur', 'superficie']
+const PAGES_QRT = ['auteurs', 'black-friday-robot-tondeuse', 'blog', 'calculateur-rentabilite-robot-tondeuse', 'calendrier-du-gazon', 'choisir', 'code-promo', 'comparatifs', 'comparer', 'deals', 'fiche-hivernage-robot-tondeuse', 'idee-cadeau-robot-tondeuse', 'marques', 'promo-husqvarna', 'promo-mammotion', 'promo-segway-navimow', 'quiz', 'robot-piscine', 'robots-tondeuses', 'simulateur', 'superficie']
 const QRT = SITE === 'robot-tondeuse'
 
 // Redirections propres aux autres sites du moteur. Vidéoprojecteur (06/12/2026) : deux listes devenues des pages hub

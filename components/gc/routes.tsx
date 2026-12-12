@@ -31,6 +31,7 @@ import { pagePrixC } from '@/lib/gc/prix'
 import { couvertureDe } from '@/lib/gc/couvertures'
 import { pagesPromoC, type PagePromoC } from '@/lib/gc/promos'
 import { CadeauC, PromoC } from './pages/Promos'
+import { cartesPromosQrt } from '@/lib/promos-qrt'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? `https://${niche.domain}`
 /** Image de partage d'une page à carte réponse (format large) : une seule construction pour toutes les pages. */
@@ -264,7 +265,8 @@ type CarteDePageC = { slug: string; chemin: string; carte: CarteReponse }
 let cartesMemo: CarteDePageC[] | null = null
 export const cartesReponseC = (): CarteDePageC[] => (cartesMemo ??= listerCartesReponseC())
 function listerCartesReponseC(): CarteDePageC[] {
-  if (!gabaritC) return []
+  // Quel Robot Tondeuse (gabarit A) : cartes des pages Promo + marque et Idée cadeau (lib/promos-qrt.ts, 12/12/2026).
+  if (!gabaritC) return siteActif.id === 'robot-tondeuse' ? cartesPromosQrt() : []
   const { c, f } = gabaritC
   const guides = guidesC().flatMap((g) => {
     const carte = carteReponseDe(g.carteReponse)

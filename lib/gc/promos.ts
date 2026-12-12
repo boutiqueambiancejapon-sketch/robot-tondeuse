@@ -42,8 +42,14 @@ const mediane = (xs: number[]) => {
   return t.length % 2 ? t[m]! : (t[m - 1]! + t[m]!) / 2
 }
 const arrondi = (n: number) => Math.round(n * 100) / 100
-const NOMS_MARCHANDS: Record<string, string> = { fnac: 'Fnac', cdiscount: 'Cdiscount' }
-export const nomMarchand = (m: string) => NOMS_MARCHANDS[m] ?? m
+/** Nom affiché d'un marchand de l'historique (« fnac » → « Fnac ») : aucun marchand écrit en dur, ils viennent des relevés. */
+export const nomMarchand = (m: string) => (m ? `${m[0]!.toUpperCase()}${m.slice(1)}` : m)
+/** Marchands présents dans un historique de prix, noms affichés, ordre alphabétique. */
+export const marchandsSuivis = (h: LigneHistorique[]) => [...new Set(h.map((l) => nomMarchand(l.marchand)))].sort()
+/** « a, b et c ». */
+export const etFr = (xs: string[]) => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} et ${xs[xs.length - 1]}` : (xs[0] ?? ''))
+/** « à la Fnac et chez Cdiscount » : les marchands suivis par le site, avec leur préposition. */
+export const chezSuivis = (h: LigneHistorique[]) => etFr(marchandsSuivis(h).map(chez)) || 'chez les marchands suivis'
 
 // ── Calendrier ───────────────────────────────────────────────────────────────────────────────────────────────────
 /** Black Friday d'une année : le lendemain du 4e jeudi de novembre (Thanksgiving) ; Cyber Monday : 3 jours après. */
@@ -117,7 +123,8 @@ export function prixBF(h: LigneHistorique[], id: string, bf: { semaine: [string,
 export type LignePromo = { x: ProduitA; offre: OffreV2 | null; suivi: Suivi | null; bf: { prix: number; jour: string; marchand: string } | null }
 
 /** Jour de référence : le dernier relevé Fnac/Cdiscount (heure du flux), sinon le dernier jour de l'historique. */
-export const jourReference = (f: FichesSite) => (f.heures?.Fnac ?? f.heures?.Cdiscount ?? (f.historique ?? []).map((l) => l.quand).sort().pop() ?? new Date().toISOString()).slice(0, 10)
+export const jourReference = (f: FichesSite) =>
+  (marchandsSuivis(f.historique ?? []).map((m) => f.heures?.[m]).find(Boolean) ?? (f.historique ?? []).map((l) => l.quand).sort().pop() ?? new Date().toISOString()).slice(0, 10)
 /** Premier jour de l'historique des prix du site. */
 export const debutSuivi = (f: FichesSite) => (f.historique ?? []).map((l) => l.quand.slice(0, 10)).sort()[0] ?? null
 
@@ -215,7 +222,7 @@ export function pagePromoMarque(c: SiteC, f: FichesSite, id: string): PagePromoC
     {
       h2: `Offre flash ${m.nom} : comment repérer une vraie baisse ?`,
       p: [
-        `Une offre flash ou un « deal » ${m.nom} affiche souvent un prix barré choisi par le vendeur. Le site compare plutôt le prix du jour à la médiane des prix qu’il a relevés lui-même à la Fnac et chez Cdiscount sur les ${JOURS_PERIODE} jours précédents.`,
+        `Une offre flash ou un « deal » ${m.nom} affiche souvent un prix barré choisi par le vendeur. Le site compare plutôt le prix du jour à la médiane des prix qu’il a relevés lui-même ${chezSuivis(f.historique ?? [])} sur les ${JOURS_PERIODE} jours précédents.`,
         `Une baisse n’est retenue qu’à partir de ${Math.round(BAISSE_MIN * 100)} % sous ce prix habituel, et après ${JOURS_MIN_SUIVI} jours de relevés. Le prix Amazon est affiché le jour même mais n’entre pas dans l’historique : les règles du Partenariat Amazon limitent sa conservation à 24 heures.`,
       ],
     },
@@ -242,7 +249,6 @@ export function pagePromoMarque(c: SiteC, f: FichesSite, id: string): PagePromoC
   const retenir = [
     b.phraseBaisses,
     ...(moins ? [`Le moins cher : ${moins.x.nom} à ${euros(moins.offre!.prix!)} ${ou(moins.offre!)}.`] : []),
-    ...(b.debut ? [`Prix Fnac et Cdiscount suivis chaque jour depuis le ${dateLongue(b.debut)} ; prix Amazon du jour seulement.`] : []),
     `Aucun code promo publié : le site ne relève que des prix.`,
   ]
   return {
@@ -251,8 +257,8 @@ export function pagePromoMarque(c: SiteC, f: FichesSite, id: string): PagePromoC
     title: title.length <= 65 ? title : `Promo ${m.nom} : le vrai prix de ${pluriel(items.length, un, des)}`.slice(0, 65),
     h1: `Promo ${m.nom}`,
     question: `Où trouver un ${sujet} en promo ?`,
-    description: `Promo ${m.nom} : prix du jour des ${pluriel(items.length, un, des)} chez Amazon, Fnac et Cdiscount, comparés à leur prix habituel. Sans faux prix barré.`.slice(0, 160),
-    chapo: `Les deals et offres flash ${m.nom} se jugent au prix payé les semaines d’avant, pas au prix barré du vendeur. Voici ${n > 1 ? `les ${n} modèles notés` : 'le modèle noté'} de la marque, avec le prix relevé ce jour et celui des jours précédents.`,
+    description: `Promo ${m.nom} : prix du jour des ${pluriel(items.length, un, des)} chez chaque marchand, comparés à leur prix habituel. Sans faux prix barré.`.slice(0, 160),
+    chapo: `Voici ${n > 1 ? `les ${n} modèles notés` : 'le modèle noté'} de ${m.nom}, avec le prix relevé ce jour chez chaque marchand. Le tableau le compare au prix payé les semaines d’avant : une offre flash ne compte que si elle passe nettement dessous.`,
     reponse,
     retenir,
     marque: { id: m.id, nom: m.nom },
@@ -263,7 +269,7 @@ export function pagePromoMarque(c: SiteC, f: FichesSite, id: string): PagePromoC
     carte: {
       question: `Où trouver un ${sujet} en promo ?`.slice(0, 90),
       reponse: b.baisses.length ? `${pluriel(b.baisses.length, 'vraie baisse')} ce jour` : 'Aucune vraie baisse ce jour',
-      detail: moins ? `Le moins cher : ${moins.x.nom} à ${euros(moins.offre!.prix!)}, ${chez(moins.offre!.marchand)}`.slice(0, 110) : `Prix suivis chaque jour chez la Fnac et Cdiscount`,
+      detail: moins ? `Le moins cher : ${moins.x.nom} à ${euros(moins.offre!.prix!)}, ${chez(moins.offre!.marchand)}`.slice(0, 110) : `Prix suivis chaque jour ${chezSuivis(f.historique ?? [])}`.slice(0, 110),
       source: `Relevé du ${b.jour.slice(8, 10)}/${b.jour.slice(5, 7)}`,
     },
     indexable: n >= MIN_NOTES_MARQUE,
@@ -274,7 +280,7 @@ export function pagePromoMarque(c: SiteC, f: FichesSite, id: string): PagePromoC
 function dernierBF(f: FichesSite, l: LignePromo[], dernier: ReturnType<typeof blackFriday>) {
   const avec = l.filter((x) => x.bf)
   const debut = debutSuivi(f)
-  if (avec.length) return { avec, phrase: `Pendant la semaine du Black Friday ${dernier.annee} (du ${dateLongue(dernier.semaine[0]).replace(/ \d{4}$/, '')} au ${dateLongue(dernier.semaine[1])}), le site a relevé ${pluriel(avec.length, 'prix', 'prix')} à la Fnac et chez Cdiscount : ils sont dans le tableau.` }
+  if (avec.length) return { avec, phrase: `Pendant la semaine du Black Friday ${dernier.annee} (du ${dateLongue(dernier.semaine[0]).replace(/ \d{4}$/, '')} au ${dateLongue(dernier.semaine[1])}), le site a relevé ${pluriel(avec.length, 'prix', 'prix')} ${chezSuivis(f.historique ?? [])} : ils sont dans le tableau.` }
   return { avec, phrase: debut ? `Le site suit les prix depuis le ${dateLongue(debut)}, après le Black Friday ${dernier.annee} : il n’a relevé aucun prix de ce Black Friday et n’en cite aucun. Les prix du Black Friday ${dernier.annee + 1} seront relevés chaque jour.` : `Le site n’a encore relevé aucun prix de Black Friday.` }
 }
 
@@ -359,7 +365,7 @@ export function pageBF(c: SiteC, f: FichesSite): PagePromoC | null {
     lignes: l,
     sections: [
       { h2: `Que valent les prix du dernier Black Friday ?`, p: [d.phrase, `Une baisse n’est retenue qu’à ${Math.round(BAISSE_MIN * 100)} % ou plus sous la médiane des prix relevés sur les ${JOURS_PERIODE} jours précédents.`] },
-      { h2: `Comment préparer le Black Friday d’un ${un} ?`, p: [`Choisissez le modèle avant la date : la pièce, le recul et l’usage décident du bon ${un}, pas la remise. Notez son prix habituel dans le tableau, puis posez une alerte prix sur sa fiche.`, `Le jour venu, comparez le prix final, livraison comprise, chez chaque marchand.`] },
+      { h2: `Comment préparer le Black Friday d’un ${un} ?`, p: [`Choisissez le modèle avant la date : ${c.promos?.criteres ?? 'l’usage'} décident du bon ${un}, pas la remise. Notez son prix habituel dans le tableau, puis posez une alerte prix sur sa fiche.`, `Le jour venu, comparez le prix final, livraison comprise, chez chaque marchand.`] },
     ],
     faq: [
       { q: `Quand a lieu le Black Friday ${prochain.annee} ?`, r: `Le ${dateJour(prochain.date)}, lendemain de Thanksgiving aux États-Unis. Le Cyber Monday suit le ${dateJour(prochain.cyberMonday)}.` },
@@ -419,7 +425,7 @@ export function pageCadeau(c: SiteC, f: FichesSite): (PagePromoC & { budgets: Gr
     title: `Idée cadeau ${un} : ${pluriel(budgets.length, 'budget')} et ${pluriel(profils.length, 'profil')}`,
     h1: `Idée cadeau ${un}`,
     question: `Quel ${un} offrir ?`,
-    description: `Idée cadeau ${un} : les mieux notés à moins de ${k.budgets.map((x) => euros(x)).join(', ').replace(/, ([^,]*)$/, ' et $1')}, et pour ${pluriel(profils.length, 'profil')} (jeux, films, petite pièce, voyage). Prix du jour.`.slice(0, 160),
+    description: `Idée cadeau ${un} : les mieux notés à moins de ${k.budgets.map((x) => euros(x)).join(', ').replace(/, ([^,]*)$/, ' et $1')}, et pour ${pluriel(profils.length, 'profil')} (${k.motsProfils}). Prix du jour.`.slice(0, 160),
     chapo: `Offrir un ${un}, c’est d’abord deviner la pièce et l’usage de la personne. Cette page part de son profil et de votre budget, puis renvoie vers la fiche complète de chaque modèle.`,
     reponse: top ? `Sous ${euros(plafond)}, le mieux noté au prix du jour est ${lu(top)}.${sommet && sommet.p.id !== top.p.id ? ` Le mieux noté tous prix confondus : ${lu(sommet)}.` : ''} Puis ${pluriel(budgets.length, 'tranche')} de prix et ${pluriel(profils.length, 'profil')}, modèles notés seulement.` : `Les modèles notés par le site, rangés par budget et par profil.`,
     retenir: [...budgets.map((g) => `${g.titre} : ${g.items[0]!.nom} (${noteFr(g.items[0]!.note.note!)}/10, ${euros(prixJour(f, g.items[0]!)!)})${prixJour(f, g.items[0]!)! >= plafond ? ', juste au-dessus' : ''}.`), `Prix relevés le ${dateLongue(jour)} ; délai et stock à vérifier chez le marchand.`],
@@ -427,7 +433,7 @@ export function pageCadeau(c: SiteC, f: FichesSite): (PagePromoC & { budgets: Gr
     items: all,
     lignes: [],
     sections: [
-      { h2: `Comment choisir un ${un} à offrir ?`, p: [`Trois questions suffisent : où sera-t-il utilisé (salon, chambre, dehors), à quelle distance du mur, et pour quoi faire (films, jeux, sport) ? La réponse dirige vers un profil ci-dessus.`, `Si vous ne connaissez pas la pièce, un modèle portable ou orientable se pose partout et pardonne une mauvaise estimation du recul.`] },
+      k.choisir,
       { h2: `Que vérifier avant d’acheter ?`, p: [`Le délai de livraison et la possibilité d’échange se lisent chez le marchand au moment de payer : le site ne les relève pas. Gardez la facture, elle sert pour la garantie.`] },
     ],
     faq: [

@@ -544,8 +544,17 @@ export const gabaritC: SiteC = {
   // BenQ d'abord ; Samsung, Hisense et TCL à ajouter quand elles auront 3 modèles notés (rédaction VP).
   promos: {
     marques: ['xgimi', 'epson', 'benq'],
+    criteres: 'la pièce, le recul et l’usage',
     cadeau: {
       budgets: [300, 500, 1000],
+      motsProfils: 'jeux, films, petite pièce, voyage',
+      choisir: {
+        h2: 'Comment choisir un vidéoprojecteur à offrir ?',
+        p: [
+          'Trois questions suffisent : où sera-t-il utilisé (salon, chambre, dehors), à quelle distance du mur, et pour quoi faire (films, jeux, sport) ? La réponse dirige vers un profil ci-dessus.',
+          'Si vous ne connaissez pas la pièce, un modèle portable ou orientable se pose partout et pardonne une mauvaise estimation du recul.',
+        ],
+      },
       profils: [
         { nom: 'Pour un ado qui joue', usage: 'videoprojecteur-gaming', question: 'Quel vidéoprojecteur offrir à un ado qui joue ?', phrase: 'Pour un ado qui joue sur console : 20 ms de latence ou moins annoncés en mode Jeu, mesure à lire sur chaque fiche.', lien: 'Tous les vidéoprojecteurs pour jouer' },
         { nom: 'Pour un cinéphile', usage: 'videoprojecteur-4k', question: 'Quel vidéoprojecteur offrir à un cinéphile ?', phrase: 'Pour les films : une image 4K, décalage de pixels compris, et des lumens normés pour garder le contraste.', lien: 'Tous les vidéoprojecteurs 4K' },

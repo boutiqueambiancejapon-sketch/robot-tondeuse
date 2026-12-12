@@ -8,7 +8,7 @@ import { euros } from '@/lib/ga/format'
 import { carteProduit } from '@/lib/gc/cartes'
 import { adresseMarqueC } from '@/lib/gc/donnees'
 import { insecables } from '@/lib/gc/insecables'
-import { calendrierBF, dateLongue, marquesPromo, jourReference, nomMarchand, pageCadeau, slugBF, slugBFMarque, slugCadeau, slugPromo, type LignePromo, type PagePromoC } from '@/lib/gc/promos'
+import { calendrierBF, chezSuivis, dateLongue, marchandsSuivis, marquesPromo, jourReference, nomMarchand, pageCadeau, slugBF, slugBFMarque, slugCadeau, slugPromo, type LignePromo, type PagePromoC } from '@/lib/gc/promos'
 import type { SiteC } from '@/lib/gc/types'
 import { chez } from '@/lib/gc/v2'
 import type { FichesSite } from '@/niches/types'
@@ -38,8 +38,8 @@ function Bref({ items }: { items: string[] }) {
   )
 }
 
-/** Tableau : prix du jour (toutes enseignes), prix habituel et plus bas relevé à la Fnac et chez Cdiscount. */
-export function TableauPrix({ lignes, bf }: { lignes: LignePromo[]; bf?: number }) {
+/** Tableau : prix du jour (toutes enseignes), prix habituel et plus bas relevé chez les marchands suivis (historique du site). */
+export function TableauPrix({ lignes, bf, marchands }: { lignes: LignePromo[]; bf?: number; marchands: string[] }) {
   const avecBF = bf !== undefined && lignes.some((l) => l.bf)
   return (
     <div className="defile">
@@ -48,7 +48,7 @@ export function TableauPrix({ lignes, bf }: { lignes: LignePromo[]; bf?: number 
           <tr>
             <th>Modèle</th>
             <th>Prix du jour</th>
-            <th>Prix habituel (Fnac, Cdiscount)</th>
+            <th>{`Prix habituel${marchands.length ? ` (${marchands.join(', ')})` : ''}`}</th>
             <th>Plus bas relevé</th>
             {avecBF && <th>{`Black Friday ${bf}`}</th>}
             <th>Baisse</th>
@@ -104,8 +104,8 @@ export function PromoC({ c, f, p }: { c: SiteC; f: FichesSite; p: PagePromoC }) 
   const marques = p.type === 'bf' ? (c.promos?.marques ?? []).flatMap((id) => c.marques.filter((m) => m.id === id)) : []
   const tableau = (
     <>
-      <TableauPrix lignes={p.lignes} bf={p.type === 'promo' ? undefined : annee} />
-      <p className="sources">{`Prix habituel : médiane des prix relevés chaque jour à la Fnac et chez Cdiscount sur les 30 jours précédents (nombre de jours entre parenthèses). Prix Amazon du jour seulement. Liens partenaires.`}</p>
+      <TableauPrix lignes={p.lignes} bf={p.type === 'promo' ? undefined : annee} marchands={marchandsSuivis(f.historique ?? [])} />
+      <p className="sources">{`Prix habituel : médiane des prix relevés chaque jour ${chezSuivis(f.historique ?? [])} sur les 30 jours précédents (nombre de jours entre parenthèses). Les autres prix sont ceux du jour. Liens partenaires.`}</p>
       {marques.length > 0 && (
         <nav className="sous-hubs" aria-label="Black Friday par marque">
           <ul className="pastilles-liens">

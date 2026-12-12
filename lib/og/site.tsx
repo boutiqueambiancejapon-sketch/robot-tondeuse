@@ -122,8 +122,15 @@ export function aplatir(n: ReactNode): ReactNode[] {
   return Children.toArray(n).flatMap((x) => (isValidElement(x) && x.type === Fragment ? aplatir((x as ReactElement<{ children?: ReactNode }>).props.children) : [x]))
 }
 
-/** Mascotte du site (Lolo pour la literie, Pop sinon), dans la pose demandée. */
+/** Mascotte du site (robot pour QRT, Lolo pour la literie, Pop sinon), dans la pose demandée. */
 export function OgMascotte({ size, pose = 'regard' }: { size: number; pose?: string }) {
+  // Quel Robot Tondeuse : son robot, sur une pastille papier (jamais la mascotte d'un autre site).
+  if (OG_QRT)
+    return (
+      <div style={{ display: 'flex', width: size, height: size, borderRadius: size, background: C.paper, alignItems: 'center', justifyContent: 'center' }}>
+        <RobotMark size={Math.round(size * 0.78)} />
+      </div>
+    )
   const P = profilC()
   return (
     <svg width={size} height={size} viewBox="0 0 64 64">

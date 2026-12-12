@@ -14,6 +14,7 @@ import { Faq, type FaqItem } from '@/components/promos/Faq'
 import { JsonLd } from '@/components/promos/JsonLd'
 import { RegleBaisse } from '@/components/promos/Sections'
 import { getVerifiedDeals } from '@/lib/deals'
+import { pagesPromoQrt } from '@/lib/promos-qrt'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? `https://${niche.domain}`
 const TITLE = 'Bons plans robots tondeuses : les baisses de prix vérifiées'
@@ -44,6 +45,8 @@ const FAQ: FaqItem[] = [
 ]
 
 const PORTES = [
+  ...pagesPromoQrt().map((p) => ({ href: `/${p.slug}`, titre: p.h1, texte: `Prix du jour des robots ${p.marque} notés, face à leur prix habituel.`, ton: 'door--ink' })),
+  { href: '/idee-cadeau-robot-tondeuse', titre: 'Idée cadeau', texte: 'Les robots les mieux notés par budget et par jardin, au prix du jour.', ton: 'door--copper' },
   { href: '/black-friday-robot-tondeuse', titre: 'Black Friday', texte: 'Les offres confirmées, marque par marque, et la date du dernier contrôle.', ton: 'door--ink' },
   { href: '/code-promo', titre: 'Codes promo et coupons', texte: 'Existe-t-il un code pour votre marque ? La réponse, datée.', ton: 'door--copper' },
 ]
