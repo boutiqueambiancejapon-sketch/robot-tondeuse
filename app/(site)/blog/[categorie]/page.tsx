@@ -4,6 +4,8 @@
  * Server Component · ISR 3600s.
  */
 
+import { ToutSurMarqueQrt } from '@/components/marque/ToutSurMarqueQrt'
+import { nomMarqueQrt } from '@/lib/maillage-qrt'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { STUB_SLUGS } from '@/lib/stub-slugs'
@@ -97,6 +99,7 @@ export default async function CategoryPage({
             ))}
           </ul>
           <Pagination currentPage={currentPage} totalPages={totalPages} basePath={`/blog/${categorie}`} />
+          <ToutSurMarqueQrt marques={[nomMarqueQrt(categorie)]} actuel={`/blog/${categorie}`} />
         </div>
       </main>
     </>

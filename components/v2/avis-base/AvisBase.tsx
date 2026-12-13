@@ -22,6 +22,7 @@ import { dateFr } from '@/lib/fiche-note'
 import type { Ligne, Question } from '@/lib/avis-base-texte'
 import { au, du, type RobotBase } from '@/lib/avis-base'
 import { niche } from '@/niche.config'
+import { ToutSurMarqueQrt } from '@/components/marque/ToutSurMarqueQrt'
 
 export type DonneesAvis = {
   robot: RobotBase
@@ -137,6 +138,7 @@ export function AvisBase({ d }: { d: DonneesAvis }) {
           </p>
         ) : null}
 
+        <ToutSurMarqueQrt marques={[r.marque]} actuel={g ? `/${g.slug}` : `/avis-${r.id}`} />
         <ArticleEnd faq={d.faq} related={[]} authorSlug={author.slug} authorName={author.name} />
       </article>
     </main>

@@ -16,7 +16,9 @@ import { alertesOuvertes } from '@/lib/server/alertes/envoi'
 import { produitGabarit } from '@/lib/server/photos-produits'
 import { calendrierBF, dateLongue, marchandsSuivis } from '@/lib/gc/promos'
 import { chez } from '@/lib/gc/v2'
-import { eur, HISTO, jourRefQrt, pageCadeauQrt, pagesPromoQrt, SLUG_CADEAU_QRT, type FaqQrt, type PagePromoQrt, type RobotPromo, type SectionQrt } from '@/lib/promos-qrt'
+import { eur, HISTO, jourRefQrt, pageBFQrt, pageCadeauQrt, pagePromoQrt, SLUG_CADEAU_QRT, type FaqQrt, type PagePromoQrt, type RobotPromo, type SectionQrt } from '@/lib/promos-qrt'
+import { HUB_BF } from '@/lib/maillage-qrt'
+import { BonsPlansParMarque, ToutSurMarqueQrt } from '@/components/marque/ToutSurMarqueQrt'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? `https://${niche.domain}`
 const court = (iso: string) => dateLongue(iso).replace(/ \d{4}$/, '')
@@ -141,14 +143,16 @@ function Tableau({ robots }: { robots: RobotPromo[] }) {
   )
 }
 
-export function PromoQrt({ marque }: { marque: string }) {
-  const p = pagesPromoQrt().find((x) => x.marque === marque)
+/** Promo + marque (/promo-<marque>) ou Black Friday + marque (/black-friday-<marque>, 13/12/2026) : même gabarit. */
+export function PromoQrt({ marque, bf = false }: { marque: string; bf?: boolean }) {
+  const p = bf ? pageBFQrt(marque) : pagePromoQrt(marque)
   if (!p) return null
+  const parent = bf ? { name: 'Black Friday', path: HUB_BF } : { name: 'Bons plans', path: '/deals' }
   return (
     <main id="main-content" className="v2">
-      <JsonLd siteUrl={SITE_URL} crumbs={[{ name: 'Accueil', path: '' }, { name: 'Bons plans', path: '/deals' }, { name: p.h1, path: `/${p.slug}` }]} faq={p.faq} />
+      <JsonLd siteUrl={SITE_URL} crumbs={[{ name: 'Accueil', path: '' }, parent, { name: p.h1, path: `/${p.slug}` }]} faq={p.faq} />
       <div className="wrap promo-page">
-        <PageTitle title={p.h1} pose="prix" crumbs={[{ href: '/', label: 'Accueil' }, { href: '/deals', label: 'Bons plans' }, { label: p.h1 }]} />
+        <PageTitle title={p.h1} pose="prix" crumbs={[{ href: '/', label: 'Accueil' }, { href: parent.path, label: parent.name }, { label: p.h1 }]} />
         <div className="stack-lg promo-blocs">
           <p className="promo-chapo">{p.chapo}</p>
           <Bref items={p.retenir} />
@@ -159,7 +163,8 @@ export function PromoQrt({ marque }: { marque: string }) {
           <Cartes robots={p.robots} />
           <Sections sections={p.sections} />
           <AlertePromos marque={p.marque} />
-          <FaqBloc titre={`Questions fréquentes sur les promos ${p.marque}`} items={p.faq} />
+          <FaqBloc titre={bf ? `Questions fréquentes sur le Black Friday ${p.marque}` : `Questions fréquentes sur les promos ${p.marque}`} items={p.faq} />
+          <ToutSurMarqueQrt marques={[p.marque]} actuel={`/${p.slug}`} />
         </div>
       </div>
     </main>
@@ -168,7 +173,6 @@ export function PromoQrt({ marque }: { marque: string }) {
 
 export function CadeauQrt() {
   const p = pageCadeauQrt()
-  const promos = pagesPromoQrt()
   return (
     <main id="main-content" className="v2">
       <JsonLd siteUrl={SITE_URL} crumbs={[{ name: 'Accueil', path: '' }, { name: 'Bons plans', path: '/deals' }, { name: p.h1, path: `/${SLUG_CADEAU_QRT}` }]} faq={p.faq} />
@@ -177,7 +181,7 @@ export function CadeauQrt() {
         <div className="stack-lg promo-blocs">
           <p className="promo-chapo">{p.chapo}</p>
           <Bref items={p.retenir} />
-          <Liens liens={[...promos.map((x) => ({ href: `/${x.slug}`, label: x.h1 })), { href: '/black-friday-robot-tondeuse', label: 'Black Friday' }, { href: '/deals', label: 'Bons plans' }]} />
+          <Liens liens={[{ href: HUB_BF, label: 'Black Friday' }, { href: '/code-promo', label: 'Codes promo' }, { href: '/deals', label: 'Bons plans' }]} />
           <Reponse slug={p.slug} carte={p.carte} question={p.question} reponse={p.reponse} />
           {[...p.budgets.map((g) => ({ ...g, titre: `Idée cadeau : ${g.titre.toLowerCase()}` })), ...p.profils].map((g) => (
             <section key={g.titre} className="stack">
@@ -188,6 +192,7 @@ export function CadeauQrt() {
           ))}
           {alertesOuvertes() && [...new Map([...p.budgets, ...p.profils].flatMap((g) => g.robots).map((x) => [x.p.id, x])).values()].map((x) => <FenetreAlerteQrt key={x.p.id} id={x.p.id} />)}
           <Sections sections={p.sections} />
+          <BonsPlansParMarque titre="Quelles promos par marque avant d’offrir ?" />
           <AlertePromos />
           <FaqBloc titre="Questions fréquentes sur un robot tondeuse à offrir" items={p.faq} />
         </div>

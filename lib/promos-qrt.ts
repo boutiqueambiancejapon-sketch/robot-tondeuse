@@ -4,7 +4,8 @@
  * plus sous la médiane des prix relevés les 30 jours précédents, avec 7 jours de relevés au moins. Aucun code promo,
  * stock ni délai. Robots : la base notée (prix du jour = meilleur relevé toutes enseignes, comme l'alerte prix).
  * Historique : content/offres/historique-fnac-cdiscount.json (scripts/gc/historique-niche.mjs robot-tondeuse).
- * Black Friday par marque : déjà servi par /black-friday-robot-tondeuse/<marque> (adresse gardée, pas de doublon).
+ * Black Friday + marque (13/12/2026) : /black-friday-<marque>, adresse sans année, comme le gabarit C, pour chaque marque
+ * d'au moins MIN_NOTES_MARQUE robots notés ; l'ancienne page /black-friday-robot-tondeuse/<marque> y renvoie (301).
  */
 import historiqueJson from '@/content/offres/historique-fnac-cdiscount.json'
 import offresJson from '@/content/offres/offres.json'
@@ -21,8 +22,8 @@ import { hrefsRobots } from '@/lib/server/avis-base'
 import { photoProduit } from '@/lib/server/photos-produits'
 import { addAffiliateTag } from '@/lib/utils/affiliate'
 import { cleNom } from '@/lib/offres-releves'
-import { getPromoBrand } from '@/lib/promos'
-import { BAISSE_MIN, calendrierBF, chezSuivis, dateJour, dateLongue, JOURS_MIN_SUIVI, MIN_NOTES_MARQUE, prixBF, suiviDe, type Suivi } from '@/lib/gc/promos'
+import { getBrandRobots, getPromoBrand } from '@/lib/promos'
+import { BAISSE_MIN, calendrierBF, chezSuivis, dateJour, dateLongue, enSaisonBF, JOURS_MIN_SUIVI, MIN_NOTES_MARQUE, prixBF, suiviDe, type Suivi } from '@/lib/gc/promos'
 import type { CarteReponse } from '@/lib/gc/carte-reponse'
 import { chez } from '@/lib/gc/v2'
 import type { RobotCatalogue } from '@/lib/radar'
@@ -106,6 +107,7 @@ const ou = (x: RobotPromo) => `${chez(x.p.meilleur!.marchand)}, relevé le ${cou
 export type FaqQrt = { q: string; a: string }
 export type SectionQrt = { h2: string; p: string[] }
 export type PagePromoQrt = {
+  type: 'promo' | 'bf'
   slug: string
   marque: string
   title: string
@@ -148,11 +150,13 @@ export function pagePromoQrt(marque: string): PagePromoQrt | null {
   const title = `Promo ${marque} : ${pluriel(n, 'robot tondeuse', 'robots tondeuses')} au vrai prix`
   const liens = [
     { href: `/robots-tondeuses?marque=${kebab(marque)}`, label: `Tous les robots ${marque}` },
-    ...(brand ? [{ href: `/black-friday-robot-tondeuse/${brand.slug}`, label: `Black Friday ${marque}` }, { href: `/code-promo/${brand.slug}`, label: `Code promo ${marque}` }] : []),
+    ...(hrefBFQrt(marque) ? [{ href: hrefBFQrt(marque)!, label: `Black Friday ${marque}` }] : []),
+    ...(brand ? [{ href: `/code-promo/${brand.slug}`, label: `Code promo ${marque}` }] : []),
     { href: `/${SLUG_CADEAU_QRT}`, label: 'Idée cadeau' },
     { href: '/deals', label: 'Bons plans' },
   ]
   return {
+    type: 'promo',
     slug: slugPromoQrt(marque),
     marque,
     title: title.length <= 65 ? title : `Promo ${marque} : ${pluriel(n, 'robot')} au vrai prix`,
@@ -201,6 +205,109 @@ export function pagePromoQrt(marque: string): PagePromoQrt | null {
 }
 
 export const pagesPromoQrt = () => MARQUES_PROMO_QRT.map(pagePromoQrt).filter((x): x is PagePromoQrt => x !== null)
+
+// ── Black Friday + marque (13/12/2026) ───────────────────────────────────────────────────────────────────────────
+export const slugBFQrt = (marque: string) => `black-friday-${kebab(marque)}`
+export const kebabMarque = kebab
+/** Marques d'au moins MIN_NOTES_MARQUE robots notés (seuil d'indexation du gabarit C) : elles ont leur page Black Friday. */
+export function marquesBFQrt(): string[] {
+  const n = new Map<string, number>()
+  for (const x of robotsNotes()) if (x.p.marque) n.set(x.p.marque, (n.get(x.p.marque) ?? 0) + 1)
+  return [...n].filter(([, k]) => k >= MIN_NOTES_MARQUE).map(([m]) => m).sort((a, b) => a.localeCompare(b, 'fr'))
+}
+const BF_ANCIENNE = '/black-friday-robot-tondeuse'
+/** Page Black Friday d'une marque : la nouvelle adresse si elle est indexable, sinon l'ancienne page si elle existe. */
+export function hrefBFQrt(marque: string): string | null {
+  if (marquesBFQrt().includes(marque)) return `/${slugBFQrt(marque)}`
+  const b = getPromoBrand(kebab(marque))
+  return b && getBrandRobots(b).length ? `${BF_ANCIENNE}/${b.slug}` : null
+}
+
+export function pageBFQrt(marque: string): PagePromoQrt | null {
+  if (!marquesBFQrt().includes(marque)) return null
+  const robots = robotsNotes().filter((x) => x.p.marque === marque).sort(parBaisseEtNote)
+  const jour = jourRefQrt()
+  const n = robots.length
+  const { prochain, dernier } = calendrierBF(jour)
+  const saison = enSaisonBF(jour)
+  const marchands = chezSuivis(HISTO)
+  const baisses = robots.filter((x) => x.suivi?.baisse)
+  const suivis = robots.filter((x) => x.suivi)
+  const joursMax = Math.max(0, ...suivis.map((x) => x.suivi!.jours))
+  const avecBF = robots.filter((x) => x.bf)
+  const debut = HISTO.reduce((m, l) => (!m || l.quand < m ? l.quand : m), '').slice(0, 10)
+  const moins = robots.filter((x) => x.p.meilleur).sort((a, b) => a.p.meilleur!.prix - b.p.meilleur!.prix)[0]
+  const top = robots.slice().sort((a, b) => b.p.note - a.p.note)[0]!
+  const brand = getPromoBrand(kebab(marque))
+  const phraseBaisses = baisses.length
+    ? `${pluriel(baisses.length, 'vraie baisse')} ${marque} le ${dateLongue(jour)} : ${baisses.map((x) => `${x.p.nom} à ${eur(x.suivi!.duJour!.prix)}, ${Math.round(x.suivi!.baisse! * 100)} % sous son prix habituel`).join(' ; ')}.`
+    : !suivis.length
+      ? `Aucune baisse ${marque} vérifiable le ${dateLongue(jour)} : ses robots notés ne sont pas vendus ${marchands}, où les prix sont relevés chaque jour.`
+      : joursMax < JOURS_MIN_SUIVI
+        ? `Aucune baisse ${marque} annoncée le ${dateLongue(jour)} : il faut ${JOURS_MIN_SUIVI} jours de relevés pour comparer, et le site en a ${joursMax}.`
+        : `Aucune vraie baisse ${marque} le ${dateLongue(jour)} : aucun prix du jour ne passe ${Math.round(BAISSE_MIN * 100)} % sous son prix habituel.`
+  const phraseDernier = avecBF.length
+    ? `Pendant la semaine du Black Friday ${dernier.annee} (du ${court(dernier.semaine[0])} au ${dateLongue(dernier.semaine[1])}), le site a relevé le prix de ${pluriel(avecBF.length, 'robot')} ${marque} ${marchands} : ils sont dans le tableau.`
+    : debut
+      ? `Le site suit les prix depuis le ${dateLongue(debut)} : il n’a relevé aucun prix ${marque} pendant le Black Friday ${dernier.annee} et n’en cite aucun.`
+      : `Le site n’a encore relevé aucun prix de Black Friday.`
+  const sujet = `robot tondeuse ${marque}`
+  const t1 = `Black Friday ${marque} : quand acheter un robot tondeuse ?`
+  const liens = [
+    ...(pagePromoQrt(marque)?.indexable ? [{ href: `/${slugPromoQrt(marque)}`, label: `Promo ${marque}` }] : []),
+    ...(brand ? [{ href: `/code-promo/${brand.slug}`, label: `Code promo ${marque}` }] : []),
+    { href: BF_ANCIENNE, label: 'Black Friday toutes marques' },
+    { href: '/deals', label: 'Bons plans' },
+  ]
+  return {
+    type: 'bf',
+    slug: slugBFQrt(marque),
+    marque,
+    title: t1.length <= 65 ? t1 : `Black Friday ${marque} : quand acheter ?`,
+    h1: `Black Friday ${marque}`,
+    question: `Quand acheter un ${sujet} au Black Friday ?`,
+    description: `Black Friday ${marque} : le prochain tombe le ${dateLongue(prochain.date)}. Prix du jour de ${pluriel(n, 'robot noté', 'robots notés')}, face au prix habituel relevé chaque jour.`.slice(0, 160),
+    chapo: saison
+      ? `La saison des offres ${marque} est ouverte. Le site relève chaque jour le prix de ${n > 1 ? `ses ${n} robots tondeuses notés` : 'son robot tondeuse noté'} pour séparer les vraies baisses des prix barrés gonflés.`
+      : `Hors saison, cette page garde le fil des prix ${marque} jusqu’au prochain Black Friday : prix du jour, prix habituel et alerte pour ne pas rater la prochaine vraie baisse.`,
+    reponse: `Le prochain Black Friday a lieu le ${dateJour(prochain.date)}, le Cyber Monday le ${dateJour(prochain.cyberMonday)}. ${phraseBaisses}${moins ? ` Le moins cher ce jour : ${moins.p.nom} à ${eur(moins.p.meilleur!.prix)} ${ou(moins)}.` : ''}`,
+    retenir: [
+      `Black Friday ${prochain.annee} : ${dateJour(prochain.date)} ; Cyber Monday : ${dateJour(prochain.cyberMonday)}.`,
+      phraseBaisses,
+      `Le mieux noté : ${top.p.nom}, ${noteFr(top.p.note)}/10.`,
+    ],
+    robots,
+    sections: [
+      {
+        h2: `Que valent les prix ${marque} du dernier Black Friday ?`,
+        p: [phraseDernier, `Un prix de Black Friday ne vaut que face au prix des semaines d’avant : le site compare chaque prix à la médiane des 30 jours qui précèdent, jamais à un prix barré.`],
+      },
+      {
+        h2: `Faut-il attendre le Black Friday pour un ${sujet} ?`,
+        p: [
+          saison
+            ? `Le Black Friday approche : le ${dateJour(prochain.date)}. Comparez dès maintenant le prix du jour au prix habituel, dans le tableau, pour reconnaître une vraie baisse le jour venu.`
+            : `Le prochain Black Friday tombe le ${dateJour(prochain.date)}. Un robot tondeuse sert surtout d’avril à octobre : acheté en fin d’hiver, il est installé avant la pousse. Une vraie baisse peut arriver n’importe quel jour, le tableau la signale.`,
+        ],
+      },
+    ],
+    faq: [
+      { q: `Quand a lieu le Black Friday ${prochain.annee} ?`, a: `Le ${dateJour(prochain.date)}, lendemain de Thanksgiving aux États-Unis. Le Cyber Monday suit le ${dateJour(prochain.cyberMonday)}.` },
+      { q: `Le site publie-t-il des offres Black Friday ${marque} à l’avance ?`, a: `Non. Le site ne publie que des prix relevés et datés, jamais une offre annoncée avant d’avoir vu le prix chez un marchand.` },
+      { q: `Existe-t-il un code promo ${marque} pour le Black Friday ?`, a: brand ? `Les codes annoncés par ${marque} et leur date de contrôle sont sur la page « Code promo ${marque} ». Le site ne publie aucun code qu’il n’a pas vu.` : `Le site ne publie aucun code qu’il n’a pas vu fonctionner. Il compare les prix du jour au prix habituel.` },
+      { q: 'Comment savoir si une promo est une vraie baisse ?', a: `Comparez le prix du jour au prix payé les semaines précédentes. Le site retient une baisse quand le prix passe au moins ${Math.round(BAISSE_MIN * 100)} % sous la médiane des prix relevés sur les 30 jours précédents, avec au moins ${JOURS_MIN_SUIVI} jours de relevés.` },
+    ],
+    carte: {
+      question: `Quand a lieu le prochain Black Friday ?`,
+      reponse: `Le ${dateJour(prochain.date)}`.slice(0, 60),
+      detail: `Cyber Monday le ${dateLongue(prochain.cyberMonday)}. Prix ${marque} relevés chaque jour`.slice(0, 110),
+      source: `Relevé du ${jour.slice(8, 10)}/${jour.slice(5, 7)}`,
+    },
+    indexable: n >= MIN_NOTES_MARQUE,
+    liens,
+  }
+}
+export const pagesBFQrt = () => marquesBFQrt().map(pageBFQrt).filter((x): x is PagePromoQrt => x !== null)
 
 // ── Idée cadeau ──────────────────────────────────────────────────────────────────────────────────────────────────
 /** Tranches de prix exclusives : un même robot n'est pas montré trois fois. Priorité aux robots chers (propriétaire, 18/11). */
@@ -277,6 +384,6 @@ export function pageCadeauQrt() {
 
 /** Cartes réponse des pages promos QRT (route /img/reponse). */
 export const cartesPromosQrt = () => [
-  ...pagesPromoQrt().map((p) => ({ slug: p.slug, chemin: `/${p.slug}`, carte: p.carte })),
+  ...[...pagesPromoQrt(), ...pagesBFQrt()].map((p) => ({ slug: p.slug, chemin: `/${p.slug}`, carte: p.carte })),
   ((c) => ({ slug: c.slug, chemin: `/${c.slug}`, carte: c.carte }))(pageCadeauQrt()),
 ]

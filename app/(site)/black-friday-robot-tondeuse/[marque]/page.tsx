@@ -1,10 +1,14 @@
 /**
  * /black-friday-robot-tondeuse/[marque] — offres Black Friday d'une marque.
  * Données : lib/promos.ts. Sans offre confirmée, la page l'écrit et liste les robots avec leur prix indicatif.
+ * Depuis le 13/12/2026, une marque d'au moins 3 robots notés a sa page /black-friday-<marque> (lib/promos-qrt.ts) :
+ * cette adresse y renvoie (301), une seule page par intention.
  */
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { notFound } from 'next/navigation'
+import { notFound, permanentRedirect } from 'next/navigation'
+import { ToutSurMarqueQrt } from '@/components/marque/ToutSurMarqueQrt'
+import { hrefBFQrt } from '@/lib/promos-qrt'
 import { niche } from '@/niche.config'
 import { DEFAULT_OG_IMAGES } from '@/lib/og/default'
 import { PageTitle } from '@/components/v2/PageTitle'
@@ -55,6 +59,8 @@ export default async function BlackFridayMarquePage({ params }: { params: Params
   const brand = getPromoBrand(marque)
   const robots = brand ? getBrandRobots(brand) : []
   if (!brand || robots.length === 0) notFound()
+  const nouvelle = brand.univers === 'tondeuse' ? hrefBFQrt(brand.label) : null
+  if (nouvelle && nouvelle !== `${BASE}/${brand.slug}`) permanentRedirect(nouvelle)
   const m = brand.label
   const date = dateFr(brand.checkedAt)
   const bf = dateFr(BLACK_FRIDAY.date)
@@ -133,6 +139,7 @@ export default async function BlackFridayMarquePage({ params }: { params: Params
           <p>
             <Link className="btn btn--ivory btn--full" href={BASE}>Le Black Friday des autres marques</Link>
           </p>
+          {brand.univers === 'tondeuse' ? <ToutSurMarqueQrt marques={[m]} actuel={path} /> : null}
         </div>
       </div>
     </main>

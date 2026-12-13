@@ -7,6 +7,8 @@ import Link from 'next/link'
 import { PageTitle } from '@/components/v2/PageTitle'
 import { AuthorByline } from '@/components/ui/AuthorByline'
 import { ArticleEnd } from '@/components/blog/ArticleEnd'
+import { ToutSurMarqueQrt } from '@/components/marque/ToutSurMarqueQrt'
+import { slugMarque } from '@/lib/marques-base'
 import { Alternatives, type Alternative } from '@/components/v2/gabarits/Alternatives'
 import { BoutonMarchand, type OffreGabarit } from '@/components/v2/gabarits/BoutonMarchand'
 import { TableGamme, type LigneGamme } from './TableGamme'
@@ -134,6 +136,7 @@ export function MarqueBase({ d }: { d: DonneesMarque }) {
           sont ceux que la marque publie.
         </p>
 
+        <ToutSurMarqueQrt marques={[d.marque]} actuel={`/${slugMarque(d.marque)}`} />
         <ArticleEnd faq={d.faq} related={[]} authorSlug={author.slug} authorName={author.name} />
       </article>
     </main>

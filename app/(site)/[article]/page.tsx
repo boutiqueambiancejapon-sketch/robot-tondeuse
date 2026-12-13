@@ -40,6 +40,16 @@ import { gabaritA, racineA, slugsRacine } from '@/components/ga/routes'
 import { gabaritC, racineC, slugsRacineGC } from '@/components/gc/routes'
 import { BlocAccessoires } from '@/components/accessoires/BlocAccessoires'
 import { estAccessoire, metaAccessoire, RouteAccessoire, slugsAccessoires } from '@/components/accessoires/routes'
+import { pagesBFQrt } from '@/lib/promos-qrt'
+import { metaPromoQrt } from '@/lib/promos-qrt-meta'
+import { PromoQrt } from '@/components/promos/PromoQrt'
+import { ToutSurMarqueQrt } from '@/components/marque/ToutSurMarqueQrt'
+import { marquesArticleQrt } from '@/lib/maillage-qrt'
+
+/** Pages Black Friday + marque de QRT (lib/promos-qrt.ts) : jamais sur les autres sites du moteur. */
+const QRT = siteActif.id === 'robot-tondeuse'
+const slugsBFQrt = () => (QRT ? pagesBFQrt().map((p) => p.slug) : [])
+const bfQrt = (slug: string) => (QRT && slug.startsWith('black-friday-') ? pagesBFQrt().find((p) => p.slug === slug) ?? null : null)
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? `https://${niche.domain}`
 
@@ -57,7 +67,8 @@ export function generateStaticParams() {
   // + classements (/meilleur-<categorie>) et duels (/<a>-vs-<b>) du gabarit commun ; aucun sur QRT.
   // + avis des robots de la base sans avis MDX (/avis-<id>, lots de data/avis-lots.json).
   // + pages marque des marques sans page (/robot-tondeuse-<marque>, lots de data/marques-lots.json).
-  return [...getAllStandaloneSlugs(), ...categories, ...slugsClassement(), ...slugsDuel(), ...slugsAvisBase(), ...slugsMarqueBase(), ...slugsAccessoires()].map((article) => ({ article }))
+  // + Black Friday + marque (/black-friday-<marque>, 13/12/2026), seulement sur QRT.
+  return [...getAllStandaloneSlugs(), ...categories, ...slugsClassement(), ...slugsDuel(), ...slugsAvisBase(), ...slugsMarqueBase(), ...slugsAccessoires(), ...slugsBFQrt()].map((article) => ({ article }))
 }
 
 /** Normalise une URL d'image en URL absolue à partir de SITE_URL. */
@@ -88,6 +99,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   if (estDuel(slug)) return metaDuel(slug)
   if (estAvisBase(slug)) return metaAvisBase(slug)
   if (estMarqueBase(slug)) return metaMarqueBase(slug)
+  const bf = bfQrt(slug)
+  if (bf) return metaPromoQrt(bf)
   const data = getStandaloneArticle(slug)
   if (!data) return {}
 
@@ -135,6 +148,8 @@ export default async function StandaloneArticlePage({ params }: { params: Params
   if (estDuel(slug)) return <PageDuel slug={slug} />
   if (estAvisBase(slug)) return <PageAvisBase slug={slug} />
   if (estMarqueBase(slug)) return <PageMarqueBase slug={slug} />
+  const bf = bfQrt(slug)
+  if (bf) return <PromoQrt marque={bf.marque} bf />
   const data = getStandaloneArticle(slug)
   if (!data) notFound()
 
@@ -234,7 +249,7 @@ export default async function StandaloneArticlePage({ params }: { params: Params
       {jsonLd.map((schema, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       ))}
-      <ArticleView duel={duelRobots ? <DuelArticle robots={duelRobots} /> : null} produits={cites} slug={slug} meta={meta} catLabel={catLabel} toc={toc} related={related} alerte={alerteBarre} after={slug === CLASSEMENT_GLOBAL ? <>{end}<AutresFiches produits={cites} contenu={content} /><OffresFlash />{modales}</> : <>{end}{fiche ? <BlocAccessoires id={fiche.robot.id} /> : null}{modales}</>} radar={robots.length ? <RadarFiche robots={robots} /> : null} note={fiche ? <><VariantesGamme robots={robots as RobotBase[]} slug={slug} /><NoteFiche fiche={fiche} alerte={avis ? <BoutonAlerteAvis id={avis} /> : null} /><JardinFiche robots={robots.map((r) => ({ id: r.id, nom: nomRobot(r), surface_m2: r.surface_m2, pente_pct: r.pente_pct }))} /></> : null}>
+      <ArticleView duel={duelRobots ? <DuelArticle robots={duelRobots} /> : null} produits={cites} slug={slug} meta={meta} catLabel={catLabel} toc={toc} related={related} alerte={alerteBarre} after={slug === CLASSEMENT_GLOBAL ? <>{end}<AutresFiches produits={cites} contenu={content} /><OffresFlash />{modales}</> : <>{end}{fiche ? <BlocAccessoires id={fiche.robot.id} /> : null}<ToutSurMarqueQrt marques={marquesArticleQrt(slug, meta.categorie, fiche?.robot.marque)} actuel={`/${slug}`} />{modales}</>} radar={robots.length ? <RadarFiche robots={robots} /> : null} note={fiche ? <><VariantesGamme robots={robots as RobotBase[]} slug={slug} /><NoteFiche fiche={fiche} alerte={avis ? <BoutonAlerteAvis id={avis} /> : null} /><JardinFiche robots={robots.map((r) => ({ id: r.id, nom: nomRobot(r), surface_m2: r.surface_m2, pente_pct: r.pente_pct }))} /></> : null}>
         {body}
       </ArticleView>
     </>

@@ -15,6 +15,7 @@ import { JsonLd } from '@/components/promos/JsonLd'
 import { RegleBaisse } from '@/components/promos/Sections'
 import { getVerifiedDeals } from '@/lib/deals'
 import { pagesPromoQrt } from '@/lib/promos-qrt'
+import { BonsPlansParMarque } from '@/components/marque/ToutSurMarqueQrt'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? `https://${niche.domain}`
 const TITLE = 'Bons plans robots tondeuses : les baisses de prix vérifiées'
@@ -78,6 +79,7 @@ export default function DealsPage() {
               </Link>
             ))}
           </div>
+          <BonsPlansParMarque titre="Quelles promos suivre pour chaque marque ?" />
           <section aria-labelledby="faq-deals">
             <h2 id="faq-deals" className="h-md promo-faq-titre">Questions fréquentes sur les bons plans</h2>
             <Faq items={FAQ} />

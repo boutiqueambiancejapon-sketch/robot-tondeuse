@@ -14,6 +14,7 @@ import { Alerte } from '@/components/promos/Alerte'
 import { MarquesListe } from '@/components/promos/MarquesListe'
 import { FauxCoupons, QuandBaisse } from '@/components/promos/Sections'
 import { faqCodePromo } from '@/components/promos/textes'
+import { BonsPlansParMarque } from '@/components/marque/ToutSurMarqueQrt'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? `https://${niche.domain}`
 const PATH = '/code-promo'
@@ -98,6 +99,7 @@ export default function CodePromoPage() {
             </p>
           </section>
           <FauxCoupons />
+          <BonsPlansParMarque titre="Promo et Black Friday : quelles pages par marque ?" actuel={PATH} />
           <QuandBaisse />
           <section aria-labelledby="faq-titre">
             <h2 id="faq-titre" className="h-md promo-faq-titre">Questions fréquentes sur les codes promo et les coupons</h2>

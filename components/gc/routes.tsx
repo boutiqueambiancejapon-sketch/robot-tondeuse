@@ -32,6 +32,7 @@ import { couvertureDe } from '@/lib/gc/couvertures'
 import { pagesPromoC, type PagePromoC } from '@/lib/gc/promos'
 import { CadeauC, PromoC } from './pages/Promos'
 import { cartesPromosQrt } from '@/lib/promos-qrt'
+import { ToutSurMarqueC } from './ToutSurMarqueC'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? `https://${niche.domain}`
 /** Image de partage d'une page à carte réponse (format large) : une seule construction pour toutes les pages. */
@@ -117,7 +118,7 @@ function duelPageC(slug: string): Page | null {
   const c = gabaritC.c
   return {
     meta: t.indexable ? m : { ...m, robots: { index: false, follow: true } },
-    page: <DuelC t={t} theme={themeDe(c, 'comparer')} classement={{ href: `/${c.classement.slug}`, label: 'le classement de tous les modèles' }} siteUrl={SITE_URL} siteName={niche.siteName} jour={jourDuel()} />,
+    page: <DuelC t={t} theme={themeDe(c, 'comparer')} classement={{ href: `/${c.classement.slug}`, label: 'le classement de tous les modèles' }} siteUrl={SITE_URL} siteName={niche.siteName} jour={jourDuel()} apres={<ToutSurMarqueC c={c} f={gabaritC.f} marques={[t.a.p.marque, t.b.p.marque]} actuel={adresseDuel(t.d)} />} />,
   }
 }
 
