@@ -44,7 +44,7 @@ export function groupesCriteres(c: SiteC, f: FichesSite, avecGuides = true): Gro
   if (avecGuides)
     g.push({
       titre: P.titreUsages,
-      liens: [...usagesServis(c, f).filter((u) => usageIndexable(f, u)).map((u) => ({ href: `/${u.slug}`, label: u.court, n: 0 })), ...reculsServis(c, f).map((r) => ({ href: `/${r.slug}`, label: `Recul : ${r.court}`, n: 0 })), { href: `/${c.guide.slug}`, label: 'Bien choisir', n: 0 }],
+      liens: [...usagesServis(c, f).filter((u) => usageIndexable(f, u)).map((u) => ({ href: `/${u.slug}`, label: u.court, n: 0 })), ...reculsServis(c, f).map((r) => ({ href: `/${r.slug}`, label: `${fx('Recul :', 'Kijkafstand:')} ${r.court}`, n: 0 })), { href: `/${c.guide.slug}`, label: fx('Bien choisir', 'Goed kiezen'), n: 0 }],
     })
   // Blog à thèmes (06/12/2026) : un lien par thème qui a au moins un article ou un duel, jamais vers un thème vide.
   const themes = themesC()
