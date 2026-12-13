@@ -15,7 +15,7 @@ import duels from './duels.json'
 export { ajuste, DESCRIPTION, TITRE } from './ajuste'
 import { ajuste, DESCRIPTION, TITRE } from './ajuste'
 
-const FINS_T = nl ? [' | Welke tv kiezen', ' – advies', ' – gids'] : [' | Quelle TV choisir', ' : le guide', ' – le guide']
+const FINS_T = nl ? [' | Welke tv kiezen'] : [' | Quelle TV choisir']
 const FINS_D = nl
   ? [' Elke dag bijgewerkt.', ' Prijzen elke dag bijgewerkt.', ' Met ons advies.', ' Gratis prijsalarm.']
   : [' Mis à jour chaque jour.', ' Prix mis à jour chaque jour.', ' Avec notre conseil.', ' Alerte prix gratuite.']
@@ -54,7 +54,7 @@ function fiche(p: ProduitCatalogue): Meta {
         `${n}: prijs, kijkafstand en [de] rivalen vergeleken`,
       ],
       [
-        `${n} (${tech})${prix !== null ? `: ${e} bij ${chez} aan de beste prijs van vandaag` : ''}. Vergelijk Coolblue en Vanden Borre, de ideale kijkafstand[ tot de zetel] en de rivalen in hetzelfde formaat.`,
+        `${n} (${tech})${prix !== null ? `: ${e} bij ${chez}[ aan de beste prijs van vandaag]` : ''}. Vergelijk[ de prijzen van] Coolblue en Vanden Borre, de[ ideale] kijkafstand[ tot de zetel] en de rivalen[ in hetzelfde formaat].`,
       ],
       p.id,
     )
@@ -66,7 +66,7 @@ function fiche(p: ProduitCatalogue): Meta {
       `${n} : prix du jour, distance du canapé et rivales`,
     ],
     [
-      `TV ${n} (${tech})${prix !== null ? ` : ${e} chez ${chez} au meilleur prix du jour` : ''}. Comparez Coolblue et Vanden Borre, la distance[ conseillée] du canapé et ses rivales de même taille.`,
+      `TV ${n} (${tech})${prix !== null ? ` : ${e} chez ${chez}[ au meilleur prix du jour]` : ''}. Comparez[ les prix de] Coolblue et Vanden Borre, la distance[ conseillée] du canapé et ses rivales[ de même taille].`,
     ],
     p.id,
   )
@@ -85,20 +85,20 @@ export function metasTv(o: { chemin: string; f: FichesSite; produit?: ProduitCat
 
   if (s === '')
     return nl
-      ? fait(['Welke tv kiezen? Formaat, technologie en beste prijs van vandaag'], [`Welke tv kiezen voor uw woonkamer? Het juiste formaat volgens de afstand tot de zetel, OLED of QLED volgens het licht, en de beste prijs van vandaag bij Coolblue en Vanden Borre.`], cle)
-      : fait(['Quelle TV choisir ? Taille, technologie et meilleur prix du jour'], [`Quelle TV choisir pour votre salon ? La bonne taille selon la distance du canapé, OLED ou QLED selon la lumière, et le meilleur prix du jour chez Coolblue et Vanden Borre.`], cle)
+      ? fait(['Welke tv kiezen? Formaat, technologie en beste prijs van vandaag'], [`Welke tv kiezen[ voor uw woonkamer]? Het juiste formaat volgens de afstand tot de zetel, OLED of QLED volgens het licht, en de beste prijs van vandaag[ bij Coolblue en Vanden Borre].`], cle)
+      : fait(['Quelle TV choisir ? Taille, technologie et meilleur prix du jour'], [`Quelle TV choisir[ pour votre salon] ? La bonne taille selon la distance du canapé, OLED ou QLED selon la lumière, et le meilleur prix du jour[ chez Coolblue et Vanden Borre].`], cle)
   if (s === 'meilleure-tv' || s === 'beste-tv')
     return nl
-      ? fait(['Beste tv: gids & vergelijking om de juiste tv te kiezen'], [`Beste tv voor uw woonkamer: OLED, QLED en Mini-LED van 40 tot 100 inch, vanaf ${des(tous)}, met de prijs van vandaag bij Coolblue en Vanden Borre naast elkaar.`], cle)
-      : fait(['Meilleure TV : guide & comparatif pour bien choisir la vôtre'], [`Meilleure TV pour votre salon : OLED, QLED et Mini-LED de 40 à 100 pouces, dès ${des(tous)}, avec le prix du jour chez Coolblue et Vanden Borre côte à côte.`], cle)
+      ? fait(['Beste tv: gids & vergelijking om de juiste te kiezen'], [`Beste tv voor uw woonkamer: OLED, QLED en Mini-LED van 40 tot 100 inch, vanaf ${des(tous)}, met de prijs van vandaag bij Coolblue en Vanden Borre[ naast elkaar][, en het formaat voor uw zetel].`], cle)
+      : fait(['Meilleure TV : guide & comparatif pour bien choisir la vôtre'], [`Meilleure TV pour votre salon : OLED, QLED et Mini-LED de 40 à 100 pouces, dès ${des(tous)}, avec le prix du jour chez Coolblue et Vanden Borre[ côte à côte][, et la taille selon votre canapé].`], cle)
   if (s === 'quelle-tv-choisir' || s === 'welke-tv-kopen')
     return nl
       ? fait(['Welke tv kopen? De 4 vragen die u stelt voor u koopt'], ['Welke tv kopen? Het formaat volgens de kijkafstand, de technologie volgens het licht in de kamer, uw budget en de winkel met de beste prijs van vandaag.'], cle)
       : fait(['Quelle TV choisir ? Les 4 questions à se poser avant d’acheter'], ['Quelle TV choisir ? La taille selon la distance du canapé, la technologie selon la lumière de la pièce, votre budget et l’enseigne au meilleur prix du jour.'], cle)
   if (s === 'marques-tv' || s === 'tv-merken')
     return nl
-      ? fait(['Welk tv-merk kiezen? Samsung, LG, Sony en 3 andere merken'], ['Welk tv-merk kiezen? Samsung, LG, Sony, Philips, Hisense en TCL: hun sterke punten, hun modellen en de beste prijs van vandaag bij Coolblue en Vanden Borre.'], cle)
-      : fait(['Quelle marque de TV choisir ? Samsung, LG, Sony et 3 autres'], ['Quelle marque de TV choisir ? Samsung, LG, Sony, Philips, Hisense et TCL : leurs points forts, leurs modèles et le meilleur prix du jour chez Coolblue et Vanden Borre.'], cle)
+      ? fait(['Welk tv-merk kiezen? Samsung, LG, Sony en de 3 andere merken'], ['Welk tv-merk kiezen? Samsung, LG, Sony, Philips, Hisense en TCL: hun sterke punten, hun modellen en de beste prijs van vandaag bij Coolblue en Vanden Borre[ naast elkaar].'], cle)
+      : fait(['Quelle marque de TV choisir ? Samsung, LG, Sony et les 3 autres'], ['Quelle marque de TV choisir ? Samsung, LG, Sony, Philips, Hisense et TCL :[ leurs points forts,] leurs modèles et le meilleur prix du jour[ chez Coolblue et Vanden Borre].'], cle)
 
   const t = /^tv-(\d+)-(pouces|inch)$/.exec(s)
   if (t) {
@@ -107,13 +107,13 @@ export function metasTv(o: { chemin: string; f: FichesSite; produit?: ProduitCat
     const d = des(ps)
     return nl
       ? fait(
-          [`Tv ${po} inch: gids & vergelijking om de juiste te kiezen`, `Welke tv van ${po} inch kiezen? Vanaf ${d}[ vandaag]`, `Beste tv ${po} inch: welke past in uw woonkamer?`],
-          [`Tv ${po} inch kiezen: schermformaat in cm, kijkafstand tot de zetel en de prijs van vandaag bij Coolblue en Vanden Borre, vanaf ${d}. OLED, QLED of Mini-LED?`],
+          [`Tv ${po} inch: gids & vergelijking om de juiste tv te kiezen`, `Welke tv van ${po} inch kiezen? Vanaf ${d}[ vandaag], met advies`, `Beste tv ${po} inch: welke tv past het best in uw woonkamer?`],
+          [`Tv ${po} inch kiezen: schermformaat in cm, kijkafstand tot de zetel en de prijs van vandaag[ bij Coolblue en Vanden Borre], vanaf ${d}. OLED, QLED of Mini-LED?[ Ons advies.]`],
           cle,
         )
       : fait(
-          [`TV ${po} pouces : guide & comparatif pour bien choisir`, `Quelle TV ${po} pouces choisir ? Dès ${d}[ aujourd’hui]`, `Meilleure TV ${po} pouces : laquelle pour votre salon ?`],
-          [`TV ${po} pouces : taille de l’écran en cm, distance du canapé et prix du jour chez Coolblue et Vanden Borre, dès ${d}. OLED, QLED ou Mini-LED : laquelle prendre ?`],
+          [`TV ${po} pouces : guide & comparatif pour bien choisir la vôtre`, `Quelle TV ${po} pouces choisir ? Prix du jour dès ${d}`, `Meilleure TV ${po} pouces : laquelle choisir pour votre salon ?`],
+          [`TV ${po} pouces : taille de l’écran en cm, distance du canapé et prix du jour[ chez Coolblue et Vanden Borre], dès ${d}. OLED, QLED ou Mini-LED[ : laquelle prendre] ?[ Notre conseil.]`],
           cle,
         )
   }
@@ -123,13 +123,13 @@ export function metasTv(o: { chemin: string; f: FichesSite; produit?: ProduitCat
     const d = des(tous.filter((p) => technoCle(p) === k))
     return nl
       ? fait(
-          [`${n}-tv: gids & vergelijking om de juiste te kiezen`, `Beste ${n}-tv: welke kiezen? Vanaf ${d} vandaag`, `Welke ${n}-tv kopen? Ons advies[ en de prijzen] van vandaag`],
-          [`${n}-tv kiezen: voor wie, in welke kamer, en in welk formaat. De modellen van 40 tot 100 inch aan de prijs van vandaag bij Coolblue en Vanden Borre, vanaf ${d}.`],
+          [`${n}-tv: gids & vergelijking om de juiste te kiezen`, `Beste ${n}-tv: welke kiezen? Vanaf ${d}[ vandaag], met ons advies`, `Welke ${n}-tv kopen? Ons advies[ en de prijzen] van vandaag`],
+          [`${n}-tv kiezen: voor wie, in welke kamer en in welk formaat. De modellen van 40 tot 100 inch aan de prijs van vandaag[ bij Coolblue en Vanden Borre], vanaf ${d}[, met ons advies].`],
           cle,
         )
       : fait(
-          [`TV ${n} : guide & comparatif pour bien choisir la vôtre`, `Meilleure TV ${n} : laquelle choisir ? Dès ${d} aujourd’hui`, `Quelle TV ${n} acheter ? Notre conseil[ et les prix] du jour`],
-          [`TV ${n} : pour qui, dans quelle pièce, et en quelle taille. Les modèles de 40 à 100 pouces au prix du jour chez Coolblue et Vanden Borre, dès ${d}.`],
+          [`TV ${n} : guide & comparatif pour bien choisir la vôtre`, `Meilleure TV ${n} : laquelle choisir ? Dès ${d}[ aujourd’hui], notre avis`, `Quelle TV ${n} acheter ? Notre conseil[ et les prix] du jour`],
+          [`TV ${n} : pour qui, dans quelle pièce et en quelle taille[ la choisir]. Les modèles de 40 à 100 pouces au prix du jour chez Coolblue et Vanden Borre, dès ${d}[, et notre conseil].`],
           cle,
         )
   }
@@ -140,8 +140,8 @@ export function metasTv(o: { chemin: string; f: FichesSite; produit?: ProduitCat
     const plaf = euros(bu)
     if (bu === 800)
       return nl
-        ? fait(['Goedkope tv: de beste keuzes onder € 800, vanaf ' + d], [`Goedkope tv: de beste modellen tot € 800 aan de prijs van vandaag bij Coolblue en Vanden Borre, vanaf ${d}. Welk formaat, welke technologie, en waar het goedkoopst?`], cle)
-        : fait([`TV pas chère : les bons choix à moins de 800 €, dès ${d}`], [`TV pas chère : les meilleurs modèles jusqu’à 800 € au prix du jour chez Coolblue et Vanden Borre, dès ${d}. Quelle taille, quelle technologie, et où la payer moins ?`], cle)
+        ? fait([`Goedkope tv: de beste keuzes onder € 800[, vanaf ${d}] vandaag`], [`Goedkope tv: de beste modellen tot € 800 aan de prijs van vandaag bij Coolblue en Vanden Borre, vanaf ${d}. Welk formaat, welke technologie[, en waar het goedkoopst]?`], cle)
+        : fait([`TV pas chère : les bons choix à moins de 800 €, dès ${d} aujourd’hui`], [`TV pas chère : les meilleurs modèles jusqu’à 800 € au prix du jour[ chez Coolblue et Vanden Borre], dès ${d}. Quelle taille, quelle technologie[, et où la payer moins] ?`], cle)
     return nl
       ? fait([`Tv onder ${plaf}: welke kiezen? Ons advies[ per formaat]`, `Beste tv onder ${plaf}: gids & vergelijking[ per formaat]`], [`Tv onder ${plaf}: de modellen die vandaag ${plaf} of minder kosten bij Coolblue en Vanden Borre, vanaf ${d}. OLED of QLED, en welk formaat voor uw zetel?`], cle)
       : fait([`TV à moins de ${plaf} : laquelle choisir ? Notre conseil[ par taille]`, `Meilleure TV à moins de ${plaf} : guide & comparatif[ par taille]`], [`TV à moins de ${plaf} : les modèles à ${plaf} ou moins aujourd’hui chez Coolblue et Vanden Borre, dès ${d}. OLED ou QLED, et quelle taille pour votre canapé ?`], cle)
@@ -152,12 +152,12 @@ export function metasTv(o: { chemin: string; f: FichesSite; produit?: ProduitCat
     const d = des(tous.filter((p) => p.marque === marque))
     return nl
       ? fait(
-          [`${marque} tv: welk model kiezen? Gids & vergelijking`, `Beste ${marque} tv: welke kiezen? Vanaf ${d} vandaag`, `${marque} tv kopen? Het juiste model voor uw woonkamer`],
-          [`${marque} tv kiezen: de modellen naast elkaar, hun technologie, hun formaat en de beste prijs van vandaag bij Coolblue en Vanden Borre, vanaf ${d}.[ Welke past bij u?]`],
+          [`${marque} tv: welk model kiezen? De gids & vergelijking`, `Beste ${marque} tv: welke kiezen? Vanaf ${d}[ vandaag]`, `${marque} tv kopen? Het juiste model voor uw[ eigen] woonkamer`],
+          [`${marque} tv kiezen: de modellen naast elkaar, hun technologie, hun formaat en de beste prijs van vandaag bij Coolblue en Vanden Borre, vanaf ${d}.[ Welke past bij u?]`, `${marque} tv kiezen: de modellen, hun technologie, hun formaat en de beste prijs van vandaag bij Coolblue en Vanden Borre, vanaf ${d}.[ Welke past bij u?]`],
           cle,
         )
       : fait(
-          [`TV ${marque} : quel modèle choisir ? Guide & comparatif`, `Meilleure TV ${marque} : laquelle choisir ? Dès ${d}`, `Acheter une TV ${marque} ? Le bon modèle pour votre salon`],
+          [`TV ${marque} : quel modèle choisir ? Le guide & comparatif`, `Meilleure TV ${marque} : laquelle choisir ? Dès ${d} aujourd’hui`, `Acheter une TV ${marque} ? Le bon modèle pour votre salon`],
           [`TV ${marque} : quel modèle choisir ? Leur technologie, leur taille et le meilleur prix du jour chez Coolblue et Vanden Borre, dès ${d}.[ Laquelle vous va ?]`],
           cle,
         )

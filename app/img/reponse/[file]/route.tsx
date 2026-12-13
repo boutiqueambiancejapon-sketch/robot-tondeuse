@@ -14,12 +14,15 @@ import { niche } from '@/niche.config'
 
 
 export const dynamic = 'force-static'
-export const dynamicParams = false
+// Images de partage des fiches (carte `large`) : dessinées à la première demande puis gardées, jamais au build (13/12/2026 :
+// 72 images de plus au build ont fait monter chaque ouvrier à 3 Go et bloqué la construction de Quelle TV choisir).
+export const dynamicParams = true
 
 export function generateStaticParams() {
   const l = cartesReponseC()
   // Un paramètre factice quand aucune page n'a de carte (Next refuse une liste vide en export statique).
-  return l.length ? l.flatMap((x) => (x.large ? (['large'] as const) : (['large', 'carre'] as const)).map((fm) => ({ file: cheminCarteReponse(x.slug, fm).split('/').pop()! }))) : [{ file: 'aucune.png' }]
+  const servies = l.filter((x) => !x.large)
+  return servies.length ? servies.flatMap((x) => (['large', 'carre'] as const).map((fm) => ({ file: cheminCarteReponse(x.slug, fm).split('/').pop()! }))) : [{ file: 'aucune.png' }]
 }
 
 /** Étoiles fixes (pas de hasard : l'image doit être identique d'un build à l'autre), en fraction de la largeur/hauteur. */
