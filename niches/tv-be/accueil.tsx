@@ -14,7 +14,7 @@ import { Recul } from '@/components/tv-be/Recul'
 import { euros } from '@/lib/ga/format'
 import { produitsA } from '@/lib/ga/donnees'
 import { tempsFort } from '@/lib/saisons'
-import { L, duelEnseignes, inch, jourFr, liensTailles, moinsChere, nb, prixJour } from './outils'
+import { L, cleTaille, duelEnseignes, inch, jourFr, liensTailles, moinsChere, nb, prixJour } from './outils'
 import { photoTv } from './photos'
 import { Alerte, Duel, Guides, Piliers, Scenes } from './accueil-blocs'
 
@@ -112,6 +112,9 @@ export function accueilTv(c: SiteC, f: FichesSite, blocs: BlocsAccueil) {
           <div className="tvh-trouvez">{blocs.trouvez}</div>
           <Recul
             vendues={vendues}
+            liste={`/${c.classement.slug}`}
+            filtres={Object.fromEntries(vendues.map((t) => [t, cleTaille(t)]))}
+            comptes={Object.fromEntries(vendues.map((t) => [t, f.catalogue.filter((p) => nb(p, 'taille_po') === t).length]))}
             liens={Object.fromEntries(Object.entries(liensTailles(c)).filter(([, h]) => blocs.hubs.has(h)))}
             textes={{
               titre: L('Quelle taille pour votre distance ?', 'Welk formaat voor uw afstand?'),
@@ -120,7 +123,7 @@ export function accueilTv(c: SiteC, f: FichesSite, blocs: BlocsAccueil) {
               pouces: inch,
               vendues: L('Tailles vendues en Belgique dans cette fourchette :', 'Formaten te koop in België binnen deze marge:'),
               phrase: L('Plus vous êtes près, plus l’écran doit rester petit pour voir toute l’image sans tourner la tête.', 'Hoe dichter u zit, hoe kleiner het scherm moet zijn om het hele beeld te zien zonder uw hoofd te draaien.'),
-              voir: L('Voir les TV', 'Bekijk de tv’s'),
+              voir: L('Voir les {n} TV de ces tailles', 'Bekijk de {n} tv’s in deze formaten'),
               aucune: L('Aucune taille vendue dans cette fourchette : voici les plus proches.', 'Geen formaat te koop binnen deze marge: dit zijn de dichtstbijzijnde.'),
             }}
           />

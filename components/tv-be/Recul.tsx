@@ -9,11 +9,16 @@ import { fourchettePour, taillesConseillees } from '@/niches/tv-be/recul'
 
 export type TextesRecul = { titre: string; distance: string; resultat: string; pouces: string; vendues: string; phrase: string; voir: string; aucune: string }
 
-export function Recul({ vendues, liens, textes, depart = 2.5 }: { vendues: number[]; liens: Record<number, string>; textes: TextesRecul; depart?: number }) {
+/**
+ * liste : adresse de la liste de toutes les TV ; filtres[t] : valeur du filtre « taille » de la liste pour t pouces ;
+ * comptes[t] : nombre de TV comparées en t pouces. La fourchette mène aux modèles filtrés (recette du 13/12/2026).
+ */
+export function Recul({ vendues, liens, textes, liste, filtres, comptes, depart = 2.5 }: { vendues: number[]; liens: Record<number, string>; textes: TextesRecul; liste: string; filtres: Record<number, string>; comptes: Record<number, number>; depart?: number }) {
   const [d, setD] = useState(depart)
   const id = useId()
   const [min, max] = fourchettePour(d)
   const tailles = taillesConseillees(d, vendues)
+  const n = tailles.reduce((s, t) => s + (comptes[t] ?? 0), 0)
   const m = (x: number) => x.toLocaleString(textes.pouces === 'inch' ? 'nl-BE' : 'fr-BE', { minimumFractionDigits: 1, maximumFractionDigits: 1 })
   return (
     <div className="tv-recul">
@@ -34,9 +39,14 @@ export function Recul({ vendues, liens, textes, depart = 2.5 }: { vendues: numbe
       <p className="tv-recul-v">{tailles.length ? textes.vendues : textes.aucune}</p>
       <ul className="tv-recul-tailles">
         {tailles.map((t) => (
-          <li key={t}>{liens[t] ? <a href={liens[t]}>{t}″</a> : <span>{t}″</span>}</li>
+          <li key={t}>{liens[t] ? <a href={liens[t]}>{t}″</a> : filtres[t] ? <a href={`${liste}#taille=${filtres[t]}`}>{t}″</a> : <span>{t}″</span>}</li>
         ))}
       </ul>
+      {n > 0 ? (
+        <a className="tv-recul-voir" href={`${liste}#${[...new Set(tailles.map((t) => filtres[t]).filter(Boolean))].map((k) => `taille=${k}`).join(',')}`}>
+          {textes.voir.replace('{n}', String(n))}
+        </a>
+      ) : null}
     </div>
   )
 }

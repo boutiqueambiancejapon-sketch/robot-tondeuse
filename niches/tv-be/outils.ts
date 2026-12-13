@@ -21,6 +21,9 @@ export const technoCle = (p: ProduitCatalogue) => (p.caracteristiques.techno ===
 export const liensTailles = (c: SiteC) => Object.fromEntries(c.usages.filter((u) => /^\/?tv-\d+-(pouces|inch)$/.test(u.slug)).map((u) => [Number(/\d+/.exec(u.slug)![0]), `/${u.slug}`]))
 
 /** « 13/12 » d'une date ISO (lib/gc/v2 en fait autant, mais l'importer ici crée une boucle au chargement des niches). */
+/** Valeur du filtre « taille » des listes (t1 à t5) pour une taille en pouces ; même découpage que le profil. */
+export const cleTaille = (t: number) => (t <= 48 ? 't1' : t <= 55 ? 't2' : t <= 65 ? 't3' : t <= 77 ? 't4' : 't5')
+
 export const jourFr = (iso: string) => iso.slice(0, 10).split('-').reverse().slice(0, 2).join('/')
 
 /** La moins chère au prix du jour parmi les TV comparées qui passent le filtre, avec son marchand (ordre de trierEnseignes). */

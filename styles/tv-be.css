@@ -14,6 +14,8 @@
 .tv-recul-tailles { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0; }
 .tv-recul-tailles a, .tv-recul-tailles span { display: inline-flex; align-items: center; min-height: 40px; padding: 6px 14px; border-radius: 99px; background: var(--c-fond); color: var(--c-texte); font-weight: 650; text-decoration: none; }
 .tv-recul-tailles a:hover { background: var(--c-mais); }
+.tv-recul-voir { display: flex; align-items: center; justify-content: center; min-height: 48px; margin-top: 12px; padding: 0 16px; border-radius: 10px; background: var(--c-nuit); color: var(--c-blanc); font-weight: 650; text-decoration: none; }
+.tv-recul-voir:hover { background: var(--c-nuit-2); }
 /* Duel Coolblue / Vanden Borre (accueil). */
 .tv-duel { background: var(--c-nuit); color: var(--c-sur-nuit); padding: 32px 0; }
 .tv-duel h2 { color: var(--c-blanc); }

@@ -10,7 +10,7 @@ import { Langue } from '@/components/tv-be/Langue'
 import { euros } from '@/lib/ga/format'
 import { produitsA, type ProduitA } from '@/lib/ga/donnees'
 import { mesuresEcran } from './recul'
-import { L, inch, nb, nl, prixJour, technoCle, tx } from './outils'
+import { L, cleTaille, inch, nb, nl, prixJour, technoCle, tx } from './outils'
 import { accueilTv } from './accueil'
 import { trierEnseignes } from '@/lib/ordre-marchands'
 
@@ -20,7 +20,7 @@ const TAILLES: [string, string][] = nl
   : [['t1', 'Jusqu’à 48 pouces'], ['t2', '50 à 55 pouces'], ['t3', '65 pouces'], ['t4', '75 à 77 pouces'], ['t5', '83 pouces et plus']]
 const tailleCle = (p: ProduitCatalogue) => {
   const t = nb(p, 'taille_po')
-  return t === null ? '' : t <= 48 ? 't1' : t <= 55 ? 't2' : t <= 65 ? 't3' : t <= 77 ? 't4' : 't5'
+  return t === null ? '' : cleTaille(t)
 }
 const TECHNOS: [string, string][] = [['oled', L('OLED et QD-OLED', 'OLED en QD-OLED')], ['mini-led', 'Mini-LED'], ['qled', 'QLED'], ['led', 'LED']]
 const BUDGETS: [string, string][] = nl
@@ -92,6 +92,8 @@ export const profil: ProfilC = {
     return { txt: nl ? `Zetel op ${m(pres)} – ${m(loin)} m` : `Canapé à ${m(pres)} – ${m(loin)} m`, r: null }
   },
   comparateur: false,
+  // Fiche technique : seules les lignes renseignées (recette du 13/12 : fréquence, HDMI 2.1, luminosité masquées si l’enseigne ne les écrit pas).
+  lignesFiche: (p) => Object.keys(p.caracteristiques).filter((k) => p.caracteristiques[k] !== null && p.caracteristiques[k] !== undefined),
   // FAQ propre aux TV (remplace luminosité ISO et « 4K ou 1080p » du vidéoprojecteur) : définitions comptées dans le flux.
   faqListe: (_f, items, _un, des) => {
     if (items.length < 2) return []
