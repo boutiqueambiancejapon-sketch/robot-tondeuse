@@ -78,7 +78,7 @@ export const profil: ProfilC = {
   ],
   attrs: (p) => ({ taille: tailleCle(p), techno: technoCle(p) }),
   attrsFin: (p) => ({ pouces: nb(p, 'taille_po') === null ? '' : String(nb(p, 'taille_po')) }),
-  tris: [['prixv:asc', L('Prix croissant', 'Prijs oplopend')], ['prixv:desc', L('Prix décroissant', 'Prijs aflopend')], ['pouces:desc', L('Plus grand écran', 'Grootste scherm')]],
+  tris: [['prixv:asc', L('Prix croissant', 'Goedkoopst eerst')], ['prixv:desc', L('Prix décroissant', 'Duurst eerst')], ['pouces:desc', L('Plus grand écran', 'Grootste scherm')]],
   panneau: ({ a, n, budget: b }) => [
     { titre: L('Taille', 'Formaat'), liens: TAILLES.map(([k, l]) => ({ href: a(`taille=${k}`), label: l, n: n((p) => tailleCle(p) === k) })) },
     { titre: L('Technologie', 'Technologie'), liens: TECHNOS.map(([k, l]) => ({ href: a(`techno=${k}`), label: l, n: n((p) => technoCle(p) === k) })) },
