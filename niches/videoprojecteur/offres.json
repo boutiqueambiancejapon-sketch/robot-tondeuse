@@ -1,5 +1,5 @@
 {
- "releve": "2026-12-13T03:09Z",
+ "releve": "2026-12-13T07:07Z",
  "produits": {
   "benq-tk705i": {
    "fnac": {
@@ -40,12 +40,12 @@
   "benq-w2720i": {
    "fnac": {
     "prix": 1699,
-    "url": "https://www.awin1.com/pclick.php?p=45438513809&a=1112904&m=12665",
+    "url": "https://www.awin1.com/pclick.php?p=45436121964&a=1112904&m=12665",
     "nom": "Vidéoprojecteur LED BenQ W2720i 4K UHD Noir",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/7a/90/8d/26054778/1505-1/tsp20260611070700/Videoprojecteur-LED-BenQ-W2720i-4K-UHD-Noir.jpg",
     "ean": "4718755094507",
     "date": "2026-12-13",
-    "livraison": 7.99,
+    "livraison": 0,
     "stock": true
    }
   },
@@ -171,8 +171,8 @@
   },
   "xgimi-horizon-20": {
    "fnac": {
-    "prix": 1510.25,
-    "url": "https://www.awin1.com/pclick.php?p=45438717170&a=1112904&m=12665",
+    "prix": 1299,
+    "url": "https://www.awin1.com/pclick.php?p=45436233238&a=1112904&m=12665",
     "nom": "Vidéoprojecteur Xgimi Horizon 20 Gris et Noir",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/8e/b6/b7/28817038/1505-1/tsp20261209144700/Videoprojecteur-Xgimi-Horizon-20-Gris-et-Noir.jpg",
     "ean": "6935670509369",
@@ -195,7 +195,7 @@
   },
   "xgimi-horizon-s-max": {
    "fnac": {
-    "prix": 1875.87,
+    "prix": 1809.46,
     "url": "https://www.awin1.com/pclick.php?p=45438623013&a=1112904&m=12665",
     "nom": "Vidéoprojecteur Xgimi Horizon S Max 4K UHD Blanc",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/fa/bd/9d/27115002/1505-1/tsp20261008195302/Videoprojecteur-Xgimi-Horizon-S-Max-4K-UHD-Blanc.jpg",
