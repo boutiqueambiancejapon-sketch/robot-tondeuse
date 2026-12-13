@@ -13,12 +13,18 @@ import type { ProduitA } from '@/lib/ga/donnees'
 import type { PageUsageC } from '@/lib/gc/types'
 import { prixV2 } from '@/lib/gc/v2'
 import { avecSite, euros, premierQuiTient } from '@/lib/gc/titres'
+import { profilC } from '@/lib/gc/profil'
+
+/** « Meilleure TV », « Quelle TV » : accord au féminin quand le produit de la niche l'est (Quelle TV choisir, 13/12/2026). */
+export const meilleur = () => (profilC().feminin ? 'Meilleure' : 'Meilleur')
+export const quel = () => (profilC().feminin ? 'Quelle' : 'Quel')
+export const lequel = () => (profilC().feminin ? 'laquelle' : 'lequel')
 
 const nbModeles = (n: number) => `${n} modèle${n > 1 ? 's' : ''}`
 
 /** « Meilleur matelas 180x200 : 8 modèles de 719 à 4 297 € » ; le chiffre raccourcit si le titre dépasse 65 signes. */
 export function titreFacette(requete: string, f: FichesSite, items: ProduitA[], site: string) {
-  const tete = `Meilleur ${requete}`
+  const tete = `${meilleur()} ${requete}`
   const prix = items.map((x) => prixV2(f, x.p)).filter((p): p is number => p !== null)
   const n = items.length
   const min = prix.length ? Math.min(...prix) : null
@@ -34,7 +40,7 @@ export function titreFacette(requete: string, f: FichesSite, items: ProduitA[], 
 
 /** H1 d'une facette à requête : toujours « Meilleur <requête> » (10/12/2026). Sans requête, le titre de la page. */
 export function h1Facette(u: PageUsageC) {
-  return u.requete ? `Meilleur ${u.requete}` : u.titre
+  return u.requete ? `${meilleur()} ${u.requete}` : u.titre
 }
 
 /**
@@ -43,6 +49,6 @@ export function h1Facette(u: PageUsageC) {
  * et que son H1 commence par « Meilleur ».
  */
 export function questionFacette(u: PageUsageC): string | null {
-  if (u.requete) return u.quel ?? `Quel ${u.requete} choisir ?`
+  if (u.requete) return u.quel ?? `${quel()} ${u.requete} choisir ?`
   return u.quel && /^Meilleure?s?\s/.test(u.titre) ? u.quel : null
 }

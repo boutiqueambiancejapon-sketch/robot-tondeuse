@@ -38,10 +38,13 @@ export function EnteteAvis({ f, x, presse }: { f: FichesSite; x: ProduitA; press
           </li>
         ))}
       </ul>
+      {/* Site sans barème (Quelle TV choisir au lancement) : aucune ligne sur la note. */}
+      {f.bareme.criteres.length > 0 && (
       <p className="fh-note doux">
         {insecables(x.note.note !== null ? (r.rang ? `${r.rang === 1 ? '1er' : `${r.rang}e`} sur ${r.n} ${r.nom}` : 'Noté au barème du site') : 'Pas de note : trop de chiffres non publiés')}
         {x.note.note !== null && <span className="fiab">Fiabilité {x.note.confiance}&nbsp;%</span>}
       </p>
+      )}
       <ul className="pastilles" aria-label="Points clés">
         {pastillesC(x).map((p) => (
           <li key={p}>{insecables(p.charAt(0).toUpperCase() + p.slice(1))}</li>

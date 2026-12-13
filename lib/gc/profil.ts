@@ -148,6 +148,12 @@ export type ProfilC = {
    * WOFF2). Sans elles, les grotesques du moteur. Propriétaire 09/12/2026 : la carte reprend les polices du site.
    */
   policesImage?: { titre: string; texte: string; fichiers: { name: string; file: string; weight: 500 | 600 | 700 | 800 | 900 }[] }
+  /** Réponse à « Faut-il acheter … ? » propre à la niche (site sans note : prix et enseignes du jour). */
+  achat?: (f: FichesSite, x: ProduitA) => { intro: string; comparaison: string | null }
+  /** Modèles de la grille de l'accueil quand la niche n'a pas de note (8 au plus). */
+  accueilListe?: (f: FichesSite) => ProduitA[]
+  /** Produit au féminin (« la TV ») : « Meilleure … », « Quelle … choisir ? » dans les titres calculés des facettes. */
+  feminin?: boolean
   /** Pose de la mascotte sur la carte réponse des pages facettes (« Meilleur … ») ; par défaut « loupe ». */
   poseFacette?: (slug: string) => string
 }

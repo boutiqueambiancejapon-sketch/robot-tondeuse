@@ -13,7 +13,7 @@ import { produitA, produitsA } from '@/lib/ga/donnees'
 import { profilC } from '@/lib/gc/profil'
 import { tientRegleC, adresseMarqueC, budgetIndexable, budgetsMincesC, usageIndexable, usagesMincesC, budgetsServis, listeRecul, listeUsage, marquesMincesC, marquesServiesC, produitsMarqueC, reculsServis, slugsRacineC, usagesServis } from '@/lib/gc/donnees'
 import { avecSite, titreFiche, titreHub } from '@/lib/gc/titres'
-import { titreFacette } from '@/lib/gc/facettes'
+import { lequel, meilleur, titreFacette } from '@/lib/gc/facettes'
 import { presseC } from '@/lib/gc/avis'
 import { jsonLdAccueilC, jsonLdFicheC, jsonScript } from '@/lib/gc/jsonld'
 import { AccueilC } from './pages/Accueil'
@@ -207,7 +207,7 @@ export function racineC(slug: string): Page | null {
   const m = marquesServiesC(c, f).find((x) => adresseMarqueC(c, x.id) === chemin)
   if (m && m.notes) {
     // Titre et méta écrits par la niche s'ils existent (le « dès » calculé ne compte que les modèles notés).
-    const titre = m.titre ? avecSite(m.titre, niche.siteName) : titreHub(`Meilleur ${c.produit[0]} ${m.nom} : lequel choisir ?`, f, produitsMarqueC(f, m.nom), niche.siteName)
+    const titre = m.titre ? avecSite(m.titre, niche.siteName) : titreHub(`${meilleur()} ${c.produit[0]} ${m.nom} : ${lequel()} choisir ?`, f, produitsMarqueC(f, m.nom), niche.siteName)
     const description = m.description ?? `Comparatif des ${c.produit[1]} ${m.nom} : ${profilC().criteresMarque} et prix du jour.`
     return { meta: meta(titre, description, chemin, true), page: <MarqueC c={c} f={f} id={m.id} /> }
   }

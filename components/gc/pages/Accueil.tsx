@@ -18,9 +18,10 @@ import { profilC } from '@/lib/gc/profil'
 
 export function AccueilC({ c, f }: { c: SiteC; f: FichesSite }) {
   const tous = classementA(f).filter((x) => (c.classement.regles ?? []).every((r) => tientRegleC(f, x.p, r)))
-  const top = tous.filter((x) => x.note.note !== null && prixV2(f, x.p) !== null).slice(0, 8)
-  const L = `/${c.classement.slug}`
   const P = profilC()
+  // Site sans note (Quelle TV choisir au lancement) : la niche choisit les modèles de l'accueil.
+  const top = P.accueilListe ? P.accueilListe(f).slice(0, 8) : tous.filter((x) => x.note.note !== null && prixV2(f, x.p) !== null).slice(0, 8)
+  const L = `/${c.classement.slug}`
   return (
     <main id="main-content">
       {P.accueil ? P.accueil(c, f) : <Salon titre={c.accueil.titre} texte={c.accueil.texte} liste={L} courte={adresseFiltreC(c, f, 'type=cf')} />}
@@ -37,7 +38,7 @@ export function AccueilC({ c, f }: { c: SiteC; f: FichesSite }) {
           <Grille cartes={top.map((x) => carteProduit(f, x))} quatre comparer={donneesComparateur(f, top)} />
         </div>
       </section>
-      <TrouvezLeVotre titre="Trouvez le vôtre" onglets={ongletsTrouvez(c, f)} />
+      <TrouvezLeVotre titre={P.feminin ? 'Trouvez la vôtre' : 'Trouvez le vôtre'} onglets={ongletsTrouvez(c, f)} />
       {P.accueilCro ? <AccueilCroFin f={f} a={P.accueilCro} /> : null}
     </main>
   )

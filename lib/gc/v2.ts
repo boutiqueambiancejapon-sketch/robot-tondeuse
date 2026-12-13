@@ -90,7 +90,11 @@ export const prixV2 = (f: FichesSite, p: ProduitCatalogue) => avecPrix(offresV2(
 export function alternatives(f: FichesSite, x: ProduitA, A?: AlternativeC) {
   const prix = prixV2(f, x.p)
   const autres = produitsA(f).filter((y) => y.p.id !== x.p.id && prixV2(f, y.p) !== null && (A ? A.meme(y.p, x.p) : estCf(y.p) === estCf(x.p)))
-  const moins = prix === null ? [] : autres.filter((y) => (prixV2(f, y.p) as number) < prix && (y.note.note ?? 0) >= 6).sort((a, b) => (b.note.note ?? 0) - (a.note.note ?? 0)).slice(0, 3)
+  // Site sans barème (Quelle TV choisir au lancement) : les moins chers les plus proches en prix, sans condition de note.
+  const sansNote = f.bareme.criteres.length === 0
+  const moins = prix === null ? [] : sansNote
+    ? autres.filter((y) => (prixV2(f, y.p) as number) < prix).sort((a, b) => (prixV2(f, b.p) as number) - (prixV2(f, a.p) as number)).slice(0, 3)
+    : autres.filter((y) => (prixV2(f, y.p) as number) < prix && (y.note.note ?? 0) >= 6).sort((a, b) => (b.note.note ?? 0) - (a.note.note ?? 0)).slice(0, 3)
   if (A) return { prix, moins, plus: A.liste(f, x, autres) }
   const plus = autres.filter((y) => (nb(y.p, 'lumens') ?? 0) > (nb(x.p, 'lumens') ?? 0)).sort((a, b) => (prixV2(f, a.p) as number) - (prixV2(f, b.p) as number)).slice(0, 3)
   return { prix, moins, plus }

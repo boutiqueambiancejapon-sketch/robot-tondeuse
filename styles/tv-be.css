@@ -1,0 +1,20 @@
+/* Quelle TV choisir : calculateur de recul (accueil, guide « distance »). Couleurs du thème seulement (niches/tv-be/theme.css). */
+.tv-accueil { display: grid; gap: 18px; padding: 22px 16px 8px; max-width: var(--c-max); margin: 0 auto; }
+.tv-accueil h1 { font: 700 clamp(26px, 6vw, 38px)/1.1 var(--c-titre); letter-spacing: -.02em; color: var(--c-texte); margin: 0; }
+.tv-accueil .tv-chapo { color: var(--c-doux); margin: 0; max-width: 60ch; }
+.tv-bulle { display: flex; gap: 10px; align-items: center; }
+.tv-bulle .pop { width: 56px; height: 56px; flex: none; }
+.tv-bulle p { margin: 0; font-size: 14px; color: var(--c-doux); background: var(--c-blanc); padding: 10px 12px; border-radius: 14px; }
+@media (min-width: 900px) { .tv-accueil { grid-template-columns: 1fr 1fr; grid-template-areas: 'titre outil' 'chapo outil' 'bulle outil'; align-items: start; align-content: start; gap: 18px 48px; padding-top: 40px; } .tv-accueil h1 { grid-area: titre; } .tv-accueil .tv-chapo { grid-area: chapo; } .tv-accueil .tv-bulle { grid-area: bulle; } .tv-accueil .tv-recul { grid-area: outil; } }
+.tv-recul { background: var(--c-blanc); color: var(--c-texte); border-radius: var(--c-r); padding: 16px; box-shadow: 0 1px 2px rgba(29, 38, 48, .08), 0 8px 24px -12px rgba(29, 38, 48, .25); }
+.tv-recul-t { font: 700 18px/1.25 var(--c-titre); margin: 0 0 10px; }
+.tv-recul-l { display: block; font-size: 15px; color: var(--c-doux); }
+.tv-recul-l b { font: 700 28px/1.1 var(--c-titre); color: var(--c-texte); margin-left: 4px; }
+.tv-recul-piste { width: 100%; margin: 12px 0 10px; accent-color: var(--c-nuit); height: 28px; }
+.tv-recul-res { display: flex; flex-direction: column; gap: 2px; padding: 12px; border-radius: 8px; background: var(--c-nuit); color: var(--c-sur-nuit); }
+.tv-recul-res b { font: 700 24px/1.2 var(--c-titre); color: var(--c-mais); }
+.tv-recul-phrase { font-size: 13.5px; color: var(--c-doux); margin: 8px 0 10px; }
+.tv-recul-v { font-size: 14px; font-weight: 600; margin: 0 0 6px; }
+.tv-recul-tailles { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0; }
+.tv-recul-tailles a, .tv-recul-tailles span { display: inline-flex; align-items: center; min-height: 40px; padding: 6px 14px; border-radius: 99px; background: var(--c-fond); color: var(--c-texte); font-weight: 650; text-decoration: none; }
+.tv-recul-tailles a:hover { background: var(--c-mais); }

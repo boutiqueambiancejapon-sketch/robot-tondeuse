@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { fontDisplay, fontPrimary, fontMono } from '@site-actif/fonts'
 import { niche } from '@/niche.config'
 import { siteActif } from '@/niches'
+import { HREFLANG, langueActive } from '@/lib/i18n/langue'
 import './globals.css'
 import './alertes.css'
 import './accessoires.css'
@@ -47,7 +48,7 @@ export default function RootLayout({
 }) {
   return (
     <html
-      lang="fr"
+      lang={HREFLANG[langueActive()]}
       className={`${fontDisplay.variable} ${fontPrimary.variable} ${fontMono.variable}`}
     >
       <body>

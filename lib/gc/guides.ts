@@ -52,7 +52,8 @@ export function produitPousse(f: FichesSite, ids: string[] = []): { x: ProduitA;
   const cites = tous.filter((x) => ids.includes(x.p.id))
   for (const liste of cites.length ? [cites, tous] : [tous]) {
     for (const x of liste) {
-      if (x.note.note === null) continue
+      // Site sans barème (Quelle TV choisir au lancement) : le premier modèle cité qui a un prix du jour.
+      if (x.note.note === null && f.bareme.criteres.length > 0) continue
       const offre = avecPrix(offresV2(f, x.p))[0]
       if (offre) return { x, offre }
     }

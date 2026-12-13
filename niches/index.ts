@@ -7,10 +7,11 @@ import { modele } from './_modele'
 import { literie } from './literie'
 import { robotAspirateur } from './robot-aspirateur'
 import { robotTondeuse } from './robot-tondeuse'
+import { tvBe } from './tv-be'
 import { videoprojecteur } from './videoprojecteur'
 import type { SiteNiche } from './types'
 
-export const SITES: Record<string, SiteNiche> = { 'robot-tondeuse': robotTondeuse, 'robot-aspirateur': robotAspirateur, videoprojecteur, literie, _modele: modele }
+export const SITES: Record<string, SiteNiche> = { 'robot-tondeuse': robotTondeuse, 'robot-aspirateur': robotAspirateur, videoprojecteur, literie, 'tv-be': tvBe, _modele: modele }
 
 export const SITE_PAR_DEFAUT = 'robot-tondeuse'
 

@@ -125,9 +125,9 @@ export function FicheC({ c, f, x }: { c: SiteC; f: FichesSite; x: ProduitA }) {
             <div>
               <h3>{A ? A.titreMoins : 'Moins chers, même recul'}</h3>
               {alt.moins.length ? (
-                alt.moins.map((y) => <Mini key={y.p.id} f={f} y={y} motif={`${ecart(alt.prix as number, prixV2(f, y.p) as number)} de moins · ${noteFr(y.note.note as number)}/10`} />)
+                alt.moins.map((y) => <Mini key={y.p.id} f={f} y={y} motif={`${ecart(alt.prix as number, prixV2(f, y.p) as number)} de moins${y.note.note !== null ? ` · ${noteFr(y.note.note)}/10` : ''}`} />)
               ) : (
-                <p className="doux">Aucun modèle moins cher et bien noté dans la sélection.</p>
+                <p className="doux">{f.bareme.criteres.length ? 'Aucun modèle moins cher et bien noté dans la sélection.' : 'Aucun modèle moins cher dans la sélection.'}</p>
               )}
             </div>
             <div>

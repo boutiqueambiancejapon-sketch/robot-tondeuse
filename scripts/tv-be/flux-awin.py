@@ -194,7 +194,10 @@ def main():
         })
         offres[pid] = {c: {k: o[k] for k in ('prix', 'url', 'url_nl', 'nom', 'image', 'ean', 'date', 'livraison', 'stock')} for c, o in v['offres'].items()}
     (dossier / 'catalogue.json').write_text(json.dumps(catalogue, ensure_ascii=False, indent=1) + '\n')
-    (dossier / 'offres.json').write_text(json.dumps({'releve': f'{jour}T00:00Z', 'produits': offres}, ensure_ascii=False, indent=1) + '\n')
+    # Heure réelle du relevé = date du fichier du flux téléchargé (last_updated est vide dans le flux).
+    import datetime
+    releve_iso = datetime.datetime.fromtimestamp(Path(sys.argv[1]).stat().st_mtime, datetime.timezone.utc).strftime('%Y-%m-%dT%H:%MZ')
+    (dossier / 'offres.json').write_text(json.dumps({'releve': releve_iso, 'produits': offres}, ensure_ascii=False, indent=1) + '\n')
     deux = sum(1 for o in offres.values() if len(o) == 2)
     print(f"{len(catalogue)} produits, {deux} vendus chez les deux marchands")
 

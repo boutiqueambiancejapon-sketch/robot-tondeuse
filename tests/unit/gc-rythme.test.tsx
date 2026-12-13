@@ -3,7 +3,7 @@ import path from 'path'
 import { describe, expect, it } from 'vitest'
 import { blocs, controleRythme, etape, formuleDeListe, pourControle, produitsCites, rythmer } from '@/lib/gc/rythme'
 import { produitsA } from '@/lib/ga/donnees'
-import { dossierGuides, dossierPages, guideDe, guidesDe, sectionsEnMdx } from '@/lib/gc/guides'
+import { dossierGuides, dossierPages, guideDe, guidesDe, produitPousse, sectionsEnMdx } from '@/lib/gc/guides'
 import { SITES } from '@/niches'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { CLASSES_LISTES, classeListe } from '@/components/gc/Listes'
@@ -66,7 +66,7 @@ describe.each(sitesC)('pages piliers : %s', (site, s) => {
     expect(routes).toMatch(/slug === c\.guide\.slug\) return pilierC\(/)
   })
   it('« Bien choisir » : jamais 3 paragraphes de suite, un bloc toutes les 2 sections, modèle conseillé posé', () => {
-    const out = rythmer(content, f, { produits: lu?.meta.produits, graphe: lu?.meta.graphe, reco: produitsA(f).find((x) => x.note.note !== null)?.p.id })
+    const out = rythmer(content, f, { produits: lu?.meta.produits, graphe: lu?.meta.graphe, reco: produitPousse(f, lu?.meta.produits)?.x.p.id })
     const ctl = controleRythme(pourControle(out))
     expect(ctl.max, `suite de ${ctl.max} paragraphes : « ${ctl.extrait} »`).toBeLessThan(3)
     const bandes = out.split('<Bande ').slice(1)

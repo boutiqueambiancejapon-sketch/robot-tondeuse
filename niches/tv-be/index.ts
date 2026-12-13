@@ -1,0 +1,65 @@
+/**
+ * Quelle TV choisir (Belgique, FR + NL) : 6e site du moteur produits (mission du propriétaire du 13/12/2026). Gabarit C.
+ * Catalogue : flux Awin Coolblue BE + Vanden Borre BE (scripts/tv-be/flux-awin.py), une fiche par série et par taille.
+ * Lot 2 : seuls les modèles vendus par les deux enseignes (72 au 13/12/2026) ont une fiche ; un prix n'est comparé qu'à
+ * référence, taille et année identiques. Liens marchands dans la langue de la construction (FR ou NL), par /go/.
+ * Amazon.be : bouton sans prix (recherche du modèle, étiquette cetaniandcie-21), jamais de prix ni de contenu Amazon.
+ * Jamais indexé avant l'accord écrit du propriétaire.
+ */
+import { maintenantCatalogue } from '@/lib/ga/amazon'
+import { avecOffres, type ReleveOffres } from '@/lib/offres-niche'
+import { langueActive } from '@/lib/i18n/langue'
+import type { ProduitCatalogue, SiteNiche } from '../types'
+import { bareme } from './bareme'
+import { caracteristiques } from './caracteristiques'
+import brut from './catalogue.json'
+import { collections } from './collections'
+import { email } from './email'
+import { gabaritC } from './gabarit-c'
+import offresBrutes from './offres.json'
+import { partenaires } from './partenaires'
+import { site } from './site'
+
+const langue = langueActive()
+const TECHNO: Record<string, string> = { oled: 'OLED', 'qd-oled': 'QD-OLED', qled: 'QLED', 'mini-led': 'Mini-LED', led: 'LED' }
+
+type OffreTv = { prix: number; url: string; url_nl?: string; nom?: string; image?: string | null; date: string; livraison?: number | null; stock?: boolean | null }
+const r = offresBrutes as unknown as { releve: string; produits: Record<string, Record<string, OffreTv>> }
+
+/** Offres dans la langue du site : lien NL (cread.php vers la page /nl/ du marchand) sur welke-tv-kiezen.be. */
+const releve: ReleveOffres = {
+  releve: r.releve,
+  produits: Object.fromEntries(
+    Object.entries(r.produits).map(([id, ms]) => [id, Object.fromEntries(Object.entries(ms).map(([m, o]) => [m, { prix: o.prix, url: langue === 'nl' && o.url_nl ? o.url_nl : o.url, nom: o.nom, image: o.image ?? null, date: o.date, livraison: o.livraison ?? null, stock: o.stock ?? null }]))]),
+  ),
+}
+
+/** Recherche du modèle sur Amazon.be, dans la langue du site (aucun prix lu ni affiché). */
+export const lienAmazonBe = (p: ProduitCatalogue) => {
+  const q = encodeURIComponent(`${p.marque} ${String(p.caracteristiques.serie ?? '')} ${p.caracteristiques.taille_po ?? ''}`.replace(/\s+/g, ' ').trim())
+  return `https://www.amazon.com.be/s?k=${q}&language=${langue === 'nl' ? 'nl_BE' : 'fr_BE'}&tag=cetaniandcie-21`
+}
+
+const comparees = (brut as ProduitCatalogue[]).filter((p) => Object.keys(r.produits[p.id] ?? {}).length >= 2)
+
+const catalogue: ProduitCatalogue[] = avecOffres(
+  comparees.map((p) => ({
+    ...p,
+    modele: langue === 'nl' ? p.modele.replace(/ pouces$/, ' inch') : p.modele,
+    caracteristiques: { ...p.caracteristiques, techno_txt: TECHNO[String(p.caracteristiques.techno)] ?? null },
+    amazonBe: null,
+  })),
+  releve,
+  maintenantCatalogue(),
+  false,
+).map((p) => ({ ...p, amazonBe: lienAmazonBe(p) }))
+
+export const tvBe: SiteNiche = {
+  id: 'tv-be',
+  site,
+  indexable: false, // préproduction : ouverture seulement après l'accord écrit du propriétaire
+  partenaires,
+  email,
+  fiches: { catalogue, caracteristiques, bareme, collections, heures: { Coolblue: r.releve, 'Vanden Borre': r.releve } },
+  gabaritC,
+}

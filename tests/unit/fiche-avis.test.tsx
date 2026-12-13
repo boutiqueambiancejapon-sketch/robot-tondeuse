@@ -30,7 +30,8 @@ describe.each(sitesC)('fiches « avis » : %s', (_site, s) => {
   it('H1 « Avis <modèle> » et ligne des sources sous le titre', () => {
     for (const { x, html } of pages) {
       expect(texte(html.match(/<h1[^>]*>[\s\S]*?<\/h1>/)![0])).toBe(`Avis ${x.nom}`)
-      if (x.p.sources.length) expect(html).toContain(`D’après la fiche ${x.p.marque}`)
+      // Sources tirées des flux des marchands (Quelle TV choisir) : « D’après les fiches Coolblue et Vanden Borre ».
+      if (x.p.sources.length) expect(html).toMatch(x.p.sources.every((s) => /flux/i.test(s.label)) ? /D’après les fiches / : new RegExp(`D’après la fiche ${x.p.marque}`))
     }
   })
 

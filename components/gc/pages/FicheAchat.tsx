@@ -58,6 +58,21 @@ export function BlocAchat({ id, offres, horsVente, alerte }: { id: string; offre
             </span>
           </div>
         ))}
+        {/* Marchand sans prix affichable (Amazon.be sur Quelle TV choisir) : bouton « voir le prix », jamais de prix inventé. */}
+        {offres
+          .filter((o) => o.prix === null)
+          .map((o) => (
+            <div key={o.marchand} className="enseigne">
+              <span className="qui">{o.marchand}</span>
+              <span className="p">–</span>
+              <span className="det">
+                <span>Prix sur leur site</span>
+                <a rel="sponsored nofollow noopener" target="_blank" href={o.go}>
+                  Voir le prix
+                </a>
+              </span>
+            </div>
+          ))}
       </div>
       <SuiviRappel id={id} prix={b.prix as number} />
       {alerte && (

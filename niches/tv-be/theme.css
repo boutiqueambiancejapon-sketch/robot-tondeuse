@@ -1,0 +1,48 @@
+/*
+ * Thème de Quelle TV choisir (Belgique) : DA B « Le mètre du salon » choisie par le propriétaire le 13/12/2026
+ * (maquette apercu/tv-da/, ~/tools/tv-da/gen.py) : fond gris clair, ardoise #1D2630, jaune mètre #F6C445 ; mascotte Zap
+ * aux couleurs de la maquette A (corps ardoise, écran bleu #4CC9F0). Mêmes noms de variables que le gabarit C.
+ * Contrastes : ardoise sur blanc 15,6:1, sur jaune 10,4:1 ; doux #46525F sur blanc 7,9:1 et sur #EEF1F4 7,0:1 ;
+ * jaune sur ardoise 10,4:1 ; vert texte #1F7A4D sur blanc 5,4:1 ; rouge texte #B3261E sur blanc 6,5:1.
+ */
+:root {
+  --c-blanc: #FFFFFF;
+  --c-fond: #EEF1F4;
+  --c-lavande: #E3E8ED;
+  --c-nuit: #1D2630;
+  --c-doux: #46525F;
+  --c-ligne: #C9D1D9;
+  --c-ligne-forte: #A9B4BF;
+  --c-plaque: #F6F8FA;
+  --c-texte: #1D2630;
+  --c-nuit-2: #2C3743;
+  --c-sur-nuit: #DFE5EB;
+  --c-mais-clair: #FBE3A0;
+  --c-menthe-texte: #1F7A4D;
+  --c-voile: rgba(29, 38, 48, .55);
+  /* Action (boutons marchands) : ardoise, texte blanc ; le jaune mètre souligne le meilleur prix. */
+  --c-tomate: #1D2630;
+  --c-tomate-c: #FBE3A0;
+  --c-mais: #F6C445;
+  --c-menthe: #3BAA6E;
+  --c-creme-pop: #FFF6DA;
+  --c-tomate-texte: #B3261E;
+  /* Zap, la mascotte (components/tv-be/Zap.tsx) : couleurs de la maquette A. */
+  --c-zap-corps: #262C42;
+  --c-zap-ecran: #4CC9F0;
+  --c-zap-trait: #1D2630;
+  --c-zap-yeux: #10131F;
+  --c-zap-joue: #FF8FA3;
+  --c-titre: var(--next-font-display), system-ui, sans-serif;
+  --c-corps: var(--next-font-primary), system-ui, sans-serif;
+  --c-r: 10px;
+  --c-max: 1240px;
+
+  --forest-deep: #1D2630;
+  --paper: #EEF1F4;
+  --ivory: #FFFFFF;
+  --copper: #1D2630;
+  --text-secondary: #46525F;
+  --text-muted: #46525F;
+  --line: #C9D1D9;
+}

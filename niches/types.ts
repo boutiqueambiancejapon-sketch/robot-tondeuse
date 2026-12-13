@@ -133,6 +133,8 @@ export type ProduitCatalogue = {
   prix_tailles?: Partial<Record<string, { prix: number; detail: string }>>
   /** Qui fournit la photo quand ce n'est pas Amazon (« Fnac »…). */
   imageSource?: string | null
+  /** Recherche du modèle sur Amazon.be (Quelle TV choisir) : bouton « voir le prix » sans prix, jamais de prix Amazon. */
+  amazonBe?: string | null
   /** Relevé Amazon frais sans prix et aucune offre marchand : « pas en vente en ce moment ». */
   horsVente?: boolean
 }
