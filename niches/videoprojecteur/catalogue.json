@@ -1089,6 +1089,54 @@
   ]
  },
  {
+  "id": "tcl-c2-go",
+  "marque": "TCL",
+  "modele": "C2 GO",
+  "categorie": "videoprojecteurs",
+  "pourQui": "Chambre ou petit salon dans le noir : 350 lumens ISO, cardan de 285° et poignée, 26 dB au plus. Trop peu de lumière pour une pièce claire.",
+  "caracteristiques": {
+   "type": "portable",
+   "source_lumiere": "LED",
+   "lumens": 350,
+   "lumens_norme": "ISO",
+   "lumens_sans_norme": null,
+   "definition": "1080p (1 920 × 1 080)",
+   "definition_px": 1920,
+   "ratio": null,
+   "ratio_min": null,
+   "ratio_max": null,
+   "image_min_po": 40,
+   "image_max_po": 150,
+   "zoom_optique": null,
+   "latence_ms": null,
+   "latence_detail": null,
+   "son_w": 10,
+   "bruit_db": 26,
+   "fixation_plafond": null,
+   "batterie": null,
+   "systeme": "Google TV",
+   "poids_kg": 1.85
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": "B0HNJPJ273",
+  "lienMarchand": null,
+  "sources": [
+   {
+    "label": "Fiche officielle TCL",
+    "url": "https://www.tcl.com/global/en/projectors/c2-go",
+    "lu_le": "2026-12-13"
+   }
+  ],
+  "versions": [
+   {
+    "asin": "B0HNJPJ273",
+    "nom": "C2 GO"
+   }
+  ]
+ },
+ {
   "id": "xgimi-vibe-one",
   "marque": "XGIMI",
   "modele": "Vibe One",
