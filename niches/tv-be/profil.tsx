@@ -1,28 +1,19 @@
 /**
  * Profil gabarit C de Quelle TV choisir (lib/gc/profil.ts) : filtres taille, technologie, marque et budget ; chiffres des
- * cartes ; calculateur de recul sur l'accueil ; mascotte Zap. Pas de note au lancement (bareme.ts) : les listes se
+ * cartes ; accueil dans accueil.tsx ; mascotte Zap. Pas de note au lancement (bareme.ts) : les listes se
  * rangent par prix du jour. Rien d'inventé : une valeur non publiée est dite non publiée.
  */
 import type { ProfilC } from '@/lib/gc/profil'
-import type { SiteC } from '@/lib/gc/types'
-import type { FichesSite, ProduitCatalogue } from '../types'
+import type { ProduitCatalogue } from '../types'
 import { Zap, ZapDessin } from '@/components/tv-be/Zap'
-import { Recul } from '@/components/tv-be/Recul'
 import { Langue } from '@/components/tv-be/Langue'
-import { langueActive } from '@/lib/i18n/langue'
 import { euros } from '@/lib/ga/format'
 import { produitsA, type ProduitA } from '@/lib/ga/donnees'
-import Link from 'next/link'
-import { fourchettePour, mesuresEcran } from './recul'
+import { mesuresEcran } from './recul'
+import { L, inch, nb, nl, prixJour, technoCle, tx } from './outils'
+import { accueilTv } from './accueil'
 import { trierEnseignes } from '@/lib/ordre-marchands'
 
-const nl = langueActive() === 'nl'
-/** Texte dans la langue de la construction (français, néerlandais de Belgique). */
-const L = (fr: string, nlTxt: string) => (nl ? nlTxt : fr)
-const inch = nl ? 'inch' : 'pouces'
-const nb = (p: ProduitCatalogue, k: string) => (typeof p.caracteristiques[k] === 'number' ? (p.caracteristiques[k] as number) : null)
-const tx = (p: ProduitCatalogue, k: string) => (typeof p.caracteristiques[k] === 'string' ? (p.caracteristiques[k] as string) : null)
-const prixJour = (p: ProduitCatalogue) => (p.offres ?? []).reduce<number | null>((m, o) => (o.prix > 0 && (m === null || o.prix < m) ? o.prix : m), null)
 
 const TAILLES: [string, string][] = nl
   ? [['t1', 'Tot 48 inch'], ['t2', '50 tot 55 inch'], ['t3', '65 inch'], ['t4', '75 tot 77 inch'], ['t5', '83 inch en meer']]
@@ -32,7 +23,6 @@ const tailleCle = (p: ProduitCatalogue) => {
   return t === null ? '' : t <= 48 ? 't1' : t <= 55 ? 't2' : t <= 65 ? 't3' : t <= 77 ? 't4' : 't5'
 }
 const TECHNOS: [string, string][] = [['oled', L('OLED et QD-OLED', 'OLED en QD-OLED')], ['mini-led', 'Mini-LED'], ['qled', 'QLED'], ['led', 'LED']]
-const technoCle = (p: ProduitCatalogue) => (p.caracteristiques.techno === 'qd-oled' ? 'oled' : String(p.caracteristiques.techno ?? ''))
 const BUDGETS: [string, string][] = nl
   ? [['b1', 'Minder dan € 1.000'], ['b2', '€ 1.000 tot 1.500'], ['b3', '€ 1.500 tot 2.500'], ['b4', 'Meer dan € 2.500']]
   : [['b1', 'Moins de 1 000 €'], ['b2', '1 000 à 1 500 €'], ['b3', '1 500 à 2 500 €'], ['b4', 'Plus de 2 500 €']]
@@ -68,120 +58,8 @@ const TECHNO_PHRASE: Record<string, string> = nl
       qled: 'Écran QLED : couleurs vives et bonne luminosité',
     }
 
-/** Tailles vendues (pouces) et page qui les liste, pour le calculateur. */
-const liensTailles = (c: SiteC) => Object.fromEntries(c.usages.filter((u) => /^\/?tv-\d+-(pouces|inch)$/.test(u.slug)).map((u) => [Number(/\d+/.exec(u.slug)![0]), `/${u.slug}`]))
 
-/** « 13/12 » d'une date ISO (lib/gc/v2 en fait autant, mais l'importer ici crée une boucle au chargement des niches). */
-const jourFr = (iso: string) => iso.slice(0, 10).split('-').reverse().slice(0, 2).join('/')
 
-/** La moins chère au prix du jour parmi les TV comparées qui passent le filtre, avec son marchand (ordre de trierEnseignes). */
-const moinsChere = (f: FichesSite, ok: (p: ProduitCatalogue) => boolean) => {
-  const x = produitsA(f).filter((y) => ok(y.p) && prixJour(y.p) !== null).sort((a, b) => prixJour(a.p)! - prixJour(b.p)!)[0]
-  if (!x) return null
-  const o = trierEnseignes([...(x.p.offres ?? [])].filter((y) => y.prix > 0))[0]!
-  return { x, prix: o.prix, marchand: o.marchand }
-}
-
-/**
- * Accueil, après la grille (lot 4, 13/12/2026) : quatre soirées types (une pose de Zap chacune) qui mènent aux hubs,
- * puis le duel Coolblue / Vanden Borre calculé sur le relevé du jour. Tous les chiffres viennent des offres.
- */
-const accueilSuite = (_c: SiteC, f: FichesSite) => {
-  const [min2, max2] = fourchettePour(2).map((x) => Math.round(x))
-  const scenes = [
-    {
-      pose: 'clin',
-      titre: L('Le film du samedi, lumières éteintes', 'Zaterdagavond een film, met het licht uit'),
-      texte: L('Dans le noir, un écran OLED éteint chaque point de l’image un par un : les noirs restent noirs, même pendant le générique.', 'In het donker zet een OLED-scherm elk beeldpunt apart uit: zwart blijft echt zwart, ook tijdens de aftiteling.'),
-      offre: moinsChere(f, (p) => technoCle(p) === 'oled' && nb(p, 'taille_po') === 55),
-      taille: 55,
-      lien: [L('/tv-oled', '/oled-tv'), L('Voir les TV OLED', 'Bekijk de OLED-tv’s')],
-    },
-    {
-      pose: 'sourit',
-      titre: L('Le match du dimanche, en plein après-midi', 'De match op zondagnamiddag, met de zon binnen'),
-      texte: L('Le soleil arrive sur l’écran et la pelouse devient grise. Un Mini-LED envoie bien plus de lumière : l’image résiste aux grandes fenêtres.', 'De zon valt op het scherm en het veld wordt grijs. Een Mini-LED-tv geeft veel meer licht, zodat het beeld het haalt tegen grote ramen.'),
-      offre: moinsChere(f, (p) => technoCle(p) === 'mini-led' && nb(p, 'taille_po') === 65),
-      taille: 65,
-      lien: [L('/tv-mini-led', '/mini-led-tv'), L('Voir les TV Mini-LED', 'Bekijk de Mini-LED-tv’s')],
-    },
-    {
-      pose: 'metre',
-      titre: L('Un petit salon, le canapé à 2\u00a0mètres', 'Een kleine living, de zetel op 2\u00a0meter'),
-      texte: L(`À 2 m, un écran de ${min2} à ${max2} pouces remplit bien le regard. Au-delà, on tourne la tête pour suivre le ballon d’un but à l’autre.`, `Op 2 meter vult een scherm van ${min2} tot ${max2} inch mooi uw blikveld. Groter, en u draait uw hoofd om de bal van doel tot doel te volgen.`),
-      offre: moinsChere(f, (p) => nb(p, 'taille_po') === 55),
-      taille: 55,
-      lien: [L('/tv-55-pouces', '/tv-55-inch'), L('Voir les TV 55 pouces', 'Bekijk de 55 inch-tv’s')],
-    },
-    {
-      pose: 'loupe',
-      titre: L('La TV de toute la famille, sans se ruiner', 'Eén tv voor het hele gezin, zonder de spaarpot leeg te halen'),
-      texte: L('Dessins animés le matin, journal le soir, console le week-end : un QLED garde des couleurs vives et supporte les longues journées allumé.', 'Tekenfilms ’s ochtends, het nieuws ’s avonds, de console in het weekend: een QLED-tv houdt de kleuren fel en kan lange dagen aan blijven.'),
-      offre: moinsChere(f, (p) => technoCle(p) === 'qled' && nb(p, 'taille_po') === 65),
-      taille: 65,
-      lien: [L('/tv-qled', '/qled-tv'), L('Voir les TV QLED', 'Bekijk de QLED-tv’s')],
-    },
-  ]
-  // Duel des enseignes : TV vendues des deux côtés, prix du même jour.
-  const duel = produitsA(f).flatMap((x) => {
-    const cb = (x.p.offres ?? []).find((o) => o.marchand === 'Coolblue' && o.prix > 0)
-    const vb = (x.p.offres ?? []).find((o) => o.marchand === 'Vanden Borre' && o.prix > 0)
-    return cb && vb ? [{ x, cb: cb.prix, vb: vb.prix, date: cb.date ?? vb.date }] : []
-  })
-  const cbMoins = duel.filter((d) => d.cb < d.vb).length
-  const vbMoins = duel.filter((d) => d.vb < d.cb).length
-  const egal = duel.length - cbMoins - vbMoins
-  const gros = [...duel].sort((a, b) => Math.abs(b.cb - b.vb) - Math.abs(a.cb - a.vb))[0]
-  const ecart = gros ? Math.round(Math.abs(gros.cb - gros.vb)) : 0
-  const moinsCherGros = gros ? (gros.cb < gros.vb ? 'Coolblue' : 'Vanden Borre') : ''
-  return (
-    <>
-      <section className="tv-scenes">
-        <div className="wrap">
-          <h2>{L('Quatre soirées, quatre téléviseurs', 'Vier avonden, vier tv’s')}</h2>
-          <p className="doux">{L('Le bon écran dépend d’abord de votre pièce et de ce que vous y regardez. Trouvez la soirée qui ressemble à la vôtre.', 'Het juiste scherm hangt eerst af van uw kamer en van wat u kijkt. Kies de avond die het meest op de uwe lijkt.')}</p>
-          <ul className="tv-scenes-l">
-            {scenes.map((s) => (
-              <li key={s.pose}>
-                <Zap pose={s.pose} />
-                <h3>{s.titre}</h3>
-                <p>{s.texte}</p>
-                {s.offre ? (
-                  <p className="tv-scene-prix">
-                    {L(`La moins chère en ${s.taille} pouces aujourd’hui :`, `Vandaag de goedkoopste in ${s.taille} inch:`)}{' '}
-                    <Link href={s.offre.x.href}>{s.offre.x.nom}</Link>, <b>{euros(s.offre.prix)}</b> {L(`chez ${s.offre.marchand}`, `bij ${s.offre.marchand}`)}
-                  </p>
-                ) : null}
-                <Link className="tv-scene-lien" href={s.lien[0]!}>{s.lien[1]}</Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-      {duel.length && gros ? (
-        <section className="tv-duel">
-          <div className="wrap">
-            <h2>{L('Coolblue ou Vanden Borre : qui est le moins cher ?', 'Coolblue of Vanden Borre: wie is het goedkoopst?')}</h2>
-            <p>{L(`Sur les ${duel.length} TV vendues dans les deux enseignes, relevé du ${gros.date ? jourFr(gros.date) : ''} :`, `Van de ${duel.length} tv’s die bij beide winkels te koop zijn, prijzen van ${gros.date ? jourFr(gros.date) : ''}:`)}</p>
-            <ul className="tv-duel-l">
-              <li><b>{cbMoins}</b><span>{L('moins chères chez Coolblue', 'goedkoper bij Coolblue')}</span></li>
-              <li><b>{vbMoins}</b><span>{L('moins chères chez Vanden Borre', 'goedkoper bij Vanden Borre')}</span></li>
-              <li><b>{egal}</b><span>{L('au même prix', 'aan dezelfde prijs')}</span></li>
-            </ul>
-            <div className="tv-bulle">
-              <Zap pose="loupe" />
-              <p>
-                {L(`Le plus gros écart du jour : ${euros(ecart)} sur la `, `Het grootste verschil vandaag: ${euros(ecart)} op de `)}
-                <Link href={gros.x.href}>{gros.x.nom}</Link>
-                {L(`, moins chère chez ${moinsCherGros}. Sur chaque fiche, les deux prix sont côte à côte, et une alerte vous prévient d’une baisse.`, `, goedkoper bij ${moinsCherGros}. Op elke fiche staan beide prijzen naast elkaar, en een prijsalarm verwittigt u als de prijs zakt.`)}
-              </p>
-            </div>
-          </div>
-        </section>
-      ) : null}
-    </>
-  )
-}
 
 export const profil: ProfilC = {
   budgets: BUDGETS,
@@ -305,34 +183,7 @@ export const profil: ProfilC = {
     motif: (y: ProduitA) => [tx(y.p, 'techno_txt'), prixJour(y.p) !== null ? euros(prixJour(y.p)!) : null].filter(Boolean).join(' · '),
   },
   ecart: (_f, x, y) => (String(x.p.caracteristiques.techno) !== String(y.p.caracteristiques.techno) && TECHNO_PHRASE[String(x.p.caracteristiques.techno)] ? [TECHNO_PHRASE[String(x.p.caracteristiques.techno)]!] : []),
-  accueil: (c: SiteC, f: FichesSite) => {
-    const vendues = [...new Set(f.catalogue.map((p) => nb(p, 'taille_po')).filter((t): t is number => t !== null))]
-    return (
-      <section className="tv-accueil">
-        <h1>{c.accueil.titre}</h1>
-        <p className="tv-chapo">{c.accueil.texte}</p>
-        <Recul
-          vendues={vendues}
-          liens={liensTailles(c)}
-          textes={{
-            titre: L('Quelle taille pour votre distance ?', 'Welk formaat voor uw afstand?'),
-            distance: L('Distance canapé – écran', 'Afstand zetel – scherm'),
-            resultat: L('Taille conseillée', 'Aanbevolen formaat'),
-            pouces: inch,
-            vendues: L('Tailles vendues en Belgique dans cette fourchette :', 'Formaten te koop in België binnen deze marge:'),
-            phrase: L('Plus vous êtes près, plus l’écran doit rester petit pour voir toute l’image sans tourner la tête.', 'Hoe dichter u zit, hoe kleiner het scherm moet zijn om het hele beeld te zien zonder uw hoofd te draaien.'),
-            voir: L('Voir les TV', 'Bekijk de tv’s'),
-            aucune: L('Aucune taille vendue dans cette fourchette : voici les plus proches.', 'Geen formaat te koop binnen deze marge: dit zijn de dichtstbijzijnde.'),
-          }}
-        />
-        <div className="tv-bulle">
-          <Zap pose="clin" />
-          <p>{L('Je compare les prix belges de Coolblue et Vanden Borre, et je donne le lien Amazon.be. Aucun modèle n’est mis en avant contre paiement.', 'Ik vergelijk de Belgische prijzen van Coolblue en Vanden Borre en geef de link naar Amazon.be. Geen enkel model krijgt een betere plaats tegen betaling.')}</p>
-        </div>
-      </section>
-    )
-  },
-  accueilSuite,
+  accueilComplet: accueilTv,
   Mascotte: ({ pose, className }) => <Zap pose={pose === 'lunettes' ? 'clin' : pose} className={className} />,
   MascotteDessin: ({ pose, palette }) => ZapDessin({ pose, palette }),
   policesImage: {
@@ -359,7 +210,8 @@ export const profil: ProfilC = {
   trouvez: [
     { groupe: L('Taille', 'Formaat'), cartes: Object.fromEntries(TAILLES.map(([, l]) => [l, { icone: 'Tv' }])) },
     { groupe: L('Technologie', 'Technologie'), cartes: Object.fromEntries(TECHNOS.map(([, l]) => [l, { icone: 'MonitorPlay' }])) },
-    { marques: true },
+    // Budget plutôt que marque (propriétaire, 13/12/2026) : les marques ont leur bloc plus bas sur l'accueil.
+    { groupe: 'Budget' },
   ],
   sectionsMarque: (f, marque, items) => {
     const avec = items.map((x) => ({ x, prix: prixJour(x.p) })).filter((y): y is { x: ProduitA; prix: number } => y.prix !== null).sort((a, b) => a.prix - b.prix)
@@ -379,4 +231,4 @@ export const profil: ProfilC = {
   poseFacette: () => 'loupe',
 }
 
-export { prixJour }
+export { prixJour } from './outils'

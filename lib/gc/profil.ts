@@ -49,6 +49,10 @@ export type ListesC = {
   photo?: (slug: string) => PhotoAmbiance | undefined
 }
 
+/** Blocs communs prêts pour profil.accueilComplet : carrousel des modèles, « Trouvez le vôtre », alertes ouvertes ou non,
+ *  adresses des hubs servis (« /tv-55-pouces ») pour ne jamais lier une page absente (hub de moins de 3 modèles). */
+export type BlocsAccueil = { carrousel: ReactNode; trouvez: ReactNode; alertes: boolean; hubs: Set<string> }
+
 /** Données des bandes de conversion de l'accueil : produits mis en avant, photos d'ambiance (avec auteur), titres. */
 export type AccueilCroC = {
   items: (f: FichesSite) => ProduitA[]
@@ -139,6 +143,8 @@ export type ProfilC = {
   accueil?: (c: SiteC, f: FichesSite) => ReactNode
   /** Blocs de l'accueil après la grille des modèles (Quelle TV choisir : scènes de vie, duel des enseignes). */
   accueilSuite?: (c: SiteC, f: FichesSite) => ReactNode
+  /** Accueil entier écrit par la niche (Quelle TV choisir, 13/12/2026) : le moteur lui passe ses blocs communs. */
+  accueilComplet?: (c: SiteC, f: FichesSite, blocs: BlocsAccueil) => ReactNode
   /** Bandes de conversion de l'accueil (components/gc/AccueilCro.tsx) ; sans elles, l'accueil ne change pas. */
   accueilCro?: AccueilCroC
   /** Mascotte du site (logo, listes) ; sans elle, Pop. */
