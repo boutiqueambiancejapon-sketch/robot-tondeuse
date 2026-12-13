@@ -28,6 +28,7 @@ import { BlocAchat, MemeGamme } from './FicheAchat'
 import { FicheAlerte, libelleAlerte } from './FicheAlerte'
 import { BlocAccessoires } from '@/components/accessoires/BlocAccessoires'
 import { profilC } from '@/lib/gc/profil'
+import { ToutSurMarqueC } from '../ToutSurMarqueC'
 
 export function FicheC({ c, f, x }: { c: SiteC; f: FichesSite; x: ProduitA }) {
   const t = texteFicheC(f, x)
@@ -150,6 +151,7 @@ export function FicheC({ c, f, x }: { c: SiteC; f: FichesSite; x: ProduitA }) {
         <Faq sujet={le(x.nom)} items={t.faq} id="questions" classeSection="sect" />
 
         <BlocAccessoires id={x.p.id} />
+        <ToutSurMarqueC c={c} f={f} marques={[x.p.marque]} actuel={x.href} />
       </div>
       {b?.date && <FicheAlerte id={x.p.id} nom={x.nom} img={gal[0]?.src ?? null} prix={b.prix as number} marchand={b.marchand} date={b.date as string} />}
       {b && (

@@ -4,6 +4,8 @@
  */
 import { CodesAnnonces } from '@/components/promos/CodesAnnonces'
 import type { Metadata } from 'next'
+import { ToutSurMarqueQrt } from '@/components/marque/ToutSurMarqueQrt'
+import { hrefBFQrt } from '@/lib/promos-qrt'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { niche } from '@/niche.config'
@@ -124,7 +126,11 @@ export default async function CodePromoMarquePage({ params }: { params: Params }
                 Nous n’avons pas encore de fiche pour un robot {m}. Les <Link className="lnk" href="/comparatifs">comparatifs</Link> présentent les modèles des autres marques.
               </p>
             )}
-            {robots.length > 0 ? (
+            {robots.length > 0 && !piscine && hrefBFQrt(m) ? (
+              <p>
+                <Link className="lnk" href={hrefBFQrt(m)!}>Les offres Black Friday {m}</Link>
+              </p>
+            ) : robots.length > 0 ? (
               <p>
                 <Link className="lnk" href={`/black-friday-robot-tondeuse/${brand.slug}`}>Les offres Black Friday {m}</Link>
               </p>
@@ -146,6 +152,7 @@ export default async function CodePromoMarquePage({ params }: { params: Params }
           <p>
             <Link className="btn btn--ivory btn--full" href="/code-promo">Les codes promo des autres marques</Link>
           </p>
+          {piscine ? null : <ToutSurMarqueQrt marques={[m]} actuel={path} />}
         </div>
       </div>
     </main>

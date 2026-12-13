@@ -36,7 +36,7 @@ function FaceAFace({ a, b }: { a: ProduitA; b: ProduitA }) {
   )
 }
 
-type Props = { t: DuelTexte; theme: ThemeGuidesC | null; classement: { href: string; label: string }; siteUrl: string; siteName: string; jour: string }
+type Props = { t: DuelTexte; theme: ThemeGuidesC | null; classement: { href: string; label: string }; siteUrl: string; siteName: string; jour: string; /** Bas de page (bloc « Tout sur <Marque> »). */ apres?: React.ReactNode }
 
 function Achat({ nom, href, offres }: { nom: string; href: string; offres: OffreV2[] }) {
   const o = offres[0]
@@ -71,7 +71,7 @@ export function jsonLdDuel(t: DuelTexte, theme: ThemeGuidesC | null, siteUrl: st
   ]
 }
 
-export function DuelC({ t, theme, classement, siteUrl, siteName, jour }: Props) {
+export function DuelC({ t, theme, classement, siteUrl, siteName, jour, apres }: Props) {
   return (
     <main id="main-content">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonScript(jsonLdDuel(t, theme, siteUrl, siteName, jour)) }} />
@@ -131,6 +131,7 @@ export function DuelC({ t, theme, classement, siteUrl, siteName, jour }: Props) 
         <p className="sect">
           Voir aussi : la fiche du <Link href={t.a.href}>{t.a.nom}</Link>, celle du <Link href={t.b.href}>{t.b.nom}</Link> et <Link href={classement.href}>{classement.label}</Link>.
         </p>
+        {apres}
       </div>
     </main>
   )

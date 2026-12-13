@@ -20,6 +20,7 @@ import { FaqHub } from '../FaqHub'
 import { classeListe } from '../Listes'
 import { Hub } from './Hub'
 import { PageListe, Sections, TeteListe } from './Liste'
+import { ToutSurMarqueC } from '../ToutSurMarqueC'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? `https://${niche.domain}`
 const court = (iso: string) => dateLongue(iso).replace(/ \d{4}$/, '')
@@ -143,7 +144,12 @@ export function PromoC({ c, f, p }: { c: SiteC; f: FichesSite; p: PagePromoC }) 
       question={p.question}
       annonce={p.reponse}
       avantGrille={tableau}
-      apres={<AlertePromos marque={p.marque?.nom} />}
+      apres={
+        <>
+          <AlertePromos marque={p.marque?.nom} />
+          {p.marque && <ToutSurMarqueC c={c} f={f} marques={[p.marque.nom]} actuel={`/${p.slug}`} />}
+        </>
+      }
     />
   )
 }

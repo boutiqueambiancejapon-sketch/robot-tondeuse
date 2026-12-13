@@ -27,6 +27,7 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? `https://${niche.domain}`
 import { PageListe, Sections, TeteListe } from './Liste'
 import { OffresFlash } from '@/components/alertes/Alertes'
 import { LiensPromos } from './Promos'
+import { ToutSurMarqueC } from '../ToutSurMarqueC'
 import { BarreListe, ComparatifListe, OutilListe, RecoListe, SectionsBandes, TroisListe } from '../HubCro'
 
 
@@ -123,7 +124,7 @@ export function MarqueC({ c, f, id }: { c: SiteC; f: FichesSite; id: string }) {
       <Grille cartes={autres.map((a) => carteAutre(f, a))} />
     </section>
   ) : null
-  return <Hub c={c} ariane={m.nom} sujet={m.nom} sousTete={m.notes ? <LiensPromos c={c} f={f} marque={{ id: m.id, nom: m.nom }} surMarque /> : undefined} titre={m.notes ? `Meilleur ${c.produit[0]} ${m.nom} : lequel choisir ?` : `${majC(c.produit[0])} ${m.nom} : les modèles sur Amazon`} intro={m.intro} items={produitsMarqueC(f, m.nom)} f={f} apres={grille} sections={[...(m.texte ?? []), ...sectionsMarque(f, m.nom, produitsMarqueC(f, m.nom), autres, produitsA(f).length)]} />
+  return <Hub c={c} ariane={m.nom} sujet={m.nom} sousTete={m.notes ? <LiensPromos c={c} f={f} marque={{ id: m.id, nom: m.nom }} surMarque /> : undefined} titre={m.notes ? `Meilleur ${c.produit[0]} ${m.nom} : lequel choisir ?` : `${majC(c.produit[0])} ${m.nom} : les modèles sur Amazon`} intro={m.intro} items={produitsMarqueC(f, m.nom)} f={f} apres={<>{grille}<ToutSurMarqueC c={c} f={f} marques={[m.nom]} actuel={adresseMarqueC(c, m.id)} /></>} sections={[...(m.texte ?? []), ...sectionsMarque(f, m.nom, produitsMarqueC(f, m.nom), autres, produitsA(f).length)]} />
 }
 
 export function MarquesIndexC({ c, f }: { c: SiteC; f: FichesSite }) {

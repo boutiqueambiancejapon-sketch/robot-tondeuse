@@ -69,4 +69,23 @@
   .promo-bande p { margin: 8px 0 0; line-height: 1.55; }
   .promo-cards .alerte-ouvre-carte { margin: 0 12px 12px; }
   @media (min-width: 720px) { .promo-cards { grid-template-columns: repeat(3, 1fr); } }
+
+  /* Bloc « Tout sur <Marque> » et bons plans par marque des hubs (maillage interne, 13/12/2026). */
+  .tout-marque { border-top: 1px solid var(--line); padding-top: 18px; margin-top: 28px; }
+  .tout-marque + .tout-marque { margin-top: 18px; }
+  .tout-marque-titre { font-family: var(--f-d); font-weight: 700; font-size: 19px; line-height: 1.3; margin: 0 0 10px; }
+  .tout-marque ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .tout-marque li { margin: 0; padding: 0; }
+  .tout-marque li::before, .tout-marque li::after { content: none; }
+  .tout-marque-liens a { display: inline-block; max-width: 100%; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--white); color: var(--ink); text-decoration: none; font-size: 15px; line-height: 1.3; overflow-wrap: anywhere; }
+  .tout-marque-liens a:hover { border-color: var(--moss); }
+  .tout-marque .tout-marque-hubs { margin-top: 12px; gap: 6px 18px; }
+  .tout-marque-hubs a { color: var(--muted); font-size: 14.5px; }
+  .bp-marques { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--line); }
+  .bp-marques li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 14px; padding: 12px 0; border-top: 1px solid var(--line); }
+  .bp-marques li::before { content: none; }
+  .bp-marques b { font: 700 17px/1.3 var(--f-b); }
+  .bp-marques span { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+  .bp-marques a { font-size: 15px; white-space: nowrap; }
+  @media (min-width: 860px) { .tout-marque, .bp-marques { max-width: 760px; } }
 }

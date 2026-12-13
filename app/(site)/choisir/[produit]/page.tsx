@@ -4,6 +4,8 @@
  * Server Component — QuizEngine isolé en 'use client'.
  */
 
+import { ToutSurMarqueQrt } from '@/components/marque/ToutSurMarqueQrt'
+import { nomMarqueQrt } from '@/lib/maillage-qrt'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { QuizEngine } from '@/components/quiz/QuizEngine'
@@ -111,6 +113,7 @@ export default async function ChoisirPage({ params }: { params: Params }) {
               publishedAt={PUBLISHED_DATES[produit] ?? '2026-03-24'}
             />
           )}
+          <ToutSurMarqueQrt marques={[nomMarqueQrt(produit)]} actuel={`/choisir/${produit}`} />
         </div>
       </div>
     </main>

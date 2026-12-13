@@ -16,6 +16,8 @@ import { Offres } from '@/components/promos/Offres'
 import { Releves } from '@/components/promos/Releves'
 import { QuandBaisse, RegleBaisse } from '@/components/promos/Sections'
 import { faqBlackFriday } from '@/components/promos/textes'
+import { hrefBFQrt } from '@/lib/promos-qrt'
+import { BonsPlansParMarque } from '@/components/marque/ToutSurMarqueQrt'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? `https://${niche.domain}`
 const PATH = '/black-friday-robot-tondeuse'
@@ -104,11 +106,12 @@ export default function BlackFridayPage() {
                 const n = getBrandRobots(b).length
                 const lus = b.releves.length > 0 ? ` · ${b.releves.length} prix lus sur sa boutique` : ''
                 const etat = b.offers.length === 0 ? `Aucune offre confirmée${lus}` : `${b.offers.length} offre${b.offers.length > 1 ? 's' : ''} confirmée${b.offers.length > 1 ? 's' : ''}`
-                return { href: `${PATH}/${b.slug}`, label: b.label, detail: `${etat} · ${n} robot${n > 1 ? 's' : ''}` }
+                return { href: (b.univers === 'tondeuse' ? hrefBFQrt(b.label) : null) ?? `${PATH}/${b.slug}`, label: b.label, detail: `${etat} · ${n} robot${n > 1 ? 's' : ''}` }
               })}
             />
           </section>
 
+          <BonsPlansParMarque titre="Où voir les promos et codes de chaque marque ?" actuel={PATH} />
           <QuandBaisse />
 
           <section aria-labelledby="faq-titre">
