@@ -127,7 +127,8 @@
 .gc .outils .compte{font-weight: 600; white-space: nowrap;}
 /* La colonne de la liste ne s'élargit jamais au-delà de l'écran (390 px : « 72 modèles » insécable, 13/12/2026). */
 .gc .page-liste > *{min-width: 0;}
-.gc .outils select{min-width: 0; flex: 0 1 auto; text-overflow: ellipsis;}
+.gc .outils label{min-width: 0; flex: 0 1 auto;}
+.gc .outils select{min-width: 0; width: 100%; text-overflow: ellipsis;}
 .gc .outils select{height: 40px; border: 1px solid var(--c-ligne-forte); border-radius: 6px; font: 15px var(--c-corps); padding: 0 8px; background: var(--c-blanc); color: var(--c-texte);}
 .gc .ouvrir-filtres{display: inline-flex;}
 .gc .page-liste{display: grid; grid-template-columns: 1fr; gap: 24px; padding-bottom: 60px;}
