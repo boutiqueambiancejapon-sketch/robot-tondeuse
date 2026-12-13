@@ -54,7 +54,9 @@ describe('carte des intentions de Meilleur Vidéoprojecteur', () => {
     ])
     // Un duel peut sortir du site la nuit où un de ses modèles perd sa note (prix plus relevé) : il doit alors viser deux modèles du catalogue.
     const ids = new Set(f.catalogue.map((p) => p.id))
-    for (const i of liste) if (i.type === 'duel' && !servies.has(i.adresse)) expect(i.paire?.every((x) => ids.has(x))).toBe(true)
+    // Une variante de requête vers le même duel n'a pas de « paire » : on prend celle de la ligne principale.
+    const paireDe = (i: Intention) => i.paire ?? liste.find((x) => x.adresse === i.adresse && x.paire)?.paire
+    for (const i of liste) if (i.type === 'duel' && !servies.has(i.adresse)) expect(paireDe(i)?.every((x) => ids.has(x)), i.adresse).toBe(true)
     // Une ligne « a-produire » de la matrice (scripts/mots-cles/intentions.mjs) vise une page qui reste à écrire.
     for (const i of liste) if (i.type !== 'duel' && i.statut !== 'a-produire') expect(servies, i.adresse).toContain(i.adresse)
   })
@@ -87,7 +89,8 @@ describe('duels X ou Y', () => {
   const duels = duelsServis(c, f)
   it('toutes les paires de la carte sont servies, entre deux modèles notés', () => {
     const servis = new Set(duels.map((s) => adresseDuel(s.d)))
-    for (const i of liste.filter((x) => x.type === 'duel' && !servis.has(x.adresse))) expect(i.paire?.some((x) => produitsA(f).find((y) => y.p.id === x)?.note.note === null)).toBe(true)
+    const paireDe = (i: Intention) => i.paire ?? liste.find((x) => x.adresse === i.adresse && x.paire)?.paire
+    for (const i of liste.filter((x) => x.type === 'duel' && !servis.has(x.adresse))) expect(paireDe(i)?.some((x) => produitsA(f).find((y) => y.p.id === x)?.note.note === null), i.adresse).toBe(true)
     expect(duels.length).toBeGreaterThanOrEqual(5)
     for (const s of duels) {
       expect(s.a.note.note).not.toBeNull()
