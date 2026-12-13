@@ -23,27 +23,11 @@
       "date": "2026-12-13"
     }
   },
-  "nom:bosch indego m plus 700": {
-    "cdiscount": {
-      "prix": 1358.66,
-      "url": "https://www.awin1.com/pclick.php?p=47036608503&a=1112904&m=6948",
-      "nom": "Tondeuse robot - BOSCH - Indego M+ 700 - Autotractée - 700 m² - 3 lames",
-      "date": "2026-12-13"
-    }
-  },
   "nom:bosch indego s plus 500": {
     "cdiscount": {
       "prix": 635.39,
       "url": "https://www.awin1.com/pclick.php?p=46409528885&a=1112904&m=6948",
       "nom": "Tondeuse robot BOSCH - Indego S+ 500 - Tondeuse Robot - Sur batterie - Éjection Mulching",
-      "date": "2026-12-13"
-    }
-  },
-  "nom:dolphin e35": {
-    "cdiscount": {
-      "prix": 999,
-      "url": "https://www.awin1.com/pclick.php?p=35650326304&a=1112904&m=6948",
-      "nom": "Robot de Piscine Maytronics Dolphin E35 - avec Swivel et Chariot Nettoyage fond parois ligne deau compatible tous revêtements",
       "date": "2026-12-13"
     }
   },
@@ -97,8 +81,8 @@
   },
   "nom:gardena sileno minimo 250": {
     "cdiscount": {
-      "prix": 366.95,
-      "url": "https://www.awin1.com/pclick.php?p=47020549974&a=1112904&m=6948",
+      "prix": 361.75,
+      "url": "https://www.awin1.com/pclick.php?p=47020291818&a=1112904&m=6948",
       "nom": "GARDENA Tondeuse robot SILENO minimo 250 – Connexion Bluetooth® – Surface tonte max 250m² – Triple lames pivotantes (15201-26)",
       "date": "2026-12-13"
     }
@@ -140,14 +124,6 @@
       "prix": 949,
       "url": "https://www.awin1.com/pclick.php?p=44047748686&a=1112904&m=6948",
       "nom": "MAMMOTION YUKA mini 2 1000 Robot Tondeuse sans Fil Périmétrique avec Garage Jusqu’à 1000 m² Navigation 360° LiDAR",
-      "date": "2026-12-13"
-    }
-  },
-  "nom:mammotion yuka mini 700": {
-    "cdiscount": {
-      "prix": 649,
-      "url": "https://www.awin1.com/pclick.php?p=47101979487&a=1112904&m=6948",
-      "nom": "Robot Tondeuse Mammotion YUKA Mini 700 Sans Fil Périphérique NetRTK+Vision Jusqu’à 700 m² à 1100 m² avec Module 4G et Station RTK",
       "date": "2026-12-13"
     }
   },
@@ -240,7 +216,7 @@
     },
     "fnac": {
       "prix": 499.99,
-      "url": "https://www.awin1.com/pclick.php?p=45438828712&a=1112904&m=12665",
+      "url": "https://www.awin1.com/pclick.php?p=45436157432&a=1112904&m=12665",
       "nom": "Robot tondeuse Sunseeker V1 300 M2 Noir",
       "date": "2026-12-13"
     }
@@ -256,7 +232,7 @@
   "sunseeker-v1": {
     "fnac": {
       "prix": 499.99,
-      "url": "https://www.awin1.com/pclick.php?p=45438828712&a=1112904&m=12665",
+      "url": "https://www.awin1.com/pclick.php?p=45436157432&a=1112904&m=12665",
       "nom": "Robot tondeuse Sunseeker V1 300 M2 Noir",
       "date": "2026-12-13"
     }
