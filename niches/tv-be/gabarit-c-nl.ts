@@ -71,8 +71,8 @@ export const gabaritNl: SiteC = {
   },
   accueil: {
     title: 'Welke tv kiezen?',
-    titreFixe: 'Welke tv kiezen? Formaat volgens kijkafstand en Belgische prijzen',
-    description: 'Welke tv kiezen voor uw woonkamer? Het juiste formaat volgens de afstand tot de zetel, en de modellen aan de beste Belgische prijs van vandaag bij Coolblue en Vanden Borre.',
+    titreFixe: 'Welke tv kiezen? Formaat volgens kijkafstand en prijzen van vandaag',
+    description: 'Welke tv kiezen voor uw woonkamer? Het juiste formaat volgens de afstand tot de zetel, en de modellen aan de beste prijs van vandaag bij Coolblue en Vanden Borre.',
     titre: 'Welke tv past in uw woonkamer?',
     texte: 'Geef de afstand tussen zetel en scherm in: u ziet meteen welk formaat past, en welke modellen in België vandaag het goedkoopst zijn.',
     classementTitre: 'In 55 en 65 inch: de goedkoopste per schermtechnologie',
@@ -110,7 +110,7 @@ export const gabaritNl: SiteC = {
   guide: {
     slug: 'welke-tv-kopen',
     titre: 'Welke tv kopen? 4 vragen voor u koopt',
-    description: 'Welke tv kopen: het formaat volgens de afstand tot de zetel, de technologie volgens het licht in de kamer, het budget en de Belgische winkel met de beste prijs van vandaag.',
+    description: 'Welke tv kopen: het formaat volgens de afstand tot de zetel, de technologie volgens het licht in de kamer, het budget en de winkel met de beste prijs van vandaag.',
     intro: 'De juiste tv hangt af van drie dingen bij u thuis: de afstand tot de zetel, het licht in de kamer en wat u bekijkt. De prijs vergelijkt u daarna in België, referentie per referentie.',
     sections: [],
   },
@@ -126,7 +126,7 @@ export const gabaritNl: SiteC = {
   suffixeMarque: '-tv',
   indexMarques: {
     slug: 'tv-merken',
-    titre: 'Welk tv-merk kiezen? 6 merken en hun Belgische prijzen',
+    titre: 'Welk tv-merk kiezen? 6 merken en hun prijzen',
     description: 'Samsung, LG, Sony, Philips, Hisense, TCL: welk tv-merk kiezen, met hun modellen bij Coolblue en Vanden Borre en de beste prijs van vandaag.',
     intro: 'Elke merkpagina toont de modellen die zowel bij Coolblue als bij Vanden Borre te koop zijn, gerangschikt volgens de prijs van vandaag.',
   },

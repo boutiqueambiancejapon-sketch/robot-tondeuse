@@ -78,7 +78,7 @@ export const profil: ProfilC = {
   ],
   finDescFiche: L('taille selon la distance du canapé', 'formaat volgens de kijkafstand'),
   descFiche: ({ nom }) => (nl ? `${nom}: prijs van vandaag bij Coolblue en Vanden Borre naast elkaar, schermafmetingen in cm en aanbevolen afstand tot de zetel.` : `${nom} : prix du jour chez Coolblue et Vanden Borre côte à côte, dimensions de l’écran en cm et distance conseillée du canapé.`).slice(0, 160),
-  criteresMarque: L('taille, technologie d’écran et prix belges du jour', 'formaat, schermtechnologie en Belgische prijs van vandaag'),
+  criteresMarque: L('taille, technologie d’écran et prix du jour du jour', 'formaat, schermtechnologie en prijs van vandaag'),
   mentionLiens: L('Liens partenaires : le site touche une commission si vous achetez, sans changer votre prix.', 'Partnerlinks: de site krijgt een commissie als u koopt, uw prijs verandert niet.'),
   majPrix: L('Prix du jour chez Coolblue et Vanden Borre, avec la date du relevé. Amazon.be\u00a0: prix sur leur site. Liens partenaires.', 'Prijs van vandaag bij Coolblue en Vanden Borre, met de datum van de controle. Amazon.be: prijs op hun site. Partnerlinks.'),
   aideListe: L('Filtrez par taille, technologie et budget. Les prix sont comparés à référence, taille et année identiques.', 'Filter op formaat, technologie en budget. De prijzen gelden voor dezelfde referentie, hetzelfde formaat en hetzelfde jaar.'),

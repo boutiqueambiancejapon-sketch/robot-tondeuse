@@ -75,7 +75,7 @@ export function Piliers({ c, f, hubs }: { c: SiteC; f: FichesSite; hubs: Set<str
           ))}
           <li className="tvh-techno-duel">
             <Link href={QLED_OLED}>{L('QLED ou OLED ?', 'OLED of QLED?')}</Link>
-            <span>{L('Le comparatif, prix belges à l’appui', 'De vergelijking, met Belgische prijzen')}</span>
+            <span>{L('Le comparatif, prix à l’appui', 'De vergelijking, met de prijzen')}</span>
           </li>
         </ul>
         <h3>{L('Tailles', 'Formaten')}</h3>
@@ -139,7 +139,7 @@ export function Guides({ c }: { c: SiteC }) {
   const guides = [
     { href: `/${c.guide.slug}`, photo: photoTv('mur'), titre: L('Quelle TV choisir ? 4 questions avant d’acheter', 'Welke tv kopen? 4 vragen voor u koopt'), txt: L('Distance du canapé, lumière de la pièce, budget, magasin.', 'Afstand van de zetel, licht in de kamer, budget, winkel.') },
     { href: QLED_OLED, photo: photoTv('telecommande'), titre: L('QLED ou OLED : lequel pour votre salon ?', 'OLED of QLED: welke voor uw living?'), txt: L('Les différences en clair, et les prix du jour en 55 et 65 pouces.', 'De verschillen helder uitgelegd, met de prijzen van vandaag in 55 en 65 inch.') },
-    { href: `/${c.indexMarques.slug}`, photo: photoTv('meuble-tv'), titre: L('Quelle marque de TV choisir ?', 'Welk tv-merk kiezen?'), txt: L('Samsung, LG, Sony, Philips, Hisense, TCL : leurs modèles et leurs prix belges.', 'Samsung, LG, Sony, Philips, Hisense, TCL: hun modellen en Belgische prijzen.') },
+    { href: `/${c.indexMarques.slug}`, photo: photoTv('meuble-tv'), titre: L('Quelle marque de TV choisir ?', 'Welk tv-merk kiezen?'), txt: L('Samsung, LG, Sony, Philips, Hisense, TCL : leurs modèles et leurs prix.', 'Samsung, LG, Sony, Philips, Hisense, TCL: hun modellen en prijzen van vandaag.') },
   ]
   return (
     <section className="tvh-guides" aria-labelledby="tvh-guides-t">
@@ -166,7 +166,7 @@ export function Alerte({ c }: { c: SiteC }) {
       <div className="wrap tvh-alerte-in">
         <div>
           <h2 id="tvh-alerte-t">{L('Être prévenu quand le prix baisse', 'Verwittigd worden als de prijs zakt')}</h2>
-          <p>{L('Ouvrez la fiche de la TV qui vous plaît et indiquez votre prix : un seul e-mail, le jour où le meilleur prix belge passe en dessous, puis l’alerte s’arrête.', 'Open de fiche van de tv die u wilt en geef uw prijs op: één e-mail, op de dag dat de beste Belgische prijs eronder zakt, daarna stopt het alarm.')}</p>
+          <p>{L('Ouvrez la fiche de la TV qui vous plaît et indiquez votre prix : un seul e-mail, le jour où le meilleur prix passe en dessous, puis l’alerte s’arrête.', 'Open de fiche van de tv die u wilt en geef uw prijs op: één e-mail, op de dag dat de beste prijs eronder zakt, daarna stopt het alarm.')}</p>
           <Link className="tvh-btn" href={`/${c.classement.slug}`}>{L('Choisir une TV', 'Een tv kiezen')}</Link>
         </div>
         <Photo p={photoTv('canape')} sizes="(min-width: 900px) 40vw, 100vw" />

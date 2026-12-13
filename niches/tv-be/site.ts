@@ -13,7 +13,7 @@ const nl = langueActive() === 'nl'
 export const site: NicheConfig = {
   siteName: tr({ fr: 'Quelle TV choisir', nl: 'Welke tv kiezen' }),
   domain: DOMAINES[langueActive()],
-  tagline: tr({ fr: 'Le bon téléviseur pour votre pièce et votre budget, au meilleur prix belge du jour.', nl: 'De juiste tv voor uw kamer en uw budget, aan de beste Belgische prijs van vandaag.' }),
+  tagline: tr({ fr: 'Le bon téléviseur pour votre pièce et votre budget, au meilleur prix du jour.', nl: 'De juiste tv voor uw kamer en uw budget, aan de beste prijs van vandaag.' }),
 
   entity: 'TV',
   entities: 'TV',

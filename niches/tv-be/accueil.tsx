@@ -28,7 +28,7 @@ const photoSaison = (s: { photo?: 'noel' }) => photoTv(s.photo ?? 'canape')
 
 const SAISONS: Record<string, { titre: string; texte: string; photo?: 'noel' }> = {
   noel: {
-    titre: L('Une TV pour Noël, au meilleur prix belge du jour', 'Een tv voor Kerstmis, aan de beste Belgische prijs van vandaag'),
+    titre: L('Une TV pour Noël, au meilleur prix du jour', 'Een tv voor Kerstmis, aan de beste prijs van vandaag'),
     texte: L('Trois repères du relevé de ce jour. Avant de commander, vérifiez la date de livraison annoncée sur la page du marchand.', 'Drie houvasten uit de prijzen van vandaag. Kijk voor u bestelt naar de leverdatum op de pagina van de winkel.'),
     photo: 'noel',
   },
@@ -37,15 +37,15 @@ const SAISONS: Record<string, { titre: string; texte: string; photo?: 'noel' }> 
     texte: L('Le même téléviseur n’a pas toujours le même prix chez Coolblue et chez Vanden Borre. Trois repères du relevé de ce jour.', 'Dezelfde tv kost niet altijd hetzelfde bij Coolblue en Vanden Borre. Drie houvasten uit de prijzen van vandaag.'),
   },
   'soldes-hiver': {
-    titre: L('Soldes d’hiver : la TV au meilleur prix belge du jour', 'Winterkoopjes: de tv aan de beste Belgische prijs van vandaag'),
+    titre: L('Soldes d’hiver : la TV au meilleur prix du jour', 'Winterkoopjes: de tv aan de beste prijs van vandaag'),
     texte: L('Trois repères du relevé de ce jour, pour comparer la même référence d’une enseigne à l’autre.', 'Drie houvasten uit de prijzen van vandaag, om dezelfde referentie in beide winkels te vergelijken.'),
   },
   'soldes-ete': {
-    titre: L('Soldes d’été : la TV au meilleur prix belge du jour', 'Zomerkoopjes: de tv aan de beste Belgische prijs van vandaag'),
+    titre: L('Soldes d’été : la TV au meilleur prix du jour', 'Zomerkoopjes: de tv aan de beste prijs van vandaag'),
     texte: L('Trois repères du relevé de ce jour, pour comparer la même référence d’une enseigne à l’autre.', 'Drie houvasten uit de prijzen van vandaag, om dezelfde referentie in beide winkels te vergelijken.'),
   },
   'fete-peres': {
-    titre: L('Fête des pères : une TV au meilleur prix belge du jour', 'Vaderdag: een tv aan de beste Belgische prijs van vandaag'),
+    titre: L('Fête des pères : une TV au meilleur prix du jour', 'Vaderdag: een tv aan de beste prijs van vandaag'),
     texte: L('Trois repères du relevé de ce jour.', 'Drie houvasten uit de prijzen van vandaag.'),
   },
 }

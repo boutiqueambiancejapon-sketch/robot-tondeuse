@@ -76,8 +76,8 @@ const gabaritFr: SiteC = {
   },
   accueil: {
     title: 'Quelle TV choisir ?',
-    titreFixe: 'Quelle TV choisir ? Taille selon la distance et prix belges',
-    description: 'Quelle TV choisir pour votre salon ? Taille conseillée selon la distance du canapé, puis les modèles au meilleur prix belge du jour chez Coolblue et Vanden Borre.',
+    titreFixe: 'Quelle TV choisir ? Taille selon la distance et prix du jour',
+    description: 'Quelle TV choisir pour votre salon ? Taille conseillée selon la distance du canapé, puis les modèles au meilleur prix du jour chez Coolblue et Vanden Borre.',
     titre: 'Quelle TV choisir pour votre salon ?',
     texte: 'Indiquez la distance entre le canapé et l’écran : le calcul donne la taille qui convient, puis les modèles vendus en Belgique au meilleur prix du jour.',
     classementTitre: 'En 55 et 65 pouces, la moins chère de chaque technologie',
@@ -137,7 +137,7 @@ const gabaritFr: SiteC = {
   prefixeMarque: '/tv-',
   indexMarques: {
     slug: 'marques-tv',
-    titre: 'Quelle marque de TV choisir ? 6 marques et leurs prix belges',
+    titre: 'Quelle marque de TV choisir ? 6 marques et leurs prix',
     description: 'Samsung, LG, Sony, Philips, Hisense, TCL : quelle marque de TV choisir, avec leurs modèles vendus chez Coolblue et Vanden Borre et le meilleur prix du jour.',
     intro: 'Chaque page marque liste les modèles vendus à la fois chez Coolblue et chez Vanden Borre, rangés par prix du jour.',
   },
