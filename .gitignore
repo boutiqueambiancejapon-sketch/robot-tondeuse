@@ -39,3 +39,4 @@ coverage/
 
 # Construction NL de Quelle TV choisir (NEXT_DIST_DIR)
 /.next-nl/
+.next-dev

@@ -39,7 +39,8 @@ export ALERTES_ENVOI
 # Arrêt du serveur du port par son PID (jamais pkill -f : le motif tuerait ce script).
 P=$(ss -ltnp | grep ":$PORT " | grep -o 'pid=[0-9]*' | cut -d= -f2)
 if [ "${2:-}" != start ]; then
-  BUILD_CPUS=3 vps-build -- npm run build >"$LOG/build-$L.log" 2>&1 || { echo BUILD_KO; exit 1; }
+  # 2 ouvriers : à 3, chacun monte à 2,9 Go, le total dépasse le plafond de 8 Go de la file et les fiches passent 60 s (13/12/2026).
+  BUILD_CPUS=${BUILD_CPUS:-2} vps-build -- npm run build >"$LOG/build-$L.log" 2>&1 || { echo BUILD_KO; exit 1; }
 fi
 [ -n "$P" ] && kill "$P" && sleep 2
 setsid nohup npx next start -p "$PORT" >"$LOG/start-$L.log" 2>&1 </dev/null &
