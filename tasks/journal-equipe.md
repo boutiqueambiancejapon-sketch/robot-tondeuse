@@ -2,6 +2,12 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 13/12/2026, dimanche 11 h (heure de Paris) — Lou, plume produits (proposition validée par le propriétaire)
+
+- **Fait** : TCL C2 GO ajouté au catalogue vidéoprojecteur (31 modèles). Fiche officielle TCL lue le 13/12 (page globale en anglais, onglet des caractéristiques ; la page française n'existe pas encore) : 350 lumens ISO, 1080p, 40 à 150 pouces, 10 W, 26 dB au plus, 1,85 kg, Google TV. ASIN B0HNJPJ273 vérifié sur le titre amazon.fr ; prix du relevé Amazon du 12/12 : 299,99 €.
+- **Résultat en local** : `/videoprojecteurs/tcl-c2-go` notée 3,3/10 (25e sur 30 notés), page TCL à 3 modèles. Intro de la marque TCL mise à jour. Contrôles : pre-deploy, lint (0 erreur), construction, pages-check 95 pages et qa-visuel : 0 erreur bloquante.
+- **Laissé** : à la Rédaction vidéoprojecteur, relire dans 7 jours la Search Console sur « tcl projector c2 go » (page TCL en position 8,4) ; au Catalogue vidéoprojecteur, passer l'URL source sur tcl.com/fr dès que TCL publie la page française. Aucun test de presse trouvé ni ajouté.
+
 ## 11/12/2026, vendredi 14 h 45 (heure de Paris) — Rédaction literie
 
 - **Search Console** (base `literie`, 9 et 10/12) : 2 impressions sur des pages, 0 clic (accueil position 85 sur « tableau matelas poids taille », fiche Tediber Hybride position 8). Trop peu pour optimiser : file d'intentions.
