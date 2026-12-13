@@ -8,12 +8,13 @@ import Link from 'next/link'
 import type { SectionC } from '@/lib/gc/types'
 import { Mascotte } from '../Mascotte'
 import { Photo, creditsAmbiance, type PhotoAmbiance } from '../Ambiance'
+import { fx } from '@/lib/i18n/langue'
 
 export function TeteListe({ ariane, titre, intro, maj, regles = [], perimetre, photo }: { ariane: React.ReactNode; titre: string; intro: string; maj?: string; regles?: string[]; /** Phrase écrite par la niche, à la place de « Règle : … » (10/12/2026). */ perimetre?: string; photo?: PhotoAmbiance }) {
   return (
     <>
-      <nav className="ariane" aria-label="Fil d’Ariane">
-        <Link href="/">Accueil</Link> / {ariane}
+      <nav className="ariane" aria-label={fx('Fil d’Ariane', 'Kruimelpad')}>
+        <Link href="/">{fx('Accueil', 'Home')}</Link> / {ariane}
       </nav>
       <div className="tete">
         <div>

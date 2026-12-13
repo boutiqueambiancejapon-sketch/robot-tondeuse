@@ -10,6 +10,7 @@ import type { FichesSite, ProduitCatalogue } from '@/niches/types'
 import { enseignes } from './enseignes'
 import { largeurDe } from './salon'
 import type { AlternativeC } from './profil'
+import { estNl } from '@/lib/i18n/langue'
 
 const nb = (p: ProduitCatalogue, k: string) => (typeof p.caracteristiques[k] === 'number' ? (p.caracteristiques[k] as number) : null)
 const tx = (p: ProduitCatalogue, k: string) => (typeof p.caracteristiques[k] === 'string' ? (p.caracteristiques[k] as string) : '')
@@ -19,7 +20,7 @@ export type OffreV2 = Enseigne & { heure: string | null }
 
 const PARIS = { timeZone: 'Europe/Paris' } as const
 /** « 13 h 00 » à partir d'un relevé ISO. */
-export const heureFr = (iso: string) => new Intl.DateTimeFormat('fr-FR', { ...PARIS, hour: 'numeric', minute: '2-digit' }).format(new Date(iso)).replace(':', ' h ')
+export const heureFr = (iso: string) => (estNl() ? `${new Intl.DateTimeFormat('nl-BE', { ...PARIS, hour: '2-digit', minute: '2-digit' }).format(new Date(iso)).replace(':', '.')} u` : new Intl.DateTimeFormat('fr-FR', { ...PARIS, hour: 'numeric', minute: '2-digit' }).format(new Date(iso)).replace(':', ' h '))
 /** « 02/12 » (jour et mois) d'une date ISO. */
 export const jourFr = (iso: string) => iso.slice(0, 10).split('-').reverse().slice(0, 2).join('/')
 
@@ -33,11 +34,11 @@ export function offresV2(f: FichesSite, p: ProduitCatalogue): OffreV2[] {
 export const avecPrix = (o: OffreV2[]) => o.filter((x) => x.prix !== null)
 
 /** « relevé le 02/12 à 13 h 00 » ; sans heure, la date seule. */
-export const releveTxt = (o: Enseigne & { heure?: string | null }) => (o.date ? `relevé le ${jourFr(o.date)}${o.heure ? ` à ${o.heure}` : ''}` : '')
+export const releveTxt = (o: Enseigne & { heure?: string | null }) => (o.date ? (estNl() ? `gecontroleerd op ${jourFr(o.date)}${o.heure ? ` om ${o.heure}` : ''}` : `relevé le ${jourFr(o.date)}${o.heure ? ` à ${o.heure}` : ''}`) : '')
 export const CHEZ: Record<string, string> = { Amazon: 'chez Amazon', Fnac: 'à la Fnac', Cdiscount: 'chez Cdiscount' }
 export const VOIR: Record<string, string> = { Amazon: 'Voir sur Amazon', Fnac: 'Voir à la Fnac', Cdiscount: 'Voir chez Cdiscount' }
-export const chez = (m: string) => CHEZ[m] ?? `chez ${m}`
-export const voir = (m: string) => VOIR[m] ?? `Voir chez ${m}`
+export const chez = (m: string) => (estNl() ? `bij ${m}` : CHEZ[m] ?? `chez ${m}`)
+export const voir = (m: string) => (estNl() ? `Bekijk bij ${m}` : VOIR[m] ?? `Voir chez ${m}`)
 
 /** « Meilleur prix » seulement si l'écart avec la 2e enseigne fait 1 € ou plus. */
 export const plusBas = (o: OffreV2[]) => {

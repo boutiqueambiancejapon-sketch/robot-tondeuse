@@ -6,6 +6,7 @@
  * pastilles qui passent à la ligne sur iPhone.
  */
 import Link from 'next/link'
+import { fx } from '@/lib/i18n/langue'
 
 export type LienMarque = { href: string; label: string }
 
@@ -21,7 +22,7 @@ export function ToutSurMarque({ marque, liens, hubs = [], actuel, classe }: { ma
   const id = `tout-${marque.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-')}`
   return (
     <nav className={`tout-marque${classe ? ` ${classe}` : ''}`} aria-labelledby={id}>
-      <p className="tout-marque-titre" id={id}>{`Tout sur ${marque}`}</p>
+      <p className="tout-marque-titre" id={id}>{fx(`Tout sur ${marque}`, `Alles over ${marque}`)}</p>
       <ul className="tout-marque-liens">
         {l.map((x) => (
           <li key={x.href}>

@@ -171,6 +171,7 @@
 .gc .meilleur .gros{font: 600 32px/1 var(--c-corps); font-variant-numeric: tabular-nums;}
 .gc .meilleur .ou{font-size: 14px; color: var(--c-doux); margin: 6px 0 12px;}
 .gc .meilleur .btn{width: 100%;}
+.gc .btn-sans-prix{display: flex; width: 100%; margin-top: 12px;}
 .gc .enseignes{margin-top: 14px; border-top: 1px solid var(--c-ligne);}
 .gc .enseigne{display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 12px 0; border-bottom: 1px solid var(--c-ligne); align-items: center;}
 .gc .enseigne .qui{font-weight: 600;}

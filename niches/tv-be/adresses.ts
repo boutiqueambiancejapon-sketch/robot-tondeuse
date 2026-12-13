@@ -11,21 +11,22 @@ export const JUMELLES: [fr: string, nl: string][] = [
   ['/', '/'],
   ['/meilleure-tv', '/beste-tv'],
   ['/quelle-tv-choisir', '/welke-tv-kopen'],
-  ['/tv-50-pouces', '/tv-50-inch'],
-  ['/tv-55-pouces', '/tv-55-inch'],
-  ['/tv-65-pouces', '/tv-65-inch'],
-  ['/tv-75-pouces', '/tv-75-inch'],
+  ['/marques-tv', '/tv-merken'],
+  ...[43, 50, 55, 65, 75, 85].map((n): [string, string] => [`/tv-${n}-pouces`, `/tv-${n}-inch`]),
   ['/tv-oled', '/oled-tv'],
   ['/tv-qled', '/qled-tv'],
   ['/tv-mini-led', '/mini-led-tv'],
+  ...['samsung', 'lg', 'sony', 'philips', 'hisense', 'tcl'].map((m): [string, string] => [`/tv-${m}`, `/${m}-tv`]),
+]
+
+/** Pages prévues au plan (13/12/2026), pas encore construites : elles entreront dans JUMELLES une fois rédigées. */
+export const JUMELLES_PREVUES: [fr: string, nl: string][] = [
   ['/tv-moins-de-500-euros', '/tv-onder-500-euro'],
   ['/tv-moins-de-1000-euros', '/tv-onder-1000-euro'],
   ['/tv-gaming-ps5', '/gaming-tv-ps5'],
   ['/qled-ou-oled', '/oled-of-qled'],
   ['/distance-tv-canape', '/tv-kijkafstand'],
   ['/tv-55-pouces-en-cm', '/tv-55-inch-in-cm'],
-  ['/tv-samsung', '/samsung-tv'],
-  ['/tv-lg', '/lg-tv'],
   ['/tv-eco-cheques', '/tv-ecocheques'],
   ['/support-tv-mural', '/tv-muurbeugel'],
   ['/barre-de-son', '/soundbar'],

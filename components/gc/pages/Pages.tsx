@@ -2,7 +2,7 @@
  * Pages du gabarit C, boutique V2 : classement filtrable, usage, recul (tableau des tailles d'image), marques et guide.
  */
 import { majC } from '@/lib/ga/format'
-import { lequel, meilleur } from '@/lib/gc/facettes'
+import { lequel, meilleur, tous } from '@/lib/gc/facettes'
 import Link from 'next/link'
 import { produitsA } from '@/lib/ga/donnees'
 import { carteAutre, carteProduit, donneesComparateur } from '@/lib/gc/cartes'
@@ -30,6 +30,7 @@ import { OffresFlash } from '@/components/alertes/Alertes'
 import { LiensPromos } from './Promos'
 import { ToutSurMarqueC } from '../ToutSurMarqueC'
 import { BarreListe, ComparatifListe, OutilListe, RecoListe, SectionsBandes, TroisListe } from '../HubCro'
+import { fx } from '@/lib/i18n/langue'
 
 
 export function ClassementC({ c, f }: { c: SiteC; f: FichesSite }) {
@@ -40,11 +41,11 @@ export function ClassementC({ c, f }: { c: SiteC; f: FichesSite }) {
   const groupes = [
     { nom: 'budget', titre: 'Budget', items: P.budgets },
     ...P.filtres.map((g) => ({ nom: g.nom, titre: g.titre, items: g.items })),
-    { nom: 'marque', titre: 'Marque', items: marques.map((m) => [slugMarque(m), m] as [string, string]) },
+    { nom: 'marque', titre: fx('Marque', 'Merk'), items: marques.map((m) => [slugMarque(m), m] as [string, string]) },
   ]
   return (
     <PageListe barre={Boolean(L)}>
-      <TeteListe ariane={`Tous les ${c.produit[1]}`} titre={c.classement.titre} intro={`${reponseListe(f, items, '', c.produit)} ${c.classement.intro} ${P.aideListe}`.trim()} maj={P.majPrix} />
+      <TeteListe ariane={fx(`${tous()} les ${c.produit[1]}`, `Alle ${c.produit[1]}`)} titre={c.classement.titre} intro={`${reponseListe(f, items, '', c.produit)} ${c.classement.intro} ${P.aideListe}`.trim()} maj={P.majPrix} />
       {L && <RecoListe f={f} items={items} />}
       <ListeFiltrable cartes={items.map((x) => carteProduit(f, x))} groupes={groupes} tri="notes" comparer={donneesComparateur(f, items)} />
       {L && <OutilListe titre="Outil">{L.outil?.({ slug: c.classement.slug, f, items }) ?? null}</OutilListe>}
@@ -55,7 +56,7 @@ export function ClassementC({ c, f }: { c: SiteC; f: FichesSite }) {
       {L ? <SectionsBandes sections={[...sectionsBudget(f, items, c.produit), ...(c.classement.sections ?? [])]} /> : <Sections sections={[...sectionsBudget(f, items, c.produit), ...(c.classement.sections ?? [])]} />}
       {L && <TroisListe f={f} items={items} titre={L.trois({ slug: c.classement.slug, sujet: '' })} />}
       <OffresFlash />
-      <FaqHub titre={`Questions fréquentes sur les ${c.produit[1]}`} items={[...(c.classement.faq ?? []), ...faqHub(f, items, '', c.produit)].map((x) => ({ ...x, q: x.q.replace(/\s+\?/, ' ?').replace(/\s{2,}/g, ' ') }))} />
+      <FaqHub titre={fx(`Questions fréquentes sur les ${c.produit[1]}`, `Veelgestelde vragen over ${c.produit[1]}`)} items={[...(c.classement.faq ?? []), ...faqHub(f, items, '', c.produit)].map((x) => ({ ...x, q: x.q.replace(/\s+\?/, ' ?').replace(/\s{2,}/g, ' ') }))} />
       {L && <BarreListe f={f} items={items} />}
     </PageListe>
   )
@@ -125,16 +126,16 @@ export function MarqueC({ c, f, id }: { c: SiteC; f: FichesSite; id: string }) {
       <Grille cartes={autres.map((a) => carteAutre(f, a))} />
     </section>
   ) : null
-  return <Hub c={c} ariane={m.nom} sujet={m.nom} sousTete={m.notes ? <LiensPromos c={c} f={f} marque={{ id: m.id, nom: m.nom }} surMarque /> : undefined} titre={m.notes ? `${meilleur()} ${c.produit[0]} ${m.nom} : ${lequel()} choisir ?` : `${majC(c.produit[0])} ${m.nom} : les modèles sur Amazon`} intro={m.intro} items={produitsMarqueC(f, m.nom)} f={f} apres={<>{grille}<ToutSurMarqueC c={c} f={f} marques={[m.nom]} actuel={adresseMarqueC(c, m.id)} /></>} sections={[...(m.texte ?? []), ...sectionsMarque(f, m.nom, produitsMarqueC(f, m.nom), autres, produitsA(f).length)]} />
+  return <Hub c={c} ariane={m.nom} sujet={m.nom} sousTete={m.notes ? <LiensPromos c={c} f={f} marque={{ id: m.id, nom: m.nom }} surMarque /> : undefined} titre={m.notes ? fx(`${meilleur()} ${c.produit[0]} ${m.nom} : ${lequel()} choisir ?`, `Beste ${m.nom}-${c.produit[0]}: welke kiezen?`) : `${majC(c.produit[0])} ${m.nom} : les modèles sur Amazon`} intro={m.intro} items={produitsMarqueC(f, m.nom)} f={f} apres={<>{grille}<ToutSurMarqueC c={c} f={f} marques={[m.nom]} actuel={adresseMarqueC(c, m.id)} /></>} sections={[...(m.texte ?? []), ...sectionsMarque(f, m.nom, produitsMarqueC(f, m.nom), autres, produitsA(f).length)]} />
 }
 
 export function MarquesIndexC({ c, f }: { c: SiteC; f: FichesSite }) {
   return (
     <PageListe>
-      <TeteListe ariane="Marques" titre={c.indexMarques.titre} intro={c.indexMarques.intro} />
+      <TeteListe ariane={fx('Marques', 'Merken')} titre={c.indexMarques.titre} intro={c.indexMarques.intro} />
       <div className="marques">
         {marquesServiesC(c, f).map((m) => {
-          const compte = [m.notes ? `${m.notes} noté${m.notes > 1 ? 's' : ''}` : '', m.autres ? `${m.autres} autre${m.autres > 1 ? 's' : ''} sur Amazon` : ''].filter(Boolean).join(', ')
+          const compte = [m.notes ? (f.bareme.criteres.length === 0 ? fx(`${m.notes} modèle${m.notes > 1 ? 's' : ''}`, `${m.notes} model${m.notes > 1 ? 'len' : ''}`) : `${m.notes} noté${m.notes > 1 ? 's' : ''}`) : '', m.autres ? `${m.autres} autre${m.autres > 1 ? 's' : ''} sur Amazon` : ''].filter(Boolean).join(', ')
           return (
             <Link key={m.id} className="marque-l" href={adresseMarqueC(c, m.id)}>
               <b>{m.nom}</b>

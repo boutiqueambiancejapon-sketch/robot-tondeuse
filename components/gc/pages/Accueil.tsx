@@ -15,6 +15,7 @@ import { ongletsTrouvez } from '@/lib/gc/trouvez'
 import { Salon } from '../Salon'
 import { AccueilCroDebut, AccueilCroFin } from '../AccueilCro'
 import { profilC } from '@/lib/gc/profil'
+import { fx } from '@/lib/i18n/langue'
 
 export function AccueilC({ c, f }: { c: SiteC; f: FichesSite }) {
   const tous = classementA(f).filter((x) => (c.classement.regles ?? []).every((r) => tientRegleC(f, x.p, r)))
@@ -33,12 +34,12 @@ export function AccueilC({ c, f }: { c: SiteC; f: FichesSite }) {
               <h2>{c.accueil.classementTitre}</h2>
               <p className="doux petit">{c.noteMethode}</p>
             </div>
-            <Link href={L}>Les {produitsA(f).length} modèles</Link>
+            <Link href={L}>{fx(`Les ${produitsA(f).length}\u00a0modèles`, `De ${produitsA(f).length}\u00a0modellen`)}</Link>
           </div>
           <Grille cartes={top.map((x) => carteProduit(f, x))} quatre comparer={donneesComparateur(f, top)} />
         </div>
       </section>
-      <TrouvezLeVotre titre={P.feminin ? 'Trouvez la vôtre' : 'Trouvez le vôtre'} onglets={ongletsTrouvez(c, f)} />
+      <TrouvezLeVotre titre={fx(P.feminin ? 'Trouvez la vôtre' : 'Trouvez le vôtre', 'Vind uw tv')} onglets={ongletsTrouvez(c, f)} />
       {P.accueilCro ? <AccueilCroFin f={f} a={P.accueilCro} /> : null}
     </main>
   )

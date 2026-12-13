@@ -20,7 +20,8 @@ export const dossierGuides = (site: string) => path.join(process.cwd(), 'niches'
  * Pages piliers rédigées en MDX (09/12/2026) : niches/<site>/pages/<slug>.mdx, servies à la racine (/<slug>, ex. la page
  * « Bien choisir » c.guide.slug) avec le gabarit et les blocs des guides. Même frontmatter que les guides.
  */
-export const dossierPages = (site: string) => path.join(process.cwd(), 'niches', site, 'pages')
+/** Site en néerlandais (NEXT_PUBLIC_LANGUE=nl) : pages piliers rédigées à part, dans niches/<site>/pages-nl. */
+export const dossierPages = (site: string) => path.join(process.cwd(), 'niches', site, process.env.NEXT_PUBLIC_LANGUE === 'nl' ? 'pages-nl' : 'pages')
 /** Date du frontmatter en AAAA-MM-JJ, même écrite sans guillemets (YAML la lit alors comme une date). */
 const jour = (v: unknown) => (v instanceof Date ? v.toISOString().slice(0, 10) : typeof v === 'string' ? v : '')
 const dates = (g: Guide): Guide => ({ ...g, publishedAt: jour(g.publishedAt), ...(g.updatedAt ? { updatedAt: jour(g.updatedAt) } : {}) })

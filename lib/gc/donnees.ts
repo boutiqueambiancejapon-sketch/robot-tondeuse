@@ -97,7 +97,7 @@ export function dansRecul(p: ProduitCatalogue, r: PageReculC): boolean {
 }
 export const listeRecul = (f: FichesSite, r: PageReculC) => produitsA(f).filter((x) => dansRecul(x.p, r))
 
-export const adresseMarqueC = (c: SiteC, id: string) => `${c.prefixeMarque}${id}`
+export const adresseMarqueC = (c: SiteC, id: string) => `${c.prefixeMarque}${id}${c.suffixeMarque ?? ''}`
 export const produitsMarqueC = (f: FichesSite, nom: string) => produitsA(f).filter((x) => x.p.marque === nom)
 
 /** Autres modèles sur Amazon d'une marque (lib/gc/autres.ts), sans note. */

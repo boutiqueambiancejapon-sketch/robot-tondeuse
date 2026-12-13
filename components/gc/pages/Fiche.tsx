@@ -29,6 +29,7 @@ import { FicheAlerte, libelleAlerte } from './FicheAlerte'
 import { BlocAccessoires } from '@/components/accessoires/BlocAccessoires'
 import { profilC } from '@/lib/gc/profil'
 import { ToutSurMarqueC } from '../ToutSurMarqueC'
+import { fx } from '@/lib/i18n/langue'
 
 export function FicheC({ c, f, x }: { c: SiteC; f: FichesSite; x: ProduitA }) {
   const t = texteFicheC(f, x)
@@ -47,7 +48,7 @@ export function FicheC({ c, f, x }: { c: SiteC; f: FichesSite; x: ProduitA }) {
     <main id="main-content" data-page="fiche-avis">
       <div className="wrap">
         <nav className="ariane" aria-label="Fil d’Ariane">
-          <Link href="/">Accueil</Link> /{' '}
+          <Link href="/">{fx('Accueil', 'Home')}</Link> /{' '}
           {(() => {
             const a = P.arianeFiche?.(x.p)
             return a ? <Link href={a.href}>{a.label}</Link> : <Link href={`/${c.classement.slug}`}>{majC(c.produit[1])}</Link>
@@ -72,7 +73,7 @@ export function FicheC({ c, f, x }: { c: SiteC; f: FichesSite; x: ProduitA }) {
         <PresseAvis x={x} presse={presse} />
 
         <section className="sect">
-          <h2>Fiche technique {du(x.nom)}</h2>
+          <h2>{fx(`Fiche technique ${du(x.nom)}`, `Technische fiche van de ${x.nom}`)}</h2>
           <table className="tableau">
             <tbody>
               {f.caracteristiques
@@ -83,13 +84,13 @@ export function FicheC({ c, f, x }: { c: SiteC; f: FichesSite; x: ProduitA }) {
                 .map((ca) => (
                   <tr key={ca.id}>
                     <th scope="row">{ca.label}</th>
-                    <td>{valeurA(f, x.p, ca.id) ?? 'non publié'}</td>
+                    <td>{valeurA(f, x.p, ca.id) ?? fx('non publié', 'niet gepubliceerd')}</td>
                   </tr>
                 ))}
             </tbody>
           </table>
           <p className="sources">
-            Sources : {x.p.sources.length ? x.p.sources.map((s) => `${s.label} (lue le ${dateFr(s.lu_le)})`).join(', ') : 'fiche officielle pas encore lue'}
+            {fx('Sources\u00a0: ', 'Bronnen: ')}{x.p.sources.length ? x.p.sources.map((s) => fx(`${s.label} (lue le ${dateFr(s.lu_le)})`, `${s.label} (gelezen op ${dateFr(s.lu_le)})`)).join(', ') : fx('fiche officielle pas encore lue', 'officiële fiche nog niet gelezen')}
             {x.p.asin ? `. ASIN Amazon ${x.p.asin}.` : '.'}
           </p>
         </section>
@@ -120,14 +121,14 @@ export function FicheC({ c, f, x }: { c: SiteC; f: FichesSite; x: ProduitA }) {
         )}
 
         <section className="sect">
-          <h2>Quelles alternatives {au(x.nom)}&nbsp;?</h2>
+          <h2>{fx(`Quelles alternatives ${au(x.nom)}\u00a0?`, `Welke alternatieven voor de ${x.nom}?`)}</h2>
           <div className="alts">
             <div>
               <h3>{A ? A.titreMoins : 'Moins chers, même recul'}</h3>
               {alt.moins.length ? (
-                alt.moins.map((y) => <Mini key={y.p.id} f={f} y={y} motif={`${ecart(alt.prix as number, prixV2(f, y.p) as number)} de moins${y.note.note !== null ? ` · ${noteFr(y.note.note)}/10` : ''}`} />)
+                alt.moins.map((y) => <Mini key={y.p.id} f={f} y={y} motif={`${ecart(alt.prix as number, prixV2(f, y.p) as number)} ${fx('de moins', 'goedkoper')}${y.note.note !== null ? ` · ${noteFr(y.note.note)}/10` : ''}`} />)
               ) : (
-                <p className="doux">{f.bareme.criteres.length ? 'Aucun modèle moins cher et bien noté dans la sélection.' : 'Aucun modèle moins cher dans la sélection.'}</p>
+                <p className="doux">{f.bareme.criteres.length ? 'Aucun modèle moins cher et bien noté dans la sélection.' : fx('Aucun modèle moins cher dans la sélection.', 'Geen goedkoper model in de selectie.')}</p>
               )}
             </div>
             <div>
@@ -148,7 +149,7 @@ export function FicheC({ c, f, x }: { c: SiteC; f: FichesSite; x: ProduitA }) {
         {/* Questions de la fiche en bandes numérotées (règle du rythme, 09/12/2026) : jamais une suite de sections nues. */}
         <Sections sections={t.questions.map((q) => ({ h2: q.h2, p: [q.p] }))} />
 
-        <Faq sujet={le(x.nom)} items={t.faq} id="questions" classeSection="sect" />
+        <Faq sujet={fx(le(x.nom), `de ${x.nom}`)} items={t.faq} id="questions" classeSection="sect" />
 
         <BlocAccessoires id={x.p.id} />
         <ToutSurMarqueC c={c} f={f} marques={[x.p.marque]} actuel={x.href} />
@@ -170,7 +171,7 @@ export function FicheC({ c, f, x }: { c: SiteC; f: FichesSite; x: ProduitA }) {
               )}
             </div>
             <a className="btn btn-achat" rel="sponsored nofollow noopener" target="_blank" href={b.go}>
-              Voir l’offre
+              {fx('Voir l’offre', 'Bekijk het aanbod')}
             </a>
           </div>
         </Collante>

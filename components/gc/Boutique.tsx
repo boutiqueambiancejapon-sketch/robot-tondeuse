@@ -6,6 +6,7 @@ import { Carte, type CarteDonnees } from './Carte'
 import { IconeFiltre } from './Pop'
 import { OutilsListe } from './Outils'
 import { profilC } from '@/lib/gc/profil'
+import { fx } from '@/lib/i18n/langue'
 
 export type GroupeFiltre = { nom: string; titre: string; items: [string, string][] }
 
@@ -67,11 +68,11 @@ const tris = (t: keyof typeof TRIS) => (t === 'notes' ? profilC().tris ?? TRIS.n
 export function ListeFiltrable({ cartes, groupes, tri, comparer, recherche }: { cartes: CarteDonnees[]; groupes: GroupeFiltre[]; tri: keyof typeof TRIS; comparer?: object; recherche?: number }) {
   return (
     <div className="page-liste">
-      <aside className="filtres" aria-label="Filtres">
+      <aside className="filtres" aria-label={fx('Filtres', 'Filters')}>
         <div className="haut">
-          <h2>Filtrer</h2>
+          <h2>{fx('Filtrer', 'Filteren')}</h2>
           <button className="raz" type="button">
-            Tout effacer
+            {fx('Tout effacer', 'Alles wissen')}
           </button>
         </div>
         {recherche ? (
@@ -96,18 +97,18 @@ export function ListeFiltrable({ cartes, groupes, tri, comparer, recherche }: { 
           </fieldset>
         ))}
         <button className="btn btn-nuit fermer-filtres" type="button">
-          Voir les{'\u00a0'}<span className="compte">{cartes.length} modèles</span>
+          {fx('Voir les', 'Bekijk de')}{'\u00a0'}<span className="compte">{cartes.length}{'\u00a0'}{fx('modèles', 'modellen')}</span>
         </button>
       </aside>
       <div>
         <div className="outils">
           <button className="btn btn-ligne ouvrir-filtres" type="button">
             <IconeFiltre />
-            Filtres
+            {fx('Filtres', 'Filters')}
           </button>
-          <span className="compte">{cartes.length} modèles</span>
+          <span className="compte">{cartes.length}{'\u00a0'}{fx('modèles', 'modellen')}</span>
           <label>
-            <span className="sr">Trier</span>
+            <span className="sr">{fx('Trier', 'Sorteren')}</span>
             <select id="tri" defaultValue={tris(tri)[0][0]}>
               {tris(tri).map(([v, l]) => (
                 <option key={v} value={v}>

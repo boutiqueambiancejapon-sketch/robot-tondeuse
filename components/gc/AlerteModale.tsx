@@ -8,6 +8,7 @@
  * qui l'a ouverte. Sans JavaScript : la fenêtre reste fermée, la fiche se lit normalement.
  */
 import { useEffect, useRef } from 'react'
+import { fx } from '@/lib/i18n/langue'
 
 const ANCRE = 'alerte-prix'
 const FOCUSABLES = 'a[href], button:not([disabled]), input:not([disabled]):not([hidden]), select, textarea, [tabindex]:not([tabindex="-1"])'
@@ -108,7 +109,7 @@ export function AlerteModale({
           <p id={`${idFenetre}-nom`} className="alerte-modale-titre">
             {titre}
           </p>
-          <button type="button" className="alerte-modale-fermer" aria-label="Fermer" onClick={() => boite.current?.close()}>
+          <button type="button" className="alerte-modale-fermer" aria-label={fx('Fermer', 'Sluiten')} onClick={() => boite.current?.close()}>
             <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
               <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
             </svg>

@@ -4,6 +4,7 @@
  * relevés, luminosité publiée, définition, type, recul. Aucune phrase n'invente un fait ; une donnée absente retire sa
  * phrase. Le même moteur sert à tous les sites du gabarit C.
  */
+import { estNl, fx } from '@/lib/i18n/langue'
 import type { ProduitA } from '@/lib/ga/donnees'
 import { euros } from '@/lib/ga/format'
 import type { AutreModele } from '@/lib/gc/autres'
@@ -107,15 +108,18 @@ export function sectionsMarque(f: FichesSite, marque: string, notes: ProduitA[],
 
 /** Page « marques » : une ligne chiffrée par marque notée (nombre de modèles, prix, mieux noté). */
 export function sectionsIndexMarques(f: FichesSite, marques: { nom: string; notes: ProduitA[]; autres: AutreModele[] }[]): SectionC[] {
+  const sansNote = f.bareme.criteres.length === 0
   const p = marques
     .filter((m) => m.notes.length)
     .map((m) => {
       const prix = prixDeLaGamme(f, m.notes, m.autres)
       const top = [...m.notes].filter((x) => x.note.note !== null).sort((a, b) => b.note.note! - a.note.note!)[0]
       const fourchette = prix.length >= 2 ? `, de ${euros(prix[0]!.prix)} à ${euros(prix[prix.length - 1]!.prix)}` : ''
+      // Site sans barème (Quelle TV choisir) : « 19 modèles comparés », jamais « notés ».
+      if (sansNote) return estNl() ? `${m.nom}: ${m.notes.length} ${m.notes.length > 1 ? 'modellen' : 'model'} vergeleken${prix.length >= 2 ? `, van ${euros(prix[0]!.prix)} tot ${euros(prix[prix.length - 1]!.prix)}` : ''}.` : `${m.nom} : ${pluriel(m.notes.length, 'modèle comparé', 'modèles comparés')}${fourchette}.`
       return `${m.nom} : ${pluriel(m.notes.length, 'modèle noté', 'modèles notés')}${m.autres.length ? ` et ${m.autres.length} sur Amazon` : ''}${fourchette}.${top ? ` Le mieux noté est le ${top.nom} (${noteFr(top.note.note!)}/10).` : ''}`
     })
   const minces = marques.filter((m) => !m.notes.length).map((m) => m.nom)
   if (minces.length) p.push(`Sans modèle noté pour l’instant : ${liste(minces)}. Leurs projecteurs vendus sur Amazon.fr ont une page avec photo et prix ; la note arrive quand la fiche officielle est lue.`)
-  return p.length ? [{ h2: 'Chaque marque en une ligne : modèles, prix et mieux noté', p }] : []
+  return p.length ? [{ h2: sansNote ? fx('Chaque marque en une ligne : modèles et prix du jour', 'Elk merk in één regel: modellen en prijs van vandaag') : 'Chaque marque en une ligne : modèles, prix et mieux noté', p }] : []
 }

@@ -12,7 +12,7 @@ export function insecables(t: string): string {
     .replace(/(\d) (?=\d{3}(?!\d))/g, '$1 ')
     .replace(/(\d) (×|à|sur|x) (?=\d)/g, '$1 $2 ')
     .replace(/(\d) (?=[\p{L}€%°/])/gu, '$1 ')
-    .replace(/ (?=[?!](\s|$))/g, ' ')
+    .replace(/ (?=[?!:;](\s|$))/g, ' ')
 }
 
 /** Même règle sur les enfants texte d'un titre (MDX, composants) ; les éléments imbriqués sont laissés tels quels. */

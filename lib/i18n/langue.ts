@@ -23,3 +23,8 @@ export const HREFLANG: Record<Langue, string> = { fr: 'fr-BE', nl: 'nl-BE' }
 /** Texte dans la langue voulue : { fr, nl }. */
 export type Bilingue<T = string> = Record<Langue, T>
 export const tr = <T>(b: Bilingue<T>, l: Langue = langueActive()): T => b[l]
+
+/** Site en néerlandais ? (moteur commun : un site monolingue français répond toujours non). */
+export const estNl = (): boolean => langueActive() === 'nl'
+/** Phrase du moteur commun dans la langue de la construction : fx('Voir l’offre', 'Bekijk het aanbod'). */
+export const fx = (fr: string, nl: string): string => (estNl() ? nl : fr)

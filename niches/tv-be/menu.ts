@@ -36,7 +36,7 @@ export const FOOTER_V2: LienMenu[] = nl
 
 export const PIED_V2: PiedDePage = {
   texte: nl
-    ? 'Wij testen de tv’s niet zelf. De fiches vergelijken de gegevens en prijzen van de Belgische winkels, met de datum.'
+    ? 'De site probeert de tv’s niet zelf uit. De productpagina’s vergelijken de gegevens en prijzen van de Belgische winkels, met de datum.'
     : 'Le site n’essaie pas les téléviseurs. Les fiches comparent les données et les prix des enseignes belges, avec leur date.',
   mascotte: null,
 }

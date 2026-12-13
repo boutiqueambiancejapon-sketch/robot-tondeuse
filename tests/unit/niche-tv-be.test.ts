@@ -46,12 +46,17 @@ describe('jumelles FR / NL', () => {
     expect(jumelle('/beste-tv', 'nl')).toBe('/meilleure-tv')
     expect(jumelle('/tv/lg-c6-65', 'nl')).toBe('/tv/lg-c6-65')
     expect(jumelle('/page-non-traduite', 'fr')).toBeNull()
-    expect(hreflangs('/tv-kijkafstand', 'nl')).toEqual({
-      'fr-BE': 'https://quelle-tv-choisir.be/distance-tv-canape',
-      'nl-BE': 'https://welke-tv-kiezen.be/tv-kijkafstand',
-      'x-default': 'https://quelle-tv-choisir.be/distance-tv-canape',
+    expect(hreflangs('/tv-65-inch', 'nl')).toEqual({
+      'fr-BE': 'https://quelle-tv-choisir.be/tv-65-pouces',
+      'nl-BE': 'https://welke-tv-kiezen.be/tv-65-inch',
+      'x-default': 'https://quelle-tv-choisir.be/tv-65-pouces',
     })
+    expect(jumelle('/tv-samsung', 'fr')).toBe('/samsung-tv')
     expect(hreflangs('/page-non-traduite', 'fr')).toEqual({})
+  })
+  it('une page prévue mais pas encore rédigée n’a pas de hreflang', () => {
+    expect(hreflangs('/tv-kijkafstand', 'nl')).toEqual({})
+    expect(hreflangs('/distance-tv-canape', 'fr')).toEqual({})
   })
 })
 

@@ -12,10 +12,12 @@ import { langueActive } from '@/lib/i18n/langue'
 import type { ProduitCatalogue, SiteNiche } from '../types'
 import { bareme } from './bareme'
 import { caracteristiques } from './caracteristiques'
+import asinBe from './asin-be.json'
 import brut from './catalogue.json'
 import { collections } from './collections'
 import { email } from './email'
 import { gabaritC } from './gabarit-c'
+import { hreflangs } from './adresses'
 import offresBrutes from './offres.json'
 import { partenaires } from './partenaires'
 import { site } from './site'
@@ -34,8 +36,13 @@ const releve: ReleveOffres = {
   ),
 }
 
-/** Recherche du modèle sur Amazon.be, dans la langue du site (aucun prix lu ni affiché). */
+/** ASIN Amazon.be connus (id de fiche → ASIN), relevés à la main ou par l'API ; aucun prix ni contenu Amazon repris. */
+const ASIN_BE = asinBe as Record<string, string>
+
+/** Page du modèle sur Amazon.be si son ASIN est connu, sinon recherche du modèle, dans la langue du site (aucun prix). */
 export const lienAmazonBe = (p: ProduitCatalogue) => {
+  const asin = ASIN_BE[p.id]
+  if (asin) return `https://www.amazon.com.be/dp/${asin}?language=${langue === 'nl' ? 'nl_BE' : 'fr_BE'}&tag=cetaniandcie-21`
   const q = encodeURIComponent(`${p.marque} ${String(p.caracteristiques.serie ?? '')} ${p.caracteristiques.taille_po ?? ''}`.replace(/\s+/g, ' ').trim())
   return `https://www.amazon.com.be/s?k=${q}&language=${langue === 'nl' ? 'nl_BE' : 'fr_BE'}&tag=cetaniandcie-21`
 }
@@ -47,6 +54,7 @@ const catalogue: ProduitCatalogue[] = avecOffres(
     ...p,
     modele: langue === 'nl' ? p.modele.replace(/ pouces$/, ' inch') : p.modele,
     caracteristiques: { ...p.caracteristiques, techno_txt: TECHNO[String(p.caracteristiques.techno)] ?? null },
+    sources: langue === 'nl' ? p.sources.map((s) => ({ ...s, label: s.label.replace(/^Fiche /, 'Productfiche ').replace('(flux Awin)', '(Awin-feed)') })) : p.sources,
     amazonBe: null,
   })),
   releve,
@@ -62,4 +70,5 @@ export const tvBe: SiteNiche = {
   email,
   fiches: { catalogue, caracteristiques, bareme, collections, heures: { Coolblue: r.releve, 'Vanden Borre': r.releve } },
   gabaritC,
+  hreflang: (chemin) => hreflangs(chemin, langue),
 }

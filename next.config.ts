@@ -40,6 +40,8 @@ const REDIRECTIONS_SITE: Record<string, { source: string; destination: string; p
 const APERCU = process.env.APERCU_BASE && /^\/[a-z0-9-]+$/.test(process.env.APERCU_BASE) ? process.env.APERCU_BASE : undefined
 
 const nextConfig: NextConfig = {
+  // Deux constructions du même site bilingue côte à côte (Quelle TV choisir : .next = FR, .next-nl = NL), 13/12/2026.
+  ...(process.env.NEXT_DIST_DIR ? { distDir: process.env.NEXT_DIST_DIR } : {}),
   ...(APERCU ? { basePath: APERCU } : {}),
   // Build sobre en mémoire quand le serveur est chargé (BUILD_CPUS=1) : moins de workers de génération statique.
   ...(process.env.BUILD_CPUS ? { experimental: { cpus: Math.max(1, Number(process.env.BUILD_CPUS) || 1) } } : {}),

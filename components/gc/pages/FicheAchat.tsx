@@ -9,8 +9,10 @@ import type { FichesSite } from '@/niches/types'
 import { avecPrix, chez, prixV2, releveTxt, voir, type OffreV2 } from '@/lib/gc/v2'
 import { mentionLiens, profilC } from '@/lib/gc/profil'
 import { SuiviRappel } from '../FicheClient'
+import { t } from '@/lib/i18n/interface'
+import { fx } from '@/lib/i18n/langue'
 
-const livraison = (o: OffreV2) => (o.livraison === null || o.livraison === undefined ? 'livraison non indiquée' : o.livraison === 0 ? 'livraison offerte' : `livraison ${euros(o.livraison)}`)
+const livraison = (o: OffreV2) => (o.livraison === null || o.livraison === undefined ? fx('livraison non indiquée', 'levering niet vermeld') : o.livraison === 0 ? fx('livraison offerte', 'gratis levering') : fx(`livraison ${euros(o.livraison)}`, `levering ${euros(o.livraison)}`))
 
 /** `alerte` : libellé du bouton qui ouvre la fenêtre d'alerte prix (components/gc/AlerteModale), seulement avec un prix. */
 export function BlocAchat({ id, offres, horsVente, alerte }: { id: string; offres: OffreV2[]; horsVente?: boolean; alerte: string | null }) {
@@ -32,8 +34,9 @@ export function BlocAchat({ id, offres, horsVente, alerte }: { id: string; offre
     <div className="meilleur">
       <div className="gros">{euros(b.prix as number)}</div>
       <p className="ou">
-        Meilleur prix relevé, {chez(b.marchand)}
-        {p.length > 1 ? ` sur ${p.length} enseignes` : ''}.
+        {fx('Meilleur prix relevé, ', 'Beste prijs gevonden, ')}
+        {chez(b.marchand)}
+        {p.length > 1 ? fx(` sur ${p.length} enseignes`, ` bij ${p.length} winkels`) : ''}.
       </p>
       <a className="btn btn-achat" rel="sponsored nofollow noopener" target="_blank" href={b.go}>
         {voir(b.marchand)}
@@ -43,37 +46,30 @@ export function BlocAchat({ id, offres, horsVente, alerte }: { id: string; offre
           <div key={o.marchand} className="enseigne">
             <span className="qui">
               {o.marchand}
-              {i === 0 && p.length > 1 && (p[1].prix as number) - (o.prix as number) >= 1 && <span className="eti">le moins cher</span>}
+              {i === 0 && p.length > 1 && (p[1].prix as number) - (o.prix as number) >= 1 && <span className="eti">{fx('le moins cher', 'goedkoopst')}</span>}
             </span>
             <span className="p">{euros(o.prix as number)}</span>
             <span className="det">
               <span>
                 {releveTxt(o).replace(/^r/, 'R')}
                 {o.marchand === 'Amazon' ? '' : ` · ${livraison(o)}`}
-                {o.stock ? ' · en stock' : ''}
+                {o.stock ? fx(' · en stock', ' · op voorraad') : ''}
               </span>
               <a rel="sponsored nofollow noopener" target="_blank" href={o.go}>
-                Voir l’offre
+                {fx('Voir l’offre', 'Bekijk het aanbod')}
               </a>
             </span>
           </div>
         ))}
-        {/* Marchand sans prix affichable (Amazon.be sur Quelle TV choisir) : bouton « voir le prix », jamais de prix inventé. */}
-        {offres
-          .filter((o) => o.prix === null)
-          .map((o) => (
-            <div key={o.marchand} className="enseigne">
-              <span className="qui">{o.marchand}</span>
-              <span className="p">–</span>
-              <span className="det">
-                <span>Prix sur leur site</span>
-                <a rel="sponsored nofollow noopener" target="_blank" href={o.go}>
-                  Voir le prix
-                </a>
-              </span>
-            </div>
-          ))}
       </div>
+      {/* Marchand sans prix affichable (Amazon.be sur Quelle TV choisir) : bouton sous les marchands, jamais de prix. */}
+      {offres
+        .filter((o) => o.prix === null)
+        .map((o) => (
+          <a key={o.marchand} className="btn btn-ligne btn-sans-prix" rel="sponsored nofollow noopener" target="_blank" href={o.go}>
+            {o.marchand} · {t('voirLePrix')}
+          </a>
+        ))}
       <SuiviRappel id={id} prix={b.prix as number} />
       {alerte && (
         <button type="button" className="alerte-lien" data-ouvre-alerte aria-haspopup="dialog">
@@ -93,7 +89,7 @@ export function MemeGamme({ f, x, gammes }: { f: FichesSite; x: ProduitA; gammes
   if (ys.length < 2) return null
   return (
     <div className="versions">
-      <p>Même gamme</p>
+      <p>{fx('Même gamme', 'Zelfde reeks')}</p>
       <div className="choix">
         {ys.map((y) => {
           const pr = prixV2(f, y.p)
@@ -101,7 +97,7 @@ export function MemeGamme({ f, x, gammes }: { f: FichesSite; x: ProduitA; gammes
             <Link key={y.p.id} href={y.href} aria-current={y.p.id === x.p.id ? 'page' : undefined}>
               <b>{y.p.modele}</b>
               <span>
-                {pr !== null ? euros(pr) : 'pas de prix relevé'} · {profilC().court(y.p).replace(' lumens', ' lm')}
+                {pr !== null ? euros(pr) : fx('pas de prix relevé', 'geen prijs gevonden')} · {profilC().court(y.p).replace(' lumens', ' lm')}
               </span>
             </Link>
           )

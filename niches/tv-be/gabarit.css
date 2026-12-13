@@ -1,3 +1,10 @@
 /* Quelle TV choisir : gabarit C (site de référence) et blocs propres au site (calculateur de recul, Zap). */
 @import "../../styles/gabarit-c.css";
 @import "../../styles/tv-be.css";
+
+/* Bouton FR | NL (components/tv-be/Langue.tsx) : à droite du logo, avant « Critères ». */
+.gc .top .tv-langue{margin-left: auto; display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 10px;
+  border-radius: 6px; color: var(--c-blanc); font: 700 14px var(--c-corps); text-decoration: none; border: 1px solid var(--c-sur-nuit);}
+.gc .top .tv-langue:hover{background: var(--c-nuit-2);}
+.gc .top .tv-langue + .crit{margin-left: 0;}
+.gc .tv-langue .sr-only{position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;}

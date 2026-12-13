@@ -154,6 +154,8 @@ export type ProfilC = {
   accueilListe?: (f: FichesSite) => ProduitA[]
   /** Produit au féminin (« la TV ») : « Meilleure … », « Quelle … choisir ? » dans les titres calculés des facettes. */
   feminin?: boolean
+  /** Bouton vers l'autre langue (site bilingue), dans l'en-tête avant le menu. */
+  Bascule?: () => React.ReactNode
   /** Pose de la mascotte sur la carte réponse des pages facettes (« Meilleur … ») ; par défaut « loupe ». */
   poseFacette?: (slug: string) => string
 }

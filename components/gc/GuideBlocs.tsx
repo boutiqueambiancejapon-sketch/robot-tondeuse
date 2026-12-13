@@ -19,6 +19,7 @@ import { profilDeFiches } from '@/lib/gc/profil'
 import { CalculImage, type ModeleCalcul } from './CalculImage'
 import { insecables } from '@/lib/gc/insecables'
 import { AlerteMini } from './AlerteMini'
+import { fx } from '@/lib/i18n/langue'
 
 export function Bande({ n, children }: { n?: string; children: ReactNode }) {
   const i = Number(n) || 1
@@ -97,7 +98,7 @@ export function CarteModele({ f, x, reco }: { f: FichesSite; x: ProduitA; reco?:
         <Link className="g-carte-nom" href={x.href}>
           {x.nom}
         </Link>
-        <span className="g-carte-note">{x.note.note !== null ? `${noteFr(x.note.note)}/10 au barème` : 'Pas de note'}</span>
+        {x.note.note !== null ? <span className="g-carte-note">{`${noteFr(x.note.note)}/10 au barème`}</span> : f.bareme.criteres.length ? <span className="g-carte-note">Pas de note</span> : null}
         {b ? (
           <span className="g-carte-prix">
             <strong>{euros(b.prix as number)}</strong> {chez(b.marchand)}, {releveTxt(b)}
@@ -108,7 +109,7 @@ export function CarteModele({ f, x, reco }: { f: FichesSite; x: ProduitA; reco?:
             <a className="btn btn-achat" rel="sponsored nofollow noopener" target="_blank" href={lien.go}>
               {/* Nom de marchand long (« Mon Lit Cabane », 10/12/2026) : le bouton sortait de la carte à 390 px ; la ligne de
                   prix juste au-dessus nomme déjà le marchand. */}
-              {b && b.marchand === lien.marchand && lien.marchand.length > 12 ? 'Voir l’offre' : voir(lien.marchand)}
+              {b && b.marchand === lien.marchand && lien.marchand.length > 12 ? fx('Voir l’offre', 'Bekijk het aanbod') : voir(lien.marchand)}
             </a>
           )}
           {alerte && <AlerteMini href={alerte} />}
@@ -118,7 +119,7 @@ export function CarteModele({ f, x, reco }: { f: FichesSite; x: ProduitA; reco?:
   )
   if (!reco) return carte
   return (
-    <aside className="g-reco" aria-label="Modèle conseillé pour ce guide">
+    <aside className="g-reco" aria-label={fx('Modèle conseillé pour ce guide', 'Aanbevolen model voor deze gids')}>
       <p className="g-eti">{reco}</p>
       {carte}
     </aside>
@@ -169,7 +170,7 @@ export function CarrouselGuide({ f, ids }: { f: FichesSite; ids?: string }) {
   if (xs.length < 3) return null
   return (
     <div className="g-carrousel">
-      <p className="g-eti">Les modèles liés à ce guide</p>
+      <p className="g-eti">{fx('Les modèles liés à ce guide', 'De modellen bij deze gids')}</p>
       <div className="g-defile" role="list">
         {xs.map((x) => (
           <div role="listitem" key={x.p.id}>

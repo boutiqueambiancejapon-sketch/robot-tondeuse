@@ -10,6 +10,8 @@ import { adresseMarqueC, marquesServiesC, produitsMarqueC } from './donnees'
 import { adresseDuel, duelsServis, texteDuel, type DuelTexte } from './duels'
 import { pagesPromoC, type PagePromoC } from './promos'
 import type { SiteC } from './types'
+import { fx } from '@/lib/i18n/langue'
+import { tous } from '@/lib/gc/facettes'
 
 type Memo = { promos: PagePromoC[]; duels: DuelTexte[] }
 let memo: Memo | null = null
@@ -36,7 +38,7 @@ export function liensMarqueC(c: SiteC, f: FichesSite, nom: string): { liens: Lie
     .map((t) => ({ href: adresseDuel(t.d), label: `${t.a.nom} ou ${t.b.nom} ?` }))
   const liens: LienMarque[] = [
     // Page de la marque : indexable seulement avec des modèles notés (sinon noindex, jamais liée).
-    ...(m.notes ? [{ href: adresseMarqueC(c, m.id), label: `Tous les ${des} ${nom}` }] : []),
+    ...(m.notes ? [{ href: adresseMarqueC(c, m.id), label: fx(`${tous()} les ${des} ${nom}`, `Alle ${nom}-${c.produit[1]}`) }] : []),
     ...(promo ? [{ href: `/${promo.slug}`, label: `Promo ${nom}` }] : []),
     ...(bf ? [{ href: `/${bf.slug}`, label: `Black Friday ${nom}` }] : []),
     ...avis,
@@ -47,8 +49,8 @@ export function liensMarqueC(c: SiteC, f: FichesSite, nom: string): { liens: Lie
   const hubs: LienMarque[] = [
     ...(bfHub ? [{ href: `/${bfHub.slug}`, label: 'Black Friday' }] : []),
     ...(cadeau ? [{ href: `/${cadeau.slug}`, label: 'Idée cadeau' }] : []),
-    { href: `/${c.indexMarques.slug}`, label: 'Toutes les marques' },
-    { href: `/${c.classement.slug}`, label: 'Le classement' },
+    { href: `/${c.indexMarques.slug}`, label: fx('Toutes les marques', 'Alle merken') },
+    { href: `/${c.classement.slug}`, label: fx('Le classement', 'De ranglijst') },
   ]
   return { liens, hubs }
 }

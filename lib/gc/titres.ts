@@ -7,10 +7,12 @@
 import type { FichesSite } from '@/niches/types'
 import type { ProduitA } from '@/lib/ga/donnees'
 import { prixV2 } from '@/lib/gc/v2'
+import { estNl } from '@/lib/i18n/langue'
+import { profilC } from '@/lib/gc/profil'
 
 export const MAX_TITRE = 65
 const nf = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 })
-export const euros = (n: number) => `${nf.format(Math.round(n))} €`
+export const euros = (n: number) => (process.env.NEXT_PUBLIC_LANGUE === 'nl' ? `€ ${Math.round(n).toLocaleString('nl-BE')}` : `${nf.format(Math.round(n))} €`)
 
 /** Ajoute « | Site » seulement si le total tient en 65 signes ; sinon le titre seul (règle du propriétaire du 06/12). */
 export const avecSite = (titre: string, site: string) => (`${titre} | ${site}`.length <= MAX_TITRE ? `${titre} | ${site}` : titre)
@@ -50,11 +52,19 @@ export function titreHub(base: string, f: FichesSite, items: ProduitA[], site: s
 export function titreFiche(f: FichesSite, x: ProduitA, site: string) {
   const prix = prixV2(f, x.p)
   const i = f.catalogue.findIndex((p) => p.id === x.p.id)
-  const question = prix !== null && `Avis ${x.nom} : vaut-il ses ${euros(prix)} ?`
+  if (estNl()) {
+    // Welke tv kiezen (13/12/2026) : mêmes formes de titre, en néerlandais de Belgique.
+    const vraag = prix !== null && `${x.nom}: zijn ${euros(prix)} waard?`
+    const lijst = `${x.nom}: review, minpunten en prijs`
+    const vragen = [vraag, `${x.nom}: zijn prijs waard?`, `${x.nom}: goede koop?`]
+    return avecSite(premierQuiTient(...(i % 2 === 0 ? [vraag, lijst, ...vragen] : [lijst, ...vragen]), `${x.nom}: review`, x.nom), site)
+  }
+  const il = profilC().feminin ? 'elle' : 'il'
+  const question = prix !== null && `Avis ${x.nom} : vaut-${il} ses ${euros(prix)} ?`
   const liste = `${x.nom} : avis, défauts et prix`
   // Titre sans chiffre ni question (« XGIMI Mira Pro : avis, défauts et prix ») : toutes les questions passent devant (règle
   // du 06/12) ; nom long (« Mon Lit Cabane Lit Dakar Premium Tiroir ») : la question sans « Avis » tient encore (09/12/2026).
-  const questions = [question, prix !== null && `${x.nom} : vaut-il ses ${euros(prix)} ?`, `Avis ${x.nom} : vaut-il son prix ?`, `${x.nom} : vaut-il son prix ?`, `${x.nom} : bon achat ?`, `${x.nom} : quel avis ?`, `${x.nom} : avis ?`]
+  const questions = [question, prix !== null && `${x.nom} : vaut-${il} ses ${euros(prix)} ?`, `Avis ${x.nom} : vaut-${il} son prix ?`, `${x.nom} : vaut-${il} son prix ?`, `${x.nom} : bon achat ?`, `${x.nom} : quel avis ?`, `${x.nom} : avis ?`]
   const ordre = !/\d/.test(liste) ? [...questions, liste] : i % 2 === 0 ? [question, liste, ...questions] : [liste, ...questions]
   const t = premierQuiTient(...ordre, `${x.nom} : avis et défauts`, `Avis ${x.nom}`)
   return avecSite(t, site)

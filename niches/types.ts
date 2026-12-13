@@ -235,6 +235,8 @@ export type SiteNiche = {
   gabaritC?: import('../lib/gc/types').SiteC
   /** E-mails du site (alertes prix, offres, lettre) : expéditeur, liste Brevo et textes propres à la niche. */
   email: EmailSite
+  /** Site bilingue (Quelle TV choisir, FR + NL) : balises hreflang d'une page vers sa jumelle ({} sans jumelle). */
+  hreflang?: (chemin: string) => Record<string, string>
   /** Catégorie « accessoires » (abris, supports, lampes…) : rubriques, relevé Amazon et mesures publiées. */
   accessoires?: import('../lib/accessoires/types').AccessoiresSite
 }

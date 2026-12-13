@@ -33,6 +33,7 @@ import { pagesPromoC, type PagePromoC } from '@/lib/gc/promos'
 import { CadeauC, PromoC } from './pages/Promos'
 import { cartesPromosQrt } from '@/lib/promos-qrt'
 import { ToutSurMarqueC } from './ToutSurMarqueC'
+import { estNl } from '@/lib/i18n/langue'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? `https://${niche.domain}`
 /** Image de partage d'une page à carte réponse (format large) : une seule construction pour toutes les pages. */
@@ -43,7 +44,7 @@ type Page = { meta: Metadata; page: React.ReactNode }
 const meta = (titre: string, description: string, chemin: string, brut = false): Metadata => ({
   title: { absolute: brut ? titre : avecSite(titre, niche.siteName) },
   description,
-  alternates: { canonical: `${SITE_URL}${chemin}` },
+  alternates: { canonical: `${SITE_URL}${chemin}`, ...(siteActif.hreflang ? { languages: siteActif.hreflang(chemin) } : {}) },
 })
 
 export const metaAccueilC = (): Metadata | null => (gabaritC ? meta(gabaritC.c.accueil.titreFixe ?? titreHub(gabaritC.c.accueil.title, gabaritC.f, produitsA(gabaritC.f), niche.siteName), gabaritC.c.accueil.description, '/', true) : null)
@@ -207,8 +208,8 @@ export function racineC(slug: string): Page | null {
   const m = marquesServiesC(c, f).find((x) => adresseMarqueC(c, x.id) === chemin)
   if (m && m.notes) {
     // Titre et méta écrits par la niche s'ils existent (le « dès » calculé ne compte que les modèles notés).
-    const titre = m.titre ? avecSite(m.titre, niche.siteName) : titreHub(`${meilleur()} ${c.produit[0]} ${m.nom} : ${lequel()} choisir ?`, f, produitsMarqueC(f, m.nom), niche.siteName)
-    const description = m.description ?? `Comparatif des ${c.produit[1]} ${m.nom} : ${profilC().criteresMarque} et prix du jour.`
+    const titre = m.titre ? avecSite(m.titre, niche.siteName) : titreHub(estNl() ? `Beste ${m.nom}-${c.produit[0]}: welke kiezen?` : `${meilleur()} ${c.produit[0]} ${m.nom} : ${lequel()} choisir ?`, f, produitsMarqueC(f, m.nom), niche.siteName)
+    const description = m.description ?? (estNl() ? `${m.nom}-${c.produit[1]} vergeleken: ${profilC().criteresMarque}.` : `Comparatif des ${c.produit[1]} ${m.nom} : ${profilC().criteresMarque} et prix du jour.`)
     return { meta: meta(titre, description, chemin, true), page: <MarqueC c={c} f={f} id={m.id} /> }
   }
   // Marque sans modèle noté : page utile au visiteur, mais trop mince pour Google (règle des 500 mots, 05/12/2026).

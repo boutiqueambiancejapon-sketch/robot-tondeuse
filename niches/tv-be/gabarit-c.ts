@@ -7,6 +7,8 @@
 import type { PageUsageC, SiteC } from '@/lib/gc/types'
 import { mesuresEcran } from './recul'
 import { profil } from './profil'
+import { gabaritNl } from './gabarit-c-nl'
+import { langueActive } from '@/lib/i18n/langue'
 
 const cm = (x: number) => x.toLocaleString('fr-BE', { maximumFractionDigits: 1 })
 
@@ -53,7 +55,7 @@ function techno(slug: string, nom: string, valeurs: string[], tuile: string, int
   }
 }
 
-export const gabaritC: SiteC = {
+const gabaritFr: SiteC = {
   logo: ['Quelle TV ', 'choisir'],
   nav: [
     { href: '/meilleure-tv', label: 'Toutes les TV' },
@@ -87,7 +89,7 @@ export const gabaritC: SiteC = {
     titre: 'Quelle est la meilleure TV ?',
     title: 'Meilleure TV : les modèles comparés chez Coolblue et Vanden Borre',
     description: 'Meilleure TV en Belgique : OLED, QLED et Mini-LED de 40 à 100 pouces, prix du jour chez Coolblue et Vanden Borre côte à côte, et taille selon votre recul.',
-    intro: 'Chaque téléviseur de cette liste est vendu à la fois chez Coolblue et chez Vanden Borre : les deux prix du jour sont côte à côte, pour la même référence, la même taille et la même année. Filtrez par taille, technologie et budget.',
+    intro: 'Chaque téléviseur de cette liste est vendu à la fois chez Coolblue et chez Vanden Borre : les deux prix du jour sont côte à côte, pour la même référence, la même taille et la même année.',
     sections: [
       {
         h2: 'OLED, QLED ou Mini-LED : quelle différence ?',
@@ -143,3 +145,6 @@ export const gabaritC: SiteC = {
   noteMethode: 'Pas de note sur 10 pour l’instant : les listes sont rangées par prix du jour. Aucune TV n’a été essayée par le site.',
   profil,
 }
+
+/** Textes de la langue de la construction : quelle-tv-choisir.be (fr) ou welke-tv-kiezen.be (nl, niches/tv-be/gabarit-c-nl.ts). */
+export const gabaritC: SiteC = langueActive() === 'nl' ? gabaritNl : gabaritFr

@@ -11,6 +11,7 @@ import { euros, noteFr } from '@/lib/ga/format'
 import { avecPrix, chez, plusBas, releveTxt, voir, type OffreV2 } from '@/lib/gc/v2'
 import { insecables } from '@/lib/gc/insecables'
 import { AlerteMini } from './AlerteMini'
+import { fx } from '@/lib/i18n/langue'
 
 export type CarteDonnees = {
   id: string
@@ -20,6 +21,8 @@ export type CarteDonnees = {
   nom: string
   /** undefined : modèle Amazon sans note (fiche officielle pas lue) ; null : trop de chiffres non publiés. */
   note?: number | null
+  /** Site sans barème (Quelle TV choisir au lancement) : aucune mention de note sur la carte. */
+  sansNote?: boolean
   specs: string
   /** Visuel de la niche quand il n'y a pas de photo (coupe d'un matelas…), dessiné depuis les données publiées. */
   visuel?: React.ReactNode
@@ -57,7 +60,7 @@ export function Carte({ d }: { d: CarteDonnees }) {
   const b = prix[0]
   const sansPrix = d.horsVente ? undefined : d.offres[0]
   const data = Object.fromEntries(Object.entries(d.attrs).map(([k, v]) => [`data-${k}`, v]))
-  const photo = d.image && <Image src={d.image.src} alt={d.image.credit ? d.nom : `${d.nom}, photo ${d.image.source}`} width={400} height={300} loading="lazy" unoptimized />
+  const photo = d.image && <Image src={d.image.src} alt={d.image.credit ? d.nom : `${d.nom}, ${fx('photo', 'foto')} ${d.image.source}`} width={400} height={300} loading="lazy" unoptimized />
   const credit = d.image?.credit ? <span className="photo-credit">Photo : {d.image.source}</span> : null
   const vue = photo || d.visuel || null
   return (
@@ -79,6 +82,7 @@ export function Carte({ d }: { d: CarteDonnees }) {
             <div className="marque">{d.marque}</div>
             <h3>{d.href ? <Link href={d.href}>{insecables(d.modele)}</Link> : insecables(d.modele)}</h3>
           </div>
+          {!d.sansNote && (
           <div className="note">
             {typeof d.note === 'number' ? (
               <>
@@ -89,6 +93,7 @@ export function Carte({ d }: { d: CarteDonnees }) {
               <small>pas de note</small>
             )}
           </div>
+          )}
         </div>
         <p className="specs">{insecables(d.specs)}</p>
         {d.recul && (
@@ -104,7 +109,7 @@ export function Carte({ d }: { d: CarteDonnees }) {
               <span className="ou">
                 {chez(b.marchand)}, {releveTxt(b)}
               </span>
-              {plusBas(d.offres) && <span className="meilleur-prix">Meilleur prix sur {prix.length} enseignes</span>}
+              {plusBas(d.offres) && <span className="meilleur-prix">{fx(`Meilleur prix sur ${prix.length} enseignes`, `Beste prijs van ${prix.length} winkels`)}</span>}
               {prix.slice(1).map((o) => (
                 <a key={o.marchand} className="autre" rel="sponsored nofollow noopener" target="_blank" href={o.go}>
                   {o.marchand} : {euros(o.prix as number)}
@@ -112,7 +117,7 @@ export function Carte({ d }: { d: CarteDonnees }) {
               ))}
             </>
           ) : (
-            <span className="sans-prix">{d.horsVente ? 'Aucun prix chez nos partenaires : pas en vente en ce moment.' : 'Prix affiché chez le marchand au clic.'}</span>
+            <span className="sans-prix">{d.horsVente ? fx('Aucun prix chez nos partenaires : pas en vente en ce moment.', 'Geen prijs bij onze partners: nu niet te koop.') : fx('Prix affiché chez le marchand au clic.', 'De prijs staat bij de winkel.')}</span>
           )}
         </div>
         {/* Pied de carte (retour du propriétaire, 11/12/2026 : « pas très pro ») : bouton marchand en pleine largeur, puis
