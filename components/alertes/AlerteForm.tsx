@@ -8,17 +8,18 @@ import { useId, useState, type FormEvent } from 'react'
 import Link from 'next/link'
 import { euros } from '@/lib/ga/format'
 import { seuilPropose } from '@/lib/alertes/regles'
+import { estNl, fx } from '@/lib/i18n/langue'
 
 type Statut = 'repos' | 'envoi' | 'ok' | 'invalide' | 'consentement' | 'cible' | 'erreur'
 const MESSAGES: Partial<Record<Statut, string>> = {
-  invalide: 'Cette adresse e-mail ne semble pas valide.',
-  consentement: 'Cochez la case d’accord pour continuer.',
-  cible: 'Ce montant n’est pas possible : choisissez un prix sous le prix du jour.',
-  erreur: 'La demande n’est pas passée. Réessayez dans quelques minutes.',
+  invalide: fx('Cette adresse e-mail ne semble pas valide.', 'Dit e-mailadres lijkt niet geldig.'),
+  consentement: fx('Cochez la case d’accord pour continuer.', 'Vink het akkoord aan om verder te gaan.'),
+  cible: fx('Ce montant n’est pas possible : choisissez un prix sous le prix du jour.', 'Dit bedrag kan niet: kies een prijs onder de prijs van vandaag.'),
+  erreur: fx('La demande n’est pas passée. Réessayez dans quelques minutes.', 'De aanvraag is niet gelukt. Probeer het over enkele minuten opnieuw.'),
 }
 
 /** Réassurance sous le bouton de l'alerte prix (demande du propriétaire, 11/12/2026). */
-export const RASSURANCE = 'Double confirmation par e-mail, désinscription en un clic, et votre adresse ne sert à rien d’autre.'
+export const RASSURANCE = fx('Double confirmation par e-mail, désinscription en un clic, et votre adresse ne sert à rien d’autre.', 'Dubbele bevestiging per e-mail, uitschrijven in één klik, en uw adres dient voor niets anders.')
 
 
 type OutilForm = 'alerte-prix' | 'offres-flash' | 'comparatif' | 'fiche-guide'
@@ -92,6 +93,10 @@ export function AlerteForm({ outil: outilDefaut, outils, cible, site, lettre, bo
   if (statut === 'ok')
     return (
       <p role="status" className="alerte-ok">
+        {estNl() ? (
+          <>Bijna klaar: er is een bevestigingsmail vertrokken naar {email}. Het alarm start zodra u op de link klikt. Zonder klik wissen we de aanvraag na 7 dagen.</>
+        ) : (
+          <>
         Presque fini : un e-mail de confirmation vient de partir vers {email}.{' '}
         {outil === 'comparatif'
           ? 'Le comparatif part dès que vous cliquez sur son lien.'
@@ -99,18 +104,20 @@ export function AlerteForm({ outil: outilDefaut, outils, cible, site, lettre, bo
             ? 'La fiche récap part dès que vous cliquez sur son lien.'
             : 'L’alerte démarre quand vous cliquez sur son lien.'}{' '}
         Sans clic, la demande est effacée dans 7 jours.
+          </>
+        )}
       </p>
     )
 
   const champSeuil =
     outil === 'alerte-prix' && prix ? (
       <label className="alerte-champ alerte-sous">
-        <span>Prévenez-moi quand le prix passe sous</span>
+        <span>{fx('Prévenez-moi quand le prix passe sous', 'Verwittig mij als de prijs zakt onder')}</span>
         <span className="alerte-montant">
           <input type="text" inputMode="numeric" autoComplete="off" aria-describedby={`${id}-jour`} value={seuil} onChange={(e) => setSeuil(e.target.value)} />
           <span aria-hidden="true">€</span>
         </span>
-        <small id={`${id}-jour`}>Proposé : 10&nbsp;% sous le prix du jour ({euros(prix)}). Modifiable.</small>
+        <small id={`${id}-jour`}>{fx(`Proposé : 10\u00a0% sous le prix du jour (${euros(prix)}). Modifiable.`, `Voorstel: 10\u00a0% onder de prijs van vandaag (${euros(prix)}). Aanpasbaar.`)}</small>
       </label>
     ) : null
 
@@ -128,30 +135,39 @@ export function AlerteForm({ outil: outilDefaut, outils, cible, site, lettre, bo
         </fieldset>
       ) : null}
       <label className="alerte-champ">
-        <span>Votre adresse e-mail</span>
-        <input type="email" required autoComplete="email" placeholder="vous@exemple.fr" value={email} onChange={(e) => setEmail(e.target.value)} />
+        <span>{fx('Votre adresse e-mail', 'Uw e-mailadres')}</span>
+        <input type="email" required autoComplete="email" placeholder={fx('vous@exemple.fr', 'u@voorbeeld.be')} value={email} onChange={(e) => setEmail(e.target.value)} />
       </label>
       {emailDabord ? champSeuil : null}
       <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" hidden value={website} onChange={(e) => setWebsite(e.target.value)} />
       <label className="alerte-case">
         <input type="checkbox" checked={accord} onChange={(e) => setAccord(e.target.checked)} />
         <span>
-          {UNIQUE(outil) ? (
+          {estNl() ? (
+            <>
+              Ik ga akkoord met e-mails van {site} voor dit alarm. Ik kan het in één klik stoppen. Meer in het <Link href="/privacybeleid">privacybeleid</Link>.
+            </>
+          ) : UNIQUE(outil) ? (
             <>J’accepte de recevoir cet e-mail de {site}. Il part une fois, puis mon adresse est effacée.</>
           ) : (
             <>J’accepte de recevoir les e-mails de {site} pour cette alerte. Je peux l’arrêter en un clic.</>
-          )}{' '}
-          Détails dans la <Link href="/confidentialite">politique de confidentialité</Link>.
+          )}
+          {estNl() ? null : (
+            <>
+              {' '}
+              Détails dans la <Link href="/confidentialite">politique de confidentialité</Link>.
+            </>
+          )}
         </span>
       </label>
       {lettre ? (
         <label className="alerte-case">
           <input type="checkbox" checked={abo} onChange={(e) => setAbo(e.target.checked)} />
-          <span>Facultatif : recevoir aussi {lettre}, une fois par mois au plus.</span>
+          <span>{fx(`Facultatif : recevoir aussi ${lettre}, une fois par mois au plus.`, `Optioneel: ook ${lettre} ontvangen, hoogstens één keer per maand.`)}</span>
         </label>
       ) : null}
       <button type="submit" disabled={statut === 'envoi'} className="alerte-btn">
-        {statut === 'envoi' ? 'Envoi…' : bouton}
+        {statut === 'envoi' ? fx('Envoi…', 'Versturen…') : bouton}
       </button>
       {outil === 'alerte-prix' ? <p className="alerte-rassure">{RASSURANCE}</p> : null}
       {MESSAGES[statut] && (

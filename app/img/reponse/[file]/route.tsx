@@ -19,7 +19,7 @@ export const dynamicParams = false
 export function generateStaticParams() {
   const l = cartesReponseC()
   // Un paramètre factice quand aucune page n'a de carte (Next refuse une liste vide en export statique).
-  return l.length ? l.flatMap((x) => (['large', 'carre'] as const).map((fm) => ({ file: cheminCarteReponse(x.slug, fm).split('/').pop()! }))) : [{ file: 'aucune.png' }]
+  return l.length ? l.flatMap((x) => (x.large ? (['large'] as const) : (['large', 'carre'] as const)).map((fm) => ({ file: cheminCarteReponse(x.slug, fm).split('/').pop()! }))) : [{ file: 'aucune.png' }]
 }
 
 /** Étoiles fixes (pas de hasard : l'image doit être identique d'un build à l'autre), en fraction de la largeur/hauteur. */

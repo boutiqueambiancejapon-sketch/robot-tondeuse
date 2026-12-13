@@ -13,6 +13,8 @@ import { mesuresEcran } from './recul'
 import { L, cleTaille, inch, nb, nl, prixJour, technoCle, tx } from './outils'
 import { accueilTv } from './accueil'
 import { trierEnseignes } from '@/lib/ordre-marchands'
+import { DuelsFiche } from '@/components/tv-be/DuelsFiche'
+import { metasTv } from './metas'
 
 
 const TAILLES: [string, string][] = nl
@@ -61,7 +63,28 @@ const TECHNO_PHRASE: Record<string, string> = nl
 
 
 
+/** Image de partage d'une fiche : nom et taille, meilleur prix du jour en gros, technologie et date du relevé. */
+const TECH_CARTE: Record<string, string> = { oled: 'OLED', 'qd-oled': 'QD-OLED', qled: 'QLED', 'mini-led': 'Mini-LED', led: 'LED' }
+function carteFiche(x: ProduitA) {
+  const o = trierEnseignes([...(x.p.offres ?? [])].filter((y) => y.prix > 0))[0]
+  const po = nb(x.p, 'taille_po')
+  if (!o || po === null) return null
+  const d = (o.date ?? '').slice(0, 10).split('-').reverse().slice(0, 2).join('/')
+  const hz = nb(x.p, 'frequence_hz')
+  const tech = TECH_CARTE[String(x.p.caracteristiques.techno)] ?? ''
+  const nom = `${x.p.marque} ${String(x.p.caracteristiques.serie ?? x.p.modele)} ${po} ${inch}`
+  return {
+    question: nl ? `${nom}: beste prijs van vandaag` : `${nom} : meilleur prix du jour`,
+    reponse: nl ? `${euros(o.prix)} bij ${o.marchand}` : `${euros(o.prix)} chez ${o.marchand}`,
+    detail: [tech, hz ? `${hz} Hz` : null, d ? L(`relevé du ${d}`, `prijs van ${d}`) : null].filter(Boolean).join(' · '),
+    source: L('Prix Coolblue et Vanden Borre', 'Prijzen Coolblue en Vanden Borre'),
+    pose: 'metre',
+  }
+}
+
 export const profil: ProfilC = {
+  metas: metasTv,
+  carteFiche,
   budgets: BUDGETS,
   budget,
   filtres: [
@@ -178,8 +201,9 @@ export const profil: ProfilC = {
     const po = nb(x.p, 'taille_po')
     if (po === null) return null
     const [pres, loin] = distances(po)
-    if (nl) return { h2: `Op welke afstand van de zetel zet u de ${x.nom}?`, contenu: <p>Tussen <b>{m(pres)} m</b> en <b>{m(loin)} m</b>. Dichterbij past het beeld niet meer in uw blikveld, verder weg lijkt het klein. De rekentool op de homepage rekent omgekeerd: het formaat voor uw afstand.</p> }
-    return { h2: `À quelle distance du canapé placer la TV ${x.nom} ?`, contenu: <p>Entre <b>{m(pres)} m</b> et <b>{m(loin)} m</b>. Plus près, l’image déborde du regard ; plus loin, elle paraît petite. Le calculateur de l’accueil fait le calcul inverse : la taille pour votre distance.</p> }
+    const duels = <DuelsFiche id={x.p.id} />
+    if (nl) return { h2: `Op welke afstand van de zetel zet u de ${x.nom}?`, contenu: <><p>Tussen <b>{m(pres)} m</b> en <b>{m(loin)} m</b>. Dichterbij past het beeld niet meer in uw blikveld, verder weg lijkt het klein. De rekentool op de homepage rekent omgekeerd: het formaat voor uw afstand.</p>{duels}</> }
+    return { h2: `À quelle distance du canapé placer la TV ${x.nom} ?`, contenu: <><p>Entre <b>{m(pres)} m</b> et <b>{m(loin)} m</b>. Plus près, l’image déborde du regard ; plus loin, elle paraît petite. Le calculateur de l’accueil fait le calcul inverse : la taille pour votre distance.</p>{duels}</> }
   },
   alternative: {
     titreMoins: L('Moins chères, même taille', 'Goedkoper, zelfde formaat'),

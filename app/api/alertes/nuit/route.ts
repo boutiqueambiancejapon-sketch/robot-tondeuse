@@ -13,9 +13,8 @@ import { baisseFlash, cibleContient, DELAI_FLASH_JOURS, doitAlerter, evenementDu
 import { emailAlertePrix, emailOffresFlash } from '@/lib/alertes/textes'
 import { actives, basePrete, dernierFlash, historique, menage, noterEnvoi, noterPrix } from '@/lib/server/alertes/base'
 import { rubriqueDe, rubriques } from '@/lib/server/alertes/demande'
-import { alertesOuvertes, envoyer, photoEmail, siteEmail, suivi, urlSite } from '@/lib/server/alertes/envoi'
+import { alertesOuvertes, envoyer, siteAlertes, photoEmail, siteEmail, suivi, urlSite } from '@/lib/server/alertes/envoi'
 import { marchandPartenaire, produitAlerte, produitsAlerte } from '@/lib/server/alertes/produits'
-import { siteActif } from '@/niches'
 
 export const dynamic = 'force-dynamic'
 export const runtime = 'nodejs'
@@ -30,7 +29,7 @@ function autorise(request: Request): boolean {
 export async function POST(request: Request) {
   if (!autorise(request)) return new NextResponse('Refusé', { status: 403 })
   if (!(await basePrete())) return NextResponse.json({ statut: 'sans-base' }, { status: 503 })
-  const site = siteActif.id
+  const site = siteAlertes()
   const jour = new Date().toISOString().slice(0, 10)
   const bilan = { efface: await menage(), prix: 0, alertes: 0, flash: 0, emailsFlash: 0, envoi: alertesOuvertes() }
 

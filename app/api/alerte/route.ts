@@ -9,10 +9,9 @@ import { SIGNUP_EVENT } from '@/lib/dashboard/events'
 import { emailConfirmation } from '@/lib/alertes/textes'
 import { enregistrer } from '@/lib/server/alertes/base'
 import { lireDemande } from '@/lib/server/alertes/demande'
-import { alertesOuvertes, envoyer, photoEmail, siteEmail, urlSite } from '@/lib/server/alertes/envoi'
+import { alertesOuvertes, envoyer, photoEmail, siteAlertes, siteEmail, urlSite } from '@/lib/server/alertes/envoi'
 import { produitAlerte } from '@/lib/server/alertes/produits'
 import { recordEvent, refererPath } from '@/lib/server/events'
-import { siteActif } from '@/niches'
 
 export const dynamic = 'force-dynamic'
 export const runtime = 'nodejs'
@@ -32,7 +31,7 @@ export async function POST(request: Request) {
   const d = lireDemande(data)
   if (typeof d === 'string') return reply(400, d)
   const page = refererPath(request.headers)
-  const jeton = await enregistrer({ site: siteActif.id, ...d, page })
+  const jeton = await enregistrer({ site: siteAlertes(), ...d, page })
   if (!jeton) return reply(503, 'ferme')
   // Alertes suivies (prix, promos) : lien d'arrêt dès la confirmation. Envois uniques (comparatif, fiche) : rien à arrêter.
   const suivie = d.outil === 'alerte-prix' || d.outil === 'offres-flash'

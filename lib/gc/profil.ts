@@ -166,6 +166,13 @@ export type ProfilC = {
   Bascule?: () => React.ReactNode
   /** Pose de la mascotte sur la carte réponse des pages facettes (« Meilleur … ») ; par défaut « loupe ». */
   poseFacette?: (slug: string) => string
+  /**
+   * Titre et description écrits par la niche pour une page du gabarit C (Quelle TV choisir, 13/12/2026 : 60-70 et 150-160
+   * signes, formes variées) ; null = ceux du moteur. `produit` : la fiche affichée. Appelé par meta() de components/gc/routes.
+   */
+  /** Image de partage propre à chaque fiche (Quelle TV choisir, 13/12/2026) : carte au format large, prix du jour en gros. */
+  carteFiche?: (x: ProduitA) => import('./carte-reponse').CarteReponse | null
+  metas?: (o: { chemin: string; f: FichesSite; produit?: ProduitCatalogue }) => { titre: string; description: string } | null
 }
 
 /** Rang d'un modèle dans son groupe (ou sur tout le site) et nombre de modèles notés comparés. */

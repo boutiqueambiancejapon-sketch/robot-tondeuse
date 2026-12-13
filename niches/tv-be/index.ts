@@ -18,6 +18,7 @@ import { collections } from './collections'
 import { email } from './email'
 import { gabaritC } from './gabarit-c'
 import { hreflangs } from './adresses'
+import photosWebp from './photos-produits.json'
 import offresBrutes from './offres.json'
 import { partenaires } from './partenaires'
 import { site } from './site'
@@ -28,11 +29,14 @@ const TECHNO: Record<string, string> = { oled: 'OLED', 'qd-oled': 'QD-OLED', qle
 type OffreTv = { prix: number; url: string; url_nl?: string; nom?: string; image?: string | null; date: string; livraison?: number | null; stock?: boolean | null }
 const r = offresBrutes as unknown as { releve: string; produits: Record<string, Record<string, OffreTv>> }
 
+/** Photos marchands converties en webp ≤ 120 Ko et servies par le site (scripts/tv-be/photos-webp.mjs) ; sinon la photo du marchand. */
+const PHOTOS = photosWebp as Record<string, Record<string, string>>
+
 /** Offres dans la langue du site : lien NL (cread.php vers la page /nl/ du marchand) sur welke-tv-kiezen.be. */
 const releve: ReleveOffres = {
   releve: r.releve,
   produits: Object.fromEntries(
-    Object.entries(r.produits).map(([id, ms]) => [id, Object.fromEntries(Object.entries(ms).map(([m, o]) => [m, { prix: o.prix, url: langue === 'nl' && o.url_nl ? o.url_nl : o.url, nom: o.nom, image: o.image ?? null, date: o.date, livraison: o.livraison ?? null, stock: o.stock ?? null }]))]),
+    Object.entries(r.produits).map(([id, ms]) => [id, Object.fromEntries(Object.entries(ms).map(([m, o]) => [m, { prix: o.prix, url: langue === 'nl' && o.url_nl ? o.url_nl : o.url, nom: o.nom, image: PHOTOS[id]?.[m] ?? o.image ?? null, date: o.date, livraison: o.livraison ?? null, stock: o.stock ?? null }]))]),
   ),
 }
 

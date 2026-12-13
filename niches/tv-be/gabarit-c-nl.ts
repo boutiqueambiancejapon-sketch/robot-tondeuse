@@ -35,6 +35,24 @@ function formaat(inch: number, tuile: string): PageUsageC {
   }
 }
 
+/** Hub per budget (13/12/2026) : zelfde regels als de Franse versie (gabarit-c.ts, minstens 8 tv’s onder het plafond). */
+function budget(slug: string, plafond: number, court: string, tuile: string, titre: string, requete: string, intro: string): PageUsageC {
+  const eur = `€ ${plafond.toLocaleString('nl-BE')}`
+  return {
+    slug,
+    court,
+    tuile,
+    titre,
+    requete,
+    sujet: `onder ${eur}`,
+    description: `${titre}: de tv’s die vandaag ${eur} of minder kosten bij Coolblue en Vanden Borre, van goedkoop naar duurder, met het aanbevolen formaat.`,
+    intro,
+    regles: [{ champ: '@prix', max: plafond, texte: `${eur} of minder` }],
+    perimetre: `Tv’s van ${eur} of minder aan de prijs van vandaag, bij Coolblue of Vanden Borre.`,
+    sections: [],
+  }
+}
+
 function techno(slug: string, nom: string, valeurs: string[], tuile: string, intro: string): PageUsageC {
   return {
     slug,
@@ -106,6 +124,9 @@ export const gabaritNl: SiteC = {
     formaat(85, 'Bioscoopgevoel'),
     techno('oled-tv', 'OLED', ['oled', 'qd-oled'], 'Diep zwart', 'Een OLED-tv dooft elk beeldpunt apart: zwart blijft zwart, ideaal voor films ’s avonds. QD-OLED-modellen (Samsung, Sony) tellen hier ook mee.'),
     techno('qled-tv', 'QLED', ['qled'], 'Helder en goedkoper', 'Een QLED-tv is een lcd-scherm met quantum dots: levendige kleuren en een goede helderheid, vaak goedkoper dan OLED bij hetzelfde formaat.'),
+    budget('goedkope-tv', 800, 'Goedkoop', 'Onder € 800', 'Goedkope tv', 'goedkope tv', 'Een goedkope tv kost hier hoogstens € 800 aan de prijs van vandaag, bij Coolblue of bij Vanden Borre. Voor dat geld vindt u vooral QLED- en LED-tv’s van 40 tot 65 inch: genoeg voor een slaapkamer of een kleine woonkamer, in 4K.'),
+    budget('tv-onder-1000-euro', 1000, 'Onder € 1.000', 'Onder € 1.000', 'Tv onder € 1.000', 'tv onder 1000 euro', 'Onder € 1.000 wordt de keuze breder: QLED tot 75 inch en de eerste OLED-tv’s in 48 inch. Hieronder de prijzen van vandaag bij Coolblue en Vanden Borre, van goedkoop naar duurder.'),
+    budget('tv-onder-1500-euro', 1500, 'Onder € 1.500', 'Onder € 1.500', 'Tv onder € 1.500', 'tv onder 1500 euro', 'Tot € 1.500 komt een OLED van 55 of 65 inch binnen bereik, net als een Mini-LED van 75 of 85 inch. Vergelijk formaat en technologie: bij dit budget telt de kamer meer dan het merk.'),
     techno('mini-led-tv', 'Mini-LED', ['mini-led'], 'Lichte kamer', 'Een Mini-LED-tv verlicht het scherm met veel kleine zones: veel licht voor een zonnige kamer, en dieper zwart dan een gewone lcd-tv.'),
   ],
   reculs: [],

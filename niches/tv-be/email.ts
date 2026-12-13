@@ -1,14 +1,15 @@
 /**
- * E-mails de Quelle TV choisir. Liste Brevo et domaine d'envoi pas encore créés (brevo.sh de lancer-site.sh, session
- * principale) : tant que adresse et liste valent null, aucun formulaire d'alerte n'envoie quoi que ce soit.
+ * E-mails de Quelle TV choisir : un expéditeur et une liste Brevo par langue (listes 15 FR et 16 NL, créées le 13/12/2026).
+ * Domaines à authentifier chez Brevo par la session principale (deploy/lancement/tv-be/brevo.sh, enregistrements DNS) ;
+ * le script de démarrage n'ouvre l'envoi (ALERTES_ENVOI=1) qu'une fois le domaine de la langue authentifié.
  */
 import type { EmailSite } from '../types'
 import { tr } from '@/lib/i18n/langue'
 
 export const email: EmailSite = {
   expediteur: tr({ fr: 'Quelle TV choisir', nl: 'Welke tv kiezen' }),
-  adresse: null,
-  listeBrevo: null,
+  adresse: tr({ fr: 'bonjour@quelle-tv-choisir.be', nl: 'hallo@welke-tv-kiezen.be' }),
+  listeBrevo: tr({ fr: 15, nl: 16 }),
   lettre: null,
   rythme: tr({ fr: 'une fois par mois au plus', nl: 'hoogstens één keer per maand' }),
   produit: 'TV',

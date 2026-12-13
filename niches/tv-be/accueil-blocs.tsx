@@ -10,7 +10,8 @@ import { Zap } from '@/components/tv-be/Zap'
 import { euros } from '@/lib/ga/format'
 import { produitsA } from '@/lib/ga/donnees'
 import { fourchettePour } from './recul'
-import { L, duelEnseignes, jourFr, moinsChere, nb, nl, technoCle } from './outils'
+import { L, duelEnseignes, jourFr, moinsChere, nb, nl, prixJour, technoCle } from './outils'
+import duels from './duels.json'
 import { photoTv } from './photos'
 
 const QLED_OLED = L('/qled-ou-oled', '/oled-of-qled')
@@ -60,6 +61,13 @@ export function Piliers({ c, f, hubs }: { c: SiteC; f: FichesSite; hubs: Set<str
     { href: L('/tv-qled', '/qled-tv'), nom: 'QLED', txt: L('Lumineuse, souvent moins chère', 'Helder, vaak goedkoper'), n: compte(f, (p) => technoCle(p) === 'qled') },
     { href: L('/tv-mini-led', '/mini-led-tv'), nom: 'Mini-LED', txt: L('Pour une pièce claire', 'Voor een lichte kamer'), n: compte(f, (p) => technoCle(p) === 'mini-led') },
   ].filter((t) => hubs.has(t.href))
+  const budgets = [
+    { href: L('/tv-pas-chere', '/goedkope-tv'), nom: L('TV pas chère', 'Goedkope tv'), max: 800 },
+    { href: L('/tv-moins-de-1000-euros', '/tv-onder-1000-euro'), nom: L('Moins de 1 000 €', 'Onder € 1.000'), max: 1000 },
+    { href: L('/tv-moins-de-1500-euros', '/tv-onder-1500-euro'), nom: L('Moins de 1 500 €', 'Onder € 1.500'), max: 1500 },
+  ]
+    .map((b) => ({ ...b, n: compte(f, (p) => (prixJour(p) ?? Infinity) <= b.max) }))
+    .filter((b) => hubs.has(b.href) && b.n >= 8)
   const tailles = [43, 50, 55, 65, 75, 85].map((po) => ({ po, href: `/tv-${po}-${nl ? 'inch' : 'pouces'}`, n: compte(f, (p) => nb(p, 'taille_po') === po) })).filter((t) => hubs.has(t.href))
   return (
     <section className="tvh-piliers" aria-labelledby="tvh-piliers-t">
@@ -83,6 +91,28 @@ export function Piliers({ c, f, hubs }: { c: SiteC; f: FichesSite; hubs: Set<str
           {tailles.map((t) => (
             <li key={t.po} className={t.po === 55 || t.po === 65 ? 'fort' : undefined}>
               <Link href={t.href}>{L(`TV ${t.po} pouces`, `Tv ${t.po} inch`)}</Link>
+            </li>
+          ))}
+        </ul>
+        {budgets.length ? (
+          <>
+            <h3>{L('Budget', 'Budget')}</h3>
+            <ul className="tvh-puces">
+              {budgets.map((b) => (
+                <li key={b.href} className={b.max === 800 ? 'fort' : undefined}>
+                  <Link href={b.href}>{b.nom}</Link> <small>({b.n})</small>
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : null}
+        <h3>{L('Comparatifs', 'Vergelijkingen')}</h3>
+        <ul className="tvh-puces">
+          {duels.map((d) => (
+            <li key={d.slug}>
+              <Link href={`/${d.slug}`}>
+                {d.a.nom} vs {d.b.nom}
+              </Link>
             </li>
           ))}
         </ul>

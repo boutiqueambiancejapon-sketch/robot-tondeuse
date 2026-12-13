@@ -55,6 +55,28 @@ function techno(slug: string, nom: string, valeurs: string[], tuile: string, int
   }
 }
 
+/**
+ * Hub par budget (lot final, 13/12/2026) : prix du jour au plus égal au plafond, le meilleur des deux enseignes. Créé
+ * seulement quand le relevé donne au moins 8 TV sous le plafond (règle du propriétaire) : 12 sous 800 €, 17 sous
+ * 1 000 €, 38 sous 1 500 € au 13/12 ; 4 sous 500 €, donc pas de page à ce palier.
+ */
+function budget(slug: string, plafond: number, court: string, tuile: string, titre: string, requete: string, intro: string): PageUsageC {
+  const eur = `${plafond.toLocaleString('fr-BE')} €`
+  return {
+    slug,
+    court,
+    tuile,
+    titre,
+    requete,
+    sujet: `à moins de ${eur}`,
+    description: `${titre} : les TV vendues chez Coolblue et Vanden Borre à ${eur} ou moins aujourd’hui, de la moins chère à la plus chère, avec la taille conseillée.`,
+    intro,
+    regles: [{ champ: '@prix', max: plafond, texte: `${eur} ou moins` }],
+    perimetre: `Téléviseurs à ${eur} ou moins au prix du jour, chez Coolblue ou Vanden Borre.`,
+    sections: [],
+  }
+}
+
 const gabaritFr: SiteC = {
   logo: ['Quelle TV ', 'choisir'],
   nav: [
@@ -110,6 +132,9 @@ const gabaritFr: SiteC = {
     taille(85, 'Effet cinéma'),
     techno('tv-oled', 'OLED', ['oled', 'qd-oled'], 'Noirs profonds', 'Une TV OLED éteint chaque point de l’image un par un : les noirs restent noirs, idéal pour les films le soir. Les modèles QD-OLED (Samsung, Sony) sont comptés ici aussi.'),
     techno('tv-qled', 'QLED', ['qled'], 'Lumineuse, moins chère', 'Une TV QLED est un écran LCD à boîtes quantiques : des couleurs vives et une bonne luminosité, à un prix souvent plus bas que l’OLED à taille égale.'),
+    budget('tv-pas-chere', 800, 'Pas chère', 'Moins de 800 €', 'TV pas chère', 'TV pas chère', 'Une TV pas chère, ici, coûte 800 € au plus au prix du jour, chez Coolblue ou chez Vanden Borre. À ce prix, on trouve surtout des QLED et des LED de 40 à 65 pouces : de quoi équiper une chambre ou un petit salon sans sacrifier la 4K.'),
+    budget('tv-moins-de-1000-euros', 1000, 'Moins de 1 000 €', 'Sous 1 000 €', 'TV à moins de 1 000 €', 'TV moins de 1000 euros', 'Sous 1 000 €, le choix s’élargit : des QLED jusqu’à 75 pouces et les premières OLED en 48 pouces. Les prix ci-dessous sont ceux du jour, chez Coolblue et Vanden Borre, du moins cher au plus cher.'),
+    budget('tv-moins-de-1500-euros', 1500, 'Moins de 1 500 €', 'Sous 1 500 €', 'TV à moins de 1 500 €', 'TV moins de 1500 euros', 'Jusqu’à 1 500 €, une OLED de 55 ou 65 pouces devient possible, tout comme une Mini-LED de 75 ou 85 pouces. Comparez la taille et la technologie : à ce budget, la pièce compte plus que la marque.'),
     techno('tv-mini-led', 'Mini-LED', ['mini-led'], 'Pièce lumineuse', 'Une TV Mini-LED éclaire l’écran par de nombreuses petites zones : beaucoup de lumière pour une pièce claire, et des noirs plus profonds qu’un LCD classique.'),
   ],
   // Hubs par budget (/tv-moins-de-1000-euros…) au lot 3 : le générateur commun (lib/budgets.ts) ne parle que de modèles

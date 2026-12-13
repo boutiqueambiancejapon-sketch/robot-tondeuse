@@ -22,6 +22,7 @@ import { AutresC } from './pages/Autres'
 import { ClassementC, MarqueC, MarquesIndexC, ReculC, UsageC } from './pages/Pages'
 import { GUIDES, dossierGuides, dossierPages, guideDe, guidesDe, sectionsEnMdx, type Guide } from '@/lib/gc/guides'
 import type { PageUsageC, SiteC } from '@/lib/gc/types'
+import type { ProduitCatalogue } from '@/niches/types'
 import { GuideArticleC, GuidesIndexC, ThemeC } from './pages/Guide'
 import { COMPARATIF, adresseDuel, duelsServis, slugDuel, texteDuel } from '@/lib/gc/duels'
 import { themeDe, themesServis, type LienTheme } from '@/lib/gc/themes'
@@ -41,11 +42,15 @@ const imageCarte = (slug: string, carte: CarteReponse) => ({ url: `${SITE_URL}${
 export const gabaritC = siteActif.gabaritC && siteActif.fiches ? { c: siteActif.gabaritC, f: siteActif.fiches } : null
 
 type Page = { meta: Metadata; page: React.ReactNode }
-const meta = (titre: string, description: string, chemin: string, brut = false): Metadata => ({
-  title: { absolute: brut ? titre : avecSite(titre, niche.siteName) },
-  description,
-  alternates: { canonical: `${SITE_URL}${chemin}`, ...(siteActif.hreflang ? { languages: siteActif.hreflang(chemin) } : {}) },
-})
+const meta = (titre: string, description: string, chemin: string, brut = false, produit?: ProduitCatalogue): Metadata => {
+  // Niche qui écrit ses propres titres et descriptions (profil.metas) : ils remplacent ceux calculés ici.
+  const n = gabaritC ? profilC().metas?.({ chemin, f: gabaritC.f, produit }) ?? null : null
+  return {
+    title: { absolute: n ? n.titre : brut ? titre : avecSite(titre, niche.siteName) },
+    description: n ? n.description : description,
+    alternates: { canonical: `${SITE_URL}${chemin}`, ...(siteActif.hreflang ? { languages: siteActif.hreflang(chemin) } : {}) },
+  }
+}
 
 export const metaAccueilC = (): Metadata | null => (gabaritC ? meta(gabaritC.c.accueil.titreFixe ?? titreHub(gabaritC.c.accueil.title, gabaritC.f, produitsA(gabaritC.f), niche.siteName), gabaritC.c.accueil.description, '/', true) : null)
 export const accueilC = () =>
@@ -253,8 +258,12 @@ export function produitPageC(categorie: string, id: string): Page | null {
     ...(marque ? [{ nom: marque.nom, url: `${SITE_URL}${adresseMarqueC(c, marque.id)}` }] : []),
   ]
   const jsonLd = jsonLdFicheC(f, x, { nom: niche.siteName, url: SITE_URL }, description, ariane)
+  const m = meta(titreFiche(f, x, niche.siteName), description, x.href, true, x.p)
+  // Image de partage propre à la fiche (profil.carteFiche) : carte réponse au format large.
+  const carte = profilC().carteFiche ? cartesReponseC().find((y) => y.slug === slugCarteFiche(x.p.id))?.carte : undefined
+  const img = carte ? imageCarte(slugCarteFiche(x.p.id), carte) : null
   return {
-    meta: meta(titreFiche(f, x, niche.siteName), description, x.href, true),
+    meta: img ? { ...m, openGraph: { title: String((m.title as { absolute: string }).absolute), description: m.description ?? description, url: `${SITE_URL}${x.href}`, siteName: niche.siteName, type: 'website', images: [img] }, twitter: { card: 'summary_large_image', images: [img.url] } } : m,
     page: (
       <>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonScript(jsonLd) }} />
@@ -272,7 +281,9 @@ const mincesC = () => [...promosC().filter((p) => !p.indexable).map((p) => `/${p
  * Toutes les cartes réponse du site : guides, page « Bien choisir » et facettes « Meilleur … » (09/12/2026).
  * chemin = adresse de la page ; slug = nom du fichier image (/img/reponse/<slug>.png).
  */
-type CarteDePageC = { slug: string; chemin: string; carte: CarteReponse }
+/** `large` : format large seulement (image de partage d'une fiche, jamais affichée dans la page). */
+type CarteDePageC = { slug: string; chemin: string; carte: CarteReponse; large?: boolean }
+const slugCarteFiche = (id: string) => `fiche-${id}`
 let cartesMemo: CarteDePageC[] | null = null
 export const cartesReponseC = (): CarteDePageC[] => (cartesMemo ??= listerCartesReponseC())
 function listerCartesReponseC(): CarteDePageC[] {
@@ -292,8 +303,15 @@ function listerCartesReponseC(): CarteDePageC[] {
     return carte ? [{ slug: u.slug, chemin: `/${u.slug}`, carte }] : []
   })
   const promos = promosC().map((p) => ({ slug: p.slug, chemin: `/${p.slug}`, carte: p.carte }))
+  const carteFiche = profilC().carteFiche
+  const fiches = carteFiche
+    ? produitsA(f).flatMap((x) => {
+        const carte = carteFiche(x)
+        return carte ? [{ slug: slugCarteFiche(x.p.id), chemin: x.href, carte, large: true }] : []
+      })
+    : []
   const vus = new Set<string>()
-  return [...guides, ...piliers, ...facettes, ...promos].filter((x) => (vus.has(x.slug) ? false : (vus.add(x.slug), true)))
+  return [...guides, ...piliers, ...facettes, ...promos, ...fiches].filter((x) => (vus.has(x.slug) ? false : (vus.add(x.slug), true)))
 }
 
 /** Images du plan du site (cartes réponse, 08/12/2026) : adresse de la page → adresses des images. */
