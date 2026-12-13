@@ -18,3 +18,28 @@
 .tv-recul-tailles { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0; }
 .tv-recul-tailles a, .tv-recul-tailles span { display: inline-flex; align-items: center; min-height: 40px; padding: 6px 14px; border-radius: 99px; background: var(--c-fond); color: var(--c-texte); font-weight: 650; text-decoration: none; }
 .tv-recul-tailles a:hover { background: var(--c-mais); }
+/* Accueil, lot 4 : quatre soirées types (une pose de Zap chacune) et duel Coolblue / Vanden Borre. */
+.tv-scenes { background: var(--c-fond); padding: 32px 0; }
+.tv-scenes h2, .tv-duel h2 { font: 700 clamp(22px, 5vw, 28px)/1.2 var(--c-titre); margin: 0 0 8px; }
+.tv-scenes .doux { color: var(--c-doux); margin: 0 0 18px; max-width: 60ch; }
+.tv-scenes-l { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+.tv-scenes-l li { background: var(--c-blanc); border-radius: var(--c-r); padding: 16px; display: grid; gap: 8px; align-content: start; box-shadow: 0 1px 2px rgba(29, 38, 48, .06); }
+.tv-scenes-l .pop { width: 52px; height: 52px; }
+.tv-scenes-l h3 { font: 700 18px/1.25 var(--c-titre); margin: 0; }
+.tv-scenes-l p { margin: 0; color: var(--c-doux); font-size: 15px; }
+.tv-scenes-l .tv-scene-prix { color: var(--c-texte); font-size: 14px; background: var(--c-plaque); border-radius: 8px; padding: 8px 10px; }
+.tv-scene-prix a { color: var(--c-texte); }
+a.tv-scene-lien, .tv-scenes-l a.tv-scene-lien { justify-self: start; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 8px; background: var(--c-nuit); color: var(--c-blanc); font-weight: 650; text-decoration: none; }
+.tv-scenes-l a.tv-scene-lien:hover { background: var(--c-nuit-2); }
+@media (min-width: 700px) { .tv-scenes-l { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1100px) { .tv-scenes-l { grid-template-columns: repeat(4, 1fr); } }
+.tv-duel { background: var(--c-nuit); color: var(--c-sur-nuit); padding: 32px 0; }
+.tv-duel h2 { color: var(--c-blanc); }
+.tv-duel p { margin: 0 0 14px; max-width: 62ch; }
+.tv-duel-l { list-style: none; padding: 0; margin: 0 0 18px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.tv-duel-l li { display: grid; gap: 4px; background: var(--c-nuit-2); border-radius: 8px; padding: 12px; }
+.tv-duel-l b { font: 700 30px/1 var(--c-titre); color: var(--c-mais); }
+.tv-duel-l span { font-size: 13.5px; }
+.tv-duel .tv-bulle { background: var(--c-blanc); border-radius: 14px; padding: 10px 12px; max-width: 62ch; }
+.tv-duel .tv-bulle p { margin: 0; color: var(--c-texte); padding: 0; }
+.tv-duel .tv-bulle a { color: var(--c-texte); }

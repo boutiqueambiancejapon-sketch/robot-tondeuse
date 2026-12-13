@@ -137,6 +137,8 @@ export type ProfilC = {
   trouvez?: import('./trouvez').OngletChoixC[]
   /** Outil en tête de l'accueil, à la place du salon. */
   accueil?: (c: SiteC, f: FichesSite) => ReactNode
+  /** Blocs de l'accueil après la grille des modèles (Quelle TV choisir : scènes de vie, duel des enseignes). */
+  accueilSuite?: (c: SiteC, f: FichesSite) => ReactNode
   /** Bandes de conversion de l'accueil (components/gc/AccueilCro.tsx) ; sans elles, l'accueil ne change pas. */
   accueilCro?: AccueilCroC
   /** Mascotte du site (logo, listes) ; sans elle, Pop. */

@@ -39,6 +39,7 @@ export function AccueilC({ c, f }: { c: SiteC; f: FichesSite }) {
           <Grille cartes={top.map((x) => carteProduit(f, x))} quatre comparer={donneesComparateur(f, top)} />
         </div>
       </section>
+      {P.accueilSuite ? P.accueilSuite(c, f) : null}
       <TrouvezLeVotre titre={fx(P.feminin ? 'Trouvez la vôtre' : 'Trouvez le vôtre', 'Vind uw tv')} onglets={ongletsTrouvez(c, f)} />
       {P.accueilCro ? <AccueilCroFin f={f} a={P.accueilCro} /> : null}
     </main>
