@@ -148,7 +148,7 @@ export function pastillesC(x: ProduitA): string[] {
 /** Ligne sous le H1 : « D’après la fiche XGIMI et 4 tests de la presse ». */
 export function sourceLigneC(x: ProduitA, presse: TestPresse[]): string | null {
   // Sources tirées des flux des marchands (Quelle TV choisir) : on le dit, jamais « la fiche <marque> ».
-  const flux = x.p.sources.length > 0 && x.p.sources.every((s) => /flux|feed/i.test(s.label))
+  const flux = x.p.sources.length > 0 && x.p.sources.every((s) => s.marchand || /flux|feed/i.test(s.label))
   if (estNl()) return flux ? `Volgens de productfiches van ${x.p.sources.map((s) => s.label.replace(/^Productfiche\s+|\s*\(Awin.*$/gi, '')).join(' en ')}` : x.p.sources.length ? `Volgens de fiche van ${x.p.marque}` : null
   const fiche = !x.p.sources.length ? null : flux ? `les fiches ${x.p.sources.map((s) => s.label.replace(/^Fiche\s+|\s*\(flux.*$/gi, '')).join(' et ')}` : `la fiche ${x.p.marque}`
   const tests = presse.length ? `${presse.length} test${presse.length > 1 ? 's' : ''} de la presse` : null

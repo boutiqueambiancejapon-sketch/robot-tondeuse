@@ -14,6 +14,8 @@ import { niche } from "@/niche.config";
 import { siteActif } from "@/niches";
 import { alertesOuvertes } from "@/lib/server/alertes/envoi";
 import { PageTitle } from "@/components/v2/PageTitle";
+import { permanentRedirect } from "next/navigation";
+import { estNl } from "@/lib/i18n/langue";
 
 export const metadata: Metadata = {
   title: { absolute: `Politique de confidentialité | ${niche.siteName}` },
@@ -31,6 +33,7 @@ function Bloc({ titre, children }: { titre: string; children: ReactNode }) {
 }
 
 export default function ConfidentialitePage() {
+  if (estNl()) permanentRedirect("/privacybeleid");
   const e = siteActif.email;
   return (
     <main id="main-content" className="v2">

@@ -64,6 +64,20 @@ const TRIS: Record<string, [string, string][]> = {
 /** Tris de la liste : ceux du profil de la niche pour les modèles notés (« Plus lumineux », « Plus ferme »…). */
 const tris = (t: keyof typeof TRIS) => (t === 'notes' ? profilC().tris ?? TRIS.notes : TRIS[t])
 
+/** Range les cartes selon le tri affiché par défaut (recette du 13/12 : « Prix croissant » affiché, liste non triée). Sans valeur : en fin de liste. */
+export function trierCartes(cartes: CarteDonnees[], tri: string): CarteDonnees[] {
+  const [cle, sens] = tri.split(':')
+  // Seul le tri par prix est appliqué au rendu : les autres listes arrivent déjà dans l'ordre de leur page (QRT inchangé).
+  if (cle !== 'prixv') return cartes
+  const v = (c: CarteDonnees) => parseFloat(c.attrs[cle] ?? '')
+  return cartes.slice().sort((a, b) => {
+    const va = v(a), vb = v(b)
+    if (isNaN(va)) return isNaN(vb) ? 0 : 1
+    if (isNaN(vb)) return -1
+    return sens === 'asc' ? va - vb : vb - va
+  })
+}
+
 /** Liste filtrable : filtres à gauche (plein écran sur iPhone), outils, filtres actifs, grille. */
 export function ListeFiltrable({ cartes, groupes, tri, comparer, recherche }: { cartes: CarteDonnees[]; groupes: GroupeFiltre[]; tri: keyof typeof TRIS; comparer?: object; recherche?: number }) {
   return (
@@ -120,7 +134,7 @@ export function ListeFiltrable({ cartes, groupes, tri, comparer, recherche }: { 
         </div>
         <div className="actifs" id="actifs" />
         <div className="grille" id="grille">
-          {cartes.map((d) => (
+          {trierCartes(cartes, tris(tri)[0][0]).map((d) => (
             <Carte key={d.id} d={{ ...d, cmp: comparer ? d.cmp : false }} />
           ))}
         </div>

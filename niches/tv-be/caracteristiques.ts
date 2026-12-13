@@ -14,4 +14,8 @@ export const caracteristiques: Caracteristique[] = [
   { id: 'hauteur_ecran_cm', label: tr({ fr: 'Hauteur de l’image', nl: 'Hoogte van het beeld' }), unite: 'cm' },
   { id: 'techno_txt', label: tr({ fr: 'Technologie d’écran', nl: 'Schermtechnologie' }) },
   { id: 'definition', label: tr({ fr: 'Définition', nl: 'Resolutie' }) },
+  // Écrits par Coolblue ou Vanden Borre dans leur description (recette du 13/12) ; absents : ligne masquée.
+  { id: 'frequence_hz', label: tr({ fr: 'Fréquence d’image', nl: 'Verversingssnelheid' }), unite: 'Hz' },
+  { id: 'hdmi21', label: tr({ fr: 'Prises HDMI 2.1', nl: 'HDMI 2.1-poorten' }) },
+  { id: 'luminosite_nits', label: tr({ fr: 'Luminosité annoncée (pic)', nl: 'Opgegeven helderheid (piek)' }), unite: 'nits' },
 ]

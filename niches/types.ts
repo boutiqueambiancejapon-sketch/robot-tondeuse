@@ -96,8 +96,8 @@ export type NicheConfig = {
 /** Une caractéristique publiée d'un produit, dans l'ordre du tableau de la fiche. */
 export type Caracteristique = { id: string; label: string; unite?: string }
 
-/** Source datée d'une donnée (fiche du fabricant, notice, flux marchand). */
-export type SourceDatee = { label: string; url: string; lu_le: string }
+/** Source datée d'une donnée (fiche du fabricant, notice, flux marchand). marchand : fiche d'un marchand lue dans son flux de produits (jamais écrit sur la page, sert à la ligne « D’après les fiches… »). */
+export type SourceDatee = { label: string; url: string; lu_le: string; marchand?: boolean }
 
 /**
  * Produit du catalogue d'un site servi par le gabarit commun (fiche, puis classement, collection, duel).

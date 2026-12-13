@@ -17,6 +17,8 @@ export const JUMELLES: [fr: string, nl: string][] = [
   ['/tv-qled', '/qled-tv'],
   ['/tv-mini-led', '/mini-led-tv'],
   ['/qled-ou-oled', '/oled-of-qled'],
+  ['/mentions-legales', '/wettelijke-vermeldingen'],
+  ['/confidentialite', '/privacybeleid'],
   ...['samsung', 'lg', 'sony', 'philips', 'hisense', 'tcl'].map((m): [string, string] => [`/tv-${m}`, `/${m}-tv`]),
 ]
 

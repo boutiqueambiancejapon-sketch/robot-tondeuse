@@ -23,6 +23,8 @@ export const FOOTER_V2: LienMenu[] = nl
       { href: '/tv-55-inch', label: 'Tv 55 inch' },
       { href: '/tv-65-inch', label: 'Tv 65 inch' },
       { href: '/welke-tv-kopen', label: 'Goed kiezen' },
+      { href: '/wettelijke-vermeldingen', label: 'Wettelijke vermeldingen' },
+      { href: '/privacybeleid', label: 'Privacy' },
     ]
   : [
       { href: '/meilleure-tv', label: 'Toutes les TV' },

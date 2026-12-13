@@ -78,7 +78,7 @@ export const profil: ProfilC = {
   ],
   finDescFiche: L('taille selon la distance du canapé', 'formaat volgens de kijkafstand'),
   descFiche: ({ nom }) => (nl ? `${nom}: prijs van vandaag bij Coolblue en Vanden Borre naast elkaar, schermafmetingen in cm en aanbevolen afstand tot de zetel.` : `${nom} : prix du jour chez Coolblue et Vanden Borre côte à côte, dimensions de l’écran en cm et distance conseillée du canapé.`).slice(0, 160),
-  criteresMarque: L('taille, technologie d’écran et prix du jour du jour', 'formaat, schermtechnologie en prijs van vandaag'),
+  criteresMarque: L('taille et technologie d’écran', 'formaat, schermtechnologie en prijs van vandaag'),
   mentionLiens: L('Liens partenaires : le site touche une commission si vous achetez, sans changer votre prix.', 'Partnerlinks: de site krijgt een commissie als u koopt, uw prijs verandert niet.'),
   majPrix: L('Prix du jour chez Coolblue et Vanden Borre, avec la date du relevé. Amazon.be\u00a0: prix sur leur site. Liens partenaires.', 'Prijs van vandaag bij Coolblue en Vanden Borre, met de datum van de controle. Amazon.be: prijs op hun site. Partnerlinks.'),
   aideListe: L('Filtrez par taille, technologie et budget. Les prix sont comparés à référence, taille et année identiques.', 'Filter op formaat, technologie en budget. De prijzen gelden voor dezelfde referentie, hetzelfde formaat en hetzelfde jaar.'),
@@ -123,7 +123,12 @@ export const profil: ProfilC = {
     const e = ecartEnseignes(x.p)
     if (e && e.diff >= 50) forts.push(nl ? `${euros(e.diff)} goedkoper bij ${e.bas.marchand} dan bij ${e.haut.marchand} volgens de prijs van vandaag` : `${euros(e.diff)} de moins chez ${e.bas.marchand} que chez ${e.haut.marchand} au relevé du jour`)
     if (t === 'led') defauts.push(L('Écran LED classique : noirs moins profonds qu’un OLED ou un Mini-LED', 'Gewoon ledscherm: minder diep zwart dan OLED of Mini-LED'))
-    defauts.push(L('Luminosité, fréquence et prises HDMI 2.1 pas encore relevées sur la fiche officielle : à vérifier pour le jeu', 'Helderheid, verversingssnelheid en HDMI 2.1-poorten nog niet opgezocht op de officiële fiche: controleer dat als u gamet'))
+    // Jeu : chiffres écrits par les enseignes (fréquence, prises HDMI 2.1) ; rien d'écrit, rien d'affirmé.
+    const hz = nb(x.p, 'frequence_hz')
+    const hdmi = x.p.caracteristiques.hdmi21
+    const ports = typeof hdmi === 'number' ? hdmi : null
+    if (hz !== null && hz >= 120 && hdmi) forts.push(nl ? `${hz} Hz en ${ports ? `${ports} HDMI 2.1-poorten` : 'HDMI 2.1'}: klaar voor 4K-gaming op 120 beelden per seconde met een PS5 of Xbox Series X` : `${hz} Hz et ${ports ? `${ports} prises HDMI 2.1` : 'HDMI 2.1'} : prête pour jouer en 4K à 120 images par seconde sur PS5 ou Xbox Series X`)
+    if (hz !== null && hz <= 60) defauts.push(nl ? `Paneel van ${hz} Hz: minder vloeiend bij snelle games en sport dan een scherm van 100 of 120 Hz` : `Dalle ${hz} Hz : moins fluide en jeu rapide et en sport qu’un écran 100 ou 120 Hz`)
     return { forts, defauts }
   },
   achat: (_f, x) => {
@@ -162,7 +167,7 @@ export const profil: ProfilC = {
     return {
       pour: po !== null ? (nl ? `uw zetel tussen ${m(distances(po)[0])} en ${m(distances(po)[1])} m van het scherm staat` : `votre canapé est entre ${m(distances(po)[0])} et ${m(distances(po)[1])} m de l’écran`) : null,
       contre: null,
-      inconnu: L('Luminosité, fréquence d’image et prises HDMI 2.1 ne sont pas encore relevées : vérifiez la fiche du fabricant si vous jouez sur console.', 'Helderheid, verversingssnelheid en HDMI 2.1-poorten zijn nog niet opgezocht: kijk op de fiche van de fabrikant als u op een console speelt.'),
+      inconnu: null,
       questions,
       faq,
     }

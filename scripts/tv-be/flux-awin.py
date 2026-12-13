@@ -103,11 +103,27 @@ def lien_nl(aw, page):
     return f"https://www.awin1.com/cread.php?awinmid={q['m']}&awinaffid={q['a']}&ued={quote(nl, safe='')}"
 
 
+NOMBRES = {'un': 1, 'une': 1, 'deux': 2, 'trois': 3, 'quatre': 4, 'twee': 2, 'drie': 3, 'vier': 4}
+
+
+def specs(r):
+    """Fréquence (Hz), prises HDMI 2.1 et luminosité (nits) écrites par le marchand dans sa description (recette 13/12/2026).
+    Rien d'écrit : None, et la ligne de la fiche est masquée. Prises HDMI 2.1 citées sans nombre : 'oui'."""
+    t = ' '.join(r.get(k) or '' for k in ('product_name', 'description', 'product_short_description', 'promotional_text', 'specifications'))
+    hz = [int(h) for h in re.findall(r'\b(\d{2,3}) ?Hz\b', t) if int(h) in (50, 60, 100, 120, 144, 165)]  # 240 Hz et plus = mode DLG en définition réduite, pas la dalle
+    nits = [int(n.replace(' ', '').replace('.', '')) for n in re.findall(r'(\d[\d .]{1,6}\d|\d{3,4}) ?(?:nits|cd/m)', t, re.I)]
+    nits = [n for n in nits if 100 <= n <= 10000]
+    ports = re.findall(r'(?i)\b(\d|un|une|deux|trois|quatre|twee|drie|vier)\s+(?:ports?|prises?|entrées?|poorten|aansluitingen)\s+HDMI\s*2\.1', t)
+    nb = [int(p) if p.isdigit() else NOMBRES[p.lower()] for p in ports]
+    hdmi = max(nb) if nb else ('oui' if re.search(r'HDMI\s*2\.1', t) else None)
+    return {'frequence_hz': max(hz) if hz else None, 'hdmi21': hdmi, 'luminosite_nits': max(nits) if nits else None}
+
+
 def offre(r, marchand, jour):
     prix = float(r['search_price'] or 0)
     return {'prix': prix, 'url': r['aw_deep_link'], 'url_nl': lien_nl(r['aw_deep_link'], r['merchant_deep_link']), 'page': r['merchant_deep_link'], 'nom': re.sub(r'\s*\((19|20)\d\d\)', '', r['product_name']).strip(),
             'image': r['merchant_image_url'] or None, 'ean': r.get('ean') or None, 'date': jour,
-            'livraison': float(r['delivery_cost']) if r['delivery_cost'] not in ('', None) else None, 'stock': r['in_stock'] == '1'}
+            'livraison': float(r['delivery_cost']) if r['delivery_cost'] not in ('', None) else None, 'stock': r['in_stock'] == '1', 'specs': specs(r)}
 
 
 def analyser(rows, jour):
@@ -184,12 +200,19 @@ def main():
         pid = slug(f"{marque} {l['serie']} {taille}" + (f" {an}" if doubles[(marque, s, taille)] > 1 and an else ''))
         diag = taille * 2.54
         larg, haut = diag * 16 / math.sqrt(337), diag * 9 / math.sqrt(337)
-        sources = [{'label': f"Fiche {CODES[c]} (flux Awin)", 'url': o['page'], 'lu_le': o['date']} for c, o in sorted(v['offres'].items())]
+        sources = [{'label': f"Fiche {CODES[c]}", 'url': o['page'], 'lu_le': o['date']} for c, o in sorted(v['offres'].items())]
+        # Chiffres écrits par les marchands : le plus haut des deux fiches (une fiche muette n'efface pas l'autre).
+        sp = {}
+        for k in ('frequence_hz', 'luminosite_nits'):
+            vals = [o['specs'][k] for o in v['offres'].values() if o['specs'][k]]
+            sp[k] = max(vals) if vals else None
+        h = [o['specs']['hdmi21'] for o in v['offres'].values() if o['specs']['hdmi21']]
+        sp['hdmi21'] = max((x for x in h if isinstance(x, int)), default=None) or ('oui' if h else None)
         catalogue.append({
             'id': pid, 'marque': marque, 'modele': f"{l['serie']} {taille} pouces", 'categorie': 'tv',
             'caracteristiques': {'serie': l['serie'], 'taille_po': taille, 'diagonale_cm': round(diag, 1), 'largeur_ecran_cm': round(larg, 1),
                                  'hauteur_ecran_cm': round(haut, 1), 'techno': l['techno'], 'definition': l['definition'], 'annee': l['annee'],
-                                 'ambilight': 'oui' if l['ambilight'] else None, 'reference': l['ref']},
+                                 'ambilight': 'oui' if l['ambilight'] else None, 'reference': l['ref'], **sp},
             'prix_eur': None, 'prix_lu_le': None, 'prix_source': None, 'asin': None, 'sources': sources,
         })
         offres[pid] = {c: {k: o[k] for k in ('prix', 'url', 'url_nl', 'nom', 'image', 'ean', 'date', 'livraison', 'stock')} for c, o in v['offres'].items()}

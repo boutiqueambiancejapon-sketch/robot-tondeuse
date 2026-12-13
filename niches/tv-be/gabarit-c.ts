@@ -71,6 +71,7 @@ const gabaritFr: SiteC = {
       { href: '/quelle-tv-choisir', label: 'Bien choisir' },
       { href: '/marques-tv', label: 'Marques' },
       { href: '/mentions-legales', label: 'Mentions légales' },
+      { href: '/confidentialite', label: 'Confidentialité' },
     ],
     texte: 'Les boutons Coolblue, Vanden Borre et Amazon.be sont des liens partenaires : si vous achetez, le site touche une commission, sans changer votre prix. Aucun lien ne change l’ordre des téléviseurs.',
   },

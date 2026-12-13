@@ -53,8 +53,9 @@ const catalogue: ProduitCatalogue[] = avecOffres(
   comparees.map((p) => ({
     ...p,
     modele: langue === 'nl' ? p.modele.replace(/ pouces$/, ' inch') : p.modele,
-    caracteristiques: { ...p.caracteristiques, techno_txt: TECHNO[String(p.caracteristiques.techno)] ?? null },
-    sources: langue === 'nl' ? p.sources.map((s) => ({ ...s, label: s.label.replace(/^Fiche /, 'Productfiche ').replace('(flux Awin)', '(Awin-feed)') })) : p.sources,
+    caracteristiques: { ...p.caracteristiques, techno_txt: TECHNO[String(p.caracteristiques.techno)] ?? null, ...(p.caracteristiques.hdmi21 === 'oui' && langue === 'nl' ? { hdmi21: 'ja' } : {}) },
+    // Recette du 13/12 : « (flux Awin) » est une coulisse, jamais affichée ; la source reste marquée « marchand ».
+    sources: p.sources.map((s) => ({ ...s, marchand: true, label: (langue === 'nl' ? s.label.replace(/^Fiche /, 'Productfiche ') : s.label).replace(/\s*\(flux Awin\)/, '') })),
     amazonBe: null,
   })),
   releve,

@@ -66,6 +66,8 @@ export const gabaritNl: SiteC = {
       { href: '/oled-tv', label: 'OLED-tv' },
       { href: '/welke-tv-kopen', label: 'Goed kiezen' },
       { href: '/tv-merken', label: 'Merken' },
+      { href: '/wettelijke-vermeldingen', label: 'Wettelijke vermeldingen' },
+      { href: '/privacybeleid', label: 'Privacy' },
     ],
     texte: 'De knoppen naar Coolblue, Vanden Borre en Amazon.be zijn partnerlinks: koopt u via zo’n link, dan krijgt de site een commissie, zonder dat uw prijs verandert. Geen enkele link verandert de volgorde van de tv’s.',
   },

@@ -54,9 +54,9 @@ export function titreFiche(f: FichesSite, x: ProduitA, site: string) {
   const i = f.catalogue.findIndex((p) => p.id === x.p.id)
   if (estNl()) {
     // Welke tv kiezen (13/12/2026) : mêmes formes de titre, en néerlandais de Belgique.
-    const vraag = prix !== null && `${x.nom}: zijn ${euros(prix)} waard?`
+    const vraag = prix !== null && `${x.nom}: is hij ${euros(prix)} waard?`
     const lijst = `${x.nom}: prijs, plus- en minpunten`
-    const vragen = [vraag, `${x.nom}: zijn prijs waard?`, `${x.nom}: goede koop?`]
+    const vragen = [vraag, `${x.nom}: is hij zijn prijs waard?`, `${x.nom}: goede koop?`]
     return avecSite(premierQuiTient(...(i % 2 === 0 ? [vraag, lijst, ...vragen] : [lijst, ...vragen]), `${x.nom}: prijs`, x.nom), site)
   }
   const il = profilC().feminin ? 'elle' : 'il'
@@ -66,6 +66,11 @@ export function titreFiche(f: FichesSite, x: ProduitA, site: string) {
   // du 06/12) ; nom long (« Mon Lit Cabane Lit Dakar Premium Tiroir ») : la question sans « Avis » tient encore (09/12/2026).
   const questions = [question, prix !== null && `${x.nom} : vaut-${il} ses ${euros(prix)} ?`, `Avis ${x.nom} : vaut-${il} son prix ?`, `${x.nom} : vaut-${il} son prix ?`, `${x.nom} : bon achat ?`, `${x.nom} : quel avis ?`, `${x.nom} : avis ?`]
   const ordre = !/\d/.test(liste) ? [...questions, liste] : i % 2 === 0 ? [question, liste, ...questions] : [liste, ...questions]
+  // Site sans barème ni test de presse (Quelle TV choisir, recette du 13/12) : aucun avis montré, donc jamais « Avis » au titre.
+  if (f.bareme.criteres.length === 0) {
+    const sans = [question, ...questions, liste].filter((v): v is string => typeof v === 'string' && !/\bavis\b/i.test(v))
+    return avecSite(premierQuiTient(...(i % 2 === 0 ? sans : [`${x.nom} : prix, points forts et défauts`, ...sans]), `${x.nom} : prix et défauts`, x.nom), site)
+  }
   const t = premierQuiTient(...ordre, `${x.nom} : avis et défauts`, `Avis ${x.nom}`)
   return avecSite(t, site)
 }
