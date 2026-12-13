@@ -503,7 +503,7 @@ export const gabaritC: SiteC = {
         { h2: 'Pourquoi The Freestyle 2 n’a-t-il pas de note ?', p: ['Samsung annonce 550 « LED Lumen », une unité maison qui n’est ni la norme ISO ni la norme ANSI. Le site note un projecteur seulement avec des lumens mesurés selon une norme : The Freestyle 2 reste donc sans note.', 'Sa fiche officielle, lue le 2 décembre 2026, donne un rapport de 1,2:1 (100 pouces à 2,66 m), 5 W de son et 30 dB. Samsung l’y marque « non disponible à la vente » ; Amazon et la Fnac le vendaient encore au relevé du 7 décembre.'] },
       ],
     },
-    { id: 'tcl', nom: 'TCL', intro: 'TCL vend de petits projecteurs sous Google TV, le C1, portable sur un cardan orientable de 285°, et l’A1s, tous deux en 1080p natif. Ses fiches publient les lumens ISO mais pas la latence.' },
+    { id: 'tcl', nom: 'TCL', intro: 'TCL vend de petits projecteurs sous Google TV en 1080p natif : le C1 et le C2 GO, sur un cardan orientable de 285°, et l’A1s. Ses fiches publient les lumens ISO mais pas la latence.' },
     { id: 'nebula', nom: 'Nebula', intro: 'Nebula (groupe Anker) vend des portables à batterie, dont le Capsule 3 Laser.' },
     { id: 'xiaomi', nom: 'Xiaomi', intro: 'Xiaomi vend le Smart Projector L1 Pro, un 1080p sous Google TV de 2 kg. Sa fiche française annonce 400 lumens ISO, avec le numéro du rapport de mesure ISO 21118.' },
     { id: 'wanbo', nom: 'Wanbo', intro: 'Wanbo vend de petits projecteurs LED sous VIDAA ou Android TV, dont le Cube 2S sur rotule orientable de 230°. Sa fiche publie les lumens ANSI, pas la latence.' },
