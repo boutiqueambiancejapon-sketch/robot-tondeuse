@@ -22,7 +22,7 @@ export function EnteteAvis({ f, x, presse }: { f: FichesSite; x: ProduitA; press
   return (
     <div className="fh-titre">
       <div className="marque doux">{x.p.marque}</div>
-      <h1>Avis {insecables(x.nom)}</h1>
+      <h1>{fx(`Avis ${insecables(x.nom)}`, `${x.nom}: prijs, plus- en minpunten`)}</h1>
       {ligne && <p className="fh-sources doux">{ligne}</p>}
       {/* Chiffres clés en pastilles (propriétaire, 09/12) : note, prix et chiffres publiés du profil du site. */}
       <ul className="fh-cles" aria-label={fx('Chiffres clés', 'Kerncijfers')}>

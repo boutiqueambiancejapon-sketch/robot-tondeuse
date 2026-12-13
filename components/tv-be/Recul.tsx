@@ -19,7 +19,9 @@ export function Recul({ vendues, liens, textes, depart = 2.5 }: { vendues: numbe
     <div className="tv-recul">
       <p className="tv-recul-t">{textes.titre}</p>
       <label htmlFor={id} className="tv-recul-l">
-        {textes.distance} : <b>{m(d)} m</b>
+        {textes.distance}
+        {textes.pouces === 'inch' ? ': ' : '\u00a0: '}
+        <b>{m(d)} m</b>
       </label>
       <input id={id} type="range" min={1.2} max={5} step={0.1} value={d} onChange={(e) => setD(Number(e.target.value))} className="tv-recul-piste" />
       <div className="tv-recul-res" aria-live="polite">

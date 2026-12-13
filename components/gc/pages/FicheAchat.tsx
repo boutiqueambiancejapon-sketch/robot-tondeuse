@@ -10,7 +10,7 @@ import { avecPrix, chez, prixV2, releveTxt, voir, type OffreV2 } from '@/lib/gc/
 import { mentionLiens, profilC } from '@/lib/gc/profil'
 import { SuiviRappel } from '../FicheClient'
 import { t } from '@/lib/i18n/interface'
-import { fx } from '@/lib/i18n/langue'
+import { estNl, fx } from '@/lib/i18n/langue'
 
 const livraison = (o: OffreV2) => (o.livraison === null || o.livraison === undefined ? fx('livraison non indiquée', 'levering niet vermeld') : o.livraison === 0 ? fx('livraison offerte', 'gratis levering') : fx(`livraison ${euros(o.livraison)}`, `levering ${euros(o.livraison)}`))
 
@@ -34,9 +34,17 @@ export function BlocAchat({ id, offres, horsVente, alerte }: { id: string; offre
     <div className="meilleur">
       <div className="gros">{euros(b.prix as number)}</div>
       <p className="ou">
-        {fx('Meilleur prix relevé, ', 'Beste prijs gevonden, ')}
-        {chez(b.marchand)}
-        {p.length > 1 ? fx(` sur ${p.length} enseignes`, ` bij ${p.length} winkels`) : ''}.
+        {estNl() ? (
+          <>
+            Beste prijs van vandaag bij {b.marchand}
+            {p.length > 1 ? ` (${p.length} winkels vergeleken)` : ''}.
+          </>
+        ) : (
+          <>
+            Meilleur prix relevé, {chez(b.marchand)}
+            {p.length > 1 ? ` sur ${p.length} enseignes` : ''}.
+          </>
+        )}
       </p>
       <a className="btn btn-achat" rel="sponsored nofollow noopener" target="_blank" href={b.go}>
         {voir(b.marchand)}

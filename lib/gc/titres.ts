@@ -55,9 +55,9 @@ export function titreFiche(f: FichesSite, x: ProduitA, site: string) {
   if (estNl()) {
     // Welke tv kiezen (13/12/2026) : mêmes formes de titre, en néerlandais de Belgique.
     const vraag = prix !== null && `${x.nom}: zijn ${euros(prix)} waard?`
-    const lijst = `${x.nom}: review, minpunten en prijs`
+    const lijst = `${x.nom}: prijs, plus- en minpunten`
     const vragen = [vraag, `${x.nom}: zijn prijs waard?`, `${x.nom}: goede koop?`]
-    return avecSite(premierQuiTient(...(i % 2 === 0 ? [vraag, lijst, ...vragen] : [lijst, ...vragen]), `${x.nom}: review`, x.nom), site)
+    return avecSite(premierQuiTient(...(i % 2 === 0 ? [vraag, lijst, ...vragen] : [lijst, ...vragen]), `${x.nom}: prijs`, x.nom), site)
   }
   const il = profilC().feminin ? 'elle' : 'il'
   const question = prix !== null && `Avis ${x.nom} : vaut-${il} ses ${euros(prix)} ?`
