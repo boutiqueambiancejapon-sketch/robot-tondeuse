@@ -34,6 +34,13 @@
     "date": "2026-12-09",
     "modele": "gemini-3.1-flash-image"
   },
+  "garantie-matelas": {
+    "alt": "Chambre calme le soir, lampe de chevet allumée, un matelas sur un lit en bois, une facture et une enveloppe posées sur la table de nuit ; Lolo le loir, dessiné, agenouillé sur le matelas, mesure son enfoncement avec une règle, l’air sérieux.",
+    "largeur": 1200,
+    "hauteur": 800,
+    "date": "2026-12-14",
+    "modele": "gemini-3.1-flash-image"
+  },
   "lit-hauteur-lit-cabane-age": {
     "alt": "Chambre d'enfant claire avec un lit mezzanine en bois et son échelle ; Lolo le loir, dessiné, grimpe l'échelle et regarde vers le haut, un mètre ruban dessiné déroulé du sol jusqu'au couchage.",
     "largeur": 1200,
