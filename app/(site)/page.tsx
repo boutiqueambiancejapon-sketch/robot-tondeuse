@@ -7,8 +7,8 @@ import { HomeDoors } from '@/components/v2/home/HomeDoors'
 import { countRobots } from '@/components/v2/listes/comparatifs-data'
 import { HomeMethod, HomeSeason, HomeGuides } from '@/components/v2/home/HomeMore'
 
-// La saison affichée suit le calendrier : la page est reconstruite une fois par jour.
-export const revalidate = 86400
+// La saison suit le calendrier ; sur les sites à prix lus au rendu (tv-be), les prix suivent le relevé : régénérée au plus une fois par heure.
+export const revalidate = 3600
 
 const SURFACES = [
   { label: 'Moins de 300 m²', hint: 'cour, petit jardin' },
