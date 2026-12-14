@@ -24,6 +24,7 @@ export const JUMELLES: [fr: string, nl: string][] = [
   ['/tv-moins-de-1000-euros', '/tv-onder-1000-euro'],
   ['/tv-moins-de-1500-euros', '/tv-onder-1500-euro'],
   ['/qled-ou-oled', '/oled-of-qled'],
+  ['/distance-tv-canape', '/tv-kijkafstand'],
   // Comparatifs X vs Y (scripts/tv-be/duels.py) : même adresse dans les deux langues.
   ...DUELS_TV.map((d): [string, string] => [`/${d}`, `/${d}`]),
   ['/mentions-legales', '/wettelijke-vermeldingen'],
@@ -35,7 +36,6 @@ export const JUMELLES: [fr: string, nl: string][] = [
 export const JUMELLES_PREVUES: [fr: string, nl: string][] = [
   ['/tv-moins-de-500-euros', '/tv-onder-500-euro'],
   ['/tv-gaming-ps5', '/gaming-tv-ps5'],
-  ['/distance-tv-canape', '/tv-kijkafstand'],
   ['/tv-55-pouces-en-cm', '/tv-55-inch-in-cm'],
   ['/tv-eco-cheques', '/tv-ecocheques'],
   ['/support-tv-mural', '/tv-muurbeugel'],

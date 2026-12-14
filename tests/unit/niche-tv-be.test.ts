@@ -55,8 +55,12 @@ describe('jumelles FR / NL', () => {
     expect(hreflangs('/page-non-traduite', 'fr')).toEqual({})
   })
   it('une page prévue mais pas encore rédigée n’a pas de hreflang', () => {
-    expect(hreflangs('/tv-kijkafstand', 'nl')).toEqual({})
-    expect(hreflangs('/distance-tv-canape', 'fr')).toEqual({})
+    expect(hreflangs('/tv-ecocheques', 'nl')).toEqual({})
+    expect(hreflangs('/tv-eco-cheques', 'fr')).toEqual({})
+  })
+  it('la page distance a sa jumelle (14/12/2026)', () => {
+    expect(jumelle('/distance-tv-canape', 'fr')).toBe('/tv-kijkafstand')
+    expect(hreflangs('/tv-kijkafstand', 'nl')['fr-BE']).toBe('https://quelle-tv-choisir.be/distance-tv-canape')
   })
 })
 
