@@ -14,8 +14,13 @@ import { fx } from '@/lib/i18n/langue'
 import { tous } from '@/lib/gc/facettes'
 
 type Memo = { promos: PagePromoC[]; duels: DuelTexte[] }
-let memo: Memo | null = null
-const donnees = (c: SiteC, f: FichesSite): Memo => (memo ??= { promos: pagesPromoC(c, f), duels: duelsServis(c, f).map((s) => texteDuel(f, s)) })
+// Rangé par objet `fiches` : un nouveau relevé lu au rendu (docs/usine/prix-au-rendu.md) recalcule le bloc.
+const memo = new WeakMap<FichesSite, Memo>()
+const donnees = (c: SiteC, f: FichesSite): Memo => {
+  let m = memo.get(f)
+  if (!m) memo.set(f, (m = { promos: pagesPromoC(c, f), duels: duelsServis(c, f).map((s) => texteDuel(f, s)) }))
+  return m
+}
 
 const sansMarque = (nom: string, marque: string) => nom.replace(new RegExp(`^${marque.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} `), '')
 

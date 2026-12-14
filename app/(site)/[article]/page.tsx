@@ -53,7 +53,7 @@ const bfQrt = (slug: string) => (QRT && slug.startsWith('black-friday-') ? pages
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? `https://${niche.domain}`
 
-export const revalidate = 86400
+export const revalidate = 3600
 
 type Params = Promise<{ article: string }>
 

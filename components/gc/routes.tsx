@@ -43,7 +43,19 @@ import { meilleurPrix } from '@/lib/gc/enseignes'
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? `https://${niche.domain}`
 /** Image de partage d'une page à carte réponse (format large) : une seule construction pour toutes les pages. */
 const imageCarte = (slug: string, carte: CarteReponse) => ({ url: `${SITE_URL}${cheminCarteReponse(slug)}`, width: FORMATS_CARTE.large.width, height: FORMATS_CARTE.large.height, alt: altCarteReponse(carte) })
-export const gabaritC = siteActif.gabaritC && siteActif.fiches ? { c: siteActif.gabaritC, f: siteActif.fiches } : null
+// `f` relu à chaque accès : sur un site à prix lus au rendu (tv-be, docs/usine/prix-au-rendu.md), les fiches suivent le
+// dernier relevé sans reconstruction ; ailleurs c'est toujours le même objet.
+export const gabaritC = siteActif.gabaritC && siteActif.fiches ? { c: siteActif.gabaritC, get f() { return siteActif.fiches! } } : null
+/** Valeur calculée une fois par relevé (mémo rangé par objet `fiches`) : remplace les mémos « une fois par processus ». */
+function parReleve<T>(calc: () => T): () => T {
+  const m = new WeakMap<object, T>()
+  return () => {
+    const f = gabaritC?.f
+    if (!f) return calc()
+    if (!m.has(f)) m.set(f, calc())
+    return m.get(f)!
+  }
+}
 
 type Page = { meta: Metadata; page: React.ReactNode }
 const meta = (titre: string, description: string, chemin: string, brut = false, produit?: ProduitCatalogue, auto?: () => MetaC | null): Metadata => {
@@ -108,21 +120,18 @@ const arianePilier = (g: Guide) => {
   return q > 0 ? t.slice(0, q + 1) : t.split(' : ')[0]
 }
 /** Duels servis (paires du site, deux modèles notés) et leur texte calculé. */
-let duelsMemo: ReturnType<typeof texteDuel>[] | null = null
-export const duelsC = () => (duelsMemo ??= gabaritC ? duelsServis(gabaritC.c, gabaritC.f).map((s) => texteDuel(gabaritC!.f, s)) : [])
+export const duelsC = parReleve((): ReturnType<typeof texteDuel>[] => (gabaritC ? duelsServis(gabaritC.c, gabaritC.f).map((s) => texteDuel(gabaritC!.f, s)) : []))
 const photoC = (id: string) => (gabaritC ? produitA(gabaritC.f, id)?.p.image ?? null : null)
 const liensDuels = (): LienTheme[] => duelsC().map((t) => ({ href: adresseDuel(t.d), titre: t.h1, description: t.description, date: jourDuel(), images: [t.a.p.image, t.b.p.image].filter((i): i is string => Boolean(i)) }))
 /** Thèmes du blog qui ont au moins un article (ou un duel pour « Comparer »). */
-let themesMemo: ReturnType<typeof themesServis> | null = null
-export const themesC = () => (themesMemo ??= gabaritC ? themesServis(gabaritC.c, guidesC(), liensDuels(), photoC, (slug) => couvertureDe(siteActif.id, slug)) : [])
+export const themesC = parReleve((): ReturnType<typeof themesServis> => (gabaritC ? themesServis(gabaritC.c, guidesC(), liensDuels(), photoC, (slug) => couvertureDe(siteActif.id, slug)) : []))
 const jourDuel = () => (gabaritC ? Object.values(gabaritC.f.heures ?? {}).filter(Boolean).sort().pop()?.slice(0, 10) ?? new Date().toISOString().slice(0, 10) : '')
 
 /** Page « prix d'un <produit> » (lib/prix.ts) : servie dès qu'un modèle noté a un prix ; noindex sous 5. */
 const prixC = () => (gabaritC ? pagePrixC(gabaritC.c, gabaritC.f) : null)
 const prixServi = () => (prixC()?.modeles.length ? prixC() : null)
 /** Pages Promo / Black Friday (+ marque) et Idée cadeau (lib/gc/promos.ts, 11/12/2026) ; noindex sous 3 modèles notés. */
-let promosMemo: PagePromoC[] | null = null
-export const promosC = () => (promosMemo ??= gabaritC ? pagesPromoC(gabaritC.c, gabaritC.f) : [])
+export const promosC = parReleve((): PagePromoC[] => (gabaritC ? pagesPromoC(gabaritC.c, gabaritC.f) : []))
 export const slugsRacineGC = () => (gabaritC ? [...slugsRacineC(gabaritC.c, gabaritC.f), ...(prixServi() ? [prixServi()!.slug] : []), ...(guidesC().length ? [GUIDES] : []), ...promosC().map((p) => p.slug), ...autresPiliersC().map((g) => g.slug)] : [])
 
 function promoPageC(p: PagePromoC): Page {
@@ -321,8 +330,7 @@ const mincesC = () => [...promosC().filter((p) => !p.indexable).map((p) => `/${p
 /** `large` : format large seulement (image de partage d'une fiche, jamais affichée dans la page). */
 type CarteDePageC = { slug: string; chemin: string; carte: CarteReponse; large?: boolean }
 const slugCarteFiche = (id: string) => `fiche-${id}`
-let cartesMemo: CarteDePageC[] | null = null
-export const cartesReponseC = (): CarteDePageC[] => (cartesMemo ??= listerCartesReponseC())
+export const cartesReponseC = parReleve((): CarteDePageC[] => listerCartesReponseC())
 function listerCartesReponseC(): CarteDePageC[] {
   // Quel Robot Tondeuse (gabarit A) : cartes des pages Promo + marque et Idée cadeau (lib/promos-qrt.ts, 12/12/2026).
   if (!gabaritC) return siteActif.id === 'robot-tondeuse' ? cartesPromosQrt() : []

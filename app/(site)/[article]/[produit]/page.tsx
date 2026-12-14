@@ -2,7 +2,7 @@
  * /<categorie>/<produit> — fiche produit du gabarit commun, lue dans le dossier du site actif (niches/<site>/).
  * Quel Robot Tondeuse n'a pas encore de fiches à ce format (ses fiches sont les avis MDX) : aucune adresse servie.
  * Même niveau d'adresse : les collections du gabarit commun (/<categorie>/<critère>, lib/modele/collection.ts), aucune sur QRT.
- * Server Component · ISR 86400 s.
+ * Server Component · ISR 3600 s (prix lus au rendu, docs/usine/prix-au-rendu.md).
  */
 import { notFound } from 'next/navigation'
 import { avecSite } from '@/lib/gc/titres'
@@ -18,7 +18,7 @@ import { gabaritC, pairesProduitC, produitPageC } from '@/components/gc/routes'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? `https://${niche.domain}`
 
-export const revalidate = 86400
+export const revalidate = 3600
 export const dynamicParams = false
 
 type Params = Promise<{ article: string; produit: string }>
