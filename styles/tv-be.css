@@ -70,7 +70,7 @@
 .tvh-doux { color: var(--c-doux); margin: 0 0 16px; max-width: 62ch; }
 /* Carrousel commun (components/gc/Carrousel.tsx). */
 .gc .carrousel { list-style: none; margin: 0 -18px; padding: 4px 18px 14px; display: grid; grid-auto-flow: column; grid-auto-columns: 66%; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 18px; }
-.gc .cc { position: relative; scroll-snap-align: start; background: var(--c-blanc); border: 1px solid var(--c-ligne); border-radius: 12px; padding: 10px 12px 12px; display: grid; gap: 4px; align-content: start; min-width: 0; }
+.gc .cc { position: relative; scroll-snap-align: start; background: var(--c-blanc); border: 1px solid var(--c-ligne); border-radius: 12px; padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
 .gc .cc:hover { border-color: var(--c-ligne-forte); }
 .gc .cc-photo { display: block; background: var(--c-blanc); border-radius: 8px; aspect-ratio: 4 / 3; overflow: hidden; margin-bottom: 4px; }
 .gc .cc-photo img { width: 100%; height: 100%; object-fit: contain; }
@@ -79,9 +79,10 @@
 .gc .cc-nom a { text-decoration: none; }
 .gc .cc-nom a::after { content: ''; position: absolute; inset: 0; border-radius: 12px; }
 .gc .cc-specs { font-size: 13.5px; color: var(--c-doux); margin: 0; }
-.gc .cc-prix { margin: 4px 0 0; display: grid; }
+.gc .cc-prix { margin: 4px 0 10px; display: grid; }
 .gc .cc-prix b { font: 700 20px/1.2 var(--c-titre); }
 .gc .cc-prix span { font-size: 13px; color: var(--c-doux); }
+.gc a.cc-btn { position: relative; z-index: 1; width: 100%; margin-top: auto; padding: 0 12px; min-height: 44px; white-space: nowrap; min-width: 0; font-size: 14.5px; }
 @media (min-width: 700px) { .gc .carrousel { grid-auto-columns: 34%; } }
 @media (min-width: 1100px) { .gc .carrousel { grid-auto-columns: 232px; margin: 0; padding: 4px 0 14px; } }
 .gc .tvh-scenes { background: var(--c-fond); padding: 32px 0; }
@@ -93,7 +94,11 @@
 .tvh-scene-vis .tvh-scene-zap { position: absolute; right: 10px; bottom: -22px; width: 58px; height: 58px; }
 .tvh-scenes-l h3 { font: 700 18px/1.25 var(--c-titre); margin-top: 6px; margin-bottom: 0; padding-right: 54px; }
 .tvh-scenes-l p { margin-top: 0; margin-bottom: 0; color: var(--c-doux); font-size: 15px; }
-.tvh-scenes-l .tvh-scene-prix { color: var(--c-texte); font-size: 14px; background: var(--c-plaque); border-radius: 8px; padding: 8px 10px; }
+.tvh-scenes-l .tvh-scene-prix { color: var(--c-texte); font-size: 14px; background: var(--c-plaque); border-radius: 8px; padding: 8px 10px; display: grid; gap: 8px; }
+.tvh-scenes-l .tvh-scene-prix p { margin: 0; color: inherit; font-size: inherit; }
+.tvh-scenes-l .tvh-scene-prix b { white-space: nowrap; }
+.gc a.tvh-achat { min-height: 44px; margin-top: 8px; padding: 0 14px; white-space: nowrap; justify-self: start; }
+.tvh-scenes-l .tvh-scene-prix a.tvh-achat { margin-top: 0; width: 100%; }
 .gc a.tvh-lien { justify-self: start; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 8px; background: var(--c-nuit); color: var(--c-blanc); font-weight: 650; text-decoration: none; }
 .gc a.tvh-lien:hover { background: var(--c-nuit-2); }
 @media (min-width: 700px) { .tvh-scenes-l { grid-template-columns: 1fr 1fr; } }

@@ -16,7 +16,7 @@ import { produitsA } from '@/lib/ga/donnees'
 import { tempsFort } from '@/lib/saisons'
 import { L, cleTaille, duelEnseignes, inch, jourFr, liensTailles, moinsChere, nb, prixJour } from './outils'
 import { photoTv } from './photos'
-import { Alerte, Duel, Guides, Piliers, Scenes } from './accueil-blocs'
+import { Achat, Alerte, Duel, Guides, Piliers, Scenes } from './accueil-blocs'
 
 /** Textes des temps forts utiles à une TV ; les autres (rentrée, fête des mères) gardent l'accueil normal. */
 /** Temps fort du jour qui a un texte pour ce site, ou null (accueil normal). */
@@ -58,9 +58,9 @@ function Saison({ f, c }: { f: FichesSite; c: SiteC }) {
   const gros = [...duel].sort((a, b) => Math.abs(b.cb - b.vb) - Math.abs(a.cb - a.vb))[0]
   const sous1000 = produitsA(f).filter((x) => (prixJour(x.p) ?? Infinity) < 1000).length
   const tuiles = [
-    p55 ? { href: p55.x.href, haut: L('La moins chère en 55 pouces', 'De goedkoopste in 55 inch'), nom: p55.x.nom, bas: `${euros(p55.prix)} ${L('chez', 'bij')} ${p55.marchand}` } : null,
-    gros ? { href: gros.x.href, haut: L('Le plus gros écart entre enseignes', 'Het grootste prijsverschil tussen winkels'), nom: gros.x.nom, bas: `${euros(Math.round(Math.abs(gros.cb - gros.vb)))} ${L('de moins chez', 'goedkoper bij')} ${gros.cb < gros.vb ? 'Coolblue' : 'Vanden Borre'}` } : null,
-    sous1000 ? { href: `/${c.classement.slug}#budget=b1`, haut: L('Sous 1 000 €', 'Onder € 1.000'), nom: L(`${sous1000} TV à moins de 1 000 €`, `${sous1000} tv’s onder € 1.000`), bas: L('Rangées par prix du jour', 'Gerangschikt op prijs van vandaag') } : null,
+    p55 ? { href: p55.x.href, haut: L('La moins chère en 55 pouces', 'De goedkoopste in 55 inch'), nom: p55.x.nom, bas: `${euros(p55.prix)} ${L('chez', 'bij')} ${p55.marchand}`, achat: { url: p55.url, marchand: p55.marchand } } : null,
+    gros ? { href: gros.x.href, haut: L('Le plus gros écart entre enseignes', 'Het grootste prijsverschil tussen winkels'), nom: gros.x.nom, bas: `${euros(Math.round(Math.abs(gros.cb - gros.vb)))} ${L('de moins chez', 'goedkoper bij')} ${gros.cb < gros.vb ? 'Coolblue' : 'Vanden Borre'}`, achat: gros.cb < gros.vb ? { url: gros.cbUrl, marchand: 'Coolblue' } : { url: gros.vbUrl, marchand: 'Vanden Borre' } } : null,
+    sous1000 ? { href: `/${c.classement.slug}#budget=b1`, haut: L('Sous 1 000 €', 'Onder € 1.000'), nom: L(`${sous1000} TV à moins de 1 000 €`, `${sous1000} tv’s onder € 1.000`), bas: L('Rangées par prix du jour', 'Gerangschikt op prijs van vandaag'), achat: null } : null,
   ].filter((x) => x !== null)
   return (
     <section className="tvh-saison" aria-labelledby="tvh-saison-t">
@@ -75,6 +75,7 @@ function Saison({ f, c }: { f: FichesSite; c: SiteC }) {
                 <span>{x.haut}</span>
                 <Link href={x.href}>{x.nom}</Link>
                 <b>{x.bas}</b>
+                {x.achat ? <Achat url={x.achat.url} marchand={x.achat.marchand} /> : null}
               </li>
             ))}
           </ul>
