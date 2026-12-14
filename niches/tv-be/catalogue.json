@@ -3753,7 +3753,39 @@
   ]
  },
  {
-  "id": "lg-qned93-55",
+  "id": "lg-qned93-55-2025",
+  "marque": "LG",
+  "modele": "QNED93 55 pouces",
+  "categorie": "tv",
+  "caracteristiques": {
+   "serie": "QNED93",
+   "taille_po": 55,
+   "diagonale_cm": 139.7,
+   "largeur_ecran_cm": 121.8,
+   "hauteur_ecran_cm": 68.5,
+   "techno": "mini-led",
+   "definition": "4K",
+   "annee": 2025,
+   "ambilight": null,
+   "reference": null,
+   "frequence_hz": null,
+   "luminosite_nits": null,
+   "hdmi21": null
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": null,
+  "sources": [
+   {
+    "label": "Fiche Coolblue",
+    "url": "https://www.coolblue.be/fr/produit/963258/lg-55-qned93-evo-4k-2025.html",
+    "lu_le": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "lg-qned93-55-2026",
   "marque": "LG",
   "modele": "QNED93 55 pouces",
   "categorie": "tv",
@@ -7382,38 +7414,6 @@
   ]
  },
  {
-  "id": "samsung-r95h-85",
-  "marque": "Samsung",
-  "modele": "R95H 85 pouces",
-  "categorie": "tv",
-  "caracteristiques": {
-   "serie": "R95H",
-   "taille_po": 85,
-   "diagonale_cm": 215.9,
-   "largeur_ecran_cm": 188.2,
-   "hauteur_ecran_cm": 105.8,
-   "techno": "mini-led",
-   "definition": "4K",
-   "annee": 2026,
-   "ambilight": null,
-   "reference": null,
-   "frequence_hz": null,
-   "luminosite_nits": null,
-   "hdmi21": null
-  },
-  "prix_eur": null,
-  "prix_lu_le": null,
-  "prix_source": null,
-  "asin": null,
-  "sources": [
-   {
-    "label": "Fiche Coolblue",
-    "url": "https://www.coolblue.be/fr/produit/978738/samsung-micro-rgb-85-r95h-2026.html",
-    "lu_le": "2026-12-14"
-   }
-  ]
- },
- {
   "id": "samsung-s83h-48",
   "marque": "Samsung",
   "modele": "S83H 48 pouces",
@@ -7946,6 +7946,38 @@
    {
     "label": "Fiche Vanden Borre",
     "url": "https://www.vandenborre.be/fr/tv-lcd-led-oled/oled-4k-77-s93h-2026",
+    "lu_le": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "samsung-s95f-55",
+  "marque": "Samsung",
+  "modele": "S95F 55 pouces",
+  "categorie": "tv",
+  "caracteristiques": {
+   "serie": "S95F",
+   "taille_po": 55,
+   "diagonale_cm": 139.7,
+   "largeur_ecran_cm": 121.8,
+   "hauteur_ecran_cm": 68.5,
+   "techno": "oled",
+   "definition": "4K",
+   "annee": 2025,
+   "ambilight": null,
+   "reference": null,
+   "frequence_hz": null,
+   "luminosite_nits": null,
+   "hdmi21": null
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": null,
+  "sources": [
+   {
+    "label": "Fiche Coolblue",
+    "url": "https://www.coolblue.be/fr/produit/963454/samsung-55-oled-s95f-4k-2025.html",
     "lu_le": "2026-12-14"
    }
   ]
@@ -9810,8 +9842,45 @@
   "asin": null,
   "sources": [
    {
+    "label": "Fiche Coolblue",
+    "url": "https://www.coolblue.be/fr/produit/962908/sony-bravia-8-ii-65-qd-oled-2025.html",
+    "lu_le": "2026-12-14"
+   },
+   {
     "label": "Fiche Vanden Borre",
     "url": "https://www.vandenborre.be/fr/tv-lcd-led-oled/bravia-8-ii-qd-oled-4k-65-pouces-k65xr8m25bp-cei-2025",
+    "lu_le": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "sony-bravia-9-ii-65",
+  "marque": "Sony",
+  "modele": "Bravia 9 II 65 pouces",
+  "categorie": "tv",
+  "caracteristiques": {
+   "serie": "Bravia 9 II",
+   "taille_po": 65,
+   "diagonale_cm": 165.1,
+   "largeur_ecran_cm": 143.9,
+   "hauteur_ecran_cm": 80.9,
+   "techno": "mini-led",
+   "definition": "4K",
+   "annee": 2026,
+   "ambilight": null,
+   "reference": null,
+   "frequence_hz": null,
+   "luminosite_nits": null,
+   "hdmi21": null
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": null,
+  "sources": [
+   {
+    "label": "Fiche Coolblue",
+    "url": "https://www.coolblue.be/fr/produit/980691/sony-bravia-9-ii-true-rgb-65-2026.html",
     "lu_le": "2026-12-14"
    }
   ]

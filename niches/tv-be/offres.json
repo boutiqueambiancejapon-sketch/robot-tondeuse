@@ -1,5 +1,5 @@
 {
- "releve": "2026-12-14T19:12Z",
+ "releve": "2026-12-14T23:09Z",
  "produits": {
   "hisense-a59s-32": {
    "coolblue": {
@@ -288,7 +288,7 @@
   },
   "hisense-s7s-65": {
    "coolblue": {
-    "prix": 1299.0,
+    "prix": 1199.0,
     "url": "https://www.awin1.com/pclick.php?p=45167390345&a=1112904&m=85165",
     "url_nl": "https://www.awin1.com/cread.php?awinmid=85165&awinaffid=1112904&ued=https%3A%2F%2Fwww.coolblue.be%2Fnl%2Fproduct%2F979178%2Fhisense-qled-65-s7s-2026.html",
     "nom": "Hisense QLED 65\" S7S",
@@ -327,7 +327,7 @@
   },
   "hisense-u79se-65": {
    "coolblue": {
-    "prix": 867.0,
+    "prix": 904.0,
     "url": "https://www.awin1.com/pclick.php?p=46613694509&a=1112904&m=85165",
     "url_nl": "https://www.awin1.com/cread.php?awinmid=85165&awinaffid=1112904&ued=https%3A%2F%2Fwww.coolblue.be%2Fnl%2Fproduct%2F979157%2Fhisense-uled-65-u79se-2026.html",
     "nom": "Hisense ULED 65\" U79SE",
@@ -1714,7 +1714,20 @@
     "stock": true
    }
   },
-  "lg-qned93-55": {
+  "lg-qned93-55-2025": {
+   "coolblue": {
+    "prix": 679.0,
+    "url": "https://www.awin1.com/pclick.php?p=41438408429&a=1112904&m=85165",
+    "url_nl": "https://www.awin1.com/cread.php?awinmid=85165&awinaffid=1112904&ued=https%3A%2F%2Fwww.coolblue.be%2Fnl%2Fproduct%2F963258%2Flg-55-qned93-evo-4k-2025.html",
+    "nom": "LG 55\" QNED93 EVO 4K",
+    "image": "https://image.coolblue.nl/max/2048x2048/products/2177324",
+    "ean": null,
+    "date": "2026-12-14",
+    "livraison": 0.0,
+    "stock": true
+   }
+  },
+  "lg-qned93-55-2026": {
    "coolblue": {
     "prix": 948.0,
     "url": "https://www.awin1.com/pclick.php?p=45127186854&a=1112904&m=85165",
@@ -2469,7 +2482,7 @@
   },
   "philips-pus7001-43": {
    "coolblue": {
-    "prix": 309.0,
+    "prix": 313.0,
     "url": "https://www.awin1.com/pclick.php?p=45359631284&a=1112904&m=85165",
     "url_nl": "https://www.awin1.com/cread.php?awinmid=85165&awinaffid=1112904&ued=https%3A%2F%2Fwww.coolblue.be%2Fnl%2Fproduct%2F981640%2Fphilips-led-43-pus7001-2026.html",
     "nom": "Philips LED 43\" PUS7001",
@@ -3269,19 +3282,6 @@
     "stock": true
    }
   },
-  "samsung-r95h-85": {
-   "coolblue": {
-    "prix": 5729.0,
-    "url": "https://www.awin1.com/pclick.php?p=45359631287&a=1112904&m=85165",
-    "url_nl": "https://www.awin1.com/cread.php?awinmid=85165&awinaffid=1112904&ued=https%3A%2F%2Fwww.coolblue.be%2Fnl%2Fproduct%2F978738%2Fsamsung-micro-rgb-85-r95h-2026.html",
-    "nom": "Samsung Micro RGB 85\" R95H",
-    "image": "https://image.coolblue.nl/max/2048x2048/products/1555882387",
-    "ean": null,
-    "date": "2026-12-14",
-    "livraison": 0.0,
-    "stock": true
-   }
-  },
   "samsung-s83h-48": {
    "vandenborre": {
     "prix": 1099.0,
@@ -3545,6 +3545,19 @@
     "stock": true
    }
   },
+  "samsung-s95f-55": {
+   "coolblue": {
+    "prix": 1529.0,
+    "url": "https://www.awin1.com/pclick.php?p=41268526203&a=1112904&m=85165",
+    "url_nl": "https://www.awin1.com/cread.php?awinmid=85165&awinaffid=1112904&ued=https%3A%2F%2Fwww.coolblue.be%2Fnl%2Fproduct%2F963454%2Fsamsung-55-oled-s95f-4k-2025.html",
+    "nom": "Samsung 55\" OLED S95F 4K",
+    "image": "https://image.coolblue.nl/max/2048x2048/products/2171758",
+    "ean": null,
+    "date": "2026-12-14",
+    "livraison": 0.0,
+    "stock": true
+   }
+  },
   "samsung-s95h-55": {
    "vandenborre": {
     "prix": 2299.0,
@@ -3787,7 +3800,7 @@
     "stock": true
    },
    "coolblue": {
-    "prix": 1739.0,
+    "prix": 1759.0,
     "url": "https://www.awin1.com/pclick.php?p=45052210116&a=1112904&m=85165",
     "url_nl": "https://www.awin1.com/cread.php?awinmid=85165&awinaffid=1112904&ued=https%3A%2F%2Fwww.coolblue.be%2Fnl%2Fproduct%2F978782%2Fsamsung-65-the-frame-pro-2026.html",
     "nom": "Samsung 65\" The Frame Pro",
@@ -4462,7 +4475,7 @@
     "stock": true
    },
    "coolblue": {
-    "prix": 3179.0,
+    "prix": 3199.0,
     "url": "https://www.awin1.com/pclick.php?p=46191801252&a=1112904&m=85165",
     "url_nl": "https://www.awin1.com/cread.php?awinmid=85165&awinaffid=1112904&ued=https%3A%2F%2Fwww.coolblue.be%2Fnl%2Fproduct%2F983706%2Fsony-bravia-6-83-oled-2026.html",
     "nom": "Sony Bravia 6 83\" OLED",
@@ -4605,6 +4618,30 @@
     "ean": "4548736170216",
     "date": "2026-12-14",
     "livraison": 19.0,
+    "stock": true
+   },
+   "coolblue": {
+    "prix": 2719.0,
+    "url": "https://www.awin1.com/pclick.php?p=41557785795&a=1112904&m=85165",
+    "url_nl": "https://www.awin1.com/cread.php?awinmid=85165&awinaffid=1112904&ued=https%3A%2F%2Fwww.coolblue.be%2Fnl%2Fproduct%2F962908%2Fsony-bravia-8-ii-65-qd-oled-2025.html",
+    "nom": "Sony Bravia 8 II 65\" QD-OLED",
+    "image": "https://image.coolblue.nl/max/2048x2048/products/2160553",
+    "ean": null,
+    "date": "2026-12-14",
+    "livraison": 0.0,
+    "stock": true
+   }
+  },
+  "sony-bravia-9-ii-65": {
+   "coolblue": {
+    "prix": 3799.0,
+    "url": "https://www.awin1.com/pclick.php?p=47136834361&a=1112904&m=85165",
+    "url_nl": "https://www.awin1.com/cread.php?awinmid=85165&awinaffid=1112904&ued=https%3A%2F%2Fwww.coolblue.be%2Fnl%2Fproduct%2F980691%2Fsony-bravia-9-ii-true-rgb-65-2026.html",
+    "nom": "Sony Bravia 9 II True RGB 65\"",
+    "image": "https://image.coolblue.nl/max/2048x2048/products/1556610142",
+    "ean": null,
+    "date": "2026-12-14",
+    "livraison": 0.0,
     "stock": true
    }
   },
@@ -4903,7 +4940,7 @@
   },
   "tcl-c89l-55": {
    "coolblue": {
-    "prix": 1079.0,
+    "prix": 1049.0,
     "url": "https://www.awin1.com/pclick.php?p=44930017539&a=1112904&m=85165",
     "url_nl": "https://www.awin1.com/cread.php?awinmid=85165&awinaffid=1112904&ued=https%3A%2F%2Fwww.coolblue.be%2Fnl%2Fproduct%2F978447%2Ftcl-sqd-mini-led-55-c89l-2026.html",
     "nom": "TCL SQD Mini-LED 55\" C89L",
@@ -5330,7 +5367,7 @@
   },
   "tcl-t8d-65": {
    "coolblue": {
-    "prix": 899.0,
+    "prix": 799.0,
     "url": "https://www.awin1.com/pclick.php?p=44772159287&a=1112904&m=85165",
     "url_nl": "https://www.awin1.com/cread.php?awinmid=85165&awinaffid=1112904&ued=https%3A%2F%2Fwww.coolblue.be%2Fnl%2Fproduct%2F978469%2Ftcl-qd-mini-led-65-t8d-2026.html",
     "nom": "TCL QD Mini-LED 65\" T8D",
