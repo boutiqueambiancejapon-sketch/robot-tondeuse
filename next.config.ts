@@ -46,7 +46,7 @@ const nextConfig: NextConfig = {
   // Build sobre en mémoire quand le serveur est chargé (BUILD_CPUS=1) : moins de workers de génération statique.
   ...(process.env.BUILD_CPUS ? { experimental: { cpus: Math.max(1, Number(process.env.BUILD_CPUS) || 1) } } : {}),
   // Contrôle « aucune page lente » (14/12/2026) : PAGE_TIMEOUT=20 fait échouer le build si une page dépasse 20 s.
-  // Sans la variable : 60 s, le réglage de Next (mises en ligne inchangées).
+  // Sans la variable : le délai par défaut ci-dessus (mises en ligne inchangées).
   ...(Number(process.env.PAGE_TIMEOUT) > 0 ? { staticPageGenerationTimeout: Number(process.env.PAGE_TIMEOUT) } : {}),
   turbopack: {
     resolveAlias: {
