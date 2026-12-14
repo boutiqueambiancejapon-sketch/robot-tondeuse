@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { fontDisplay, fontPrimary, fontMono } from '@site-actif/fonts'
 import { niche } from '@/niche.config'
 import { siteActif } from '@/niches'
+import { HREFLANG, langueActive } from '@/lib/i18n/langue'
 import './globals.css'
 import './alertes.css'
 import './accessoires.css'
@@ -10,6 +11,7 @@ import './faq.css'
 import '@site-actif/theme.css'
 // Styles du gabarit du site actif (gabarit A : niches/<site>/gabarit.css ; vide sur QRT).
 import '@site-actif/gabarit.css'
+import { fx } from '@/lib/i18n/langue'
 
 // Polices du site actif : niches/<site>/fonts.ts (choisi par next.config.ts).
 
@@ -47,12 +49,12 @@ export default function RootLayout({
 }) {
   return (
     <html
-      lang="fr"
+      lang={HREFLANG[langueActive()]}
       className={`${fontDisplay.variable} ${fontPrimary.variable} ${fontMono.variable}`}
     >
       <body>
         <a href="#main-content" className="skip-to-content">
-          Aller au contenu principal
+          {fx('Aller au contenu principal', 'Naar de hoofdinhoud')}
         </a>
         {children}
       </body>

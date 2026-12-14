@@ -11,20 +11,21 @@ import { dateFr, euros, noteFr } from '@/lib/ga/format'
 import type { FichesSite, TestPresse } from '@/niches/types'
 import { Non, Oui } from '../Pop'
 import { insecables } from '@/lib/gc/insecables'
+import { fx } from '@/lib/i18n/langue'
 
 export function EnteteAvis({ f, x, presse }: { f: FichesSite; x: ProduitA; presse: TestPresse[] }) {
   const ligne = sourceLigneC(x, presse)
   const r = rangC(f, x, produitsA(f))
   const P = profilC()
   const prix = prixV2(f, x.p)
-  const chiffres = P.chiffresFiche ? P.chiffresFiche(f, x) : prix !== null ? [{ label: 'Prix du jour', valeur: euros(prix) }] : []
+  const chiffres = P.chiffresFiche ? P.chiffresFiche(f, x) : prix !== null ? [{ label: fx('Prix du jour', 'Prijs van vandaag'), valeur: euros(prix) }] : []
   return (
     <div className="fh-titre">
       <div className="marque doux">{x.p.marque}</div>
-      <h1>Avis {insecables(x.nom)}</h1>
+      <h1>{f.bareme.criteres.length === 0 && !presse.length ? fx(`${insecables(x.nom)} : prix, points forts et défauts`, `${x.nom}: prijs, plus- en minpunten`) : fx(`Avis ${insecables(x.nom)}`, `${x.nom}: prijs, plus- en minpunten`)}</h1>
       {ligne && <p className="fh-sources doux">{ligne}</p>}
       {/* Chiffres clés en pastilles (propriétaire, 09/12) : note, prix et chiffres publiés du profil du site. */}
-      <ul className="fh-cles" aria-label="Chiffres clés">
+      <ul className="fh-cles" aria-label={fx('Chiffres clés', 'Kerncijfers')}>
         {x.note.note !== null && (
           <li className="cle cle-note">
             <small>Note</small>
@@ -38,11 +39,14 @@ export function EnteteAvis({ f, x, presse }: { f: FichesSite; x: ProduitA; press
           </li>
         ))}
       </ul>
+      {/* Site sans barème (Quelle TV choisir au lancement) : aucune ligne sur la note. */}
+      {f.bareme.criteres.length > 0 && (
       <p className="fh-note doux">
-        {insecables(x.note.note !== null ? (r.rang ? `${r.rang === 1 ? '1er' : `${r.rang}e`} sur ${r.n} ${r.nom}` : 'Noté au barème du site') : 'Pas de note : trop de chiffres non publiés')}
+        {insecables(x.note.note !== null ? (r.rang ? `${r.rang === 1 ? '1er' : `${r.rang}e`} sur ${r.n} ${r.nom}` : 'Noté au barème du site') : fx('Pas de note : trop de chiffres non publiés', 'Geen score: te veel cijfers niet gepubliceerd'))}
         {x.note.note !== null && <span className="fiab">Fiabilité {x.note.confiance}&nbsp;%</span>}
       </p>
-      <ul className="pastilles" aria-label="Points clés">
+      )}
+      <ul className="pastilles" aria-label={fx('Points clés', 'Kernpunten')}>
         {pastillesC(x).map((p) => (
           <li key={p}>{insecables(p.charAt(0).toUpperCase() + p.slice(1))}</li>
         ))}
@@ -56,10 +60,10 @@ export function PointsAvis({ f, x }: { f: FichesSite; x: ProduitA }) {
   if (!forts.length && !defauts.length) return null
   return (
     <section className="fh-points" aria-labelledby="points">
-      <h2 id="points">Quels sont ses points forts et ses défauts&nbsp;?</h2>
+      <h2 id="points">{fx('Quels sont ses points forts et ses défauts\u00a0?', 'Wat zijn de sterke punten en de minpunten?')}</h2>
       <div className="pf">
         {forts.length > 0 && (
-          <ul className="pf-liste pf-plus" aria-label="Points forts">
+          <ul className="pf-liste pf-plus" aria-label={fx('Points forts', 'Sterke punten')}>
             {forts.map((t) => (
               <li key={t}>
                 <Oui />
@@ -69,7 +73,7 @@ export function PointsAvis({ f, x }: { f: FichesSite; x: ProduitA }) {
           </ul>
         )}
         {defauts.length > 0 && (
-          <ul className="pf-liste pf-moins" aria-label="Défauts">
+          <ul className="pf-liste pf-moins" aria-label={fx('Défauts', 'Minpunten')}>
             {defauts.map((t) => (
               <li key={t}>
                 <Non />
@@ -104,7 +108,7 @@ export function AcheterAvis({ f, x, pour, contre }: { f: FichesSite; x: ProduitA
   const non = decoupe(contre).filter((y) => !(a.comparaison && /^vous voulez dépenser moins/i.test(y)))
   return (
     <section className="sect" aria-labelledby="acheter">
-      <h2 id="acheter">Faut-il acheter {le(x.nom)}&nbsp;?</h2>
+      <h2 id="acheter">{fx(`Faut-il acheter ${le(x.nom)}\u00a0?`, `De ${x.nom} kopen?`)}</h2>
       <p className="marge">
         {insecables(a.intro)}
         {a.comparaison ? ` ${insecables(a.comparaison)}` : ''}
@@ -115,7 +119,7 @@ export function AcheterAvis({ f, x, pour, contre }: { f: FichesSite; x: ProduitA
             <div className="pq pq-oui">
               <h3>
                 <Oui />
-                Achetez-le si
+                {fx('Achetez-le si', 'Koop hem als')}
               </h3>
               <Profils t={oui} />
             </div>
@@ -124,7 +128,7 @@ export function AcheterAvis({ f, x, pour, contre }: { f: FichesSite; x: ProduitA
             <div className="pq pq-non">
               <h3>
                 <Non />
-                Évitez-le si
+                {fx('Évitez-le si', 'Laat hem liggen als')}
               </h3>
               <Profils t={non} />
             </div>

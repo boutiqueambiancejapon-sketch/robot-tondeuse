@@ -21,6 +21,7 @@ import { EnBrefGuide, FaqGuide, ListeGuides, SommaireCote, SommaireHaut } from '
 import { Bento, CarteMag, Derniers, RangeeTheme, recents, Rubriques } from '../Magazine'
 import { insecables } from '@/lib/gc/insecables'
 import { CarteReponseImage } from '../CarteReponseImage'
+import { fx } from '@/lib/i18n/langue'
 
 /** `pilier` : page servie à la racine (« Bien choisir ») avec ce gabarit ; fil d'Ariane Accueil › nom. */
 
@@ -44,7 +45,7 @@ export async function GuideArticleC({ f, g, content, tous, siteUrl, siteName, th
       ))}
       <div className="wrap">
         <nav className="ariane" aria-label="Fil d’Ariane">
-          <Link href="/">Accueil</Link> / {pilier ? pilier.nom : <Link href={`/${GUIDES}`}>Guides</Link>}
+          <Link href="/">{fx('Accueil', 'Home')}</Link> / {pilier ? pilier.nom : <Link href={`/${GUIDES}`}>Guides</Link>}
           {theme && (
             <>
               {' '}
@@ -60,15 +61,15 @@ export async function GuideArticleC({ f, g, content, tous, siteUrl, siteName, th
               {carte && <CarteReponseImage slug={g.slug} carte={carte} />}
               <p className="chapo">{insecables(g.chapo ?? g.description)}</p>
               <p className="maj">
-                {pilier && !g.updatedAt ? 'Prix relevés le ' : 'Mis à jour le '}
+                {pilier && !g.updatedAt ? fx('Prix relevés le ', 'Prijzen gecontroleerd op ') : fx('Mis à jour le ', 'Bijgewerkt op ')}
                 {dateFr(maj)}
-                {g.readingTimeMin ? ` · ${g.readingTimeMin} min de lecture` : ''}
+                {g.readingTimeMin ? fx(` · ${g.readingTimeMin} min de lecture`, ` · ${g.readingTimeMin} min lezen`) : ''}
               </p>
             </header>
             <EnBrefGuide points={g.aiSummary ?? []} />
             <SommaireHaut toc={toc} />
             <div className="prose g-prose">{corps}</div>
-            <TroisModeles f={f} ids={g.produits} hub={hubGuide(g.hub)} titre={profilDeFiches(f).titreTroisGuide ?? '3 modèles pour votre pièce'} formulaire={<ModelesParEmail ids={trois} />} />
+            <TroisModeles f={f} ids={g.produits} hub={hubGuide(g.hub)} titre={profilDeFiches(f).titreTroisGuide ?? fx('3 modèles pour votre pièce', '3 modellen voor uw kamer')} formulaire={<ModelesParEmail ids={trois} />} />
             <FaqGuide faq={g.faq ?? []} sujet={g.faqSujet} />
             <FicheRecap slug={g.slug} contenu={recap} />
           </article>
@@ -111,7 +112,7 @@ export function GuidesIndexC({ guides, themes, titre, intro }: { guides: Guide[]
     <main id="main-content">
       <div className="wrap liste mag">
         <nav className="ariane" aria-label="Fil d’Ariane">
-          <Link href="/">Accueil</Link> / Guides
+          <Link href="/">{fx('Accueil', 'Home')}</Link> / Guides
         </nav>
         <header className="g-tete">
           <h1>{insecables(titre)}</h1>
@@ -141,7 +142,7 @@ export function ThemeC({ s, siteUrl, tous = [] }: { s: ThemeServi; siteUrl: stri
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
       <div className="wrap liste">
         <nav className="ariane" aria-label="Fil d’Ariane">
-          <Link href="/">Accueil</Link> / <Link href={`/${GUIDES}`}>Guides</Link> / {s.t.nom}
+          <Link href="/">{fx('Accueil', 'Home')}</Link> / <Link href={`/${GUIDES}`}>Guides</Link> / {s.t.nom}
         </nav>
         <header className="g-tete">
           <h1>{insecables(s.t.titre)}</h1>

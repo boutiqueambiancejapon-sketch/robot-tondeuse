@@ -16,6 +16,7 @@ import { profilC } from '@/lib/gc/profil'
 import { guidesC, promosC, themesC } from './routes'
 import { enSaisonBF, jourReference } from '@/lib/gc/promos'
 import { insecables } from '@/lib/gc/insecables'
+import { fx } from '@/lib/i18n/langue'
 
 const MAX_MARQUES = 8
 
@@ -53,7 +54,7 @@ export function PiedC({ c, f }: { c: SiteC; f: FichesSite }) {
     .filter((l): l is NonNullable<typeof l> => l !== null && !parBudget.has(l.href))
   const rel = Object.entries(f.heures ?? {})
     .filter(([m]) => m !== 'Cdiscount')
-    .map(([m, iso]) => `${m} le ${jourFr(iso)} à ${heureFr(iso)}`)
+    .map(([m, iso]) => fx(`${m} le ${jourFr(iso)} à ${heureFr(iso)}`, `${m} op ${jourFr(iso)} om ${heureFr(iso)}`))
   const usages = [...usagesServis(c, f).filter((u) => usageIndexable(f, u)).map((u) => ({ href: `/${u.slug}`, label: u.court })), ...reculsServis(c, f).map((r) => ({ href: `/${r.slug}`, label: `Recul : ${r.court}` }))]
   const marques = marquesServiesC(c, f)
     .filter((m) => m.notes)
@@ -72,21 +73,21 @@ export function PiedC({ c, f }: { c: SiteC; f: FichesSite }) {
           </span>
         </Link>
         <div className="pied-cols">
-          <Colonne titre="Choisir" liens={choisir} />
+          <Colonne titre={fx('Choisir', 'Kiezen')} liens={choisir} />
           <Colonne titre={profilC().titreUsages} liens={usages} />
           <Colonne titre="Accessoires" liens={pagesAccessoires().filter((x) => x.indexable).map((x) => ({ href: `/${x.p.slug}`, label: x.p.court }))} />
           <Colonne titre="Par budget" liens={[...budgetsIndexables(c, f).map((u) => ({ href: `/${u.slug}`, label: u.court })), ...(prix?.indexable ? [{ href: `/${prix.slug}`, label: 'Les prix, type par type' }] : [])]} />
-          <Colonne titre="Marques" liens={marques} />
+          <Colonne titre={fx('Marques', 'Merken')} liens={marques} />
           <Colonne titre="Promos" liens={liensPromosPied(c, f)} />
           <Colonne titre="Guides" liens={themesC().map((t) => ({ href: `/guides/${t.t.slug}`, label: t.t.nom }))} />
         </div>
         <p>
-          <strong>Liens partenaires.</strong> {c.pied.texte}
+          <strong>{fx('Liens partenaires.', 'Partnerlinks.')}</strong> {c.pied.texte}
         </p>
         <p>
-          {rel.length ? `Derniers relevés de prix : ${rel.join(', ')} ; ils changent souvent. ` : ''}Aucun modèle n’a été essayé par le site : les chiffres viennent des fiches des fabricants.
+          {rel.length ? fx(`Derniers relevés de prix : ${rel.join(', ')} ; ils changent souvent. `, `Laatste prijscontroles: ${rel.join(', ')}; prijzen veranderen vaak. `) : ''}{fx('Aucun modèle n’a été essayé par le site : les chiffres viennent des fiches des fabricants.', 'De site heeft geen enkel model zelf uitgeprobeerd: de cijfers komen van de fiches van de fabrikanten.')}
         </p>
-        <nav className="pied-legal" aria-label="Informations légales">
+        <nav className="pied-legal" aria-label={fx('Informations légales', 'Juridische informatie')}>
           {FOOTER_V2.filter((l) => /mentions|confidentialit/.test(l.href)).map((l) => (
             <Link key={l.href} href={l.href}>
               {l.label}

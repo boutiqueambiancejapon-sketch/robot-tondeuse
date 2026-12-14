@@ -24,7 +24,7 @@ export type PhotoModele = { src: string; source: string; credit?: boolean }
 export function photos(x: ProduitA): PhotoModele[] {
   const out: PhotoModele[] = []
   if (x.p.image && (x.p.imageSource ?? 'Amazon') === 'Amazon') out.push({ src: x.p.image, source: 'Amazon' })
-  for (const o of x.p.offres ?? []) if (o.image && !out.some((i) => i.src === o.image)) out.push({ src: o.image, source: /awin1\.com/.test(o.url) ? `${o.marchand} (flux Awin)` : o.marchand })
+  for (const o of x.p.offres ?? []) if (o.image && !out.some((i) => i.src === o.image)) out.push({ src: o.image, source: o.marchand })
   if (!x.p.prix_eur && out.length > 1 && out[0].source === 'Amazon') out.push(out.shift()!)
   const local = out.length ? null : profilC().photoProduit?.(x.p)
   if (local) out.push({ src: `${BASE}${local.src}`, source: local.marchand, credit: true })
@@ -43,10 +43,11 @@ export function carteProduit(f: FichesSite, x: ProduitA): CarteDonnees {
     modele: x.p.modele,
     nom: x.nom,
     note: x.note.note,
+    ...(f.bareme.criteres.length === 0 ? { sansNote: true } : {}),
     specs: P.specs(x.p),
     ...(!img && P.visuel ? { visuel: P.visuel(x.p) } : {}),
     recul: P.repere(x.p) ?? undefined,
-    image: img ? { src: img.src, source: img.credit ? img.source : img.source.split(' ')[0], ...(img.credit ? { credit: true } : {}) } : null,
+    image: img ? { src: img.src, source: img.credit ? img.source : img.source.replace(/\s*\(.*\)$/, ''), ...(img.credit ? { credit: true } : {}) } : null,
     offres,
     horsVente: x.p.horsVente,
     alerte: lienAlertePrix(x.p.id, x.href, alertesOuvertes()),

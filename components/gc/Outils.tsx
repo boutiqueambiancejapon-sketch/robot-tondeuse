@@ -5,6 +5,7 @@
  * toutes les cartes restent visibles. Le composant ne rend rien : il branche les gestionnaires sur le HTML servi.
  */
 import { useEffect } from 'react'
+import { fx } from '@/lib/i18n/langue'
 
 type Ligne = { nom: string; img: string | null; prix: string | null; prixv: number | null; note: number | null; lum: string; lumens: number | null; type: string; recul: string | null; latence: number | null; son: number | null; url: string | null; ens: string | null }
 
@@ -37,7 +38,7 @@ function filtres(grille: HTMLElement) {
       $('.n', l)!.textContent = String(k)
       l.classList.toggle('vide', !k)
     })
-    $$('.compte').forEach((e) => (e.textContent = `${n} modèle${n > 1 ? 's' : ''}`))
+    $$('.compte').forEach((e) => (e.textContent = fx(`${n}\u00a0modèle${n > 1 ? 's' : ''}`, `${n}\u00a0model${n > 1 ? 'len' : ''}`)))
     const act = $('#actifs')
     if (!act) return
     act.replaceChildren()

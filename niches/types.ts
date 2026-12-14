@@ -96,8 +96,8 @@ export type NicheConfig = {
 /** Une caractéristique publiée d'un produit, dans l'ordre du tableau de la fiche. */
 export type Caracteristique = { id: string; label: string; unite?: string }
 
-/** Source datée d'une donnée (fiche du fabricant, notice, flux marchand). */
-export type SourceDatee = { label: string; url: string; lu_le: string }
+/** Source datée d'une donnée (fiche du fabricant, notice, flux marchand). marchand : fiche d'un marchand lue dans son flux de produits (jamais écrit sur la page, sert à la ligne « D’après les fiches… »). */
+export type SourceDatee = { label: string; url: string; lu_le: string; marchand?: boolean }
 
 /**
  * Produit du catalogue d'un site servi par le gabarit commun (fiche, puis classement, collection, duel).
@@ -133,6 +133,8 @@ export type ProduitCatalogue = {
   prix_tailles?: Partial<Record<string, { prix: number; detail: string }>>
   /** Qui fournit la photo quand ce n'est pas Amazon (« Fnac »…). */
   imageSource?: string | null
+  /** Recherche du modèle sur Amazon.be (Quelle TV choisir) : bouton « voir le prix » sans prix, jamais de prix Amazon. */
+  amazonBe?: string | null
   /** Relevé Amazon frais sans prix et aucune offre marchand : « pas en vente en ce moment ». */
   horsVente?: boolean
 }
@@ -233,6 +235,8 @@ export type SiteNiche = {
   gabaritC?: import('../lib/gc/types').SiteC
   /** E-mails du site (alertes prix, offres, lettre) : expéditeur, liste Brevo et textes propres à la niche. */
   email: EmailSite
+  /** Site bilingue (Quelle TV choisir, FR + NL) : balises hreflang d'une page vers sa jumelle ({} sans jumelle). */
+  hreflang?: (chemin: string) => Record<string, string>
   /** Catégorie « accessoires » (abris, supports, lampes…) : rubriques, relevé Amazon et mesures publiées. */
   accessoires?: import('../lib/accessoires/types').AccessoiresSite
 }

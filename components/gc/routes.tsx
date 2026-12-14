@@ -13,7 +13,7 @@ import { produitA, produitsA } from '@/lib/ga/donnees'
 import { profilC } from '@/lib/gc/profil'
 import { tientRegleC, adresseMarqueC, budgetIndexable, budgetsMincesC, usageIndexable, usagesMincesC, budgetsServis, listeRecul, listeUsage, marquesMincesC, marquesServiesC, produitsMarqueC, reculsServis, slugsRacineC, usagesServis } from '@/lib/gc/donnees'
 import { avecSite, titreFiche, titreHub } from '@/lib/gc/titres'
-import { titreFacette } from '@/lib/gc/facettes'
+import { lequel, meilleur, titreFacette } from '@/lib/gc/facettes'
 import { presseC } from '@/lib/gc/avis'
 import { jsonLdAccueilC, jsonLdFicheC, jsonScript } from '@/lib/gc/jsonld'
 import { AccueilC } from './pages/Accueil'
@@ -22,6 +22,7 @@ import { AutresC } from './pages/Autres'
 import { ClassementC, MarqueC, MarquesIndexC, ReculC, UsageC } from './pages/Pages'
 import { GUIDES, dossierGuides, dossierPages, guideDe, guidesDe, sectionsEnMdx, type Guide } from '@/lib/gc/guides'
 import type { PageUsageC, SiteC } from '@/lib/gc/types'
+import type { ProduitCatalogue } from '@/niches/types'
 import { GuideArticleC, GuidesIndexC, ThemeC } from './pages/Guide'
 import { COMPARATIF, adresseDuel, duelsServis, slugDuel, texteDuel } from '@/lib/gc/duels'
 import { themeDe, themesServis, type LienTheme } from '@/lib/gc/themes'
@@ -33,6 +34,7 @@ import { pagesPromoC, type PagePromoC } from '@/lib/gc/promos'
 import { CadeauC, PromoC } from './pages/Promos'
 import { cartesPromosQrt } from '@/lib/promos-qrt'
 import { ToutSurMarqueC } from './ToutSurMarqueC'
+import { estNl } from '@/lib/i18n/langue'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? `https://${niche.domain}`
 /** Image de partage d'une page à carte réponse (format large) : une seule construction pour toutes les pages. */
@@ -40,11 +42,15 @@ const imageCarte = (slug: string, carte: CarteReponse) => ({ url: `${SITE_URL}${
 export const gabaritC = siteActif.gabaritC && siteActif.fiches ? { c: siteActif.gabaritC, f: siteActif.fiches } : null
 
 type Page = { meta: Metadata; page: React.ReactNode }
-const meta = (titre: string, description: string, chemin: string, brut = false): Metadata => ({
-  title: { absolute: brut ? titre : avecSite(titre, niche.siteName) },
-  description,
-  alternates: { canonical: `${SITE_URL}${chemin}` },
-})
+const meta = (titre: string, description: string, chemin: string, brut = false, produit?: ProduitCatalogue): Metadata => {
+  // Niche qui écrit ses propres titres et descriptions (profil.metas) : ils remplacent ceux calculés ici.
+  const n = gabaritC ? profilC().metas?.({ chemin, f: gabaritC.f, produit }) ?? null : null
+  return {
+    title: { absolute: n ? n.titre : brut ? titre : avecSite(titre, niche.siteName) },
+    description: n ? n.description : description,
+    alternates: { canonical: `${SITE_URL}${chemin}`, ...(siteActif.hreflang ? { languages: siteActif.hreflang(chemin) } : {}) },
+  }
+}
 
 export const metaAccueilC = (): Metadata | null => (gabaritC ? meta(gabaritC.c.accueil.titreFixe ?? titreHub(gabaritC.c.accueil.title, gabaritC.f, produitsA(gabaritC.f), niche.siteName), gabaritC.c.accueil.description, '/', true) : null)
 export const accueilC = () =>
@@ -66,6 +72,14 @@ export const guidesC = () => (guidesMemo ??= gabaritC ? guidesDe(dossierGuides(s
 /** Pages piliers en MDX (niches/<site>/pages, 09/12/2026) : « Bien choisir » rédigée comme un guide. */
 let piliersMemo: ReturnType<typeof guidesDe> | null = null
 export const piliersC = () => (piliersMemo ??= gabaritC ? guidesDe(dossierPages(siteActif.id)) : [])
+/** Autres pages MDX de niches/<site>/pages (13/12/2026, ex. « QLED ou OLED ? ») : servies à la racine comme « Bien choisir ». */
+export const autresPiliersC = () => (gabaritC ? piliersC().filter((g) => g.slug !== gabaritC!.c.guide.slug) : [])
+/** Fil d'Ariane d'un pilier : la question du H1 (« QLED ou OLED ? »), sinon le titre avant les deux-points. */
+const arianePilier = (g: Guide) => {
+  const t = g.h1 ?? g.title
+  const q = t.indexOf('?')
+  return q > 0 ? t.slice(0, q + 1) : t.split(' : ')[0]
+}
 /** Duels servis (paires du site, deux modèles notés) et leur texte calculé. */
 let duelsMemo: ReturnType<typeof texteDuel>[] | null = null
 export const duelsC = () => (duelsMemo ??= gabaritC ? duelsServis(gabaritC.c, gabaritC.f).map((s) => texteDuel(gabaritC!.f, s)) : [])
@@ -82,7 +96,7 @@ const prixServi = () => (prixC()?.modeles.length ? prixC() : null)
 /** Pages Promo / Black Friday (+ marque) et Idée cadeau (lib/gc/promos.ts, 11/12/2026) ; noindex sous 3 modèles notés. */
 let promosMemo: PagePromoC[] | null = null
 export const promosC = () => (promosMemo ??= gabaritC ? pagesPromoC(gabaritC.c, gabaritC.f) : [])
-export const slugsRacineGC = () => (gabaritC ? [...slugsRacineC(gabaritC.c, gabaritC.f), ...(prixServi() ? [prixServi()!.slug] : []), ...(guidesC().length ? [GUIDES] : []), ...promosC().map((p) => p.slug)] : [])
+export const slugsRacineGC = () => (gabaritC ? [...slugsRacineC(gabaritC.c, gabaritC.f), ...(prixServi() ? [prixServi()!.slug] : []), ...(guidesC().length ? [GUIDES] : []), ...promosC().map((p) => p.slug), ...autresPiliersC().map((g) => g.slug)] : [])
 
 function promoPageC(p: PagePromoC): Page {
   const { c, f } = gabaritC!
@@ -154,15 +168,15 @@ function guidePageC(slug: string): Page | null {
  * graphe, « À retenir », 3 modèles + e-mail, FAQ H3, barre d'achat), propriétaire 09/12/2026 : plus jamais de monobloc.
  * Texte de niches/<site>/pages/<slug>.mdx s'il existe, sinon les sections de la config.
  */
-function pilierC(c: SiteC, chemin: string): Page {
-  const lu = guideDe(dossierPages(siteActif.id), c.guide.slug)
+function pilierC(c: SiteC, chemin: string, slug = c.guide.slug): Page {
+  const lu = guideDe(dossierPages(siteActif.id), slug)
   const g: Guide = lu?.meta ?? ({ slug: c.guide.slug, title: c.guide.titre, description: c.guide.description, chapo: c.guide.intro, publishedAt: jourDuel(), readingTimeMin: 0, categorie: GUIDES } as Guide)
   const content = lu?.content ?? sectionsEnMdx(c.guide.sections)
   const carte = carteReponseDe(g.carteReponse)
   const base = lu ? { ...meta(g.seoTitle ?? g.title, g.description, chemin, Boolean(g.seoTitle)) } : meta(c.guide.titre, c.guide.description, chemin)
   return {
     meta: carte ? { ...base, openGraph: { title: g.title, description: g.description, url: `${SITE_URL}${chemin}`, siteName: niche.siteName, type: 'article', images: [imageCarte(g.slug, carte)] }, twitter: { card: 'summary_large_image', images: [imageCarte(g.slug, carte).url] } } : base,
-    page: <GuideArticleC f={gabaritC!.f} g={g} content={content} tous={guidesC()} siteUrl={SITE_URL} siteName={niche.siteName} theme={null} pilier={{ chemin, nom: 'Bien choisir' }} />,
+    page: <GuideArticleC f={gabaritC!.f} g={g} content={content} tous={guidesC()} siteUrl={SITE_URL} siteName={niche.siteName} theme={null} pilier={{ chemin, nom: slug === c.guide.slug ? (estNl() ? 'Goed kiezen' : 'Bien choisir') : arianePilier(g) }} />,
   }
 }
 
@@ -180,6 +194,7 @@ export function racineC(slug: string): Page | null {
   }
   if (slug === c.classement.slug) return { meta: meta(titreHub(c.classement.title ?? c.classement.titre, f, produitsA(f).filter((x) => (c.classement.regles ?? []).every((r) => tientRegleC(f, x.p, r))), niche.siteName), c.classement.description, chemin, true), page: <ClassementC c={c} f={f} /> }
   if (slug === c.guide.slug) return pilierC(c, chemin)
+  if (autresPiliersC().some((g) => g.slug === slug)) return pilierC(c, chemin, slug)
   if (slug === c.indexMarques.slug) return { meta: meta(c.indexMarques.titre, c.indexMarques.description, chemin), page: <MarquesIndexC c={c} f={f} /> }
   if (slug === c.autres.slug && (f.autresAmazon ?? []).length) return { meta: meta(c.autres.titre, c.autres.description, chemin), page: <AutresC c={c} f={f} /> }
   const u = usagesServis(c, f).find((x) => x.slug === slug)
@@ -207,8 +222,8 @@ export function racineC(slug: string): Page | null {
   const m = marquesServiesC(c, f).find((x) => adresseMarqueC(c, x.id) === chemin)
   if (m && m.notes) {
     // Titre et méta écrits par la niche s'ils existent (le « dès » calculé ne compte que les modèles notés).
-    const titre = m.titre ? avecSite(m.titre, niche.siteName) : titreHub(`Meilleur ${c.produit[0]} ${m.nom} : lequel choisir ?`, f, produitsMarqueC(f, m.nom), niche.siteName)
-    const description = m.description ?? `Comparatif des ${c.produit[1]} ${m.nom} : ${profilC().criteresMarque} et prix du jour.`
+    const titre = m.titre ? avecSite(m.titre, niche.siteName) : titreHub(estNl() ? `Beste ${m.nom}-${c.produit[0]}: welke kiezen?` : `${meilleur()} ${c.produit[0]} ${m.nom} : ${lequel()} choisir ?`, f, produitsMarqueC(f, m.nom), niche.siteName)
+    const description = m.description ?? (estNl() ? `${m.nom}-${c.produit[1]} vergeleken: ${profilC().criteresMarque}.` : `Comparatif des ${c.produit[1]} ${m.nom} : ${profilC().criteresMarque} et prix du jour.`)
     return { meta: meta(titre, description, chemin, true), page: <MarqueC c={c} f={f} id={m.id} /> }
   }
   // Marque sans modèle noté : page utile au visiteur, mais trop mince pour Google (règle des 500 mots, 05/12/2026).
@@ -243,8 +258,12 @@ export function produitPageC(categorie: string, id: string): Page | null {
     ...(marque ? [{ nom: marque.nom, url: `${SITE_URL}${adresseMarqueC(c, marque.id)}` }] : []),
   ]
   const jsonLd = jsonLdFicheC(f, x, { nom: niche.siteName, url: SITE_URL }, description, ariane)
+  const m = meta(titreFiche(f, x, niche.siteName), description, x.href, true, x.p)
+  // Image de partage propre à la fiche (profil.carteFiche) : carte réponse au format large.
+  const carte = profilC().carteFiche ? cartesReponseC().find((y) => y.slug === slugCarteFiche(x.p.id))?.carte : undefined
+  const img = carte ? imageCarte(slugCarteFiche(x.p.id), carte) : null
   return {
-    meta: meta(titreFiche(f, x, niche.siteName), description, x.href, true),
+    meta: img ? { ...m, openGraph: { title: String((m.title as { absolute: string }).absolute), description: m.description ?? description, url: `${SITE_URL}${x.href}`, siteName: niche.siteName, type: 'website', images: [img] }, twitter: { card: 'summary_large_image', images: [img.url] } } : m,
     page: (
       <>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonScript(jsonLd) }} />
@@ -262,7 +281,9 @@ const mincesC = () => [...promosC().filter((p) => !p.indexable).map((p) => `/${p
  * Toutes les cartes réponse du site : guides, page « Bien choisir » et facettes « Meilleur … » (09/12/2026).
  * chemin = adresse de la page ; slug = nom du fichier image (/img/reponse/<slug>.png).
  */
-type CarteDePageC = { slug: string; chemin: string; carte: CarteReponse }
+/** `large` : format large seulement (image de partage d'une fiche, jamais affichée dans la page). */
+type CarteDePageC = { slug: string; chemin: string; carte: CarteReponse; large?: boolean }
+const slugCarteFiche = (id: string) => `fiche-${id}`
 let cartesMemo: CarteDePageC[] | null = null
 export const cartesReponseC = (): CarteDePageC[] => (cartesMemo ??= listerCartesReponseC())
 function listerCartesReponseC(): CarteDePageC[] {
@@ -275,15 +296,22 @@ function listerCartesReponseC(): CarteDePageC[] {
   })
   const piliers = piliersC().flatMap((g) => {
     const carte = carteReponseDe(g.carteReponse)
-    return carte ? [{ slug: g.slug, chemin: `/${c.guide.slug}`, carte }] : []
+    return carte ? [{ slug: g.slug, chemin: `/${g.slug}`, carte }] : []
   })
   const facettes = [...usagesServis(c, f), ...budgetsServis(c, f)].flatMap((u) => {
     const carte = carteFacette(listeUsage(f, u), u)
     return carte ? [{ slug: u.slug, chemin: `/${u.slug}`, carte }] : []
   })
   const promos = promosC().map((p) => ({ slug: p.slug, chemin: `/${p.slug}`, carte: p.carte }))
+  const carteFiche = profilC().carteFiche
+  const fiches = carteFiche
+    ? produitsA(f).flatMap((x) => {
+        const carte = carteFiche(x)
+        return carte ? [{ slug: slugCarteFiche(x.p.id), chemin: x.href, carte, large: true }] : []
+      })
+    : []
   const vus = new Set<string>()
-  return [...guides, ...piliers, ...facettes, ...promos].filter((x) => (vus.has(x.slug) ? false : (vus.add(x.slug), true)))
+  return [...guides, ...piliers, ...facettes, ...promos, ...fiches].filter((x) => (vus.has(x.slug) ? false : (vus.add(x.slug), true)))
 }
 
 /** Images du plan du site (cartes réponse, 08/12/2026) : adresse de la page → adresses des images. */

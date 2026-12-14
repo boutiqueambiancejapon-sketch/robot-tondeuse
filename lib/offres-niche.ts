@@ -10,7 +10,8 @@ type OffreBrute = Omit<OffreMarchand, 'marchand'>
 export type ReleveOffres = { releve: string; produits: Record<string, Record<string, OffreBrute>> }
 
 export const DUREE_OFFRES_MS = 3 * 24 * 3600 * 1000
-const NOMS: Record<string, string> = { fnac: 'Fnac', cdiscount: 'Cdiscount' }
+// Coolblue et Vanden Borre : Quelle TV choisir (Belgique, 13/12/2026).
+const NOMS: Record<string, string> = { fnac: 'Fnac', cdiscount: 'Cdiscount', coolblue: 'Coolblue', vandenborre: 'Vanden Borre' }
 
 /** Ajoute les offres fraîches à chaque produit, la photo du marchand si Amazon n'en a pas, et le drapeau « hors vente ». */
 export function avecOffres(catalogue: ProduitCatalogue[], r: ReleveOffres, maintenant: number, amazonFrais: boolean): ProduitCatalogue[] {

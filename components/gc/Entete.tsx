@@ -14,6 +14,7 @@ import { profilC, type GroupeCritereC } from '@/lib/gc/profil'
 import { Criteres } from './Criteres'
 import { Mascotte } from './Mascotte'
 import { themesC } from './routes'
+import { fx } from '@/lib/i18n/langue'
 
 export type GroupeCritere = GroupeCritereC
 
@@ -38,12 +39,12 @@ export function groupesCriteres(c: SiteC, f: FichesSite, avecGuides = true): Gro
   }
   const g: GroupeCritere[] = [
     ...(P.panneau ? P.panneau({ a, n: (t) => n((x) => t(x.p)), budget }) : [budget]),
-    { titre: 'Marque', liens: marquesServiesC(c, f).filter((m) => m.notes).map((m) => ({ href: adresseMarqueC(c, m.id), label: m.nom, n: m.notes + m.autres })) },
+    { titre: fx('Marque', 'Merk'), liens: marquesServiesC(c, f).filter((m) => m.notes).map((m) => ({ href: adresseMarqueC(c, m.id), label: m.nom, n: m.notes + m.autres })) },
   ]
   if (avecGuides)
     g.push({
       titre: P.titreUsages,
-      liens: [...usagesServis(c, f).filter((u) => usageIndexable(f, u)).map((u) => ({ href: `/${u.slug}`, label: u.court, n: 0 })), ...reculsServis(c, f).map((r) => ({ href: `/${r.slug}`, label: `Recul : ${r.court}`, n: 0 })), { href: `/${c.guide.slug}`, label: 'Bien choisir', n: 0 }],
+      liens: [...usagesServis(c, f).filter((u) => usageIndexable(f, u)).map((u) => ({ href: `/${u.slug}`, label: u.court, n: 0 })), ...reculsServis(c, f).map((r) => ({ href: `/${r.slug}`, label: `${fx('Recul :', 'Kijkafstand:')} ${r.court}`, n: 0 })), { href: `/${c.guide.slug}`, label: fx('Bien choisir', 'Goed kiezen'), n: 0 }],
     })
   // Blog à thèmes (06/12/2026) : un lien par thème qui a au moins un article ou un duel, jamais vers un thème vide.
   const themes = themesC()
@@ -77,13 +78,14 @@ export function EnteteC({ c, f }: { c: SiteC; f: FichesSite }) {
             {c.logo[2]}
           </span>
         </Link>
-        <nav className="nav" aria-label="Rubriques">
+        <nav className="nav" aria-label={fx('Rubriques', 'Rubrieken')}>
           {[...c.nav.map((l) => lienBudgetC(c, f, l)).filter((l) => l !== null), ...(themesC().length ? [{ href: '/guides', label: 'Guides' }] : [])].map((l) => (
             <a key={l.href} href={l.href}>
               {l.label}
             </a>
           ))}
         </nav>
+        {profilC().Bascule?.()}
         <Criteres>
           <GroupesHtml groupes={groupesCriteres(c, f)} />
         </Criteres>

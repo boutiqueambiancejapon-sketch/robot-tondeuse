@@ -6,6 +6,7 @@
  */
 import Image from 'next/image'
 import { useEffect, useState, useSyncExternalStore } from 'react'
+import { estNl, fx } from '@/lib/i18n/langue'
 
 type Photo = { src: string; source: string; credit?: boolean }
 
@@ -14,12 +15,12 @@ export function Galerie({ photos, nom, vide }: { photos: Photo[]; nom: string; v
   const g = photos[i]
   return (
     <div className="galerie">
-      <div className="grande">{g ? <Image src={g.src} alt={g.credit ? nom : `${nom}, photo ${g.source}`} width={800} height={800} priority unoptimized /> : vide}</div>
-      <p className="legende">{g ? `Photo : ${g.source}` : vide ? 'Schéma dessiné d’après la fiche de la marque, pas une photo' : 'Aucune photo chez nos partenaires'}</p>
+      <div className="grande">{g ? <Image src={g.src} alt={g.credit ? nom : `${nom}, ${fx('photo', 'foto')} ${g.source}`} width={800} height={800} priority unoptimized /> : vide}</div>
+      <p className="legende">{g ? fx(`Photo : ${g.source}`, `Foto: ${g.source}`) : vide ? 'Schéma dessiné d’après la fiche de la marque, pas une photo' : 'Aucune photo chez nos partenaires'}</p>
       {photos.length > 1 && (
         <div className="vignettes">
           {photos.map((p, k) => (
-            <button key={p.src} type="button" aria-current={k === i} aria-label={`Photo ${k + 1} : ${p.source}`} onClick={() => setI(k)}>
+            <button key={p.src} type="button" aria-current={k === i} aria-label={fx(`Photo ${k + 1} : ${p.source}`, `Foto ${k + 1}: ${p.source}`)} onClick={() => setI(k)}>
               <Image src={p.src} alt="" width={72} height={72} unoptimized />
             </button>
           ))}
@@ -55,7 +56,7 @@ const abonner = (f: () => void) => {
     window.removeEventListener(EVT, f)
   }
 }
-const eur = (n: number) => `${n.toLocaleString('fr-FR', { maximumFractionDigits: 2 })} €`
+const eur = (n: number) => (estNl() ? `€ ${n.toLocaleString('nl-BE', { maximumFractionDigits: 2 })}` : `${n.toLocaleString('fr-FR', { maximumFractionDigits: 2 })} €`)
 const jour = (iso: string) => iso.slice(0, 10).split('-').reverse().join('/')
 
 /** Prix gardé dans ce navigateur pour ce modèle, ou null. */
@@ -85,16 +86,16 @@ const phraseSuivi = (s: { prix: number; date: string } | null, prix: number) => 
   if (!s) return null
   const d = Math.round(s.prix - prix)
   return d > 0
-    ? `Il a baissé de ${eur(d)} depuis votre visite du ${jour(s.date)}.`
+    ? fx(`Il a baissé de ${eur(d)} depuis votre visite du ${jour(s.date)}.`, `Hij is ${eur(d)} gezakt sinds uw bezoek van ${jour(s.date)}.`)
     : d < 0
-      ? `Il a monté de ${eur(-d)} depuis votre visite du ${jour(s.date)}.`
-      : `Même prix que lors de votre visite du ${jour(s.date)}.`
+      ? fx(`Il a monté de ${eur(-d)} depuis votre visite du ${jour(s.date)}.`, `Hij is ${eur(-d)} gestegen sinds uw bezoek van ${jour(s.date)}.`)
+      : fx(`Même prix que lors de votre visite du ${jour(s.date)}.`, `Zelfde prijs als bij uw bezoek van ${jour(s.date)}.`)
 }
 
 /** Sous le prix du jour : l'évolution depuis la dernière visite, seulement si ce modèle est suivi dans ce navigateur. */
 export function SuiviRappel({ id, prix }: { id: string; prix: number }) {
   const phrase = phraseSuivi(useSuivi(id).s, prix)
-  return phrase ? <p className="suivi-rappel">Prix suivi&nbsp;: {phrase}</p> : null
+  return phrase ? <p className="suivi-rappel">{fx('Prix suivi\u00a0: ', 'Gevolgde prijs: ')}{phrase}</p> : null
 }
 
 /**
@@ -103,7 +104,7 @@ export function SuiviRappel({ id, prix }: { id: string; prix: number }) {
  */
 export function Suivi({ id, prix, date }: { id: string; prix: number | null; date: string | null }) {
   const { cle, s } = useSuivi(id)
-  if (!prix || !date) return <p className="doux">Pas de prix relevé aujourd’hui : rien à suivre pour l’instant.</p>
+  if (!prix || !date) return <p className="doux">{fx('Pas de prix relevé aujourd’hui : rien à suivre pour l’instant.', 'Vandaag geen prijs gevonden: nog niets te volgen.')}</p>
   const phrase = phraseSuivi(s, prix)
   const basculer = () => {
     try {
@@ -117,7 +118,7 @@ export function Suivi({ id, prix, date }: { id: string; prix: number | null; dat
   return (
     <div className="suivi">
       <button className="suivi-btn" type="button" aria-pressed={Boolean(s)} onClick={basculer}>
-        {s ? 'Ne plus suivre dans ce navigateur' : 'Suivre sans e-mail, dans ce navigateur'}
+        {s ? fx('Ne plus suivre dans ce navigateur', 'Niet meer volgen in deze browser') : fx('Suivre sans e-mail, dans ce navigateur', 'Volgen zonder e-mail, in deze browser')}
       </button>
       {phrase && (
         <p aria-live="polite">

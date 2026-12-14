@@ -1,0 +1,134 @@
+/* Quelle TV choisir : calculateur de recul (accueil, guide « distance »). Couleurs du thème seulement (niches/tv-be/theme.css). */
+.tv-bulle { display: flex; gap: 10px; align-items: center; }
+.tv-bulle .pop { width: 56px; height: 56px; flex: none; }
+.tv-bulle p { margin: 0; font-size: 14px; color: var(--c-doux); background: var(--c-blanc); padding: 10px 12px; border-radius: 14px; }
+.tv-recul { background: var(--c-blanc); color: var(--c-texte); border-radius: var(--c-r); padding: 16px; box-shadow: 0 1px 2px rgba(29, 38, 48, .08), 0 8px 24px -12px rgba(29, 38, 48, .25); }
+.tv-recul-t { font: 700 18px/1.25 var(--c-titre); margin: 0 0 10px; }
+.tv-recul-l { display: block; font-size: 15px; color: var(--c-doux); }
+.tv-recul-l b { font: 700 28px/1.1 var(--c-titre); color: var(--c-texte); margin-left: 4px; }
+.tv-recul-piste { width: 100%; margin: 12px 0 10px; accent-color: var(--c-nuit); height: 28px; }
+.tv-recul-res { display: flex; flex-direction: column; gap: 2px; padding: 12px; border-radius: 8px; background: var(--c-nuit); color: var(--c-sur-nuit); }
+.tv-recul-res b { font: 700 24px/1.2 var(--c-titre); color: var(--c-mais); }
+.tv-recul-phrase { font-size: 13.5px; color: var(--c-doux); margin: 8px 0 10px; }
+.tv-recul-v { font-size: 14px; font-weight: 600; margin: 0 0 6px; }
+.tv-recul-tailles { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0; }
+.tv-recul-tailles a, .tv-recul-tailles span { display: inline-flex; align-items: center; min-height: 40px; padding: 6px 14px; border-radius: 99px; background: var(--c-fond); color: var(--c-texte); font-weight: 650; text-decoration: none; }
+.tv-recul-tailles a:hover { background: var(--c-mais); }
+.gc a.tv-recul-voir { display: flex; align-items: center; justify-content: center; min-height: 48px; margin-top: 12px; padding: 0 16px; border-radius: 10px; background: var(--c-nuit); color: var(--c-blanc); font-weight: 650; text-decoration: none; }
+.gc a.tv-recul-voir:hover { background: var(--c-nuit-2); }
+/* Duel Coolblue / Vanden Borre (accueil). */
+.tv-duel { background: var(--c-nuit); color: var(--c-sur-nuit); padding: 32px 0; }
+.tv-duel h2 { color: var(--c-blanc); }
+.tv-duel p { margin: 0 0 14px; max-width: 62ch; }
+.tv-duel-l { list-style: none; padding: 0; margin: 0 0 18px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.tv-duel-l li { display: grid; gap: 4px; background: var(--c-nuit-2); border-radius: 8px; padding: 12px; }
+.tv-duel-l b { font: 700 30px/1 var(--c-titre); color: var(--c-mais); }
+.tv-duel-l span { font-size: 13.5px; }
+.tv-duel .tv-bulle { background: var(--c-blanc); border-radius: 14px; padding: 10px 12px; max-width: 62ch; }
+.tv-duel .tv-bulle p { margin: 0; color: var(--c-texte); padding: 0; }
+.tv-duel .tv-bulle a { color: var(--c-texte); }
+
+/* Accueil, page d'autorité (13/12/2026, niches/tv-be/accueil.tsx) : fonds alternés blanc / gris / crème / ardoise. */
+.gc .tvh-tete { background: var(--c-blanc); padding: 22px 0 34px; }
+.tvh-tete-in { display: grid; gap: 22px; }
+.tvh-tete h1 { font: 700 clamp(28px, 7vw, 42px)/1.08 var(--c-titre); letter-spacing: -.02em; margin: 0 0 10px; }
+.tvh-chapo { color: var(--c-doux); margin: 0 0 16px; max-width: 54ch; font-size: 17px; }
+.tvh-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; }
+.gc a.tvh-btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 10px; background: var(--c-nuit); color: var(--c-blanc); font-weight: 650; text-decoration: none; }
+.gc a.tvh-btn:hover { background: var(--c-nuit-2); }
+.gc a.tvh-btn-2 { background: var(--c-mais); color: var(--c-nuit); }
+.gc a.tvh-btn-2:hover { background: var(--c-mais-clair); }
+.tvh-tete-vis { position: relative; margin-bottom: 18px; }
+.tvh-tete-ph { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 18px; display: block; }
+.tvh-tete-vis .tvh-zap { position: absolute; left: -6px; bottom: -26px; width: 116px; height: 116px; filter: drop-shadow(0 6px 10px rgba(29, 38, 48, .3)); }
+@media (min-width: 900px) {
+  .gc .tvh-tete { padding: 48px 0 56px; }
+  .tvh-tete-in { grid-template-columns: 1fr 1.1fr; align-items: center; gap: 48px; }
+  .tvh-tete-vis .tvh-zap { width: 150px; height: 150px; left: -48px; bottom: -36px; }
+}
+.gc .tvh-saison { background: var(--c-creme-pop); padding: 30px 0; }
+.tvh-saison-in { display: grid; gap: 18px; }
+.tvh-saison-ph { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 14px; display: block; }
+.tvh-saison h2 { font: 700 clamp(22px, 5vw, 28px)/1.2 var(--c-titre); margin: 0 0 6px; }
+.tvh-saison p { margin: 0 0 14px; color: var(--c-doux); max-width: 62ch; }
+.tvh-saison-l { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.tvh-saison-l li { background: var(--c-blanc); border-radius: 12px; padding: 12px 14px; display: grid; gap: 2px; min-width: 0; }
+.tvh-saison-l span { font-size: 13.5px; color: var(--c-doux); }
+.tvh-saison-l a { font-weight: 650; overflow-wrap: anywhere; }
+.tvh-saison-l b { font-size: 15px; }
+@media (min-width: 900px) { .tvh-saison-in { grid-template-columns: 1fr 2fr; align-items: center; gap: 32px; } .tvh-saison-l { grid-template-columns: repeat(3, 1fr); } }
+.gc .tvh-outils { background: var(--c-fond); padding: 30px 0; }
+.tvh-outils-in { display: grid; gap: 20px; align-items: start; }
+.gc .tvh-trouvez .bande { padding: 0; border: 0; background: none; }
+.gc .tvh-trouvez .wrap { padding: 0; max-width: none; }
+.gc .tvh-trouvez .tlv-onglets { margin: 0 -18px 16px; }
+@media (min-width: 900px) { .tvh-outils-in { grid-template-columns: 1.5fr 1fr; gap: 40px; } .gc .tvh-trouvez .tlv-onglets { margin: 0 0 16px; padding: 2px 0; } }
+.gc .tvh-top { background: var(--c-blanc); padding: 32px 0; }
+.tvh-entete { display: flex; justify-content: space-between; align-items: baseline; gap: 6px 16px; flex-wrap: wrap; }
+.tvh-entete h2, .tvh-scenes h2, .tvh-piliers h2, .tvh-guides h2, .tvh-alerte h2 { font: 700 clamp(22px, 5vw, 28px)/1.2 var(--c-titre); margin: 0 0 6px; }
+.tvh-entete a { font-weight: 650; }
+.tvh-doux { color: var(--c-doux); margin: 0 0 16px; max-width: 62ch; }
+/* Carrousel commun (components/gc/Carrousel.tsx). */
+.gc .carrousel { list-style: none; margin: 0 -18px; padding: 4px 18px 14px; display: grid; grid-auto-flow: column; grid-auto-columns: 66%; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 18px; }
+.gc .cc { position: relative; scroll-snap-align: start; background: var(--c-blanc); border: 1px solid var(--c-ligne); border-radius: 12px; padding: 10px 12px 12px; display: grid; gap: 4px; align-content: start; min-width: 0; }
+.gc .cc:hover { border-color: var(--c-ligne-forte); }
+.gc .cc-photo { display: block; background: var(--c-blanc); border-radius: 8px; aspect-ratio: 4 / 3; overflow: hidden; margin-bottom: 4px; }
+.gc .cc-photo img { width: 100%; height: 100%; object-fit: contain; }
+.gc .cc-marque { font-size: 13px; color: var(--c-doux); font-weight: 600; }
+.gc .cc-nom { font: 650 16px/1.25 var(--c-corps); margin: 0; overflow-wrap: anywhere; }
+.gc .cc-nom a { text-decoration: none; }
+.gc .cc-nom a::after { content: ''; position: absolute; inset: 0; border-radius: 12px; }
+.gc .cc-specs { font-size: 13.5px; color: var(--c-doux); margin: 0; }
+.gc .cc-prix { margin: 4px 0 0; display: grid; }
+.gc .cc-prix b { font: 700 20px/1.2 var(--c-titre); }
+.gc .cc-prix span { font-size: 13px; color: var(--c-doux); }
+@media (min-width: 700px) { .gc .carrousel { grid-auto-columns: 34%; } }
+@media (min-width: 1100px) { .gc .carrousel { grid-auto-columns: 232px; margin: 0; padding: 4px 0 14px; } }
+.gc .tvh-scenes { background: var(--c-fond); padding: 32px 0; }
+.tvh-scenes-l { list-style: none; padding: 0; margin: 0; display: grid; gap: 14px; }
+.tvh-scenes-l li { background: var(--c-blanc); border-radius: 14px; padding: 0 0 16px; display: grid; gap: 8px; align-content: start; overflow: hidden; box-shadow: 0 1px 2px rgba(29, 38, 48, .06); }
+.tvh-scenes-l li > :not(.tvh-scene-vis) { margin-left: 16px; margin-right: 16px; }
+.tvh-scene-vis { position: relative; display: block; }
+.tvh-scene-vis img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
+.tvh-scene-vis .tvh-scene-zap { position: absolute; right: 10px; bottom: -22px; width: 58px; height: 58px; }
+.tvh-scenes-l h3 { font: 700 18px/1.25 var(--c-titre); margin-top: 6px; margin-bottom: 0; padding-right: 54px; }
+.tvh-scenes-l p { margin-top: 0; margin-bottom: 0; color: var(--c-doux); font-size: 15px; }
+.tvh-scenes-l .tvh-scene-prix { color: var(--c-texte); font-size: 14px; background: var(--c-plaque); border-radius: 8px; padding: 8px 10px; }
+.gc a.tvh-lien { justify-self: start; display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 8px; background: var(--c-nuit); color: var(--c-blanc); font-weight: 650; text-decoration: none; }
+.gc a.tvh-lien:hover { background: var(--c-nuit-2); }
+@media (min-width: 700px) { .tvh-scenes-l { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1100px) { .tvh-scenes-l { grid-template-columns: repeat(4, 1fr); } }
+.gc .tvh-piliers { background: var(--c-blanc); padding: 32px 0; }
+.tvh-piliers h3 { font: 700 17px/1.3 var(--c-titre); margin: 22px 0 10px; }
+.tvh-techno { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.tvh-techno li { position: relative; background: var(--c-fond); border-radius: 12px; padding: 14px; display: grid; gap: 4px; align-content: start; min-width: 0; }
+.tvh-techno li:hover { background: var(--c-lavande); }
+.tvh-techno a { font: 700 18px/1.2 var(--c-titre); text-decoration: none; }
+.tvh-techno a::after { content: ''; position: absolute; inset: 0; border-radius: 12px; }
+.tvh-techno span { font-size: 14px; color: var(--c-doux); }
+.tvh-techno small { font-size: 13px; color: var(--c-doux); }
+.tvh-techno .tvh-techno-duel { background: var(--c-nuit); color: var(--c-sur-nuit); }
+.tvh-techno .tvh-techno-duel:hover { background: var(--c-nuit-2); }
+.tvh-techno .tvh-techno-duel a { color: var(--c-mais); }
+.tvh-techno .tvh-techno-duel span { color: var(--c-sur-nuit); }
+@media (min-width: 900px) { .tvh-techno { grid-template-columns: repeat(4, 1fr); } }
+.tvh-puces { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.gc .tvh-puces a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 99px; background: var(--c-fond); font-weight: 600; text-decoration: none; }
+.gc .tvh-puces a:hover { background: var(--c-lavande); }
+.gc .tvh-puces .fort a { background: var(--c-mais); color: var(--c-nuit); }
+.gc .tvh-guides { background: var(--c-fond); padding: 32px 0; }
+.tvh-guides-l { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 14px; }
+.tvh-guides-l li { position: relative; background: var(--c-blanc); border-radius: 14px; overflow: hidden; display: grid; align-content: start; }
+.tvh-guides-l img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+.tvh-guides-l h3 { font: 700 18px/1.25 var(--c-titre); margin: 12px 16px 4px; }
+.tvh-guides-l h3 a { text-decoration: none; }
+.tvh-guides-l h3 a::after { content: ''; position: absolute; inset: 0; }
+.tvh-guides-l p { margin: 0 16px 16px; color: var(--c-doux); font-size: 15px; }
+@media (min-width: 900px) { .tvh-guides-l { grid-template-columns: repeat(3, 1fr); } }
+.gc .tvh-alerte { background: var(--c-blanc); padding: 32px 0; }
+.tvh-alerte-in { display: grid; gap: 18px; align-items: center; }
+.tvh-alerte p { color: var(--c-doux); max-width: 56ch; }
+.tvh-alerte img { width: 100%; height: auto; border-radius: 14px; }
+@media (min-width: 900px) { .tvh-alerte-in { grid-template-columns: 1fr 1fr; gap: 40px; } }
+.gc .tvh-credits { font-size: 13px; color: var(--c-doux); padding-top: 14px; padding-bottom: 14px; }
+@media (prefers-reduced-motion: reduce) { .gc .carrousel { scroll-behavior: auto; } }

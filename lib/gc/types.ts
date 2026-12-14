@@ -126,6 +126,8 @@ export type SiteC = {
    *  titre, description : title et méta écrits à la main quand le titre calculé ment ou rate la requête (Search Console). */
   marques: { id: string; nom: string; intro: string; texte?: SectionC[]; titre?: string; description?: string }[]
   prefixeMarque: string
+  /** Fin d'adresse d'une page marque (« /samsung-tv » sur welke-tv-kiezen.be : prefixeMarque '/' + suffixe '-tv'). */
+  suffixeMarque?: string
   indexMarques: { slug: string; titre: string; description: string; intro: string; sections?: SectionC[] }
   /** Liste filtrable des modèles vendus sur Amazon hors classement (lib/gc/autres.ts), sans note. */
   autres: { slug: string; titre: string; description: string; intro: string }

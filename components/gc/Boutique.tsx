@@ -6,6 +6,7 @@ import { Carte, type CarteDonnees } from './Carte'
 import { IconeFiltre } from './Pop'
 import { OutilsListe } from './Outils'
 import { profilC } from '@/lib/gc/profil'
+import { fx } from '@/lib/i18n/langue'
 
 export type GroupeFiltre = { nom: string; titre: string; items: [string, string][] }
 
@@ -63,15 +64,29 @@ const TRIS: Record<string, [string, string][]> = {
 /** Tris de la liste : ceux du profil de la niche pour les modèles notés (« Plus lumineux », « Plus ferme »…). */
 const tris = (t: keyof typeof TRIS) => (t === 'notes' ? profilC().tris ?? TRIS.notes : TRIS[t])
 
+/** Range les cartes selon le tri affiché par défaut (recette du 13/12 : « Prix croissant » affiché, liste non triée). Sans valeur : en fin de liste. */
+export function trierCartes(cartes: CarteDonnees[], tri: string): CarteDonnees[] {
+  const [cle, sens] = tri.split(':')
+  // Seul le tri par prix est appliqué au rendu : les autres listes arrivent déjà dans l'ordre de leur page (QRT inchangé).
+  if (cle !== 'prixv') return cartes
+  const v = (c: CarteDonnees) => parseFloat(c.attrs[cle] ?? '')
+  return cartes.slice().sort((a, b) => {
+    const va = v(a), vb = v(b)
+    if (isNaN(va)) return isNaN(vb) ? 0 : 1
+    if (isNaN(vb)) return -1
+    return sens === 'asc' ? va - vb : vb - va
+  })
+}
+
 /** Liste filtrable : filtres à gauche (plein écran sur iPhone), outils, filtres actifs, grille. */
 export function ListeFiltrable({ cartes, groupes, tri, comparer, recherche }: { cartes: CarteDonnees[]; groupes: GroupeFiltre[]; tri: keyof typeof TRIS; comparer?: object; recherche?: number }) {
   return (
     <div className="page-liste">
-      <aside className="filtres" aria-label="Filtres">
+      <aside className="filtres" aria-label={fx('Filtres', 'Filters')}>
         <div className="haut">
-          <h2>Filtrer</h2>
+          <h2>{fx('Filtrer', 'Filteren')}</h2>
           <button className="raz" type="button">
-            Tout effacer
+            {fx('Tout effacer', 'Alles wissen')}
           </button>
         </div>
         {recherche ? (
@@ -96,18 +111,18 @@ export function ListeFiltrable({ cartes, groupes, tri, comparer, recherche }: { 
           </fieldset>
         ))}
         <button className="btn btn-nuit fermer-filtres" type="button">
-          Voir les{'\u00a0'}<span className="compte">{cartes.length} modèles</span>
+          {fx('Voir les', 'Bekijk de')}{'\u00a0'}<span className="compte">{cartes.length}{'\u00a0'}{fx('modèles', 'modellen')}</span>
         </button>
       </aside>
       <div>
         <div className="outils">
           <button className="btn btn-ligne ouvrir-filtres" type="button">
             <IconeFiltre />
-            Filtres
+            {fx('Filtres', 'Filters')}
           </button>
-          <span className="compte">{cartes.length} modèles</span>
+          <span className="compte">{cartes.length}{'\u00a0'}{fx('modèles', 'modellen')}</span>
           <label>
-            <span className="sr">Trier</span>
+            <span className="sr">{fx('Trier', 'Sorteren')}</span>
             <select id="tri" defaultValue={tris(tri)[0][0]}>
               {tris(tri).map(([v, l]) => (
                 <option key={v} value={v}>
@@ -119,7 +134,7 @@ export function ListeFiltrable({ cartes, groupes, tri, comparer, recherche }: { 
         </div>
         <div className="actifs" id="actifs" />
         <div className="grille" id="grille">
-          {cartes.map((d) => (
+          {trierCartes(cartes, tris(tri)[0][0]).map((d) => (
             <Carte key={d.id} d={{ ...d, cmp: comparer ? d.cmp : false }} />
           ))}
         </div>

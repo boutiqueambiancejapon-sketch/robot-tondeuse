@@ -3,6 +3,7 @@
  * description longue et FAQ sous la grille. Ici : les groupes de filtres utiles à une liste donnée et la FAQ calculée
  * depuis le catalogue (prix relevés, notes, luminosité, définition). Aucune réponse n'invente un fait.
  */
+import { estNl, fx } from '@/lib/i18n/langue'
 import type { ProduitA } from '@/lib/ga/donnees'
 import { euros } from '@/lib/ga/format'
 import type { FaqC, SectionC } from '@/lib/gc/types'
@@ -21,7 +22,7 @@ export function groupesHub(f: FichesSite, items: ProduitA[]): Groupe[] {
   const tous: [Groupe, (x: ProduitA, v: string) => boolean][] = [
     [{ nom: 'budget', titre: 'Budget', items: P.budgets }, (x, v) => P.budget(prixV2(f, x.p)) === v],
     ...P.filtres.map((g): [Groupe, (x: ProduitA, v: string) => boolean] => [{ nom: g.nom, titre: g.titre, items: g.items }, (x, v) => g.test(f, x.p, v)]),
-    [{ nom: 'marque', titre: 'Marque', items: marques.map((m) => [slugMarque(m), m]) }, (x, v) => slugMarque(x.p.marque) === v],
+    [{ nom: 'marque', titre: fx('Marque', 'Merk'), items: marques.map((m) => [slugMarque(m), m]) }, (x, v) => slugMarque(x.p.marque) === v],
   ]
   return tous
     .map(([g, ok]) => ({ ...g, items: g.items.filter(([v]) => items.some((x) => ok(x, v))) }))
@@ -48,7 +49,11 @@ export function faqHub(f: FichesSite, items: ProduitA[], sujet: string, produit:
   if (prix.length >= 2) {
     const bas = prix[0]!
     const haut = prix[prix.length - 1]!
-    faq.push({ q: `Combien coûte un ${un} ?`, r: `De ${euros(bas.prix)} (${bas.x.nom}) à ${euros(haut.prix)} (${haut.x.nom}) parmi les ${prix.length} ${des0} de cette liste qui ont un prix relevé. Les prix changent souvent : chaque carte affiche le prix du jour et son heure.` })
+    faq.push(
+      estNl()
+        ? { q: `Hoeveel kost een ${un}?`, r: `Van ${euros(bas.prix)} (${bas.x.nom}) tot ${euros(haut.prix)} (${haut.x.nom}), bij de ${prix.length} ${des0} uit deze lijst met een gecontroleerde prijs. Prijzen veranderen vaak: elke kaart toont de prijs van vandaag en het uur van de controle.` }
+        : { q: `Combien coûte ${P.feminin ? 'une' : 'un'} ${un} ?`, r: `De ${euros(bas.prix)} (${bas.x.nom}) à ${euros(haut.prix)} (${haut.x.nom}) parmi les ${prix.length} ${des0} de cette liste qui ont un prix relevé. Les prix changent souvent : chaque carte affiche le prix du jour et son heure.` },
+    )
     const n = notes.filter((x) => prixV2(f, x.p) !== null)
     const malin = n.find((x) => x !== n[0] && prixV2(f, x.p)! <= 0.85 * prixV2(f, n[0]!.p)!)
     if (malin) faq.push({ q: `Quel ${un} choisir pour dépenser moins ?`, r: `Le ${malin.nom} : ${noteFr(malin.note.note!)}/10 pour ${euros(prixV2(f, malin.p)!)}, soit ${euros(Math.round(prixV2(f, n[0]!.p)! - prixV2(f, malin.p)!))} de moins que le mieux noté.` })

@@ -5,6 +5,8 @@
  */
 
 import Link from 'next/link'
+import { permanentRedirect } from 'next/navigation'
+import { estNl } from '@/lib/i18n/langue'
 import type { Metadata } from 'next'
 import { niche } from '@/niche.config'
 import { siteActif } from '@/niches'
@@ -17,6 +19,7 @@ export const metadata: Metadata = {
 }
 
 export default function MentionsLegalesPage() {
+  if (estNl()) permanentRedirect('/wettelijke-vermeldingen')
   return (
     <main id="main-content" className="v2">
       <div className="wrap lst legal">

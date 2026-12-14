@@ -29,8 +29,10 @@ describe.each(sitesC)('fiches « avis » : %s', (_site, s) => {
 
   it('H1 « Avis <modèle> » et ligne des sources sous le titre', () => {
     for (const { x, html } of pages) {
-      expect(texte(html.match(/<h1[^>]*>[\s\S]*?<\/h1>/)![0])).toBe(`Avis ${x.nom}`)
-      if (x.p.sources.length) expect(html).toContain(`D’après la fiche ${x.p.marque}`)
+      // Site sans barème ni presse (Quelle TV choisir, recette du 13/12) : aucun avis montré, le H1 ne dit pas « Avis ».
+      expect(texte(html.match(/<h1[^>]*>[\s\S]*?<\/h1>/)![0])).toBe(f.bareme.criteres.length ? `Avis ${x.nom}` : `${x.nom} : prix, points forts et défauts`)
+      // Sources tirées des flux des marchands (Quelle TV choisir) : « D’après les fiches Coolblue et Vanden Borre ».
+      if (x.p.sources.length) expect(html).toMatch(x.p.sources.every((s) => s.marchand || /flux/i.test(s.label)) ? /D’après les fiches / : new RegExp(`D’après la fiche ${x.p.marque}`))
     }
   })
 
@@ -40,7 +42,8 @@ describe.each(sitesC)('fiches « avis » : %s', (_site, s) => {
       const t = titreFiche(f, x, 'Site')
       expect(t.length, t).toBeLessThanOrEqual(65)
       expect(t, t).not.toMatch(/\btest/i)
-      expect(t.startsWith(`Avis ${x.nom}`) || t.startsWith(`${x.nom} : avis`) || t.startsWith(`${x.nom} : vaut-il`) || t.startsWith(`${x.nom} : bon achat`) || t.startsWith(`${x.nom} : quel avis`), t).toBe(true)
+      if (!f.bareme.criteres.length) expect(t, t).not.toMatch(/\bavis\b/i)
+      expect(t.startsWith(`${x.nom} : prix`) || t.startsWith(`${x.nom} : vaut-elle`) || t.startsWith(`Avis ${x.nom}`) || t.startsWith(`${x.nom} : avis`) || t.startsWith(`${x.nom} : vaut-il`) || t.startsWith(`${x.nom} : bon achat`) || t.startsWith(`${x.nom} : quel avis`), t).toBe(true)
       // Règle du 06/12 : un chiffre ou une question, même pour un nom long (« Mon Lit Cabane Lit Dakar Premium Tiroir », 09/12).
       expect(/\d|\?/.test(t), t).toBe(true)
       formes.add(t.includes('?') ? 'question' : 'liste')

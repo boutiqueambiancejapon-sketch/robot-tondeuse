@@ -6,12 +6,15 @@ import { toGo } from '@/lib/go'
 import { enseignesMarchands, type Enseigne } from '@/lib/offres-niche'
 import { addAffiliateTag } from '@/lib/utils/affiliate'
 import type { ProduitCatalogue } from '@/niches/types'
+import { trierEnseignes } from '@/lib/ordre-marchands'
 
 /** Amazon (si ASIN) et les marchands du flux, du moins cher au plus cher (Amazon d'abord à prix égal) ; Amazon sans prix en dernier. */
 export function enseignes(p: ProduitCatalogue): Enseigne[] {
   const liste = enseignesMarchands(p)
+  // Amazon.be (Quelle TV choisir) : aucun prix Amazon n'est lu ni affiché ; le bouton mène à la recherche du modèle.
+  if (p.amazonBe) liste.push({ marchand: 'Amazon.be', prix: null, date: null, go: toGo(p.amazonBe) })
   if (p.asin) liste.push({ marchand: 'Amazon', prix: p.prix_eur, date: p.prix_eur ? p.prix_lu_le : null, go: toGo(addAffiliateTag(`https://www.amazon.fr/dp/${p.asin}`)) })
-  return liste.sort((a, b) => (a.prix ?? Infinity) - (b.prix ?? Infinity) || (a.marchand === 'Amazon' ? -1 : b.marchand === 'Amazon' ? 1 : 0))
+  return trierEnseignes(liste)
 }
 
 /** Meilleur prix daté entre Amazon et les marchands, ou null. */

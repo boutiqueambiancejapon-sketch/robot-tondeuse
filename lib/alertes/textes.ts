@@ -8,6 +8,7 @@
  */
 import { euros } from '@/lib/ga/format'
 import type { EmailSite, HabillageEmail } from '@/niches/types'
+import { estNl, fx } from '@/lib/i18n/langue'
 
 export type Email = { sujet: string; html: string; texte: string }
 /** Réglages e-mail du site, avec son adresse publique (logo et lien du bandeau) quand l'appelant la connaît. */
@@ -17,7 +18,7 @@ export type SiteEmail = EmailSite & { url?: string }
 export const eur = (n: number) => euros(n).replace(/ €$/, ' €')
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 /** « à la Fnac », « chez Amazon » : le marchand dans la phrase. */
-const chez = (m: string) => (m === 'Fnac' ? 'à la Fnac' : `chez ${m}`)
+const chez = (m: string) => (estNl() ? `bij ${m}` : m === 'Fnac' ? 'à la Fnac' : `chez ${m}`)
 const jourFr = (iso: string) => iso.slice(0, 10).split('-').reverse().join('/')
 const baissePct = (prix: number, avant: number) => Math.round((1 - prix / avant) * 100)
 
@@ -52,10 +53,10 @@ function carteHtml(c: HabillageEmail, p: CarteEmail): string {
     `<div style="font-family:${c.titre};font-size:18px;line-height:1.3;font-weight:bold;margin:0 0 10px">${esc(p.nom)}</div>`,
     `<div style="font-size:36px;line-height:1.1;font-weight:bold;margin:0">${esc(eur(p.prix))}</div>`,
     baisse
-      ? `<div style="font-size:15px;line-height:1.4;margin:8px 0 0;color:${c.doux}"><s>${esc(eur(baisse.prix))}</s> le ${jourFr(baisse.date)} <span style="display:inline-block;background:${c.baisse};color:#FFFFFF;font-weight:bold;border-radius:999px;padding:2px 10px;margin-left:4px">−${baissePct(p.prix, baisse.prix)}&nbsp;%</span></div>`
+      ? `<div style="font-size:15px;line-height:1.4;margin:8px 0 0;color:${c.doux}"><s>${esc(eur(baisse.prix))}</s> ${fx('le', 'op')} ${jourFr(baisse.date)} <span style="display:inline-block;background:${c.baisse};color:#FFFFFF;font-weight:bold;border-radius:999px;padding:2px 10px;margin-left:4px">−${baissePct(p.prix, baisse.prix)}&nbsp;%</span></div>`
       : '',
-    `<div style="font-size:14px;line-height:1.4;margin:8px 0 0;color:${c.doux}">${esc(p.legende ?? `${chez(p.marchand)}, prix relevé le ${jourFr(p.date)}`)}</div>`,
-    p.seuil != null ? `<div style="font-size:14px;line-height:1.4;margin:4px 0 0;color:${c.doux}">Votre seuil : ${esc(eur(p.seuil))}</div>` : '',
+    `<div style="font-size:14px;line-height:1.4;margin:8px 0 0;color:${c.doux}">${esc(p.legende ?? `${chez(p.marchand)}, ${fx('prix relevé le', 'prijs gecontroleerd op')} ${jourFr(p.date)}`)}</div>`,
+    p.seuil != null ? `<div style="font-size:14px;line-height:1.4;margin:4px 0 0;color:${c.doux}">${fx('Votre seuil : ', 'Uw drempel: ')}${esc(eur(p.seuil))}</div>` : '',
     '</td></tr></table>',
   ].join('\n')
 }
@@ -90,7 +91,7 @@ function rendu(e: SiteEmail, sujet: string, preentete: string, b: Bloc, pied: st
     : `<span style="font-family:${c.titre};font-size:18px;font-weight:bold;color:${c.bandeauTexte}">${esc(e.expediteur)}</span>`
   const html = [
     '<!doctype html>',
-    '<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="supported-color-schemes" content="light">',
+    `<html lang="${estNl() ? 'nl' : 'fr'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><meta name="supported-color-schemes" content="light">`,
     `<title>${esc(sujet)}</title></head>`,
     `<body style="margin:0;padding:0;background:${c.fond};-webkit-text-size-adjust:100%">`,
     `<div style="display:none;max-height:0;overflow:hidden;opacity:0;font-size:1px;line-height:1px;color:${c.fond}">${esc(preentete)}</div>`,
@@ -120,9 +121,9 @@ function rendu(e: SiteEmail, sujet: string, preentete: string, b: Bloc, pied: st
   const carteTxt = b.carte
     ? [
         b.carte.nom,
-        `${eur(b.carte.prix)} ${b.carte.legende ?? `${chez(b.carte.marchand)}, prix relevé le ${jourFr(b.carte.date)}`}`,
-        b.carte.avant && b.carte.avant.prix > b.carte.prix ? `Avant : ${eur(b.carte.avant.prix)} le ${jourFr(b.carte.avant.date)} (−${baissePct(b.carte.prix, b.carte.avant.prix)} %)` : '',
-        b.carte.seuil != null ? `Votre seuil : ${eur(b.carte.seuil)}` : '',
+        `${eur(b.carte.prix)} ${b.carte.legende ?? `${chez(b.carte.marchand)}, ${fx('prix relevé le', 'prijs gecontroleerd op')} ${jourFr(b.carte.date)}`}`,
+        b.carte.avant && b.carte.avant.prix > b.carte.prix ? `${fx('Avant : ', 'Voordien: ')}${eur(b.carte.avant.prix)} ${fx('le', 'op')} ${jourFr(b.carte.avant.date)} (−${baissePct(b.carte.prix, b.carte.avant.prix)} %)` : '',
+        b.carte.seuil != null ? `${fx('Votre seuil : ', 'Uw drempel: ')}${eur(b.carte.seuil)}` : '',
       ]
         .filter(Boolean)
         .join('\n')
@@ -132,12 +133,12 @@ function rendu(e: SiteEmail, sujet: string, preentete: string, b: Bloc, pied: st
     ...(b.intro ?? []),
     carteTxt,
     ...(b.liste ?? []).map((l) => l.texte),
-    b.bouton ? `${b.bouton.texte} : ${b.bouton.url}` : '',
-    b.lien ? `${b.lien.texte} : ${b.lien.url}` : '',
+    b.bouton ? `${b.bouton.texte}${fx(' : ', ': ')}${b.bouton.url}` : '',
+    b.lien ? `${b.lien.texte}${fx(' : ', ': ')}${b.lien.url}` : '',
     ...(b.apres ?? []),
     '--',
     ...pied,
-    stop ? `${stop.texte} : ${stop.url}` : '',
+    stop ? `${stop.texte}${fx(' : ', ': ')}${stop.url}` : '',
     e.url ? `${e.expediteur} · ${e.url}` : e.expediteur,
   ]
     .filter(Boolean)
@@ -145,13 +146,33 @@ function rendu(e: SiteEmail, sujet: string, preentete: string, b: Bloc, pied: st
   return { sujet, html, texte }
 }
 
-const VERIFIER = 'Les prix changent souvent : vérifiez le montant affiché chez le marchand avant de payer.'
+const verifier = () => fx('Les prix changent souvent : vérifiez le montant affiché chez le marchand avant de payer.', 'Prijzen veranderen vaak: controleer het bedrag bij de winkel voor u betaalt.')
 const mentionPartenaire = (marchands: string[]) =>
-  marchands.length ? `Lien partenaire ${marchands.map(chez).join(' et ')} : si vous achetez, le site touche une commission, sans surcoût pour vous.` : null
+  marchands.length
+    ? fx(
+        `Lien partenaire ${marchands.map(chez).join(' et ')} : si vous achetez, le site touche une commission, sans surcoût pour vous.`,
+        `Partnerlink ${marchands.map(chez).join(' en ')}: koopt u iets, dan krijgt de site een commissie, zonder meerkost voor u.`,
+      )
+    : null
 
 /** Demande de confirmation (double confirmation) : rien ne part tant que le lien n'est pas ouvert. `produit` : carte de l'alerte prix. */
 export function emailConfirmation(e: SiteEmail, quoi: string, urlConfirmer: string, urlStop?: string, produit?: CarteEmail): Email {
   const alerte = Boolean(produit)
+  if (estNl())
+    return rendu(
+      e,
+      `Bevestig uw ${alerte ? 'prijsalarm' : 'aanvraag'} op ${e.expediteur}`,
+      produit ? `Eén klik en u hoort het zodra de ${produit.nom} onder ${eur(produit.seuil ?? produit.prix)} zakt.` : 'Eén klik om uw aanvraag te activeren.',
+      {
+        titre: alerte ? 'Bevestig uw prijsalarm' : 'Bevestig uw aanvraag',
+        intro: [alerte && produit?.seuil != null ? `We mailen u één keer, zodra de prijs onder ${eur(produit.seuil)} zakt.` : `U vroeg op ${e.expediteur}: ${quoi}.`],
+        carte: produit,
+        bouton: { texte: alerte ? 'Mijn alarm bevestigen' : 'Mijn aanvraag bevestigen', url: urlConfirmer },
+        apres: ['Klikt u niet, dan wissen we de aanvraag na 7 dagen en krijgt u niets.'],
+      },
+      ['Niets gevraagd? Negeer deze e-mail dan.', ...(urlStop ? ['Uw adres dient alleen voor dit alarm.'] : [])],
+      urlStop ? { texte: 'Dit alarm annuleren', url: urlStop } : undefined,
+    )
   return rendu(
     e,
     `Confirmez votre ${alerte ? 'alerte prix' : 'demande'} sur ${e.expediteur}`,
@@ -170,6 +191,7 @@ export function emailConfirmation(e: SiteEmail, quoi: string, urlConfirmer: stri
 
 /** Phrase de la demande, réutilisée dans la confirmation et sur la page de retour. */
 export function quoiAlertePrix(nom: string, choix: string | null, seuil: number): string {
+  if (estNl()) return choix === 'actuel' ? `verwittigd worden als de prijs van de ${nom} onder ${eur(seuil)} zakt` : `verwittigd worden als de prijs van de ${nom} ${eur(seuil)} of minder bereikt`
   return choix === 'actuel' ? `être prévenu quand le prix du ${nom} descend sous ${eur(seuil)}` : `être prévenu quand le prix du ${nom} atteint ${eur(seuil)} ou moins`
 }
 
@@ -195,19 +217,26 @@ export function emailAlertePrix(
   },
 ): Email {
   const baisse = p.avant && p.avant.prix > p.prix
+  const nl = estNl()
   return rendu(
     e,
-    `${p.nom} : ${eur(p.prix)}, sous votre seuil`,
-    baisse ? `Il était à ${eur(p.avant!.prix)} le ${jourFr(p.avant!.date)}.` : `Votre seuil était de ${eur(p.seuil)}.`,
+    nl ? `${p.nom}: ${eur(p.prix)}, onder uw drempel` : `${p.nom} : ${eur(p.prix)}, sous votre seuil`,
+    baisse
+      ? nl
+        ? `Hij kostte ${eur(p.avant!.prix)} op ${jourFr(p.avant!.date)}.`
+        : `Il était à ${eur(p.avant!.prix)} le ${jourFr(p.avant!.date)}.`
+      : nl
+        ? `Uw drempel was ${eur(p.seuil)}.`
+        : `Votre seuil était de ${eur(p.seuil)}.`,
     {
-      titre: 'Le prix est passé sous votre seuil',
+      titre: nl ? 'De prijs zakte onder uw drempel' : 'Le prix est passé sous votre seuil',
       carte: { nom: p.nom, photo: p.photo, prix: p.prix, marchand: p.marchand, date: p.date, avant: p.avant, seuil: p.seuil },
-      bouton: { texte: `Voir l’offre ${chez(p.marchand)}`, url: p.urlOffre },
-      lien: { texte: 'Sa fiche : note et autres prix', url: p.urlFiche },
-      apres: [VERIFIER, ...(p.partenaire ? [mentionPartenaire([p.marchand]) as string] : [])],
+      bouton: { texte: nl ? `Bekijk het aanbod ${chez(p.marchand)}` : `Voir l’offre ${chez(p.marchand)}`, url: p.urlOffre },
+      lien: { texte: nl ? 'De fiche: andere prijzen en kenmerken' : 'Sa fiche : note et autres prix', url: p.urlFiche },
+      apres: [verifier(), ...(p.partenaire ? [mentionPartenaire([p.marchand]) as string] : [])],
     },
-    ['Cette alerte ne part qu’une fois : elle est maintenant arrêtée.'],
-    { texte: 'Ne plus recevoir d’e-mail pour cette alerte', url: p.urlStop },
+    [nl ? 'Dit alarm vertrekt maar één keer: het is nu gestopt.' : 'Cette alerte ne part qu’une fois : elle est maintenant arrêtée.'],
+    { texte: nl ? 'Geen e-mails meer voor dit alarm' : 'Ne plus recevoir d’e-mail pour cette alerte', url: p.urlStop },
   )
 }
 
@@ -233,7 +262,7 @@ export function emailOffresFlash(
     e,
     sujet,
     intro,
-    { titre: n === 1 ? 'Une baisse de prix' : `${n} baisses de prix`, intro: [intro], liste, apres: [VERIFIER, ...(mention ? [mention] : [])] },
+    { titre: n === 1 ? 'Une baisse de prix' : `${n} baisses de prix`, intro: [intro], liste, apres: [verifier(), ...(mention ? [mention] : [])] },
     ['Vous recevez cet e-mail parce que vous suivez les baisses de prix.'],
     {
       texte: 'Ne plus recevoir ces e-mails',
@@ -267,7 +296,7 @@ export function emailComparatif(
       intro: [`Voici le comparatif demandé : ${p.rubrique}, rangés par note sur 10 (barème public du site), avec le meilleur prix relevé.`],
       liste,
       bouton: { texte: 'Voir le classement complet', url: p.urlClassement },
-      apres: [`${VERIFIER} Le classement est mis à jour chaque jour.`, ...(mention ? [mention] : [])],
+      apres: [`${verifier()} Le classement est mis à jour chaque jour.`, ...(mention ? [mention] : [])],
     },
     ['Cet e-mail ne part qu’une fois : vous n’êtes inscrit à rien.'],
   )

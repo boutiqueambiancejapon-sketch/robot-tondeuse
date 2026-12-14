@@ -20,6 +20,7 @@ import { insecables } from '@/lib/gc/insecables'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? `https://${niche.domain}`
 import { BarreListe, ComparatifListe, ComplementListe, OutilListe, RecoListe, SectionsBandes, TroisListe } from '../HubCro'
+import { fx } from '@/lib/i18n/langue'
 
 export const MAJ_PRIX = 'Prix du jour chez Amazon et la Fnac, avec l’heure du relevé. Liens partenaires.'
 
@@ -61,7 +62,7 @@ export function Hub({ c, f, ariane, perimetre, sousTete, titre, intro, items, su
   const [, des] = produit
   const questions = [...faq, ...(faqCalculee ? faqHub(f, items, sujet, produit) : [])].map((x) => ({ ...x, q: x.q.replace(/\s+\?/, ' ?').replace(/\s{2,}/g, ' ') }))
   const L = P.listes
-  const tete0 = <TeteListe ariane={ariane} titre={titre} intro={intro} regles={regles} perimetre={perimetre} photo={L?.photo?.(slug)} maj={items.length ? `${items.length} modèle${items.length > 1 ? 's' : ''}. ${P.majPrix}` : undefined} />
+  const tete0 = <TeteListe ariane={ariane} titre={titre} intro={intro} regles={regles} perimetre={perimetre} photo={L?.photo?.(slug)} maj={items.length ? fx(`${items.length}\u00a0modèle${items.length > 1 ? 's' : ''}. ${P.majPrix}`, `${items.length}\u00a0model${items.length > 1 ? 'len' : ''}. ${P.majPrix}`) : undefined} />
   // Carte réponse des facettes « Meilleur … » (09/12/2026) : sous l'en-tête ; sur grand écran, à côté du « mieux noté ».
   const carteImg = carte ? (
     <div className="hub-carte-reponse">
@@ -70,7 +71,7 @@ export function Hub({ c, f, ariane, perimetre, sousTete, titre, intro, items, su
   ) : null
   // Premier H2 (10/12/2026) : au-dessus de la liste, pas collé à la carte réponse qui porte déjà la question.
   // Une phrase sous la question : jamais deux intertitres de suite (le comparatif suit sur les longues listes).
-  const annonce = annonceDonnee ?? (items.length > 12 ? `Les 6 premiers en un tableau, puis les ${items.length} modèles à filtrer par budget.` : items.length > 1 ? `Les ${items.length} modèles de la page, à filtrer par budget et à trier par note ou par prix.` : null)
+  const annonce = annonceDonnee ?? (items.length > 12 ? fx(`Les 6 premiers en un tableau, puis les ${items.length} modèles à filtrer par budget.`, `De eerste 6 in een tabel, daarna de ${items.length} modellen om te filteren op budget.`) : items.length > 1 ? fx(`Les ${items.length} modèles de la page, à filtrer par budget et à trier par note ou par prix.`, `De ${items.length} modellen van deze pagina, te filteren op budget en te sorteren op prijs.`) : null)
   const h2Question = question ? (
     <>
       <h2 className="hub-question">{insecables(question)}</h2>
@@ -87,12 +88,12 @@ export function Hub({ c, f, ariane, perimetre, sousTete, titre, intro, items, su
     </>
   )
   const grille = items.length > 0 && <ListeFiltrable cartes={items.map((x) => carteProduit(f, x))} groupes={groupesHub(f, items)} tri="notes" comparer={donneesComparateur(f, items)} />
-  const faqs = <FaqHub titre={titreFaq ?? (sujet ? `Questions fréquentes sur les ${des} ${sujet}` : `Questions fréquentes sur les ${des}`)} items={questions} />
+  const faqs = <FaqHub titre={titreFaq ?? (sujet ? fx(`Questions fréquentes sur les ${des} ${sujet}`, `Veelgestelde vragen over ${des} ${sujet}`) : fx(`Questions fréquentes sur les ${des}`, `Veelgestelde vragen over ${des}`))} items={questions} />
   if (L) {
     const comp = L.complement?.({ slug, f, items }) ?? null
     // Longue liste (iPhone : une carte par écran) : le comparatif passe avant la grille.
     const long = items.length > 12
-    const comparatif = <ComparatifListe f={f} items={items} L={L} titre={`Comparatif : les ${des} ${sujet} en un coup d’œil`.replace(/\s{2,}/g, ' ')} />
+    const comparatif = <ComparatifListe f={f} items={items} L={L} titre={fx(`Comparatif : les ${des} ${sujet} en un coup d’œil`, `Vergelijking: ${des} ${sujet} in één oogopslag`).replace(/\s{2,}/g, ' ')} />
     return (
       <PageListe barre>
         {tete0}

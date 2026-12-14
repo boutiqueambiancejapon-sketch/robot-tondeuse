@@ -10,6 +10,13 @@ import { chez } from '@/lib/gc/v2'
 import { alertesOuvertes } from '@/lib/server/alertes/envoi'
 import { produitAlerte, produitsAlerte } from '@/lib/server/alertes/produits'
 import { siteActif } from '@/niches'
+import { estNl } from '@/lib/i18n/langue'
+
+/**
+ * Comparatif et baisses de prix reposent sur les notes du barème : un site sans modèle noté (Quelle TV choisir) ne les
+ * propose pas, sinon le visiteur attendrait un e-mail qui ne part jamais. Textes en français seulement : masqués en NL.
+ */
+const outilsNotes = () => !estNl() && produitsAlerte().some((p) => p.note !== null)
 
 
 /** Vrai si la fiche de ce produit montre l'alerte prix (pour le lien de la barre d'achat). */
@@ -36,7 +43,7 @@ export function AlertePrix({ id }: { id: string }) {
  * ou les vraies baisses de prix d'une rubrique (« tout » par défaut).
  */
 export function OffresFlash({ cible = 'tout' }: { cible?: string }) {
-  if (!alertesOuvertes()) return null
+  if (!alertesOuvertes() || !outilsNotes()) return null
   const e = siteActif.email
   return (
     <section className="alerte" id="offres-flash" aria-labelledby="offres-flash-titre">
@@ -54,7 +61,7 @@ export function OffresFlash({ cible = 'tout' }: { cible?: string }) {
  * Cible `selection:a,b,c` (lib/alertes/regles.ts) ; rien ne s'affiche tant que les alertes du site sont fermées.
  */
 export function ModelesParEmail({ ids }: { ids: string[] }) {
-  if (!alertesOuvertes() || !ids.length) return null
+  if (!alertesOuvertes() || !ids.length || !outilsNotes()) return null
   const e = siteActif.email
   return (
     <div className="alerte" id="modeles-email">
@@ -78,7 +85,7 @@ export function ModelesParEmail({ ids }: { ids: string[] }) {
  * tirés du guide), elle part une fois, sans abonnement. Masquée tant que les alertes du site sont fermées.
  */
 export function FicheRecap({ slug, contenu }: { slug: string; contenu: string[] }) {
-  if (!alertesOuvertes() || !contenu.length) return null
+  if (!alertesOuvertes() || !contenu.length || estNl()) return null
   const e = siteActif.email
   return (
     <section className="alerte g-fiche-recap" id="fiche-recap" aria-labelledby="fiche-recap-titre">
@@ -100,7 +107,7 @@ export function FicheRecap({ slug, contenu }: { slug: string; contenu: string[] 
  * Masqué tant que les alertes du site sont fermées, ou si la marque n'a aucun modèle noté.
  */
 export function AlertePromos({ marque }: { marque?: string }) {
-  if (!alertesOuvertes()) return null
+  if (!alertesOuvertes() || !outilsNotes()) return null
   const e = siteActif.email
   const cible = marque ? cibleMarque(marque) : 'tout'
   if (marque && !produitsAlerte().some((p) => p.note !== null && cibleContient(cible, p))) return null

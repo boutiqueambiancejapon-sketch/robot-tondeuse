@@ -49,6 +49,10 @@ export type ListesC = {
   photo?: (slug: string) => PhotoAmbiance | undefined
 }
 
+/** Blocs communs prêts pour profil.accueilComplet : carrousel des modèles, « Trouvez le vôtre », alertes ouvertes ou non,
+ *  adresses des hubs servis (« /tv-55-pouces ») pour ne jamais lier une page absente (hub de moins de 3 modèles). */
+export type BlocsAccueil = { carrousel: ReactNode; trouvez: ReactNode; alertes: boolean; hubs: Set<string> }
+
 /** Données des bandes de conversion de l'accueil : produits mis en avant, photos d'ambiance (avec auteur), titres. */
 export type AccueilCroC = {
   items: (f: FichesSite) => ProduitA[]
@@ -137,6 +141,10 @@ export type ProfilC = {
   trouvez?: import('./trouvez').OngletChoixC[]
   /** Outil en tête de l'accueil, à la place du salon. */
   accueil?: (c: SiteC, f: FichesSite) => ReactNode
+  /** Blocs de l'accueil après la grille des modèles (Quelle TV choisir : scènes de vie, duel des enseignes). */
+  accueilSuite?: (c: SiteC, f: FichesSite) => ReactNode
+  /** Accueil entier écrit par la niche (Quelle TV choisir, 13/12/2026) : le moteur lui passe ses blocs communs. */
+  accueilComplet?: (c: SiteC, f: FichesSite, blocs: BlocsAccueil) => ReactNode
   /** Bandes de conversion de l'accueil (components/gc/AccueilCro.tsx) ; sans elles, l'accueil ne change pas. */
   accueilCro?: AccueilCroC
   /** Mascotte du site (logo, listes) ; sans elle, Pop. */
@@ -148,8 +156,23 @@ export type ProfilC = {
    * WOFF2). Sans elles, les grotesques du moteur. Propriétaire 09/12/2026 : la carte reprend les polices du site.
    */
   policesImage?: { titre: string; texte: string; fichiers: { name: string; file: string; weight: 500 | 600 | 700 | 800 | 900 }[] }
+  /** Réponse à « Faut-il acheter … ? » propre à la niche (site sans note : prix et enseignes du jour). */
+  achat?: (f: FichesSite, x: ProduitA) => { intro: string; comparaison: string | null }
+  /** Modèles de la grille de l'accueil quand la niche n'a pas de note (8 au plus). */
+  accueilListe?: (f: FichesSite) => ProduitA[]
+  /** Produit au féminin (« la TV ») : « Meilleure … », « Quelle … choisir ? » dans les titres calculés des facettes. */
+  feminin?: boolean
+  /** Bouton vers l'autre langue (site bilingue), dans l'en-tête avant le menu. */
+  Bascule?: () => React.ReactNode
   /** Pose de la mascotte sur la carte réponse des pages facettes (« Meilleur … ») ; par défaut « loupe ». */
   poseFacette?: (slug: string) => string
+  /**
+   * Titre et description écrits par la niche pour une page du gabarit C (Quelle TV choisir, 13/12/2026 : 60-70 et 150-160
+   * signes, formes variées) ; null = ceux du moteur. `produit` : la fiche affichée. Appelé par meta() de components/gc/routes.
+   */
+  /** Image de partage propre à chaque fiche (Quelle TV choisir, 13/12/2026) : carte au format large, prix du jour en gros. */
+  carteFiche?: (x: ProduitA) => import('./carte-reponse').CarteReponse | null
+  metas?: (o: { chemin: string; f: FichesSite; produit?: ProduitCatalogue }) => { titre: string; description: string } | null
 }
 
 /** Rang d'un modèle dans son groupe (ou sur tout le site) et nombre de modèles notés comparés. */

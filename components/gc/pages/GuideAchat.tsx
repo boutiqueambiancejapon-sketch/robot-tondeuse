@@ -8,6 +8,7 @@ import Link from 'next/link'
 import { euros, noteFr, type ProduitA } from '@/lib/ga/donnees'
 import { photos } from '@/lib/gc/cartes'
 import { chez, voir, type OffreV2 } from '@/lib/gc/v2'
+import { fx } from '@/lib/i18n/langue'
 
 type Props = { x: ProduitA; offre: OffreV2 }
 
@@ -48,7 +49,7 @@ export function BarreAchatGuide({ x, offre }: Props) {
             {euros(offre.prix as number)} {chez(offre.marchand)}
           </span>
         </div>
-        <Bouton offre={offre} texte="Voir l’offre" />
+        <Bouton offre={offre} texte={fx('Voir l’offre', 'Bekijk het aanbod')} />
       </div>
     </div>
   )

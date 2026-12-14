@@ -9,12 +9,13 @@ import { GUIDES, texteFaq, type Guide } from '@/lib/gc/guides'
 import type { TocItem } from '@/lib/toc'
 import { classeListe } from '../Listes'
 import { FaqQuestions } from '@/components/faq/Faq'
+import { fx } from '@/lib/i18n/langue'
 
 export function EnBrefGuide({ points }: { points: string[] }) {
   if (!points.length) return null
   return (
-    <aside className="g-bref" aria-label="En bref">
-      <p className="g-eti">En bref</p>
+    <aside className="g-bref" aria-label={fx('En bref', 'In het kort')}>
+      <p className="g-eti">{fx('En bref', 'In het kort')}</p>
       <ul className={classeListe(false, points)}>
         {points.map((p) => (
           <li key={p.slice(0, 60)}>{texteFaq(p)}</li>
@@ -45,7 +46,7 @@ export function SommaireHaut({ toc }: { toc: TocItem[] }) {
         Sommaire
         <ChevronDown className="som-chevron" aria-hidden="true" />
       </summary>
-      <nav aria-label="Sommaire">
+      <nav aria-label={fx('Sommaire', 'Inhoud')}>
         <Liens toc={toc} />
       </nav>
     </details>
@@ -56,8 +57,8 @@ export function SommaireHaut({ toc }: { toc: TocItem[] }) {
 export function SommaireCote({ toc }: { toc: TocItem[] }) {
   if (toc.length < 2) return null
   return (
-    <nav className="g-som-cote" aria-label="Sommaire">
-      <p className="g-eti">Sommaire</p>
+    <nav className="g-som-cote" aria-label={fx('Sommaire', 'Inhoud')}>
+      <p className="g-eti">{fx('Sommaire', 'Inhoud')}</p>
       <Liens toc={toc} />
     </nav>
   )
@@ -68,7 +69,7 @@ export function FaqGuide({ faq, sujet }: { faq: { q: string; a: string }[]; suje
   if (!qs.length) return null
   return (
     <section className="sect" id="questions">
-      <h2>{sujet ? `Questions fréquentes sur ${sujet}` : 'Questions fréquentes'}</h2>
+      <h2>{sujet ? fx(`Questions fréquentes sur ${sujet}`, `Veelgestelde vragen over ${sujet}`) : fx('Questions fréquentes', 'Veelgestelde vragen')}</h2>
       <FaqQuestions items={qs.map((x) => ({ q: texteFaq(x.q), r: texteFaq(x.a) }))} />
     </section>
   )
@@ -83,7 +84,7 @@ export function ListeLiens({ items }: { items: { href: string; titre: string; de
           <Link href={g.href}>
             <b>{g.titre}</b>
             <span>{g.description}</span>
-            {g.date && <span className="g-date">Mis à jour le {dateFr(g.date)}</span>}
+            {g.date && <span className="g-date">{fx('Mis à jour le', 'Bijgewerkt op')} {dateFr(g.date)}</span>}
           </Link>
         </li>
       ))}
@@ -99,7 +100,7 @@ export function ListeGuides({ guides }: { guides: Guide[] }) {
           <Link href={`/${GUIDES}/${g.slug}`}>
             <b>{g.h1 ?? g.title}</b>
             <span>{g.description}</span>
-            <span className="g-date">Mis à jour le {dateFr(g.updatedAt ?? g.publishedAt)}</span>
+            <span className="g-date">{fx('Mis à jour le', 'Bijgewerkt op')} {dateFr(g.updatedAt ?? g.publishedAt)}</span>
           </Link>
         </li>
       ))}

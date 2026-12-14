@@ -1,0 +1,74 @@
+[
+ {
+  "slug": "lg-c6-vs-samsung-s95h",
+  "taille": 65,
+  "a": {
+   "serie": "lg-c6",
+   "nom": "LG C6"
+  },
+  "b": {
+   "serie": "samsung-s95h",
+   "nom": "Samsung S95H"
+  }
+ },
+ {
+  "slug": "lg-c6-vs-sony-bravia-8-ii",
+  "taille": 65,
+  "a": {
+   "serie": "lg-c6",
+   "nom": "LG C6"
+  },
+  "b": {
+   "serie": "sony-bravia-8-ii",
+   "nom": "Sony Bravia 8 II"
+  }
+ },
+ {
+  "slug": "lg-b6-vs-samsung-s83h",
+  "taille": 65,
+  "a": {
+   "serie": "lg-b6",
+   "nom": "LG B6"
+  },
+  "b": {
+   "serie": "samsung-s83h",
+   "nom": "Samsung S83H"
+  }
+ },
+ {
+  "slug": "sony-bravia-7-ii-vs-lg-c6",
+  "taille": 65,
+  "a": {
+   "serie": "sony-bravia-7-ii",
+   "nom": "Sony Bravia 7 II"
+  },
+  "b": {
+   "serie": "lg-c6",
+   "nom": "LG C6"
+  }
+ },
+ {
+  "slug": "hisense-e79s-vs-tcl-c69k-pro",
+  "taille": 75,
+  "a": {
+   "serie": "hisense-e79s",
+   "nom": "Hisense E79S"
+  },
+  "b": {
+   "serie": "tcl-c69k-pro",
+   "nom": "TCL C69K Pro"
+  }
+ },
+ {
+  "slug": "samsung-u9070h-vs-lg-nu900",
+  "taille": 98,
+  "a": {
+   "serie": "samsung-u9070h",
+   "nom": "Samsung U9070H"
+  },
+  "b": {
+   "serie": "lg-nu900",
+   "nom": "LG NU900"
+  }
+ }
+]

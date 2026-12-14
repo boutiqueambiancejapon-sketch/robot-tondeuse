@@ -36,3 +36,7 @@ coverage/
 /test-results/
 /playwright-report/
 /playwright/.cache/
+
+# Construction NL de Quelle TV choisir (NEXT_DIST_DIR)
+/.next-nl/
+.next-dev

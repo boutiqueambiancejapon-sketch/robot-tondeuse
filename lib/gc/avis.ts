@@ -14,6 +14,7 @@ import type { FichesSite, TestPresse } from '@/niches/types'
 import { est4k, prixV2 } from './v2'
 import { profilC, rangC } from './profil'
 import { insecables } from './insecables'
+import { estNl } from '@/lib/i18n/langue'
 
 const nf = (n: number, d = 0) => n.toLocaleString('fr-FR', { maximumFractionDigits: d })
 const VOYELLE = /^[aeiouyàâäéèêëîïôöûüœ]/i
@@ -146,7 +147,10 @@ export function pastillesC(x: ProduitA): string[] {
 
 /** Ligne sous le H1 : « D’après la fiche XGIMI et 4 tests de la presse ». */
 export function sourceLigneC(x: ProduitA, presse: TestPresse[]): string | null {
-  const fiche = x.p.sources.length ? `la fiche ${x.p.marque}` : null
+  // Sources tirées des flux des marchands (Quelle TV choisir) : on le dit, jamais « la fiche <marque> ».
+  const flux = x.p.sources.length > 0 && x.p.sources.every((s) => s.marchand || /flux|feed/i.test(s.label))
+  if (estNl()) return flux ? `Volgens de productfiches van ${x.p.sources.map((s) => s.label.replace(/^Productfiche\s+|\s*\(Awin.*$/gi, '')).join(' en ')}` : x.p.sources.length ? `Volgens de fiche van ${x.p.marque}` : null
+  const fiche = !x.p.sources.length ? null : flux ? `les fiches ${x.p.sources.map((s) => s.label.replace(/^Fiche\s+|\s*\(flux.*$/gi, '')).join(' et ')}` : `la fiche ${x.p.marque}`
   const tests = presse.length ? `${presse.length} test${presse.length > 1 ? 's' : ''} de la presse` : null
   if (fiche && tests) return `D’après ${fiche} et ${tests}`
   if (fiche || tests) return `D’après ${fiche ?? tests}`
@@ -177,6 +181,8 @@ export type Achat = { intro: string; comparaison: string | null }
 
 /** « Faut-il acheter le … ? » : note et rang, puis le prix face au modèle mieux noté et moins cher, s'il existe. */
 export function fautAcheterC(f: FichesSite, x: ProduitA): Achat {
+  const A = profilC().achat
+  if (A) return A(f, x)
   const prix = prixV2(f, x.p)
   const r = rangC(f, x, produitsA(f))
   const notes = r.pairs

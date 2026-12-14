@@ -14,6 +14,7 @@ import { profilC } from './profil'
 import { prixV2 } from './v2'
 import type { SiteC } from './types'
 import { groupesCriteres } from '@/components/gc/Entete'
+import { fx } from '@/lib/i18n/langue'
 
 export type CarteTrouvez = { href: string; label: string; n: number; detail?: string; icone?: string; photo?: string }
 export type OngletTrouvez = { id: string; titre: string; cartes: CarteTrouvez[]; tout: { href: string; label: string } }
@@ -53,7 +54,7 @@ export function ongletsTrouvez(c: SiteC, f: FichesSite): OngletTrouvez[] {
   }
   const prix = pagePrixC(c, f)?.slug
   // « Tout voir » : le classement, avec le nombre qu'il affiche (literie : 13 matelas, pas les 148 produits du catalogue).
-  const liste = { href: `/${c.classement.slug}`, label: `Les ${classes.length} ${c.produit[1]} du classement` }
+  const liste = { href: `/${c.classement.slug}`, label: fx(`Les ${classes.length} ${c.produit[1]} du classement`, `De ${classes.length} ${c.produit[1]} uit de ranglijst`) }
   const out: OngletTrouvez[] = []
   for (const o of choix.slice(0, 3)) {
     if ('marques' in o) {
@@ -67,7 +68,7 @@ export function ongletsTrouvez(c: SiteC, f: FichesSite): OngletTrouvez[] {
           // La page marque liste les modèles notés ; les modèles Amazon sans note n'y sont pas comptés (XGIMI : 10, pas 12).
           return { href: adresseMarqueC(c, m.id), label: m.nom, n: produitsMarqueC(f, m.nom).length, photo: top ? photos(top)[0]?.src : undefined }
         })
-      out.push({ id: 'marque', titre: o.titre ?? 'Marque', cartes, tout: { href: `/${c.indexMarques.slug}`, label: 'Toutes les marques' } })
+      out.push({ id: 'marque', titre: o.titre ?? fx('Marque', 'Merk'), cartes, tout: { href: `/${c.indexMarques.slug}`, label: fx('Toutes les marques', 'Alle merken') } })
       continue
     }
     const g = groupes.find((x) => x.titre === o.groupe)

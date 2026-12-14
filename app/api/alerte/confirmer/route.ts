@@ -10,7 +10,7 @@ import { lignesRecap, nomFichierRecap } from '@/lib/recap/fiche'
 import { pdfRecap } from '@/lib/recap/pdf'
 import { confirmer, noterEnvoi, parJeton, type Abonnement } from '@/lib/server/alertes/base'
 import { guideRecap, rubriqueDe } from '@/lib/server/alertes/demande'
-import { ajouterALaListe, envoyer, siteEmail, suivi, urlSite } from '@/lib/server/alertes/envoi'
+import { ajouterALaListe, envoyer, siteAlertes, siteEmail, suivi, urlSite } from '@/lib/server/alertes/envoi'
 import { marchandPartenaire, produitsAlerte } from '@/lib/server/alertes/produits'
 import { recordEvent } from '@/lib/server/events'
 import { siteActif } from '@/niches'
@@ -26,11 +26,11 @@ export async function GET(request: Request) {
   if (!a) {
     const deja = await parJeton(jeton)
     // Comparatif déjà confirmé : renvoyé seulement s'il n'est jamais parti (adresse encore là), sinon « déjà envoyé ».
-    if (deja && UNIQUES[deja.outil] && deja.confirme_le && !deja.desinscrit_le && deja.site === siteActif.id)
+    if (deja && UNIQUES[deja.outil] && deja.confirme_le && !deja.desinscrit_le && deja.site === siteAlertes())
       return vers(deja.email ? ((await envoyerUnique(deja)) ? UNIQUES[deja.outil]! : 'erreur') : UNIQUES[deja.outil]!)
     return vers(deja?.confirme_le && !deja.desinscrit_le ? 'deja' : 'invalide')
   }
-  if (a.site !== siteActif.id) return vers('invalide')
+  if (a.site !== siteAlertes()) return vers('invalide')
   if (a.lettre && a.email) await ajouterALaListe(a.email, a.outil)
   await recordEvent(request.headers, SIGNUP_EVENT, '/alerte', { source: a.outil, etape: 'confirmation' })
   if (UNIQUES[a.outil]) return vers((await envoyerUnique(a)) ? UNIQUES[a.outil]! : 'erreur')
@@ -52,7 +52,7 @@ async function envoyerFiche(a: Abonnement): Promise<boolean> {
   const fichier = nomFichierRecap(a.cible)
   const m = emailFicheGuide(siteEmail(), { titre, urlGuide: suivi(`/guides/${a.cible}`, 'fiche-guide'), fichier })
   if (!(await envoyer(a.email, m, 'fiche-guide', null, { nom: fichier, contenu: pdfRecap(lignes, `${siteActif.email.expediteur} · ${urlGuide}`) }))) return false
-  await noterEnvoi(siteActif.id, 'fiche-guide', a)
+  await noterEnvoi(siteAlertes(), 'fiche-guide', a)
   return true
 }
 
@@ -76,6 +76,6 @@ async function envoyerComparatif(a: Abonnement): Promise<boolean> {
     urlClassement: suivi(a.page && a.page.startsWith('/') ? a.page : '/', 'comparatif'),
   })
   if (!(await envoyer(a.email, m, 'comparatif', null))) return false
-  await noterEnvoi(siteActif.id, 'comparatif', a)
+  await noterEnvoi(siteAlertes(), 'comparatif', a)
   return true
 }

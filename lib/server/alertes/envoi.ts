@@ -7,6 +7,7 @@ import 'server-only'
  */
 import { getPool } from '@/lib/server/db'
 import { siteActif } from '@/niches'
+import { estNl } from '@/lib/i18n/langue'
 import type { Email, SiteEmail } from '@/lib/alertes/textes'
 
 const API = 'https://api.brevo.com/v3'
@@ -22,14 +23,20 @@ async function ecrireEssai(dossier: string, a: string, m: Email, tag: string, st
   const { mkdir, writeFile } = await import('node:fs/promises')
   const { join } = await import('node:path')
   await mkdir(dossier, { recursive: true })
-  const base = join(dossier, `${new Date().toISOString().replace(/[:.]/g, '-')}-${siteActif.id}-${tag}`)
+  const base = join(dossier, `${new Date().toISOString().replace(/[:.]/g, '-')}-${siteAlertes()}-${tag}`)
   const e = siteActif.email
-  const entete = { de: `${e.expediteur} <${e.adresse}>`, a, sujet: m.sujet, tag: `${siteActif.id}:${tag}`, listUnsubscribe: stop }
+  const entete = { de: `${e.expediteur} <${e.adresse}>`, a, sujet: m.sujet, tag: `${siteAlertes()}:${tag}`, listUnsubscribe: stop }
   await writeFile(`${base}.html`, `<!-- ${JSON.stringify(entete).replace(/--/g, '- -')} -->\n${m.html}\n`)
   await writeFile(`${base}.txt`, `${m.texte}\n`)
   await writeFile(`${base}.json`, `${JSON.stringify(entete, null, 2)}\n`)
   return true
 }
+
+/**
+ * Clé du site dans la base des alertes : un site bilingue (Quelle TV choisir) a une construction par langue, chacune avec
+ * ses abonnés, pour que la tâche de nuit du site NL n'écrive jamais en français (et l'inverse). Site monolingue : son id.
+ */
+export const siteAlertes = () => (estNl() ? `${siteActif.id}-nl` : siteActif.id)
 
 /** Les formulaires s'affichent et les e-mails partent seulement si tout est réglé pour ce site. */
 export function alertesOuvertes(): boolean {
@@ -62,7 +69,7 @@ export async function envoyer(a: string, m: Email, tag: string, stop: string | n
     subject: m.sujet,
     htmlContent: m.html,
     textContent: m.texte,
-    tags: [`${siteActif.id}:${tag}`],
+    tags: [`${siteAlertes()}:${tag}`],
     ...(piece ? { attachment: [{ name: piece.nom, content: piece.contenu.toString('base64') }] } : {}),
     ...(stop ? { headers: { 'List-Unsubscribe': `<${stop}>`, 'List-Unsubscribe-Post': 'List-Unsubscribe=One-Click' } } : {}),
   }
@@ -91,7 +98,7 @@ export async function ajouterALaListe(a: string, source: string): Promise<boolea
     const res = await fetch(`${API}/contacts`, {
       method: 'POST',
       headers: { 'api-key': key, 'content-type': 'application/json', accept: 'application/json' },
-      body: JSON.stringify({ email: a, attributes: { SOURCE: `${siteActif.id}:${source}`.slice(0, 80), OPT_IN: true }, listIds: [liste], updateEnabled: true }),
+      body: JSON.stringify({ email: a, attributes: { SOURCE: `${siteAlertes()}:${source}`.slice(0, 80), OPT_IN: true }, listIds: [liste], updateEnabled: true }),
       cache: 'no-store',
     })
     return res.ok

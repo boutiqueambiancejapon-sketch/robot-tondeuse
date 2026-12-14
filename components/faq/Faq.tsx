@@ -5,6 +5,7 @@
  * Contrôles : tests/unit/faq-h3.test.tsx, scripts/usine/source-check.mjs (« faq-sans-h3 ») et pages-check (« faq-h3 »).
  */
 import type { ReactNode } from 'react'
+import { fx } from '@/lib/i18n/langue'
 
 export type QuestionFaq = {
   q: string
@@ -65,7 +66,7 @@ export function Faq({
   if (!qs.length) return null
   return (
     <section className={classeSection ? `faq ${classeSection}` : 'faq'} aria-labelledby={id}>
-      <h2 id={id}>{titre ?? (sujet ? `Questions fréquentes sur ${sujet}` : 'Questions fréquentes')}</h2>
+      <h2 id={id}>{titre ?? (sujet ? fx(`Questions fréquentes sur ${sujet}`, `Veelgestelde vragen over ${sujet}`) : fx('Questions fréquentes', 'Veelgestelde vragen'))}</h2>
       <FaqQuestions items={qs} classe={classe} />
       {jsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd(qs)).replace(/</g, '\\u003c') }} />}
     </section>

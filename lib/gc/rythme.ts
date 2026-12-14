@@ -12,6 +12,7 @@
  */
 import type { FichesSite } from '@/niches/types'
 import { produitsA, type ProduitA } from '@/lib/ga/donnees'
+import { fx } from '@/lib/i18n/langue'
 
 export type TypeBloc = 'h2' | 'h3' | 'p' | 'liste' | 'tableau' | 'citation' | 'code' | 'jsx'
 export type Bloc = { type: TypeBloc; texte: string }
@@ -187,7 +188,7 @@ export function champGraphe(f: FichesSite, source: string, xs: ProduitA[], impos
 export type OptionsRythme = { produits?: string[]; graphe?: string; reco?: string }
 
 /** Libellé de l'encart du modèle conseillé (jamais « testé » : la note vient du barème des fiches officielles). */
-export const LIBELLE_RECO = 'Le modèle conseillé pour ce guide'
+export const LIBELLE_RECO = fx('Le modèle conseillé pour ce guide', 'Het aanbevolen model voor deze gids')
 
 /** Produits liés au guide : ceux du frontmatter, complétés par les mieux notés de la même catégorie (6 au plus). */
 export function produitsLies(f: FichesSite, ids: string[] = [], n = 6): ProduitA[] {
