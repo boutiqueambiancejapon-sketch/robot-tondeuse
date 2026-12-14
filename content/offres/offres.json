@@ -25,7 +25,7 @@
   },
   "nom:bosch indego m plus 700": {
     "cdiscount": {
-      "prix": 1358.66,
+      "prix": 1359.07,
       "url": "https://www.awin1.com/pclick.php?p=47036608503&a=1112904&m=6948",
       "nom": "Tondeuse robot - BOSCH - Indego M+ 700 - Autotractée - 700 m² - 3 lames",
       "date": "2026-12-14"
@@ -89,7 +89,7 @@
   },
   "nom:einhell freelexo cam plus 600": {
     "cdiscount": {
-      "prix": 539.5,
+      "prix": 539.35,
       "url": "https://www.awin1.com/pclick.php?p=45954150583&a=1112904&m=6948",
       "nom": "Einhell Professional Robot Tondeuse FREELEXO CAM plus 600 PXC (18V 600 m²) Avec Batterie 4 0Ah et Chargeur",
       "date": "2026-12-14"
@@ -97,8 +97,8 @@
   },
   "nom:gardena sileno minimo 250": {
     "cdiscount": {
-      "prix": 357.25,
-      "url": "https://www.awin1.com/pclick.php?p=47020549974&a=1112904&m=6948",
+      "prix": 356.8,
+      "url": "https://www.awin1.com/pclick.php?p=47020291818&a=1112904&m=6948",
       "nom": "GARDENA Tondeuse robot SILENO minimo 250 – Connexion Bluetooth® – Surface tonte max 250m² – Triple lames pivotantes (15201-26)",
       "date": "2026-12-14"
     }
@@ -132,6 +132,14 @@
       "prix": 1299,
       "url": "https://www.awin1.com/pclick.php?p=45239350520&a=1112904&m=6948",
       "nom": "MAMMOTION LUBA Mini 2 AWD 1000 Robot Tondeuse sans fil périphérique Vision IA à triple caméra + NetRTK Pentes 80% Jusqu’à 1000 m²",
+      "date": "2026-12-14"
+    }
+  },
+  "nom:mammotion luba mini 2 awd 1500": {
+    "cdiscount": {
+      "prix": 1499,
+      "url": "https://www.awin1.com/pclick.php?p=45416125021&a=1112904&m=6948",
+      "nom": "MAMMOTION LUBA mini 2 AWD 1500 Robot Tondeuse sans fil périphérique LiDAR 360° & Vision IA - AWD 80% Jusquà 1500 m²",
       "date": "2026-12-14"
     }
   },
