@@ -29,7 +29,7 @@ export function metaMarqueBase(slug: string): Metadata {
   const m = marqueDe(slug)
   if (!m) return {}
   const l = gamme(m, BASE)
-  const titre = titreMarque(m)
+  const titre = titreMarque(m, l.length)
   return {
     title: { absolute: titre },
     description: descriptionMarque(m, l),
@@ -52,7 +52,7 @@ function donnees(m: string): DonneesMarque {
     .sort((a, b) => (noteObjective(b.r).note ?? 0) - (noteObjective(a.r).note ?? 0))
   return {
     marque: m,
-    titre: titreMarque(m),
+    titre: titreMarque(m, l.length),
     publie,
     modifie: dateModifMarque(l, publie),
     reponse: reponse(m, l),

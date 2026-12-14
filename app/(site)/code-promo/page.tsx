@@ -20,7 +20,7 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? `https://${niche.domain}`
 const PATH = '/code-promo'
 const DATE = dateFr(PROMOS_CHECKED_AT)
 const TOTAL = PROMO_BRANDS.reduce((n, b) => n + b.codes.length, 0)
-const TITLE = 'Code promo robot tondeuse : coupons vérifiés par marque'
+const TITLE = 'Code promo robot tondeuse : quelle marque en propose un ?'
 const DESC = TOTAL === 0
   ? `Code promo, coupon ou bon de réduction pour un robot tondeuse : aucun code vérifié au ${DATE}. Les ${PROMO_TONDEUSES.length} marques suivies, les prix chez les marchands et les faux coupons à écarter.`
   : `Code promo, coupon ou bon de réduction pour un robot tondeuse : ${TOTAL} code${TOTAL > 1 ? 's' : ''} contrôlé${TOTAL > 1 ? 's' : ''} au ${DATE}, marque par marque, et les faux coupons à écarter.`

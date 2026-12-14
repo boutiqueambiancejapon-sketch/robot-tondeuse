@@ -181,7 +181,7 @@ export function CadeauQrt() {
         <div className="stack-lg promo-blocs">
           <p className="promo-chapo">{p.chapo}</p>
           <Bref items={p.retenir} />
-          <Liens liens={[{ href: HUB_BF, label: 'Black Friday' }, { href: '/code-promo', label: 'Codes promo' }, { href: '/deals', label: 'Bons plans' }]} />
+          <Liens liens={[{ href: '/meilleur-robot-tondeuse-2026', label: 'Le classement' }, { href: HUB_BF, label: 'Black Friday' }, { href: '/code-promo', label: 'Codes promo' }, { href: '/deals', label: 'Bons plans' }]} />
           <Reponse slug={p.slug} carte={p.carte} question={p.question} reponse={p.reponse} />
           {[...p.budgets.map((g) => ({ ...g, titre: `Idée cadeau : ${g.titre.toLowerCase()}` })), ...p.profils].map((g) => (
             <section key={g.titre} className="stack">

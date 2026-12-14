@@ -18,7 +18,7 @@ import { pagesPromoQrt } from '@/lib/promos-qrt'
 import { BonsPlansParMarque } from '@/components/marque/ToutSurMarqueQrt'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? `https://${niche.domain}`
-const TITLE = 'Bons plans robots tondeuses : les baisses de prix vérifiées'
+const TITLE = 'Bons plans robot tondeuse : quelles baisses sont réelles ?'
 const DESC = 'Les baisses de prix sur les robots tondeuses, affichées seulement avec un relevé daté : prix comparé au plus bas des 30 jours précédents chez le même marchand.'
 
 export const revalidate = 900
