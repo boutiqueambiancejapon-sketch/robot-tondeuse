@@ -40,6 +40,9 @@ const REDIRECTIONS_SITE: Record<string, { source: string; destination: string; p
 const APERCU = process.env.APERCU_BASE && /^\/[a-z0-9-]+$/.test(process.env.APERCU_BASE) ? process.env.APERCU_BASE : undefined
 
 const nextConfig: NextConfig = {
+  // Une page lente ne fait plus jamais échouer une mise en ligne (propriétaire, 14/12/2026 : « plus possible de bloquer sur
+  // des conneries comme ça ») : 5 minutes par page au lieu de 60 s. La lenteur se corrige à part, sans bloquer les sites.
+  staticPageGenerationTimeout: 300,
   // Deux constructions du même site bilingue côte à côte (Quelle TV choisir : .next = FR, .next-nl = NL), 13/12/2026.
   ...(process.env.NEXT_DIST_DIR ? { distDir: process.env.NEXT_DIST_DIR } : {}),
   ...(APERCU ? { basePath: APERCU } : {}),
