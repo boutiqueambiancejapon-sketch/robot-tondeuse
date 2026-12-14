@@ -611,6 +611,70 @@
   ]
  },
  {
+  "id": "hisense-u79se-55",
+  "marque": "Hisense",
+  "modele": "U79SE 55 pouces",
+  "categorie": "tv",
+  "caracteristiques": {
+   "serie": "U79SE",
+   "taille_po": 55,
+   "diagonale_cm": 139.7,
+   "largeur_ecran_cm": 121.8,
+   "hauteur_ecran_cm": 68.5,
+   "techno": "led",
+   "definition": "4K",
+   "annee": 2026,
+   "ambilight": null,
+   "reference": null,
+   "frequence_hz": null,
+   "luminosite_nits": null,
+   "hdmi21": null
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": null,
+  "sources": [
+   {
+    "label": "Fiche Coolblue",
+    "url": "https://www.coolblue.be/fr/produit/979156/hisense-uled-55-u79se-2026.html",
+    "lu_le": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "hisense-u79se-65",
+  "marque": "Hisense",
+  "modele": "U79SE 65 pouces",
+  "categorie": "tv",
+  "caracteristiques": {
+   "serie": "U79SE",
+   "taille_po": 65,
+   "diagonale_cm": 165.1,
+   "largeur_ecran_cm": 143.9,
+   "hauteur_ecran_cm": 80.9,
+   "techno": "led",
+   "definition": "4K",
+   "annee": 2026,
+   "ambilight": null,
+   "reference": null,
+   "frequence_hz": null,
+   "luminosite_nits": null,
+   "hdmi21": null
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": null,
+  "sources": [
+   {
+    "label": "Fiche Coolblue",
+    "url": "https://www.coolblue.be/fr/produit/979157/hisense-uled-65-u79se-2026.html",
+    "lu_le": "2026-12-14"
+   }
+  ]
+ },
+ {
   "id": "hisense-u79se-75",
   "marque": "Hisense",
   "modele": "U79SE 75 pouces",
@@ -670,6 +734,38 @@
    {
     "label": "Fiche Coolblue",
     "url": "https://www.coolblue.be/fr/produit/979159/hisense-uled-85-u79se-2026.html",
+    "lu_le": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "hisense-u79s-pro-55",
+  "marque": "Hisense",
+  "modele": "U79S Pro 55 pouces",
+  "categorie": "tv",
+  "caracteristiques": {
+   "serie": "U79S Pro",
+   "taille_po": 55,
+   "diagonale_cm": 139.7,
+   "largeur_ecran_cm": 121.8,
+   "hauteur_ecran_cm": 68.5,
+   "techno": "led",
+   "definition": "4K",
+   "annee": 2026,
+   "ambilight": null,
+   "reference": null,
+   "frequence_hz": null,
+   "luminosite_nits": null,
+   "hdmi21": null
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": null,
+  "sources": [
+   {
+    "label": "Fiche Coolblue",
+    "url": "https://www.coolblue.be/fr/produit/979161/hisense-uled-55-u79s-pro-2026.html",
     "lu_le": "2026-12-14"
    }
   ]
@@ -1816,6 +1912,11 @@
   "asin": null,
   "sources": [
    {
+    "label": "Fiche Coolblue",
+    "url": "https://www.coolblue.be/fr/produit/977589/lg-oled-evo-83-g6-2026.html",
+    "lu_le": "2026-12-14"
+   },
+   {
     "label": "Fiche Vanden Borre",
     "url": "https://www.vandenborre.be/fr/tv-lcd-led-oled/oled83g67lw-2026",
     "lu_le": "2026-12-14"
@@ -1850,6 +1951,38 @@
    {
     "label": "Fiche Vanden Borre",
     "url": "https://www.vandenborre.be/fr/tv-lcd-led-oled/43lb65006la-2026",
+    "lu_le": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "lg-lr60006-32",
+  "marque": "LG",
+  "modele": "LR60006 32 pouces",
+  "categorie": "tv",
+  "caracteristiques": {
+   "serie": "LR60006",
+   "taille_po": 32,
+   "diagonale_cm": 81.3,
+   "largeur_ecran_cm": 70.8,
+   "hauteur_ecran_cm": 39.8,
+   "techno": "led",
+   "definition": "4K",
+   "annee": 2026,
+   "ambilight": null,
+   "reference": null,
+   "frequence_hz": null,
+   "luminosite_nits": null,
+   "hdmi21": null
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": null,
+  "sources": [
+   {
+    "label": "Fiche Coolblue",
+    "url": "https://www.coolblue.be/fr/produit/985942/lg-led-32-lr60006-2026.html",
     "lu_le": "2026-12-14"
    }
   ]
@@ -3812,38 +3945,6 @@
   ]
  },
  {
-  "id": "philips-oled761-55",
-  "marque": "Philips",
-  "modele": "OLED761 55 pouces",
-  "categorie": "tv",
-  "caracteristiques": {
-   "serie": "OLED761",
-   "taille_po": 55,
-   "diagonale_cm": 139.7,
-   "largeur_ecran_cm": 121.8,
-   "hauteur_ecran_cm": 68.5,
-   "techno": "oled",
-   "definition": "4K",
-   "annee": 2026,
-   "ambilight": "oui",
-   "reference": "55OLED761/12",
-   "frequence_hz": 120,
-   "luminosite_nits": null,
-   "hdmi21": null
-  },
-  "prix_eur": null,
-  "prix_lu_le": null,
-  "prix_source": null,
-  "asin": null,
-  "sources": [
-   {
-    "label": "Fiche Vanden Borre",
-    "url": "https://www.vandenborre.be/fr/tv-lcd-led-oled/55oled761-12-2026",
-    "lu_le": "2026-12-14"
-   }
-  ]
- },
- {
   "id": "philips-oled761-65",
   "marque": "Philips",
   "modele": "OLED761 65 pouces",
@@ -3986,10 +4087,10 @@
    "definition": "4K",
    "annee": 2026,
    "ambilight": "oui",
-   "reference": "42OLED811/12",
-   "frequence_hz": 165,
-   "luminosite_nits": 2500,
-   "hdmi21": 4
+   "reference": null,
+   "frequence_hz": null,
+   "luminosite_nits": null,
+   "hdmi21": null
   },
   "prix_eur": null,
   "prix_lu_le": null,
@@ -3999,11 +4100,6 @@
    {
     "label": "Fiche Coolblue",
     "url": "https://www.coolblue.be/fr/produit/981669/philips-ambilight-42-oled811-2026.html",
-    "lu_le": "2026-12-14"
-   },
-   {
-    "label": "Fiche Vanden Borre",
-    "url": "https://www.vandenborre.be/fr/tv-lcd-led-oled/42oled811-12-2026",
     "lu_le": "2026-12-14"
    }
   ]
@@ -4206,38 +4302,6 @@
    {
     "label": "Fiche Vanden Borre",
     "url": "https://www.vandenborre.be/fr/tv-lcd-led-oled/48oled911-12-2026",
-    "lu_le": "2026-12-14"
-   }
-  ]
- },
- {
-  "id": "philips-oled911-55",
-  "marque": "Philips",
-  "modele": "OLED911 55 pouces",
-  "categorie": "tv",
-  "caracteristiques": {
-   "serie": "OLED911",
-   "taille_po": 55,
-   "diagonale_cm": 139.7,
-   "largeur_ecran_cm": 121.8,
-   "hauteur_ecran_cm": 68.5,
-   "techno": "oled",
-   "definition": "4K",
-   "annee": 2026,
-   "ambilight": "oui",
-   "reference": "55OLED911/12",
-   "frequence_hz": 165,
-   "luminosite_nits": null,
-   "hdmi21": "oui"
-  },
-  "prix_eur": null,
-  "prix_lu_le": null,
-  "prix_source": null,
-  "asin": null,
-  "sources": [
-   {
-    "label": "Fiche Vanden Borre",
-    "url": "https://www.vandenborre.be/fr/tv-lcd-led-oled/55oled911-12-2026",
     "lu_le": "2026-12-14"
    }
   ]
@@ -6668,6 +6732,38 @@
   ]
  },
  {
+  "id": "samsung-qn80h-75",
+  "marque": "Samsung",
+  "modele": "QN80H 75 pouces",
+  "categorie": "tv",
+  "caracteristiques": {
+   "serie": "QN80H",
+   "taille_po": 75,
+   "diagonale_cm": 190.5,
+   "largeur_ecran_cm": 166.0,
+   "hauteur_ecran_cm": 93.4,
+   "techno": "mini-led",
+   "definition": "4K",
+   "annee": 2026,
+   "ambilight": null,
+   "reference": null,
+   "frequence_hz": null,
+   "luminosite_nits": null,
+   "hdmi21": null
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": null,
+  "sources": [
+   {
+    "label": "Fiche Coolblue",
+    "url": "https://www.coolblue.be/fr/produit/978760/samsung-neo-qled-75-qn80h-2026.html",
+    "lu_le": "2026-12-14"
+   }
+  ]
+ },
+ {
   "id": "samsung-qn80h-85",
   "marque": "Samsung",
   "modele": "QN80H 85 pouces",
@@ -7530,6 +7626,38 @@
   ]
  },
  {
+  "id": "samsung-s90h-42",
+  "marque": "Samsung",
+  "modele": "S90H 42 pouces",
+  "categorie": "tv",
+  "caracteristiques": {
+   "serie": "S90H",
+   "taille_po": 42,
+   "diagonale_cm": 106.7,
+   "largeur_ecran_cm": 93.0,
+   "hauteur_ecran_cm": 52.3,
+   "techno": "oled",
+   "definition": "4K",
+   "annee": 2026,
+   "ambilight": null,
+   "reference": null,
+   "frequence_hz": null,
+   "luminosite_nits": null,
+   "hdmi21": null
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": null,
+  "sources": [
+   {
+    "label": "Fiche Coolblue",
+    "url": "https://www.coolblue.be/fr/produit/978723/samsung-oled-42-s90h-2026.html",
+    "lu_le": "2026-12-14"
+   }
+  ]
+ },
+ {
   "id": "samsung-s90h-48",
   "marque": "Samsung",
   "modele": "S90H 48 pouces",
@@ -8212,6 +8340,11 @@
   "prix_source": null,
   "asin": null,
   "sources": [
+   {
+    "label": "Fiche Coolblue",
+    "url": "https://www.coolblue.be/fr/produit/978782/samsung-65-the-frame-pro-2026.html",
+    "lu_le": "2026-12-14"
+   },
    {
     "label": "Fiche Vanden Borre",
     "url": "https://www.vandenborre.be/fr/tv-lcd-led-oled/tf-pro-v-65ls03hw-2026",
@@ -9058,6 +9191,11 @@
   "asin": null,
   "sources": [
    {
+    "label": "Fiche Coolblue",
+    "url": "https://www.coolblue.be/fr/produit/977093/sony-bravia-3-ii-led-50-2026.html",
+    "lu_le": "2026-12-14"
+   },
+   {
     "label": "Fiche Vanden Borre",
     "url": "https://www.vandenborre.be/fr/tv-lcd-led-oled/k50xr39m2pb-2026",
     "lu_le": "2026-12-14"
@@ -9748,6 +9886,70 @@
   ]
  },
  {
+  "id": "tcl-80l-65",
+  "marque": "TCL",
+  "modele": "80L 65 pouces",
+  "categorie": "tv",
+  "caracteristiques": {
+   "serie": "80L",
+   "taille_po": 65,
+   "diagonale_cm": 165.1,
+   "largeur_ecran_cm": 143.9,
+   "hauteur_ecran_cm": 80.9,
+   "techno": "mini-led",
+   "definition": "4K",
+   "annee": 2026,
+   "ambilight": null,
+   "reference": null,
+   "frequence_hz": null,
+   "luminosite_nits": null,
+   "hdmi21": null
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": null,
+  "sources": [
+   {
+    "label": "Fiche Coolblue",
+    "url": "https://www.coolblue.be/fr/produit/978455/tcl-sqd-mini-led-65-80l-2026.html",
+    "lu_le": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "tcl-80l-75",
+  "marque": "TCL",
+  "modele": "80L 75 pouces",
+  "categorie": "tv",
+  "caracteristiques": {
+   "serie": "80L",
+   "taille_po": 75,
+   "diagonale_cm": 190.5,
+   "largeur_ecran_cm": 166.0,
+   "hauteur_ecran_cm": 93.4,
+   "techno": "mini-led",
+   "definition": "4K",
+   "annee": 2026,
+   "ambilight": null,
+   "reference": null,
+   "frequence_hz": null,
+   "luminosite_nits": null,
+   "hdmi21": null
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": null,
+  "sources": [
+   {
+    "label": "Fiche Coolblue",
+    "url": "https://www.coolblue.be/fr/produit/978454/tcl-sqd-mini-led-75-80l-2026.html",
+    "lu_le": "2026-12-14"
+   }
+  ]
+ },
+ {
   "id": "tcl-80l-85",
   "marque": "TCL",
   "modele": "80L 85 pouces",
@@ -10398,6 +10600,38 @@
   ]
  },
  {
+  "id": "tcl-c89l-98",
+  "marque": "TCL",
+  "modele": "C89L 98 pouces",
+  "categorie": "tv",
+  "caracteristiques": {
+   "serie": "C89L",
+   "taille_po": 98,
+   "diagonale_cm": 248.9,
+   "largeur_ecran_cm": 217.0,
+   "hauteur_ecran_cm": 122.0,
+   "techno": "mini-led",
+   "definition": "4K",
+   "annee": 2026,
+   "ambilight": null,
+   "reference": null,
+   "frequence_hz": null,
+   "luminosite_nits": null,
+   "hdmi21": null
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": null,
+  "sources": [
+   {
+    "label": "Fiche Coolblue",
+    "url": "https://www.coolblue.be/fr/produit/978443/tcl-sqd-mini-led-98-c89l-2026.html",
+    "lu_le": "2026-12-14"
+   }
+  ]
+ },
+ {
   "id": "tcl-msqled85l-75",
   "marque": "TCL",
   "modele": "MSQLED85L 75 pouces",
@@ -10425,6 +10659,38 @@
    {
     "label": "Fiche Vanden Borre",
     "url": "https://www.vandenborre.be/fr/tv-lcd-led-oled/75msqled85k-2026",
+    "lu_le": "2026-12-14"
+   }
+  ]
+ },
+ {
+  "id": "tcl-p6l-55",
+  "marque": "TCL",
+  "modele": "P6L 55 pouces",
+  "categorie": "tv",
+  "caracteristiques": {
+   "serie": "P6L",
+   "taille_po": 55,
+   "diagonale_cm": 139.7,
+   "largeur_ecran_cm": 121.8,
+   "hauteur_ecran_cm": 68.5,
+   "techno": "led",
+   "definition": "4K",
+   "annee": 2026,
+   "ambilight": null,
+   "reference": null,
+   "frequence_hz": null,
+   "luminosite_nits": null,
+   "hdmi21": "oui"
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": null,
+  "sources": [
+   {
+    "label": "Fiche Coolblue",
+    "url": "https://www.coolblue.be/fr/produit/978479/tcl-led-55-p6l-2026.html",
     "lu_le": "2026-12-14"
    }
   ]
@@ -10614,6 +10880,11 @@
   "prix_source": null,
   "asin": null,
   "sources": [
+   {
+    "label": "Fiche Coolblue",
+    "url": "https://www.coolblue.be/fr/produit/978473/tcl-qled-65-p79l-2026.html",
+    "lu_le": "2026-12-14"
+   },
    {
     "label": "Fiche Vanden Borre",
     "url": "https://www.vandenborre.be/fr/tv-lcd-led-oled/65p79l-2026",
