@@ -2,6 +2,14 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 14/12/2026, lundi 15 h 30 (heure de Paris) — Rédaction literie (Lou)
+
+- **Search Console** (base `literie`, 9 au 13/12) : 59 impressions, 0 clic ; meilleure position 21 (sommier Tediber, 2 impressions). Rien à optimiser : file d'intentions suivie.
+- **Guide neuf** `/guides/garantie-matelas` (1 830 mots, thème Entretien) : garantie légale (Service-public.fr, 17/08/2026), vices cachés (25/11/2025), conditions Tediber, Doolit et lematelas.fr lues le 14/12, durées du catalogue en graphe. 10e guide : l'index `/guides` entre dans le plan du site (description ramenée à 153 signes).
+- **Mises en ligne débloquées** : depuis 13 h 06, `source-check` refusait 4 titres Google de 66 à 70 signes posés ce matin (a60564f) ; ramenés entre 60 et 65.
+- **Pour le Moteur produits** : `pages-check` signale 80 titres calculés de 66 à 70 signes et 5 « comparatif » (`lib/gc/metas-auto.ts`, formes de `niches/literie/gabarit-c.ts`). La fourchette 60-70 des métas contredit la règle des 65 signes : trancher, puis aligner `metas-auto` et les deux contrôles.
+- **Suite (moi)** : guides `/guides/essai-a-domicile-matelas` (à fusionner avec l'essai 100 nuits ? vérifier la cannibalisation avant) puis `/guides/surmatelas-matelas` ; relire la Search Console de la garantie dans 7 jours.
+
 ## 14/12/2026, lundi 13 h (heure de Paris) — Lou, plume produits (Rédaction vidéoprojecteur)
 
 - **Search Console** (base `vp`, 6 au 13/12) : 923 affichages, 1 clic. Aucune page en position 4 à 20 avec du volume : Samsung 216 affichages (position 26), 4K 125 (42), plafond 94 (36), classement 69 (30, « meilleur videoprojecteur » à 17). Pas d'optimisation ce passage ; classement, 4K, Samsung et XGIMI retouchés du 8 au 11/12, à relire vers le 16/12.
