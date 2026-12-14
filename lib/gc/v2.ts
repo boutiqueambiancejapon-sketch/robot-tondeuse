@@ -22,6 +22,8 @@ export type OffreV2 = Enseigne & { heure: string | null }
 const PARIS = { timeZone: 'Europe/Paris' } as const
 /** « 13 h 00 » à partir d'un relevé ISO. */
 export const heureFr = (iso: string) => (estNl() ? `${formatDate('nl-BE', { ...PARIS, hour: '2-digit', minute: '2-digit' }).format(new Date(iso)).replace(':', '.')} u` : formatDate('fr-FR', { ...PARIS, hour: 'numeric', minute: '2-digit' }).format(new Date(iso)).replace(':', ' h '))
+/** Jour à Paris (AAAA-MM-JJ) d'un instant ISO. */
+export const jourParis = (iso: string) => formatDate('en-CA', { ...PARIS, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(iso))
 /** « 02/12 » (jour et mois) d'une date ISO. */
 export const jourFr = (iso: string) => iso.slice(0, 10).split('-').reverse().slice(0, 2).join('/')
 
@@ -29,7 +31,8 @@ export function offresV2(f: FichesSite, p: ProduitCatalogue): OffreV2[] {
   return enseignes(p).map((e) => {
     const h = f.heures?.[e.marchand]
     const memeJour = h && e.date && h.slice(0, 10) === e.date.slice(0, 10)
-    return { ...e, heure: e.prix !== null && memeJour ? heureFr(h) : null }
+    // Jour et heure à Paris tous les deux : le relevé de 23 h 09 UTC s'affiche « 15/12 à 0 h 09 », jamais « 14/12 à 0 h 09 ».
+    return { ...e, ...(e.prix !== null && memeJour ? { date: jourParis(h), heure: heureFr(h) } : { heure: null }) }
   })
 }
 export const avecPrix = (o: OffreV2[]) => o.filter((x) => x.prix !== null)
