@@ -8,6 +8,7 @@ import type { FichesSite, ProduitCatalogue } from '../types'
 import { Photo } from '@/components/gc/Ambiance'
 import { Zap } from '@/components/tv-be/Zap'
 import { euros } from '@/lib/ga/format'
+import { toGo } from '@/lib/go'
 import { produitsA } from '@/lib/ga/donnees'
 import { fourchettePour } from './recul'
 import { L, duelEnseignes, jourFr, moinsChere, nb, nl, prixJour, technoCle } from './outils'
@@ -16,13 +17,24 @@ import { photoTv } from './photos'
 
 const QLED_OLED = L('/qled-ou-oled', '/oled-of-qled')
 
+/** Bouton marchand des cartes de l'accueil (propriétaire, 14/12/2026 : aucune carte produit sans bouton) : /go/ suivi, rel sponsored. */
+export function Achat({ url, marchand }: { url: string | null | undefined; marchand: string }) {
+  const go = toGo(url)
+  if (!go) return null
+  return (
+    <a className="btn btn-achat tvh-achat" rel="sponsored nofollow noopener" target="_blank" href={go}>
+      {L(`Voir chez ${marchand}`, `Bekijk bij ${marchand}`)}
+    </a>
+  )
+}
+
 export function Scenes({ f }: { f: FichesSite }) {
   const [min2, max2] = fourchettePour(2).map((x) => Math.round(x))
   const scenes = [
-    { photo: photoTv('film'), pose: 'clin', titre: L('Le film du samedi, lumières éteintes', 'Zaterdagavond een film, met het licht uit'), texte: L('Dans le noir, un écran OLED éteint chaque point de l’image un par un : les noirs restent noirs, même pendant le générique.', 'In het donker zet een OLED-scherm elk beeldpunt apart uit: zwart blijft echt zwart, ook tijdens de aftiteling.'), offre: moinsChere(f, (p) => technoCle(p) === 'oled' && nb(p, 'taille_po') === 55), taille: 55, lien: [L('/tv-oled', '/oled-tv'), L('Les TV OLED', 'De OLED-tv’s')] },
-    { photo: photoTv('match'), pose: 'sourit', titre: L('Le match du dimanche, en plein après-midi', 'De match op zondagnamiddag, met de zon binnen'), texte: L('Le soleil arrive sur l’écran et la pelouse devient grise. Un Mini-LED envoie bien plus de lumière : l’image résiste aux grandes fenêtres.', 'De zon valt op het scherm en het veld wordt grijs. Een Mini-LED-tv geeft veel meer licht, zodat het beeld het haalt tegen grote ramen.'), offre: moinsChere(f, (p) => technoCle(p) === 'mini-led' && nb(p, 'taille_po') === 65), taille: 65, lien: [L('/tv-mini-led', '/mini-led-tv'), L('Les TV Mini-LED', 'De Mini-LED-tv’s')] },
-    { photo: photoTv('petit-salon'), pose: 'metre', titre: L('Un petit salon, le canapé à 2 mètres', 'Een kleine living, de zetel op 2 meter'), texte: L(`À 2 m, un écran de ${min2} à ${max2} pouces remplit bien le regard. Au-delà, on tourne la tête pour suivre le ballon d’un but à l’autre.`, `Op 2 meter vult een scherm van ${min2} tot ${max2} inch mooi uw blikveld. Groter, en u draait uw hoofd om de bal van doel tot doel te volgen.`), offre: moinsChere(f, (p) => nb(p, 'taille_po') === 55), taille: 55, lien: [L('/tv-55-pouces', '/tv-55-inch'), L('Les TV 55 pouces', 'De 55 inch-tv’s')] },
-    { photo: photoTv('famille'), pose: 'loupe', titre: L('La TV de toute la famille, sans se ruiner', 'Eén tv voor het hele gezin, zonder de spaarpot leeg te halen'), texte: L('Dessins animés le matin, journal le soir, console le week-end : un QLED garde des couleurs vives et supporte les longues journées allumé.', 'Tekenfilms ’s ochtends, het nieuws ’s avonds, de console in het weekend: een QLED-tv houdt de kleuren fel en kan lange dagen aan blijven.'), offre: moinsChere(f, (p) => technoCle(p) === 'qled' && nb(p, 'taille_po') === 65), taille: 65, lien: [L('/tv-qled', '/qled-tv'), L('Les TV QLED', 'De QLED-tv’s')] },
+    { photo: photoTv('film'), pose: 'clin', titre: L('Le film du samedi, lumières éteintes', 'Zaterdagavond een film, met het licht uit'), texte: L('Dans le noir, un écran OLED éteint chaque point de l’image un par un : les noirs restent noirs, même pendant le générique.', 'In het donker zet een OLED-scherm elk beeldpunt apart uit: zwart blijft echt zwart, ook tijdens de aftiteling.'), offre: moinsChere(f, (p) => technoCle(p) === 'oled' && nb(p, 'taille_po') === 55), taille: 55, quoi: 'OLED', lien: [L('/tv-oled', '/oled-tv'), L('Les TV OLED', 'De OLED-tv’s')] },
+    { photo: photoTv('match'), pose: 'sourit', titre: L('Le match du dimanche, en plein après-midi', 'De match op zondagnamiddag, met de zon binnen'), texte: L('Le soleil arrive sur l’écran et la pelouse devient grise. Un Mini-LED envoie bien plus de lumière : l’image résiste aux grandes fenêtres.', 'De zon valt op het scherm en het veld wordt grijs. Een Mini-LED-tv geeft veel meer licht, zodat het beeld het haalt tegen grote ramen.'), offre: moinsChere(f, (p) => technoCle(p) === 'mini-led' && nb(p, 'taille_po') === 65), taille: 65, quoi: 'Mini-LED', lien: [L('/tv-mini-led', '/mini-led-tv'), L('Les TV Mini-LED', 'De Mini-LED-tv’s')] },
+    { photo: photoTv('petit-salon'), pose: 'metre', titre: L('Un petit salon, le canapé à 2 mètres', 'Een kleine living, de zetel op 2 meter'), texte: L(`À 2 m, un écran de ${min2} à ${max2} pouces remplit bien le regard. Au-delà, on tourne la tête pour suivre le ballon d’un but à l’autre.`, `Op 2 meter vult een scherm van ${min2} tot ${max2} inch mooi uw blikveld. Groter, en u draait uw hoofd om de bal van doel tot doel te volgen.`), offre: moinsChere(f, (p) => nb(p, 'taille_po') === 55), taille: 55, quoi: '', lien: [L('/tv-55-pouces', '/tv-55-inch'), L('Les TV 55 pouces', 'De 55 inch-tv’s')] },
+    { photo: photoTv('famille'), pose: 'loupe', titre: L('La TV de toute la famille, sans se ruiner', 'Eén tv voor het hele gezin, zonder de spaarpot leeg te halen'), texte: L('Dessins animés le matin, journal le soir, console le week-end : un QLED garde des couleurs vives et supporte les longues journées allumé.', 'Tekenfilms ’s ochtends, het nieuws ’s avonds, de console in het weekend: een QLED-tv houdt de kleuren fel en kan lange dagen aan blijven.'), offre: moinsChere(f, (p) => technoCle(p) === 'qled' && nb(p, 'taille_po') === 65), taille: 65, quoi: 'QLED', lien: [L('/tv-qled', '/qled-tv'), L('Les TV QLED', 'De QLED-tv’s')] },
   ]
   return (
     <section className="tvh-scenes" aria-labelledby="tvh-scenes-t">
@@ -39,9 +51,12 @@ export function Scenes({ f }: { f: FichesSite }) {
               <h3>{s.titre}</h3>
               <p>{s.texte}</p>
               {s.offre ? (
-                <p className="tvh-scene-prix">
-                  {L(`La moins chère en ${s.taille} pouces aujourd’hui :`, `Vandaag de goedkoopste in ${s.taille} inch:`)} <Link href={s.offre.x.href}>{s.offre.x.nom}</Link>, <b>{euros(s.offre.prix)}</b> {L(`chez ${s.offre.marchand}`, `bij ${s.offre.marchand}`)}
-                </p>
+                <div className="tvh-scene-prix">
+                  <p>
+                    {L(`La TV ${s.quoi ? `${s.quoi} ` : ''}${s.taille} pouces la moins chère aujourd’hui :`, `Vandaag de goedkoopste ${s.quoi ? `${s.quoi}-tv` : 'tv'} in ${s.taille} inch:`)} <Link href={s.offre.x.href}>{s.offre.x.nom}</Link>, <b>{euros(s.offre.prix)}</b> {L(`chez ${s.offre.marchand}`, `bij ${s.offre.marchand}`)}
+                  </p>
+                  <Achat url={s.offre.url} marchand={s.offre.marchand} />
+                </div>
               ) : null}
               <Link className="tvh-lien" href={s.lien[0]!}>{s.lien[1]}</Link>
             </li>
@@ -160,6 +175,7 @@ export function Duel({ f, alertes }: { f: FichesSite; alertes: boolean }) {
             {alertes ? L(' Une alerte vous prévient d’une baisse.', ' Een prijsalarm verwittigt u als de prijs zakt.') : ''}
           </p>
         </div>
+        <Achat url={gros.cb < gros.vb ? gros.cbUrl : gros.vbUrl} marchand={moinsCher} />
       </div>
     </section>
   )

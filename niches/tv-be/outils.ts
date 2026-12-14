@@ -31,7 +31,7 @@ export const moinsChere = (f: FichesSite, ok: (p: ProduitCatalogue) => boolean) 
   const x = produitsA(f).filter((y) => ok(y.p) && prixJour(y.p) !== null).sort((a, b) => prixJour(a.p)! - prixJour(b.p)!)[0]
   if (!x) return null
   const o = trierEnseignes([...(x.p.offres ?? [])].filter((y) => y.prix > 0))[0]!
-  return { x, prix: o.prix, marchand: o.marchand }
+  return { x, prix: o.prix, marchand: o.marchand, url: o.url }
 }
 
 /** TV vendues dans les deux enseignes, prix du même relevé : base du duel et des écarts du temps fort. */
@@ -39,5 +39,5 @@ export const duelEnseignes = (f: FichesSite) =>
   produitsA(f).flatMap((x) => {
     const cb = (x.p.offres ?? []).find((o) => o.marchand === 'Coolblue' && o.prix > 0)
     const vb = (x.p.offres ?? []).find((o) => o.marchand === 'Vanden Borre' && o.prix > 0)
-    return cb && vb ? [{ x, cb: cb.prix, vb: vb.prix, date: cb.date ?? vb.date }] : []
+    return cb && vb ? [{ x, cb: cb.prix, vb: vb.prix, cbUrl: cb.url, vbUrl: vb.url, date: cb.date ?? vb.date }] : []
   })

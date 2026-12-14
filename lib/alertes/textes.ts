@@ -232,7 +232,7 @@ export function emailAlertePrix(
       titre: nl ? 'De prijs zakte onder uw drempel' : 'Le prix est passé sous votre seuil',
       carte: { nom: p.nom, photo: p.photo, prix: p.prix, marchand: p.marchand, date: p.date, avant: p.avant, seuil: p.seuil },
       bouton: { texte: nl ? `Bekijk het aanbod ${chez(p.marchand)}` : `Voir l’offre ${chez(p.marchand)}`, url: p.urlOffre },
-      lien: { texte: nl ? 'De fiche: andere prijzen en kenmerken' : 'Sa fiche : note et autres prix', url: p.urlFiche },
+      lien: { texte: nl ? 'De fiche: andere prijzen en kenmerken' : 'Sa fiche : autres prix et caractéristiques', url: p.urlFiche },
       apres: [verifier(), ...(p.partenaire ? [mentionPartenaire([p.marchand]) as string] : [])],
     },
     [nl ? 'Dit alarm vertrekt maar één keer: het is nu gestopt.' : 'Cette alerte ne part qu’une fois : elle est maintenant arrêtée.'],
