@@ -2,6 +2,14 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 14/12/2026, lundi (nuit, heure de Paris) — Architecte produits (Inès)
+
+- **Pages publiées depuis le 7/12** : 3 guides d'hivernage par marque (Worx, Mammotion, Navimow), 3 pages promo (Mammotion, Navimow, Husqvarna), `/idee-cadeau-robot-tondeuse` et 12 pages `/black-friday-<marque>`. Toutes reliées (10 à 125 liens entrants hors menu). Les 10 « orphelines » `/black-friday-robot-tondeuse/<marque>` sont des 308 vers les nouvelles adresses ; Bosch et Yard Force restent à l'ancienne adresse (moins de 3 notés), reliées depuis `/deals` et la page cadeau.
+- **Contrôles** : 56 avis tous reliés à un classement, 64 duels tous dans `/comparatifs`, aucun lien sortant non affilié (les `m.media-amazon.com` sont des images préchargées).
+- **Fait** : la page cadeau mène au classement (pastille « Le classement ») ; l'accueil cite la page cadeau en décembre et le guide d'hivernage de novembre à février (bloc saison, `components/v2/home/HomeMore.tsx`, règle de l'accueil du 13/12).
+- **Titres Google** : 49 hors règle sur 351 pages ; 10 corrigés (`/deals`, `/code-promo`, `/black-friday-robot-tondeuse`, 4 pages marque de la base avec le nombre de modèles, prix à viser au Black Friday, batterie Husqvarna, jardin ombragé). Restent 17 `/code-promo/<marque>` (un seul gabarit) et des guides d'entretien.
+- **Pour la Rédaction QRT** : `/meilleur-robot-tondeuse` (« lequel choisir pour votre jardin ? ») et `/meilleur-robot-tondeuse-2026` (« top 10 ») visent la même requête : choisir laquelle garde l'intention, l'autre renvoie vers elle.
+
 ## 13/12/2026, dimanche 11 h (heure de Paris) — Lou, plume produits (proposition validée par le propriétaire)
 
 - **Fait** : TCL C2 GO ajouté au catalogue vidéoprojecteur (31 modèles). Fiche officielle TCL lue le 13/12 (page globale en anglais, onglet des caractéristiques ; la page française n'existe pas encore) : 350 lumens ISO, 1080p, 40 à 150 pouces, 10 W, 26 dB au plus, 1,85 kg, Google TV. ASIN B0HNJPJ273 vérifié sur le titre amazon.fr ; prix du relevé Amazon du 12/12 : 299,99 €.

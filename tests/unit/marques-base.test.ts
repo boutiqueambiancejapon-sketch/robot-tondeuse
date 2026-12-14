@@ -13,6 +13,7 @@ describe('pages marque de la base', () => {
   it('adresse sans accent ni espace', () => {
     expect(slugMarque('Segway Navimow')).toBe('robot-tondeuse-segway-navimow')
     expect(titreMarque('Kress')).toBe('Robot tondeuse Kress : avis et gamme')
+    expect(titreMarque('Kress', 7)).toBe('Robot tondeuse Kress : 7 modèles, lequel choisir ?')
   })
 
   it('chaque marque publiée a au moins 3 modèles et aucune page /choisir', () => {

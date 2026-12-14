@@ -16,7 +16,8 @@ const prixDe = (l: RobotBase[]) => bornes(l.map((r) => r.prix_eur).filter((x): x
 const surfacesDe = (l: RobotBase[]) => bornes(l.map((r) => r.surface_m2).filter((x): x is number => Boolean(x)))
 const date = (l: RobotBase[]) => l.map((r) => r.prix_lu_le ?? r.sources?.[0]?.lu_le ?? '').filter(Boolean).sort().at(-1) ?? ''
 
-export const titreMarque = (marque: string) => `Robot tondeuse ${marque} : avis et gamme`
+export const titreMarque = (marque: string, n?: number) =>
+  n ? `Robot tondeuse ${marque} : ${n} modèles, lequel choisir ?` : `Robot tondeuse ${marque} : avis et gamme`
 
 export function descriptionMarque(marque: string, l: RobotBase[]): string {
   const p = prixDe(l)

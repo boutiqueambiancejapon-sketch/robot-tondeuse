@@ -23,7 +23,7 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? `https://${niche.domain}`
 const PATH = '/black-friday-robot-tondeuse'
 const DATE = dateFr(PROMOS_CHECKED_AT)
 const BF = dateFr(BLACK_FRIDAY.date)
-const TITLE = 'Black Friday robot tondeuse : offres vérifiées par marque'
+const TITLE = 'Black Friday robot tondeuse : quelles offres par marque ?'
 const FAQ = faqBlackFriday(BF, dateFr(BLACK_FRIDAY.cyberMonday))
 
 export const revalidate = 86400

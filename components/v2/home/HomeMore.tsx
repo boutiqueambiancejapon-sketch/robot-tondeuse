@@ -13,6 +13,12 @@ const SEASONS: { pose: Pose; title: string; text: string }[] = [
 
 const seasonOf = (month: number) => SEASONS[month <= 1 || month >= 10 ? 0 : month <= 4 ? 1 : month <= 7 ? 2 : 3]
 
+/** Temps forts du calendrier (règle de l'accueil du 13/12/2026) : Noël en décembre, guide d'hivernage de novembre à février. */
+const liensDuMois = (month: number): { href: string; label: string }[] => [
+  ...(month === 11 ? [{ href: '/idee-cadeau-robot-tondeuse', label: 'Offrir un robot tondeuse à Noël' }] : []),
+  ...(month <= 1 || month >= 10 ? [{ href: '/comment-hiverner-son-robot-tondeuse', label: 'Hiverner son robot pas à pas' }] : []),
+]
+
 export function HomeMethod({ count }: { count: number }) {
   return (
     <section className="sec sec--dark">
@@ -31,7 +37,9 @@ export function HomeMethod({ count }: { count: number }) {
 }
 
 export function HomeSeason() {
-  const season = seasonOf(new Date().getMonth())
+  const mois = new Date().getMonth()
+  const season = seasonOf(mois)
+  const extras = liensDuMois(mois)
   return (
     <section className="sec">
       <div className="wrap stack-lg">
@@ -43,6 +51,11 @@ export function HomeSeason() {
             <Link className="lnk" href="/calendrier-du-gazon">
               Ouvrir le calendrier du gazon
             </Link>
+            {extras.map((l) => (
+              <Link className="lnk" href={l.href} key={l.href}>
+                {l.label}
+              </Link>
+            ))}
           </div>
         </div>
       </div>
