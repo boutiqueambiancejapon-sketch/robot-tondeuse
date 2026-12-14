@@ -70,7 +70,7 @@ const catalogue: ProduitCatalogue[] = avecOffres(
 export const tvBe: SiteNiche = {
   id: 'tv-be',
   site,
-  indexable: false, // préproduction : ouverture seulement après l'accord écrit du propriétaire
+  indexable: true, // ouvert à Google le 14/12/2026 (accord du propriétaire du 13/12 au soir)
   partenaires,
   email,
   fiches: { catalogue, caracteristiques, bareme, collections, heures: { Coolblue: r.releve, 'Vanden Borre': r.releve } },
