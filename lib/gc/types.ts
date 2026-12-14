@@ -1,3 +1,4 @@
+import type { FormesMeta } from './metas-auto'
 /**
  * lib/gc/types.ts — gabarit C « Soirée canapé » (DA C choisie par le propriétaire le 02/12/2026 pour Meilleur
  * Vidéoprojecteur ; maquette /var/www/toutou-maquettes/apercu/videoprojecteur/c/). Même moteur que le gabarit A
@@ -24,6 +25,8 @@ export type FaqC = { q: string; r: string }
 /** Page par usage (films, match, jeux, petit salon) : une liste triée par note, filtrée par une ou deux règles. */
 export type PageUsageC = {
   slug: string
+  /** Formes du title et de la description (lib/gc/metas-auto.ts, sites à `metasAuto`), avec emplacements {n}, {top}, {des}… */
+  meta?: FormesMeta
   /** Libellé court (menu, tuile de l'accueil). */
   court: string
   tuile: string
@@ -102,33 +105,35 @@ export type PageReculC = {
   ancre?: string
 }
 
-export type PageTexteC = { slug: string; titre: string; description: string; intro: string; sections: SectionC[] }
+export type PageTexteC = { slug: string; titre: string; description: string; intro: string; sections: SectionC[]; meta?: FormesMeta }
 
 export type SiteC = {
+  /** Titres 60-70 et descriptions 150-160 calculés par lib/gc/metas-auto.ts (P655, 14/12/2026). */
+  metasAuto?: boolean
   /** Logo en deux morceaux, le second en tomate (« Meilleur Vidéo » + « projecteur »). */
   /** Logo texte : début, mot en gras, fin facultative (« Quel <b>matelas</b> choisir »). */
   logo: [string, string] | [string, string, string]
   nav: LienMenu[]
   pied: { liens: LienMenu[]; texte: string }
-  accueil: { title: string; description: string; titre: string; texte: string; classementTitre: string; /** Title écrit à la main, sans chiffre calculé (quand le catalogue mêle plusieurs publics). */ titreFixe?: string }
+  accueil: { title: string; description: string; titre: string; texte: string; classementTitre: string; /** Title écrit à la main, sans chiffre calculé (quand le catalogue mêle plusieurs publics). */ titreFixe?: string; meta?: FormesMeta }
   /** title : balise de titre si elle doit différer du H1 (mot-clé devant, H1 en question). */
-  classement: { slug: string; titre: string; title?: string; description: string; intro: string; sections?: SectionC[]; faq?: FaqC[]; /** Produits du classement (ex. matelas seulement) ; sans règle, tout le catalogue. */ regles?: RegleC[] }
+  classement: { slug: string; titre: string; title?: string; description: string; intro: string; sections?: SectionC[]; faq?: FaqC[]; /** Produits du classement (ex. matelas seulement) ; sans règle, tout le catalogue. */ regles?: RegleC[]; meta?: FormesMeta }
   /** Nom du produit vendu, au singulier et au pluriel (FAQ des hubs). */
   produit: [string, string]
   /** Modèles de la même gamme (ids du catalogue), montrés ensemble sur la fiche. */
   gammes: string[][]
   usages: PageUsageC[]
   /** Hubs par budget : produit, caractéristiques comparées, paliers déclarés (adresse gardée, texte en complément). */
-  budgets?: BudgetsNiche & { /** Modèles concernés par les paliers (ex. matelas adulte seulement) ; sans règle, tout le catalogue. */ regles?: RegleC[]; /** Paliers en facettes « Meilleur <produit> à moins de X » (title et H1 de lib/gc/facettes.ts). */ meilleur?: boolean; /** Phrase de périmètre des paliers, « {X} » = le palier (« Matelas adulte à moins de {X} au prix du jour. »). */ perimetre?: string }
+  budgets?: BudgetsNiche & { /** Modèles concernés par les paliers (ex. matelas adulte seulement) ; sans règle, tout le catalogue. */ regles?: RegleC[]; /** Paliers en facettes « Meilleur <produit> à moins de X » (title et H1 de lib/gc/facettes.ts). */ meilleur?: boolean; /** Phrase de périmètre des paliers, « {X} » = le palier (« Matelas adulte à moins de {X} au prix du jour. »). */ perimetre?: string; /** Formes des métas des paliers ({X} = le palier). */ meta?: FormesMeta }
   reculs: PageReculC[]
   guide: PageTexteC
   /** texte : sections rédigées en bas de la page marque, avant les sections calculées (règle des 500 mots, 05/12/2026).
    *  titre, description : title et méta écrits à la main quand le titre calculé ment ou rate la requête (Search Console). */
-  marques: { id: string; nom: string; intro: string; texte?: SectionC[]; titre?: string; description?: string }[]
+  marques: { id: string; nom: string; intro: string; texte?: SectionC[]; titre?: string; description?: string; meta?: FormesMeta }[]
   prefixeMarque: string
   /** Fin d'adresse d'une page marque (« /samsung-tv » sur welke-tv-kiezen.be : prefixeMarque '/' + suffixe '-tv'). */
   suffixeMarque?: string
-  indexMarques: { slug: string; titre: string; description: string; intro: string; sections?: SectionC[] }
+  indexMarques: { slug: string; titre: string; description: string; intro: string; sections?: SectionC[]; meta?: FormesMeta }
   /** Liste filtrable des modèles vendus sur Amazon hors classement (lib/gc/autres.ts), sans note. */
   autres: { slug: string; titre: string; description: string; intro: string }
   noteMethode: string

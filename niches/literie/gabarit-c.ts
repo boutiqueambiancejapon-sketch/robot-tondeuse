@@ -11,6 +11,7 @@ const MATELAS = { champ: 'famille', egal: 'matelas', texte: 'matelas seulement' 
 const ADULTE = { champ: 'public', egal: 'adulte', texte: 'adulte' }
 
 export const gabaritC: SiteC = {
+  metasAuto: true,
   logo: ['Quel ', 'matelas', ' choisir'],
   nav: [
     { href: '/meilleur-matelas', label: 'Matelas adulte' },
@@ -47,6 +48,10 @@ export const gabaritC: SiteC = {
   produit: ['matelas', 'matelas'],
   classement: {
     slug: 'meilleur-matelas',
+    meta: {
+      titres: ['Quel est le meilleur matelas ? Notre top {top}[ pour bien dormir]', 'Meilleur matelas : guide & comparatif pour bien choisir le vôtre'],
+      descriptions: ['Quel est le meilleur matelas pour vous ? Les {n} matelas adulte du site rangés par note, avec la fermeté sur une échelle commune[, l’essai à domicile] et le prix du jour.'],
+    },
     titre: 'Quel est le meilleur matelas ?',
     description: 'Comparatif des meilleurs matelas adulte : fermeté sur une échelle commune, nuits d’essai, retour gratuit, garantie et prix du jour chez le marchand.',
     intro: 'Note sur 10 de l’achat sans essayer en magasin : nuits d’essai, retour gratuit, garantie, labels, densités publiées et fabrication en France. Elle ne juge pas le confort, qu’aucune fiche ne mesure. Le confort se lit sur l’échelle de fermeté.',
@@ -64,6 +69,9 @@ export const gabaritC: SiteC = {
   usages: [
     {
       slug: 'matelas-bebe',
+      meta: {
+        descriptions: ['Un matelas bébé doit être ferme et à la taille exacte du lit. Notre sélection dès {des}, avec la norme NF EN 16890, l’épaisseur[ et les labels] de chaque modèle.'],
+      },
       court: 'Matelas bébé',
       sujet: 'bébé',
       tuile: 'Ferme, à la taille du lit',
@@ -133,6 +141,9 @@ export const gabaritC: SiteC = {
       // Sous-hub de /lit-enfant (propriétaire, 10/12/2026 : « Meilleur lit enfant cabane », sur lequel il insiste).
       // Aucun prix ni date en dur : les prix Mon Lit Cabane sont relevés chaque nuit (le relevé daté est sous le chapô).
       slug: 'lit-cabane',
+      meta: {
+        descriptions: ['Lit cabane au sol ou surélevé, tipi ou maisonnette : {lequel} choisir pour votre enfant ? Notre sélection[ du moment] dès {des}, avec l’âge conseillé[ et la taille du matelas].'],
+      },
       parent: 'lit-enfant',
       // Indexée depuis le 09/12/2026 avec 1 lit noté sur 36 (garanties Mon Lit Cabane non publiées) : on ne la retire pas.
       dejaIndexe: true,
@@ -161,6 +172,9 @@ export const gabaritC: SiteC = {
     {
       // Sous-hub de /lit-enfant. Le lit mezzanine a sa page depuis le 10/12/2026 : seuls les superposés restent ici.
       slug: 'lit-superpose',
+      meta: {
+        descriptions: ['Un lit superposé ne convient pas avant 6 ans en hauteur. Modèles au sol ou surélevés, séparables ou à tiroir[ : notre top {top}], au prix du jour dès {des}.'],
+      },
       parent: 'lit-enfant',
       dejaIndexe: true,
       court: 'Lit superposé',
@@ -245,6 +259,10 @@ export const gabaritC: SiteC = {
     },
     {
       slug: 'lit-bebe',
+      meta: {
+        titres: ['Meilleurs lits pour bébé : guide et comparatif pour bien choisir'],
+        descriptions: ['Choisir un lit pour bébé n’est pas si simple entre barreaux, évolutif et cododo. Comparez {n} modèles[ selon votre budget], avec les règles de couchage de la HAS.'],
+      },
       court: 'Lit bébé',
       pastille: 'Tous les lits bébé',
       sujet: 'bébé',
@@ -326,6 +344,9 @@ export const gabaritC: SiteC = {
     },
     {
       slug: 'matelas-dormeur-cote',
+      meta: {
+        descriptions: ['Sur le côté, l’épaule et la hanche doivent s’enfoncer sans que la colonne plie. Les matelas placés de 4 à 6 sur notre échelle de fermeté, dès {des}[ au prix du jour].'],
+      },
       court: 'Dormeur sur le côté',
       sujet: 'pour dormir sur le côté',
       tuile: 'Équilibré à mi-ferme',
@@ -472,6 +493,10 @@ export const gabaritC: SiteC = {
     {
       // DataForSEO 08/12/2026 : « sommier », 33 100 recherches par mois.
       slug: 'sommier',
+      meta: {
+        titres: ['Quel sommier choisir ? Lattes, tapissier ou électrique selon votre lit'],
+        descriptions: ['Le sommier fixe la hauteur du lit et la tenue du matelas. Trouvez celui qui va avec le vôtre, du simple cadre à lattes au modèle électrique, de {des} à {a}.'],
+      },
       court: 'Sommiers',
       sujet: '',
       tuile: 'Lattes, tapissier ou boxspring',
@@ -578,6 +603,9 @@ export const gabaritC: SiteC = {
   prefixeMarque: '/matelas-',
   indexMarques: {
     slug: 'marques-matelas',
+    meta: {
+      titres: ['Quelle marque de matelas choisir ? Tediber, Simmons, Doolit, Someo…'],
+    },
     titre: 'Quelle marque de matelas choisir ? Marques et marchands',
     description: 'Tediber, Doolit, lematelas.fr, Simmons, Someo : quelle marque de matelas choisir, avec les nuits d’essai, les retours et la garantie de chaque marchand.',
     intro: 'Une marque qui vend en ligne promet un essai à domicile ; un revendeur multimarque propose plus de choix, avec d’autres conditions de retour. Les pages marque rangent leurs matelas par la même note sur 10.',
