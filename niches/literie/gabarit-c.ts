@@ -583,7 +583,7 @@ export const gabaritC: SiteC = {
   },
   guides: {
     titre: 'Guides pour choisir son matelas et son lit',
-    description: 'Échelle de fermeté, tests à faire sur son matelas actuel, essais et retours par marque, sécurité du couchage de bébé : les guides de Quel matelas choisir, sources à l’appui.',
+    description: 'Fermeté selon le poids, essai de 100 nuits, garantie, entretien, couchage de bébé : les guides pour bien choisir son matelas, sources officielles datées.',
     intro: 'Quelle fermeté selon son poids, comment savoir si son matelas est trop mou, ce que couvrent vraiment 100 nuits d’essai, comment coucher bébé en sécurité : réponses chiffrées et sourcées.',
     themes: [
       { slug: 'fermete', nom: 'Fermeté', titre: 'Fermeté du matelas : comprendre et choisir', description: 'L’échelle de fermeté commune, les tests à faire chez soi et la fermeté selon le poids et la position.', intro: ['Chaque marque dit « ferme » à sa façon. Ces guides donnent une échelle commune et des tests simples pour savoir dans quel sens changer.'] },
