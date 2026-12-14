@@ -1,7 +1,8 @@
 /** Matrice d'intentions (scripts/mots-cles/intentions.mjs, propriétaire 06/12/2026) : familles × entités, une requête = une page. */
 import { describe, expect, it } from 'vitest'
 import { SITES } from '@/niches'
-import { entitesNiche } from '@/lib/intentions'
+import { entitesNiche, type EntitesNiche } from '@/lib/intentions'
+import entitesFigees from '../fixtures/intentions-entites.json'
 import { completer, matrice, norme } from '@/scripts/mots-cles/intentions.mjs'
 import vp from '@/niches/videoprojecteur/intentions.json'
 import ra from '@/niches/robot-aspirateur/intentions.json'
@@ -11,7 +12,9 @@ describe.each(['videoprojecteur', 'robot-aspirateur'])('matrice de %s', (id) => 
   const g = matrice(e, {})
   it('couvre les familles communes', () => {
     const fam = new Set(g.map((x: { famille: string }) => x.famille))
-    for (const k of ['meilleur', 'budget', 'prix', 'promo', 'marque', 'avis', 'alternative', 'definition', 'probleme']) expect(fam).toContain(k)
+    for (const k of ['meilleur', 'prix', 'promo', 'marque', 'avis', 'alternative', 'definition', 'probleme']) expect(fam).toContain(k)
+    // Les paliers de prix naissent des prix du jour : la famille budget existe dès qu'il y a un palier.
+    expect(fam.has('budget')).toBe(e.paliers.length > 0)
   })
   it('une requête = une page', () => {
     const vues = new Set<string>()
@@ -31,6 +34,27 @@ describe.each(['videoprojecteur', 'robot-aspirateur'])('matrice de %s', (id) => 
       if (par.has(k)) expect(i.adresse, k).toBe(par.get(k))
       par.set(k, i.adresse)
     }
+  })
+})
+
+// Entités figées (tests/fixtures/intentions-entites.json) : la règle de la matrice sans dépendre des prix relevés.
+describe('matrice sur des entités figées', () => {
+  const e = entitesFigees as unknown as EntitesNiche
+  const g = matrice(e, {}) as { requete: string; adresse: string; famille: string; statut: string }[]
+  it('couvre toutes les familles communes, budget compris', () => {
+    const fam = new Set(g.map((x) => x.famille))
+    for (const k of ['meilleur', 'budget', 'prix', 'promo', 'marque', 'avis', 'alternative', 'definition', 'probleme', 'persona']) expect(fam).toContain(k)
+  })
+  it('« pas cher » vise le premier palier indexable ; un palier non indexable est en noindex', () => {
+    expect(g.find((x) => x.requete === 'projecteur pas cher')?.adresse).toBe('/projecteur-moins-de-500-euros')
+    expect(g.find((x) => x.requete === 'meilleur projecteur moins de 300 euros')?.statut).toBe('noindex')
+  })
+  it('alternative seulement pour un modèle noté', () => {
+    expect(g.some((x) => x.adresse === '/alternative-alpha-a1')).toBe(true)
+    expect(g.some((x) => x.adresse === '/alternative-alpha-a2')).toBe(false)
+  })
+  it('une requête = une page', () => {
+    expect(new Set(g.map((x) => norme(x.requete))).size).toBe(g.length)
   })
 })
 

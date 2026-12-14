@@ -1,0 +1,20 @@
+{
+  "site": "fixture",
+  "un": "projecteur",
+  "des": "projecteurs",
+  "slug": "projecteur",
+  "classement": { "adresse": "/meilleur-projecteur", "servie": true },
+  "guide": { "adresse": "/guides/choisir-projecteur", "servie": true },
+  "marques": [{ "adresse": "/marques/alpha", "servie": true, "nom": "Alpha" }],
+  "modeles": [
+    { "adresse": "/produits/alpha-a1", "servie": true, "nom": "Alpha A1", "marque": "Alpha", "note": 7.5 },
+    { "adresse": "/produits/alpha-a2", "servie": true, "nom": "Alpha A2", "marque": "Alpha", "note": null }
+  ],
+  "paliers": [
+    { "adresse": "/projecteur-moins-de-300-euros", "servie": true, "max": 300, "requete": "meilleur projecteur moins de 300 euros", "indexable": false },
+    { "adresse": "/projecteur-moins-de-500-euros", "servie": true, "max": 500, "requete": "meilleur projecteur moins de 500 euros", "indexable": true }
+  ],
+  "usages": [{ "adresse": "/projecteur-pour-le-sport", "servie": true, "libelle": "pour le sport", "famille": "persona" }],
+  "caracteristiques": ["lumens"],
+  "duels": [{ "adresse": "/alpha-a1-vs-alpha-a2", "servie": true, "a": "Alpha A1", "b": "Alpha A2" }]
+}

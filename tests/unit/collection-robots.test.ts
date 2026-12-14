@@ -2,9 +2,10 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { getAllStandaloneArticles } from '@/lib/articles'
 import { basculer, clesRobot, comparer, compter, filtresActifs, garde, groupesRobots, lireFiltres, MARQUES_PRINCIPALES, pagePubliee, requete } from '@/lib/collection-robots'
-import { achatDe, cartesRobots, groupes, PAGES_ARTICLES, pagesPubliees, robotsCollection } from '@/lib/server/collection-robots'
+import { achatDe, cartesRobots, enCarte, groupes, PAGES_ARTICLES, pagesPubliees, robotsCollection } from '@/lib/server/collection-robots'
 import { donneesCollectionRobots } from '@/lib/server/collection-robots-details'
 import { BASE, hrefRobot } from '@/lib/server/avis-base'
+import { offresDatees } from '@/lib/fiche-note'
 
 const g = groupesRobots([{ marque: 'Worx' }, { marque: 'Segway Navimow' }])
 
@@ -77,9 +78,12 @@ describe('filtres de /robots-tondeuses', () => {
 describe('données de la page', () => {
   const cartes = cartesRobots()
 
+  // Le nombre de cartes suit le relevé des photos Amazon : on vérifie qui entre, pas combien.
   it('les robots de la base qui ont une photo, sauf les modèles arrêtés (consigne du 30/11/2026)', () => {
-    expect(cartes.length).toBeLessThanOrEqual(BASE.filter((r) => !r.arrete).length)
-    expect(cartes.length).toBeGreaterThan(100)
+    const attendus = BASE.filter((r) => !r.arrete && enCarte(r)).map((r) => r.id)
+    expect(cartes.map((c) => c.id).sort()).toEqual([...attendus].sort())
+    expect(cartes.length).toBeGreaterThan(0)
+    for (const c of cartes) expect(BASE.find((r) => r.id === c.id)?.arrete, c.id).toBeFalsy()
   })
 
   it('les pages publiées existent, sans renvoi ni noindex', () => {
@@ -104,6 +108,9 @@ describe('données de la page', () => {
       const r = robotsCollection().find((x) => x.id === c.id)!
       if (r.asin) expect(c.achat, c.id).not.toBeNull()
       if (c.achat && c.prix && c.achat.marchand !== 'Amazon') expect(c.prix.source.startsWith(c.achat.marchand), c.id).toBe(true)
+      // Le bouton prend l'offre relevée la moins chère : son prix = le minimum des offres datées du robot.
+      const datees = offresDatees(r).filter((o) => o.prix && o.date)
+      if (datees.length) expect(c.achat?.prix, c.id).toBe(Math.min(...datees.map((o) => o.prix as number)))
     }
     // Sans ASIN ni offre du flux, pas de bouton : « hors stock » (toutes les cartes ont un ASIN depuis le 30/11/2026).
     const r0 = robotsCollection()[0]
@@ -112,7 +119,17 @@ describe('données de la page', () => {
 
   it('aucun prix sans date ; chaque filtre de la page trie quelque chose', () => {
     for (const c of cartes) if (c.prix) expect(c.prix.date).toMatch(/^\d{4}-\d{2}-\d{2}/)
-    for (const gr of groupes()) for (const o of gr.options) expect(cartes.some((c) => c.cles.includes(`${gr.id}:${o.id}`)), `${gr.id}:${o.id}`).toBe(true)
+    // Filtres lus dans la fiche du robot (surface, guidage, pente, marque, bruit) : chaque case trie quelque chose.
+    // Le budget suit le prix du jour : une tranche peut être vide un jour de relevé, la règle porte alors sur le rangement.
+    for (const gr of groupes()) {
+      if (gr.id === 'budget') continue
+      for (const o of gr.options) expect(cartes.some((c) => c.cles.includes(`${gr.id}:${o.id}`)), `${gr.id}:${o.id}`).toBe(true)
+    }
+    for (const c of cartes) {
+      const r = robotsCollection().find((x) => x.id === c.id)!
+      expect(c.cles, c.id).toEqual(clesRobot(r, c.prix?.montant ?? null))
+      if (!c.prix) expect(c.cles.some((k) => k.startsWith('budget:')), c.id).toBe(false)
+    }
   })
 
   it('la fenêtre « Plus d’infos » a 6 chiffres, 2 rivaux de la même base et aucun lien en clair', () => {

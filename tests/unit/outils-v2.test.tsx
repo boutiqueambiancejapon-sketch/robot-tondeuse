@@ -2,12 +2,19 @@ import { goTarget } from '@/lib/go'
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen, fireEvent, act } from '@testing-library/react'
 import { QuizEngine } from '@/components/quiz/QuizEngine'
-import { quizMerchantLinks } from '@/components/quiz/merchant-links'
+import { QUIZ_MODELS, quizMerchantLinks } from '@/components/quiz/merchant-links'
+import { offresPour, type Offre } from '@/lib/offres'
+import { affiliateHref } from '@/lib/utils/affiliate'
+import quizOffres from '../fixtures/quiz-offres.json'
 import { ComparateurSelector } from '@/components/comparer/ComparateurSelector'
 import { meilleursPrix, meilleursSpec, verdict, afficher } from '@/components/comparer/comparer-logic'
 import { guidePourSurface } from '@/components/tools/guide-surface'
 import { calculerRentabilite } from '@/components/tools/rentabilite'
 import { COMPARATEURS } from '@/lib/comparateur'
+
+const offresFigees: Record<string, Offre[]> = Object.fromEntries(
+  Object.entries(quizOffres as Record<string, Offre[]>).map(([k, l]) => [k, l.map((o) => ({ ...o, url: affiliateHref(o.url) }))]),
+)
 
 const signaler = vi.hoisted(() => vi.fn())
 vi.mock('@/lib/utils/mesure', () => ({ signaler }))
@@ -28,7 +35,7 @@ function repondre(label: string) {
 
 describe('quiz V2', () => {
   it('pose une question par écran, puis conseille le robot de la logique existante', () => {
-    render(<QuizEngine merchantLinks={quizMerchantLinks()} />)
+    render(<QuizEngine merchantLinks={offresFigees} />)
     expect(screen.getByText('Question 1 sur 4')).toBeInTheDocument()
     repondre('Moins de 400 m²')
     expect(screen.getByText('Question 2 sur 4')).toBeInTheDocument()
@@ -43,10 +50,39 @@ describe('quiz V2', () => {
     expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('Gardena SILENO city 600')
     // rappel des réponses
     expect(screen.getByText('Moins de 400 m²')).toBeInTheDocument()
-    // trois marchands : Amazon compté par /go/, Cdiscount et Fnac par Awin
-    expect(screen.getByRole('link', { name: 'Voir le prix chez Amazon' }).getAttribute('href')).toMatch(/^\/go\/[A-Z0-9]{10}\/amazon$/)
-    expect(goTarget(screen.getByRole('link', { name: 'Voir le prix chez Cdiscount' }).getAttribute('href') ?? '')).toMatch(/^https:\/\/www\.awin1\.com\/cread\.php\?awinmid=6948&awinaffid=\d+&ued=/)
-    expect(goTarget(screen.getByRole('link', { name: 'Voir le prix chez Fnac' }).getAttribute('href') ?? '')).toMatch(/awinmid=12665/)
+    // Boutons lus dans un jeu figé (tests/fixtures/quiz-offres.json) : le relevé du jour peut changer prix et marchand en tête.
+    const liens = screen.getAllByRole('link').filter((a) => /Amazon|Cdiscount|Fnac/.test(a.textContent ?? ''))
+    expect(liens.map((a) => (a.textContent ?? '').replace(/[\u00a0\u202f]/g, ' '))).toEqual(['Cdiscount · 549 €', 'Fnac · 579 €', 'Voir le prix chez Amazon'])
+    for (const a of liens) expect(a.getAttribute('href')).toMatch(/^\/go\//)
+    expect(liens[2].getAttribute('href')).toBe('/go/B0FIXGARD1/amazon')
+    expect(goTarget(liens[0].getAttribute('href') ?? '')).toBe('https://www.awin1.com/pclick.php?p=111&a=1&m=6948')
+    expect(screen.getByText(/Prix relevés le 01\/12 chez Cdiscount/)).toBeInTheDocument()
+  })
+
+  it('offres du quiz (relevé du jour) : 3 marchands par /go/, prix relevés d’abord, du moins cher au plus cher', () => {
+    const tous = quizMerchantLinks()
+    expect(Object.keys(tous)).toEqual(QUIZ_MODELS.map((m) => m.toLowerCase()))
+    for (const [modele, offres] of Object.entries(tous)) {
+      expect(offres.map((o) => o.marchand).sort(), modele).toEqual(['Amazon', 'Cdiscount', 'Fnac'])
+      for (const o of offres) {
+        expect(o.url, modele).toMatch(/^\/go\//)
+        if (o.prix) expect(o.date, modele).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+      }
+      const prix = offres.map((o) => o.prix ?? Infinity)
+      expect(prix, modele).toEqual([...prix].sort((a, b) => a - b))
+    }
+    // Amazon : la fiche du comparateur (écrite dans le code), comptée par /go/.
+    expect(tous['gardena sileno city 600'].find((o) => o.marchand === 'Amazon')?.url).toMatch(/^\/go\/[A-Z0-9]{10}\/amazon$/)
+  })
+
+  it('sans relevé, Cdiscount et Fnac renvoient vers leur recherche par Awin, sans prix', () => {
+    const o = offresPour('Robot fixture absent de tout flux')
+    const cdiscount = o.find((x) => x.marchand === 'Cdiscount')!
+    const fnac = o.find((x) => x.marchand === 'Fnac')!
+    expect(cdiscount.prix).toBeUndefined()
+    expect(fnac.prix).toBeUndefined()
+    expect(goTarget(cdiscount.url)).toMatch(/^https:\/\/www\.awin1\.com\/cread\.php\?awinmid=6948&awinaffid=\d+&ued=/)
+    expect(goTarget(fnac.url)).toMatch(/awinmid=12665/)
   })
 
   it('sans offres fournies, envoie vers le comparateur de la marque', () => {

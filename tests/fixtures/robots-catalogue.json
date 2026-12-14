@@ -1,0 +1,10 @@
+[
+  { "id": "alpha-a-1000", "marque": "Alpha", "modele": "A 1000", "surface_m2": 1000, "pente_pct": 45, "guidage": "rtk+vision", "connectivite": ["wifi", "bluetooth"], "bruit_db": 58, "autonomie_min": 90, "prix_eur": 1199, "prix_lu_le": "2026-11-20", "asin": "B0FIXALPH1" },
+  { "id": "alpha-a-2000", "marque": "Alpha", "modele": "A 2000", "surface_m2": 2000, "pente_pct": 45, "guidage": "rtk+vision", "connectivite": ["wifi", "bluetooth", "4g"], "bruit_db": 60, "autonomie_min": 120, "prix_eur": 1699, "prix_lu_le": "2026-11-28", "asin": "B0FIXALPH2" },
+  { "id": "alpha-a-3000", "marque": "Alpha", "modele": "A 3000", "surface_m2": 3000, "pente_pct": 50, "guidage": "rtk+vision", "connectivite": ["wifi", "bluetooth", "4g"], "bruit_db": 61, "autonomie_min": 150, "prix_eur": 2199, "prix_lu_le": "2026-11-24", "asin": null },
+  { "id": "beta-b-900", "marque": "Beta", "modele": "B 900", "surface_m2": 900, "pente_pct": 35, "guidage": "rtk", "connectivite": ["wifi", "bluetooth"], "bruit_db": 57, "autonomie_min": 80, "prix_eur": 999, "prix_lu_le": "2026-11-22", "asin": "B0FIXBETA1" },
+  { "id": "beta-b-1500", "marque": "Beta", "modele": "B 1500", "surface_m2": 1500, "pente_pct": 40, "guidage": "rtk+vision", "connectivite": ["wifi", "bluetooth"], "bruit_db": 59, "autonomie_min": 100, "prix_eur": 1299, "prix_lu_le": "2026-11-22", "asin": "B0FIXBETA2" },
+  { "id": "gamma-g-arrete", "marque": "Gamma", "modele": "G arrêté", "surface_m2": 1200, "pente_pct": 45, "guidage": "rtk+vision", "connectivite": ["wifi"], "bruit_db": 60, "autonomie_min": 90, "prix_eur": 1250, "prix_lu_le": "2026-11-21", "arrete": true },
+  { "id": "gamma-g-sans-prix", "marque": "Gamma", "modele": "G sans prix", "surface_m2": 1100, "pente_pct": 45, "guidage": "rtk+vision", "connectivite": ["wifi"], "bruit_db": 60, "autonomie_min": 90, "prix_eur": null },
+  { "id": "delta-d-fil", "marque": "Delta", "modele": "D fil", "surface_m2": 600, "pente_pct": 35, "guidage": "fil", "connectivite": ["bluetooth"], "bruit_db": 62, "autonomie_min": 60, "prix_eur": 699, "prix_lu_le": "2026-11-25" }
+]
