@@ -66,10 +66,22 @@ export function enTaille<T extends { p: ProduitCatalogue }>(x: T, taille: string
   return { ...x, p: { ...x.p, prix_eur: null, prix_lu_le: null, offres: [{ ...o, prix: t.prix, detail: t.detail }] } }
 }
 
-export const listeUsage = (f: FichesSite, u: PageUsageC) => {
-  const l = produitsA(f).filter((x) => u.regles.every((r) => tientRegleC(f, x.p, r)))
-  const t = u.taille
-  return t ? l.map((x) => enTaille(x, t)).filter((x): x is ProduitA => x !== null) : l
+/**
+ * Modèles d'une page d'usage. Lue par le menu et le pied de chaque page (usagesServis) : gardée une fois par site et par
+ * page d'usage (13/12/2026), une copie est rendue pour qu'un tri de l'appelant ne touche pas la liste gardée.
+ */
+const memoUsage = new WeakMap<FichesSite, WeakMap<PageUsageC, ProduitA[]>>()
+export const listeUsage = (f: FichesSite, u: PageUsageC): ProduitA[] => {
+  let m = memoUsage.get(f)
+  if (!m) memoUsage.set(f, (m = new WeakMap()))
+  let l = m.get(u)
+  if (!l) {
+    const tous = produitsA(f).filter((x) => u.regles.every((r) => tientRegleC(f, x.p, r)))
+    const t = u.taille
+    l = t ? tous.map((x) => enTaille(x, t)).filter((x): x is ProduitA => x !== null) : tous
+    m.set(u, l)
+  }
+  return [...l]
 }
 
 /** Modèles Amazon hors classement d'un hub : mêmes champs que les filtres de la page « autres », plus vendus d'abord. */

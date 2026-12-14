@@ -4,6 +4,7 @@
  * « u » de politesse, « gsm », « solden », « ecocheques », prix « 1.499 € » (point des milliers, virgule décimale).
  */
 import { langueActive, type Bilingue, type Langue } from './langue'
+import { formatNombre } from '@/lib/intl-memo'
 
 export const INTERFACE = {
   meilleurPrix: { fr: 'Meilleur prix', nl: 'Beste prijs' },
@@ -51,6 +52,6 @@ export const t = (cle: CleInterface, l: Langue = langueActive()): string => INTE
 /** Prix au format de la langue : « 1 499 € » (fr-BE) ou « € 1.499 » (nl-BE), décimales seulement si elles existent. */
 export function prixLangue(n: number, l: Langue = langueActive()): string {
   const entier = Number.isInteger(n)
-  const s = new Intl.NumberFormat(l === 'nl' ? 'nl-BE' : 'fr-BE', { minimumFractionDigits: entier ? 0 : 2, maximumFractionDigits: 2 }).format(n)
+  const s = formatNombre(l === 'nl' ? 'nl-BE' : 'fr-BE', { minimumFractionDigits: entier ? 0 : 2, maximumFractionDigits: 2 }).format(n)
   return l === 'nl' ? `€ ${s}` : `${s.replace(/\s/g, ' ')} €`
 }

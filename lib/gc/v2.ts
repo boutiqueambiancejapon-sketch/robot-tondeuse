@@ -11,6 +11,7 @@ import { enseignes } from './enseignes'
 import { largeurDe } from './salon'
 import type { AlternativeC } from './profil'
 import { estNl } from '@/lib/i18n/langue'
+import { formatDate } from '@/lib/intl-memo'
 
 const nb = (p: ProduitCatalogue, k: string) => (typeof p.caracteristiques[k] === 'number' ? (p.caracteristiques[k] as number) : null)
 const tx = (p: ProduitCatalogue, k: string) => (typeof p.caracteristiques[k] === 'string' ? (p.caracteristiques[k] as string) : '')
@@ -20,7 +21,7 @@ export type OffreV2 = Enseigne & { heure: string | null }
 
 const PARIS = { timeZone: 'Europe/Paris' } as const
 /** « 13 h 00 » à partir d'un relevé ISO. */
-export const heureFr = (iso: string) => (estNl() ? `${new Intl.DateTimeFormat('nl-BE', { ...PARIS, hour: '2-digit', minute: '2-digit' }).format(new Date(iso)).replace(':', '.')} u` : new Intl.DateTimeFormat('fr-FR', { ...PARIS, hour: 'numeric', minute: '2-digit' }).format(new Date(iso)).replace(':', ' h '))
+export const heureFr = (iso: string) => (estNl() ? `${formatDate('nl-BE', { ...PARIS, hour: '2-digit', minute: '2-digit' }).format(new Date(iso)).replace(':', '.')} u` : formatDate('fr-FR', { ...PARIS, hour: 'numeric', minute: '2-digit' }).format(new Date(iso)).replace(':', ' h '))
 /** « 02/12 » (jour et mois) d'une date ISO. */
 export const jourFr = (iso: string) => iso.slice(0, 10).split('-').reverse().slice(0, 2).join('/')
 
@@ -85,7 +86,8 @@ export function reculTxt(p: ProduitCatalogue) {
 }
 
 /** Prix de référence d'un modèle : le meilleur prix daté, sinon null. */
-export const prixV2 = (f: FichesSite, p: ProduitCatalogue) => avecPrix(offresV2(f, p))[0]?.prix ?? null
+// Prix seul : l'heure du relevé (offresV2) ne sert qu'à l'affichage, pas aux règles @prix appelées des milliers de fois.
+export const prixV2 = (_f: FichesSite, p: ProduitCatalogue) => enseignes(p).find((e) => e.prix !== null)?.prix ?? null
 
 /** Alternatives de la fiche : moins chères et bien notées, plus lumineuses ; même famille de recul (courte focale ou non). */
 export function alternatives(f: FichesSite, x: ProduitA, A?: AlternativeC) {
