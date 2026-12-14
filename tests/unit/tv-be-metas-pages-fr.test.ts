@@ -13,7 +13,10 @@ it('toutes les pages fr dans les fourchettes', async () => {
   for (const p of pages) {
     const m = metasTv({ ...p, f })
     if (!m) continue
-    const bad = m.titre.length < 60 || m.titre.length > 70 || m.description.length < 150 || m.description.length > 160
+    // Un titre ou une description qui contient un prix du jour change de longueur à chaque relevé : marge de 5 signes,
+    // pour qu'une baisse de prix ne bloque jamais les mises en ligne de tous les sites (14/12/2026, règle « Tests et mises en ligne »).
+    const prix = /\d\s?€/.test(m.titre + m.description) ? 5 : 0
+    const bad = m.titre.length < 60 - prix || m.titre.length > 70 + prix || m.description.length < 150 - prix || m.description.length > 160 + prix
     if (bad) { ko++; console.log('KO', p.chemin, m.titre.length, m.titre, '|', m.description.length) }
   }
   expect(ko).toBe(0)
