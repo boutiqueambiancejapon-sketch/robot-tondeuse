@@ -13,7 +13,7 @@ import { produitA, produitsA } from '@/lib/ga/donnees'
 import { profilC } from '@/lib/gc/profil'
 import { tientRegleC, adresseMarqueC, budgetIndexable, budgetsMincesC, usageIndexable, usagesMincesC, budgetsServis, listeRecul, listeUsage, marquesMincesC, marquesServiesC, produitsMarqueC, reculsServis, slugsRacineC, usagesServis } from '@/lib/gc/donnees'
 import { avecSite, titreFiche, titreHub } from '@/lib/gc/titres'
-import { lequel, meilleur, titreFacette } from '@/lib/gc/facettes'
+import { h1Facette, lequel, meilleur, quel, questionFacette, titreFacette } from '@/lib/gc/facettes'
 import { presseC } from '@/lib/gc/avis'
 import { jsonLdAccueilC, jsonLdFicheC, jsonScript } from '@/lib/gc/jsonld'
 import { AccueilC } from './pages/Accueil'
@@ -35,6 +35,10 @@ import { CadeauC, PromoC } from './pages/Promos'
 import { cartesPromosQrt } from '@/lib/promos-qrt'
 import { ToutSurMarqueC } from './ToutSurMarqueC'
 import { estNl } from '@/lib/i18n/langue'
+import { FORMES, metaAuto, type FormesMeta, type MetaC, type VarsMeta } from '@/lib/gc/metas-auto'
+import { euros } from '@/lib/gc/titres'
+import { prixV2 } from '@/lib/gc/v2'
+import { meilleurPrix } from '@/lib/gc/enseignes'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? `https://${niche.domain}`
 /** Image de partage d'une page à carte réponse (format large) : une seule construction pour toutes les pages. */
@@ -42,9 +46,10 @@ const imageCarte = (slug: string, carte: CarteReponse) => ({ url: `${SITE_URL}${
 export const gabaritC = siteActif.gabaritC && siteActif.fiches ? { c: siteActif.gabaritC, f: siteActif.fiches } : null
 
 type Page = { meta: Metadata; page: React.ReactNode }
-const meta = (titre: string, description: string, chemin: string, brut = false, produit?: ProduitCatalogue): Metadata => {
-  // Niche qui écrit ses propres titres et descriptions (profil.metas) : ils remplacent ceux calculés ici.
-  const n = gabaritC ? profilC().metas?.({ chemin, f: gabaritC.f, produit }) ?? null : null
+const meta = (titre: string, description: string, chemin: string, brut = false, produit?: ProduitCatalogue, auto?: () => MetaC | null): Metadata => {
+  // Niche qui écrit ses propres titres et descriptions (profil.metas) : ils remplacent ceux calculés ici. Sinon, site à
+  // `metasAuto` (P655, 14/12/2026) : titres 60-70 et descriptions 150-160 de lib/gc/metas-auto.ts.
+  const n = gabaritC ? (profilC().metas?.({ chemin, f: gabaritC.f, produit }) ?? (gabaritC.c.metasAuto && auto ? auto() : null)) : null
   return {
     title: { absolute: n ? n.titre : brut ? titre : avecSite(titre, niche.siteName) },
     description: n ? n.description : description,
@@ -52,7 +57,29 @@ const meta = (titre: string, description: string, chemin: string, brut = false, 
   }
 }
 
-export const metaAccueilC = (): Metadata | null => (gabaritC ? meta(gabaritC.c.accueil.titreFixe ?? titreHub(gabaritC.c.accueil.title, gabaritC.f, produitsA(gabaritC.f), niche.siteName), gabaritC.c.accueil.description, '/', true) : null)
+/** Chiffres d'une liste affichée, calculés au rendu (jamais écrits en dur, propriétaire 14/12/2026). */
+function varsListe(items: ReturnType<typeof produitsA>): VarsMeta {
+  const f = gabaritC!.f
+  const prix = items.map((x) => prixV2(f, x.p)).filter((p): p is number => p !== null)
+  const n = items.length
+  return {
+    n: n || null,
+    top: n >= 3 ? Math.min(n, 10) : null,
+    des: prix.length ? euros(Math.min(...prix)) : null,
+    a: prix.length > 1 && Math.round(Math.min(...prix)) !== Math.round(Math.max(...prix)) ? euros(Math.max(...prix)) : null,
+  }
+}
+const varsCommunes = (): VarsMeta => ({ site: niche.siteName, lequel: lequel(), annee: (jourDuel() || new Date().toISOString()).slice(0, 4) })
+/** Métas calculées d'une page : formes de la niche, puis celles du moteur (lib/gc/metas-auto.ts). */
+const auto = (formes: { titres: string[]; descriptions: string[] }, niche_: FormesMeta | undefined, vars: VarsMeta, cle: string) => () => metaAuto({ niche: niche_, ...formes, vars: { ...varsCommunes(), ...vars }, cle })
+/** Variables d'une page « Meilleur … » (facette, palier de budget, sous-hub). */
+const varsFacette = (u: PageUsageC, items: ReturnType<typeof produitsA>, budget?: number): VarsMeta => {
+  const M = h1Facette(u)
+  const q = u.requete ?? M.replace(/^Meilleure?s?\s+/, '')
+  return { ...varsListe(items), M, q, de_q: /^[aeiouyéèh]/i.test(q) ? `d’${q}` : `de ${q}`, Q: questionFacette(u) ?? `${quel()} ${q} choisir ?`, X: budget ? euros(budget) : null }
+}
+
+export const metaAccueilC = (): Metadata | null => (gabaritC ? meta(gabaritC.c.accueil.titreFixe ?? titreHub(gabaritC.c.accueil.title, gabaritC.f, produitsA(gabaritC.f), niche.siteName), gabaritC.c.accueil.description, '/', true, undefined, auto(FORMES.generique, gabaritC.c.accueil.meta, { titre: gabaritC.c.accueil.titreFixe ?? gabaritC.c.accueil.title, description: gabaritC.c.accueil.description, ...varsListe(produitsA(gabaritC.f)) }, 'accueil')) : null)
 export const accueilC = () =>
   gabaritC ? (
     <>
@@ -173,7 +200,8 @@ function pilierC(c: SiteC, chemin: string, slug = c.guide.slug): Page {
   const g: Guide = lu?.meta ?? ({ slug: c.guide.slug, title: c.guide.titre, description: c.guide.description, chapo: c.guide.intro, publishedAt: jourDuel(), readingTimeMin: 0, categorie: GUIDES } as Guide)
   const content = lu?.content ?? sectionsEnMdx(c.guide.sections)
   const carte = carteReponseDe(g.carteReponse)
-  const base = lu ? { ...meta(g.seoTitle ?? g.title, g.description, chemin, Boolean(g.seoTitle)) } : meta(c.guide.titre, c.guide.description, chemin)
+  const autoP = auto(FORMES.generique, slug === c.guide.slug ? c.guide.meta : undefined, { titre: g.seoTitle ?? g.title, description: g.description }, slug)
+  const base = lu ? { ...meta(g.seoTitle ?? g.title, g.description, chemin, Boolean(g.seoTitle), undefined, autoP) } : meta(c.guide.titre, c.guide.description, chemin, false, undefined, autoP)
   return {
     meta: carte ? { ...base, openGraph: { title: g.title, description: g.description, url: `${SITE_URL}${chemin}`, siteName: niche.siteName, type: 'article', images: [imageCarte(g.slug, carte)] }, twitter: { card: 'summary_large_image', images: [imageCarte(g.slug, carte).url] } } : base,
     page: <GuideArticleC f={gabaritC!.f} g={g} content={content} tous={guidesC()} siteUrl={SITE_URL} siteName={niche.siteName} theme={null} pilier={{ chemin, nom: slug === c.guide.slug ? (estNl() ? 'Goed kiezen' : 'Bien choisir') : arianePilier(g) }} />,
@@ -192,10 +220,15 @@ export function racineC(slug: string): Page | null {
     const m = meta(px.titre, px.description, chemin)
     return { meta: px.indexable ? m : { ...m, robots: { index: false, follow: true } }, page: <PrixC c={c} f={f} p={px} /> }
   }
-  if (slug === c.classement.slug) return { meta: meta(titreHub(c.classement.title ?? c.classement.titre, f, produitsA(f).filter((x) => (c.classement.regles ?? []).every((r) => tientRegleC(f, x.p, r))), niche.siteName), c.classement.description, chemin, true), page: <ClassementC c={c} f={f} /> }
+  if (slug === c.classement.slug) {
+    const items = produitsA(f).filter((x) => (c.classement.regles ?? []).every((r) => tientRegleC(f, x.p, r)))
+    const tete = c.classement.title ?? c.classement.titre
+    const a = auto(FORMES.facette, c.classement.meta, { ...varsListe(items), M: `${meilleur()} ${c.produit[0]}`, q: c.produit[1], de_q: `de ${c.produit[1]}`, Q: tete.endsWith('?') ? tete : `${quel()} ${c.produit[0]} choisir ?` }, slug)
+    return { meta: meta(titreHub(tete, f, items, niche.siteName), c.classement.description, chemin, true, undefined, a), page: <ClassementC c={c} f={f} /> }
+  }
   if (slug === c.guide.slug) return pilierC(c, chemin)
   if (autresPiliersC().some((g) => g.slug === slug)) return pilierC(c, chemin, slug)
-  if (slug === c.indexMarques.slug) return { meta: meta(c.indexMarques.titre, c.indexMarques.description, chemin), page: <MarquesIndexC c={c} f={f} /> }
+  if (slug === c.indexMarques.slug) return { meta: meta(c.indexMarques.titre, c.indexMarques.description, chemin, false, undefined, auto(FORMES.generique, c.indexMarques.meta, { titre: c.indexMarques.titre, description: c.indexMarques.description }, slug)), page: <MarquesIndexC c={c} f={f} /> }
   if (slug === c.autres.slug && (f.autresAmazon ?? []).length) return { meta: meta(c.autres.titre, c.autres.description, chemin), page: <AutresC c={c} f={f} /> }
   const u = usagesServis(c, f).find((x) => x.slug === slug)
   const titreU = (x: PageUsageC) => (x.requete ? titreFacette(x.requete, f, listeUsage(f, x), niche.siteName) : titreHub(x.titre, f, listeUsage(f, x), niche.siteName))
@@ -208,13 +241,13 @@ export function racineC(slug: string): Page | null {
   }
   if (u) {
     // Sous-hub sous 3 modèles notés : servi, mais noindex et hors plan du site (propriétaire, 10/12/2026).
-    const m = avecCarte(meta(titreU(u), u.description, chemin, true), u)
+    const m = avecCarte(meta(titreU(u), u.description, chemin, true, undefined, auto(FORMES.facette, u.meta, varsFacette(u, listeUsage(f, u)), slug)), u)
     return { meta: usageIndexable(f, u) ? m : { ...m, robots: { index: false, follow: true } }, page: <UsageC c={c} f={f} u={u} /> }
   }
   // Hub par budget : servi dès qu'il a un modèle à montrer, noindex sous 3 modèles notés (propriétaire, 06/12/2026).
   const b = budgetsServis(c, f).find((x) => x.slug === slug)
   if (b) {
-    const m = avecCarte(meta(titreU(b), b.description, chemin, true), b)
+    const m = avecCarte(meta(titreU(b), b.description, chemin, true, undefined, auto(FORMES.facette, c.budgets?.meta, varsFacette(b, listeUsage(f, b), b.budget), slug)), b)
     return { meta: budgetIndexable(f, b) ? m : { ...m, robots: { index: false, follow: true } }, page: <UsageC c={c} f={f} u={b} /> }
   }
   const r = reculsServis(c, f).find((x) => x.slug === slug)
@@ -224,7 +257,9 @@ export function racineC(slug: string): Page | null {
     // Titre et méta écrits par la niche s'ils existent (le « dès » calculé ne compte que les modèles notés).
     const titre = m.titre ? avecSite(m.titre, niche.siteName) : titreHub(estNl() ? `Beste ${m.nom}-${c.produit[0]}: welke kiezen?` : `${meilleur()} ${c.produit[0]} ${m.nom} : ${lequel()} choisir ?`, f, produitsMarqueC(f, m.nom), niche.siteName)
     const description = m.description ?? (estNl() ? `${m.nom}-${c.produit[1]} vergeleken: ${profilC().criteresMarque}.` : `Comparatif des ${c.produit[1]} ${m.nom} : ${profilC().criteresMarque} et prix du jour.`)
-    return { meta: meta(titre, description, chemin, true), page: <MarqueC c={c} f={f} id={m.id} /> }
+    const conf = c.marques.find((x) => x.id === m.id)
+    const a = auto(FORMES.marque, conf?.meta, { ...varsListe(produitsMarqueC(f, m.nom)), marque: m.nom, M: `${meilleur()} ${c.produit[0]} ${m.nom}` }, chemin)
+    return { meta: meta(titre, description, chemin, true, undefined, a), page: <MarqueC c={c} f={f} id={m.id} /> }
   }
   // Marque sans modèle noté : page utile au visiteur, mais trop mince pour Google (règle des 500 mots, 05/12/2026).
   if (m) return { meta: { ...meta(`${majC(c.produit[0])} ${m.nom} : les modèles sur Amazon`, `Les ${m.autres} ${c.produit[1]} ${m.nom} vendus sur Amazon.fr : photo, prix relevé chaque nuit, définition et format. Sans note tant que la fiche officielle n’est pas lue.`, chemin), robots: { index: false, follow: true } }, page: <MarqueC c={c} f={f} id={m.id} /> }
@@ -258,7 +293,9 @@ export function produitPageC(categorie: string, id: string): Page | null {
     ...(marque ? [{ nom: marque.nom, url: `${SITE_URL}${adresseMarqueC(c, marque.id)}` }] : []),
   ]
   const jsonLd = jsonLdFicheC(f, x, { nom: niche.siteName, url: SITE_URL }, description, ariane)
-  const m = meta(titreFiche(f, x, niche.siteName), description, x.href, true, x.p)
+  const mp = meilleurPrix(x.p)
+  const varsF: VarsMeta = { nom: x.nom, nomCourt: x.p.modele, marque: x.p.marque, il: profilC().feminin ? 'elle' : 'il', prix: mp?.prix ? euros(mp.prix) : null, chez: mp?.prix ? mp.marchand : null }
+  const m = meta(titreFiche(f, x, niche.siteName), description, x.href, true, x.p, auto(FORMES.fiche, undefined, varsF, x.p.id))
   // Image de partage propre à la fiche (profil.carteFiche) : carte réponse au format large.
   const carte = profilC().carteFiche ? cartesReponseC().find((y) => y.slug === slugCarteFiche(x.p.id))?.carte : undefined
   const img = carte ? imageCarte(slugCarteFiche(x.p.id), carte) : null
