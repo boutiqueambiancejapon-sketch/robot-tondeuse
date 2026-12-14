@@ -1,9 +1,9 @@
 {
- "releve": "2026-12-13T20:13Z",
+ "releve": "2026-12-14T20:11Z",
  "produits": {
   "B0GY8F55QT": {
    "image": "https://m.media-amazon.com/images/I/31RfhsauYBL._SL500_.jpg",
-   "prix": 1390
+   "prix": 1389.99
   },
   "B0GY8V5JKG": {
    "image": "https://m.media-amazon.com/images/I/31RfhsauYBL._SL500_.jpg",
@@ -59,11 +59,11 @@
   },
   "B0DSFPSGHZ": {
    "image": "https://m.media-amazon.com/images/I/31iispk2ejL._SL500_.jpg",
-   "prix": 1558.12
+   "prix": 1689
   },
   "B0FPQDW1P1": {
    "image": "https://m.media-amazon.com/images/I/4104RnDresL._SL500_.jpg",
-   "prix": 1265.38
+   "prix": 1190
   },
   "B0DMVPDKCH": {
    "image": "https://m.media-amazon.com/images/I/21zDoua8LKL._SL500_.jpg",
@@ -75,7 +75,7 @@
   },
   "B0DMWS2L83": {
    "image": "https://m.media-amazon.com/images/I/21Pf66gWSzL._SL500_.jpg",
-   "prix": 1263.39
+   "prix": 1269.78
   },
   "B0DSP4M85X": {
    "image": "https://m.media-amazon.com/images/I/51CLb+PGLcL._SL500_.jpg",
@@ -115,7 +115,7 @@
   },
   "B0FCF969PQ": {
    "image": "https://m.media-amazon.com/images/I/31RdOPPYJ9L._SL500_.jpg",
-   "prix": 312.17
+   "prix": null
   },
   "B0FMXY3HF8": {
    "image": "https://m.media-amazon.com/images/I/41T-QsBxMtL._SL500_.jpg",
@@ -131,7 +131,7 @@
   },
   "B0DCZKT4BR": {
    "image": "https://m.media-amazon.com/images/I/31xLs6ndWBL._SL500_.jpg",
-   "prix": 255.91
+   "prix": 249
   },
   "B0DSW2S4V9": {
    "image": "https://m.media-amazon.com/images/I/51s4X1ewxWL._SL500_.jpg",
@@ -203,7 +203,7 @@
   },
   "B07RLXZ88F": {
    "image": "https://m.media-amazon.com/images/I/31sko6c9NQL._SL500_.jpg",
-   "prix": 314.47
+   "prix": 296.78
   },
   "B07XTWF3XV": {
    "image": "https://m.media-amazon.com/images/I/31VkPB3Iz0L._SL500_.jpg",
@@ -223,11 +223,11 @@
   },
   "B08C9RWPBF": {
    "image": "https://m.media-amazon.com/images/I/31IzyNyUoNL._SL500_.jpg",
-   "prix": 627.95
+   "prix": 767.94
   },
   "B08HYXXCV5": {
    "image": "https://m.media-amazon.com/images/I/31CJFxid5OL._SL500_.jpg",
-   "prix": 396.27
+   "prix": 396.34
   },
   "B08HYZ6NZM": {
    "image": "https://m.media-amazon.com/images/I/21TpzCGshGL._SL500_.jpg",
@@ -235,7 +235,7 @@
   },
   "B08HYZR7H6": {
    "image": "https://m.media-amazon.com/images/I/41kyYMX9luL._SL500_.jpg",
-   "prix": 417
+   "prix": 413.46
   },
   "B08HYZX1XS": {
    "image": "https://m.media-amazon.com/images/I/31dMjSBlM+L._SL500_.jpg",
@@ -331,7 +331,7 @@
   },
   "B0BKV2ZB5F": {
    "image": "https://m.media-amazon.com/images/I/31EcW0zZvIL._SL500_.jpg",
-   "prix": 809.52
+   "prix": 815
   },
   "B0BVKZ49HB": {
    "image": "https://m.media-amazon.com/images/I/31ykvW+qW+L._SL500_.jpg",
@@ -371,7 +371,7 @@
   },
   "B0CHQQGFXQ": {
    "image": "https://m.media-amazon.com/images/I/31mf8HDWDbL._SL500_.jpg",
-   "prix": 509
+   "prix": 510.44
   },
   "B0CJ4LMLY8": {
    "image": "https://m.media-amazon.com/images/I/31437qSRhOL._SL500_.jpg",
@@ -379,7 +379,7 @@
   },
   "B0CK777R7L": {
    "image": "https://m.media-amazon.com/images/I/31R7XTbjg1L._SL500_.jpg",
-   "prix": 1430.1
+   "prix": 1478.31
   },
   "B0CKHL1VMM": {
    "image": "https://m.media-amazon.com/images/I/31MNmLUQCoL._SL500_.jpg",
@@ -411,11 +411,11 @@
   },
   "B0CVNP7XGL": {
    "image": "https://m.media-amazon.com/images/I/31Ft4uXTTUL._SL500_.jpg",
-   "prix": 836.1
+   "prix": 834.67
   },
   "B0CW68DGKR": {
    "image": "https://m.media-amazon.com/images/I/311QkuFRJiL._SL500_.jpg",
-   "prix": 335.66
+   "prix": 358.27
   },
   "B0CW68PQCB": {
    "image": "https://m.media-amazon.com/images/I/31PpYr43PjL._SL500_.jpg",
@@ -543,7 +543,7 @@
   },
   "B0F4QVNPPV": {
    "image": "https://m.media-amazon.com/images/I/51OcT2Pzt2L._SL500_.jpg",
-   "prix": null
+   "prix": 62
   },
   "B0F4QWS84P": {
    "image": "https://m.media-amazon.com/images/I/51F37L92bvL._SL500_.jpg",
@@ -559,7 +559,7 @@
   },
   "B0F5WXH9XF": {
    "image": "https://m.media-amazon.com/images/I/31xlhY8pssL._SL500_.jpg",
-   "prix": 612.64
+   "prix": 549.99
   },
   "B0F6C29ZQ4": {
    "image": "https://m.media-amazon.com/images/I/41iQjVjm9XL._SL500_.jpg",
@@ -591,11 +591,11 @@
   },
   "B0FGQ7DB9L": {
    "image": "https://m.media-amazon.com/images/I/91bLRhFm93L._SL500_.jpg",
-   "prix": 233.55
+   "prix": 230.99
   },
   "B0FGQB8S99": {
    "image": "https://m.media-amazon.com/images/I/31hKJjaMWgL._SL500_.jpg",
-   "prix": 650.58
+   "prix": 613.84
   },
   "B0FJ1Z2ZMR": {
    "image": "https://m.media-amazon.com/images/I/41Ch-98v6EL._SL500_.jpg",
@@ -607,7 +607,7 @@
   },
   "B0FJS6WY8M": {
    "image": "https://m.media-amazon.com/images/I/31DLqTTUUFL._SL500_.jpg",
-   "prix": 376.09
+   "prix": 359.55
   },
   "B0FKSTQB8K": {
    "image": "https://m.media-amazon.com/images/I/31yIypsHDUL._SL500_.jpg",
@@ -651,7 +651,7 @@
   },
   "B0FPMP6YFR": {
    "image": "https://m.media-amazon.com/images/I/51c-lv6yoxL._SL500_.jpg",
-   "prix": 89.99
+   "prix": 76.94
   },
   "B0FQT4X79J": {
    "image": "https://m.media-amazon.com/images/I/41NlibPNuJL._SL500_.jpg",
@@ -675,7 +675,7 @@
   },
   "B0FT8Q571B": {
    "image": "https://m.media-amazon.com/images/I/3199b16tP4L._SL500_.jpg",
-   "prix": 253.69
+   "prix": 244.9
   },
   "B0FTF1C68Z": {
    "image": "https://m.media-amazon.com/images/I/31fZ2-0l6IL._SL500_.jpg",
@@ -727,11 +727,11 @@
   },
   "B0GPKHL5CX": {
    "image": "https://m.media-amazon.com/images/I/21-SmI6K4KL._SL500_.jpg",
-   "prix": 321.57
+   "prix": 321.54
   },
   "B0GQZBJMNG": {
    "image": "https://m.media-amazon.com/images/I/216p6x2b6KL._SL500_.jpg",
-   "prix": 154.16
+   "prix": 154.15
   },
   "B0GQZC62LL": {
    "image": "https://m.media-amazon.com/images/I/41KE++ZHhLL._SL500_.jpg",
@@ -763,11 +763,11 @@
   },
   "B0GV4BVYSH": {
    "image": "https://m.media-amazon.com/images/I/31pYrVNaZYL._SL500_.jpg",
-   "prix": 650
+   "prix": 699.99
   },
   "B0GWDR2QZD": {
    "image": "https://m.media-amazon.com/images/I/31AG6T2+58L._SL500_.jpg",
-   "prix": 576.82
+   "prix": 579.58
   },
   "B0GXB5VCSQ": {
    "image": "https://m.media-amazon.com/images/I/41kEBM+lQZL._SL500_.jpg",
@@ -799,7 +799,7 @@
   },
   "B0H127SM1N": {
    "image": "https://m.media-amazon.com/images/I/214r3Bjo3wL._SL500_.jpg",
-   "prix": 124
+   "prix": 126.48
   },
   "B0H1M9GBWB": {
    "image": "https://m.media-amazon.com/images/I/51ZTRYT+DuL._SL500_.jpg",
@@ -839,7 +839,7 @@
   },
   "B0H95JW7DY": {
    "image": "https://m.media-amazon.com/images/I/515z0rtdS5L._SL500_.jpg",
-   "prix": 998
+   "prix": 983.71
   },
   "B0H98T8FRQ": {
    "image": "https://m.media-amazon.com/images/I/31YOvdOS+AL._SL500_.jpg",
@@ -847,7 +847,7 @@
   },
   "B0H9LW6G86": {
    "image": "https://m.media-amazon.com/images/I/41V6mJmF2DL._SL500_.jpg",
-   "prix": 527.69
+   "prix": 531.6
   },
   "B0HFVK2L17": {
    "image": "https://m.media-amazon.com/images/I/41pNDK0V8uL._SL500_.jpg",
@@ -855,7 +855,7 @@
   },
   "B0HG9NB3QV": {
    "image": "https://m.media-amazon.com/images/I/41qzpIEo1fL._SL500_.jpg",
-   "prix": 58.99
+   "prix": null
   },
   "B0HJ81X52R": {
    "image": "https://m.media-amazon.com/images/I/41m0xies2hL._SL500_.jpg",
@@ -2789,7 +2789,7 @@
  "accessoires": {
   "version": 1,
   "trouve": "2026-12-13T20:12Z",
-  "releve": "2026-12-13T20:12Z",
+  "releve": "2026-12-14T20:11Z",
   "rubriques": {
    "supports": [
     {
@@ -3554,7 +3554,7 @@
    },
    "B00OQHSL4A": {
     "image": "https://m.media-amazon.com/images/I/41rLxo6oTRS._SL500_.jpg",
-    "prix": 28.99
+    "prix": 23.19
    },
    "B0DTKT75ZF": {
     "image": "https://m.media-amazon.com/images/I/31oi+LXyvzL._SL500_.jpg",
