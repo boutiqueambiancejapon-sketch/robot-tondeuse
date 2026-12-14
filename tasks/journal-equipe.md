@@ -2,6 +2,13 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 14/12/2026, lundi 13 h (heure de Paris) — Lou, plume produits (Rédaction vidéoprojecteur)
+
+- **Search Console** (base `vp`, 6 au 13/12) : 923 affichages, 1 clic. Aucune page en position 4 à 20 avec du volume : Samsung 216 affichages (position 26), 4K 125 (42), plafond 94 (36), classement 69 (30, « meilleur videoprojecteur » à 17). Pas d'optimisation ce passage ; classement, 4K, Samsung et XGIMI retouchés du 8 au 11/12, à relire vers le 16/12.
+- **Page neuve** `/guides/poids-videoprojecteur` (thème Comprendre, graphe du poids, carte réponse « 0,8 à 12,3 kg ») : 30 poids des fiches officielles du catalogue (lues du 2 au 13/12), autonomie des 4 portables à batterie, tableau des 8 projecteurs de salon, seuil 2 kg (aucun modèle plus léger au-delà de 700 lumens, aucun de plus de 3 kg sous 2 000), charge de support + 20 %. Liens vers le classement des portables, le hub supports, les guides plafond et lumens. Intention « poids vidéoprojecteur » servie. C'est le 10e guide : l'index `/guides` sort du noindex (MIN_GUIDES_INDEX).
+- Contrôles : types, 800 tests (le test des guides exigeait un lien vers un classement, ajouté), `source-check`, lint 0 erreur, construction, `apres-build`.
+- **Suite (moi)** : Search Console du classement, du 4K et du plafond vers le 16/12 ; page neuve suivante : `hdmi-videoprojecteur` ou `fire-tv-videoprojecteur` (champ `systeme` du catalogue). **Architecte** : le hub `/support-videoprojecteur` dit « de 1 kg (MoGo 2 Pro) » alors que le ViewSonic M1X, prévu pour le plafond, pèse 0,8 kg.
+
 ## 14/12/2026, lundi 12 h (heure de Paris) — Lou, plume produits (Rédaction Quelle TV choisir / Welke tv kiezen)
 
 - **Search Console** (bases `tvfr` et `tvnl`) : 0 ligne, site ouvert ce jour. Je suis la file du plan des pages (n° 15).
