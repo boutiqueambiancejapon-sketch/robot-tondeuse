@@ -57,8 +57,29 @@ function withPageType(meta: StandaloneArticleMeta): StandaloneArticleMeta {
   return { ...meta, pageType: getPageType(meta) }
 }
 
+/**
+ * Liste des articles gardée en mémoire par dossier (14/12/2026). Les fichiers ne changent pas pendant une construction ni
+ * sur le site servi ; relire et décoder ~200 MDX à chaque appel coûtait 5 à 6 s par page avis de QRT (hrefRobot appelé
+ * pour chaque robot affiché) et faisait dépasser 60 s aux pages pendant le build. En développement : relecture à chaque appel.
+ */
+const listes = new Map<string, StandaloneArticleMeta[]>()
+const garder = process.env.NODE_ENV !== 'development'
+
 /** Articles d'un dossier (content/articles pour QRT, niches/<site>/articles pour le gabarit C), brouillons exclus, du plus récent au plus ancien. */
 export function lireArticles(dossier: string): StandaloneArticleMeta[] {
+  const deja = garder ? listes.get(dossier) : undefined
+  if (deja) return [...deja]
+  const liste = lireDossier(dossier)
+  if (garder) listes.set(dossier, liste)
+  return [...liste]
+}
+
+/** Nombre de lectures complètes d'un dossier depuis le démarrage (tests : une seule par dossier). */
+let lectures = 0
+export const lecturesDossiers = () => lectures
+
+function lireDossier(dossier: string): StandaloneArticleMeta[] {
+  lectures++
   if (!fs.existsSync(dossier)) return []
   const files = fs.readdirSync(dossier).filter((f) => f.endsWith('.mdx'))
   return files

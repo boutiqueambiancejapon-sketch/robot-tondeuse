@@ -14,7 +14,15 @@ export const BASE = CATALOGUE as RobotBase[]
  */
 type PageMdx = { slug: string; n: number; avis: boolean }
 const avant = (a: PageMdx, b: PageMdx) => (a.avis !== b.avis ? a.avis : a.n < b.n)
-function avisMdx(): Map<string, PageMdx> {
+// Calculs gardés une fois par processus (14/12/2026) : appelés pour chaque robot de chaque page, ils relisaient tous les
+// articles à chaque fois (5 à 6 s par page avis, pages > 60 s au build). Même règle que lireArticles : recalcul en développement.
+const garder = process.env.NODE_ENV !== 'development'
+function memo<T>(calcul: () => T): () => T {
+  let v: { t: T } | undefined
+  return () => (garder && v ? v.t : (v = { t: calcul() }).t)
+}
+
+const avisMdx = memo((): Map<string, PageMdx> => {
   const m = new Map<string, PageMdx>()
   for (const a of getAllStandaloneArticles()) {
     if (a.base === undefined) continue
@@ -26,30 +34,30 @@ function avisMdx(): Map<string, PageMdx> {
     }
   }
   return m
-}
+})
 
 /** Page de gamme à plusieurs versions : l'ancre #v=<id> ouvre la bonne version (components/v2/gamme/VariantesGamme). */
 const adresseMdx = (id: string, p: PageMdx) => `/${p.slug}${p.n > 1 ? `#${ancreVariante(id)}` : ''}`
 
-function robotsServis(): RobotBase[] {
+const robotsServis = memo((): RobotBase[] => {
   const mdx = avisMdx()
   const slugs = new Set(getAllStandaloneArticles().map((a) => a.slug))
   return idsPublies()
     .filter((id) => !mdx.has(id) && !slugs.has(slugAvis(id)))
     .map((id) => BASE.find((r) => r.id === id))
     .filter((r): r is RobotBase => Boolean(r))
-}
+})
 
 /** Page de gamme servie : ses versions de la base, sans celles qui ont un avis MDX ; la première porte la note. */
 export type GammeServie = Gamme & { publie_le: string; robots: RobotBase[] }
-function gammesServies(): GammeServie[] {
+const gammesServies = memo((): GammeServie[] => {
   const mdx = avisMdx()
   const slugs = new Set(getAllStandaloneArticles().map((a) => a.slug))
   return gammesPubliees()
     .filter((g) => !slugs.has(slugAvis(g.id)))
     .map((g) => ({ ...g, robots: g.ids.filter((id) => !mdx.has(id)).map((id) => BASE.find((r) => r.id === id)).filter((r): r is RobotBase => Boolean(r)) }))
     .filter((g) => g.robots.length > 0)
-}
+})
 
 export const slugsAvisBase = () => [...robotsServis().map((r) => slugAvis(r.id)), ...gammesServies().map((g) => slugAvis(g.id))]
 
@@ -72,12 +80,12 @@ export function avisBaseIndexables(): { slug: string; modifie: string }[] {
 }
 
 /** Adresse d'une version dans les pages générées : page seule, ou page de gamme sur son ancre (une gamme d'une version : sans ancre). */
-function adressesBase(): Map<string, string> {
+const adressesBase = memo((): Map<string, string> => {
   const m = new Map<string, string>()
   for (const r of robotsServis()) m.set(r.id, `/${slugAvis(r.id)}`)
   for (const g of gammesServies()) for (const r of g.robots) m.set(r.id, `/${slugAvis(g.id)}${g.robots.length > 1 ? `#${ancreVariante(r.id)}` : ''}`)
   return m
-}
+})
 
 /** Adresse de la fiche d'un robot sur le site : avis MDX (sur la bonne version), sinon page de la base, sinon aucune. */
 export function hrefRobot(id: string): string | undefined {
