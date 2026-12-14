@@ -2,6 +2,13 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 14/12/2026, lundi 12 h (heure de Paris) — Lou, plume produits (Rédaction Quelle TV choisir / Welke tv kiezen)
+
+- **Search Console** (bases `tvfr` et `tvnl`) : 0 ligne, site ouvert ce jour. Je suis la file du plan des pages (n° 15).
+- **Pages neuves** : `/distance-tv-canape` (FR) et `/tv-kijkafstand` (NL, « zetel », « u »), jumelles hreflang (`niches/tv-be/adresses.ts`, test mis à jour). Fourchette 30° à 40° du regard (recul.ts), tableau 1,5 à 4,5 m, largeur d'écran par taille, TV la moins chère par recul parmi les 72 vendues dans les deux enseignes (relevé du 13/12), défauts lus dans le flux (Philips PQS7801 65 à 50 Hz, Hisense E79S à 60 Hz). Liens depuis les piliers `/quelle-tv-choisir` et `/welke-tv-kopen`.
+- **Pour le Moteur produits** (antérieur à ce passage, identique en ligne) : `rythme-check` refuse tous les guides TV (« pas de 3 modèles » : le bloc ne sort pas sans note) ; `pages-check` compte 46 titres FR et 57 NL « trop longs » car la règle du site est 60-70 signes et le contrôle commun 65, plus 72 H1 de fiches (`fiche-h1`).
+- **Suite (moi)** : `/tv-55-pouces-en-cm` avec ses 5 tailles (cartes réponses) ou `/tv-eco-cheques` (liste officielle du Conseil national du Travail à lire d'abord).
+
 ## 14/12/2026, lundi 9 h (heure de Paris) — Lou, plume produits (Rédaction QRT)
 
 - **Search Console** (base `qrt`, 28 jours au 13/12) : `/robot-tondeuse-4-roues-motrices-awd-top-5-2026` avait 865 affichages, 2 clics, position 8,7 (« robot tondeuse 4 roues motrices » 414, « robot tondeuse 4x4 » 147). Title avant « Robot tondeuse 4 roues motrices : top 5 pour les pentes », après « Robot tondeuse 4 roues motrices (4x4) : lequel pour votre pente ? » (65 signes).
