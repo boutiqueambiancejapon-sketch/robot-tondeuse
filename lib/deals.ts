@@ -7,9 +7,8 @@
  * pris dans le dernier relevé (offres.json). Sans historique suffisant, la liste reste vide et la page
  * explique la règle. Jamais de prix barré, de stock ni de compte à rebours.
  */
-import historiqueData from '@/content/offres/historique-awin.json'
 import { toGo } from './go'
-import offresData from '@/content/offres/offres.json'
+import { historiqueAwinQrt, offresQrt, parReleves } from './releves-qrt'
 import { detecterBaisses, type LigneHistorique } from './deals-detection'
 
 export type Deal = {
@@ -56,9 +55,13 @@ export function dealsDepuisHistorique(historique: LigneHistorique[], offres: Off
   return deals
 }
 
-export const DEALS: Deal[] = dealsDepuisHistorique(historiqueData as LigneHistorique[], offresData as OffresFlux)
+/** Lu au rendu (lib/releves-qrt.ts) : suit le dernier relevé sans reconstruction. */
+export const deals = parReleves(
+  () => [historiqueAwinQrt(), offresQrt()],
+  (): Deal[] => dealsDepuisHistorique(historiqueAwinQrt() as LigneHistorique[], offresQrt() as OffresFlux),
+)
 
 /** Ne garde que les vraies baisses : prix relevé sous le plus bas des 30 jours précédents, avec une date. */
 export function getVerifiedDeals(): Deal[] {
-  return DEALS.filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d.checkedAt) && d.price > 0 && d.price < d.lowest30d)
+  return deals().filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d.checkedAt) && d.price > 0 && d.price < d.lowest30d)
 }

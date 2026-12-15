@@ -26,7 +26,7 @@ const DESC = TOTAL === 0
   : `Code promo, coupon ou bon de réduction pour un robot tondeuse : ${TOTAL} code${TOTAL > 1 ? 's' : ''} contrôlé${TOTAL > 1 ? 's' : ''} au ${DATE}, marque par marque, et les faux coupons à écarter.`
 const FAQ = faqCodePromo()
 
-export const revalidate = 86400
+export const revalidate = 3600 // prix lus au rendu (lib/releves-qrt.ts) : régénérée dans l'heure après un relevé
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },

@@ -16,7 +16,7 @@ import { alertesOuvertes } from '@/lib/server/alertes/envoi'
 import { produitGabarit } from '@/lib/server/photos-produits'
 import { calendrierBF, dateLongue, marchandsSuivis } from '@/lib/gc/promos'
 import { chez } from '@/lib/gc/v2'
-import { eur, HISTO, jourRefQrt, pageBFQrt, pageCadeauQrt, pagePromoQrt, SLUG_CADEAU_QRT, type FaqQrt, type PagePromoQrt, type RobotPromo, type SectionQrt } from '@/lib/promos-qrt'
+import { eur, histoQrt, jourRefQrt, pageBFQrt, pageCadeauQrt, pagePromoQrt, SLUG_CADEAU_QRT, type FaqQrt, type PagePromoQrt, type RobotPromo, type SectionQrt } from '@/lib/promos-qrt'
 import { HUB_BF } from '@/lib/maillage-qrt'
 import { BonsPlansParMarque, ToutSurMarqueQrt } from '@/components/marque/ToutSurMarqueQrt'
 
@@ -108,7 +108,7 @@ function FaqBloc({ titre, items }: { titre: string; items: FaqQrt[] }) {
 }
 
 function Tableau({ robots }: { robots: RobotPromo[] }) {
-  const marchands = marchandsSuivis(HISTO)
+  const marchands = marchandsSuivis(histoQrt())
   const annee = calendrierBF(jourRefQrt()).dernier.annee
   const avecBF = robots.some((x) => x.bf)
   return (

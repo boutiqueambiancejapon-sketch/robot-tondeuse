@@ -54,10 +54,21 @@ But : le texte et le code demandent une construction ; un relevé de prix, jamai
   de lib/accessoires/pages.ts rangés par relevé (et par heure). Literie : `catalogue.json` (flux Mon Lit Cabane, chaque
   nuit) en `rendu`, limité aux modèles présents à la construction ; `photos-produits.json` reste en reconstruction car il
   arrive avec ses photos webp. Ni l'un ni l'autre n'utilise le gabarit A. Garde-fou : tests/unit/prix-au-rendu-lot2.test.ts.
-- **Lot 3 : QRT** (ancien gabarit, imports directs de `content/offres/*.json` dans lib/deals.ts, lib/offres-releves.ts,
-  lib/historique-prix.ts, lib/fiche-note.ts, lib/promos-qrt.ts, lib/server/photos-produits.ts…), puis
-  `qrt-offres.sh` : un relevé ne doit plus enchaîner de mise en ligne (il pourra écrire directement dans les versions
-  en ligne, ou continuer à pousser : deploy-site.sh ne reconstruit plus pour lui).
+- **Lot 3 (15/12/2026) : QRT** (ancien gabarit). `lib/releves-qrt.ts` est le seul fichier qui importe les relevés de
+  `content/offres/` (offres.json, historique-awin, historique-prix, historique-fnac-cdiscount, photos-amazon) ; tous
+  les autres appellent ses fonctions au moment du calcul (offres-releves, deals, historique-prix, fiche-note,
+  promos-qrt, collection-robots, alertes, photos des produits, accessoires, tableau de bord). Les calculs coûteux passent
+  par `parReleves(sources, calcul)` : recalcul seulement quand un fichier lu a changé. Pages de prix à `revalidate 3600`
+  (Black Friday, code promo, `/robots-tondeuses/donnees`). Les 5 fichiers passent en `rendu` dans donnees.conf.
+  `qrt-offres.sh` continue de pousser le relevé (historique et retour arrière dans le dépôt) : deploy-site.sh le recopie
+  dans les 5 versions en ligne sans reconstruire. Exception assumée : le flux Mon Lit Cabane de minuit apporte des photos
+  (`photos-produits.json` + webp) et reconstruit la literie seule.
+  Garde-fou : tests/unit/prix-au-rendu-qrt.test.ts (prix changé sur le disque → servi ; aucun autre fichier n'importe
+  ces relevés).
+- **Commit QRT seul (lot 3)** : donnees.conf accepte un dossier (`content/articles/`) ou les fichiers posés directement
+  dans un dossier (`public/images/*`, sans ses sous-dossiers de niche), mode `seul` : texte et couvertures de QRT
+  reconstruisent QRT et jamais TV, vidéoprojecteur ni literie. Le robot aspirateur (même dépôt, sans minuteur de mise
+  en ligne) n'est pas concerné.
 - **Point 4 (validé)** : les contrôles avant mise en ligne ne testent que la niche concernée et le code commun, jamais
   l'état des données du jour (audit des tests : voir tasks/journal-equipe.md).
 
@@ -78,3 +89,8 @@ But : le texte et le code demandent une construction ; un relevé de prix, jamai
 
 Garde-fou : tests/unit/prix-au-rendu.test.ts (copie des fichiers dans un dossier temporaire, prix modifié → fiche
 modifiée, modèle ajouté après la construction → absent).
+
+| | Avant (24 h au 15/12, 9 h 45 UTC) | Après (lot 3, essais du 15/12) |
+|---|---|---|
+| QRT | 15 constructions en 24 h, 148 à 555 s, pic 3,6 à 4,8 Go, 3 échecs | relevé = 0 construction ; essai complet 164 s, pic 4,2 Go, 352/352 adresses du plan du site en 200 ; prix Cdiscount changé sur le disque → 471 € au lieu de 579 € après régénération, sans construire |
+| Commit QRT seul (article, couverture) | reconstruisait aussi TV FR, TV NL, vidéoprojecteur et literie | QRT seul (classement vérifié chemin par chemin) |

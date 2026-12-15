@@ -7,12 +7,10 @@
  * Black Friday + marque (13/12/2026) : /black-friday-<marque>, adresse sans année, comme le gabarit C, pour chaque marque
  * d'au moins MIN_NOTES_MARQUE robots notés ; l'ancienne page /black-friday-robot-tondeuse/<marque> y renvoie (301).
  */
-import historiqueJson from '@/content/offres/historique-fnac-cdiscount.json'
-import offresJson from '@/content/offres/offres.json'
+import { historiqueFnacCdiscountQrt, offresQrt, parReleves, photosAmazonQrt } from '@/lib/releves-qrt'
 import type { LigneHistorique } from '@/lib/deals-detection'
 import { BASE } from '@/lib/server/avis-base'
 import type { PrixAlerte, ProduitAlerte } from '@/lib/server/alertes/produits'
-import photosAmazon from '@/content/offres/photos-amazon.json'
 import { offresDatees } from '@/lib/fiche-note'
 import { toGo } from '@/lib/go'
 import { noteObjective } from '@/lib/note-objective'
@@ -29,16 +27,17 @@ import { chez } from '@/lib/gc/v2'
 import type { RobotCatalogue } from '@/lib/radar'
 
 /** Historique + relevé du jour (content/offres/offres.json, deux fois par jour) : le prix du jour compte toujours,
- *  même si l'historique n'a pas encore été complété par le relevé. Une ligne par (clé, marchand, jour). */
-export const HISTO: LigneHistorique[] = (() => {
-  const m = new Map((historiqueJson as LigneHistorique[]).map((l) => [`${l.cle}|${l.marchand}|${l.quand}`, l]))
-  for (const [cle, parMarchand] of Object.entries(offresJson as Record<string, Record<string, { prix?: number; date?: string } | undefined>>)) {
+ *  même si l'historique n'a pas encore été complété par le relevé. Une ligne par (clé, marchand, jour).
+ *  Lu au rendu (lib/releves-qrt.ts, lot 3 du 15/12/2026) : recalculé à chaque nouveau relevé, sans reconstruction. */
+export const histoQrt = parReleves(() => [historiqueFnacCdiscountQrt(), offresQrt()], (): LigneHistorique[] => {
+  const m = new Map((historiqueFnacCdiscountQrt() as LigneHistorique[]).map((l) => [`${l.cle}|${l.marchand}|${l.quand}`, l]))
+  for (const [cle, parMarchand] of Object.entries(offresQrt() as Record<string, Record<string, { prix?: number; date?: string } | undefined>>)) {
     for (const [marchand, o] of Object.entries(parMarchand)) {
       if (o?.date && typeof o.prix === 'number' && o.prix > 0) m.set(`${cle}|${marchand}|${o.date.slice(0, 10)}`, { cle, marchand, prix: o.prix, quand: o.date.slice(0, 10) })
     }
   }
   return [...m.values()]
-})()
+})
 
 /** Lancement progressif (propriétaire, 12/12/2026) : les marques haut de gamme d'abord ; la suite est dans la file du rédacteur QRT. */
 export const MARQUES_PROMO_QRT = ['Mammotion', 'Segway Navimow', 'Husqvarna']
@@ -62,22 +61,24 @@ export type RobotPromo = {
 }
 
 /** Jour de référence : le dernier jour de l'historique Fnac/Cdiscount. */
-export const jourRefQrt = () => HISTO.reduce((m, l) => (l.quand > m ? l.quand : m), '').slice(0, 10) || new Date().toISOString().slice(0, 10)
-const cles = new Set(HISTO.map((l) => l.cle))
-const cleDe = (id: string, nom: string) => (cles.has(id) ? id : `nom:${cleNom(nom)}`)
+export const jourRefQrt = () => histoQrt().reduce((m, l) => (l.quand > m ? l.quand : m), '').slice(0, 10) || new Date().toISOString().slice(0, 10)
+const cles = parReleves(() => [histoQrt()], () => new Set(histoQrt().map((l) => l.cle)))
+const cleDe = (id: string, nom: string) => (cles().has(id) ? id : `nom:${cleNom(nom)}`)
 
 /**
  * Robots notés, avec une fiche sur le site, et leur suivi de prix. Même prix que l'alerte (lib/server/alertes/produits.ts :
  * meilleur relevé du jour, Amazon de moins de 24 h compris), mais sans la fiche complète de chaque robot : celle-ci
  * prend plus de 40 s pour toute la base et faisait dépasser 60 s aux pages pendant la construction. Gardé 10 minutes.
  */
-let memo: { t: number; l: RobotPromo[] } | null = null
+let memo: { t: number; l: RobotPromo[]; s: unknown[] } | null = null
 export function robotsNotes(): RobotPromo[] {
   const maintenant = Date.now()
-  if (memo && maintenant - memo.t < 600_000) return memo.l
+  // Gardé 10 minutes, et jamais au-delà d'un nouveau relevé (prix lus au rendu).
+  const sources = [histoQrt(), photosAmazonQrt(), offresQrt()]
+  if (memo && maintenant - memo.t < 600_000 && sources.every((x, i) => x === memo!.s[i])) return memo.l
   const jour = jourRefQrt()
   const { dernier } = calendrierBF(jour)
-  const rel = photosAmazon as { releve: string; produits: Record<string, { prix?: number }> }
+  const rel = photosAmazonQrt() as { releve: string; produits: Record<string, { prix?: number }> }
   const amazonFrais = releveAmazonValide(rel.releve, maintenant)
   // hrefsRobots lit les avis une seule fois (hrefRobot les relit à chaque robot : 50 s pour la base).
   const hrefs = hrefsRobots(BASE.map((r) => r.id))
@@ -95,9 +96,9 @@ export function robotsNotes(): RobotPromo[] {
     const nom = nomRobot(r)
     const p: ProduitAlerte & { note: number } = { id: r.id, nom, href, note, categorie: 'robots', marque: r.marque ?? null, meilleur: offres[0] ?? null, photo: photoProduit(r.id)?.src ?? null }
     const cle = cleDe(r.id, nom)
-    return [{ p, r, suivi: suiviDe(HISTO, cle, jour), bf: prixBF(HISTO, cle, dernier) }]
+    return [{ p, r, suivi: suiviDe(histoQrt(), cle, jour), bf: prixBF(histoQrt(), cle, dernier) }]
   })
-  memo = { t: maintenant, l }
+  memo = { t: maintenant, l, s: sources }
   return l
 }
 
@@ -136,7 +137,7 @@ export function pagePromoQrt(marque: string): PagePromoQrt | null {
   const moins = avecPrix[0]
   const suivis = robots.filter((x) => x.suivi)
   const joursMax = Math.max(0, ...suivis.map((x) => x.suivi!.jours))
-  const marchands = chezSuivis(HISTO)
+  const marchands = chezSuivis(histoQrt())
   const bf = calendrierBF(jour)
   const brand = getPromoBrand(kebab(marque))
   const phraseBaisses = baisses.length
@@ -230,12 +231,12 @@ export function pageBFQrt(marque: string): PagePromoQrt | null {
   const n = robots.length
   const { prochain, dernier } = calendrierBF(jour)
   const saison = enSaisonBF(jour)
-  const marchands = chezSuivis(HISTO)
+  const marchands = chezSuivis(histoQrt())
   const baisses = robots.filter((x) => x.suivi?.baisse)
   const suivis = robots.filter((x) => x.suivi)
   const joursMax = Math.max(0, ...suivis.map((x) => x.suivi!.jours))
   const avecBF = robots.filter((x) => x.bf)
-  const debut = HISTO.reduce((m, l) => (!m || l.quand < m ? l.quand : m), '').slice(0, 10)
+  const debut = histoQrt().reduce((m, l) => (!m || l.quand < m ? l.quand : m), '').slice(0, 10)
   const moins = robots.filter((x) => x.p.meilleur).sort((a, b) => a.p.meilleur!.prix - b.p.meilleur!.prix)[0]
   const top = robots.slice().sort((a, b) => b.p.note - a.p.note)[0]!
   const brand = getPromoBrand(kebab(marque))

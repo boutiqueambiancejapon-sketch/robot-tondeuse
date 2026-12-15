@@ -3,7 +3,7 @@
  * note sur 10, rang dans la base, offres datées et « L'essentiel en 30 secondes ».
  * Chaque phrase vient de data/robots-tondeuses.json ou d'un relevé daté, jamais d'un essai.
  */
-import historiqueData from '@/content/offres/historique-prix.json'
+import { historiquePrixQrt } from './releves-qrt'
 import { releves as relevesAwin } from './offres-releves'
 import { noteFr, noteObjective, rangDansCatalogue, type NoteObjective } from './note-objective'
 import { concurrentsParDefaut, nomRobot, type RobotCatalogue } from './radar'
@@ -11,10 +11,10 @@ import { concurrentsParDefaut, nomRobot, type RobotCatalogue } from './radar'
 export type OffreDatee = { marchand: string; prix: number | null; date: string | null; url: string; dispo: boolean | null }
 type PrixDuJour = { date: string; slug: string; prix: number; dispo: boolean; page: string }
 
-const HISTORIQUE = (historiqueData as { releves: PrixDuJour[] }).releves
+const historiqueBoutiques = () => (historiquePrixQrt() as { releves: PrixDuJour[] }).releves
 
 /** Offres relevées et datées : Cdiscount et Fnac (flux Awin), boutique de la marque (relevé du jour). Moins chère d'abord. */
-export function offresDatees(r: RobotCatalogue, historique: PrixDuJour[] = HISTORIQUE): OffreDatee[] {
+export function offresDatees(r: RobotCatalogue, historique: PrixDuJour[] = historiqueBoutiques()): OffreDatee[] {
   const aw = relevesAwin(nomRobot(r), r.id)
   const liste: OffreDatee[] = []
   if (aw?.cdiscount) liste.push({ marchand: 'Cdiscount', prix: aw.cdiscount.prix, date: aw.cdiscount.date, url: aw.cdiscount.url, dispo: null })
