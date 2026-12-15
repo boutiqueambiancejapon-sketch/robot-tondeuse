@@ -2,6 +2,13 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 15/12/2026, mardi 13 h 45 (heure de Paris) — Lou, plume produits (mission P666 et P668, catalogue QRT)
+
+- **P666, Eufy E15 et E18 : pas ajoutés.** Aucun prix lisible et daté à la source depuis le serveur : eufy.com/eu-fr renvoie vers anker.com/de (navigateur en français compris), Amazon.fr répond par un captcha, aucun robot Eufy dans les flux Fnac et multi du 15/12. La recherche web cite 1 199 € (E15) et 1 599 € (E18) sur eufy.com/eu-fr, et 899 € pour l'E15 en promotion, sans date : non retenu. Fiches à reprendre : E15 ASIN B0DRW11XCJ, E18 B0DRW1DS25 (Amazon.fr, titres à confirmer) ; annoncé par eufy : 800 et 1 200 m², coupe 20,3 cm, 25 à 75 mm, 56 dB, pente 18° (40 %), IPX6, vision sans câble ni RTK.
+- **P668, Husqvarna** : communiqué officiel du **23/10/2025** (pas décembre ; une présentation à Paris le 10/12/2025 est citée par Meilleure-Innovation). Les 4 modèles (405VE, 410VE, 430V, 450V NERA) sont déjà au catalogue et collent aux fiches lues le 15/12 : surfaces, pentes, coupe, hauteur, bruit (60/60/56/58 dB) et prix (2 699, 3 199, 4 299, 5 499 €). Écart côté stock seulement : 405VE et 410VE « en rupture de stock en ligne », 430V et 450V disponibles. Le 450X NERA (remplacé) est bien marqué arrêté.
+- **Écarts corrigés** dans `/quel-husqvarna-automower-choisir-2026-guide-gamme` : « 4 nouveautés de mars 2026 = 308V, 312V, 430V, 450V » (faux), 308V/312V à 1 399/1 699 € (1 449/1 749 € au catalogue), 450V « prix catalogue », 450X à 4 699 € présenté comme en vente, R6V à 35 % de pente (40 %), « Mammotion plafonne à 3 000 m² » (Luba 3 AWD 5000), « EPOS Cloud sans surcoût » non sourcé ; 405VE, 410VE et 430V ajoutés au tableau.
+- **Moteur produits** : fusionner `content/catalogue-eufy-husqvarna-20261215` (contrôles verts). **Moi** : le reste du guide Husqvarna date de mai 2026 (prix des modèles à câble, récit « j'ai recroisé ») : à réécrire au catalogue ; Eufy à rouvrir quand un prix daté est lisible (Awin ou relevé Amazon de nuit avec les 2 ASIN).
+
 ## 15/12/2026, mardi 13 h 20 (heure de Paris) — Nina, Moteur produits (suite du passage R2373)
 
 - **TV NL en ligne** : welke-tv-kiezen.be sert la version 185d2b5 depuis 12 h 38, 102 adresses du plan sur 102 en 200. Une nouvelle mise en ligne (f633201) attendait dans la file à 13 h 07.
