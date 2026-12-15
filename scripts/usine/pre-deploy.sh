@@ -17,13 +17,32 @@ cd "$(dirname "$0")/../.."
 debut=$SECONDS
 etape() { printf '\n== %s (%ss)\n' "$1" $((SECONDS - debut)); }
 
-etape "1/3 types"
-npx tsc --noEmit --incremental false
+# Types et tests ne dépendent pas du site (env -i) : une seule fois par version, pas une fois par site (15/12/2026 : les
+# 5 sites lançaient chacun toute la batterie en même temps, hors de la file des constructions ; charge 16, mémoire de
+# secours à 99 %, et un test de 0,1 s a dépassé 5 s, ce qui a bloqué le vidéoprojecteur). Le premier site qui passe pose
+# une marque pour la version (dossier releases/<sha>) ; les autres l'attendent puis s'en servent. Un échec ne pose rien.
+VERSION=$(basename "$PWD")
+MARQUES=${USINE_CONTROLES:-$HOME/.cache/usine-controles}
+if [[ "$VERSION" =~ ^[0-9a-f]{12}$ ]]; then
+  mkdir -p "$MARQUES"
+  find "$MARQUES" -maxdepth 1 -type f -mtime +2 -delete 2>/dev/null || true
+  exec 8>"$MARQUES/$VERSION.lock"
+  flock 8
+fi
+if [[ "$VERSION" =~ ^[0-9a-f]{12}$ && -f "$MARQUES/$VERSION.ok" ]]; then
+  etape "1-2/3 types et tests déjà passés pour la version $VERSION (autre site du moteur)"
+else
+  etape "1/3 types"
+  npx tsc --noEmit --incremental false
 
-etape "2/3 tests"
-# --cache=false : node_modules est une copie par liens durs de la version précédente, on n'y écrit rien.
-# Environnement propre : deploy-site.sh a chargé le .env du site (étiquette Amazon, base…) ; les tests ont leurs propres valeurs.
-env -i PATH="$PATH" HOME="$HOME" npx vitest run --cache=false --reporter=dot
+  etape "2/3 tests"
+  # --cache=false : node_modules est une copie par liens durs de la version précédente, on n'y écrit rien.
+  # Environnement propre : deploy-site.sh a chargé le .env du site (étiquette Amazon, base…) ; les tests ont leurs propres valeurs.
+  # --testTimeout=60000 : un test vérifie une règle, pas la vitesse du serveur à l'instant (règle du 14/12/2026 : rien ne
+  # bloque une mise en ligne pour une raison secondaire). La lenteur réelle a ses propres tests (rendu-rapide-qrt).
+  env -i PATH="$PATH" HOME="$HOME" npx vitest run --cache=false --reporter=dot --testTimeout=60000
+  if [[ "$VERSION" =~ ^[0-9a-f]{12}$ ]]; then touch "$MARQUES/$VERSION.ok"; fi
+fi
 
 etape "3/3 sources de $SITE"
 node scripts/usine/source-check.mjs "$SITE"
