@@ -85,7 +85,8 @@ export const FORMES = {
     titres: [
       '{M} : {lequel} choisir ?[ Avis et prix du jour]',
       'Avis {marque} : {lequel} choisir ?[ Comparatif et prix du jour]',
-      '{M} : comparatif[ et avis] pour bien choisir[ le vôtre]',
+      // Jamais « : comparatif » ni « comparés » dans un titre (scripts/usine/pages-check.mjs, titre-formule).
+      '{M} : {lequel} choisir[ et à quel prix] ?',
     ],
     descriptions: [
       '{marque} : {lequel} choisir[ dans la gamme] ? Points forts, défauts et prix du jour de chaque modèle[, dès {des}][, comparés aux autres marques][ du site].',

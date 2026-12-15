@@ -87,7 +87,7 @@ export const gabaritC: SiteC = {
     },
     {
       slug: 'videoprojecteur-portable',
-      meta: { titres: ['Vidéoprojecteur portable : notre top {top}, autonomie et poids[ comparés]'], descriptions: ['Un projecteur portable perd en lumière ce qu’il gagne en poids. Notre top {top} dès {des}, avec l’autonomie annoncée sur batterie[, le poids] et les lumens ISO.'] },
+      meta: { titres: ['Vidéoprojecteur portable : notre top {top} selon l’autonomie et le poids'], descriptions: ['Un projecteur portable perd en lumière ce qu’il gagne en poids. Notre top {top} dès {des}, avec l’autonomie annoncée sur batterie[, le poids] et les lumens ISO.'] },
       court: 'Portables',
       sujet: 'à emporter',
       tuile: 'Batterie, moins de 2 kg',
