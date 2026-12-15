@@ -299,7 +299,7 @@ def page(cat, off, ia, ib, rang, nl):
         hub = f"/tv-{n}-inch|alle tv’s van {n} inch aan de beste prijs van vandaag" if n in (43, 55, 65, 75, 85) else None
 
     fm = ['---', f'title: {yaml(titre)}', f'seoTitle: {yaml(titre)}', f'faqSujet: {yaml(faqSujet)}', f'h1: {yaml(h1)}', f'description: {yaml(description)}', f'chapo: {yaml(chapo)}',
-          f'publishedAt: "{d[:10]}"', f'updatedAt: "{d[:10]}"', 'readingTimeMin: 3', 'categorie: "guides"', 'graphe: "non"', 'carteReponse:']
+          f'publishedAt: "{d[:10]}"', f'updatedAt: "{d[:10]}"', 'readingTimeMin: 3', 'categorie: "guides"', f'theme: "{"vergelijken" if nl else "comparer"}"', 'graphe: "non"', 'carteReponse:']
     fm += [f'  {k}: {yaml(v)}' for k, v in carte.items()] + ['  pose: "loupe"']
     if hub:
         fm.append(f'hub: {yaml(hub)}')

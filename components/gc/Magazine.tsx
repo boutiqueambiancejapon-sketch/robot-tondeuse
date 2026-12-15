@@ -6,7 +6,8 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { dateFr } from '@/lib/ga/donnees'
-import { GUIDES } from '@/lib/gc/guides'
+import { GUIDES } from '@/lib/gc/adresse-guides'
+import { fx } from '@/lib/i18n/langue'
 import type { LienTheme, ThemeServi } from '@/lib/gc/themes'
 import { insecables } from '@/lib/gc/insecables'
 import { Mascotte } from './Mascotte'
@@ -86,7 +87,7 @@ export function Bento({ items, desc = false }: { items: LienTheme[]; desc?: bool
 export function Rubriques({ themes, actif }: { themes: ThemeServi[]; actif?: string }) {
   return (
     <nav className="mag-rubriques" aria-label="Rubriques du blog">
-      <Link href={`/${GUIDES}`} aria-current={actif ? undefined : 'page'}>Tout</Link>
+      <Link href={`/${GUIDES}`} aria-current={actif ? undefined : 'page'}>{fx('Tout', 'Alles')}</Link>
       {themes.map(({ t, items }) => (
         <Link key={t.slug} href={`/${GUIDES}/${t.slug}`} aria-current={actif === t.slug ? 'page' : undefined}>
           {t.nom} <span>{items.length}</span>
@@ -102,7 +103,7 @@ export function RangeeTheme({ s }: { s: ThemeServi }) {
     <section className="mag-rangee" aria-labelledby={`r-${s.t.slug}`}>
       <div className="mag-rangee-tete">
         <h2 id={`r-${s.t.slug}`}>{insecables(s.t.nom)}</h2>
-        <Link href={`/${GUIDES}/${s.t.slug}`}>Tout voir ({s.items.length}) ›</Link>
+        <Link href={`/${GUIDES}/${s.t.slug}`}>{fx('Tout voir', 'Alles bekijken')} ({s.items.length}) ›</Link>
       </div>
       <p className="mag-rangee-intro">{s.t.intro[0]}</p>
       <div className="mag-defile">
@@ -117,7 +118,7 @@ export function RangeeTheme({ s }: { s: ThemeServi }) {
 export function Derniers({ items, n = 8 }: { items: LienTheme[]; n?: number }) {
   return (
     <section className="mag-derniers" aria-labelledby="derniers">
-      <h2 id="derniers">Derniers articles</h2>
+      <h2 id="derniers">{fx('Derniers articles', 'Nieuwste artikels')}</h2>
       <ol className="mag-liste">
         {recents(items).slice(0, n).map((it) => (
           <li key={it.href}>

@@ -15,6 +15,7 @@ import { Criteres } from './Criteres'
 import { Mascotte } from './Mascotte'
 import { themesC } from './routes'
 import { fx } from '@/lib/i18n/langue'
+import { GUIDES, NOM_GUIDES } from '@/lib/gc/adresse-guides'
 
 export type GroupeCritere = GroupeCritereC
 
@@ -48,8 +49,8 @@ export function groupesCriteres(c: SiteC, f: FichesSite, avecGuides = true): Gro
     })
   // Blog à thèmes (06/12/2026) : un lien par thème qui a au moins un article ou un duel, jamais vers un thème vide.
   const themes = themesC()
-  if (avecGuides && themes.length) g.push({ titre: 'Guides', liens: [...themes.map((t) => ({ href: `/guides/${t.t.slug}`, label: t.t.nom, n: t.items.length })), { href: '/guides', label: 'Tous les guides', n: 0 }] })
-  return g.map((x) => ({ ...x, liens: x.liens.filter((l) => l.n || x.titre === P.titreUsages || x.titre === 'Guides') }))
+  if (avecGuides && themes.length) g.push({ titre: NOM_GUIDES, liens: [...themes.map((t) => ({ href: `/${GUIDES}/${t.t.slug}`, label: t.t.nom, n: t.items.length })), { href: `/${GUIDES}`, label: fx('Tous les guides', 'Alle gidsen'), n: 0 }] })
+  return g.map((x) => ({ ...x, liens: x.liens.filter((l) => l.n || x.titre === P.titreUsages || x.titre === NOM_GUIDES) }))
 }
 
 export function GroupesHtml({ groupes, classe = 'groupe' }: { groupes: GroupeCritere[]; classe?: string }) {
@@ -79,7 +80,7 @@ export function EnteteC({ c, f }: { c: SiteC; f: FichesSite }) {
           </span>
         </Link>
         <nav className="nav" aria-label={fx('Rubriques', 'Rubrieken')}>
-          {[...c.nav.map((l) => lienBudgetC(c, f, l)).filter((l) => l !== null), ...(themesC().length ? [{ href: '/guides', label: 'Guides' }] : [])].map((l) => (
+          {[...c.nav.map((l) => lienBudgetC(c, f, l)).filter((l) => l !== null), ...(themesC().length ? [{ href: `/${GUIDES}`, label: NOM_GUIDES }] : [])].map((l) => (
             <a key={l.href} href={l.href}>
               {l.label}
             </a>

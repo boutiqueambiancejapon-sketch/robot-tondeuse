@@ -10,7 +10,8 @@ import type { ProduitA } from '@/lib/ga/donnees'
 import { photos } from '@/lib/gc/cartes'
 import type { DuelTexte } from '@/lib/gc/duels'
 import { adresseDuel } from '@/lib/gc/duels'
-import { GUIDES } from '@/lib/gc/guides'
+import { GUIDES, NOM_GUIDES } from '@/lib/gc/adresse-guides'
+import { fx } from '@/lib/i18n/langue'
 import { jsonScript } from '@/lib/gc/jsonld'
 import type { ThemeGuidesC } from '@/lib/gc/types'
 import { euros } from '@/lib/ga/donnees'
@@ -64,7 +65,7 @@ function Achat({ nom, href, offres }: { nom: string; href: string; offres: Offre
 export function jsonLdDuel(t: DuelTexte, theme: ThemeGuidesC | null, siteUrl: string, siteName: string, jour: string) {
   const url = `${siteUrl}${adresseDuel(t.d)}`
   const editeur = { '@type': 'Organization', name: siteName, url: siteUrl }
-  const ariane = [{ name: 'Accueil', item: siteUrl }, { name: 'Guides', item: `${siteUrl}/${GUIDES}` }, ...(theme ? [{ name: theme.nom, item: `${siteUrl}/${GUIDES}/${theme.slug}` }] : []), { name: t.h1, item: url }]
+  const ariane = [{ name: fx('Accueil', 'Home'), item: siteUrl }, { name: NOM_GUIDES, item: `${siteUrl}/${GUIDES}` }, ...(theme ? [{ name: theme.nom, item: `${siteUrl}/${GUIDES}/${theme.slug}` }] : []), { name: t.h1, item: url }]
   return [
     { '@context': 'https://schema.org', '@type': 'Article', headline: t.h1, description: t.description, dateModified: jour, author: editeur, publisher: editeur, mainEntityOfPage: { '@type': 'WebPage', '@id': url }, url, inLanguage: 'fr-FR', about: [t.a, t.b].map((x) => ({ '@type': 'Product', name: x.nom, url: `${siteUrl}${x.href}` })) },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: ariane.map((x, i) => ({ '@type': 'ListItem', position: i + 1, ...x })) },
@@ -77,7 +78,7 @@ export function DuelC({ t, theme, classement, siteUrl, siteName, jour, apres }: 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonScript(jsonLdDuel(t, theme, siteUrl, siteName, jour)) }} />
       <div className="wrap">
         <nav className="ariane" aria-label="Fil d’Ariane">
-          <Link href="/">Accueil</Link> / <Link href={`/${GUIDES}`}>Guides</Link>
+          <Link href="/">{fx('Accueil', 'Home')}</Link> / <Link href={`/${GUIDES}`}>{NOM_GUIDES}</Link>
           {theme && (
             <>
               {' '}

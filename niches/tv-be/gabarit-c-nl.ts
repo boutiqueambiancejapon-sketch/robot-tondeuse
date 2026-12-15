@@ -137,6 +137,65 @@ export const gabaritNl: SiteC = {
     intro: 'De juiste tv hangt af van drie dingen bij u thuis: de afstand tot de zetel, het licht in de kamer en wat u bekijkt. De prijs vergelijkt u daarna in België, referentie per referentie.',
     sections: [],
   },
+  // Blog met thema's (opdracht van de eigenaar, 15/12/2026) : /gidsen en /gidsen/<thema>. Pagina's van niches/tv-be/pages-nl
+  // houden hun adres ; hun frontmatter `theme` deelt ze hier in.
+  guides: {
+    titre: 'Tv-gidsen: welke tv kiezen en hoe installeren?',
+    description: 'Welk formaat voor uw kijkafstand, OLED of QLED, welke van twee modellen: de gidsen van Welke tv kiezen, met de prijzen van vandaag in België.',
+    intro: 'Formaat volgens de kijkafstand, technologie volgens het licht in de kamer, twee modellen naast elkaar: elke gids beantwoordt één vraag, met de gegevens van de Belgische winkels.',
+    themes: [
+      {
+        slug: 'kiezen',
+        nom: 'Kiezen',
+        titre: 'Welke tv kiezen? De gidsen om te beslissen',
+        description: 'Formaat, technologie, budget: de gidsen om een tv te kiezen in België, met de prijzen van vandaag bij Coolblue en Vanden Borre.',
+        intro: [
+          'Formaat volgens de kijkafstand, OLED of Mini-LED volgens het licht in de kamer: elke gids beslist over één vraag.',
+          'Wilt u alle modellen zien, gerangschikt op de prijs van vandaag? Dan is de lijst van alle tv’s de juiste pagina: elk model daar is zowel bij Coolblue als bij Vanden Borre te koop.',
+        ],
+      },
+      {
+        slug: 'vergelijken',
+        nom: 'Vergelijken',
+        titre: 'Tv-vergelijkingen: welke van twee modellen kiezen?',
+        description: 'LG C6 of Samsung S95H, OLED of QLED: twee tv’s naast elkaar, zelfde formaat, gegevens van de winkels en prijs van vandaag in België.',
+        intro: [
+          'Elke vergelijking zet twee tv’s van hetzelfde formaat naast elkaar, of twee technologieën, met de gegevens van Coolblue en Vanden Borre.',
+          'De getoonde prijs is die van de laatste prijscontrole, met de datum erbij.',
+        ],
+      },
+      {
+        slug: 'gebruik',
+        nom: 'Gebruik',
+        titre: 'Tv om te gamen, voor sport of de slaapkamer: welke?',
+        description: 'Gamen op PS5, voetbal kijken, een slaapkamer inrichten: wat elk gebruik van een tv vraagt, en de modellen in België die passen.',
+        intro: [
+          'Een console vraagt een HDMI 2.1-aansluiting en 120 Hz; een wedstrijd op een zonnige namiddag vraagt veel helderheid.',
+          'Deze gidsen vertrekken van het gebruik en verwijzen naar de lijst met tv’s die daarbij past.',
+        ],
+      },
+      {
+        slug: 'installeren',
+        nom: 'Installeren',
+        titre: 'Tv installeren: hoe ver van de zetel en aan de muur?',
+        description: 'Kijkafstand, muurbeugel, soundbar: de gidsen om een tv thuis te installeren, met de maten die u vooraf neemt.',
+        intro: [
+          'Een goed gekozen tv stelt teleur als hij te ver van de zetel staat of te hoog aan de muur hangt.',
+          'Deze gidsen geven de maten die u neemt voor u boort of een beugel koopt.',
+        ],
+      },
+      {
+        slug: 'prijs',
+        nom: 'Prijs',
+        titre: 'Wat kost een tv in België? Budget per formaat',
+        description: 'Wat een tv kost in België per formaat en technologie, wanneer kopen: de budgetgidsen, met de prijzen van Coolblue en Vanden Borre.',
+        intro: [
+          'De prijs van een tv hangt eerst af van het formaat en de technologie.',
+          'Voor modellen onder 800, 1.000 of 1.500 euro blijft de lijst per budget de juiste pagina, gesorteerd op de prijs van vandaag.',
+        ],
+      },
+    ],
+  },
   marques: [
     { id: 'samsung', nom: 'Samsung', intro: 'Samsung verkoopt in België QLED-, Neo QLED- (Mini-LED) en OLED-tv’s, waaronder The Frame. Dit zijn de modellen die zowel bij Coolblue als bij Vanden Borre te koop zijn, aan de prijs van vandaag.' },
     { id: 'lg', nom: 'LG', intro: 'LG verkoopt OLED-tv’s (B-, C- en G-reeks) en QNED-lcd’s. Dit zijn de modellen die zowel bij Coolblue als bij Vanden Borre te koop zijn, aan de prijs van vandaag.' },

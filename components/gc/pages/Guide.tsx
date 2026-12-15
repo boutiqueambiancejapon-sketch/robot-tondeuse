@@ -6,7 +6,7 @@
 import Link from 'next/link'
 import { altCarteReponse, carteReponseDe, cheminCarteReponse } from '@/lib/gc/carte-reponse'
 import { dateFr } from '@/lib/ga/donnees'
-import { GUIDES, guidesLies, jsonLdGuide, produitPousse, type Guide } from '@/lib/gc/guides'
+import { GUIDES, NOM_GUIDES, guidesLies, jsonLdGuide, produitPousse, type Guide } from '@/lib/gc/guides'
 import { extractToc } from '@/lib/toc'
 import type { FichesSite } from '@/niches/types'
 import { corpsGuide } from '../guide-mdx'
@@ -45,7 +45,7 @@ export async function GuideArticleC({ f, g, content, tous, siteUrl, siteName, th
       ))}
       <div className="wrap">
         <nav className="ariane" aria-label="Fil d’Ariane">
-          <Link href="/">{fx('Accueil', 'Home')}</Link> / {pilier ? pilier.nom : <Link href={`/${GUIDES}`}>Guides</Link>}
+          <Link href="/">{fx('Accueil', 'Home')}</Link> / {pilier && !theme ? pilier.nom : <Link href={`/${GUIDES}`}>{NOM_GUIDES}</Link>}
           {theme && (
             <>
               {' '}
@@ -112,7 +112,7 @@ export function GuidesIndexC({ guides, themes, titre, intro }: { guides: Guide[]
     <main id="main-content">
       <div className="wrap liste mag">
         <nav className="ariane" aria-label="Fil d’Ariane">
-          <Link href="/">{fx('Accueil', 'Home')}</Link> / Guides
+          <Link href="/">{fx('Accueil', 'Home')}</Link> / {NOM_GUIDES}
         </nav>
         <header className="g-tete">
           <h1>{insecables(titre)}</h1>
@@ -134,15 +134,15 @@ export function GuidesIndexC({ guides, themes, titre, intro }: { guides: Guide[]
 export function ThemeC({ s, siteUrl, tous = [] }: { s: ThemeServi; siteUrl: string; tous?: ThemeServi[] }) {
   const url = `${siteUrl}/${GUIDES}/${s.t.slug}`
   const jsonLd = [
-    { '@context': 'https://schema.org', '@type': 'CollectionPage', name: s.t.titre, description: s.t.description, url, inLanguage: 'fr-FR', mainEntity: { '@type': 'ItemList', itemListElement: s.items.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.titre, url: `${siteUrl}${x.href}` })) } },
-    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ name: 'Accueil', item: siteUrl }, { name: 'Guides', item: `${siteUrl}/${GUIDES}` }, { name: s.t.nom, item: url }].map((x, i) => ({ '@type': 'ListItem', position: i + 1, ...x })) },
+    { '@context': 'https://schema.org', '@type': 'CollectionPage', name: s.t.titre, description: s.t.description, url, inLanguage: fx('fr-FR', 'nl-BE'), mainEntity: { '@type': 'ItemList', itemListElement: s.items.map((x, i) => ({ '@type': 'ListItem', position: i + 1, name: x.titre, url: `${siteUrl}${x.href}` })) } },
+    { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [{ name: fx('Accueil', 'Home'), item: siteUrl }, { name: NOM_GUIDES, item: `${siteUrl}/${GUIDES}` }, { name: s.t.nom, item: url }].map((x, i) => ({ '@type': 'ListItem', position: i + 1, ...x })) },
   ]
   return (
     <main id="main-content">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
       <div className="wrap liste">
         <nav className="ariane" aria-label="Fil d’Ariane">
-          <Link href="/">{fx('Accueil', 'Home')}</Link> / <Link href={`/${GUIDES}`}>Guides</Link> / {s.t.nom}
+          <Link href="/">{fx('Accueil', 'Home')}</Link> / <Link href={`/${GUIDES}`}>{NOM_GUIDES}</Link> / {s.t.nom}
         </nav>
         <header className="g-tete">
           <h1>{insecables(s.t.titre)}</h1>

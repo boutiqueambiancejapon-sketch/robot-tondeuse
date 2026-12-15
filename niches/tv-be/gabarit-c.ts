@@ -152,6 +152,65 @@ const gabaritFr: SiteC = {
       { h2: 'Où acheter sa TV en Belgique ?', p: ['Le site compare les prix de Coolblue et de Vanden Borre, deux enseignes qui livrent partout en Belgique, et propose un lien vers Amazon.be pour vérifier son prix.', 'Comparez toujours la même référence : deux codes proches (par exemple une lettre ou un chiffre de différence) peuvent désigner deux modèles différents.'] },
     ],
   },
+  // Blog à thèmes (mission du propriétaire du 15/12/2026, comme meilleur-videoprojecteur.fr) : /guides et /guides/<thème>.
+  // Les pages de niches/tv-be/pages gardent leur adresse à la racine ; leur frontmatter `theme` les range ici.
+  guides: {
+    titre: 'Guides TV : quelle télé choisir et comment l’installer ?',
+    description: 'Quelle taille selon la distance, QLED ou OLED, quel modèle entre deux : les guides de Quelle TV choisir, avec les prix du jour en Belgique.',
+    intro: 'Taille selon le recul, technologie selon la lumière de la pièce, duel entre deux modèles : chaque guide répond à une question, avec les données des enseignes belges.',
+    themes: [
+      {
+        slug: 'choisir',
+        nom: 'Choisir',
+        titre: 'Quelle TV choisir ? Les guides pour décider',
+        description: 'Taille, technologie, budget : les guides pour choisir une TV en Belgique, avec les prix du jour chez Coolblue et Vanden Borre.',
+        intro: [
+          'Taille selon le recul, OLED ou Mini-LED selon la lumière de la pièce : chaque guide tranche une seule question.',
+          'Pour voir tous les modèles rangés par prix du jour, la bonne page reste la liste des TV : chaque modèle y est vendu chez Coolblue et chez Vanden Borre.',
+        ],
+      },
+      {
+        slug: 'comparer',
+        nom: 'Comparer',
+        titre: 'Comparatifs TV : laquelle prendre entre deux modèles ?',
+        description: 'LG C6 ou Samsung S95H, QLED ou OLED : deux TV côte à côte, même taille, données des enseignes et prix du jour en Belgique.',
+        intro: [
+          'Chaque comparatif oppose deux TV de même taille, ou deux technologies, avec les données publiées par Coolblue et Vanden Borre.',
+          'Le prix affiché est celui du dernier relevé, avec sa date.',
+        ],
+      },
+      {
+        slug: 'usages',
+        nom: 'Usages',
+        titre: 'TV pour jouer, le sport ou la chambre : laquelle ?',
+        description: 'Jouer sur PS5, regarder le foot, équiper une chambre : ce que chaque usage demande à une TV, et les modèles vendus en Belgique qui conviennent.',
+        intro: [
+          'Une console demande une prise HDMI 2.1 et 120 Hz ; un match en plein après-midi demande de la luminosité.',
+          'Ces guides partent de l’usage et renvoient vers la liste des TV qui y répond.',
+        ],
+      },
+      {
+        slug: 'installer',
+        nom: 'Installer',
+        titre: 'Comment installer sa TV : distance, mur et barre de son ?',
+        description: 'Distance du canapé, support mural, barre de son : les guides pour installer une TV chez vous, avec les mesures à prendre.',
+        intro: [
+          'Une TV bien choisie déçoit si elle est trop loin du canapé ou trop haut sur le mur.',
+          'Ces guides donnent les mesures à prendre avant de percer ou d’acheter un support.',
+        ],
+      },
+      {
+        slug: 'prix',
+        nom: 'Prix',
+        titre: 'Prix d’une TV en Belgique : combien prévoir ?',
+        description: 'Combien coûte une TV en Belgique selon la taille et la technologie, quand l’acheter : les guides budget, prix relevés chez Coolblue et Vanden Borre.',
+        intro: [
+          'Le prix d’une TV dépend d’abord de sa taille et de sa technologie.',
+          'Pour les modèles à moins de 800, 1 000 ou 1 500 €, la bonne page reste la liste par budget, triée au prix du jour.',
+        ],
+      },
+    ],
+  },
   marques: [
     { id: 'samsung', nom: 'Samsung', intro: 'Samsung vend en Belgique des TV QLED, Neo QLED (Mini-LED) et OLED, dont la gamme The Frame. Voici ses modèles vendus à la fois chez Coolblue et chez Vanden Borre, au prix du jour.' },
     { id: 'lg', nom: 'LG', intro: 'LG vend des TV OLED (séries B, C et G) et des LCD QNED. Voici ses modèles vendus à la fois chez Coolblue et chez Vanden Borre, au prix du jour.' },

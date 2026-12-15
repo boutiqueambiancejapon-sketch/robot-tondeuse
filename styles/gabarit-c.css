@@ -410,16 +410,16 @@
 .gc .mag-desc{margin: 0; color: var(--c-corps); font-size: .95rem; line-height: 1.45;}
 .gc .mag-meta{margin: 0; display: flex; gap: 8px; align-items: center; color: var(--c-doux); font-size: .82rem;}
 .gc .mag-pastille{display: inline-block; border-radius: 999px; padding: 2px 9px; font-size: .78rem; font-weight: 700; background: var(--c-plaque); color: var(--c-titre); white-space: nowrap;}
-.gc .mag-pastille.t-choisir{background: var(--c-mais-clair);}
-.gc .mag-pastille.t-installer{background: var(--c-menthe); color: var(--c-menthe-texte);}
+.gc .mag-pastille.t-choisir, .gc .mag-pastille.t-kiezen{background: var(--c-mais-clair);}
+.gc .mag-pastille.t-installer, .gc .mag-pastille.t-installeren{background: var(--c-menthe); color: var(--c-menthe-texte);}
 .gc .mag-pastille.t-comprendre{background: var(--c-lavande);}
-.gc .mag-pastille.t-comparer{background: var(--c-tomate-c); color: var(--c-tomate-texte);}
+.gc .mag-pastille.t-comparer, .gc .mag-pastille.t-vergelijken{background: var(--c-tomate-c); color: var(--c-tomate-texte);}
 .gc .mag-visuel{position: relative; aspect-ratio: 16 / 10; background: var(--c-plaque); border-bottom: 5px solid var(--c-ligne-forte); display: flex; align-items: center; justify-content: center; gap: 4%; padding: 6%;}
 .gc .mag-carte.grande .mag-visuel{aspect-ratio: 16 / 9;}
-.gc .mag-visuel.t-choisir{border-bottom-color: var(--c-mais);}
-.gc .mag-visuel.t-installer{border-bottom-color: var(--c-menthe);}
+.gc .mag-visuel.t-choisir, .gc .mag-visuel.t-kiezen{border-bottom-color: var(--c-mais);}
+.gc .mag-visuel.t-installer, .gc .mag-visuel.t-installeren{border-bottom-color: var(--c-menthe);}
 .gc .mag-visuel.t-comprendre{border-bottom-color: var(--c-lavande);}
-.gc .mag-visuel.t-comparer{border-bottom-color: var(--c-tomate);}
+.gc .mag-visuel.t-comparer, .gc .mag-visuel.t-vergelijken{border-bottom-color: var(--c-tomate);}
 .gc .mag-visuel img{width: auto; height: 100%; max-width: 46%; object-fit: contain; mix-blend-mode: multiply;}
 .gc .mag-carte.grande .mag-visuel img{max-width: 32%;}
 /* Couverture du guide (photo + mascotte, 09/12/2026) : bord à bord ; repli dessiné quand elle manque (jamais un cadre vide). */

@@ -2,6 +2,14 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 15/12/2026, mardi 23 h (heure de Paris) — Nina, Moteur produits (mission : hubs guides de la TV, FR /guides, NL /gidsen)
+
+- **Fait** : quelle-tv-choisir.be a `/guides` et welke-tv-kiezen.be `/gidsen`, avec 5 thèmes (FR choisir, comparer, usages, installer, prix ; NL kiezen, vergelijken, gebruik, installeren, prijs). Lien « Guides / Gidsen » dans le menu et colonne du pied, fil d'Ariane « Accueil / Guides / Thème » sur les pages rangées, hreflang FR ↔ NL pour l'index et chaque thème.
+- **Adresses inchangées, donc aucune 301** : les 9 pages de chaque langue restent à la racine ; leur frontmatter `theme:` les range (moteur : `lib/gc/themes.ts` lit aussi `niches/<site>/pages*`, `lib/gc/adresse-guides.ts` donne `/gidsen` en NL). `scripts/tv-be/duels.py` écrit le thème des duels. Test : `tests/unit/gc-themes-piliers.test.ts`.
+- **Servis aujourd'hui** : choisir (1), comparer (7), installer (1) ; usages et prix n'ont pas encore de page, donc pas d'adresse (règle du moteur). Index et thèmes en **noindex** tant qu'ils sont minces (index : 9 pages sur 10 ; thème : moins de 500 mots) ; ils passent seuls en index avec les prochains guides.
+- **Pour Lou** : chaque nouvelle page TV porte `theme: "<slug>"` (FR `pages/`, NL `pages-nl/`, slugs ci-dessus). Prochaines `/tv-gaming-ps5` → usages/gebruik, `/tv-eco-cheques` → prix/prijs, `/support-tv-mural` → installer/installeren. Le 10e guide rend `/guides` et `/gidsen` indexables.
+- **Suite (moi)** : vérifier en ligne les deux langues au prochain passage (`/guides/comparer`, `/gidsen/vergelijken`, hreflang). Étiquette `sauvegarde-20261215-hubs-guides-tv`.
+
 ## 15/12/2026, mardi 20 h 10 (heure de Paris) — Nina, Moteur produits (mission : relevés TV NL sans reconstruction)
 
 - **Relevé de 16 h** (commit `dfdb082`, relevé daté 16 h 07) : recopié dans TV NL à 17 h 05 sans construction (`offres.json` et `catalogue.json`, moins de 2 s). Dernière construction de TV NL : 15 h 05. La page `/tv/hisense-e79s-55` affichait encore « 12.11 u » à 19 h 31, puis « 16.07 u » 20 s plus tard : la page se régénère à la 1re visite après l'heure (voulu, `revalidate 3600`).

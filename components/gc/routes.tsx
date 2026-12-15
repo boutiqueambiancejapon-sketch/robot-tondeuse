@@ -127,7 +127,10 @@ export const duelsC = parReleve((): ReturnType<typeof texteDuel>[] => (gabaritC 
 const photoC = (id: string) => (gabaritC ? produitA(gabaritC.f, id)?.p.image ?? null : null)
 const liensDuels = (): LienTheme[] => duelsC().map((t) => ({ href: adresseDuel(t.d), titre: t.h1, description: t.description, date: jourDuel(), images: [t.a.p.image, t.b.p.image].filter((i): i is string => Boolean(i)) }))
 /** Thèmes du blog qui ont au moins un article (ou un duel pour « Comparer »). */
-export const themesC = parReleve((): ReturnType<typeof themesServis> => (gabaritC ? themesServis(gabaritC.c, guidesC(), liensDuels(), photoC, (slug) => couvertureDe(siteActif.id, slug)) : []))
+export const themesC = parReleve((): ReturnType<typeof themesServis> => (gabaritC ? themesServis(gabaritC.c, guidesC(), liensDuels(), photoC, (slug) => couvertureDe(siteActif.id, slug), piliersC()) : []))
+/** Pages du blog comptées pour l'index /guides : guides + pages piliers rangées dans un thème (Quelle TV choisir, 15/12/2026). */
+const piliersRangesC = () => (gabaritC ? piliersC().filter((g) => !g.draft && themeDe(gabaritC!.c, g.theme)) : [])
+const nbGuidesC = () => guidesC().length + piliersRangesC().length
 const jourDuel = () => (gabaritC ? Object.values(gabaritC.f.heures ?? {}).filter(Boolean).sort().pop()?.slice(0, 10) ?? new Date().toISOString().slice(0, 10) : '')
 
 /** Page « prix d'un <produit> » (lib/prix.ts) : servie dès qu'un modèle noté a un prix ; noindex sous 5. */
@@ -135,7 +138,7 @@ const prixC = () => (gabaritC ? pagePrixC(gabaritC.c, gabaritC.f) : null)
 const prixServi = () => (prixC()?.modeles.length ? prixC() : null)
 /** Pages Promo / Black Friday (+ marque) et Idée cadeau (lib/gc/promos.ts, 11/12/2026) ; noindex sous 3 modèles notés. */
 export const promosC = parReleve((): PagePromoC[] => (gabaritC ? pagesPromoC(gabaritC.c, gabaritC.f) : []))
-export const slugsRacineGC = () => (gabaritC ? [...slugsRacineC(gabaritC.c, gabaritC.f), ...(prixServi() ? [prixServi()!.slug] : []), ...(guidesC().length ? [GUIDES] : []), ...promosC().map((p) => p.slug), ...autresPiliersC().map((g) => g.slug)] : [])
+export const slugsRacineGC = () => (gabaritC ? [...slugsRacineC(gabaritC.c, gabaritC.f), ...(prixServi() ? [prixServi()!.slug] : []), ...(nbGuidesC() ? [GUIDES] : []), ...promosC().map((p) => p.slug), ...autresPiliersC().map((g) => g.slug)] : [])
 
 function promoPageC(p: PagePromoC): Page {
   const { c, f } = gabaritC!
@@ -147,11 +150,11 @@ function promoPageC(p: PagePromoC): Page {
 
 function indexGuidesC(): Page | null {
   const guides = guidesC()
-  if (!gabaritC || !guides.length) return null
+  if (!gabaritC || !nbGuidesC()) return null
   const g = gabaritC.c.guides ?? { titre: 'Tous les guides', description: `Les guides de ${niche.siteName}, du plus récent au plus ancien.`, intro: `Les guides de ${niche.siteName}, du plus récent au plus ancien.` }
   // Liste courte = page mince : noindex et hors plan du site tant qu'il y a moins de MIN_GUIDES_INDEX guides (règle des 500 mots).
   const m = meta(g.titre, g.description, `/${GUIDES}`)
-  return { meta: guides.length < MIN_GUIDES_INDEX ? { ...m, robots: { index: false, follow: true } } : m, page: <GuidesIndexC guides={guides} themes={themesC()} titre={g.titre} intro={g.intro} /> }
+  return { meta: nbGuidesC() < MIN_GUIDES_INDEX ? { ...m, robots: { index: false, follow: true } } : m, page: <GuidesIndexC guides={guides} themes={themesC()} titre={g.titre} intro={g.intro} /> }
 }
 
 /** /guides/<theme> : servie dès qu'un article (ou un duel) y entre ; noindex sous 500 mots. */
@@ -216,7 +219,7 @@ function pilierC(c: SiteC, chemin: string, slug = c.guide.slug): Page {
   const base = lu ? { ...meta(g.seoTitle ?? g.title, g.description, chemin, Boolean(g.seoTitle), undefined, autoP) } : meta(c.guide.titre, c.guide.description, chemin, false, undefined, autoP)
   return {
     meta: carte ? { ...base, openGraph: { title: g.title, description: g.description, url: `${SITE_URL}${chemin}`, siteName: niche.siteName, type: 'article', images: [imageCarte(g.slug, carte)] }, twitter: { card: 'summary_large_image', images: [imageCarte(g.slug, carte).url] } } : base,
-    page: <GuideArticleC f={gabaritC!.f} g={g} content={content} tous={guidesC()} siteUrl={SITE_URL} siteName={niche.siteName} theme={null} pilier={{ chemin, nom: slug === c.guide.slug ? (estNl() ? 'Goed kiezen' : 'Bien choisir') : arianePilier(g) }} />,
+    page: <GuideArticleC f={gabaritC!.f} g={g} content={content} tous={guidesC()} siteUrl={SITE_URL} siteName={niche.siteName} theme={lu ? themeDe(c, g.theme) : null} pilier={{ chemin, nom: slug === c.guide.slug ? (estNl() ? 'Goed kiezen' : 'Bien choisir') : arianePilier(g) }} />,
   }
 }
 
@@ -375,7 +378,7 @@ export const urlsSitemapC = () => {
   const minces = new Set(mincesC())
   const exclus = new Set([...marquesMincesC(c, f), ...budgetsMincesC(c, f), ...usagesMincesC(c, f)])
   const px = prixServi()
-  const guidesOk = guidesC().length >= MIN_GUIDES_INDEX
+  const guidesOk = nbGuidesC() >= MIN_GUIDES_INDEX
   const racine = slugsRacineGC().filter((s) => !exclus.has(s) && (s !== px?.slug || px.indexable) && (s !== GUIDES || guidesOk) && !minces.has(`/${s}`))
   return ['/', ...racine.map((s) => `/${s}`), ...pairesProduitC().map((p) => `/${p.article}/${p.produit}`).filter((u) => !minces.has(u))].map((u) => `${SITE_URL}${u === '/' ? '' : u}`)
 }

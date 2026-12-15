@@ -27,6 +27,9 @@ export const JUMELLES: [fr: string, nl: string][] = [
   ['/distance-tv-canape', '/tv-kijkafstand'],
   // Comparatifs X vs Y (scripts/tv-be/duels.py) : même adresse dans les deux langues.
   ...DUELS_TV.map((d): [string, string] => [`/${d}`, `/${d}`]),
+  // Blog à thèmes (15/12/2026) : un thème n'est servi qu'avec au moins une page ; jumelles thème par thème.
+  ['/guides', '/gidsen'],
+  ...([['choisir', 'kiezen'], ['comparer', 'vergelijken'], ['usages', 'gebruik'], ['installer', 'installeren'], ['prix', 'prijs']] as const).map(([fr, nl]): [string, string] => [`/guides/${fr}`, `/gidsen/${nl}`]),
   ['/mentions-legales', '/wettelijke-vermeldingen'],
   ['/confidentialite', '/privacybeleid'],
   ...['samsung', 'lg', 'sony', 'philips', 'hisense', 'tcl'].map((m): [string, string] => [`/tv-${m}`, `/${m}-tv`]),
