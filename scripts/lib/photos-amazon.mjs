@@ -35,3 +35,28 @@ export function construireReleve(robots, parAsin, maintenant = new Date()) {
   }
   return { releve: maintenant.toISOString().slice(0, 16) + 'Z', produits }
 }
+
+/** Titre Amazon de chaque article (pour confirmer le modèle d'un ASIN en veille). */
+export function lireTitres(json) {
+  const out = {}
+  for (const it of json?.itemsResult?.items ?? []) {
+    const t = it?.itemInfo?.title?.displayValue
+    if (it?.asin && typeof t === 'string' && t.trim()) out[it.asin] = t.trim()
+  }
+  return out
+}
+
+/**
+ * Clé « veille » (niches/robot-tondeuse/amazon-veille.json) : ASIN suivis sans être publiés. Chaque ASIN est
+ * listé, même sans réponse (`trouve: false`), avec le titre Amazon pour confirmer le modèle.
+ */
+export function construireVeille(liste, parAsin, titres, maintenant = new Date()) {
+  const produits = {}
+  for (const v of liste) {
+    if (!v?.id || !v?.asin) continue
+    const a = parAsin[v.asin]
+    const titre = titres[v.asin]
+    produits[v.id] = { asin: v.asin, trouve: Boolean(a || titre), ...(titre ? { titre } : {}), ...(a ?? {}) }
+  }
+  return { releve: maintenant.toISOString().slice(0, 16) + 'Z', produits }
+}
