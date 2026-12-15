@@ -15,6 +15,7 @@ import { concurrentsParDefaut, nomRobot } from '@/lib/radar'
 import { produitGabarit } from '@/lib/server/photos-produits'
 import { mieuxEtMoinsCher, pointsRobots, sourcePrix } from '@/lib/carte-marche-robots'
 import { niche } from '@/niche.config'
+import { metaMarqueQrt } from '@/lib/metas-qrt'
 
 export { estMarqueBase, slugsMarqueBase } from '@/lib/server/marques-base'
 
@@ -29,13 +30,16 @@ export function metaMarqueBase(slug: string): Metadata {
   const m = marqueDe(slug)
   if (!m) return {}
   const l = gamme(m, BASE)
-  const titre = titreMarque(m, l.length)
+  // Titre 60-70 et description 150-160 calculés (lib/metas-qrt.ts, 15/12/2026) ; repli sur les anciens.
+  const auto = metaMarqueQrt(m, l)
+  const titre = auto?.titre ?? titreMarque(m, l.length)
+  const description = auto?.description ?? descriptionMarque(m, l)
   return {
     title: { absolute: titre },
-    description: descriptionMarque(m, l),
+    description,
     alternates: { canonical: `${SITE_URL}/${slug}` },
     ...(marqueIndexable(l).ok ? {} : { robots: { index: false, follow: true } }),
-    openGraph: { title: titre, description: descriptionMarque(m, l), url: `${SITE_URL}/${slug}`, siteName: niche.siteName, type: 'article' },
+    openGraph: { title: titre, description, url: `${SITE_URL}/${slug}`, siteName: niche.siteName, type: 'article' },
   }
 }
 

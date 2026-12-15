@@ -3,6 +3,7 @@
  * page collection d'un e-commerce »). Cartes rendues par le serveur, filtrées et triées selon l'adresse (lisible sans
  * JavaScript). Adresse filtrée : noindex, sauf un filtre qui a déjà sa page publiée (adresse canonique vers elle).
  */
+import { metaCollectionQrt } from '@/lib/metas-qrt'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { PageCollection } from '@/components/v2/collection/PageCollection'
@@ -32,9 +33,11 @@ export async function generateMetadata({ searchParams }: Props): Promise<Metadat
   const n = cartesRobots().length
   const publiee = pagePubliee(f.choix, pagesPubliees())
   const filtree = filtresActifs(f) > 0 || f.tri !== 'note'
+  // Titre 60-70 et description 150-160 calculés (lib/metas-qrt.ts, 15/12/2026).
+  const auto = metaCollectionQrt(n)
   return {
-    title: { absolute: titre(n) },
-    description: `Les ${n} robots tondeuses de notre base en un coup d’œil : note sur 10, radar, prix daté. Filtres par surface, budget, guidage, pente, marque et bruit.`,
+    title: { absolute: auto?.titre ?? titre(n) },
+    description: auto?.description ?? `Les ${n} robots tondeuses de notre base en un coup d’œil : note sur 10, radar, prix daté. Filtres par surface, budget, guidage, pente, marque et bruit.`,
     alternates: { canonical: `${SITE_URL}${publiee ?? ADRESSE}` },
     ...(filtree && !publiee ? { robots: { index: false, follow: true } } : {}),
     openGraph: { title: titre(n), url: `${SITE_URL}${ADRESSE}`, siteName: niche.siteName, type: 'website' },

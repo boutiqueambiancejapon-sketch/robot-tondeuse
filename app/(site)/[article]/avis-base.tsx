@@ -15,6 +15,7 @@ import { concurrentsParDefaut } from '@/lib/radar'
 import { produitGabarit } from '@/lib/server/photos-produits'
 import { hrefMarqueIndexable } from '@/lib/server/marques-base'
 import { niche } from '@/niche.config'
+import { metaFicheQrt, metaGammeQrt } from '@/lib/metas-qrt'
 
 export { estAvisBase, slugsAvisBase } from '@/lib/server/avis-base'
 
@@ -24,8 +25,10 @@ export function metaAvisBase(slug: string): Metadata {
   const r = robotDe(slug)
   if (!r) return {}
   const g = gammeDe(slug)
-  const titre = g ? titreGamme(g.nom, g.robots) : titreAvis(r)
-  const description = g ? descriptionGamme(g.nom, g.robots) : descriptionAvis(r)
+  // Titres 60-70 et descriptions 150-160 calculés (lib/metas-qrt.ts, 15/12/2026) ; repli sur les anciens sans forme utilisable.
+  const auto = g ? metaGammeQrt(g) : metaFicheQrt(r)
+  const titre = auto?.titre ?? (g ? titreGamme(g.nom, g.robots) : titreAvis(r))
+  const description = auto?.description ?? (g ? descriptionGamme(g.nom, g.robots) : descriptionAvis(r))
   return {
     title: { absolute: titre },
     description,

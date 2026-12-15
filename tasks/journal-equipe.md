@@ -2,6 +2,14 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 15/12/2026, mardi soir (heure de Paris) — Inès, SEO et GEO produits (métas automatiques de QRT)
+
+- **Branche prête, pas en ligne** : `feature/metas-qrt-20261215` (worktree `~/.cache/qrt-wt/metas-qrt-20261215`). Types, lint, 839 tests, `source-check` et construction complète verts. **Moteur produits** : fusion `--no-ff` et mise en ligne (hors 10 h 35-11 h 30), étiquette de sauvegarde à poser.
+- **Pages du moteur** (`lib/metas-qrt.ts`, formes dans `niches/robot-tondeuse/metas.ts`, moteur `lib/gc/metas-auto.ts`) : 50 fiches et gammes `/avis-<id>`, 5 pages marque, `/robots-tondeuses` et `/marques` passent en titles 60-70 et descriptions 150-160, chiffres calculés au rendu (note seulement à 100 % de confiance). H1 inchangés. Test `tests/unit/metas-auto-qrt.test.ts` (écrit `/tmp/metas-qrt.json`). `pages-check` : QRT ajouté à `TITRE_70`.
+- **Pas de budgets du moteur sur QRT** : les pages budget de QRT sont des articles MDX, non touchés.
+- **À la main** (5 pages les plus vues sur 28 jours) : 800 m² (1 628 affichages), 400 m² (1 227), sans fil périphérique (997), 600 m² (991), 4 roues motrices (730) ; seoTitle 60-65 et description 150-160, sans prix ni nombre de modèles en dur, calés sur les requêtes (« robot tondeuse 800m2 sans fil », « 4 roues motrices »…).
+- **Suite (moi)** : Search Console de ces 5 pages et d'`/avis-mammotion-luba-3-awd-3000` vers le 22/12. **Lou** : ne pas réécrire ces 5 métas avant cette date.
+
 ## 15/12/2026, mardi 20 h 10 (heure de Paris) — Nina, Moteur produits (mission : relevés TV NL sans reconstruction)
 
 - **Relevé de 16 h** (commit `dfdb082`, relevé daté 16 h 07) : recopié dans TV NL à 17 h 05 sans construction (`offres.json` et `catalogue.json`, moins de 2 s). Dernière construction de TV NL : 15 h 05. La page `/tv/hisense-e79s-55` affichait encore « 12.11 u » à 19 h 31, puis « 16.07 u » 20 s plus tard : la page se régénère à la 1re visite après l'heure (voulu, `revalidate 3600`).
