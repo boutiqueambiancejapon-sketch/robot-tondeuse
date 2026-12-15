@@ -195,6 +195,11 @@
   "asin": null,
   "sources": [
    {
+    "label": "Fiche Coolblue",
+    "url": "https://www.coolblue.be/fr/produit/979145/hisense-qled-65-e79s-2026.html",
+    "lu_le": "2026-12-15"
+   },
+   {
     "label": "Fiche Vanden Borre",
     "url": "https://www.vandenborre.be/fr/tv-lcd-led-oled/65e79s",
     "lu_le": "2026-12-15"
@@ -734,6 +739,38 @@
    {
     "label": "Fiche Coolblue",
     "url": "https://www.coolblue.be/fr/produit/979159/hisense-uled-85-u79se-2026.html",
+    "lu_le": "2026-12-15"
+   }
+  ]
+ },
+ {
+  "id": "hisense-u79se-100",
+  "marque": "Hisense",
+  "modele": "U79SE 100 pouces",
+  "categorie": "tv",
+  "caracteristiques": {
+   "serie": "U79SE",
+   "taille_po": 100,
+   "diagonale_cm": 254.0,
+   "largeur_ecran_cm": 221.4,
+   "hauteur_ecran_cm": 124.5,
+   "techno": "led",
+   "definition": "4K",
+   "annee": 2026,
+   "ambilight": null,
+   "reference": null,
+   "frequence_hz": null,
+   "luminosite_nits": null,
+   "hdmi21": null
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": null,
+  "sources": [
+   {
+    "label": "Fiche Coolblue",
+    "url": "https://www.coolblue.be/fr/produit/979160/hisense-uled-100-u79se-2026.html",
     "lu_le": "2026-12-15"
    }
   ]
@@ -4334,6 +4371,38 @@
    {
     "label": "Fiche Vanden Borre",
     "url": "https://www.vandenborre.be/fr/tv-lcd-led-oled/48oled911-12-2026",
+    "lu_le": "2026-12-15"
+   }
+  ]
+ },
+ {
+  "id": "philips-oled911-55",
+  "marque": "Philips",
+  "modele": "OLED911 55 pouces",
+  "categorie": "tv",
+  "caracteristiques": {
+   "serie": "OLED911",
+   "taille_po": 55,
+   "diagonale_cm": 139.7,
+   "largeur_ecran_cm": 121.8,
+   "hauteur_ecran_cm": 68.5,
+   "techno": "oled",
+   "definition": "4K",
+   "annee": 2026,
+   "ambilight": "oui",
+   "reference": "55OLED911/12",
+   "frequence_hz": 165,
+   "luminosite_nits": null,
+   "hdmi21": "oui"
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": null,
+  "sources": [
+   {
+    "label": "Fiche Vanden Borre",
+    "url": "https://www.vandenborre.be/fr/tv-lcd-led-oled/55oled911-12-2026",
     "lu_le": "2026-12-15"
    }
   ]
@@ -9191,6 +9260,11 @@
   "asin": null,
   "sources": [
    {
+    "label": "Fiche Coolblue",
+    "url": "https://www.coolblue.be/fr/produit/977093/sony-bravia-3-ii-led-50-2026.html",
+    "lu_le": "2026-12-15"
+   },
+   {
     "label": "Fiche Vanden Borre",
     "url": "https://www.vandenborre.be/fr/tv-lcd-led-oled/k50xr39m2pb-2026",
     "lu_le": "2026-12-15"
@@ -10105,6 +10179,38 @@
    {
     "label": "Fiche Coolblue",
     "url": "https://www.coolblue.be/fr/produit/978464/tcl-qled-43-a400-pro-2026.html",
+    "lu_le": "2026-12-15"
+   }
+  ]
+ },
+ {
+  "id": "tcl-a400-pro-55",
+  "marque": "TCL",
+  "modele": "A400 Pro 55 pouces",
+  "categorie": "tv",
+  "caracteristiques": {
+   "serie": "A400 Pro",
+   "taille_po": 55,
+   "diagonale_cm": 139.7,
+   "largeur_ecran_cm": 121.8,
+   "hauteur_ecran_cm": 68.5,
+   "techno": "mini-led",
+   "definition": "4K",
+   "annee": 2026,
+   "ambilight": null,
+   "reference": null,
+   "frequence_hz": null,
+   "luminosite_nits": null,
+   "hdmi21": null
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": null,
+  "sources": [
+   {
+    "label": "Fiche Coolblue",
+    "url": "https://www.coolblue.be/fr/produit/978463/tcl-qd-mini-led-55-a400-pro-2026.html",
     "lu_le": "2026-12-15"
    }
   ]

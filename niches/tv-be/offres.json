@@ -1,5 +1,5 @@
 {
- "releve": "2026-12-15T11:11Z",
+ "releve": "2026-12-15T15:07Z",
  "produits": {
   "hisense-a59s-32": {
    "coolblue": {
@@ -90,7 +90,7 @@
   },
   "hisense-e79s-65": {
    "vandenborre": {
-    "prix": 614.0,
+    "prix": 649.0,
     "url": "https://www.awin1.com/pclick.php?p=44715891972&a=1112904&m=12677",
     "url_nl": "https://www.awin1.com/cread.php?awinmid=12677&awinaffid=1112904&ued=https%3A%2F%2Fwww.vandenborre.be%2Flcd-led-oled-tv%2F65e79s",
     "nom": "HISENSE QLED 4K 65 pouces 65E79S",
@@ -98,6 +98,17 @@
     "ean": "6942351431741",
     "date": "2026-12-15",
     "livraison": 19.0,
+    "stock": true
+   },
+   "coolblue": {
+    "prix": 653.0,
+    "url": "https://www.awin1.com/pclick.php?p=45131215865&a=1112904&m=85165",
+    "url_nl": "https://www.awin1.com/cread.php?awinmid=85165&awinaffid=1112904&ued=https%3A%2F%2Fwww.coolblue.be%2Fnl%2Fproduct%2F979145%2Fhisense-qled-65-e79s-2026.html",
+    "nom": "Hisense QLED 65\" E79S",
+    "image": "https://image.coolblue.nl/max/2048x2048/products/1765015481",
+    "ean": null,
+    "date": "2026-12-15",
+    "livraison": 0.0,
     "stock": true
    }
   },
@@ -358,6 +369,19 @@
     "url_nl": "https://www.awin1.com/cread.php?awinmid=85165&awinaffid=1112904&ued=https%3A%2F%2Fwww.coolblue.be%2Fnl%2Fproduct%2F979159%2Fhisense-uled-85-u79se-2026.html",
     "nom": "Hisense ULED 85\" U79SE",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1344436168",
+    "ean": null,
+    "date": "2026-12-15",
+    "livraison": 0.0,
+    "stock": true
+   }
+  },
+  "hisense-u79se-100": {
+   "coolblue": {
+    "prix": 2799.0,
+    "url": "https://www.awin1.com/pclick.php?p=45395890936&a=1112904&m=85165",
+    "url_nl": "https://www.awin1.com/cread.php?awinmid=85165&awinaffid=1112904&ued=https%3A%2F%2Fwww.coolblue.be%2Fnl%2Fproduct%2F979160%2Fhisense-uled-100-u79se-2026.html",
+    "nom": "Hisense ULED 100\" U79SE",
+    "image": "https://image.coolblue.nl/max/2048x2048/products/69612335",
     "ean": null,
     "date": "2026-12-15",
     "livraison": 0.0,
@@ -770,7 +794,7 @@
     "stock": true
    },
    "coolblue": {
-    "prix": 2199.0,
+    "prix": 1899.0,
     "url": "https://www.awin1.com/pclick.php?p=44779792989&a=1112904&m=85165",
     "url_nl": "https://www.awin1.com/cread.php?awinmid=85165&awinaffid=1112904&ued=https%3A%2F%2Fwww.coolblue.be%2Fnl%2Fproduct%2F977596%2Flg-oled-evo-65-c6-2026.html",
     "nom": "LG OLED EVO 65\" C6",
@@ -1521,7 +1545,7 @@
   },
   "lg-qned83-55": {
    "vandenborre": {
-    "prix": 679.0,
+    "prix": 729.0,
     "url": "https://www.awin1.com/pclick.php?p=44781092931&a=1112904&m=12677",
     "url_nl": "https://www.awin1.com/cread.php?awinmid=12677&awinaffid=1112904&ued=https%3A%2F%2Fwww.vandenborre.be%2Flcd-led-oled-tv%2F55qned83b6-2026",
     "nom": "LG QNED evo Mini-LED 4K 55 pouces 55QNED83B6",
@@ -1965,6 +1989,19 @@
     "nom": "PHILIPS Ambilight OLED plus 4K 48 pouces 48OLED911/12",
     "image": "https://image.vandenborre.be/WEB/images/products/philips_48oled911-12-2026-_7611080_1.jpg",
     "ean": "8718863052006",
+    "date": "2026-12-15",
+    "livraison": 19.0,
+    "stock": true
+   }
+  },
+  "philips-oled911-55": {
+   "vandenborre": {
+    "prix": 2499.0,
+    "url": "https://www.awin1.com/pclick.php?p=45586389961&a=1112904&m=12677",
+    "url_nl": "https://www.awin1.com/cread.php?awinmid=12677&awinaffid=1112904&ued=https%3A%2F%2Fwww.vandenborre.be%2Flcd-led-oled-tv%2F55oled911-12-2026",
+    "nom": "PHILIPS Ambilight OLED plus 4K 55 pouces 55OLED911/12",
+    "image": "https://image.vandenborre.be/WEB/images/products/philips_55oled911-12-2026-_7611013_1.jpg",
+    "ean": "8718863052075",
     "date": "2026-12-15",
     "livraison": 19.0,
     "stock": true
@@ -4220,6 +4257,17 @@
     "date": "2026-12-15",
     "livraison": 19.0,
     "stock": true
+   },
+   "coolblue": {
+    "prix": 749.0,
+    "url": "https://www.awin1.com/pclick.php?p=45359631301&a=1112904&m=85165",
+    "url_nl": "https://www.awin1.com/cread.php?awinmid=85165&awinaffid=1112904&ued=https%3A%2F%2Fwww.coolblue.be%2Fnl%2Fproduct%2F977093%2Fsony-bravia-3-ii-led-50-2026.html",
+    "nom": "Sony Bravia 3 II LED 50\"",
+    "image": "https://image.coolblue.nl/max/2048x2048/products/597535971",
+    "ean": null,
+    "date": "2026-12-15",
+    "livraison": 0.0,
+    "stock": true
    }
   },
   "sony-bravia-3-ii-55": {
@@ -4736,6 +4784,19 @@
     "stock": true
    }
   },
+  "tcl-a400-pro-55": {
+   "coolblue": {
+    "prix": 899.0,
+    "url": "https://www.awin1.com/pclick.php?p=44675620806&a=1112904&m=85165",
+    "url_nl": "https://www.awin1.com/cread.php?awinmid=85165&awinaffid=1112904&ued=https%3A%2F%2Fwww.coolblue.be%2Fnl%2Fproduct%2F978463%2Ftcl-qd-mini-led-55-a400-pro-2026.html",
+    "nom": "TCL QD Mini-LED 55\" A400 Pro",
+    "image": "https://image.coolblue.nl/max/2048x2048/products/479011103",
+    "ean": null,
+    "date": "2026-12-15",
+    "livraison": 0.0,
+    "stock": true
+   }
+  },
   "tcl-a400-pro-65": {
    "coolblue": {
     "prix": 1099.0,
@@ -5059,7 +5120,7 @@
   },
   "tcl-p79l-65": {
    "vandenborre": {
-    "prix": 699.0,
+    "prix": 799.0,
     "url": "https://www.awin1.com/pclick.php?p=44735422618&a=1112904&m=12677",
     "url_nl": "https://www.awin1.com/cread.php?awinmid=12677&awinaffid=1112904&ued=https%3A%2F%2Fwww.vandenborre.be%2Flcd-led-oled-tv%2F65p79l-2026",
     "nom": "TCL QLED 4K 65 pouces 65P79L",
