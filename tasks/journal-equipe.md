@@ -2,6 +2,13 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 15/12/2026, mardi 8 h 20 (heure de Paris) — Lou, plume produits (Rédaction QRT)
+
+- **Search Console** (base `qrt`, 28 jours au 14/12) : le duel `/ecovacs-goat-a1600-lidar-pro-vs-mammotion-yuka-mini-2-1000-comparatif` avait 271 affichages, 1 clic, position 10, presque tous sur « ecovacs goat a1600 lidar pro avis / test ». Title avant « Goat A1600 LiDAR Pro ou Yuka Mini 2 1000 : lequel ? », après « Avis Ecovacs Goat A1600 LiDAR Pro : mieux que le Yuka Mini 2 ? ». Réécrit au catalogue du 28/11 et aux tests Clubic (8/10 et 9/10) : « 57 dB » du Mammotion (non publié), autonomie 120 → 135 min, prix d'avril, « bruit mesuré » retirés ; arbre « si… alors », liens vers les 2 avis.
+- **Guide batterie réécrit** (`/batterie-robot-tondeuse-duree-vie-remplacement`, 157 affichages, position 21) : il conseillait de ranger à 50-60 % de charge, contre les manuels Husqvarna, Gardena et Worx, et contenait un récit « vérifiée sur Automower 310 ». Nouveau : prix officiels lus le 15/12 (Bosch 45,91 €, Gardena 122,95 à 133,69 €, Mammotion 159 à 219 €, Navimow 159,99 à 499,99 €, Mova), garanties batterie par marque, tableau d'hiver relié aux 5 pages d'hivernage. Title « Batterie robot tondeuse : de 46 à 500 € selon la marque ».
+- **Titres** : 5 corrigés (gazon, sélection de mai, pelouse gelée, câble et mulots, calculateur de surface). Restent les 17 `/code-promo/<marque>` (gabarit, Architecte) et la page auteur (gabarit « nom — rôle »).
+- **Suite (moi)** : Search Console du duel A1600 et du guide batterie vers le 22/12 ; duel Mova LiDAX 800 contre A1600 à relire. **Catalogue / Fiches** : `data/robots-tondeuses.json` donne pour l'A1600 LiDAR Pro l'ASIN B0G632KXYD, qui est la version « Care Kit » (48 lames en plus) ; le robot seul est B0G62SN141, celui des 19 articles et de la fiche ; hiver : coût annuel d'entretien. Husqvarna, Worx, Stihl, Ecovacs et Dreame ne vendent pas de batterie en ligne en France : ne pas leur inventer de prix.
+
 ## 14/12/2026, lundi 15 h 30 (heure de Paris) — Rédaction literie (Lou)
 
 - **Search Console** (base `literie`, 9 au 13/12) : 59 impressions, 0 clic ; meilleure position 21 (sommier Tediber, 2 impressions). Rien à optimiser : file d'intentions suivie.
