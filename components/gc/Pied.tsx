@@ -17,6 +17,7 @@ import { guidesC, promosC, themesC } from './routes'
 import { enSaisonBF, jourReference } from '@/lib/gc/promos'
 import { insecables } from '@/lib/gc/insecables'
 import { fx } from '@/lib/i18n/langue'
+import { GUIDES, NOM_GUIDES } from '@/lib/gc/adresse-guides'
 
 const MAX_MARQUES = 8
 
@@ -49,7 +50,7 @@ export function PiedC({ c, f }: { c: SiteC; f: FichesSite }) {
   const prix = pagePrixC(c, f)
   // Lien « Guides » de FOOTER_V2 : seulement quand le site a au moins un guide publié (niches/<site>/articles).
   const parBudget = new Set(budgetsIndexables(c, f).map((u) => `/${u.slug}`))
-  const choisir = FOOTER_V2.filter((l) => !/mentions|confidentialit/.test(l.href) && (l.href !== '/guides' || guidesC().length > 0))
+  const choisir = FOOTER_V2.filter((l) => !/mentions|confidentialit/.test(l.href) && (l.href !== `/${GUIDES}` || guidesC().length > 0 || themesC().length > 0))
     .map((l) => lienBudgetC(c, f, l))
     .filter((l): l is NonNullable<typeof l> => l !== null && !parBudget.has(l.href))
   const rel = Object.entries(f.heures ?? {})
@@ -79,7 +80,7 @@ export function PiedC({ c, f }: { c: SiteC; f: FichesSite }) {
           <Colonne titre="Par budget" liens={[...budgetsIndexables(c, f).map((u) => ({ href: `/${u.slug}`, label: u.court })), ...(prix?.indexable ? [{ href: `/${prix.slug}`, label: 'Les prix, type par type' }] : [])]} />
           <Colonne titre={fx('Marques', 'Merken')} liens={marques} />
           <Colonne titre="Promos" liens={liensPromosPied(c, f)} />
-          <Colonne titre="Guides" liens={themesC().map((t) => ({ href: `/guides/${t.t.slug}`, label: t.t.nom }))} />
+          <Colonne titre={NOM_GUIDES} liens={themesC().map((t) => ({ href: `/${GUIDES}/${t.t.slug}`, label: t.t.nom }))} />
         </div>
         <p>
           <strong>{fx('Liens partenaires.', 'Partnerlinks.')}</strong> {c.pied.texte}

@@ -10,8 +10,8 @@ import { produitsA, type ProduitA } from '@/lib/ga/donnees'
 import { avecPrix, offresV2, type OffreV2 } from '@/lib/gc/v2'
 import type { FichesSite } from '@/niches/types'
 
-/** Premier segment des adresses : /guides et /guides/<slug>. */
-export const GUIDES = 'guides'
+export { GUIDES, NOM_GUIDES } from './adresse-guides'
+import { GUIDES, NOM_GUIDES } from './adresse-guides'
 
 export type Guide = StandaloneArticleMeta
 
@@ -92,16 +92,17 @@ export function jsonLdGuide(g: Guide, { siteUrl, siteName, image, theme, carte, 
   const ariane = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
-    itemListElement: pilier
+    // Pilier rangé dans un thème (pages de Quelle TV choisir, 15/12/2026) : Accueil › Guides › thème › page, comme un guide.
+    itemListElement: pilier && !theme
       ? [
-          { '@type': 'ListItem', position: 1, name: 'Accueil', item: siteUrl },
+          { '@type': 'ListItem', position: 1, name: process.env.NEXT_PUBLIC_LANGUE === 'nl' ? 'Home' : 'Accueil', item: siteUrl },
           { '@type': 'ListItem', position: 2, name: pilier.nom, item: url },
         ]
       : [
-          { '@type': 'ListItem', position: 1, name: 'Accueil', item: siteUrl },
-          { '@type': 'ListItem', position: 2, name: 'Guides', item: `${siteUrl}/${GUIDES}` },
+          { '@type': 'ListItem', position: 1, name: process.env.NEXT_PUBLIC_LANGUE === 'nl' ? 'Home' : 'Accueil', item: siteUrl },
+          { '@type': 'ListItem', position: 2, name: NOM_GUIDES, item: `${siteUrl}/${GUIDES}` },
           ...(theme ? [{ '@type': 'ListItem', position: 3, name: theme.nom, item: `${siteUrl}/${GUIDES}/${theme.slug}` }] : []),
-          { '@type': 'ListItem', position: theme ? 4 : 3, name: g.h1 ?? g.title, item: url },
+          { '@type': 'ListItem', position: theme ? 4 : 3, name: pilier?.nom ?? g.h1 ?? g.title, item: url },
         ],
   }
   const faq = (g.faq ?? []).filter((x) => x.q && x.a)

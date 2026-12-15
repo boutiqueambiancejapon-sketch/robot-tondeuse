@@ -11,8 +11,8 @@ export const MENU_V2: MenuGroup[] = [
   {
     title: nl ? 'Kiezen' : 'Choisir',
     links: nl
-      ? [{ href: '/beste-tv', label: 'Alle tv’s' }, { href: '/welke-tv-kopen', label: 'Goed kiezen' }]
-      : [{ href: '/meilleure-tv', label: 'Toutes les TV' }, { href: '/quelle-tv-choisir', label: 'Bien choisir' }],
+      ? [{ href: '/beste-tv', label: 'Alle tv’s' }, { href: '/welke-tv-kopen', label: 'Goed kiezen' }, { href: '/gidsen', label: 'Gidsen' }]
+      : [{ href: '/meilleure-tv', label: 'Toutes les TV' }, { href: '/quelle-tv-choisir', label: 'Bien choisir' }, { href: '/guides', label: 'Guides' }],
   },
 ]
 
@@ -23,6 +23,7 @@ export const FOOTER_V2: LienMenu[] = nl
       { href: '/tv-55-inch', label: 'Tv 55 inch' },
       { href: '/tv-65-inch', label: 'Tv 65 inch' },
       { href: '/welke-tv-kopen', label: 'Goed kiezen' },
+      { href: '/gidsen', label: 'Gidsen' },
       { href: '/wettelijke-vermeldingen', label: 'Wettelijke vermeldingen' },
       { href: '/privacybeleid', label: 'Privacy' },
     ]
@@ -32,6 +33,7 @@ export const FOOTER_V2: LienMenu[] = nl
       { href: '/tv-55-pouces', label: 'TV 55 pouces' },
       { href: '/tv-65-pouces', label: 'TV 65 pouces' },
       { href: '/quelle-tv-choisir', label: 'Bien choisir' },
+      { href: '/guides', label: 'Guides' },
       { href: '/mentions-legales', label: 'Mentions légales' },
       { href: '/confidentialite', label: 'Confidentialité' },
     ]
