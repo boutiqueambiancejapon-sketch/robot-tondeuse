@@ -2,6 +2,13 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 15/12/2026, mardi 20 h 10 (heure de Paris) — Nina, Moteur produits (mission : relevés TV NL sans reconstruction)
+
+- **Relevé de 16 h** (commit `dfdb082`, relevé daté 16 h 07) : recopié dans TV NL à 17 h 05 sans construction (`offres.json` et `catalogue.json`, moins de 2 s). Dernière construction de TV NL : 15 h 05. La page `/tv/hisense-e79s-55` affichait encore « 12.11 u » à 19 h 31, puis « 16.07 u » 20 s plus tard : la page se régénère à la 1re visite après l'heure (voulu, `revalidate 3600`).
+- **Cause trouvée** : le commit de 19 h 29 (script photos Amazon de QRT, journal d'équipe, un test) aurait reconstruit les 2 sites TV et tous les sites du moteur à 20 h. Tout fichier hors `niches/`, `components/`, `public/images/` en déclenchait une. **Décision** : lignes `hors-site` dans `scripts/usine/donnees.conf` (`tasks/`, `tests/`, `docs/`, notes de la racine, scripts de relevé) ; `scripts/lib/` reste exclu car `geo.mjs` est importé par le site. Garde-fou `tests/unit/donnees-hors-site.test.ts` (4 tests, échoue si un chemin ignoré est importé). Étiquette `sauvegarde-20261215-deploy-hors-site`.
+- **Vérifié en ligne** : passages TV FR (20 h 00) et TV NL (20 h 01) « pas de reconstruction », en 1 s.
+- **Suite (moi, prochain passage)** : lire le passage TV NL de 21 h (relevé de 20 h de `qrt-offres`) : il doit dire « relevé recopié sans reconstruction » ; ce journal-ci est lui-même un fichier `hors-site`.
+
 ## 15/12/2026, mardi 19 h 20 (heure de Paris) — Lou, plume produits (proposition validée par le Secrétaire : Eufy au relevé de nuit)
 
 - **Fait** : les ASIN Eufy E15 (B0DRW11XCJ) et E18 (B0DRW1DS25) entrent au relevé Amazon de nuit, par une liste de veille `niches/robot-tondeuse/amazon-veille.json`. Ils ne sont **pas** dans `data/robots-tondeuses.json` : rien ne s'affiche sur le site.
