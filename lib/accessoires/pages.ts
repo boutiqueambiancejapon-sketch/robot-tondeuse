@@ -15,9 +15,12 @@ import type { Principal, RubriqueAccessoires } from './types'
 const num = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) && v > 0 ? v : null)
 
 let principauxMemo: Principal[] | null = null
+let principauxDe: unknown = null
 /** Produits principaux publiés (une fiche en ligne), avec leurs mesures : catalogue du site, sinon mesures.json. */
 export function principaux(): Principal[] {
-  if (principauxMemo) return principauxMemo
+  // Fiches lues au rendu (docs/usine/prix-au-rendu.md) : recalcul quand un nouveau relevé change l'objet des fiches.
+  if (principauxMemo && principauxDe === siteActif.fiches) return principauxMemo
+  principauxDe = siteActif.fiches
   const acc = siteActif.accessoires
   const mesures = acc?.mesures ?? {}
   if (siteActif.fiches) {
@@ -40,12 +43,18 @@ export function principaux(): Principal[] {
 
 export type PageServie = PageCalculee
 
-let pagesMemo: PageServie[] | null = null
+let pagesMemo: { releve: unknown; principaux: Principal[]; heure: number; pages: PageServie[] } | null = null
 /** Toutes les pages d'accessoires du site, servies même vides (noindex) pour que l'adresse existe dès le premier relevé. */
 export function pagesAccessoires(): PageServie[] {
-  if (pagesMemo) return pagesMemo
   const acc = siteActif.accessoires
-  return (pagesMemo = acc ? pagesCalculees(acc, principaux(), Date.now()) : [])
+  const releve = acc?.releve ?? null
+  const pr = principaux()
+  // Relevé lu au rendu : recalcul à chaque nouveau relevé, et une fois par heure (un prix trop ancien doit disparaître).
+  const heure = Math.floor(Date.now() / 3_600_000)
+  if (pagesMemo && pagesMemo.releve === releve && pagesMemo.principaux === pr && pagesMemo.heure === heure) return pagesMemo.pages
+  const pages = acc ? pagesCalculees(acc, pr, Date.now()) : []
+  pagesMemo = { releve, principaux: pr, heure, pages }
+  return pages
 }
 
 export const pageAccessoire = (slug: string) => pagesAccessoires().find((x) => x.p.slug === slug) ?? null

@@ -48,10 +48,12 @@ But : le texte et le code demandent une construction ; un relevé de prix, jamai
 
 - **Lot 1 (14/12/2026) : tv-be** (Quelle TV choisir FR + Welke tv kiezen NL). `offres.json` et `catalogue.json` en
   `rendu`. Les relevés QRT (`content/offres/*`) passent en `build` : ils ne reconstruisent plus que QRT.
-- **Lot 2 : vidéoprojecteur et literie.** Même recette : `fiches` en getter dans niches/<site>/index.ts, fichiers en
-  `rendu` dans donnees.conf. Vidéoprojecteur : `amazon.json`, `offres.json`, `historique-prix.json`,
-  `accessoires/index.ts` (import de `../amazon.json`). Gabarit A (`components/ga/routes.tsx`) : `gabaritA.f` en getter,
-  vérifier ses mémos par processus. Literie : `catalogue.json`, `photos-produits.json` (profil.tsx).
+- **Lot 2 (15/12/2026) : vidéoprojecteur et literie.** `fiches` en getter (`fichesVideoprojecteur`, `fichesLiterie`).
+  Vidéoprojecteur : `amazon.json`, `offres.json`, `historique-prix.json` en `rendu` ; `catalogue.json` (rédigé à la main)
+  reste lu à la construction, donc les modèles servis ne bougent qu'avec le code. Accessoires : `releve` en getter, mémos
+  de lib/accessoires/pages.ts rangés par relevé (et par heure). Literie : `catalogue.json` (flux Mon Lit Cabane, chaque
+  nuit) en `rendu`, limité aux modèles présents à la construction ; `photos-produits.json` reste en reconstruction car il
+  arrive avec ses photos webp. Ni l'un ni l'autre n'utilise le gabarit A. Garde-fou : tests/unit/prix-au-rendu-lot2.test.ts.
 - **Lot 3 : QRT** (ancien gabarit, imports directs de `content/offres/*.json` dans lib/deals.ts, lib/offres-releves.ts,
   lib/historique-prix.ts, lib/fiche-note.ts, lib/promos-qrt.ts, lib/server/photos-produits.ts…), puis
   `qrt-offres.sh` : un relevé ne doit plus enchaîner de mise en ligne (il pourra écrire directement dans les versions
@@ -68,6 +70,11 @@ But : le texte et le code demandent une construction ; un relevé de prix, jamai
 | Construction FR complète (essai) | 100 à 255 s en ligne | 72 s, pic 2,0 Go (essai, file vide) |
 | Prix à jour sans reconstruction | non | oui : prix changé sur le disque → fiche à 437 € au lieu de 459 € après régénération, sans construire |
 | Pages du plan du site en 200 | 103 | 103 (essai local) |
+
+| | Avant (24 h au 15/12, 8 h 30 UTC) | Après (lot 2, essais du 15/12) |
+|---|---|---|
+| Vidéoprojecteur | 11 constructions en 24 h, 95 à 172 s, pic 4,1 à 5,0 Go | relevé = 0 construction ; essai complet 112 s, pic 3,1 Go, 95/95 adresses en 200 ; prix Fnac changé sur le disque → 1 181,24 € au lieu de 1 281,24 € après régénération |
+| Literie | 8 constructions en 24 h, 100 à 307 s, pic 4,0 à 4,5 Go | relevé = 0 construction ; essai complet 96 s, pic 2,6 Go, 190/190 adresses en 200 ; prix changé sur le disque → 642,90 € au lieu de 742,90 € |
 
 Garde-fou : tests/unit/prix-au-rendu.test.ts (copie des fichiers dans un dossier temporaire, prix modifié → fiche
 modifiée, modèle ajouté après la construction → absent).
