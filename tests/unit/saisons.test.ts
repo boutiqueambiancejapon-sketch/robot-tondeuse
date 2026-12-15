@@ -28,4 +28,24 @@ describe('tempsFort', () => {
     expect(tempsFort(le('2027-02-10'), { saintValentin: true })?.cle).toBe('saint-valentin')
     expect(tempsFort(le('2026-12-13'), { evenements: [{ cle: 'match', debut: '2026-12-10', fin: '2026-12-15' }] })?.cle).toBe('match')
   })
+  it('Belgique : la fête des mères commence 14 jours avant, jamais à une date impossible', () => {
+    expect(calendrier(2027).find((t) => t.cle === 'fete-meres')!.debut).toBe('2027-04-25')
+    expect(calendrier(2027).find((t) => t.cle === 'fete-peres')!.debut).toBe('2027-06-01')
+  })
+  it('France : soldes du Code de commerce, fêtes françaises', () => {
+    const fr = (a: number, cle: string) => calendrier(a, { pays: 'fr' }).find((t) => t.cle === cle)!
+    // Dates annoncées par info.gouv.fr : 10/01/2024, 08/01/2025, 07/01/2026 (2e mercredi après le 12 : le 1er).
+    expect(fr(2024, 'soldes-hiver').debut).toBe('2024-01-10')
+    expect(fr(2025, 'soldes-hiver').debut).toBe('2025-01-08')
+    expect(fr(2026, 'soldes-hiver')).toEqual({ cle: 'soldes-hiver', debut: '2026-01-07', fin: '2026-02-03' })
+    expect(fr(2025, 'soldes-ete').debut).toBe('2025-06-25')
+    expect(fr(2026, 'soldes-ete').debut).toBe('2026-06-24')
+    expect(fr(2026, 'fete-meres').fin).toBe('2026-05-31')
+    expect(fr(2004, 'fete-meres').fin).toBe('2004-06-06') // Pentecôte le 30 mai 2004
+    expect(fr(2026, 'fete-peres').fin).toBe('2026-06-21')
+    expect(tempsFort(le('2027-01-04'), { pays: 'fr' })).toBeNull()
+    expect(tempsFort(le('2027-01-04'))?.cle).toBe('soldes-hiver')
+    expect(tempsFort(le('2027-07-15'), { pays: 'fr' })?.cle).toBe('soldes-ete')
+    expect(fr(2027, 'soldes-ete').debut).toBe('2027-06-23') // dernier mercredi le 30 : l'avant-dernier
+  })
 })
