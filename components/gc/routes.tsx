@@ -86,9 +86,12 @@ const varsCommunes = (): VarsMeta => ({ site: niche.siteName, lequel: lequel(), 
 const auto = (formes: { titres: string[]; descriptions: string[] }, niche_: FormesMeta | undefined, vars: VarsMeta, cle: string) => () => metaAuto({ niche: niche_, ...formes, vars: { ...varsCommunes(), ...vars }, cle })
 /** Variables d'une page « Meilleur … » (facette, palier de budget, sous-hub). */
 const varsFacette = (u: PageUsageC, items: ReturnType<typeof produitsA>, budget?: number): VarsMeta => {
-  const M = h1Facette(u)
-  const q = u.requete ?? M.replace(/^Meilleure?s?\s+/, '')
-  return { ...varsListe(items), M, q, de_q: /^[aeiouyéèh]/i.test(q) ? `d’${q}` : `de ${q}`, Q: questionFacette(u) ?? `${quel()} ${q} choisir ?`, X: budget ? euros(budget) : null }
+  // Sans requête, le H1 n'est un « Meilleur … » que s'il en a la forme (sinon « Quel Quel … choisir ? choisir ? », 15/12/2026).
+  const h = h1Facette(u)
+  const M = u.requete || (/^Meilleure?s?\s/.test(h) && !/[:?]/.test(h)) ? h : null
+  const q = u.requete ?? (M ? M.replace(/^Meilleure?s?\s+/, '') : null)
+  const Q = questionFacette(u) ?? (h.endsWith('?') ? h : q ? `${quel()} ${q} choisir ?` : null)
+  return { ...varsListe(items), M, q, de_q: q ? (/^[aeiouyéèh]/i.test(q) ? `d’${q}` : `de ${q}`) : null, Q, X: budget ? euros(budget) : null }
 }
 
 export const metaAccueilC = (): Metadata | null => (gabaritC ? meta(gabaritC.c.accueil.titreFixe ?? titreHub(gabaritC.c.accueil.title, gabaritC.f, produitsA(gabaritC.f), niche.siteName), gabaritC.c.accueil.description, '/', true, undefined, auto(FORMES.generique, gabaritC.c.accueil.meta, { titre: gabaritC.c.accueil.titreFixe ?? gabaritC.c.accueil.title, description: gabaritC.c.accueil.description, ...varsListe(produitsA(gabaritC.f)) }, 'accueil')) : null)
@@ -260,7 +263,11 @@ export function racineC(slug: string): Page | null {
     return { meta: budgetIndexable(f, b) ? m : { ...m, robots: { index: false, follow: true } }, page: <UsageC c={c} f={f} u={b} /> }
   }
   const r = reculsServis(c, f).find((x) => x.slug === slug)
-  if (r) return { meta: meta(titreHub(r.titre, f, listeRecul(f, r), niche.siteName), r.description, chemin, true), page: <ReculC c={c} f={f} r={r} /> }
+  if (r) {
+    // Pages « recul » (plafond, courte focale…) : mêmes formes que les facettes (15/12/2026).
+    const a = auto(FORMES.facette, r.meta, varsFacette({ ...r, requete: undefined } as unknown as PageUsageC, listeRecul(f, r)), slug)
+    return { meta: meta(titreHub(r.titre, f, listeRecul(f, r), niche.siteName), r.description, chemin, true, undefined, a), page: <ReculC c={c} f={f} r={r} /> }
+  }
   const m = marquesServiesC(c, f).find((x) => adresseMarqueC(c, x.id) === chemin)
   if (m && m.notes) {
     // Titre et méta écrits par la niche s'ils existent (le « dès » calculé ne compte que les modèles notés).
@@ -303,7 +310,7 @@ export function produitPageC(categorie: string, id: string): Page | null {
   ]
   const jsonLd = jsonLdFicheC(f, x, { nom: niche.siteName, url: SITE_URL }, description, ariane)
   const mp = meilleurPrix(x.p)
-  const varsF: VarsMeta = { nom: x.nom, nomCourt: x.p.modele, marque: x.p.marque, il: profilC().feminin ? 'elle' : 'il', prix: mp?.prix ? euros(mp.prix) : null, chez: mp?.prix ? mp.marchand : null }
+  const varsF: VarsMeta = { nom: x.nom, nomCourt: x.p.modele, marque: x.p.marque, il: profilC().feminin ? 'elle' : 'il', prix: mp?.prix ? euros(mp.prix) : null, chez: mp?.prix ? (mp.marchand === 'Fnac' ? 'la Fnac' : mp.marchand) : null }
   const m = meta(titreFiche(f, x, niche.siteName), description, x.href, true, x.p, auto(FORMES.fiche, undefined, varsF, x.p.id))
   // Image de partage propre à la fiche (profil.carteFiche) : carte réponse au format large.
   const carte = profilC().carteFiche ? cartesReponseC().find((y) => y.slug === slugCarteFiche(x.p.id))?.carte : undefined

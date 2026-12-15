@@ -10,6 +10,7 @@ import intentions from './intentions.json'
 const duels: DuelC[] = intentions.intentions.flatMap((i) => ('paire' in i && i.paire ? [{ a: i.paire[0], b: i.paire[1] }] : []))
 
 export const gabaritC: SiteC = {
+  metasAuto: true,
   logo: ['Meilleur Vidéo', 'projecteur'],
   nav: [
     { href: '/meilleur-videoprojecteur', label: 'Tous les modèles' },
@@ -28,6 +29,7 @@ export const gabaritC: SiteC = {
     texte: 'Les boutons « Voir sur Amazon » et « Voir à la Fnac » mènent à Amazon et à la Fnac (par Awin). Le site touche une commission si vous achetez, sans surcoût pour vous. Cela ne change ni les notes ni l’ordre.',
   },
   accueil: {
+    meta: { titres: ['Comparatif vidéoprojecteur : quel modèle pour la taille de votre mur ?'], descriptions: ['Indiquez la distance entre le canapé et le mur : le site calcule la taille d’image, puis compare {n} vidéoprojecteurs notés d’après leur fiche[, dès {des}][ au prix du jour].'] },
     title: 'Comparatif vidéoprojecteur',
     description: 'Comparatif des meilleurs vidéoprojecteurs : taille d’image selon votre recul, luminosité, 4K et meilleur prix du jour entre Amazon et la Fnac.',
     titre: 'Quel vidéoprojecteur pour votre mur ?',
@@ -45,6 +47,7 @@ export const gabaritC: SiteC = {
   produit: ['vidéoprojecteur', 'vidéoprojecteurs'],
   classement: {
     slug: 'meilleur-videoprojecteur',
+    meta: { titres: ['Meilleur vidéoprojecteur : notre top {top} selon la taille de votre pièce'], descriptions: ['Quel vidéoprojecteur acheter ? Les {n} modèles notés d’après leur fiche officielle (lumens ISO ou ANSI, 4K, latence en jeu), dès {des}[ au prix du jour][ Fnac et Amazon].'] },
     titre: 'Quel est le meilleur vidéoprojecteur ?',
     title: 'Meilleur vidéoprojecteur',
     description: 'Quel vidéoprojecteur acheter ? Chaque modèle noté sur 10 d’après sa fiche : lumens ISO ou ANSI, 4K, latence en jeu et prix du jour Fnac et Amazon.',
@@ -53,6 +56,7 @@ export const gabaritC: SiteC = {
   usages: [
     {
       slug: 'videoprojecteur-4k',
+      meta: { titres: ['Comparatif vidéoprojecteur 4K {annee} : {lequel} choisir pour le salon ?'], descriptions: ['La plupart des vidéoprojecteurs « 4K » n’ont pas de puce 4K native. La différence à l’écran, et quel modèle choisir selon la pièce et le budget[, dès {des}].'] },
       court: '4K',
       sujet: '4K',
       tuile: 'Films, grande image',
@@ -83,6 +87,7 @@ export const gabaritC: SiteC = {
     },
     {
       slug: 'videoprojecteur-portable',
+      meta: { titres: ['Vidéoprojecteur portable : notre top {top}, autonomie et poids[ comparés]'], descriptions: ['Un projecteur portable perd en lumière ce qu’il gagne en poids. Notre top {top} dès {des}, avec l’autonomie annoncée sur batterie[, le poids] et les lumens ISO.'] },
       court: 'Portables',
       sujet: 'à emporter',
       tuile: 'Batterie, moins de 2 kg',
@@ -111,6 +116,7 @@ export const gabaritC: SiteC = {
     },
     {
       slug: 'videoprojecteur-laser',
+      meta: { titres: ['Vidéoprojecteur laser : top {top}, triple laser ou hybride LED ?'], descriptions: ['Laser simple, triple laser ou hybride laser et LED : notre top {top} dès {des}, avec les lumens ISO, le bruit annoncé[ et le prix du jour][ de chaque modèle].'] },
       court: 'Laser',
       sujet: 'laser',
       tuile: 'Sans lampe à changer',
@@ -133,6 +139,7 @@ export const gabaritC: SiteC = {
     },
     {
       slug: 'videoprojecteur-match',
+      meta: { titres: ['Regarder un match en journée au vidéoprojecteur : {lequel} choisir ?'], descriptions: ['Volets ouverts, il faut 2 500 lumens ISO ou ANSI au moins pour garder un match lisible. Les modèles du site qui les annoncent, dès {des}[, au prix du jour].'] },
       court: 'Match',
       sujet: 'pour regarder le sport',
       tuile: 'Lumière du jour, fluidité',
@@ -147,6 +154,7 @@ export const gabaritC: SiteC = {
     },
     {
       slug: 'videoprojecteur-gaming',
+      meta: { titres: ['Vidéoprojecteur gaming : {lequel} choisir pour jouer sans latence ?'], descriptions: ['Pour jouer, visez 20 ms ou moins en mode Jeu. Notre top {top} des vidéoprojecteurs gaming dès {des}, avec la latence à chaque définition[ et le prix du jour].'] },
       court: 'Jeux',
       sujet: 'pour jouer',
       tuile: 'Latence basse',
@@ -160,6 +168,7 @@ export const gabaritC: SiteC = {
     },
     {
       slug: 'videoprojecteur-courte-focale',
+      meta: { titres: ['Vidéoprojecteur courte focale : {lequel} choisir pour un petit salon ?'], descriptions: ['Moins de 1,5 m entre le mur et le projecteur ? Les modèles courte et ultra courte focale du comparatif, avec la taille d’image selon le recul, dès {des}[ au prix du jour].'] },
       court: 'Petit salon',
       sujet: 'pour un petit salon',
       tuile: 'Courte focale',
@@ -331,6 +340,7 @@ export const gabaritC: SiteC = {
   reculs: [
     {
       slug: 'videoprojecteur-ultra-courte-focale',
+      meta: { titres: ['Vidéoprojecteur ultra courte focale : {lequel} choisir pour votre mur ?'], descriptions: ['Posé à 30 à 60 cm du mur, un ultra courte focale remplace la télé sans support au plafond. Les modèles du site dès {des}[, avec la taille d’image][ et les lumens].'] },
       court: 'Ultra courte focale',
       sujet: 'ultra courte focale',
       ancre: 'type=ust',
@@ -355,6 +365,7 @@ export const gabaritC: SiteC = {
     },
     {
       slug: 'videoprojecteur-2-3-metres',
+      meta: { titres: ['Vidéoprojecteur pour 2 à 3 m de recul : quelle taille d’image ?'], descriptions: ['Entre 2 et 3 m du mur, la taille d’image dépend du rapport de projection. Les modèles qui donnent 80 pouces ou plus à 2,5 m, calculés à 2, 2,5 et 3 m[, dès {des}].'] },
       court: '2 à 3 m',
       sujet: 'avec 2 à 3 m de recul',
       titre: 'Vidéoprojecteur avec 2 à 3 m de recul : la taille d’image',
@@ -367,6 +378,7 @@ export const gabaritC: SiteC = {
     },
     {
       slug: 'videoprojecteur-3-5-metres',
+      meta: { titres: ['Vidéoprojecteur pour 3 à 5 m de recul : {lequel} pour une grande image ?'], descriptions: ['Dans une grande pièce, le projecteur se pose loin du mur. Les modèles qui tiennent 4 m de recul dans leurs tailles d’image publiées, calculés à 3, 4 et 5 m[, dès {des}].'] },
       court: '3 à 5 m',
       sujet: 'avec 3 à 5 m de recul',
       titre: 'Vidéoprojecteur avec 3 à 5 m de recul : grande image',
@@ -379,6 +391,7 @@ export const gabaritC: SiteC = {
     },
     {
       slug: 'videoprojecteur-plafond',
+      meta: { titres: ['Vidéoprojecteur au plafond : bien le choisir selon la distance au mur'], descriptions: ['Vous voulez fixer le vidéoprojecteur au plafond et libérer le salon ? Retrouvez les modèles prévus pour, la distance au mur pour 100 pouces et le prix du jour.'] },
       court: 'Au plafond',
       sujet: 'à fixer au plafond',
       // Search Console 06-09/12/2026 : « projecteur plafond » et « videoprojecteur plafond » (44 impressions, position 35 à 43) ;
@@ -399,6 +412,7 @@ export const gabaritC: SiteC = {
   ],
   guide: {
     slug: 'choisir-videoprojecteur',
+    meta: { titres: ['Choisir un vidéoprojecteur : les 4 mesures à prendre chez vous'], descriptions: ['Recul, lumière, pose et usage : les 4 mesures à prendre chez vous avant d’acheter un vidéoprojecteur, avec les chiffres des fabricants[ et les modèles qui vont avec].'] },
     titre: 'Choisir un vidéoprojecteur : 4 mesures à prendre chez vous',
     description: 'Recul, lumière, pose et usage : les 4 mesures à prendre chez vous avant d’acheter un vidéoprojecteur, avec les chiffres des fabricants.',
     intro: 'Mesurez la pièce avant de comparer les fiches. Le recul et la lumière du jour écartent la moitié des modèles, et ils se prennent avec un mètre ruban et un coup d’œil aux fenêtres.',
@@ -479,6 +493,7 @@ export const gabaritC: SiteC = {
       id: 'xgimi',
       nom: 'XGIMI',
       // Titre, méta et texte écrits le 11/12/2026 (Search Console : « videoprojecteur xgimi », position 26 à 28). Faits : fiches fr.xgimi.com lues les 2 et 6/12/2026.
+      meta: { titres: ['Vidéoprojecteur XGIMI : Mira, Horizon ou MoGo, lequel choisir ?'], descriptions: ['Mira Pro : 100 pouces à 39 cm du mur, 3 000 lumens ISO. Horizon 20 : zoom optique, 3 ms en 4K. MoGo 4 Laser : 2,5 h sur batterie[. Dès {des} au prix du jour].'] },
       titre: 'Vidéoprojecteur XGIMI : Mira, Horizon ou MoGo, lequel choisir ?',
       description: 'XGIMI Mira Pro : 100 pouces à 39 cm du mur, 3 000 lumens ISO. Horizon 20 : zoom optique, 3 ms en 4K. MoGo 4 Laser : 2,5 h sur batterie.',
       intro: 'Contre le mur, sur le meuble télé, le XGIMI Mira Pro donne 100 pouces à 39 cm avec 3 000 lumens ISO : c’est le mieux noté de la marque. Si le canapé fait face au mur à 2,7 m ou plus, l’Horizon 20 garde 3 200 lumens ISO et ajoute un zoom optique. Les MoGo, en 1080p, vont dans la chambre ou au jardin.',
@@ -495,6 +510,7 @@ export const gabaritC: SiteC = {
       id: 'samsung',
       nom: 'Samsung',
       // Titre et méta écrits le 08/12/2026 (Search Console : « projecteur samsung », « retroprojecteur samsung », position 20 à 26).
+      meta: { titres: ['Vidéoprojecteur Samsung : The Premiere ou The Freestyle 2, dès {des}', 'Vidéoprojecteur Samsung : The Premiere ou The Freestyle 2 ?[ Avis]'], descriptions: ['The Premiere LPU7D : ultra courte focale 4K laser, 2 500 lumens ISO, posée contre le mur. The Freestyle 2 : 0,8 kg en 1080p, orientable vers le plafond.'] },
       titre: 'Vidéoprojecteur Samsung : The Premiere ou The Freestyle 2 ?',
       description: 'The Premiere LPU7D : ultra courte focale 4K laser, 2 500 lumens ISO, posée contre le mur. The Freestyle 2 : 0,8 kg en 1080p, orientable vers le plafond.',
       intro: 'Pour le salon, c’est le Samsung The Premiere LPU7D : une ultra courte focale 4K laser de 2 500 lumens ISO, posée sur le meuble télé contre le mur. Pour projeter au plafond d’une chambre, The Freestyle 2 pèse 0,8 kg et pivote sur son socle, mais reste en 1080p. Les deux tournent sous Tizen, le système des téléviseurs Samsung.',
@@ -525,6 +541,7 @@ export const gabaritC: SiteC = {
   prefixeMarque: '/videoprojecteur-',
   indexMarques: {
     slug: 'marques-videoprojecteur',
+    meta: { titres: ['Quelle marque de vidéoprojecteur choisir ? XGIMI, Epson, BenQ…'], descriptions: ['XGIMI, Epson, BenQ, Hisense, Samsung, Nebula ou Valerion : quelle marque de vidéoprojecteur choisir, modèle par modèle[ et au prix du jour][, avec la note de chacun].'] },
     titre: 'Quelle est la meilleure marque de vidéoprojecteur ?',
     description: 'XGIMI, Epson, BenQ, Hisense, Samsung, Nebula ou Valerion : quelle marque de vidéoprojecteur choisir, modèle par modèle et au prix du jour.',
     intro: 'Chaque marque publie ses chiffres à sa façon : lumens ISO ou ANSI, latence à 60 ou 240 Hz. Les pages marque rangent leurs modèles par la même note sur 10.',

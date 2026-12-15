@@ -87,6 +87,8 @@ export type PageUsageC = {
 /** Page par recul : taille d'image calculée à ces distances avec le rapport de projection publié. */
 export type PageReculC = {
   slug: string
+  /** Formes du title et de la description (lib/gc/metas-auto.ts, sites à `metasAuto`). */
+  meta?: FormesMeta
   court: string
   titre: string
   description: string
