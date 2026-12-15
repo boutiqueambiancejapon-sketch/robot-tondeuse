@@ -1,0 +1,7 @@
+{
+  "note": "ASIN relevés la nuit par scripts/photos-amazon.mjs, rangés sous la clé « veille » de content/offres/photos-amazon.json. Jamais affichés : le site ne lit que la clé « produits ». Le titre Amazon relevé sert à confirmer le modèle avant d'entrer dans data/robots-tondeuses.json (décision du 15/12/2026 : prix daté exigé pour publier).",
+  "produits": [
+    { "id": "eufy-e15", "asin": "B0DRW11XCJ", "modele": "Eufy E15" },
+    { "id": "eufy-e18", "asin": "B0DRW1DS25", "modele": "Eufy E18" }
+  ]
+}

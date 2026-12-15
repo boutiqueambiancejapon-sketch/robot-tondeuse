@@ -2,6 +2,13 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 15/12/2026, mardi 19 h 20 (heure de Paris) — Lou, plume produits (proposition validée par le Secrétaire : Eufy au relevé de nuit)
+
+- **Fait** : les ASIN Eufy E15 (B0DRW11XCJ) et E18 (B0DRW1DS25) entrent au relevé Amazon de nuit, par une liste de veille `niches/robot-tondeuse/amazon-veille.json`. Ils ne sont **pas** dans `data/robots-tondeuses.json` : rien ne s'affiche sur le site.
+- **Où lire le résultat** : clé `veille` de `content/offres/photos-amazon.json` (titre Amazon, prix, photo, `trouve`), réécrite à chaque relevé. Le site ne lit que la clé `produits`. Code : `scripts/photos-amazon.mjs`, `scripts/lib/photos-amazon.mjs` (`lireTitres`, `construireVeille`), test dans `tests/unit/photos-produits.test.tsx`.
+- Contrôles : types, lint (0 erreur), 832 tests, construction complète : verts. Essai du script avec un faux Amazon : 108 photos + 2 en veille. Étiquette `sauvegarde-20261215-veille-eufy`.
+- **Suite (moi)** : après le relevé de cette nuit, lire le titre Amazon des 2 ASIN. S'il nomme bien l'E15 et l'E18 et donne un prix, ajouter les 2 modèles à la base (prix daté, source Amazon), puis les retirer de la veille.
+
 ## 15/12/2026, mardi après-midi (heure de Paris) — Inès, SEO et GEO produits (métas automatiques du vidéoprojecteur)
 
 - **Fait** : `metasAuto` activé sur meilleur-videoprojecteur.fr. Titles de 60 à 70 signes et descriptions de 150 à 160, chiffres calculés au rendu. Formes écrites à la main pour les pages vues dans la Search Console (Samsung 220 affichages, 4K 126, plafond 94, classement, accueil) et pour chaque usage et recul ; les fiches et les autres marques prennent les formes du moteur.

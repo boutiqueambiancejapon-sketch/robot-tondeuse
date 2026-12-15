@@ -1,7 +1,8 @@
 import { describe, it, expect } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { choisirPhoto, estAdresseAmazon, initiale, releveAmazonValide, type RelevePhotosAmazon } from '@/lib/photos-produits'
-import { construireReleve, lireReponse, paquets, RESSOURCES } from '../../scripts/lib/photos-amazon.mjs'
+import { construireReleve, construireVeille, lireReponse, lireTitres, paquets, RESSOURCES } from '../../scripts/lib/photos-amazon.mjs'
+import veilleQrt from '../../niches/robot-tondeuse/amazon-veille.json'
 import { CarteProduit } from '@/components/v2/gabarits/CarteProduit'
 import { PhotoFiche } from '@/components/v2/gabarits/PhotoFiche'
 
@@ -55,6 +56,25 @@ describe('relevé de nuit (script)', () => {
     expect(Object.keys(parAsin)).toEqual(['B0TEST0001'])
     const r = construireReleve([{ id: 'luba-x', asin: 'B0TEST0001' }, { id: 'sans', asin: null }], parAsin, new Date('2026-11-28T20:10:42Z'))
     expect(r).toEqual({ releve: '2026-11-28T20:10Z', produits: { 'luba-x': { asin: 'B0TEST0001', image: URL_AMZ, largeur: 500, hauteur: 375, prix: 1899 } } })
+  })
+})
+
+describe('ASIN en veille (relevés la nuit, jamais affichés)', () => {
+  it('garde le titre Amazon, le prix et la photo ; un ASIN sans réponse reste listé', () => {
+    const json = { itemsResult: { items: [
+      { asin: 'B0VEILLE01', itemInfo: { title: { displayValue: ' eufy Robot Tondeuse E15 ' } }, images: { primary: { large: { url: URL_AMZ } } }, offersV2: { listings: [{ price: { money: { amount: 1199 } } }] } },
+    ] } }
+    const v = construireVeille([{ id: 'e15', asin: 'B0VEILLE01' }, { id: 'e18', asin: 'B0VEILLE02' }], lireReponse(json), lireTitres(json), new Date('2026-12-15T20:00:00Z'))
+    expect(v).toEqual({ releve: '2026-12-15T20:00Z', produits: {
+      e15: { asin: 'B0VEILLE01', trouve: true, titre: 'eufy Robot Tondeuse E15', image: URL_AMZ, prix: 1199 },
+      e18: { asin: 'B0VEILLE02', trouve: false },
+    } })
+  })
+
+  it('la liste QRT suit les Eufy E15 et E18 (ASIN au format Amazon)', () => {
+    const asins = veilleQrt.produits.map((p: { asin: string }) => p.asin)
+    expect(asins).toEqual(['B0DRW11XCJ', 'B0DRW1DS25'])
+    for (const a of asins) expect(a).toMatch(/^B0[A-Z0-9]{8}$/)
   })
 })
 
