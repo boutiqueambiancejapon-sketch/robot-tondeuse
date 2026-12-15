@@ -17,7 +17,7 @@ export const revalidate = 3600
 
 export function generateMetadata(): Metadata {
   return {
-    title: { absolute: avecSite('Calculateur de surface du jardin en m²', niche.siteName) },
+    title: { absolute: avecSite('Quelle surface fait votre jardin ? Le calcul en m²', niche.siteName) },
     description: `Tracez votre jardin sur la carte satellite, on calcule la surface au m² près. Recommandation de robot tondeuse adapté à votre superficie.`,
     alternates: { canonical: `${SITE_URL}/superficie` },
     openGraph: {
