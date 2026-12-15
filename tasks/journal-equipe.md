@@ -2,7 +2,7 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
-## 15/12/2026, mardi 23 h (heure de Paris) — Nina, Moteur produits (mission : hubs guides de la TV, FR /guides, NL /gidsen)
+## 15/12/2026, mardi 22 h 40 (heure de Paris) — Nina, Moteur produits (mission : hubs guides de la TV, FR /guides, NL /gidsen)
 
 - **Fait** : quelle-tv-choisir.be a `/guides` et welke-tv-kiezen.be `/gidsen`, avec 5 thèmes (FR choisir, comparer, usages, installer, prix ; NL kiezen, vergelijken, gebruik, installeren, prijs). Lien « Guides / Gidsen » dans le menu et colonne du pied, fil d'Ariane « Accueil / Guides / Thème » sur les pages rangées, hreflang FR ↔ NL pour l'index et chaque thème.
 - **Adresses inchangées, donc aucune 301** : les 9 pages de chaque langue restent à la racine ; leur frontmatter `theme:` les range (moteur : `lib/gc/themes.ts` lit aussi `niches/<site>/pages*`, `lib/gc/adresse-guides.ts` donne `/gidsen` en NL). `scripts/tv-be/duels.py` écrit le thème des duels. Test : `tests/unit/gc-themes-piliers.test.ts`.
