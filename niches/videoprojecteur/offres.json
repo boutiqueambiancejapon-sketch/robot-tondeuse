@@ -1,9 +1,9 @@
 {
- "releve": "2026-12-15T19:12Z",
+ "releve": "2026-12-15T23:06Z",
  "produits": {
   "benq-tk705i": {
    "fnac": {
-    "prix": 1281.24,
+    "prix": 1281.23,
     "url": "https://www.awin1.com/pclick.php?p=45438504947&a=1112904&m=12665",
     "nom": "Vidéoprojecteur Lifestyle DLP BenQ TK705i 4K UHD Gris",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/27/dc/b7/28826663/1505-1/tsp20261008152356/Videoprojecteur-Lifestyle-DLP-BenQ-TK705i-4K-UHD-Gris.jpg",
@@ -40,12 +40,12 @@
   "benq-w2720i": {
    "fnac": {
     "prix": 1699,
-    "url": "https://www.awin1.com/pclick.php?p=45438513809&a=1112904&m=12665",
+    "url": "https://www.awin1.com/pclick.php?p=45436121964&a=1112904&m=12665",
     "nom": "Vidéoprojecteur LED BenQ W2720i 4K UHD Noir",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/7a/90/8d/26054778/1505-1/tsp20260611070700/Videoprojecteur-LED-BenQ-W2720i-4K-UHD-Noir.jpg",
     "ean": "4718755094507",
     "date": "2026-12-15",
-    "livraison": 7.99,
+    "livraison": 0,
     "stock": true
    }
   },
@@ -75,7 +75,7 @@
   },
   "hisense-c2-ultra": {
    "fnac": {
-    "prix": 1528.68,
+    "prix": 1725.21,
     "url": "https://www.awin1.com/pclick.php?p=45438681984&a=1112904&m=12665",
     "nom": "Vidéoprojecteur Hisense Laser C2 Ultra 4K UHD",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/1d/64/9d/27091997/1505-1/tsp20261206145438/Videoprojecteur-Hisense-Laser-C2-Ultra-4K-UHD.jpg",
@@ -183,7 +183,7 @@
   },
   "xgimi-horizon-20-max": {
    "fnac": {
-    "prix": 2271.11,
+    "prix": 2490,
     "url": "https://www.awin1.com/pclick.php?p=45438717171&a=1112904&m=12665",
     "nom": "Vidéoprojecteur Xgimi Horizon 20 Max Gris et Noir",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/91/b6/b7/28817041/1505-1/tsp20261209144509/Videoprojecteur-Xgimi-Horizon-20-Max-Gris-et-Noir.jpg",
@@ -219,31 +219,31 @@
   },
   "xgimi-mira-pro": {
    "fnac": {
-    "prix": 1814.44,
+    "prix": 1957.61,
     "url": "https://www.awin1.com/pclick.php?p=46023875084&a=1112904&m=12665",
     "nom": "Vidéoprojecteur Xgimi Mira Pro Laser Ultra HD 4K Beige",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/0a/eb/c8/29944586/1505-1/tsp20261120085640/Videoprojecteur-Xgimi-Mira-Pro-Laser-Ultra-HD-4K-Beige.jpg",
     "ean": "6935670515308",
     "date": "2026-12-15",
-    "livraison": 0,
+    "livraison": 3.99,
     "stock": true
    }
   },
   "xgimi-mogo-2-pro": {
    "fnac": {
-    "prix": 423.99,
+    "prix": 456.19,
     "url": "https://www.awin1.com/pclick.php?p=45438622903&a=1112904&m=12665",
     "nom": "Vidéoprojecteur Xgimi MoGo 2 Pro Bundle Gen 2 Noir",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/8d/b6/b7/28817037/1505-1/tsp20261211084852/Videoprojecteur-Xgimi-MoGo-2-Pro-Bundle-Gen-2-Noir.jpg",
     "ean": "6935670508690",
     "date": "2026-12-15",
-    "livraison": 0,
+    "livraison": 3.99,
     "stock": true
    }
   },
   "xgimi-mogo-4-laser": {
    "fnac": {
-    "prix": 616.99,
+    "prix": 749,
     "url": "https://www.awin1.com/pclick.php?p=45438717173&a=1112904&m=12665",
     "nom": "Vidéoprojecteur Xgimi MoGo 4 Laser Full HD Gris",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/34/41/b0/28328244/1505-1/tsp20261117184655/Videoprojecteur-Xgimi-MoGo-4-Laser-Full-HD-Gris.jpg",
@@ -255,7 +255,7 @@
   },
   "xgimi-vibe-one": {
    "fnac": {
-    "prix": 224.58,
+    "prix": 249,
     "url": "https://www.awin1.com/pclick.php?p=45438623009&a=1112904&m=12665",
     "nom": "Vidéoprojecteur Xgimi Vibe One Gris avec batterie",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/94/b6/b7/28817044/1505-1/tsp20261207093616/Videoprojecteur-Xgimi-Vibe-One-Gris-avec-batterie.jpg",
@@ -267,7 +267,7 @@
   },
   "xiaomi-smart-projector-l1-pro": {
    "fnac": {
-    "prix": 461.45,
+    "prix": 371.06,
     "url": "https://www.awin1.com/pclick.php?p=45438623022&a=1112904&m=12665",
     "nom": "Vidéoprojecteur Xiaomi Smart Projector L1 PRO Full HD Noir",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/f6/6b/ae/28208118/1505-1.jpg",

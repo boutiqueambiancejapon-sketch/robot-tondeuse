@@ -1426,38 +1426,6 @@
   ]
  },
  {
-  "id": "lg-b6-83",
-  "marque": "LG",
-  "modele": "B6 83 pouces",
-  "categorie": "tv",
-  "caracteristiques": {
-   "serie": "B6",
-   "taille_po": 83,
-   "diagonale_cm": 210.8,
-   "largeur_ecran_cm": 183.7,
-   "hauteur_ecran_cm": 103.4,
-   "techno": "oled",
-   "definition": "4K",
-   "annee": 2026,
-   "ambilight": null,
-   "reference": null,
-   "frequence_hz": null,
-   "luminosite_nits": null,
-   "hdmi21": null
-  },
-  "prix_eur": null,
-  "prix_lu_le": null,
-  "prix_source": null,
-  "asin": null,
-  "sources": [
-   {
-    "label": "Fiche Coolblue",
-    "url": "https://www.coolblue.be/fr/produit/977600/lg-oled-83-b6-2026.html",
-    "lu_le": "2026-12-15"
-   }
-  ]
- },
- {
   "id": "lg-c54-42",
   "marque": "LG",
   "modele": "C54 42 pouces",
@@ -6889,6 +6857,11 @@
   "prix_source": null,
   "asin": null,
   "sources": [
+   {
+    "label": "Fiche Coolblue",
+    "url": "https://www.coolblue.be/fr/produit/978761/samsung-neo-qled-85-qn80h-2026.html",
+    "lu_le": "2026-12-15"
+   },
    {
     "label": "Fiche Vanden Borre",
     "url": "https://www.vandenborre.be/fr/tv-lcd-led-oled/neo-qled-4k-85-qn83h-2026",
