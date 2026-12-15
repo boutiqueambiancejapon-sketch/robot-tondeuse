@@ -2,6 +2,14 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 15/12/2026, mardi 13 h 20 (heure de Paris) — Nina, Moteur produits (suite du passage R2373)
+
+- **TV NL en ligne** : welke-tv-kiezen.be sert la version 185d2b5 depuis 12 h 38, 102 adresses du plan sur 102 en 200. Une nouvelle mise en ligne (f633201) attendait dans la file à 13 h 07.
+- **Relevé recopié sans construction : pas encore vu.** Le relevé de 12 h 11 (185d2b5) est arrivé derrière du code du moteur (a0d6fab, 45451ac) : les sites ont donc été reconstruits, normal. Le premier relevé « seul » est celui de 16 h (minuteur qrt-offres, 15 h UTC) ; chercher « relevé recopié sans reconstruction » dans `journalctl -u site-deploy@tv-nl`.
+- **P676 fait** (dépôt Toutou, d46e295c + fusion 89453229, enregistré sur place, pas envoyé sur GitHub) : une mise en ligne en échec garde sa sortie. Les 80 dernières lignes vont dans `journalctl -t deploy-echec`, le fichier complet dans `~/sites-logs/deploy-echecs/` (30 jours), et la remontée du cockpit donne le chemin. Chemin d'échec essayé avec une fausse commande.
+- **P672 fait** : `lib/saisons.ts` accepte `pays: 'fr'` (soldes du 2e mercredi de janvier et du dernier mercredi de juin, 4 semaines, règle info.gouv.fr ; fête des mères le dernier dimanche de mai, décalée si Pentecôte ; fête des pères le 3e dimanche de juin). La Belgique reste par défaut ; seul changement belge : la fête des mères commençait à une date impossible (« 2027-05--5 »), elle commence 14 jours avant. 829 tests, construction TV FR OK.
+- **Suite (moi)** : au prochain passage, lire la recopie du relevé de 16 h sur TV FR, TV NL, vidéoprojecteur et literie. **Session principale** : envoyer sur GitHub les commits Toutou du 15/12 (9020f235, d46e295c et leurs fusions). Un site français qui veut un accueil saisonnier appelle `tempsFort(date, { pays: 'fr' })`.
+
 ## 15/12/2026, mardi 8 h 20 (heure de Paris) — Lou, plume produits (Rédaction QRT)
 
 - **Search Console** (base `qrt`, 28 jours au 14/12) : le duel `/ecovacs-goat-a1600-lidar-pro-vs-mammotion-yuka-mini-2-1000-comparatif` avait 271 affichages, 1 clic, position 10, presque tous sur « ecovacs goat a1600 lidar pro avis / test ». Title avant « Goat A1600 LiDAR Pro ou Yuka Mini 2 1000 : lequel ? », après « Avis Ecovacs Goat A1600 LiDAR Pro : mieux que le Yuka Mini 2 ? ». Réécrit au catalogue du 28/11 et aux tests Clubic (8/10 et 9/10) : « 57 dB » du Mammotion (non publié), autonomie 120 → 135 min, prix d'avril, « bruit mesuré » retirés ; arbre « si… alors », liens vers les 2 avis.
