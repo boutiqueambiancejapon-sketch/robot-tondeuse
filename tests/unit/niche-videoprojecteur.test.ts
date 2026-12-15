@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { SITES } from '@/niches'
 import brut from '@/niches/videoprojecteur/catalogue.json'
 import { produitsA } from '@/lib/ga/donnees'
-import { listeRecul, listeUsage, slugsRacineC, tientRegle } from '@/lib/gc/donnees'
+import { listeRecul, listeUsage, MIN_LISTE, slugsRacineC, tientRegle } from '@/lib/gc/donnees'
 import { convient, estUst, imageA, largeurDe, lumensVises, poucesDe, CHOIX_DEFAUT } from '@/lib/gc/salon'
 import type { ProduitCatalogue } from '@/niches/types'
 
@@ -18,13 +18,20 @@ describe('niche vidéoprojecteurs', () => {
     expect(site.partenaires.map((p) => p.id)).toEqual(['amazon', 'fnac', 'cdiscount'])
     expect(site.gabaritA).toBeUndefined()
   })
-  it('31 modèles (TCL C2 GO le 13/12/2026), chacun avec un ASIN et une fiche officielle datée', () => {
-    expect(cat).toHaveLength(31)
+  // Le nombre de modèles et les dates de lecture bougent à chaque ajout : la règle porte sur chaque modèle, pas sur leur compte.
+  it('chaque modèle a un id unique, un ASIN et une fiche officielle datée (jamais dans le futur)', () => {
+    expect(cat.length).toBeGreaterThan(0)
+    expect(new Set(cat.map((p) => p.id)).size).toBe(cat.length)
+    const demain = new Date(Date.now() + 86_400_000).toISOString().slice(0, 10)
     for (const p of cat) {
-      expect(p.asin).toMatch(/^B0[A-Z0-9]{8}$/)
-      expect(p.versions?.[0]?.asin).toBe(p.asin)
-      expect(p.sources.length).toBeGreaterThan(0)
-      for (const s of p.sources) expect(['2026-12-02', '2026-12-06', '2026-12-07', '2026-12-13']).toContain(s.lu_le)
+      expect(p.asin, p.id).toMatch(/^B0[A-Z0-9]{8}$/)
+      expect(p.versions?.[0]?.asin, p.id).toBe(p.asin)
+      expect(p.sources.length, p.id).toBeGreaterThan(0)
+      for (const s of p.sources) {
+        expect(s.lu_le, p.id).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+        expect(Number.isNaN(Date.parse(s.lu_le)), p.id).toBe(false)
+        expect(s.lu_le <= demain, `${p.id} : ${s.lu_le}`).toBe(true)
+      }
     }
   })
   it('Hisense PX3-Pro en triple laser, comme l’écrit Hisense (« laser triple pure », relu le 06/12/2026)', () => {
@@ -70,11 +77,11 @@ describe('test du salon', () => {
   it('une règle sur une valeur non publiée écarte le modèle', () => {
     expect(tientRegle(cat[0], { champ: 'champ_absent', min: 1, texte: '' })).toBe(false)
   })
-  it('chaque page servie liste au moins 3 modèles', () => {
+  it('chaque page servie liste au moins MIN_LISTE modèles (seuil du code)', () => {
     const slugs = slugsRacineC(c, f)
     // Hubs budget : servis dès un modèle à montrer, mais noindex sous 3 modèles notés (tests/unit/gc-budgets.test.ts).
-    for (const u of c.usages) if (u.budget === undefined && slugs.includes(u.slug)) expect(listeUsage(f, u).length).toBeGreaterThanOrEqual(3)
-    for (const r of c.reculs) if (slugs.includes(r.slug)) expect(listeRecul(f, r).length).toBeGreaterThanOrEqual(3)
+    for (const u of c.usages) if (u.budget === undefined && slugs.includes(u.slug)) expect(listeUsage(f, u).length, u.slug).toBeGreaterThanOrEqual(MIN_LISTE)
+    for (const r of c.reculs) if (slugs.includes(r.slug)) expect(listeRecul(f, r).length, r.slug).toBeGreaterThanOrEqual(MIN_LISTE)
     expect(slugs).toContain('meilleur-videoprojecteur')
   })
 })

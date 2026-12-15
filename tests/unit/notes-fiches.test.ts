@@ -4,6 +4,7 @@ import path from 'path'
 import { etiquetteCarte, FICHES_NOTEES, mieuxNotes, noteFiche } from '@/lib/notes-fiches'
 import { SEUIL_PROPOSER_MIEUX } from '@/lib/bareme'
 import { COMPARATEURS } from '@/lib/comparateur'
+import { releves } from '@/lib/offres-releves'
 
 describe('notes des fiches robots', () => {
   it('chaque fiche notée existe et pointe vers un modèle du comparateur', () => {
@@ -21,6 +22,23 @@ describe('notes des fiches robots', () => {
       expect(n.date).toMatch(/^\d{4}-\d{2}-\d{2}$/)
       expect(n.note).toBeGreaterThan(0)
       expect(n.note).toBeLessThanOrEqual(100)
+    }
+  })
+
+  // Règle, pas relevé : la note lit le prix daté le plus bas (Cdiscount ou Fnac), sans prix daté pas de note.
+  it('le prix de la note = le moins cher des offres datées du relevé', () => {
+    for (const [slug, f] of Object.entries(FICHES_NOTEES)) {
+      const r = releves(f.nom, slug)
+      const datees = [r?.cdiscount && { ...r.cdiscount, m: 'Cdiscount' }, r?.fnac && { ...r.fnac, m: 'Fnac' }].filter((o): o is NonNullable<typeof o> => Boolean(o && o.prix && o.date))
+      const n = noteFiche(f.nom, slug)
+      if (!datees.length) {
+        expect(n, slug).toBeNull()
+        continue
+      }
+      if (!n) continue // caractéristique manquante dans le comparateur : pas de note, jamais devinée
+      const bas = Math.min(...datees.map((o) => o.prix))
+      expect(n.prix, slug).toBe(bas)
+      expect(datees.find((o) => o.prix === bas && o.m === n.marchand), slug).toBeTruthy()
     }
   })
 

@@ -5,6 +5,8 @@ import { CADRE, echelles, etiquettes, type PointMarche } from '@/lib/modele/cart
 import { mieuxEtMoinsCher, pointsRobots, sourcePrix } from '@/lib/carte-marche-robots'
 import { CATALOGUE } from '@/lib/radar-fiche'
 import { noteObjective } from '@/lib/note-objective'
+import type { RobotCatalogue } from '@/lib/radar'
+import catalogueFige from '../fixtures/robots-catalogue.json'
 
 const pts: PointMarche[] = [
   { id: 'a', nom: 'Marque A1', court: 'A1', prix: 600, note: 6.2, vedette: true, etiquette: true },
@@ -56,24 +58,45 @@ describe('carte du marché : rendu', () => {
   })
 })
 
-describe('carte du marché : robots de la base', () => {
+// Jeu figé (tests/fixtures/robots-catalogue.json) : 3 Alpha placés, 2 Beta, un Gamma arrêté et un Gamma sans prix public.
+const FIGE = catalogueFige as RobotCatalogue[]
+const placable = (r: RobotCatalogue) => !r.arrete && !!r.prix_eur && noteObjective(r).note !== null
+
+describe('carte du marché : robots de la base (jeu figé)', () => {
   it("n'invente aucun point : prix public, note et robot vendu obligatoires", () => {
-    const gamme = CATALOGUE.filter((r) => r.marque === 'Kress')
-    const p = pointsRobots(gamme, CATALOGUE)
+    const gamme = FIGE.filter((r) => r.marque === 'Alpha')
+    const p = pointsRobots(gamme, FIGE)
+    expect(p.map((x) => x.id).sort()).toEqual(FIGE.filter(placable).map((r) => r.id).sort())
+    expect(p.map((x) => x.id)).not.toContain('gamma-g-arrete')
+    expect(p.map((x) => x.id)).not.toContain('gamma-g-sans-prix')
     for (const x of p) {
-      const r = CATALOGUE.find((c) => c.id === x.id)!
-      expect(r.arrete).toBeFalsy()
+      const r = FIGE.find((c) => c.id === x.id)!
       expect(x.prix).toBe(r.prix_eur)
       expect(x.note).toBe(noteObjective(r).note)
-      expect(x.vedette).toBe(r.marque === 'Kress')
+      expect(x.vedette).toBe(r.marque === 'Alpha')
     }
-    expect(p.filter((x) => x.vedette).length).toBeGreaterThan(1)
-    expect(sourcePrix(gamme)).toMatch(/^Prix publics des marques, lus (le|du) /)
+    expect(p.filter((x) => x.vedette)).toHaveLength(3)
+    expect(sourcePrix(gamme)).toBe('Prix publics des marques, lus du 20 novembre 2026 au 28 novembre 2026.')
+    expect(sourcePrix(FIGE.filter((r) => r.marque === 'Gamma'))).toBe('Prix publics des marques.')
   })
   it('nomme le mieux noté et le moins cher de la marque', () => {
-    const gamme = CATALOGUE.filter((r) => r.marque === 'Stiga')
-    const ids = mieuxEtMoinsCher(gamme)
-    expect(ids.length).toBeGreaterThanOrEqual(1)
-    expect(ids.length).toBeLessThanOrEqual(2)
+    const gamme = FIGE.filter((r) => r.marque === 'Alpha')
+    const note = (r: RobotCatalogue) => noteObjective(r).note ?? 0
+    const mieux = [...gamme].sort((a, b) => note(b) - note(a) || (a.prix_eur ?? 0) - (b.prix_eur ?? 0))[0].id
+    expect(mieuxEtMoinsCher(gamme)).toEqual([...new Set([mieux, 'alpha-a-1000'])])
+    expect(mieuxEtMoinsCher(FIGE.filter((r) => r.marque === 'Gamma'))).toEqual([])
+  })
+})
+
+describe('carte du marché : robots de la base (règle sur le catalogue du jour)', () => {
+  it('chaque marque : au plus 2 noms, pris parmi ses robots placés, dont le moins cher', () => {
+    for (const m of new Set(CATALOGUE.map((r) => r.marque))) {
+      const gamme = CATALOGUE.filter((r) => r.marque === m)
+      const ok = gamme.filter(placable)
+      const ids = mieuxEtMoinsCher(gamme)
+      expect(ids.length, m).toBeLessThanOrEqual(2)
+      for (const id of ids) expect(ok.map((r) => r.id), m).toContain(id)
+      if (ok.length) expect(Math.min(...ids.map((id) => ok.find((r) => r.id === id)!.prix_eur!)), m).toBe(Math.min(...ok.map((r) => r.prix_eur!)))
+    }
   })
 })

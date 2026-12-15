@@ -4,6 +4,7 @@ import fs from 'fs'
 import path from 'path'
 import matter from 'gray-matter'
 import { robotsDeLaFiche, donneesRadar, CATALOGUE } from '@/lib/radar-fiche'
+import catalogueFige from '../fixtures/robots-catalogue.json'
 
 const r = (id: string, o: Partial<RobotCatalogue> = {}): RobotCatalogue => ({
   id, marque: 'M', modele: id, surface_m2: 1000, pente_pct: 40, guidage: 'rtk+vision',
@@ -72,18 +73,34 @@ describe('lireVs', () => {
   })
 })
 
-describe('catalogue réel', () => {
+// Jeu figé (tests/fixtures/robots-catalogue.json) : la règle de correspondance ne dépend pas des robots présents ce jour-là
+// dans data/robots-tondeuses.json.
+const FIGE = catalogueFige as RobotCatalogue[]
+
+describe('correspondance fiche ↔ base (jeu figé)', () => {
   it('relie une fiche par son champ base, jamais par le nom ni l’adresse', () => {
-    expect(robotsDeLaFiche('mammotion-luba-3-awd-3000').map((r) => r.id)).toEqual(['mammotion-luba-3-awd-3000'])
-    expect(robotsDeLaFiche(['segway-navimow-x420', 'segway-navimow-x430']).map((r) => r.id)).toEqual(['segway-navimow-x420', 'segway-navimow-x430'])
-    expect(robotsDeLaFiche(undefined)).toEqual([])
-    expect(robotsDeLaFiche('husqvarna-automower-415x')).toEqual([])
-    expect(robotsDeLaFiche(['mammotion-luba-3-awd-3000', 'id-inconnu'])).toEqual([])
+    expect(robotsDeLaFiche('alpha-a-1000', FIGE).map((r) => r.id)).toEqual(['alpha-a-1000'])
+    expect(robotsDeLaFiche(['alpha-a-1000', 'beta-b-900'], FIGE).map((r) => r.id)).toEqual(['alpha-a-1000', 'beta-b-900'])
+    expect(robotsDeLaFiche(undefined, FIGE)).toEqual([])
+    // Un id absent de la base (même proche d'un nom connu) : pas de radar.
+    expect(robotsDeLaFiche('alpha-a', FIGE)).toEqual([])
+    // Un seul id inconnu dans la liste : rien du tout, jamais une gamme incomplète.
+    expect(robotsDeLaFiche(['alpha-a-1000', 'id-inconnu'], FIGE)).toEqual([])
   })
   it('une gamme remplace les concurrents par défaut', () => {
-    const [p, ...g] = robotsDeLaFiche(['mammotion-luba-3-awd-3000', 'mammotion-luba-3-awd-1500', 'mammotion-luba-3-awd-5000'])
-    expect(donneesRadar(p, CATALOGUE, g).defaut.map((s) => s.id)).toEqual(['mammotion-luba-3-awd-1500', 'mammotion-luba-3-awd-5000'])
+    const [p, ...g] = robotsDeLaFiche(['alpha-a-2000', 'alpha-a-1000', 'alpha-a-3000'], FIGE)
+    expect(donneesRadar(p, FIGE, g).defaut.map((s) => s.id)).toEqual(['alpha-a-1000', 'alpha-a-3000'])
+    // Sans gamme : 2 concurrents d'une autre marque, même famille de guidage, jamais un robot arrêté.
+    const d = donneesRadar(p, FIGE).defaut.map((s) => FIGE.find((r) => r.id === s.id)!)
+    expect(d).toHaveLength(2)
+    for (const r of d) {
+      expect(r.marque).not.toBe('Alpha')
+      expect(r.arrete).toBeFalsy()
+    }
   })
+})
+
+describe('catalogue réel', () => {
   it('chaque champ base des articles et des fiches produits existe dans la base', () => {
     const lus: string[] = []
     for (const dir of ['content/articles', 'content/produits']) {
@@ -96,7 +113,8 @@ describe('catalogue réel', () => {
         lus.push(f)
       }
     }
-    expect(lus.length).toBeGreaterThanOrEqual(19)
+    // La boucle a bien lu des fiches ; leur nombre exact suit le contenu, pas la règle.
+    expect(lus.length).toBeGreaterThan(0)
   })
   it('notes entre 0 et 10 et 2 concurrents pour chaque robot', () => {
     for (const robot of CATALOGUE) {
