@@ -74,7 +74,11 @@ async function lire(p) {
 }
 
 /** Contrôle d'une page déjà lue. Renvoie une liste [règle, détail]. Exporté pour les tests. */
-export function controler(html) {
+/** Sites à métas automatiques (metasAuto, lib/gc/metas-auto.ts) : titres de 60 à 70 signes validés par le propriétaire le
+ *  14/12/2026 ; les autres sites gardent 65 au plus (règle du 06/12/2026). */
+export const TITRE_70 = new Set(['literie', 'videoprojecteur'])
+
+export function controler(html, maxTitre = 65) {
   const out = []
   const titre = ent((html.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] ?? '').trim())
   const noindex = /<meta[^>]+name="robots"[^>]+content="[^"]*noindex/i.test(html)
@@ -82,7 +86,7 @@ export function controler(html) {
   const i = html.search(/<main[\s>]/i)
   const main = i >= 0 ? html.slice(i, html.lastIndexOf('</main>') + 7) : html
   const corps = texte(main)
-  if (titre.length > 65) out.push(['titre-long', `${titre.length} signes : « ${titre} »`])
+  if (titre.length > maxTitre) out.push(['titre-long', `${titre.length} signes : « ${titre} »`])
   if (FORMULES.test(titre)) out.push(['titre-formule', `« ${titre} »`])
   if (CE_QUI.test(titre) || CE_QUI.test(h1)) out.push(['copy-ce-qui-titre', `« ${CE_QUI.test(titre) ? titre : h1} »`])
   if (!noindex && titre && !/\d|\?/.test(titre)) out.push(['titre-etiquette', `ni chiffre ni question : « ${titre} »`])
@@ -161,7 +165,7 @@ if (principal) {
     while (k < pages.length) {
       const p = pages[k++]
       const { code, html } = await lire(p)
-      res.set(p, code === 200 ? controler(html) : [['http', `HTTP ${code}`]])
+      res.set(p, code === 200 ? controler(html, TITRE_70.has(site) ? 70 : 65) : [['http', `HTTP ${code}`]])
     }
   }
   await Promise.all(Array.from({ length: 6 }, travail))

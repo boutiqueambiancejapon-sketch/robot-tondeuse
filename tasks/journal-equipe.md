@@ -2,6 +2,13 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 15/12/2026, mardi après-midi (heure de Paris) — Inès, SEO et GEO produits (métas automatiques du vidéoprojecteur)
+
+- **Fait** : `metasAuto` activé sur meilleur-videoprojecteur.fr. Titles de 60 à 70 signes et descriptions de 150 à 160, chiffres calculés au rendu. Formes écrites à la main pour les pages vues dans la Search Console (Samsung 220 affichages, 4K 126, plafond 94, classement, accueil) et pour chaque usage et recul ; les fiches et les autres marques prennent les formes du moteur.
+- **Moteur** (`components/gc/routes.tsx`, `lib/gc/metas-auto.ts`) : pages « recul » (plafond, courte focale, 2-3 m, 3-5 m) branchées ; plus de « Quel Quel … choisir ? choisir ? » quand le H1 d'un hub est une question ; plus de « ? et défauts » quand un morceau facultatif saute ; « chez la Fnac ». Test permanent `tests/unit/metas-auto-videoprojecteur.test.ts` (la literie passe toujours).
+- **Pas encore branché au moteur** : guides, duels, promos, Black Friday, cadeau, prix, liste Amazon (titres de 43 à 63 signes, descriptions de 115 à 175). Le test les exclut pour l'instant.
+- **Suite (moi)** : relire la Search Console de Samsung, 4K et plafond dans 7 jours ; brancher les guides et les duels au moteur ; puis QRT.
+
 ## 15/12/2026, mardi 13 h 20 (heure de Paris) — Nina, Moteur produits (suite du passage R2373)
 
 - **TV NL en ligne** : welke-tv-kiezen.be sert la version 185d2b5 depuis 12 h 38, 102 adresses du plan sur 102 en 200. Une nouvelle mise en ligne (f633201) attendait dans la file à 13 h 07.

@@ -17,6 +17,11 @@ describe('pages-check : règles du cahier des charges', () => {
   })
   it('titre de plus de 65 signes, « (2026) », « : comparatif », « comparés »', () => {
     expect(regles(page(`Meilleur vidéoprojecteur ${'x'.repeat(60)} 4`, saine))).toContain('titre-long')
+    // Sites à métas automatiques (60-70 signes, propriétaire 14/12/2026) : 68 signes passent, 71 non.
+    const t68 = `Meilleur vidéoprojecteur ${'x'.repeat(39)} 4 ?`
+    expect(t68.length).toBe(68)
+    expect((controler(page(t68, saine), 70) as [string, string][]).map((x) => x[0])).not.toContain('titre-long')
+    expect((controler(page(`${t68}xxx`, saine), 70) as [string, string][]).map((x) => x[0])).toContain('titre-long')
     for (const t of ['Meilleur vidéoprojecteur (2026) : 9 modèles', 'Vidéoprojecteur à moins de 500 € : comparatif', 'Vidéoprojecteurs 4K : 9 modèles comparés', 'Robot aspirateur : la gamme comparée'])
       expect(regles(page(t, saine))).toContain('titre-formule')
   })

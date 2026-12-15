@@ -83,9 +83,10 @@ export const FORMES = {
   },
   marque: {
     titres: [
-      '{M} : {lequel} choisir ?[ Avis][ et prix du jour]',
-      'Avis {marque} : {lequel} choisir ?[ Comparatif][ et prix du jour]',
-      '{M} : comparatif[ et avis] pour bien choisir[ le vôtre]',
+      '{M} : {lequel} choisir ?[ Avis et prix du jour]',
+      'Avis {marque} : {lequel} choisir ?[ Comparatif et prix du jour]',
+      // Jamais « : comparatif » ni « comparés » dans un titre (scripts/usine/pages-check.mjs, titre-formule).
+      '{M} : {lequel} choisir[ et à quel prix] ?',
     ],
     descriptions: [
       '{marque} : {lequel} choisir[ dans la gamme] ? Points forts, défauts et prix du jour de chaque modèle[, dès {des}][, comparés aux autres marques][ du site].',
@@ -96,9 +97,9 @@ export const FORMES = {
     titres: [
       'Avis {nom} : vaut-{il} ses {prix} ?[ Forces et défauts]',
       '{nom} à {prix} : avis, points forts[ et défauts]',
-      '{nom} : bon achat à {prix} ?[ Avis][ et défauts]',
+      '{nom} : bon achat à {prix} ?[ Avis et défauts]',
       '{nom} : avis, défauts et prix du jour[ chez {chez}]',
-      '{nom} : vaut-{il} son prix ?[ Avis][ et défauts]',
+      '{nom} : vaut-{il} son prix ?[ Avis et défauts]',
       'Avis {nom} : bon achat ?[ Forces et défauts]',
       '{nom} : avis[ et prix du jour]',
       '{nomCourt} : avis, défauts et prix du jour[ chez {chez}]',
