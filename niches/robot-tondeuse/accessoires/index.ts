@@ -3,12 +3,15 @@
  * dans content/offres/photos-amazon.json (clé `accessoires`, écrite chaque nuit par scripts/photos-amazon.mjs).
  */
 import type { AccessoiresSite, MesuresPubliees, ReleveAccessoires } from '@/lib/accessoires/types'
-import photos from '../../../content/offres/photos-amazon.json'
+import { photosAmazonQrt } from '@/lib/releves-qrt'
 import { abris } from './abris'
 import mesures from './mesures.json'
 
 export const accessoires: AccessoiresSite = {
   rubriques: [abris],
-  releve: ((photos as { accessoires?: ReleveAccessoires }).accessoires ?? null),
+  // Lu au rendu (lib/releves-qrt.ts) : le relevé du soir arrive sans reconstruction.
+  get releve() {
+    return (photosAmazonQrt() as { accessoires?: ReleveAccessoires }).accessoires ?? null
+  },
   mesures: mesures as MesuresPubliees,
 }

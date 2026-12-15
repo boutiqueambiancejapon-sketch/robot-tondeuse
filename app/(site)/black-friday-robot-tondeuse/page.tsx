@@ -26,7 +26,7 @@ const BF = dateFr(BLACK_FRIDAY.date)
 const TITLE = 'Black Friday robot tondeuse : quelles offres par marque ?'
 const FAQ = faqBlackFriday(BF, dateFr(BLACK_FRIDAY.cyberMonday))
 
-export const revalidate = 86400
+export const revalidate = 3600 // prix lus au rendu (lib/releves-qrt.ts) : régénérée dans l'heure après un relevé
 
 export function generateMetadata(): Metadata {
   const n = getBlackFridayBrands().reduce((t, b) => t + b.offers.length, 0)

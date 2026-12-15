@@ -4,7 +4,7 @@ import 'server-only'
  * (Amazon relevé de moins de 24 h, Fnac et Cdiscount du flux Awin). Sans code de niche : les sites à catalogue
  * (gabarits A et C) passent par `fiches`, Quel Robot Tondeuse par sa base de robots.
  */
-import photosAmazon from '@/content/offres/photos-amazon.json'
+import { photosAmazonQrt } from '@/lib/releves-qrt'
 import { produitsA } from '@/lib/ga/donnees'
 import { enseignes } from '@/lib/gc/enseignes'
 import { ficheNote } from '@/lib/fiche-note'
@@ -45,7 +45,7 @@ export function produitsAlerte(maintenant = Date.now()): ProduitAlerte[] {
       }
     })
   } else {
-    const rel = photosAmazon as ReleveQrt
+    const rel = photosAmazonQrt() as ReleveQrt
     const amazonFrais = releveAmazonValide(rel.releve, maintenant)
     // hrefsRobots lit les avis une seule fois (hrefRobot les relit à chaque robot : 50 s pour la base).
     const hrefs = hrefsRobots(BASE.map((r) => r.id))

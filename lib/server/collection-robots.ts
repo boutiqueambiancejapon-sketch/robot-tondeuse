@@ -8,6 +8,7 @@ import type { Achat, CarteCollection, PrixCarte } from '@/lib/collection-page'
 import type { RobotBase } from '@/lib/avis-base'
 import { clesRobot, groupesRobots, kebab, type GroupeFiltre } from '@/lib/collection-robots'
 import { offresDatees } from '@/lib/fiche-note'
+import { offresQrt, parReleves, photosAmazonQrt } from '@/lib/releves-qrt'
 import { affiliateHref } from '@/lib/utils/affiliate'
 import { BASE, hrefsRobots } from '@/lib/server/avis-base'
 import { marquesIndexables } from '@/lib/server/marques-base'
@@ -44,12 +45,11 @@ export function prixDe(r: RobotBase): PrixCarte | null {
   return null
 }
 
-let enCache: CarteRobot[] | null = null
-
-/** Toutes les cartes, photo ou non (détails de la fenêtre, carte du marché). Calculées une fois par processus. */
+/** Toutes les cartes, photo ou non (détails de la fenêtre, carte du marché). Recalculées à chaque nouveau relevé
+ *  (prix lus au rendu, lib/releves-qrt.ts), une fois par processus sinon. */
+const cartesParReleve = parReleves(() => [offresQrt(), photosAmazonQrt()], () => calculerCartes())
 export function toutesCartesRobots(): CarteRobot[] {
-  if (!enCache) enCache = calculerCartes()
-  return enCache
+  return cartesParReleve()
 }
 
 /** Robots montrés en carte : seulement ceux qui ont une photo (hébergée ou Amazon). Propriétaire, 30/11/2026. */

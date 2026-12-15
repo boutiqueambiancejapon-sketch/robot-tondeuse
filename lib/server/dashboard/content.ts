@@ -3,12 +3,12 @@ import { promises as fs } from 'node:fs'
 import path from 'node:path'
 import type { Pool } from 'pg'
 import { articleHref, getAllArticles } from '@/lib/blog'
-import offres from '@/content/offres/offres.json'
+import { offresQrt } from '@/lib/releves-qrt'
 import { HUMAN_VIEW } from './sessions'
 
 // Content tab: every article (content/articles, content/blog) with its dates, views and AI robot
 // reads over 30 days; the robot sheets (content/produits); the last Cdiscount/Fnac price reading
-// (content/offres/offres.json, written by qrt-offres.timer, then deployed).
+// (content/offres/offres.json, written by qrt-offres.timer, read at request time).
 
 export interface PostLine {
   href: string
@@ -29,18 +29,18 @@ export interface ContentData {
 }
 
 type Releve = { date?: string }
-const RELEVES = offres as Record<string, Record<string, Releve>>
 
 function priceReading(): ContentData['prices'] {
   let n = 0
   let latest: string | null = null
-  for (const sellers of Object.values(RELEVES)) {
+  const releves = offresQrt() as Record<string, Record<string, Releve>>
+  for (const sellers of Object.values(releves)) {
     for (const r of Object.values(sellers)) {
       n += 1
       if (r.date && (!latest || r.date > latest)) latest = r.date
     }
   }
-  return { robots: Object.keys(RELEVES).length, offers: n, latest }
+  return { robots: Object.keys(releves).length, offers: n, latest }
 }
 
 async function productCount(): Promise<number> {

@@ -5,7 +5,7 @@ import 'server-only'
  */
 import { readdirSync } from 'node:fs'
 import path from 'node:path'
-import releveAmazon from '@/content/offres/photos-amazon.json'
+import { photosAmazonQrt } from '@/lib/releves-qrt'
 import type { ProduitGabarit } from '@/components/v2/gabarits/types'
 import { noteObjective } from '@/lib/note-objective'
 import { serieRadar, type RobotCatalogue } from '@/lib/radar'
@@ -29,7 +29,7 @@ function photosHebergees(): Set<string> {
 
 /** Photo d'un produit (voir lib/photos-produits.ts) ; null : la vignette montre l'initiale de la marque. */
 export function photoProduit(...cles: (string | undefined)[]): PhotoProduit | null {
-  return choisirPhoto(cles.filter((c): c is string => Boolean(c)), photosHebergees(), releveAmazon as RelevePhotosAmazon)
+  return choisirPhoto(cles.filter((c): c is string => Boolean(c)), photosHebergees(), photosAmazonQrt() as RelevePhotosAmazon)
 }
 
 /**

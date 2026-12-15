@@ -21,7 +21,7 @@ import { faqCodePromo } from '@/components/promos/textes'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? `https://${niche.domain}`
 
-export const revalidate = 86400
+export const revalidate = 3600 // prix lus au rendu (lib/releves-qrt.ts) : régénérée dans l'heure après un relevé
 export const dynamicParams = false
 
 type Params = Promise<{ marque: string }>
