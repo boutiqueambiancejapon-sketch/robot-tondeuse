@@ -10,7 +10,7 @@ import { avecAmazon, maintenantCatalogue, releveFrais, type ReleveAmazon } from 
 import { autresModeles, type ReleveAvecAutres } from '@/lib/gc/autres'
 import { avecOffres, type ReleveOffres } from '@/lib/offres-niche'
 import type { LigneHistorique } from '@/lib/deals-detection'
-import type { ProduitCatalogue, SiteNiche, TestPresse } from '../types'
+import type { FichesSite, ProduitCatalogue, SiteNiche, TestPresse } from '../types'
 import releve from './amazon.json'
 import { bareme } from './bareme'
 import { caracteristiques } from './caracteristiques'
@@ -24,9 +24,34 @@ import { email } from './email'
 import { partenaires } from './partenaires'
 import { site } from './site'
 import { accessoires } from './accessoires'
+import { lireJsonVivant } from '@/lib/donnees-vivantes'
 
-const maintenant = maintenantCatalogue()
-const catalogue: ProduitCatalogue[] = avecOffres(avecAmazon(brut as ProduitCatalogue[], releve as ReleveAmazon, maintenant), offres as ReleveOffres, maintenant, releveFrais(releve as ReleveAmazon, maintenant))
+/**
+ * Prix lus au rendu (lot 2, 15/12/2026, docs/usine/prix-au-rendu.md) : amazon.json, offres.json et historique-prix.json
+ * sont relus sur le disque de la version en ligne ; un relevé ne reconstruit plus le site. catalogue.json (modèles,
+ * caractéristiques, rédigé à la main) reste lu à la construction : les adresses des fiches ne bougent qu'avec le code.
+ */
+const HEURE_MS = 3_600_000
+let memo: { a: unknown; o: unknown; h: unknown; heure: number; fiches: FichesSite } | null = null
+
+export function fichesVideoprojecteur(maintenant = maintenantCatalogue()): FichesSite {
+  const a = lireJsonVivant('niches/videoprojecteur/amazon.json', releve as unknown)
+  const o = lireJsonVivant('niches/videoprojecteur/offres.json', offres as unknown)
+  const h = lireJsonVivant('niches/videoprojecteur/historique-prix.json', historique as unknown)
+  // Recalcul à chaque nouveau relevé, et une fois par heure (un prix Amazon de plus de 24 h doit disparaître même sans relevé).
+  const heure = Math.floor(maintenant / HEURE_MS)
+  if (memo && memo.a === a && memo.o === o && memo.h === h && memo.heure === heure) return memo.fiches
+  const ra = a as ReleveAmazon
+  const ro = o as ReleveOffres
+  const catalogue: ProduitCatalogue[] = avecOffres(avecAmazon(brut as ProduitCatalogue[], ra, maintenant), ro, maintenant, releveFrais(ra, maintenant))
+  const fiches: FichesSite = { catalogue, caracteristiques, bareme, collections, autresAmazon: autresModeles(a as ReleveAvecAutres, catalogue, maintenant),
+    presse: presse as Record<string, TestPresse[]>,
+    historique: h as LigneHistorique[],
+    heures: { Amazon: ra.releve, Fnac: ro.releve, Cdiscount: ro.releve },
+  }
+  memo = { a, o, h, heure, fiches }
+  return fiches
+}
 
 export const videoprojecteur: SiteNiche = {
   id: 'videoprojecteur',
@@ -34,10 +59,9 @@ export const videoprojecteur: SiteNiche = {
   indexable: true, // ouverture à Google le 05/12/2026 (propriétaire), domaine meilleur-videoprojecteur.fr
   partenaires,
   email,
-  fiches: { catalogue, caracteristiques, bareme, collections, autresAmazon: autresModeles(releve as ReleveAvecAutres, catalogue, maintenant),
-    presse: presse as Record<string, TestPresse[]>,
-    historique: historique as LigneHistorique[],
-    heures: { Amazon: (releve as ReleveAmazon).releve, Fnac: (offres as ReleveOffres).releve, Cdiscount: (offres as ReleveOffres).releve },
+  // Getter : chaque lecture rend les fiches du dernier relevé (même objet tant qu'il ne change pas).
+  get fiches() {
+    return fichesVideoprojecteur()
   },
   gabaritC,
   accessoires,
