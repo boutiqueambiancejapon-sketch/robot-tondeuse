@@ -7,6 +7,7 @@
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import { niche } from '@/niche.config'
+import { metaIndexMarquesQrt } from '@/lib/metas-qrt'
 import { currentYear } from '@/lib/utils/year'
 import { DEFAULT_OG_IMAGES } from '@/lib/og/default'
 import { getAllArticles, articleHref } from '@/lib/blog'
@@ -30,9 +31,11 @@ export const revalidate = 3600
 
 export function generateMetadata(): Metadata {
   const year = currentYear()
+  // Titre 60-70 et description 150-160 (lib/metas-qrt.ts, 15/12/2026), sans année dans le titre Google.
+  const auto = metaIndexMarquesQrt()
   return {
-    title: `Toutes les marques de robots tondeuses en ${year}`,
-    description: `Avis par marque : Mammotion, Husqvarna, Gardena, Worx, Bosch et plus. Avis indépendants, comparatifs, guides d'achat.`,
+    title: auto ? { absolute: auto.titre } : `Toutes les marques de robots tondeuses en ${year}`,
+    description: auto?.description ?? `Avis par marque : Mammotion, Husqvarna, Gardena, Worx, Bosch et plus. Avis indépendants, comparatifs, guides d'achat.`,
     alternates: { canonical: `${SITE_URL}/marques` },
     openGraph: {
       images: DEFAULT_OG_IMAGES,

@@ -76,7 +76,7 @@ async function lire(p) {
 /** Contrôle d'une page déjà lue. Renvoie une liste [règle, détail]. Exporté pour les tests. */
 /** Sites à métas automatiques (metasAuto, lib/gc/metas-auto.ts) : titres de 60 à 70 signes validés par le propriétaire le
  *  14/12/2026 ; les autres sites gardent 65 au plus (règle du 06/12/2026). */
-export const TITRE_70 = new Set(['literie', 'videoprojecteur'])
+export const TITRE_70 = new Set(['literie', 'videoprojecteur', 'robot-tondeuse'])
 
 export function controler(html, maxTitre = 65) {
   const out = []
