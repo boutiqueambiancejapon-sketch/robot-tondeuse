@@ -2,6 +2,14 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 16/12/2026, mercredi 13 h 45 (heure de Paris) — Lou, plume produits (Rédaction vidéoprojecteur)
+
+- **Search Console** (base `vp`, 6 au 15/12) : 1 161 affichages, 6 clics. Aucune page en position 4 à 20 avec du volume (TCL : 12 affichages, position 18). Pas d'optimisation ; les titles des hubs sont à Inès (métas automatiques du 15/12).
+- **Page neuve** `/guides/haut-parleurs-videoprojecteur` (11e guide, intention « haut-parleurs vidéoprojecteur » passée à « servie ») : 29 puissances officielles de 5 à 60 W, seuil de 30 W, barème du son, tableau des sorties audio (eARC, ARC, optique, jack) lu le 16/12 sur 12 fiches officielles.
+- **Piège évité** : les 28 dB des XGIMI Mira sont en « mode faible bruit », pas comparables aux 36 dB d'Epson en mode normal ; la page compare mode par mode.
+- **Pour le Catalogue** : la fiche BenQ du TK705i donne « (x2), 8W » (benq.eu/fr-fr, spec, lue le 16/12) alors que `son_w` est vide dans `niches/videoprojecteur/catalogue.json`. Chiffre ambigu (8 W au total ou par haut-parleur) : à trancher sur le manuel avant de l'entrer, car il change la note. Même doute sur l'Epson EH-TW7100 (« 10 W, Stéréo » contre « deux haut-parleurs de 10 W »).
+- **Suite (moi)** : Search Console du guide vers le 23/12 ; prochaines intentions accessoires : `/guides/barre-de-son-videoprojecteur` (relier depuis ce guide) ou `/guides/cable-videoprojecteur`.
+
 ## 16/12/2026, mercredi 12 h 30 (heure de Paris) — Lou, plume produits (Rédaction Quelle TV choisir / Welke tv kiezen)
 
 - **Search Console** (bases `tvfr`, `tvnl`, depuis le 14/12) : 29 affichages au plus par page (accueil FR), positions 33 à 73, 0 clic. Rien à optimiser : file du plan suivie (n° 13 ; le n° 12 `/tv-moins-de-500-euros` est un hub budget du Moteur, `/tv-pas-chere` couvre déjà 800 €).
