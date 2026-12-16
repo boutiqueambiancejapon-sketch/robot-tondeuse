@@ -2,6 +2,14 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 16/12/2026, mercredi 23 h 30 (heure de Paris) — Nina, Moteur produits (mission : bloc « source citable »)
+
+- **Fait** : bloc commun `components/citable/SourceCitable.tsx` + île `BoutonsCitable.tsx` (Copier le tableau en HTML et texte avec « Source : site, adresse », Intégrer, Citer, « Copié »), textes et Dataset dans `lib/citable.ts`, styles `app/citable.css` (variables seulement). Date toujours tirée des données ; 3 lignes avec prix minimum, sinon rien.
+- **Pilote (Search Console 28 jours)** : QRT `<TableauCitable>` dans les guides 400, 600 et 800 m² (base `data/robots-tondeuses.json`, les 2 anciens tableaux écrits à la main remplacés) ; gabarit C par `citables` de la niche : VP Epson, 4K, plafond (Samsung écarté : 2 modèles avec prix) ; literie lit bébé, sommier, dormeur sur le côté ; TV FR 55, 85, 75 pouces ; TV NL mini-led-tv, tv-75-inch, hisense-tv (libellés NL).
+- **Contrôles** : types, lint 0 erreur, 857 tests, constructions QRT et VP ; bouton Copier essayé à 390 px (text/html + text/plain, ligne Source présente). Literie et TV pas construits en local : leur mise en ligne par le minuteur fait foi.
+- **Règle** écrite dans `docs/SEO-GEO-REDACTION.md` §7 et `tasks/usine-produits.md` : au moins un bloc source citable par nouvel article, avec nos données. **Rédacteurs** (Lou, Contenu QRT) : l'appliquer dès le prochain article.
+- **Suite (moi)** : au prochain passage, curl des 15 pages (un `"@type":"Dataset"` par page) ; si une page TV ou literie n'a pas de bloc, c'est qu'elle a moins de 3 modèles avec prix : choisir la page suivante de la Search Console. Branche VP d'Inès (`feature/metas-vp-suite-20261216`) toujours à fusionner.
+
 ## 16/12/2026, mercredi 21 h (heure de Paris) — Nina, Moteur produits (mission literie : Epeda, alternatives à Bultex et Emma)
 
 - **Epeda branché** (flux Awin 113557, 565 lignes) : `scripts/literie/flux-epeda.py` + `releve-epeda.sh`, appelé en tête de `releve-monlitcabane.sh` (même passage de minuit ; adresse lue dans `~/.config/toutou/awin-literie-113557.url`, jamais écrite). Le flux n'a que 3 matelas (Gemme, Nacrée, Orfèvre) et 1 sommier (Aulne) : 4 fiches, caractéristiques lues sur epeda.fr le 16/12, prix du jour (jamais le « prix normal » barré). Boutons en lien Awin (annonceur 122802), page marque `/matelas-epeda`.
