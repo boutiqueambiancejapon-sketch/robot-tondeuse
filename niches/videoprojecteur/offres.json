@@ -1,5 +1,5 @@
 {
- "releve": "2026-12-16T19:10Z",
+ "releve": "2026-12-16T23:09Z",
  "produits": {
   "benq-tk705i": {
    "fnac": {
@@ -123,13 +123,13 @@
   },
   "tcl-a1s": {
    "fnac": {
-    "prix": 375.9,
+    "prix": 379.99,
     "url": "https://www.awin1.com/pclick.php?p=45948128629&a=1112904&m=12665",
     "nom": "Vidéoprojecteur TCL A1s Noir et Bleu",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/25/4f/ca/30035749/1505-1/tsp20261111140655/Videoprojecteur-TCL-A1s-Noir-et-Bleu.jpg",
     "ean": "4894461807454",
     "date": "2026-12-16",
-    "livraison": 3.99,
+    "livraison": 0,
     "stock": true
    }
   },
@@ -159,7 +159,7 @@
   },
   "xgimi-horizon-20": {
    "fnac": {
-    "prix": 1699,
+    "prix": 1695.99,
     "url": "https://www.awin1.com/pclick.php?p=45438717170&a=1112904&m=12665",
     "nom": "Vidéoprojecteur Xgimi Horizon 20 Gris et Noir",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/8e/b6/b7/28817038/1505-1/tsp20261209144700/Videoprojecteur-Xgimi-Horizon-20-Gris-et-Noir.jpg",
@@ -255,13 +255,13 @@
   },
   "xiaomi-smart-projector-l1-pro": {
    "fnac": {
-    "prix": 371.06,
+    "prix": 379.9,
     "url": "https://www.awin1.com/pclick.php?p=45438623022&a=1112904&m=12665",
     "nom": "Vidéoprojecteur Xiaomi Smart Projector L1 PRO Full HD Noir",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/f6/6b/ae/28208118/1505-1.jpg",
     "ean": "6941812702048",
     "date": "2026-12-16",
-    "livraison": 0,
+    "livraison": 9.9,
     "stock": true
    }
   }

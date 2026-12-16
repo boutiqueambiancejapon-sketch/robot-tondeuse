@@ -1,5 +1,5 @@
 {
- "releve": "2026-12-16T19:10Z",
+ "releve": "2026-12-16T23:09Z",
  "produits": {
   "hisense-a59s-32": {
    "coolblue": {
@@ -101,7 +101,7 @@
     "stock": true
    },
    "coolblue": {
-    "prix": 614.0,
+    "prix": 618.0,
     "url": "https://www.awin1.com/pclick.php?p=45131215865&a=1112904&m=85165",
     "url_nl": "https://www.awin1.com/cread.php?awinmid=85165&awinaffid=1112904&ued=https%3A%2F%2Fwww.coolblue.be%2Fnl%2Fproduct%2F979145%2Fhisense-qled-65-e79s-2026.html",
     "nom": "Hisense QLED 65\" E79S",
@@ -201,7 +201,7 @@
   },
   "hisense-e79s-pro-65": {
    "coolblue": {
-    "prix": 799.0,
+    "prix": 764.0,
     "url": "https://www.awin1.com/pclick.php?p=45052210022&a=1112904&m=85165",
     "url_nl": "https://www.awin1.com/cread.php?awinmid=85165&awinaffid=1112904&ued=https%3A%2F%2Fwww.coolblue.be%2Fnl%2Fproduct%2F979151%2Fhisense-qled-65-e79s-pro-2026.html",
     "nom": "Hisense QLED 65\" E79S PRO",
@@ -947,17 +947,6 @@
     "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
-   },
-   "coolblue": {
-    "prix": 4499.0,
-    "url": "https://www.awin1.com/pclick.php?p=44883173481&a=1112904&m=85165",
-    "url_nl": "https://www.awin1.com/cread.php?awinmid=85165&awinaffid=1112904&ued=https%3A%2F%2Fwww.coolblue.be%2Fnl%2Fproduct%2F977589%2Flg-oled-evo-83-g6-2026.html",
-    "nom": "LG OLED EVO 83\" G6",
-    "image": "https://image.coolblue.nl/max/2048x2048/products/1527097625",
-    "ean": null,
-    "date": "2026-12-16",
-    "livraison": 0.0,
-    "stock": true
    }
   },
   "lg-lb65006-43": {
@@ -1610,7 +1599,7 @@
   },
   "lg-qned85-75": {
    "coolblue": {
-    "prix": 1599.0,
+    "prix": 1499.0,
     "url": "https://www.awin1.com/pclick.php?p=44779792985&a=1112904&m=85165",
     "url_nl": "https://www.awin1.com/cread.php?awinmid=85165&awinaffid=1112904&ued=https%3A%2F%2Fwww.coolblue.be%2Fnl%2Fproduct%2F977613%2Flg-mini-led-75-qned85-2026.html",
     "nom": "LG Mini-LED 75\" QNED85",
@@ -1881,7 +1870,7 @@
     "stock": true
    },
    "coolblue": {
-    "prix": 1399.0,
+    "prix": 1379.0,
     "url": "https://www.awin1.com/pclick.php?p=45758746713&a=1112904&m=85165",
     "url_nl": "https://www.awin1.com/cread.php?awinmid=85165&awinaffid=1112904&ued=https%3A%2F%2Fwww.coolblue.be%2Fnl%2Fproduct%2F981670%2Fphilips-ambilight-48-oled811-2026.html",
     "nom": "Philips Ambilight 48\" OLED811",
@@ -2033,7 +2022,7 @@
   },
   "philips-pfs6050-32": {
    "coolblue": {
-    "prix": 249.0,
+    "prix": 229.0,
     "url": "https://www.awin1.com/pclick.php?p=44675620797&a=1112904&m=85165",
     "url_nl": "https://www.awin1.com/cread.php?awinmid=85165&awinaffid=1112904&ued=https%3A%2F%2Fwww.coolblue.be%2Fnl%2Fproduct%2F978008%2Fphilips-led-32-pfs6050-2025.html",
     "nom": "Philips LED 32\" PFS6050",
@@ -3276,6 +3265,17 @@
     "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
+   },
+   "coolblue": {
+    "prix": 2919.0,
+    "url": "https://www.awin1.com/pclick.php?p=45518903906&a=1112904&m=85165",
+    "url_nl": "https://www.awin1.com/cread.php?awinmid=85165&awinaffid=1112904&ued=https%3A%2F%2Fwww.coolblue.be%2Fnl%2Fproduct%2F978736%2Fsamsung-micro-rgb-65-r95h-2026.html",
+    "nom": "Samsung Micro RGB 65\" R95H",
+    "image": "https://image.coolblue.nl/max/2048x2048/products/1555882387",
+    "ean": null,
+    "date": "2026-12-16",
+    "livraison": 0.0,
+    "stock": true
    }
   },
   "samsung-r95h-75": {
@@ -3820,7 +3820,7 @@
     "stock": true
    },
    "coolblue": {
-    "prix": 1759.0,
+    "prix": 1739.0,
     "url": "https://www.awin1.com/pclick.php?p=45052210116&a=1112904&m=85165",
     "url_nl": "https://www.awin1.com/cread.php?awinmid=85165&awinaffid=1112904&ued=https%3A%2F%2Fwww.coolblue.be%2Fnl%2Fproduct%2F978782%2Fsamsung-65-the-frame-pro-2026.html",
     "nom": "Samsung 65\" The Frame Pro",
@@ -4484,7 +4484,7 @@
     "stock": true
    },
    "coolblue": {
-    "prix": 3199.0,
+    "prix": 3219.0,
     "url": "https://www.awin1.com/pclick.php?p=46191801252&a=1112904&m=85165",
     "url_nl": "https://www.awin1.com/cread.php?awinmid=85165&awinaffid=1112904&ued=https%3A%2F%2Fwww.coolblue.be%2Fnl%2Fproduct%2F983706%2Fsony-bravia-6-83-oled-2026.html",
     "nom": "Sony Bravia 6 83\" OLED",
@@ -5116,7 +5116,7 @@
     "stock": true
    },
    "coolblue": {
-    "prix": 699.0,
+    "prix": 640.0,
     "url": "https://www.awin1.com/pclick.php?p=44675620805&a=1112904&m=85165",
     "url_nl": "https://www.awin1.com/cread.php?awinmid=85165&awinaffid=1112904&ued=https%3A%2F%2Fwww.coolblue.be%2Fnl%2Fproduct%2F978473%2Ftcl-qled-65-p79l-2026.html",
     "nom": "TCL QLED 65\" P79L",
