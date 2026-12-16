@@ -30,7 +30,7 @@ import { DuelC } from './pages/Duel'
 import { PrixC } from './pages/Prix'
 import { pagePrixC } from '@/lib/gc/prix'
 import { couvertureDe } from '@/lib/gc/couvertures'
-import { pagesPromoC, type PagePromoC } from '@/lib/gc/promos'
+import { calendrierBF, dateLongue, pagesPromoC, type PagePromoC } from '@/lib/gc/promos'
 import { CadeauC, PromoC } from './pages/Promos'
 import { cartesPromosQrt } from '@/lib/promos-qrt'
 import { ToutSurMarqueC } from './ToutSurMarqueC'
@@ -81,7 +81,7 @@ function varsListe(items: ReturnType<typeof produitsA>): VarsMeta {
     a: prix.length > 1 && Math.round(Math.min(...prix)) !== Math.round(Math.max(...prix)) ? euros(Math.max(...prix)) : null,
   }
 }
-const varsCommunes = (): VarsMeta => ({ site: niche.siteName, lequel: lequel(), annee: (jourDuel() || new Date().toISOString()).slice(0, 4) })
+const varsCommunes = (): VarsMeta => ({ site: niche.siteName, lequel: lequel(), Lequel: majC(lequel()), un: gabaritC?.c.produit[0], Un: majC(gabaritC?.c.produit[0] ?? ''), article: profilC().feminin ? 'une' : 'un', annee: (jourDuel() || new Date().toISOString()).slice(0, 4) })
 /** Métas calculées d'une page : formes de la niche, puis celles du moteur (lib/gc/metas-auto.ts). */
 const auto = (formes: { titres: string[]; descriptions: string[] }, niche_: FormesMeta | undefined, vars: VarsMeta, cle: string) => () => metaAuto({ niche: niche_, ...formes, vars: { ...varsCommunes(), ...vars }, cle })
 /** Variables d'une page « Meilleur … » (facette, palier de budget, sous-hub). */
@@ -144,7 +144,11 @@ function promoPageC(p: PagePromoC): Page {
   const { c, f } = gabaritC!
   const chemin = `/${p.slug}`
   const img = imageCarte(p.slug, p.carte)
-  const m: Metadata = { ...meta(p.title, p.description, chemin, true), openGraph: { title: p.title, description: p.description, url: `${SITE_URL}${chemin}`, siteName: niche.siteName, type: 'website', images: [img] }, twitter: { card: 'summary_large_image', images: [img.url] } }
+  // Métas calculées (16/12/2026) : nombre de modèles, prix suivis et date du Black Friday lus au rendu.
+  const n = p.items.length
+  const vars: VarsMeta = { titre: p.title, description: p.description, marque: p.marque?.nom, nb: n > 1 ? `${n} ${c.produit[1]}` : null, nprix: p.lignes.filter((x) => x.offre).length || null, quand: dateLongue(calendrierBF(jourDuel()).prochain.date) }
+  const formes = { promo: FORMES.promo, 'bf-marque': FORMES.bfMarque, bf: FORMES.bf, cadeau: FORMES.cadeau }[p.type]
+  const m: Metadata = { ...meta(p.title, p.description, chemin, true, undefined, auto(formes, undefined, vars, p.slug)), openGraph: { title: p.title, description: p.description, url: `${SITE_URL}${chemin}`, siteName: niche.siteName, type: 'website', images: [img] }, twitter: { card: 'summary_large_image', images: [img.url] } }
   return { meta: p.indexable ? m : { ...m, robots: { index: false, follow: true } }, page: p.type === 'cadeau' ? <CadeauC c={c} f={f} /> : <PromoC c={c} f={f} p={p} /> }
 }
 
@@ -153,7 +157,7 @@ function indexGuidesC(): Page | null {
   if (!gabaritC || !nbGuidesC()) return null
   const g = gabaritC.c.guides ?? { titre: 'Tous les guides', description: `Les guides de ${niche.siteName}, du plus récent au plus ancien.`, intro: `Les guides de ${niche.siteName}, du plus récent au plus ancien.` }
   // Liste courte = page mince : noindex et hors plan du site tant qu'il y a moins de MIN_GUIDES_INDEX guides (règle des 500 mots).
-  const m = meta(g.titre, g.description, `/${GUIDES}`)
+  const m = meta(g.titre, g.description, `/${GUIDES}`, false, undefined, auto(FORMES.liste, undefined, { titre: g.titre, description: g.description, ng: guides.length, quoi: 'guides' }, GUIDES))
   return { meta: nbGuidesC() < MIN_GUIDES_INDEX ? { ...m, robots: { index: false, follow: true } } : m, page: <GuidesIndexC guides={guides} themes={themesC()} titre={g.titre} intro={g.intro} /> }
 }
 
@@ -161,7 +165,7 @@ function indexGuidesC(): Page | null {
 function themePageC(slug: string): Page | null {
   const s = themesC().find((x) => x.t.slug === slug)
   if (!s) return null
-  const m = meta(s.t.titre, s.t.description, `/${GUIDES}/${slug}`)
+  const m = meta(s.t.titre, s.t.description, `/${GUIDES}/${slug}`, false, undefined, auto(FORMES.liste, undefined, { titre: s.t.titre, description: s.t.description, ng: s.items.length, quoi: slug === 'comparer' ? 'duels' : 'articles' }, slug))
   return { meta: s.indexable ? m : { ...m, robots: { index: false, follow: true } }, page: <ThemeC s={s} siteUrl={SITE_URL} tous={themesC()} /> }
 }
 
@@ -170,7 +174,12 @@ function duelPageC(slug: string): Page | null {
   if (!gabaritC) return null
   const t = duelsC().find((x) => slugDuel(x.d) === slug)
   if (!t) return null
-  const m = { ...meta(t.titre, t.description, adresseDuel(t.d)), title: { absolute: avecSite(t.titre, niche.siteName) } }
+  // Métas calculées (16/12/2026) : écart de prix au relevé du jour, jamais écrit en dur.
+  const pa = t.offresA[0]?.prix ?? null
+  const pb = t.offresB[0]?.prix ?? null
+  const ecart = pa !== null && pb !== null && Math.round(pa) !== Math.round(pb) ? euros(Math.abs(pa - pb)) : null
+  const [moins, autre] = pa !== null && pb !== null && pa > pb ? [t.b.nom, t.a.nom] : [t.a.nom, t.b.nom]
+  const m = meta(t.titre, t.description, adresseDuel(t.d), false, undefined, auto(FORMES.duel, undefined, { titre: t.titre, description: t.description, A: t.a.nom, B: t.b.nom, ecart, moins: ecart ? moins : null, autre: ecart ? autre : null }, slugDuel(t.d)))
   const c = gabaritC.c
   return {
     meta: t.indexable ? m : { ...m, robots: { index: false, follow: true } },
@@ -232,7 +241,7 @@ export function racineC(slug: string): Page | null {
   if (promo) return promoPageC(promo)
   const px = prixServi()
   if (px && slug === px.slug) {
-    const m = meta(px.titre, px.description, chemin)
+    const m = meta(px.titre, px.description, chemin, false, undefined, auto(FORMES.prix, undefined, { titre: px.titre, description: px.description, ...varsListe(produitsA(f)) }, slug))
     return { meta: px.indexable ? m : { ...m, robots: { index: false, follow: true } }, page: <PrixC c={c} f={f} p={px} /> }
   }
   if (slug === c.classement.slug) {
@@ -244,7 +253,7 @@ export function racineC(slug: string): Page | null {
   if (slug === c.guide.slug) return pilierC(c, chemin)
   if (autresPiliersC().some((g) => g.slug === slug)) return pilierC(c, chemin, slug)
   if (slug === c.indexMarques.slug) return { meta: meta(c.indexMarques.titre, c.indexMarques.description, chemin, false, undefined, auto(FORMES.generique, c.indexMarques.meta, { titre: c.indexMarques.titre, description: c.indexMarques.description }, slug)), page: <MarquesIndexC c={c} f={f} /> }
-  if (slug === c.autres.slug && (f.autresAmazon ?? []).length) return { meta: meta(c.autres.titre, c.autres.description, chemin), page: <AutresC c={c} f={f} /> }
+  if (slug === c.autres.slug && (f.autresAmazon ?? []).length) return { meta: meta(c.autres.titre, c.autres.description, chemin, false, undefined, auto(FORMES.amazon, undefined, { titre: c.autres.titre, description: c.autres.description, ng: (f.autresAmazon ?? []).length }, slug)), page: <AutresC c={c} f={f} /> }
   const u = usagesServis(c, f).find((x) => x.slug === slug)
   const titreU = (x: PageUsageC) => (x.requete ? titreFacette(x.requete, f, listeUsage(f, x), niche.siteName) : titreHub(x.titre, f, listeUsage(f, x), niche.siteName))
   // Image de partage des facettes : leur carte réponse (09/12/2026).

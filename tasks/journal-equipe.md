@@ -2,6 +2,14 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 16/12/2026, mercredi matin (heure de Paris) — Inès, SEO et GEO produits (suite des métas du vidéoprojecteur)
+
+- **Constat** : métas calculées déjà en ligne depuis le 15/12 sur les hubs, marques, reculs et fiches. Les 5 pages les plus vues de la Search Console (Samsung 220 affichages, 4K 126, plafond 94, classement 69, accueil 66) ont déjà leur méta écrite à la main, vérifiée en ligne par curl ce matin.
+- **Fait** (branche `feature/metas-vp-suite-20261216`, **pas fusionnée**) : duels, promos, Black Friday (marque et global), idée cadeau, page prix, `/guides`, `/guides/comparer` et liste Amazon passent au moteur (`lib/gc/metas-auto.ts`, formes `duel`, `promo`, `bfMarque`, `bf`, `cadeau`, `prix`, `liste`, `amazon` ; branchement dans `components/gc/routes.tsx`). Écart de prix des duels, nombre de modèles et date du prochain Black Friday calculés au rendu. 83 pages sur 94 dans les fourchettes (61 avant). Literie : 189 sur 190, test vert.
+- **Écrit à la main** : Epson (6e page, 66 affichages, position 56 ; requête « projecteur epson »). Title « Projecteur Epson : ultra courte focale, de salon ou portable ? ».
+- **Moteur produits** : fusionner et mettre en ligne la branche (site vidéoprojecteur ; la literie change aussi sur ses duels et promos). Étiquette à poser par toi au moment de l'envoi.
+- **Rédacteur VP** : restent hors fourchette les 10 guides MDX (`seoTitle` de 45 à 59 signes, descriptions de 141 à 175). À reprendre à la main, 60-70 et 150-160, sans changer les adresses ; le test les exclut encore.
+
 ## 16/12/2026, mercredi 7 h 40 (heure de Paris) — Nina, Moteur produits (mission : mise en ligne des métas QRT)
 
 - **Fusionné et envoyé** : `feature/metas-qrt-20261215` (267ff3d, Inès) dans la branche en ligne, en --no-ff. Seul conflit : ce journal (les deux entrées gardées). Types OK, lint 0 erreur, 841 tests, construction complète OK (961 pages). Étiquette `sauvegarde-20261216-metas-qrt`.

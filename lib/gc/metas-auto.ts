@@ -116,4 +116,65 @@ export const FORMES = {
     titres: ['{titre}[ | {site}]'],
     descriptions: ['{description}'],
   },
+  // Pages branchées le 16/12/2026 (duels, promos, Black Friday, cadeau, prix, index des guides et des thèmes, liste Amazon).
+  // Emplacements : {A}, {B} (modèles du duel), {moins}, {autre}, {ecart} (écart de prix au relevé), {marque}, {un} (« vidéoprojecteur »), {article} (« un » ou « une »), {nb} (« 4 vidéoprojecteurs », absent sous 2), {nprix}, {quoi}, {quand} (date du prochain Black Friday), {ng} (nombre d'articles).
+  // La description calculée par la page ({description}) passe en premier : elle est déjà propre au site.
+  duel: {
+    titres: [
+      '{A} ou {B} : {lequel} choisir[ pour votre salon] ?',
+      '{A} vs {B} : {lequel} choisir ?[ Différences et prix du jour]',
+      '{A} ou {B} : {ecart} d’écart, {lequel} prendre ?',
+      '{A} ou {B} : {lequel} choisir ?[ Avis et prix du jour]',
+      '{A} ou {B} : {lequel} est fait pour vous ?',
+    ],
+    descriptions: [
+      '{description}',
+      '{moins} coûte {ecart} de moins que {autre}[ au relevé du jour]. {Lequel} choisir ? Notes, défauts et prix comparés critère par critère[, d’après les fiches officielles].',
+      '{A} ou {B} ? Notes, défauts et prix du jour comparés critère par critère[ chez chaque marchand][, d’après les fiches officielles][, avec le modèle à prendre selon votre usage].',
+    ],
+  },
+  promo: {
+    titres: [
+      'Promo {marque} : vraie baisse ou faux prix barré ?[ Le prix du jour]',
+      'Promo {marque} {un} : vraie baisse ou faux prix barré ?',
+      'Promo {marque} : le vrai prix des {nb}[ au relevé du jour]',
+    ],
+    descriptions: [
+      'Promo {marque} : le prix du jour des {nb} chez chaque marchand, face à leur prix habituel relevé par le site. Sans faux prix barré ni fausse promo.',
+      '{description}',
+    ],
+  },
+  bfMarque: {
+    titres: ['Black Friday {marque} : quand acheter {article} {un}[ au bon prix] ?', 'Black Friday {marque} : faut-il attendre pour acheter[ {article} {un}] ?'],
+    descriptions: [
+      'Black Friday {marque} : le prochain tombe le {quand}. Prix du jour des {nb}[ chez chaque marchand] et prix habituel relevé[ chaque jour] par le site[, pour voir une vraie baisse].',
+      '{description}',
+    ],
+  },
+  bf: {
+    titres: ['Black Friday {un} : vraie baisse ou non ? {nprix} prix suivis', 'Black Friday {un} : {nprix} prix suivis chaque jour[, sans faux prix barré]'],
+    descriptions: [
+      'Black Friday {un} : le prochain tombe le {quand}. Prix du jour des {nb} notés face à leur prix habituel.[ Une page par marque.]',
+      '{description}',
+    ],
+  },
+  cadeau: {
+    titres: ['Idée cadeau {un} : {lequel} offrir selon le budget[ et le profil] ?', 'Offrir {article} {un} : {lequel} choisir selon le budget[ et le profil] ?'],
+    descriptions: ['{description}', 'Idée cadeau {un} : les mieux notés par palier de budget[ et par profil], au prix du jour[ chez chaque marchand][, avec les défauts à connaître avant d’offrir].'],
+  },
+  prix: {
+    titres: ['Prix d’{article} {un} : combien compter[ pour un bon modèle] ?[ Dès {des}]', 'Combien coûte {article} {un} ?[ Les prix du jour][ par palier]'],
+    descriptions: [
+      'Combien coûte {article} bon {un} ? Le prix du jour palier par palier, dès {des}[, face au prix habituel][ relevé par le site][, pour savoir quand acheter].',
+      '{description}',
+    ],
+  },
+  amazon: {
+    titres: ['{titre} : {ng} modèles[ sans note]'],
+    descriptions: ['{description}', 'Les {ng} modèles vendus sur Amazon.fr hors classement, sans note : photo et prix relevés chaque nuit[, filtres par marque et par prix][, à vérifier sur la fiche du fabricant].'],
+  },
+  liste: {
+    titres: ['{titre}[ : {ng} {quoi}][ | {site}]'],
+    descriptions: ['{description}[ Mis à jour chaque jour.]'],
+  },
 }

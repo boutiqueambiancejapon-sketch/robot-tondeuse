@@ -468,7 +468,7 @@ export const gabaritC: SiteC = {
         slug: 'comparer',
         nom: 'Comparer',
         titre: 'Comparatifs vidéoprojecteur',
-        description: 'Duels entre deux vidéoprojecteurs notés et comparaisons de technologies : tableau côte à côte, notes, prix du jour et verdict selon la pièce.',
+        description: 'Duels entre deux vidéoprojecteurs notés et comparaisons de technologies : tableau côte à côte, notes, prix du jour et verdict selon la pièce et le budget.',
         intro: [
           'Les duels opposent deux modèles du classement, ceux que les acheteurs mettent face à face avant de payer. Le tableau reprend les fiches officielles ligne à ligne, la note vient du même barème que le classement, et le verdict change selon la lumière de la pièce, le recul et l’usage.',
           'Les guides de ce thème comparent aussi des technologies, quand la question porte sur la façon dont l’image est fabriquée plutôt que sur un modèle.',
@@ -503,7 +503,15 @@ export const gabaritC: SiteC = {
         { h2: 'Pourquoi éviter le MoGo 3 Pro pour projeter dehors ?', p: ['Il pèse 1,1 kg mais n’a pas de batterie : il faut une prise, ou un bloc externe vendu à part. Il n’était plus en vente chez Amazon ni à la Fnac au relevé du 10/12. Pour le jardin, le MoGo 4 Laser annonce 2,5 h de vidéo en mode Éco, avec 550 lumens ISO.', 'Autre piège, le bruit. XGIMI annonce 28 dB pour les Mira, mais mesurés en « mode faible bruit » d’après la fiche, ce qui ne se compare pas au mode normal des autres marques.'] },
       ],
     },
-    { id: 'epson', nom: 'Epson', intro: 'Epson fabrique des projecteurs 3LCD : ultra courtes focales laser EH-LS, projecteurs à lampe EH-TW et petits Lifestudio Pop à LED (EF-61W). Sa 4K « PRO-UHD » vient d’un décalage de pixels, écrit dans ses notes.' },
+    {
+      id: 'epson',
+      nom: 'Epson',
+      // Méta écrite le 16/12/2026 (Search Console : « projecteur epson », 22 affichages, position 51).
+      meta: {
+        titres: ['Projecteur Epson : ultra courte focale, de salon ou portable ?'],
+        descriptions: ['EH-LS800B : 4 000 lumens ISO posé contre le mur. EH-TW7100 : 4K par décalage de pixels, au fond du salon. EF-61W : 700 lumens, à emporter[. Dès {des}][ au prix du jour].'],
+      },
+      intro: 'Epson fabrique des projecteurs 3LCD : ultra courtes focales laser EH-LS, projecteurs à lampe EH-TW et petits Lifestudio Pop à LED (EF-61W). Sa 4K « PRO-UHD » vient d’un décalage de pixels, écrit dans ses notes.' },
     { id: 'benq', nom: 'BenQ', intro: 'BenQ publie la latence à plusieurs fréquences, de 4,2 ms en 1080p 240 Hz à 16,7 ms en 4K 60 Hz sur les TK710. Gammes W (cinéma) et TK (salon et jeux).' },
     { id: 'hisense', nom: 'Hisense', intro: 'Hisense vend des projecteurs triple laser sous VIDAA : PX3-Pro en ultra courte focale, C2 Ultra sur pied orientable.' },
     {
