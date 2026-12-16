@@ -10,6 +10,8 @@ CACHE=/home/administrator/.cache/literie-mlc
 ENV=/srv/sites/literie/shared/.env
 SHARP=/home/administrator/sites-src/robot-tondeuse/node_modules/sharp
 mkdir -p "$CACHE/photos"; chmod 700 "$CACHE"
+# Flux Epeda (Awin) dans le même passage, avant Mon Lit Cabane ; un échec Epeda ne bloque jamais Mon Lit Cabane.
+bash "$ICI/scripts/literie/releve-epeda.sh" || echo "Epeda : relevé en échec, catalogue Epeda inchangé." >&2
 URL=$(grep -m1 '^MLC_FLUX_FR=' "$ENV" | cut -d= -f2- | tr -d '"'"'" || true)
 if [[ -z "$URL" ]]; then echo "Mon Lit Cabane : adresse du flux FR absente, relevé sauté." >&2; exit 0; fi
 code=$(curl -sS --max-time 300 -o "$CACHE/flux-fr.csv.new" -w '%{http_code}' "$URL" || echo 000)

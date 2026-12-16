@@ -513,7 +513,7 @@ export const gabaritC: SiteC = {
         { h2: 'Quelle garantie et quel essai pour un sommier ?', p: ['Tediber applique ses 100 nuits d’essai aux sommiers. Chez lematelas.fr, les 100 nuits ne valent que pour les matelas : un sommier a 30 jours pour changer d’avis, et le retour est à vos frais.', 'Les garanties relevées vont de 2 ans (cadre Someo à lattes métal) à 5 ans pour la plupart des tapissiers.'] },
       ],
       faq: [
-        { q: 'Quelle hauteur de sommier choisir ?', r: 'Elle s’additionne à celle du matelas. Un sommier de 15 cm sur des pieds de 15 cm avec un matelas de 25 cm met le couchage à 55 cm, une hauteur courante. Le Bultex extra plat fait 9 cm, le Someo Lune 13 cm, le Simmons D35V et l’Epeda Nature 15 cm.' },
+        { q: 'Quelle hauteur de sommier choisir ?', r: 'Elle s’additionne à celle du matelas. Un sommier de 15 cm sur des pieds de 15 cm avec un matelas de 25 cm met le couchage à 55 cm, une hauteur courante. Le Someo Lune fait 13 cm ; le Simmons D35V, l’Epeda Nature et l’Epeda Aulne, 15 cm.' },
       ],
     },
     {
@@ -596,9 +596,10 @@ export const gabaritC: SiteC = {
   marques: [
     { id: 'tediber', nom: 'Tediber', intro: 'Tediber vend en ligne ses propres matelas (hybrides ressorts ensachés et mousses, de 25 à 31 cm), des matelas bébé et enfant et des lits en bois. Ses fiches publient la densité de chaque couche, et la marque annonce 100 nuits d’essai avec retour gratuit.' },
     { id: 'doolit', nom: 'Doolit', intro: 'Doolit vend des matelas bébé (Tiny), enfant (Luny) et adulte (Maé, Dual), souvent à deux faces de fermetés différentes. La marque annonce 60 nuits d’essai et ne vend pas de lits.' },
-    { id: 'lematelas', nom: 'lematelas.fr', intro: 'lematelas.fr est un revendeur multimarque (Simmons, Epeda, Bultex, Someo, Tempur…) qui vend aussi des matelas et lits à son nom. Ses 100 nuits donnent droit à un échange, pas à un remboursement.' },
+    { id: 'lematelas', nom: 'lematelas.fr', intro: 'lematelas.fr est un revendeur multimarque (Simmons, Epeda, Someo, Tempur…) qui vend aussi des matelas et lits à son nom. Ses 100 nuits donnent droit à un échange, pas à un remboursement.' },
     { id: 'simmons', nom: 'Simmons', intro: 'Simmons fabrique en France des matelas à ressorts ensachés, dont les SW1 (ferme) et SW2 (très ferme) vendus par lematelas.fr.' },
     { id: 'someo', nom: 'Someo', intro: 'Someo fabrique en France des matelas en mousse, dont l’Aurore 300 pour adulte et l’Aurore 100 évolutif pour enfant, vendus par lematelas.fr.' },
+    { id: 'epeda', nom: 'Epeda', intro: 'Epeda fabrique ses matelas et sommiers en France, dans son usine de Criquebeuf-sur-Seine. Sur epeda.fr, ses matelas à ressorts ensachés ont deux faces, hiver et été ; la marque annonce 101 nuits d’essai, un retour sans frais et 5 ans de garantie (2 ans légaux et 3 ans de la marque).' },
   ],
   prefixeMarque: '/matelas-',
   indexMarques: {

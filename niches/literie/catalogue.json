@@ -1841,102 +1841,6 @@
   }
  },
  {
-  "id": "lm-bultex-tichou",
-  "marque": "Bultex",
-  "modele": "Tichou",
-  "categorie": "matelas",
-  "caracteristiques": {
-   "famille": "matelas",
-   "public": "bebe",
-   "type_lit": null,
-   "technologie": "mousse (Bultex Nano)",
-   "fermete_mot": "Ferme",
-   "fermete_echelle": 7,
-   "fermete_detail": null,
-   "epaisseur_cm": 12,
-   "densite_max_kg_m3": 32,
-   "couches": "Mousse 100% Bultex Nano 8,5 cm · 32 kg/m³ ; Fibres hypoallergéniques (chaque face)",
-   "zones": "Monozone",
-   "dimensions": "60×120, 60×140, 70×140",
-   "taille_prix": "60 × 120",
-   "essai_nuits": 100,
-   "essai_detail": "100 jours : ÉCHANGE gratuit du matelas (pas remboursement), une fois par commande, même taille, matelas uniquement, France continentale ; si nouveau produit moins cher, différence perdue",
-   "retour_gratuit": 0,
-   "garantie_ans": 5,
-   "certifications": "Oeko-Tex Standard 100",
-   "certifications_n": 1,
-   "densites_publiees": 1,
-   "fabrication": "France",
-   "fabrication_fr": 1,
-   "dehoussable": null,
-   "age": "dès la naissance",
-   "hauteur": null,
-   "materiaux": null,
-   "citation_fermete": "au confort ferme pour permettre à bébé de ne pas s'étouffer en se retournant sur le ventre",
-   "ressorts": null,
-   "mousse_seule": "oui",
-   "t_90x190": null,
-   "t_140x190": null,
-   "t_160x200": null,
-   "t_60x120": "oui",
-   "t_70x140": "oui",
-   "t_90x200": null,
-   "t_140x200": null,
-   "t_180x200": null,
-   "badge_marchand": null,
-   "lit_haut": null,
-   "t_105x190": null,
-   "t_120x190": null,
-   "t_40x80": null,
-   "t_40x90": null,
-   "t_70x160": null,
-   "t_80x160": null,
-   "t_80x180": null,
-   "t_80x190": null,
-   "t_90x160": null,
-   "t_90x180": null,
-   "options_lit": null,
-   "couchage_sol": null,
-   "tiroir": null,
-   "gigogne": null,
-   "evolutif": null
-  },
-  "prix_eur": null,
-  "prix_lu_le": null,
-  "prix_source": null,
-  "asin": null,
-  "sources": [
-   {
-    "label": "fiche lematelas.fr",
-    "url": "https://www.lematelas.fr/matelas-bebe-bultex-nano-tichou.html",
-    "lu_le": "2026-12-08"
-   }
-  ],
-  "image": null,
-  "imageSource": "lematelas.fr",
-  "offres": [
-   {
-    "marchand": "lematelas.fr",
-    "prix": 149.0,
-    "url": "https://www.lematelas.fr/matelas-bebe-bultex-nano-tichou.html",
-    "date": "2026-12-08",
-    "detail": "60 × 120",
-    "image": null,
-    "stock": null
-   }
-  ],
-  "prix_tailles": {
-   "60x120": {
-    "prix": 149.0,
-    "detail": "60 × 120"
-   },
-   "70x140": {
-    "prix": 175.0,
-    "detail": "70 × 140"
-   }
-  }
- },
- {
   "id": "lm-bebe-indispensable",
   "marque": "lematelas.fr",
   "modele": "Matelas bébé L’Indispensable",
@@ -3600,114 +3504,6 @@
    "180x200": {
     "prix": 349,
     "detail": "180 × 200 · coloris le moins cher"
-   }
-  }
- },
- {
-  "id": "lm-bultex-extra-plat",
-  "marque": "Bultex",
-  "modele": "Tapissier extra plat 9 cm",
-  "categorie": "sommiers",
-  "caracteristiques": {
-   "famille": "sommier",
-   "public": "adulte",
-   "type_lit": "sommier",
-   "technologie": "tapissier extra plat, lattes rapprochées au centre",
-   "fermete_mot": null,
-   "fermete_echelle": null,
-   "fermete_detail": null,
-   "epaisseur_cm": null,
-   "densite_max_kg_m3": null,
-   "couches": null,
-   "zones": null,
-   "dimensions": "90×190, 90×200, 140×190, 140×200, 160×200",
-   "taille_prix": "140 × 190",
-   "essai_nuits": 30,
-   "essai_detail": "30 jours pour changer d’avis, retour à vos frais (l’essai de 100 nuits de lematelas.fr ne vaut que pour les matelas)",
-   "retour_gratuit": 0,
-   "garantie_ans": 5,
-   "certifications": null,
-   "certifications_n": null,
-   "densites_publiees": null,
-   "fabrication": "France",
-   "fabrication_fr": 1,
-   "dehoussable": null,
-   "age": null,
-   "hauteur": "9 cm",
-   "materiaux": null,
-   "citation_fermete": null,
-   "ressorts": null,
-   "mousse_seule": null,
-   "t_90x190": "oui",
-   "t_140x190": "oui",
-   "t_160x200": "oui",
-   "t_60x120": null,
-   "t_70x140": null,
-   "t_90x200": "oui",
-   "t_140x200": "oui",
-   "t_180x200": null,
-   "badge_marchand": null,
-   "lit_haut": null,
-   "t_105x190": null,
-   "t_120x190": null,
-   "t_40x80": null,
-   "t_40x90": null,
-   "t_70x160": null,
-   "t_80x160": null,
-   "t_80x180": null,
-   "t_80x190": null,
-   "t_90x160": null,
-   "t_90x180": null,
-   "options_lit": null,
-   "couchage_sol": null,
-   "tiroir": null,
-   "gigogne": null,
-   "evolutif": null
-  },
-  "prix_eur": null,
-  "prix_lu_le": null,
-  "prix_source": null,
-  "asin": null,
-  "sources": [
-   {
-    "label": "fiche lematelas.fr",
-    "url": "https://www.lematelas.fr/sommier-tapissier-extra-plat-bultex-9-cm.html",
-    "lu_le": "2026-12-08"
-   }
-  ],
-  "image": null,
-  "imageSource": "lematelas.fr",
-  "offres": [
-   {
-    "marchand": "lematelas.fr",
-    "prix": 529.0,
-    "url": "https://www.lematelas.fr/sommier-tapissier-extra-plat-bultex-9-cm.html",
-    "date": "2026-12-08",
-    "detail": "140 × 190",
-    "image": null,
-    "stock": null
-   }
-  ],
-  "prix_tailles": {
-   "90x190": {
-    "prix": 409.0,
-    "detail": "90 × 190"
-   },
-   "90x200": {
-    "prix": 425.0,
-    "detail": "90 × 200"
-   },
-   "140x190": {
-    "prix": 529.0,
-    "detail": "140 × 190"
-   },
-   "140x200": {
-    "prix": 549.0,
-    "detail": "140 × 200"
-   },
-   "160x200": {
-    "prix": 625,
-    "detail": "160 × 200"
    }
   }
  },
@@ -14391,6 +14187,597 @@
     "url": "https://monlitcabane.com/fr/lit-tipi/9518-lit-evolutif-tipi-dakar-premium-90x190-cm.html",
     "date": "2026-12-08",
     "detail": "90 × 190 · 90x190 cm",
+    "image": null,
+    "stock": null
+   }
+  ]
+ },
+ {
+  "id": "epeda-gemme",
+  "marque": "Epeda",
+  "modele": "Gemme",
+  "categorie": "matelas",
+  "caracteristiques": {
+   "age": null,
+   "badge_marchand": null,
+   "certifications": null,
+   "certifications_n": null,
+   "citation_fermete": "Pour les amateurs de grande fermeté. Accueil tonique, soutien très ferme",
+   "couchage_sol": null,
+   "couches": "Face hiver : fibres polyester 150 g/m², mousse de confort 18 kg/m³ 25 mm, fibres Energic ; face été : fibres polyester 150 g/m², mousse de confort 18 kg/m³ 8 mm, lin et chanvre ; 620 ressorts ensachés en 140 × 190",
+   "dehoussable": null,
+   "densite_max_kg_m3": null,
+   "densites_publiees": null,
+   "dimensions": "70×190, 80×190, 80×200, 90×190, 90×200, 100×190, 100×200, 120×190, 120×200, 140×190, 140×200, 160×200, 180×200, 200×200",
+   "epaisseur_cm": 26,
+   "essai_detail": "101 nuits d’essai à domicile ; en cas de doute, Epeda organise le retour et récupère le matelas sans frais supplémentaires",
+   "essai_nuits": 101,
+   "evolutif": null,
+   "fabrication": "France (usine de Criquebeuf-sur-Seine)",
+   "fabrication_fr": 1,
+   "famille": "matelas",
+   "fermete_detail": null,
+   "fermete_echelle": 8,
+   "fermete_mot": "Très ferme",
+   "garantie_ans": 5,
+   "gigogne": null,
+   "hauteur": null,
+   "lit_haut": null,
+   "materiaux": null,
+   "mousse_seule": null,
+   "options_lit": null,
+   "public": "adulte",
+   "ressorts": "oui",
+   "retour_gratuit": 1,
+   "t_105x190": null,
+   "t_120x190": "oui",
+   "t_140x190": "oui",
+   "t_140x200": "oui",
+   "t_160x200": "oui",
+   "t_180x200": "oui",
+   "t_40x80": null,
+   "t_40x90": null,
+   "t_60x120": null,
+   "t_70x140": null,
+   "t_70x160": null,
+   "t_80x160": null,
+   "t_80x180": null,
+   "t_80x190": "oui",
+   "t_90x160": null,
+   "t_90x180": null,
+   "t_90x190": "oui",
+   "t_90x200": "oui",
+   "taille_prix": "140 × 190",
+   "technologie": "ressorts ensachés",
+   "tiroir": null,
+   "type_lit": null,
+   "zones": "Monozone",
+   "t_70x190": "oui",
+   "t_80x200": "oui",
+   "t_100x190": "oui",
+   "t_100x200": "oui",
+   "t_120x200": "oui",
+   "t_200x200": "oui"
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": null,
+  "sources": [
+   {
+    "label": "fiche Epeda",
+    "url": "https://epeda.fr/matelas-gemme",
+    "lu_le": "2026-12-16"
+   }
+  ],
+  "image": null,
+  "imageSource": "Epeda",
+  "prix_tailles": {
+   "70x190": {
+    "prix": 552.0,
+    "detail": "70 × 190"
+   },
+   "80x190": {
+    "prix": 552.0,
+    "detail": "80 × 190"
+   },
+   "80x200": {
+    "prix": 600.0,
+    "detail": "80 × 200"
+   },
+   "90x190": {
+    "prix": 600.0,
+    "detail": "90 × 190"
+   },
+   "90x200": {
+    "prix": 639.6,
+    "detail": "90 × 200"
+   },
+   "100x190": {
+    "prix": 760.2,
+    "detail": "100 × 190"
+   },
+   "100x200": {
+    "prix": 799.8,
+    "detail": "100 × 200"
+   },
+   "120x190": {
+    "prix": 760.2,
+    "detail": "120 × 190"
+   },
+   "120x200": {
+    "prix": 799.8,
+    "detail": "120 × 200"
+   },
+   "140x190": {
+    "prix": 799.2,
+    "detail": "140 × 190"
+   },
+   "140x200": {
+    "prix": 839.4,
+    "detail": "140 × 200"
+   },
+   "160x200": {
+    "prix": 1040.4,
+    "detail": "160 × 200"
+   },
+   "180x200": {
+    "prix": 1159.2,
+    "detail": "180 × 200"
+   },
+   "200x200": {
+    "prix": 1399.8,
+    "detail": "200 × 200"
+   }
+  },
+  "offres": [
+   {
+    "marchand": "Epeda",
+    "prix": 799.2,
+    "url": "https://epeda.fr/matelas-gemme?variant=GD1758714019000",
+    "date": "2026-12-16",
+    "detail": "140 × 190",
+    "image": null,
+    "stock": null
+   }
+  ]
+ },
+ {
+  "id": "epeda-nacree",
+  "marque": "Epeda",
+  "modele": "Nacrée",
+  "categorie": "matelas",
+  "caracteristiques": {
+   "age": null,
+   "badge_marchand": null,
+   "certifications": null,
+   "certifications_n": null,
+   "citation_fermete": "Accueil équilibré, soutien ferme",
+   "couchage_sol": null,
+   "couches": "Face hiver : fibres polyester 150 g/m², mousse de confort 18 kg/m³ 36 mm, lin et chanvre ; face été : fibres polyester 150 g/m², mousse de confort 18 kg/m³ 8 mm, lin et chanvre ; 580 ressorts ensachés en 140 × 190",
+   "dehoussable": null,
+   "densite_max_kg_m3": null,
+   "densites_publiees": null,
+   "dimensions": "70×190, 80×190, 80×200, 90×190, 90×200, 100×190, 100×200, 120×190, 120×200, 140×190, 140×200, 160×200, 180×200, 200×200",
+   "epaisseur_cm": 24,
+   "essai_detail": "101 nuits d’essai à domicile ; en cas de doute, Epeda organise le retour et récupère le matelas sans frais supplémentaires",
+   "essai_nuits": 101,
+   "evolutif": null,
+   "fabrication": "France (usine de Criquebeuf-sur-Seine)",
+   "fabrication_fr": 1,
+   "famille": "matelas",
+   "fermete_detail": null,
+   "fermete_echelle": 7,
+   "fermete_mot": "Ferme",
+   "garantie_ans": 5,
+   "gigogne": null,
+   "hauteur": null,
+   "lit_haut": null,
+   "materiaux": null,
+   "mousse_seule": null,
+   "options_lit": null,
+   "public": "adulte",
+   "ressorts": "oui",
+   "retour_gratuit": 1,
+   "t_105x190": null,
+   "t_120x190": "oui",
+   "t_140x190": "oui",
+   "t_140x200": "oui",
+   "t_160x200": "oui",
+   "t_180x200": "oui",
+   "t_40x80": null,
+   "t_40x90": null,
+   "t_60x120": null,
+   "t_70x140": null,
+   "t_70x160": null,
+   "t_80x160": null,
+   "t_80x180": null,
+   "t_80x190": "oui",
+   "t_90x160": null,
+   "t_90x180": null,
+   "t_90x190": "oui",
+   "t_90x200": "oui",
+   "taille_prix": "140 × 190",
+   "technologie": "ressorts ensachés",
+   "tiroir": null,
+   "type_lit": null,
+   "zones": "Monozone",
+   "t_70x190": "oui",
+   "t_80x200": "oui",
+   "t_100x190": "oui",
+   "t_100x200": "oui",
+   "t_120x200": "oui",
+   "t_200x200": "oui"
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": null,
+  "sources": [
+   {
+    "label": "fiche Epeda",
+    "url": "https://epeda.fr/matelas-nacree",
+    "lu_le": "2026-12-16"
+   }
+  ],
+  "image": null,
+  "imageSource": "Epeda",
+  "prix_tailles": {
+   "70x190": {
+    "prix": 444.0,
+    "detail": "70 × 190"
+   },
+   "80x190": {
+    "prix": 444.0,
+    "detail": "80 × 190"
+   },
+   "80x200": {
+    "prix": 482.4,
+    "detail": "80 × 200"
+   },
+   "90x190": {
+    "prix": 482.4,
+    "detail": "90 × 190"
+   },
+   "90x200": {
+    "prix": 514.8,
+    "detail": "90 × 200"
+   },
+   "100x190": {
+    "prix": 611.4,
+    "detail": "100 × 190"
+   },
+   "100x200": {
+    "prix": 643.8,
+    "detail": "100 × 200"
+   },
+   "120x190": {
+    "prix": 611.4,
+    "detail": "120 × 190"
+   },
+   "120x200": {
+    "prix": 643.8,
+    "detail": "120 × 200"
+   },
+   "140x190": {
+    "prix": 639.0,
+    "detail": "140 × 190"
+   },
+   "140x200": {
+    "prix": 675.6,
+    "detail": "140 × 200"
+   },
+   "160x200": {
+    "prix": 837.6,
+    "detail": "160 × 200"
+   },
+   "180x200": {
+    "prix": 934.2,
+    "detail": "180 × 200"
+   },
+   "200x200": {
+    "prix": 1126.2,
+    "detail": "200 × 200"
+   }
+  },
+  "offres": [
+   {
+    "marchand": "Epeda",
+    "prix": 639.0,
+    "url": "https://epeda.fr/matelas-nacree?variant=GD1758514019000",
+    "date": "2026-12-16",
+    "detail": "140 × 190",
+    "image": null,
+    "stock": null
+   }
+  ]
+ },
+ {
+  "id": "epeda-orfevre",
+  "marque": "Epeda",
+  "modele": "Orfèvre",
+  "categorie": "matelas",
+  "caracteristiques": {
+   "age": null,
+   "badge_marchand": null,
+   "certifications": null,
+   "certifications_n": null,
+   "citation_fermete": "Accueil équilibré, soutien ferme, 3 zones de confort",
+   "couchage_sol": null,
+   "couches": "Face hiver : fibres polyester 150 g/m², Plumil 23 kg/m³ 25 mm, laines du Limousin et Mérinos d’Arles 100 g/m² ; face été : fibres polyester 150 g/m², mousse de confort 18 kg/m³ 18 mm, lin et chanvre ; 680 ressorts ensachés en 140 × 190",
+   "dehoussable": null,
+   "densite_max_kg_m3": null,
+   "densites_publiees": null,
+   "dimensions": "70×190, 80×190, 80×200, 90×190, 90×200, 100×190, 100×200, 120×190, 120×200, 140×190, 140×200, 160×200, 180×200, 200×200",
+   "epaisseur_cm": 27,
+   "essai_detail": "101 nuits d’essai à domicile ; en cas de doute, Epeda organise le retour et récupère le matelas sans frais supplémentaires",
+   "essai_nuits": 101,
+   "evolutif": null,
+   "fabrication": "France (usine de Criquebeuf-sur-Seine)",
+   "fabrication_fr": 1,
+   "famille": "matelas",
+   "fermete_detail": null,
+   "fermete_echelle": 7,
+   "fermete_mot": "Ferme",
+   "garantie_ans": 5,
+   "gigogne": null,
+   "hauteur": null,
+   "lit_haut": null,
+   "materiaux": null,
+   "mousse_seule": null,
+   "options_lit": null,
+   "public": "adulte",
+   "ressorts": "oui",
+   "retour_gratuit": 1,
+   "t_105x190": null,
+   "t_120x190": "oui",
+   "t_140x190": "oui",
+   "t_140x200": "oui",
+   "t_160x200": "oui",
+   "t_180x200": "oui",
+   "t_40x80": null,
+   "t_40x90": null,
+   "t_60x120": null,
+   "t_70x140": null,
+   "t_70x160": null,
+   "t_80x160": null,
+   "t_80x180": null,
+   "t_80x190": "oui",
+   "t_90x160": null,
+   "t_90x180": null,
+   "t_90x190": "oui",
+   "t_90x200": "oui",
+   "taille_prix": "140 × 190",
+   "technologie": "ressorts ensachés",
+   "tiroir": null,
+   "type_lit": null,
+   "zones": "3 zones",
+   "t_70x190": "oui",
+   "t_80x200": "oui",
+   "t_100x190": "oui",
+   "t_100x200": "oui",
+   "t_120x200": "oui",
+   "t_200x200": "oui"
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": null,
+  "sources": [
+   {
+    "label": "fiche Epeda",
+    "url": "https://epeda.fr/matelas-orfevre",
+    "lu_le": "2026-12-16"
+   }
+  ],
+  "image": null,
+  "imageSource": "Epeda",
+  "prix_tailles": {
+   "70x190": {
+    "prix": 731.4,
+    "detail": "70 × 190"
+   },
+   "80x190": {
+    "prix": 731.4,
+    "detail": "80 × 190"
+   },
+   "80x200": {
+    "prix": 794.4,
+    "detail": "80 × 200"
+   },
+   "90x190": {
+    "prix": 794.4,
+    "detail": "90 × 190"
+   },
+   "90x200": {
+    "prix": 847.2,
+    "detail": "90 × 200"
+   },
+   "100x190": {
+    "prix": 1006.8,
+    "detail": "100 × 190"
+   },
+   "100x200": {
+    "prix": 1059.6,
+    "detail": "100 × 200"
+   },
+   "120x190": {
+    "prix": 1006.8,
+    "detail": "120 × 190"
+   },
+   "120x200": {
+    "prix": 1059.6,
+    "detail": "120 × 200"
+   },
+   "140x190": {
+    "prix": 1059.0,
+    "detail": "140 × 190"
+   },
+   "140x200": {
+    "prix": 1112.4,
+    "detail": "140 × 200"
+   },
+   "160x200": {
+    "prix": 1377.6,
+    "detail": "160 × 200"
+   },
+   "180x200": {
+    "prix": 1537.2,
+    "detail": "180 × 200"
+   },
+   "200x200": {
+    "prix": 1854.6,
+    "detail": "200 × 200"
+   }
+  },
+  "offres": [
+   {
+    "marchand": "Epeda",
+    "prix": 1059.0,
+    "url": "https://epeda.fr/matelas-orfevre?variant=GD1758914019000",
+    "date": "2026-12-16",
+    "detail": "140 × 190",
+    "image": null,
+    "stock": null
+   }
+  ]
+ },
+ {
+  "id": "epeda-aulne",
+  "marque": "Epeda",
+  "modele": "Aulne",
+  "categorie": "sommiers",
+  "caracteristiques": {
+   "age": null,
+   "badge_marchand": null,
+   "certifications": null,
+   "certifications_n": null,
+   "citation_fermete": null,
+   "couchage_sol": null,
+   "couches": null,
+   "dehoussable": null,
+   "densite_max_kg_m3": null,
+   "densites_publiees": null,
+   "dimensions": "70×190, 80×190, 80×200, 90×190, 90×200, 100×190, 100×200, 120×190, 120×200, 140×190, 140×200, 160×200",
+   "epaisseur_cm": null,
+   "essai_detail": "101 nuits d’essai à domicile ; en cas de doute, Epeda organise le retour et récupère le matelas sans frais supplémentaires",
+   "essai_nuits": 101,
+   "evolutif": null,
+   "fabrication": "France (usine de Criquebeuf-sur-Seine)",
+   "fabrication_fr": 1,
+   "famille": "sommier",
+   "fermete_detail": "Soutien ferme ; 12 lattes en 140 × 190",
+   "fermete_echelle": null,
+   "fermete_mot": null,
+   "garantie_ans": 5,
+   "gigogne": null,
+   "hauteur": "15 cm",
+   "lit_haut": null,
+   "materiaux": null,
+   "mousse_seule": null,
+   "options_lit": null,
+   "public": "adulte",
+   "ressorts": null,
+   "retour_gratuit": 1,
+   "t_105x190": null,
+   "t_120x190": "oui",
+   "t_140x190": "oui",
+   "t_140x200": "oui",
+   "t_160x200": "oui",
+   "t_180x200": null,
+   "t_40x80": null,
+   "t_40x90": null,
+   "t_60x120": null,
+   "t_70x140": null,
+   "t_70x160": null,
+   "t_80x160": null,
+   "t_80x180": null,
+   "t_80x190": "oui",
+   "t_90x160": null,
+   "t_90x180": null,
+   "t_90x190": "oui",
+   "t_90x200": "oui",
+   "taille_prix": "140 × 190",
+   "technologie": "tapissier à lattes, caisse en épicéa massif",
+   "tiroir": null,
+   "type_lit": "sommier",
+   "zones": null,
+   "t_70x190": "oui",
+   "t_80x200": "oui",
+   "t_100x190": "oui",
+   "t_100x200": "oui",
+   "t_120x200": "oui"
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": null,
+  "sources": [
+   {
+    "label": "fiche Epeda",
+    "url": "https://epeda.fr/sommier-aulne",
+    "lu_le": "2026-12-16"
+   }
+  ],
+  "image": null,
+  "imageSource": "Epeda",
+  "prix_tailles": {
+   "70x190": {
+    "prix": 320.4,
+    "detail": "70 × 190"
+   },
+   "80x190": {
+    "prix": 320.4,
+    "detail": "80 × 190"
+   },
+   "80x200": {
+    "prix": 343.8,
+    "detail": "80 × 200"
+   },
+   "90x190": {
+    "prix": 343.8,
+    "detail": "90 × 190"
+   },
+   "90x200": {
+    "prix": 366.6,
+    "detail": "90 × 200"
+   },
+   "100x190": {
+    "prix": 435.6,
+    "detail": "100 × 190"
+   },
+   "100x200": {
+    "prix": 445.2,
+    "detail": "100 × 200"
+   },
+   "120x190": {
+    "prix": 435.6,
+    "detail": "120 × 190"
+   },
+   "120x200": {
+    "prix": 445.2,
+    "detail": "120 × 200"
+   },
+   "140x190": {
+    "prix": 459.0,
+    "detail": "140 × 190"
+   },
+   "140x200": {
+    "prix": 513.6,
+    "detail": "140 × 200"
+   },
+   "160x200": {
+    "prix": 595.8,
+    "detail": "160 × 200"
+   }
+  },
+  "offres": [
+   {
+    "marchand": "Epeda",
+    "prix": 459.0,
+    "url": "https://epeda.fr/sommier-aulne?variant=AC1764514019000",
+    "date": "2026-12-16",
+    "detail": "140 × 190",
     "image": null,
     "stock": null
    }
