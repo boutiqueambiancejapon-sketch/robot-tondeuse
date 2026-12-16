@@ -2,6 +2,13 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 16/12/2026, mercredi (heure de Paris) — Sacha, Croissance QRT (proposition validée par le Secrétaire : relecture du 28/12)
+
+- **Fait** : relecture de Dreame, Mova et Beatbot inscrite au **lundi 28/12** dans ma ligne de `tasks/equipe.md` (colonne « prochaine étape »). Leurs offres de Noël finissent le 27/12.
+- **À relire ce jour-là** dans `lib/promos.ts` : Dreame (« jusqu’à 850 € », 7-27/12, relevés A1 Pro, A2, A3 AWD Pro 3500), Mova (garage à 1 €, points doublés, relevés Viax 250, LiDAX Ultra 800 et 1200), Beatbot (« jusqu’à 35 % », sans date de fin lue).
+- Aucun changement du site. Les textes actuels restent datés du 16/12, donc vrais d’ici là. Étiquette `sauvegarde-20261216-relecture-noel`.
+- **Suite (moi)** : tour hebdomadaire le 23/12, puis cette relecture le 28/12.
+
 ## 16/12/2026, mercredi 6 h 30 (heure de Paris) — Sacha, Croissance QRT (tour promo hebdomadaire)
 
 - **Tour des marques** (en retard : celui du 09/12 n'avait pas été fait) : 16 boutiques lues le 16/12, 13 relevés de prix refaits. Aucun code vérifiable. Changements : Mova LiDAX Ultra 800 revenu à 949 € (599 € le 02/12), garage à 1 € avec 4 robots jusqu'au 27/12 ; Dreame annonce « jusqu'à 850 € » du 7 au 27/12, A3 AWD Pro 3500 en rupture ; Gardena sense 400 de nouveau en stock à 999,99 € ; Husqvarna lettre à 5 % (10 % avant) et location dès 41,99 €/mois ; Beatbot « jusqu'à 35 % » pour Noël, sans code lisible. Navimow, Mammotion, Stiga, Ecovacs inchangés.
