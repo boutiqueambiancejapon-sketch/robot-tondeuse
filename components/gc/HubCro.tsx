@@ -15,6 +15,9 @@ import { Carte } from './Carte'
 import { CarteModele } from './GuideBlocs'
 import { BarreAchatGuide } from './pages/GuideAchat'
 import { insecables } from '@/lib/gc/insecables'
+import { SourceCitable } from '@/components/citable/SourceCitable'
+import { fx } from '@/lib/i18n/langue'
+import { jeuHub } from './CitableHub'
 
 const prix = (f: FichesSite, x: ProduitA) => prixV2(f, x.p)
 const avecOffre = (f: FichesSite, xs: ProduitA[]) => xs.filter((x) => avecPrix(offresV2(f, x.p))[0])
@@ -66,65 +69,78 @@ function badges(f: FichesSite, items: ProduitA[], L: ListesC) {
     ].filter((b): b is string => Boolean(b))
 }
 
-/** Comparatif en tableau des 6 premiers (notés d'abord), avec badges et prix de la liste. */
-export function ComparatifListe({ f, items, L, titre }: { f: FichesSite; items: ProduitA[]; L: ListesC; titre: string }) {
+/**
+ * Comparatif en tableau des 6 premiers (notés d'abord), avec badges et prix de la liste. `citable` (adresse de la page) :
+ * le tableau passe dans le bloc « source citable » (boutons Copier, Intégrer, Citer et JSON-LD Dataset, 16/12/2026).
+ */
+export function ComparatifListe({ f, items, L, titre, citable }: { f: FichesSite; items: ProduitA[]; L: ListesC; titre: string; citable?: string }) {
   const l = avecOffre(f, items)
   const xs = [...l.filter((x) => x.note.note !== null).sort(parNote(f)), ...l.filter((x) => x.note.note === null).sort(parPrix(f))].slice(0, 6)
   if (xs.length < 3) return null
   const b = badges(f, items, L)
   const cols = L.colonnes(xs[0]!.p).map(([k]) => k)
+  const tableau = (
+    <div className="defile">
+      <table className="tableau h-tableau">
+        <thead>
+          <tr>
+            <th scope="col">{fx('Modèle', 'Model')}</th>
+            <th scope="col">{fx('Note', 'Score')}</th>
+            {cols.map((c) => (
+              <th key={c} scope="col">
+                {c}
+              </th>
+            ))}
+            <th scope="col">{fx('Prix', 'Prijs')}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {xs.map((x) => {
+            const o = avecPrix(offresV2(f, x.p))[0]!
+            const bx = b(x)
+            return (
+              <tr key={x.p.id}>
+                <td>
+                  <Link href={x.href}>{x.nom}</Link>
+                  {bx.length > 0 && (
+                    <span className="h-badges">
+                      {bx.map((t) => (
+                        <span key={t} className="h-badge">
+                          {t}
+                        </span>
+                      ))}
+                    </span>
+                  )}
+                </td>
+                <td>{x.note.note !== null ? `${noteFr(x.note.note)}/10` : '–'}</td>
+                {L.colonnes(x.p).map(([k, v]) => (
+                  <td key={k}>{v}</td>
+                ))}
+                <td className="h-prix">
+                  <strong>{euros(o.prix as number)}</strong>
+                  <a className="h-voir" rel="sponsored nofollow noopener" target="_blank" href={o.go}>
+                    {fx('Voir', 'Bekijk')}
+                  </a>
+                </td>
+              </tr>
+            )
+          })}
+        </tbody>
+      </table>
+    </div>
+  )
+  const jeu = citable ? jeuHub(f, xs, L.colonnes, titre) : null
   return (
     <section className="h-bande h-bande-b" aria-labelledby="h-comparatif">
       <h2 id="h-comparatif">{insecables(titre)}</h2>
-      <div className="defile">
-        <table className="tableau h-tableau">
-          <thead>
-            <tr>
-              <th scope="col">Modèle</th>
-              <th scope="col">Note</th>
-              {cols.map((c) => (
-                <th key={c} scope="col">
-                  {c}
-                </th>
-              ))}
-              <th scope="col">Prix</th>
-            </tr>
-          </thead>
-          <tbody>
-            {xs.map((x) => {
-              const o = avecPrix(offresV2(f, x.p))[0]!
-              const bx = b(x)
-              return (
-                <tr key={x.p.id}>
-                  <td>
-                    <Link href={x.href}>{x.nom}</Link>
-                    {bx.length > 0 && (
-                      <span className="h-badges">
-                        {bx.map((t) => (
-                          <span key={t} className="h-badge">
-                            {t}
-                          </span>
-                        ))}
-                      </span>
-                    )}
-                  </td>
-                  <td>{x.note.note !== null ? `${noteFr(x.note.note)}/10` : '–'}</td>
-                  {L.colonnes(x.p).map(([k, v]) => (
-                    <td key={k}>{v}</td>
-                  ))}
-                  <td className="h-prix">
-                    <strong>{euros(o.prix as number)}</strong>
-                    <a className="h-voir" rel="sponsored nofollow noopener" target="_blank" href={o.go}>
-                      Voir
-                    </a>
-                  </td>
-                </tr>
-              )
-            })}
-          </tbody>
-        </table>
-      </div>
-      <p className="maj">Badges calculés sur cette liste ; « Nouveauté » est le badge affiché par le marchand.</p>
+      {jeu ? (
+        <SourceCitable jeu={jeu} chemin={citable!} titre={false}>
+          {tableau}
+        </SourceCitable>
+      ) : (
+        tableau
+      )}
+      <p className="maj">{fx('Badges calculés sur cette liste ; « Nouveauté » est le badge affiché par le marchand.', 'Badges berekend op deze lijst; „Nieuw” is de badge van de winkel.')}</p>
     </section>
   )
 }

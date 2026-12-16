@@ -110,6 +110,8 @@ export type PageReculC = {
 export type PageTexteC = { slug: string; titre: string; description: string; intro: string; sections: SectionC[]; meta?: FormesMeta }
 
 export type SiteC = {
+  /** Pages (adresse avec /) dont le comparatif passe dans le bloc « source citable » : pilote du 16/12/2026. */
+  citables?: string[]
   /** Titres 60-70 et descriptions 150-160 calculés par lib/gc/metas-auto.ts (P655, 14/12/2026). */
   metasAuto?: boolean
   /** Logo en deux morceaux, le second en tomate (« Meilleur Vidéo » + « projecteur »). */

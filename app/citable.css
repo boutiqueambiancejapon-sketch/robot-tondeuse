@@ -1,0 +1,21 @@
+/*
+ * Bloc « source citable » (components/citable, 16/12/2026), commun à tous les sites du moteur produits.
+ * Variables présentes dans tous les thèmes (globals.css de QRT, theme.css des niches) : --forest-deep, --text-muted,
+ * --line, --ivory, --paper. Aucune couleur en dur. Boutons sur une ligne, défilement horizontal sur iPhone si besoin.
+ */
+.citable{margin: 24px 0; padding: 0;}
+.citable-titre{font-weight: 700; font-size: 1rem; line-height: 1.35; color: var(--forest-deep); margin: 0 0 10px;}
+.citable .defile{overflow-x: auto; -webkit-overflow-scrolling: touch;}
+.citable-tableau{width: 100%; border-collapse: collapse; font-size: .92rem; font-variant-numeric: tabular-nums;}
+.citable-tableau th,.citable-tableau td{padding: 8px 10px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top;}
+.citable-tableau thead th{font-weight: 700; color: var(--forest-deep); border-bottom-width: 2px; white-space: nowrap;}
+.citable-tableau tbody th{font-weight: 600; color: var(--forest-deep);}
+.citable-releve{margin: 10px 0 0; font-size: .85rem; line-height: 1.5; color: var(--text-muted);}
+.citable-boutons{display: flex; flex-wrap: nowrap; gap: 8px; margin-top: 12px; overflow-x: auto; align-items: center;}
+.citable-bouton{display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; flex: 0 0 auto; min-height: 40px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--ivory); color: var(--forest-deep); font: inherit; font-size: .88rem; font-weight: 600; cursor: pointer; transition: border-color .15s ease, background-color .15s ease;}
+.citable-bouton:hover{border-color: var(--forest-deep);}
+.citable-bouton:focus-visible{outline: 2px solid var(--forest-deep); outline-offset: 2px;}
+.citable-bouton[data-etat="fait"]{border-color: var(--forest-deep); background: var(--paper);}
+.citable-annonce{position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;}
+.citable-licence{margin: 6px 0 0; font-size: .78rem; color: var(--text-muted);}
+@media (prefers-reduced-motion: reduce){.citable-bouton{transition: none;}}

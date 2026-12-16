@@ -12,6 +12,8 @@ const duels: DuelC[] = intentions.intentions.flatMap((i) => ('paire' in i && i.p
 export const gabaritC: SiteC = {
   metasAuto: true,
   logo: ['Meilleur Vidéo', 'projecteur'],
+  // Bloc « source citable » (pilote du 16/12/2026) : pages les plus vues de la Search Console sur 28 jours.
+  citables: ['/videoprojecteur-epson', '/videoprojecteur-4k', '/videoprojecteur-plafond'],
   nav: [
     { href: '/meilleur-videoprojecteur', label: 'Tous les modèles' },
     { href: '/videoprojecteur-4k', label: '4K' },

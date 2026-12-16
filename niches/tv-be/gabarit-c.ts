@@ -79,6 +79,8 @@ function budget(slug: string, plafond: number, court: string, tuile: string, tit
 
 const gabaritFr: SiteC = {
   logo: ['Quelle TV ', 'choisir'],
+  // Bloc « source citable » (pilote du 16/12/2026) : pages les plus vues de la Search Console sur 28 jours.
+  citables: ['/tv-55-pouces', '/tv-85-pouces', '/tv-75-pouces'],
   nav: [
     { href: '/meilleure-tv', label: 'Toutes les TV' },
     { href: '/tv-55-pouces', label: '55 pouces' },
