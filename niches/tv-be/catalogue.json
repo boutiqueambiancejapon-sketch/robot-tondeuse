@@ -520,38 +520,6 @@
   ]
  },
  {
-  "id": "hisense-s7s-55",
-  "marque": "Hisense",
-  "modele": "S7S 55 pouces",
-  "categorie": "tv",
-  "caracteristiques": {
-   "serie": "S7S",
-   "taille_po": 55,
-   "diagonale_cm": 139.7,
-   "largeur_ecran_cm": 121.8,
-   "hauteur_ecran_cm": 68.5,
-   "techno": "qled",
-   "definition": "4K",
-   "annee": 2026,
-   "ambilight": null,
-   "reference": null,
-   "frequence_hz": null,
-   "luminosite_nits": null,
-   "hdmi21": null
-  },
-  "prix_eur": null,
-  "prix_lu_le": null,
-  "prix_source": null,
-  "asin": null,
-  "sources": [
-   {
-    "label": "Fiche Coolblue",
-    "url": "https://www.coolblue.be/fr/produit/979177/hisense-qled-55-s7s-2026.html",
-    "lu_le": "2026-12-16"
-   }
-  ]
- },
- {
   "id": "hisense-s7s-65",
   "marque": "Hisense",
   "modele": "S7S 65 pouces",
@@ -3982,6 +3950,38 @@
   ]
  },
  {
+  "id": "philips-oled761-55",
+  "marque": "Philips",
+  "modele": "OLED761 55 pouces",
+  "categorie": "tv",
+  "caracteristiques": {
+   "serie": "OLED761",
+   "taille_po": 55,
+   "diagonale_cm": 139.7,
+   "largeur_ecran_cm": 121.8,
+   "hauteur_ecran_cm": 68.5,
+   "techno": "oled",
+   "definition": "4K",
+   "annee": 2026,
+   "ambilight": "oui",
+   "reference": null,
+   "frequence_hz": null,
+   "luminosite_nits": null,
+   "hdmi21": null
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": null,
+  "sources": [
+   {
+    "label": "Fiche Coolblue",
+    "url": "https://www.coolblue.be/fr/produit/981666/philips-ambilight-55-oled761-2026.html",
+    "lu_le": "2026-12-16"
+   }
+  ]
+ },
+ {
   "id": "philips-oled761-65",
   "marque": "Philips",
   "modele": "OLED761 65 pouces",
@@ -4041,38 +4041,6 @@
    {
     "label": "Fiche Vanden Borre",
     "url": "https://www.vandenborre.be/fr/tv-lcd-led-oled/77oled761-12-2026",
-    "lu_le": "2026-12-16"
-   }
-  ]
- },
- {
-  "id": "philips-oled801-55",
-  "marque": "Philips",
-  "modele": "OLED801 55 pouces",
-  "categorie": "tv",
-  "caracteristiques": {
-   "serie": "OLED801",
-   "taille_po": 55,
-   "diagonale_cm": 139.7,
-   "largeur_ecran_cm": 121.8,
-   "hauteur_ecran_cm": 68.5,
-   "techno": "oled",
-   "definition": "4K",
-   "annee": 2026,
-   "ambilight": "oui",
-   "reference": "55OLED801/12",
-   "frequence_hz": 120,
-   "luminosite_nits": null,
-   "hdmi21": "oui"
-  },
-  "prix_eur": null,
-  "prix_lu_le": null,
-  "prix_source": null,
-  "asin": null,
-  "sources": [
-   {
-    "label": "Fiche Vanden Borre",
-    "url": "https://www.vandenborre.be/fr/tv-lcd-led-oled/55oled801-12",
     "lu_le": "2026-12-16"
    }
   ]
@@ -4536,38 +4504,6 @@
    {
     "label": "Fiche Coolblue",
     "url": "https://www.coolblue.be/fr/produit/978009/philips-led-40-pfs6050-2025.html",
-    "lu_le": "2026-12-16"
-   }
-  ]
- },
- {
-  "id": "philips-phs6050-24",
-  "marque": "Philips",
-  "modele": "PHS6050 24 pouces",
-  "categorie": "tv",
-  "caracteristiques": {
-   "serie": "PHS6050",
-   "taille_po": 24,
-   "diagonale_cm": 61.0,
-   "largeur_ecran_cm": 53.1,
-   "hauteur_ecran_cm": 29.9,
-   "techno": "led",
-   "definition": "HD",
-   "annee": 2025,
-   "ambilight": null,
-   "reference": null,
-   "frequence_hz": null,
-   "luminosite_nits": null,
-   "hdmi21": null
-  },
-  "prix_eur": null,
-  "prix_lu_le": null,
-  "prix_source": null,
-  "asin": null,
-  "sources": [
-   {
-    "label": "Fiche Coolblue",
-    "url": "https://www.coolblue.be/fr/produit/978006/philips-led-24-phs6050-2025.html",
     "lu_le": "2026-12-16"
    }
   ]
@@ -5354,6 +5290,11 @@
   "asin": null,
   "sources": [
    {
+    "label": "Fiche Coolblue",
+    "url": "https://www.coolblue.be/fr/produit/981664/philips-ambilight-85-pqs9001-2026.html",
+    "lu_le": "2026-12-16"
+   },
+   {
     "label": "Fiche Vanden Borre",
     "url": "https://www.vandenborre.be/fr/tv-lcd-led-oled/85pqs9001-12-2026",
     "lu_le": "2026-12-16"
@@ -5516,6 +5457,38 @@
    {
     "label": "Fiche Vanden Borre",
     "url": "https://www.vandenborre.be/fr/tv-lcd-led-oled/65pqs9081-12-2026",
+    "lu_le": "2026-12-16"
+   }
+  ]
+ },
+ {
+  "id": "philips-pus7001-43",
+  "marque": "Philips",
+  "modele": "PUS7001 43 pouces",
+  "categorie": "tv",
+  "caracteristiques": {
+   "serie": "PUS7001",
+   "taille_po": 43,
+   "diagonale_cm": 109.2,
+   "largeur_ecran_cm": 95.2,
+   "hauteur_ecran_cm": 53.5,
+   "techno": "led",
+   "definition": "4K",
+   "annee": 2026,
+   "ambilight": null,
+   "reference": null,
+   "frequence_hz": 50,
+   "luminosite_nits": null,
+   "hdmi21": null
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": null,
+  "sources": [
+   {
+    "label": "Fiche Coolblue",
+    "url": "https://www.coolblue.be/fr/produit/981640/philips-led-43-pus7001-2026.html",
     "lu_le": "2026-12-16"
    }
   ]
@@ -7759,6 +7732,38 @@
    {
     "label": "Fiche Coolblue",
     "url": "https://www.coolblue.be/fr/produit/978726/samsung-oled-65-s90h-2026.html",
+    "lu_le": "2026-12-16"
+   }
+  ]
+ },
+ {
+  "id": "samsung-s90h-77",
+  "marque": "Samsung",
+  "modele": "S90H 77 pouces",
+  "categorie": "tv",
+  "caracteristiques": {
+   "serie": "S90H",
+   "taille_po": 77,
+   "diagonale_cm": 195.6,
+   "largeur_ecran_cm": 170.5,
+   "hauteur_ecran_cm": 95.9,
+   "techno": "oled",
+   "definition": "4K",
+   "annee": 2026,
+   "ambilight": null,
+   "reference": null,
+   "frequence_hz": null,
+   "luminosite_nits": null,
+   "hdmi21": null
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": null,
+  "sources": [
+   {
+    "label": "Fiche Coolblue",
+    "url": "https://www.coolblue.be/fr/produit/978727/samsung-oled-77-s90h-2026.html",
     "lu_le": "2026-12-16"
    }
   ]

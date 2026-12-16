@@ -1,10 +1,10 @@
 {
- "releve": "2026-12-16T07:09Z",
+ "releve": "2026-12-16T15:09Z",
  "produits": {
   "benq-tk705i": {
    "fnac": {
-    "prix": 1298.88,
-    "url": "https://www.awin1.com/pclick.php?p=45438504947&a=1112904&m=12665",
+    "prix": 1299,
+    "url": "https://www.awin1.com/pclick.php?p=45436121960&a=1112904&m=12665",
     "nom": "Vidéoprojecteur Lifestyle DLP BenQ TK705i 4K UHD Gris",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/27/dc/b7/28826663/1505-1/tsp20261008152356/Videoprojecteur-Lifestyle-DLP-BenQ-TK705i-4K-UHD-Gris.jpg",
     "ean": "4718755096327",
@@ -40,12 +40,12 @@
   "benq-w2720i": {
    "fnac": {
     "prix": 1699,
-    "url": "https://www.awin1.com/pclick.php?p=45436121964&a=1112904&m=12665",
+    "url": "https://www.awin1.com/pclick.php?p=45438513809&a=1112904&m=12665",
     "nom": "Vidéoprojecteur LED BenQ W2720i 4K UHD Noir",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/7a/90/8d/26054778/1505-1/tsp20260611070700/Videoprojecteur-LED-BenQ-W2720i-4K-UHD-Noir.jpg",
     "ean": "4718755094507",
     "date": "2026-12-16",
-    "livraison": 0,
+    "livraison": 7.99,
     "stock": true
    }
   },
@@ -147,7 +147,7 @@
   },
   "valerion-visionmaster-pro2": {
    "fnac": {
-    "prix": 1798.99,
+    "prix": 1998.99,
     "url": "https://www.awin1.com/pclick.php?p=45438713987&a=1112904&m=12665",
     "nom": "Vidéoprojecteur Valerion VisionMaster Pro 2 Noir",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/ea/bb/ac/28097514/1505-1.jpg",
@@ -159,8 +159,8 @@
   },
   "xgimi-horizon-20": {
    "fnac": {
-    "prix": 1597.12,
-    "url": "https://www.awin1.com/pclick.php?p=45438717170&a=1112904&m=12665",
+    "prix": 1699,
+    "url": "https://www.awin1.com/pclick.php?p=45436233238&a=1112904&m=12665",
     "nom": "Vidéoprojecteur Xgimi Horizon 20 Gris et Noir",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/8e/b6/b7/28817038/1505-1/tsp20261209144700/Videoprojecteur-Xgimi-Horizon-20-Gris-et-Noir.jpg",
     "ean": "6935670509369",
@@ -195,7 +195,7 @@
   },
   "xgimi-mira": {
    "fnac": {
-    "prix": 1688.38,
+    "prix": 1698,
     "url": "https://www.awin1.com/pclick.php?p=45470220155&a=1112904&m=12665",
     "nom": "Vidéoprojecteur Xgimi Mira Laser 4K Gris",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/44/14/c6/29758532/1505-1/tsp20261117191337/Videoprojecteur-Xgimi-Mira-Laser-4K-Gris.jpg",
@@ -219,7 +219,7 @@
   },
   "xgimi-mogo-2-pro": {
    "fnac": {
-    "prix": 461.58,
+    "prix": 466.48,
     "url": "https://www.awin1.com/pclick.php?p=45438622903&a=1112904&m=12665",
     "nom": "Vidéoprojecteur Xgimi MoGo 2 Pro Bundle Gen 2 Noir",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/8d/b6/b7/28817037/1505-1/tsp20261211084852/Videoprojecteur-Xgimi-MoGo-2-Pro-Bundle-Gen-2-Noir.jpg",
