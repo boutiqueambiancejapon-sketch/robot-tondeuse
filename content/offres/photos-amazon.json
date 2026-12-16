@@ -1,5 +1,5 @@
 {
-  "releve": "2026-12-15T20:10Z",
+  "releve": "2026-12-16T20:10Z",
   "produits": {
     "mammotion-luba-3-awd-5000": {
       "asin": "B0GR8MRCYC",
@@ -237,7 +237,7 @@
       "image": "https://m.media-amazon.com/images/I/41vF3I50N7L._SL500_.jpg",
       "largeur": 500,
       "hauteur": 364,
-      "prix": 418.75
+      "prix": 391.61
     },
     "worx-landroid-vision-ai-l1300-wr213e": {
       "asin": "B0C4YRBKCY",
@@ -347,7 +347,7 @@
       "image": "https://m.media-amazon.com/images/I/314yDE9RcWL._SL500_.jpg",
       "largeur": 500,
       "hauteur": 378,
-      "prix": 804.97
+      "prix": 799.75
     },
     "gardena-smart-sileno-free-600": {
       "asin": "B0DMF6FZ1M",
@@ -488,7 +488,7 @@
       "image": "https://m.media-amazon.com/images/I/212DOVYRtFL._SL500_.jpg",
       "largeur": 500,
       "hauteur": 500,
-      "prix": 240.3
+      "prix": 259.25
     },
     "ecovacs-goat-o800-rtk": {
       "asin": "B0G57XY1TP",
@@ -554,7 +554,7 @@
       "image": "https://m.media-amazon.com/images/I/31tPUM8rjML._SL500_.jpg",
       "largeur": 500,
       "hauteur": 500,
-      "prix": 1399
+      "prix": 1021.27
     },
     "stiga-a-15v": {
       "asin": "B0GKGLKXXY",
@@ -617,7 +617,7 @@
       "image": "https://m.media-amazon.com/images/I/21ufySrur1L._SL500_.jpg",
       "largeur": 500,
       "hauteur": 500,
-      "prix": 1005.48
+      "prix": 1029.98
     },
     "mova-600-kit": {
       "asin": "B0DXFNG387",
@@ -697,7 +697,7 @@
       "image": "https://m.media-amazon.com/images/I/41iMcE9BeNL._SL500_.jpg",
       "largeur": 500,
       "hauteur": 500,
-      "prix": 512.89
+      "prix": 509.76
     },
     "einhell-freelexo-cam-plus-600": {
       "asin": "B0DCBVRY89",
@@ -708,7 +708,7 @@
     }
   },
   "veille": {
-    "releve": "2026-12-15T20:10Z",
+    "releve": "2026-12-16T20:10Z",
     "produits": {
       "eufy-e15": {
         "asin": "B0DRW11XCJ",
@@ -733,7 +733,7 @@
   "accessoires": {
     "version": 1,
     "trouve": "2026-12-13T20:10Z",
-    "releve": "2026-12-15T20:10Z",
+    "releve": "2026-12-16T20:10Z",
     "rubriques": {
       "abris": [
         {
@@ -1415,7 +1415,7 @@
       },
       "B0FXLPZ5KT": {
         "image": "https://m.media-amazon.com/images/I/31ZdBxouNeL._SL500_.jpg",
-        "prix": 134.65
+        "prix": 135.4
       },
       "B09ZPTZ7DG": {
         "image": "https://m.media-amazon.com/images/I/41cVMavAKCL._SL500_.jpg",
@@ -1427,7 +1427,7 @@
       },
       "B07FKPNH38": {
         "image": "https://m.media-amazon.com/images/I/31V89oUM89L._SL500_.jpg",
-        "prix": 51.3
+        "prix": 54
       },
       "B07JXYCLGV": {
         "image": "https://m.media-amazon.com/images/I/317OA11nizL._SL500_.jpg",
@@ -1435,7 +1435,7 @@
       },
       "B088C32FKW": {
         "image": "https://m.media-amazon.com/images/I/317AubpdEVL._SL500_.jpg",
-        "prix": 77.16
+        "prix": 79.04
       },
       "B09Y8YZ71B": {
         "image": "https://m.media-amazon.com/images/I/51UQ84eveqL._SL500_.jpg",
@@ -1487,11 +1487,11 @@
       },
       "B086Q5XGH7": {
         "image": "https://m.media-amazon.com/images/I/419ammn2hUL._SL500_.jpg",
-        "prix": 79.81
+        "prix": 139.91
       },
       "B086Q989F2": {
         "image": "https://m.media-amazon.com/images/I/41bB9hZhZ4L._SL500_.jpg",
-        "prix": 126.59
+        "prix": 111.16
       },
       "B0FNX4HWWT": {
         "image": "https://m.media-amazon.com/images/I/31aL9F7UozL._SL500_.jpg",
