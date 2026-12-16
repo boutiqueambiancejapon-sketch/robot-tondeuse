@@ -2,6 +2,13 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 16/12/2026, mercredi 6 h 30 (heure de Paris) — Sacha, Croissance QRT (tour promo hebdomadaire)
+
+- **Tour des marques** (en retard : celui du 09/12 n'avait pas été fait) : 16 boutiques lues le 16/12, 13 relevés de prix refaits. Aucun code vérifiable. Changements : Mova LiDAX Ultra 800 revenu à 949 € (599 € le 02/12), garage à 1 € avec 4 robots jusqu'au 27/12 ; Dreame annonce « jusqu'à 850 € » du 7 au 27/12, A3 AWD Pro 3500 en rupture ; Gardena sense 400 de nouveau en stock à 999,99 € ; Husqvarna lettre à 5 % (10 % avant) et location dès 41,99 €/mois ; Beatbot « jusqu'à 35 % » pour Noël, sans code lisible. Navimow, Mammotion, Stiga, Ecovacs inchangés.
+- `lib/promos.ts` daté du 16/12 (Worx, Yard Force, Wybot et Dolphin gardent leur ancienne date : pas relus). Contrôles : types OK, lint 0 erreur, 838 tests, construction OK, 0 lien sortant sur les pages code promo et Black Friday construites. Étiquette `sauvegarde-20261216-promos-hebdo`.
+- **Moteur produits** : le Luba 4 AWD a un prix français sur fr.mammotion.com le 16/12 : 2 799 € (3000F), 3 299 € (6000F), 3 999 € (12000F, rupture). Il peut entrer dans la base.
+- **Suite (Croissance)** : vérifier les pages en ligne au prochain passage ; tour suivant le 23/12 ; relire Dreame et Mova le 28/12 (fin des offres du 27/12).
+
 ## 15/12/2026, mardi 22 h 40 (heure de Paris) — Nina, Moteur produits (mission : hubs guides de la TV, FR /guides, NL /gidsen)
 
 - **Fait** : quelle-tv-choisir.be a `/guides` et welke-tv-kiezen.be `/gidsen`, avec 5 thèmes (FR choisir, comparer, usages, installer, prix ; NL kiezen, vergelijken, gebruik, installeren, prijs). Lien « Guides / Gidsen » dans le menu et colonne du pied, fil d'Ariane « Accueil / Guides / Thème » sur les pages rangées, hreflang FR ↔ NL pour l'index et chaque thème.
