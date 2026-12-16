@@ -1,5 +1,5 @@
 {
- "releve": "2026-12-16T03:08Z",
+ "releve": "2026-12-16T07:09Z",
  "produits": {
   "benq-tk705i": {
    "fnac": {
@@ -40,19 +40,19 @@
   "benq-w2720i": {
    "fnac": {
     "prix": 1699,
-    "url": "https://www.awin1.com/pclick.php?p=45438513809&a=1112904&m=12665",
+    "url": "https://www.awin1.com/pclick.php?p=45436121964&a=1112904&m=12665",
     "nom": "Vidéoprojecteur LED BenQ W2720i 4K UHD Noir",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/7a/90/8d/26054778/1505-1/tsp20260611070700/Videoprojecteur-LED-BenQ-W2720i-4K-UHD-Noir.jpg",
     "ean": "4718755094507",
     "date": "2026-12-16",
-    "livraison": 7.99,
+    "livraison": 0,
     "stock": true
    }
   },
   "epson-ef-61w": {
    "fnac": {
-    "prix": 499.99,
-    "url": "https://www.awin1.com/pclick.php?p=45436170629&a=1112904&m=12665",
+    "prix": 530.57,
+    "url": "https://www.awin1.com/pclick.php?p=45438578627&a=1112904&m=12665",
     "nom": "Vidéoprojecteur Portatif Epson Lifestudio Pop EF-61W Full HD Blanc diamant",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/c1/ce/b4/28626625/1505-1.jpg",
     "ean": "8715946741529",
@@ -159,8 +159,8 @@
   },
   "xgimi-horizon-20": {
    "fnac": {
-    "prix": 1299,
-    "url": "https://www.awin1.com/pclick.php?p=45436233238&a=1112904&m=12665",
+    "prix": 1597.12,
+    "url": "https://www.awin1.com/pclick.php?p=45438717170&a=1112904&m=12665",
     "nom": "Vidéoprojecteur Xgimi Horizon 20 Gris et Noir",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/8e/b6/b7/28817038/1505-1/tsp20261209144700/Videoprojecteur-Xgimi-Horizon-20-Gris-et-Noir.jpg",
     "ean": "6935670509369",
