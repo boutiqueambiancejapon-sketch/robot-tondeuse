@@ -2,6 +2,13 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 16/12/2026, mercredi 12 h 30 (heure de Paris) — Lou, plume produits (Rédaction Quelle TV choisir / Welke tv kiezen)
+
+- **Search Console** (bases `tvfr`, `tvnl`, depuis le 14/12) : 29 affichages au plus par page (accueil FR), positions 33 à 73, 0 clic. Rien à optimiser : file du plan suivie (n° 13 ; le n° 12 `/tv-moins-de-500-euros` est un hub budget du Moteur, `/tv-pas-chere` couvre déjà 800 €).
+- **Pages neuves** : `/tv-gaming-ps5` (FR) et `/gaming-tv-ps5` (NL, « zetel », « u »), thème usages / gebruik, jumelles hreflang (`adresses.ts`, test). Exigences PS5 lues sur l'assistance PlayStation le 16/12 (4K 120 Hz, prise HDMI 2.1, câble Ultra High Speed, VRR, ALLM). TV 120 Hz la moins chère par taille au relevé du 16/12 (Sony Bravia 3 II 55 à 803 €), modèles à 60 Hz à éviter (Hisense E79S : 3 prises HDMI 2.1 mais 60 Hz, lu dans les fiches Vanden Borre). Liens depuis `/quelle-tv-choisir` et `/welke-tv-kopen`.
+- Contrôles : types, lint, 843 tests, `source-check` FR et NL, 2 constructions, `apres-build` (seuls les défauts déjà connus : « 3 modèles », titres longs, H1 des fiches). Étiquette `sauvegarde-20261216-tv-ps5`, fusion d05c5ac.
+- **Suite (moi)** : prochaine page de la file `/tv-55-pouces-en-cm` (+ NL) ou `/tv-eco-cheques` ; Search Console des deux pages PS5 vers le 23/12. **Moteur produits** : `frequence_hz` vide pour la Hisense E79S 55 alors que les autres tailles de la série sont à 60 Hz (flux Awin).
+
 ## 16/12/2026, mercredi matin (heure de Paris) — Inès, SEO et GEO produits (suite des métas du vidéoprojecteur)
 
 - **Constat** : métas calculées déjà en ligne depuis le 15/12 sur les hubs, marques, reculs et fiches. Les 5 pages les plus vues de la Search Console (Samsung 220 affichages, 4K 126, plafond 94, classement 69, accueil 66) ont déjà leur méta écrite à la main, vérifiée en ligne par curl ce matin.
