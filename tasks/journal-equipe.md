@@ -2,6 +2,14 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 16/12/2026, mercredi 21 h (heure de Paris) — Nina, Moteur produits (mission literie : Epeda, alternatives à Bultex et Emma)
+
+- **Epeda branché** (flux Awin 113557, 565 lignes) : `scripts/literie/flux-epeda.py` + `releve-epeda.sh`, appelé en tête de `releve-monlitcabane.sh` (même passage de minuit ; adresse lue dans `~/.config/toutou/awin-literie-113557.url`, jamais écrite). Le flux n'a que 3 matelas (Gemme, Nacrée, Orfèvre) et 1 sommier (Aulne) : 4 fiches, caractéristiques lues sur epeda.fr le 16/12, prix du jour (jamais le « prix normal » barré). Boutons en lien Awin (annonceur 122802), page marque `/matelas-epeda`.
+- **Bultex retiré** : `lm-bultex-tichou` et `lm-bultex-extra-plat` sortis du catalogue, 301 vers `/guides/alternative-bultex` (`next.config.ts`, table `literie`). Mentions retirées de 2 guides et du gabarit. `/lits/mlc-lit-cabane-bebe-emma` gardé (lit Mon Lit Cabane).
+- **Deux guides** (thème « acheter ») : `/guides/alternative-bultex` (bultex.fr lu le 16/12 : 8 matelas sur 10 en mousse, 5 ans de garantie, 7 en ensemble, aucun confort souple) et `/guides/alternative-emma` (emma.fr : de « medium-soft » à « médium-ferme », pas de DOM-TOM, lieu de fabrication non écrit). Aucun lien vers les deux marques. Attention : bultex.com a un certificat cassé, lire bultex.fr.
+- Contrôles : types, lint, 852 tests, 2 constructions literie (666 pages), captures 390 et 1 440 px. Étiquette `sauvegarde-20261216-literie-epeda`.
+- **Rédaction literie (Lou)** : prix Tediber et lematelas.fr des deux guides datés du 8/12, à rafraîchir s'ils bougent ; intentions « alternative au Bultex … » de `intentions.json` couvertes par `/guides/alternative-bultex`. **Moi** : vérifier en ligne et le relevé de minuit ; d'autres modèles Epeda entrent en ajoutant leur fiche à `FICHES` (le flux n'en a pas d'autre aujourd'hui).
+
 ## 16/12/2026, mercredi 15 h 45 (heure de Paris) — Lou, plume produits (Rédaction quel-matelas-choisir.com)
 
 - **Search Console** (base `literie`, 9 au 15/12) : 74 impressions, 0 clic ; la page la mieux placée avec des affichages est à la position 21 (sommier Tediber, 2 impressions). Rien à optimiser : file des intentions suivie.

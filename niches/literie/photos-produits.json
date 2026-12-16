@@ -31,6 +31,42 @@
   "origine": "https://doolit.fr/wp-content/uploads/2022/02/main-1.jpg",
   "lu_le": "2026-12-08"
  },
+ "epeda-aulne": {
+  "src": "/images/literie/produits/epeda-aulne.webp",
+  "marchand": "Epeda",
+  "largeur": 800,
+  "hauteur": 615,
+  "origine": "https://dxm.dam.cofel.fr/api/wedia/dam/transform/qj4kecufsui9g9ftaidmqonoza/out.webp?t=resize&type=photo&uuid=qj4kecufsui9g9ftaidmqonoza&width=1920",
+  "origine_flux": "https://dxm.dam.cofel.fr/api/wedia/dam/transform/qj4kecufsui9g9ftaidmqonoza/out.webp?t=resize&type=photo&uuid=qj4kecufsui9g9ftaidmqonoza&width=1920",
+  "lu_le": "2026-12-16"
+ },
+ "epeda-gemme": {
+  "src": "/images/literie/produits/epeda-gemme.webp",
+  "marchand": "Epeda",
+  "largeur": 800,
+  "hauteur": 615,
+  "origine": "https://dxm.dam.cofel.fr/api/wedia/dam/transform/qj4kecufsui98bnk79n7s3e8ba/out.webp?t=resize&type=photo&uuid=qj4kecufsui98bnk79n7s3e8ba&width=1920",
+  "origine_flux": "https://dxm.dam.cofel.fr/api/wedia/dam/transform/qj4kecufsui98bnk79n7s3e8ba/out.webp?t=resize&type=photo&uuid=qj4kecufsui98bnk79n7s3e8ba&width=1920",
+  "lu_le": "2026-12-16"
+ },
+ "epeda-nacree": {
+  "src": "/images/literie/produits/epeda-nacree.webp",
+  "marchand": "Epeda",
+  "largeur": 800,
+  "hauteur": 615,
+  "origine": "https://dxm.dam.cofel.fr/api/wedia/dam/transform/qj4kecufsui988wpuzuwje7tch/out.webp?t=resize&type=photo&uuid=qj4kecufsui988wpuzuwje7tch&width=1920",
+  "origine_flux": "https://dxm.dam.cofel.fr/api/wedia/dam/transform/qj4kecufsui988wpuzuwje7tch/out.webp?t=resize&type=photo&uuid=qj4kecufsui988wpuzuwje7tch&width=1920",
+  "lu_le": "2026-12-16"
+ },
+ "epeda-orfevre": {
+  "src": "/images/literie/produits/epeda-orfevre.webp",
+  "marchand": "Epeda",
+  "largeur": 800,
+  "hauteur": 615,
+  "origine": "https://dxm.dam.cofel.fr/api/wedia/dam/transform/qj4kecufsui98t8mqn9ceigfah/out.webp?t=resize&type=photo&uuid=qj4kecufsui98t8mqn9ceigfah&width=1920",
+  "origine_flux": "https://dxm.dam.cofel.fr/api/wedia/dam/transform/qj4kecufsui98t8mqn9ceigfah/out.webp?t=resize&type=photo&uuid=qj4kecufsui98t8mqn9ceigfah&width=1920",
+  "lu_le": "2026-12-16"
+ },
  "lm-bebe-bamboo": {
   "src": "/images/literie/produits/lm-bebe-bamboo.webp",
   "marchand": "lematelas.fr",
@@ -45,22 +81,6 @@
   "largeur": 800,
   "hauteur": 800,
   "origine": "https://www.lematelas.fr/media/catalog/product/cache/5c7e3859af982a88fd31c3790df7c864/m/a/matelas_b_b_sans_substances_nocives_l_essentiel_fond_blanc_.jpg",
-  "lu_le": "2026-12-08"
- },
- "lm-bultex-extra-plat": {
-  "src": "/images/literie/produits/lm-bultex-extra-plat.webp",
-  "marchand": "lematelas.fr",
-  "largeur": 800,
-  "hauteur": 800,
-  "origine": "https://www.lematelas.fr/media/catalog/product/cache/5c7e3859af982a88fd31c3790df7c864/s/o/sommier_tapissier_extra_plat_bultex_9_cm_140x190.jpg",
-  "lu_le": "2026-12-08"
- },
- "lm-bultex-tichou": {
-  "src": "/images/literie/produits/lm-bultex-tichou.webp",
-  "marchand": "lematelas.fr",
-  "largeur": 800,
-  "hauteur": 800,
-  "origine": "https://www.lematelas.fr/media/catalog/product/cache/5c7e3859af982a88fd31c3790df7c864/m/a/matelas_b_b_bultex_nano_confort_ferme_tichou.jpg",
   "lu_le": "2026-12-08"
  },
  "lm-dunlopillo-lavande": {

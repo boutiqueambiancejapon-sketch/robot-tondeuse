@@ -28,7 +28,12 @@ const QRT = SITE === 'robot-tondeuse'
 
 // Redirections propres aux autres sites du moteur. Vidéoprojecteur (06/12/2026) : deux listes devenues des pages hub
 // (une intention, une page) ; l'ancienne adresse renvoie vers la nouvelle.
-const REDIRECTIONS_SITE: Record<string, { source: string; destination: string; permanent: true }[]> = {
+const REDIRECTIONS_SITE: Record<string, ({ source: string; destination: string } & ({ permanent: true } | { statusCode: 301 }))[]> = {
+  // Bultex a refusé l'affiliation (propriétaire, 16/12/2026) : ses deux fiches renvoient en 301 (demande du propriétaire) vers la page « Alternative à Bultex ».
+  literie: [
+    { source: '/matelas/lm-bultex-tichou', destination: '/guides/alternative-bultex', statusCode: 301 },
+    { source: '/sommiers/lm-bultex-extra-plat', destination: '/guides/alternative-bultex', statusCode: 301 },
+  ],
   videoprojecteur: [
     { source: '/videoprojecteur-films', destination: '/videoprojecteur-4k', permanent: true },
     { source: '/videoprojecteur-moins-de-1-metre', destination: '/videoprojecteur-ultra-courte-focale', permanent: true },

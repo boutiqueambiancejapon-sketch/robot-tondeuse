@@ -7,7 +7,7 @@
  * Modèle : Toutou Gourmet (~/Toutou/lib/go.ts).
  */
 // Marchands literie (08/12/2026) : liens simples par /go/ en attendant leur programme (niches/literie/marchands.ts).
-const PARTNERS = /^(www\.)?(awin1\.com|amazon\.fr|amazon\.com\.be|amzn\.to|amzn\.eu|lematelas\.fr|tediber\.com|doolit\.fr|monlitcabane\.com)$/i
+const PARTNERS = /^(www\.)?(awin1\.com|amazon\.fr|amazon\.com\.be|amzn\.to|amzn\.eu|lematelas\.fr|tediber\.com|doolit\.fr|monlitcabane\.com|epeda\.fr)$/i
 
 export function isPartner(url: string): boolean {
   try {

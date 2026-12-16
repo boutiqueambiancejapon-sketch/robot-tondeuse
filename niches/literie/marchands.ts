@@ -4,6 +4,8 @@
  * Chaque chiffre a sa source. Mon Lit Cabane : site illisible par nos outils (blocage Cloudflare) ; ses produits et prix
  * viennent des pages catalogue fournies par le propriétaire le 08/12/2026, ses conditions (essai, retour) restent à lire.
  */
+import awin from '@/content/offres/awin.json'
+
 export type Marchand = {
   id: string
   nom: string
@@ -75,6 +77,20 @@ export const MARCHANDS: Marchand[] = [
       return u.toString()
     },
     lu: false,
+  },
+  {
+    id: 'epeda',
+    nom: 'Epeda',
+    site: 'https://epeda.fr',
+    essai: { nuits: 101, detail: 'à domicile ; en cas de doute, Epeda organise le retour et récupère le matelas sans frais supplémentaires.', source: 'https://epeda.fr/garantie-serenite' },
+    retour: { gratuit: true, detail: 'Retour organisé par Epeda sur demande pendant les 101 nuits ; matelas récupéré sans frais supplémentaires.', source: 'https://epeda.fr/garantie-serenite', court: 'Retour gratuit pendant 101 nuits, matelas récupéré chez vous' },
+    garantie: { detail: '5 ans sur les matelas et sommiers : 2 ans de garantie légale de conformité et 3 ans de garantie commerciale.', source: 'https://epeda.fr/matelas-gemme' },
+    livraison: { detail: 'Livraison au pied du camion, dans la pièce de votre choix ou « tout inclus », selon l’option choisie.', source: 'https://epeda.fr/garantie-serenite' },
+    reprise: null,
+    programme: { reseau: 'Awin', taux: null, source: null, note: 'Flux produits Awin 113557 ouvert au propriétaire le 16/12/2026 ; liens partenaires par awin1.com.' },
+    // Lien partenaire Awin (annonceur 122802) vers l'adresse exacte de la fiche, comme Cdiscount et Fnac (lib/offres.ts).
+    affilie: (url) => `https://www.awin1.com/cread.php?awinmid=122802&awinaffid=${awin.affid}&ued=${encodeURIComponent(url)}`,
+    lu: true,
   },
 ]
 
