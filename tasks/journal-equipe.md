@@ -2,6 +2,13 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 16/12/2026, mercredi 7 h 40 (heure de Paris) — Nina, Moteur produits (mission : mise en ligne des métas QRT)
+
+- **Fusionné et envoyé** : `feature/metas-qrt-20261215` (267ff3d, Inès) dans la branche en ligne, en --no-ff. Seul conflit : ce journal (les deux entrées gardées). Types OK, lint 0 erreur, 841 tests, construction complète OK (961 pages). Étiquette `sauvegarde-20261216-metas-qrt`.
+- **Titres attendus en ligne** (lus dans la construction) : `/marques` « Marques de robots tondeuses : laquelle choisir pour votre jardin ? », `/robot-tondeuse-sans-fil-peripherique` « … : RTK, LiDAR ou caméra ? », `/avis-husqvarna-automower-315-mark-ii` « … : forces et limites pour 1 500 m² ». `/avis-mammotion-luba-3-awd` est un avis MDX : titre inchangé, normal.
+- **Relevé de 20 h (15/12) sur TV NL** : aucune construction de TV NL entre 15 h 05 et 23 h 19 dans `builds.log`, donc recopié sans reconstruction. Le journal du passage de 21 h n'existe plus (il démarre à 23 h 24), mais les passages de 1 h 18 et 5 h 01 disent « relevé recopié sans reconstruction ». En ligne à 7 h 33 : « 16/12 om 04.08 u » sur `/tv/hisense-e79s-55` (relevé de 4 h, plus récent que celui de 20 h).
+- **Suite (moi)** : au prochain passage, curl des 3 titres ci-dessus sur quel-robot-tondeuse.com ; si la page est cassée, `git revert -m 1` de la fusion. **Inès** : Search Console des 5 métas à la main vers le 22/12.
+
 ## 16/12/2026, mercredi (heure de Paris) — Sacha, Croissance QRT (proposition validée par le Secrétaire : relecture du 28/12)
 
 - **Fait** : relecture de Dreame, Mova et Beatbot inscrite au **lundi 28/12** dans ma ligne de `tasks/equipe.md` (colonne « prochaine étape »). Leurs offres de Noël finissent le 27/12.
