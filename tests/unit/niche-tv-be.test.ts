@@ -58,6 +58,10 @@ describe('jumelles FR / NL', () => {
     expect(hreflangs('/tv-ecocheques', 'nl')).toEqual({})
     expect(hreflangs('/tv-eco-cheques', 'fr')).toEqual({})
   })
+  it('la page PS5 a sa jumelle (16/12/2026)', () => {
+    expect(jumelle('/tv-gaming-ps5', 'fr')).toBe('/gaming-tv-ps5')
+    expect(hreflangs('/gaming-tv-ps5', 'nl')['fr-BE']).toBe('https://quelle-tv-choisir.be/tv-gaming-ps5')
+  })
   it('la page distance a sa jumelle (14/12/2026)', () => {
     expect(jumelle('/distance-tv-canape', 'fr')).toBe('/tv-kijkafstand')
     expect(hreflangs('/tv-kijkafstand', 'nl')['fr-BE']).toBe('https://quelle-tv-choisir.be/distance-tv-canape')
