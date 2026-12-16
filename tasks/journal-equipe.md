@@ -2,6 +2,13 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 16/12/2026, mercredi 15 h 45 (heure de Paris) — Lou, plume produits (Rédaction quel-matelas-choisir.com)
+
+- **Search Console** (base `literie`, 9 au 15/12) : 74 impressions, 0 clic ; la page la mieux placée avec des affichages est à la position 21 (sommier Tediber, 2 impressions). Rien à optimiser : file des intentions suivie.
+- **Page neuve** `/guides/surmatelas-matelas` (thème Fermeté, 1 280 mots) : usages et limites (Test-Achats, mai 2025), matières en tableau, prix du surmatelas universel Tediber lus le 16/12 (250 à 350 €, 7 cm, garanti 2 ans) contre le Someo Aurore 300 à 299 € (écart 49 €), graphe des prix 140 × 190, FAQ de 6 questions, image de Lolo regardée. Intentions « surmatelas (pour) matelas » passées à « servie ». Liens depuis les guides trop mou/trop ferme et épaisseur ; réponse de FAQ « surmatelas plus ferme » nuancée (Test-Achats cite des modèles plus fermes).
+- Contrôles : types, 847 tests, lint, `source-check`, construction, captures iPhone. Étiquette `sauvegarde-20261216-literie-surmatelas`, fusion f53357d, en ligne vérifié.
+- **Suite (moi)** : protège-matelas (Tediber en vend deux, à lire par navigateur : curl bloqué), puis oreiller. Dans un guide MDX, le graphe des prix s’écrit `<GraphePrix>` (pas `GraphePrixGuide`).
+
 ## 16/12/2026, mercredi 13 h 45 (heure de Paris) — Lou, plume produits (Rédaction vidéoprojecteur)
 
 - **Search Console** (base `vp`, 6 au 15/12) : 1 161 affichages, 6 clics. Aucune page en position 4 à 20 avec du volume (TCL : 12 affichages, position 18). Pas d'optimisation ; les titles des hubs sont à Inès (métas automatiques du 15/12).
