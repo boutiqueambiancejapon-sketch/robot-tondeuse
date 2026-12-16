@@ -1,5 +1,5 @@
 {
- "releve": "2026-12-15T23:06Z",
+ "releve": "2026-12-16T03:08Z",
  "produits": {
   "hisense-a59s-32": {
    "coolblue": {
@@ -9,7 +9,7 @@
     "nom": "Hisense QLED 32\" A59S",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1334478787",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -22,7 +22,7 @@
     "nom": "Hisense QLED 40\" A59S",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1797397611",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -35,7 +35,7 @@
     "nom": "Hisense QLED 50\" A59S",
     "image": "https://image.coolblue.nl/max/2048x2048/products/265469841",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -48,7 +48,7 @@
     "nom": "HISENSE Qled 4K 43 pouces 43E79S",
     "image": "https://image.vandenborre.be/WEB/images/products/hisense_43e79s-2026-_7615469_1.jpg",
     "ean": "6942351431000",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    },
@@ -59,7 +59,7 @@
     "nom": "Hisense QLED 43\" E79S",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1138463367",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -72,7 +72,7 @@
     "nom": "HISENSE QLED 4K 55 pouces 55E79S",
     "image": "https://image.vandenborre.be/WEB/images/products/hisense_55e79s-2026-_7615450_1.jpg",
     "ean": "6942351431383",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    },
@@ -83,20 +83,20 @@
     "nom": "Hisense QLED 55\" E79S",
     "image": "https://image.coolblue.nl/max/2048x2048/products/365433160",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
   },
   "hisense-e79s-65": {
    "vandenborre": {
-    "prix": 649.0,
+    "prix": 637.0,
     "url": "https://www.awin1.com/pclick.php?p=44715891972&a=1112904&m=12677",
     "url_nl": "https://www.awin1.com/cread.php?awinmid=12677&awinaffid=1112904&ued=https%3A%2F%2Fwww.vandenborre.be%2Flcd-led-oled-tv%2F65e79s",
     "nom": "HISENSE QLED 4K 65 pouces 65E79S",
     "image": "https://image.vandenborre.be/WEB/images/products/hisense_65e79s-2026-_7615442_1.jpg",
     "ean": "6942351431741",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    },
@@ -107,7 +107,7 @@
     "nom": "Hisense QLED 65\" E79S",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1765015481",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -120,7 +120,7 @@
     "nom": "HISENSE QLED 4K 75 pouces 75E79S",
     "image": "https://image.vandenborre.be/WEB/images/products/hisense_75e79s-2026-_7615434_1.jpg",
     "ean": "6942351431932",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    },
@@ -131,7 +131,7 @@
     "nom": "Hisense QLED 75\" E79S",
     "image": "https://image.coolblue.nl/max/2048x2048/products/939692823",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -144,7 +144,7 @@
     "nom": "HISENSE QLED 4K 85 pouces 85E79S",
     "image": "https://image.vandenborre.be/WEB/images/products/hisense_85e79s-2026-_7615426_1.jpg",
     "ean": "6942351432106",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    },
@@ -155,7 +155,7 @@
     "nom": "Hisense QLED 85\" E79S",
     "image": "https://image.coolblue.nl/max/2048x2048/products/28950715",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -168,7 +168,7 @@
     "nom": "Hisense QLED 43\" E79S PRO",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1333790391",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -181,7 +181,7 @@
     "nom": "Hisense QLED 50\" E79S PRO",
     "image": "https://image.coolblue.nl/max/2048x2048/products/7626794",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -194,7 +194,7 @@
     "nom": "Hisense QLED 55\" E79S PRO",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1514972588",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -207,7 +207,7 @@
     "nom": "Hisense QLED 65\" E79S PRO",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1405645404",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -220,7 +220,7 @@
     "nom": "HISENSE QLED 4K 75 pouces 75E79S Pro",
     "image": "https://image.vandenborre.be/WEB/images/products/hisense_75e79s-pro-2026-_7615493_1.jpg",
     "ean": "6942351433196",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    },
@@ -231,7 +231,7 @@
     "nom": "Hisense QLED 75\" E79S PRO",
     "image": "https://image.coolblue.nl/max/2048x2048/products/525079296",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -244,7 +244,7 @@
     "nom": "HISENSE QLED 4K 85-inch 85E79S Pro",
     "image": "https://image.vandenborre.be/WEB/images/products/hisense_85e79s-pro-2026-_7615485_1.jpg",
     "ean": "6942351436043",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    },
@@ -255,7 +255,7 @@
     "nom": "Hisense QLED 85\" E79S PRO",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1032435877",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -268,7 +268,7 @@
     "nom": "HISENSE QLED 4K 100 pouces 100E79S Pro",
     "image": "https://image.vandenborre.be/WEB/images/products/hisense_100e79s-pro-2026-_7615477_1.jpg",
     "ean": "6942351435879",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    },
@@ -279,7 +279,7 @@
     "nom": "Hisense QLED 100\" E79S PRO",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1312558836",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -292,7 +292,7 @@
     "nom": "Hisense QLED 55\" S7S",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1954529571",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -305,7 +305,7 @@
     "nom": "Hisense QLED 65\" S7S",
     "image": "https://image.coolblue.nl/max/2048x2048/products/812824855",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -318,7 +318,7 @@
     "nom": "Hisense ULED 50\" U79SE",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1093826047",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -331,7 +331,7 @@
     "nom": "Hisense ULED 55\" U79SE",
     "image": "https://image.coolblue.nl/max/2048x2048/products/295475319",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -344,7 +344,7 @@
     "nom": "Hisense ULED 65\" U79SE",
     "image": "https://image.coolblue.nl/max/2048x2048/products/340864870",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -357,7 +357,7 @@
     "nom": "Hisense ULED 75\" U79SE",
     "image": "https://image.coolblue.nl/max/2048x2048/products/224783524",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -370,7 +370,7 @@
     "nom": "Hisense ULED 85\" U79SE",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1344436168",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -383,7 +383,7 @@
     "nom": "Hisense ULED 100\" U79SE",
     "image": "https://image.coolblue.nl/max/2048x2048/products/69612335",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -396,7 +396,7 @@
     "nom": "Hisense ULED 55\" U79S PRO",
     "image": "https://image.coolblue.nl/max/2048x2048/products/205459611",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -409,7 +409,7 @@
     "nom": "Hisense ULED 65\" U79S PRO",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1185804625",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -422,7 +422,7 @@
     "nom": "Hisense ULED 75\" U79S PRO",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1145635285",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -435,7 +435,7 @@
     "nom": "Hisense ULED 85\" U79S PRO",
     "image": "https://image.coolblue.nl/max/2048x2048/products/118977272",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -448,7 +448,7 @@
     "nom": "Hisense ULED 100\" U79S PRO",
     "image": "https://image.coolblue.nl/max/2048x2048/products/287431479",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -461,7 +461,7 @@
     "nom": "Hisense RGB Mini-LED 55\" UR8S",
     "image": "https://image.coolblue.nl/max/2048x2048/products/567428640",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -474,7 +474,7 @@
     "nom": "Hisense RGB Mini-LED 65\" UR8S",
     "image": "https://image.coolblue.nl/max/2048x2048/products/990796667",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -487,7 +487,7 @@
     "nom": "Hisense RGB Mini-LED 75\" UR8S",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1277668503",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -500,7 +500,7 @@
     "nom": "Hisense RGB Mini-LED 85\" UR8S",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1462159162",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -513,7 +513,7 @@
     "nom": "Hisense RGB Mini-LED 100\" UR8S",
     "image": "https://image.coolblue.nl/max/2048x2048/products/846611099",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -526,7 +526,7 @@
     "nom": "Hisense RGB Mini-LED 65\" UR9S",
     "image": "https://image.coolblue.nl/max/2048x2048/products/381161288",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -539,7 +539,7 @@
     "nom": "Hisense RGB Mini-LED 75\" UR9S",
     "image": "https://image.coolblue.nl/max/2048x2048/products/891648274",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -552,7 +552,7 @@
     "nom": "Hisense RGB Mini-LED 85\" UR9S",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1908654897",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -565,7 +565,7 @@
     "nom": "JVC QLED 4K 43 POUCES LT-43FV850",
     "image": "https://image.vandenborre.be/WEB/images/products/jvc_lt-43fv850-qled_7680546_1.jpg",
     "ean": "4975769486012",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -578,7 +578,7 @@
     "nom": "JVC QLED 4K 55 POUCES LT-55FV850",
     "image": "https://image.vandenborre.be/WEB/images/products/jvc_lt-55fv850-qled_7691092_1.jpg",
     "ean": "4975769487033",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": false
    }
@@ -591,7 +591,7 @@
     "nom": "JVC QLED 4K 65 POUCES LT-65FV850",
     "image": "https://image.vandenborre.be/WEB/images/products/jvc_lt-65fv850-qled_7691084_1.jpg",
     "ean": "4975769487040",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -604,7 +604,7 @@
     "nom": "LG B6 OLED 4K 48-inch OLED48B68LA",
     "image": "https://image.vandenborre.be/WEB/images/products/lg_oled48b68la-2026-_7614721_1.jpg",
     "ean": "8806096768075",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    },
@@ -615,7 +615,7 @@
     "nom": "LG OLED 48\" B6",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1850747909",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -628,7 +628,7 @@
     "nom": "LG B6 OLED 4K 55-inch OLED55B68LA",
     "image": "https://image.vandenborre.be/WEB/images/products/lg_oled55b68la_7618298_1.jpg",
     "ean": "8806096767887",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -641,7 +641,7 @@
     "nom": "LG B6 OLED 4K 65 pouces OLED65B68LA",
     "image": "https://image.vandenborre.be/WEB/images/products/lg_oled65b68la-2026-_7618328_1.jpg",
     "ean": "8806096768051",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    },
@@ -652,7 +652,7 @@
     "nom": "LG OLED 65\" B6",
     "image": "https://image.coolblue.nl/max/2048x2048/products/661413055",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -665,7 +665,7 @@
     "nom": "LG OLED 77\" B6",
     "image": "https://image.coolblue.nl/max/2048x2048/products/661413055",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -678,7 +678,7 @@
     "nom": "LG 42\" OLED EVO C54 4K",
     "image": "https://image.coolblue.nl/max/2048x2048/products/2164842",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -691,7 +691,7 @@
     "nom": "LG 48\" OLED EVO C54 4K",
     "image": "https://image.coolblue.nl/max/2048x2048/products/2164862",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -704,7 +704,7 @@
     "nom": "LG C6 OLED evo 4K 42 pouces OLED42C67LA",
     "image": "https://image.vandenborre.be/WEB/images/products/lg_oled42c67la-2026-_7614276_1.jpg",
     "ean": "8806096732120",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    },
@@ -715,7 +715,7 @@
     "nom": "LG OLED EVO 42\" C6",
     "image": "https://image.coolblue.nl/max/2048x2048/products/495282155",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -728,7 +728,7 @@
     "nom": "LG C6 OLED evo 4K 48 POUCES OLED48C69LB",
     "image": "https://image.vandenborre.be/WEB/images/products/lg_oled48c69lb-2026-_7618344_1.jpg",
     "ean": "8806096732182",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    },
@@ -739,7 +739,7 @@
     "nom": "LG OLED EVO 48\" C6",
     "image": "https://image.coolblue.nl/max/2048x2048/products/371407214",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -752,7 +752,7 @@
     "nom": "LG C6 OLED evo 4K 55 POUCES OLED55C69LB",
     "image": "https://image.vandenborre.be/WEB/images/products/lg_oled55c69lb-2026-_7618352_1.jpg",
     "ean": "8806096685860",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    },
@@ -763,7 +763,7 @@
     "nom": "LG OLED EVO 55\" C6",
     "image": "https://image.coolblue.nl/max/2048x2048/products/371407214",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -776,7 +776,7 @@
     "nom": "LG C6 OLED evo 4K 65 POUCES OLED65C69LB",
     "image": "https://image.vandenborre.be/WEB/images/products/lg_oled65c69lb-2026-_7618360_1.jpg",
     "ean": "8806096686027",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    },
@@ -787,7 +787,7 @@
     "nom": "LG OLED EVO 65\" C6",
     "image": "https://image.coolblue.nl/max/2048x2048/products/949753893",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -800,7 +800,7 @@
     "nom": "LG C6 OLED evo 4k 77 pouces OLED77C69LB",
     "image": "https://image.vandenborre.be/WEB/images/products/lg_oled77c69lb-2026-_7614772_1.jpg",
     "ean": "8806096686195",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    },
@@ -811,7 +811,7 @@
     "nom": "LG OLED EVO 77\" C6",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1691326768",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -824,7 +824,7 @@
     "nom": "LG C6 OLED evo 4K 83 pouces OLED83C69LB",
     "image": "https://image.vandenborre.be/WEB/images/products/lg_oled83c69lb-2026-_7614705_1.jpg",
     "ean": "8806096746080",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    },
@@ -835,7 +835,7 @@
     "nom": "LG OLED EVO 83\" C6",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1691326768",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -848,7 +848,7 @@
     "nom": "LG 48\" OLED EVO G56 4K",
     "image": "https://image.coolblue.nl/max/2048x2048/products/2024172646",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -861,7 +861,7 @@
     "nom": "LG G6 OLED evo 4K 48 POUCES OLED48G69LS",
     "image": "https://image.vandenborre.be/WEB/images/products/lg_oled48g69ls-2026-_7618336_1.jpg",
     "ean": "8806096713563",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    },
@@ -872,7 +872,7 @@
     "nom": "LG OLED EVO 48\" G6",
     "image": "https://image.coolblue.nl/max/2048x2048/products/528471026",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -885,7 +885,7 @@
     "nom": "LG G6 OLED evo 4K 55 POUCES OLED55G69LS",
     "image": "https://image.vandenborre.be/WEB/images/products/lg_oled55g69ls-2026-_7618387_1.jpg",
     "ean": "8806096685952",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    },
@@ -896,7 +896,7 @@
     "nom": "LG OLED EVO 55\" G6",
     "image": "https://image.coolblue.nl/max/2048x2048/products/419775764",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -909,7 +909,7 @@
     "nom": "LG G6 OLED evo 4K 65 POUCES OLED65G67LW",
     "image": "https://image.vandenborre.be/WEB/images/products/lg_oled65g67lw-2026-_7618395_1.jpg",
     "ean": "8806096686096",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    },
@@ -920,7 +920,7 @@
     "nom": "LG OLED EVO 65\" G6",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1527097625",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -933,7 +933,7 @@
     "nom": "LG G6 OLED evo 4K 77 pouces OLED77G67LW",
     "image": "https://image.vandenborre.be/WEB/images/products/lg_oled77g67lw-2026-_7614756_1.jpg",
     "ean": "8806096686249",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    },
@@ -944,7 +944,7 @@
     "nom": "LG OLED EVO 77\" G6",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1527097625",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -957,7 +957,7 @@
     "nom": "LG G6 OLED evo 4K 83-inch OLED83G67LW",
     "image": "https://image.vandenborre.be/WEB/images/products/lg_oled83g67lw-2026-_7614683_1.jpg",
     "ean": "8806096767917",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    },
@@ -968,7 +968,7 @@
     "nom": "LG OLED EVO 83\" G6",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1527097625",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -981,7 +981,7 @@
     "nom": "LG Direct LED Full HD 43 pouces 43LB65006LA",
     "image": "https://image.vandenborre.be/WEB/images/products/lg_43lb65006la-2026-_7614578_1.jpg",
     "ean": "8806096806623",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -994,7 +994,7 @@
     "nom": "LG LED 32\" LR60006",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1811475130",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -1007,7 +1007,7 @@
     "nom": "LG Gallery QNED Mini-LED 4K 55 pouces 55LX7BLA",
     "image": "https://image.vandenborre.be/WEB/images/products/lg_55lx7bla-2026-_7614993_1.jpg",
     "ean": "8806096722688",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -1020,7 +1020,7 @@
     "nom": "LG Gallery QNED Mini-LED 4K 65-inch 65LX7BLA",
     "image": "https://image.vandenborre.be/WEB/images/products/lg_lg-65lx7bla-2026-_7614985_1.jpg",
     "ean": "8806096722695",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -1033,7 +1033,7 @@
     "nom": "LG RGB Mini-LED 50\" MRGB86",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1817872467",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -1046,7 +1046,7 @@
     "nom": "LG RGB Mini-LED 55\" MRGB86",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1817872467",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -1059,7 +1059,7 @@
     "nom": "LG RGB Mini-LED 65\" MRGB86",
     "image": "https://image.coolblue.nl/max/2048x2048/products/331850906",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -1072,7 +1072,7 @@
     "nom": "LG RGB Mini-LED 75\" MRGB86",
     "image": "https://image.coolblue.nl/max/2048x2048/products/708928245",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -1085,7 +1085,7 @@
     "nom": "LG Mini-RGB evo 4K 50 pouces 50MRGB88B9B",
     "image": "https://image.vandenborre.be/WEB/images/products/lg_50mrgb88b9b-2026-_7614551_5.jpg",
     "ean": "8806096713419",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -1098,7 +1098,7 @@
     "nom": "LG Mini-RGB evo 4K 55 pouces 55MRGB88B9B",
     "image": "https://image.vandenborre.be/WEB/images/products/lg_55mrgb88b9b-2026-_7614543_1.jpg",
     "ean": "8806096775493",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -1111,7 +1111,7 @@
     "nom": "LG Mini-RGB evo 4K 65 pouces 65MRGB88B9B",
     "image": "https://image.vandenborre.be/WEB/images/products/lg_65mrgb88b9b-2026-_7614497_1.jpg",
     "ean": "8806096725597",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -1124,7 +1124,7 @@
     "nom": "LG Mini-RGB evo 4K 75 pouces 75MRGB88B9B",
     "image": "https://image.vandenborre.be/WEB/images/products/lg_75mrgb88b9b-2026-_7614977_2.jpg",
     "ean": "8806096732243",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -1137,7 +1137,7 @@
     "nom": "LG Mini-RGB evo 4K 86 pouces 86MRGB88B9B",
     "image": "https://image.vandenborre.be/WEB/images/products/lg_86mrgb88b9b-2026-_7614837_1.jpg",
     "ean": "8806096733691",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -1150,7 +1150,7 @@
     "nom": "LG Micro RGB EVO 75\" MRGB96",
     "image": "https://image.coolblue.nl/max/2048x2048/products/726255342",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -1163,7 +1163,7 @@
     "nom": "LG Micro RGB EVO 86\" MRGB96",
     "image": "https://image.coolblue.nl/max/2048x2048/products/264110931",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -1176,7 +1176,7 @@
     "nom": "LG LED 50\" NU800",
     "image": "https://image.coolblue.nl/max/2048x2048/products/2128637703",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -1189,7 +1189,7 @@
     "nom": "LG LED 55\" NU800",
     "image": "https://image.coolblue.nl/max/2048x2048/products/2128637703",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -1202,7 +1202,7 @@
     "nom": "LG LED 65\" NU800",
     "image": "https://image.coolblue.nl/max/2048x2048/products/2128637703",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -1215,7 +1215,7 @@
     "nom": "LG LED 75\" NU800",
     "image": "https://image.coolblue.nl/max/2048x2048/products/757406595",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -1228,7 +1228,7 @@
     "nom": "LG LED 85\" NU800",
     "image": "https://image.coolblue.nl/max/2048x2048/products/757406595",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -1241,7 +1241,7 @@
     "nom": "LG LED 4K 43 pouces 43NU850B6LA",
     "image": "https://image.vandenborre.be/WEB/images/products/lg_43nu850b6la_7618247_1.jpg",
     "ean": "8806096738856",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -1254,7 +1254,7 @@
     "nom": "LG LED 4K 50 pouces 50NU850B6LA",
     "image": "https://image.vandenborre.be/WEB/images/products/lg_50nu850b6la_7618220_1.jpg",
     "ean": "8806096744680",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -1267,7 +1267,7 @@
     "nom": "LG Direct LED 4K 55 pouces 55NU850B6LA",
     "image": "https://image.vandenborre.be/WEB/images/products/lg_55nu850b6la_7618212_5.jpg",
     "ean": "8806096714850",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -1280,7 +1280,7 @@
     "nom": "LG LED 4K 65 pouces 65NU850B6LA",
     "image": "https://image.vandenborre.be/WEB/images/products/lg_65nu850b6la-2026-_7618476_1.jpg",
     "ean": "8806096704592",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -1293,7 +1293,7 @@
     "nom": "LG LED 4K 75 pouces 75NU850B6LA",
     "image": "https://image.vandenborre.be/WEB/images/products/lg_75nu850b6la-2026-_7618468_1.jpg",
     "ean": "8806096703243",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -1306,7 +1306,7 @@
     "nom": "LG LED 4K 85 pouces 85NU850B6LA",
     "image": "https://image.vandenborre.be/WEB/images/products/lg_85nu850b6la-2026-_7618441_1.jpg",
     "ean": "8806096716274",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -1319,7 +1319,7 @@
     "nom": "LG LED 4K 98 pouces 98NU900B6LB",
     "image": "https://image.vandenborre.be/WEB/images/products/lg_98nu900b6lb-2026-_7614780_1.jpg",
     "ean": "8806096843246",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    },
@@ -1330,7 +1330,7 @@
     "nom": "LG LED 98\" NU900",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1181391535",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -1343,7 +1343,7 @@
     "nom": "LG Mini-LED 75\" QNED70",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1324959692",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -1356,7 +1356,7 @@
     "nom": "LG Mini-LED 85\" QNED70",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1002120489",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -1369,7 +1369,7 @@
     "nom": "LG Mini-LED 43\" QNED71",
     "image": "https://image.coolblue.nl/max/2048x2048/products/480737317",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -1382,7 +1382,7 @@
     "nom": "LG Mini-LED 50\" QNED71",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1631735309",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -1395,7 +1395,7 @@
     "nom": "LG Mini-LED 55\" QNED71",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1631735309",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -1408,7 +1408,7 @@
     "nom": "LG Mini-LED 65\" QNED71",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1631735309",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -1421,7 +1421,7 @@
     "nom": "LG QNED Mini-LED 4K 43 pouces 43QNED72B6B",
     "image": "https://image.vandenborre.be/WEB/images/products/lg_43qned72b6b_7618263_1.jpg",
     "ean": "8806096729526",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -1434,7 +1434,7 @@
     "nom": "LG QNED Mini-LED 4K 50-inch 50QNED72B6B",
     "image": "https://image.vandenborre.be/WEB/images/products/lg_50qned72b6b_7618271_1.jpg",
     "ean": "8806096729687",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -1447,7 +1447,7 @@
     "nom": "LG QNED Mini-LED 4K 55 pouces 55QNED72B6B",
     "image": "https://image.vandenborre.be/WEB/images/products/lg_55qned72b6b-2026-_7618433_1.jpg",
     "ean": "8806096717516",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -1460,7 +1460,7 @@
     "nom": "LG QNED Mini-LED 4K 65 pouces 65QNED72B6B",
     "image": "https://image.vandenborre.be/WEB/images/products/lg_65qned72b6b-2026-_7618425_1.jpg",
     "ean": "8806096732038",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -1473,7 +1473,7 @@
     "nom": "LG QNED Mini-LED 4K 75 pouces 75QNED72B6A",
     "image": "https://image.vandenborre.be/WEB/images/products/lg_75qned72b6a-2026-_7618417_1.jpg",
     "ean": "8806096729571",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -1486,7 +1486,7 @@
     "nom": "LG QNED Mini-LED 4K 85 pouces 85QNED72B6A",
     "image": "https://image.vandenborre.be/WEB/images/products/lg_85qned72b6a-2026-_7614810_1.jpg",
     "ean": "8806096732069",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -1499,7 +1499,7 @@
     "nom": "LG 43\" QNED82 4K",
     "image": "https://image.coolblue.nl/max/2048x2048/products/2163642",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -1512,7 +1512,7 @@
     "nom": "LG 50\" QNED82 4K",
     "image": "https://image.coolblue.nl/max/2048x2048/products/2163642",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -1525,7 +1525,7 @@
     "nom": "LG 55\" QNED82 4K",
     "image": "https://image.coolblue.nl/max/2048x2048/products/2163642",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -1538,7 +1538,7 @@
     "nom": "LG QNED evo Mini-LED 4K 55 pouces 55QNED83B6",
     "image": "https://image.vandenborre.be/WEB/images/products/lg_55qned83b6-2026-_7614535_1.jpg",
     "ean": "8806096702888",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -1551,7 +1551,7 @@
     "nom": "LG QNED Mini-LED 4K 65 pouces 65QNED83B6",
     "image": "https://image.vandenborre.be/WEB/images/products/lg_65qned83b6-2026-_7614489_1.jpg",
     "ean": "8806096735466",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -1564,7 +1564,7 @@
     "nom": "LG QNED evo Mini-LED 4K 75 pouces 75QNED83B6",
     "image": "https://image.vandenborre.be/WEB/images/products/lg_lg-75qned83b6-2026-_7614969_1.jpg",
     "ean": "8806096778845",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -1577,7 +1577,7 @@
     "nom": "LG QNED evo Mini-LED 4K 85 pouces 85QNED83B6A",
     "image": "https://image.vandenborre.be/WEB/images/products/lg_85qned83b6-2026-_7614934_1.jpg",
     "ean": "8806096779286",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -1590,7 +1590,7 @@
     "nom": "LG Mini-LED 50\" QNED85",
     "image": "https://image.coolblue.nl/max/2048x2048/products/546013549",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -1603,7 +1603,7 @@
     "nom": "LG Mini-LED 55\" QNED85",
     "image": "https://image.coolblue.nl/max/2048x2048/products/546013549",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -1616,7 +1616,7 @@
     "nom": "LG Mini-LED 65\" QNED85",
     "image": "https://image.coolblue.nl/max/2048x2048/products/2054971779",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -1629,7 +1629,7 @@
     "nom": "LG Mini-LED 75\" QNED85",
     "image": "https://image.coolblue.nl/max/2048x2048/products/2054971779",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -1642,7 +1642,7 @@
     "nom": "LG Mini-LED 86\" QNED85",
     "image": "https://image.coolblue.nl/max/2048x2048/products/2054971779",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -1655,7 +1655,7 @@
     "nom": "LG 55\" QNED86 EVO 4K",
     "image": "https://image.coolblue.nl/max/2048x2048/products/2164057",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -1668,7 +1668,7 @@
     "nom": "LG QNED evo Mini-LED 4K 55 pouces 55QNED86B6",
     "image": "https://image.vandenborre.be/WEB/images/products/lg_55qned86b6-2026-_7614519_1.jpg",
     "ean": "8806096694138",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -1681,7 +1681,7 @@
     "nom": "LG QNED evo Mini-LED 4K 65 pouces 65QNED86B6",
     "image": "https://image.vandenborre.be/WEB/images/products/lg_65qned86b6-2026-_7614470_1.jpg",
     "ean": "8806096694800",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -1694,7 +1694,7 @@
     "nom": "LG QNED evo Mini-LED 4K 75 pouces 75QNED86B6",
     "image": "https://image.vandenborre.be/WEB/images/products/lg_lg-75qned86b6-2026-_7614950_1.jpg",
     "ean": "8806096700280",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -1707,7 +1707,7 @@
     "nom": "LG QNED evo Mini-LED 4K 86 pouces 86QNED86B6",
     "image": "https://image.vandenborre.be/WEB/images/products/lg_86qned86b6-2026-_7614829_1.jpg",
     "ean": "8806096704479",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -1720,7 +1720,7 @@
     "nom": "LG QNED evo Mini-LED 4K 100 pouces 100QNED87B6",
     "image": "https://image.vandenborre.be/WEB/images/products/lg_100qned87b6-2026-_7614802_1.jpg",
     "ean": "8806096665541",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -1733,7 +1733,7 @@
     "nom": "LG 55\" QNED93 EVO 4K",
     "image": "https://image.coolblue.nl/max/2048x2048/products/2177324",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -1746,7 +1746,7 @@
     "nom": "LG Mini-LED 55\" QNED93",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1307469354",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -1759,7 +1759,7 @@
     "nom": "LG Mini-LED 65\" QNED93",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1307469354",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -1772,7 +1772,7 @@
     "nom": "LG Mini-LED 75\" QNED93",
     "image": "https://image.coolblue.nl/max/2048x2048/products/143383647",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -1785,7 +1785,7 @@
     "nom": "LG LED StanbyME2 27\"",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1981148059",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -1798,7 +1798,7 @@
     "nom": "LG W6 Wallpaper OLED evo 4K 77 pouces OLED77W69LA",
     "image": "https://image.vandenborre.be/WEB/images/products/lg_oled77w69la-2026-_7614748_1.jpg",
     "ean": "8806096835456",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -1811,7 +1811,7 @@
     "nom": "LG W6 Wallpaper OLED evo 4K 83 pouces OLED83W69LA",
     "image": "https://image.vandenborre.be/WEB/images/products/lg_oled83w69la-2026-_7614675_1.jpg",
     "ean": "8806096835869",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -1824,7 +1824,7 @@
     "nom": "Philips Ambilight 65\" OLED761",
     "image": "https://image.coolblue.nl/max/2048x2048/products/76118751",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -1837,7 +1837,7 @@
     "nom": "PHILIPS Ambilight OLED 4K 77 pouces 77OLED761/12",
     "image": "https://image.vandenborre.be/WEB/images/products/philips_77oled761-12-2026-_7610866_1.jpg",
     "ean": "8718863052150",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -1850,7 +1850,7 @@
     "nom": "PHILIPS Ambilight OLED 4K 55-inch 55OLED801/12",
     "image": "https://image.vandenborre.be/WEB/images/products/philips_55oled801-12-2026-_7600089_1.jpg",
     "ean": "8718863056172",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -1863,7 +1863,7 @@
     "nom": "PHILIPS Ambilight OLED 4K 65-inch 65OLED801/12",
     "image": "https://image.vandenborre.be/WEB/images/products/philips_65oled801-12-2026-_7600046_1.jpg",
     "ean": "8718863056189",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -1876,7 +1876,7 @@
     "nom": "Philips Ambilight 42\" OLED811",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1174225172",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -1889,7 +1889,7 @@
     "nom": "PHILIPS Ambilight OLED 4K 48 pouces 48OLED811/12",
     "image": "https://image.vandenborre.be/WEB/images/products/philips_48oled811-12-2026-_7611099_8.jpg",
     "ean": "8718863051979",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    },
@@ -1900,7 +1900,7 @@
     "nom": "Philips Ambilight 48\" OLED811",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1174225172",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -1913,7 +1913,7 @@
     "nom": "PHILIPS Ambilight OLED 4K 77 pouces 77OLED811/12",
     "image": "https://image.vandenborre.be/WEB/images/products/philips_77oled811-12-2026-_7610858_1.jpg",
     "ean": "8718863052167",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    },
@@ -1924,7 +1924,7 @@
     "nom": "Philips Ambilight 77\" OLED811",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1357417610",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -1937,7 +1937,7 @@
     "nom": "PHILIPS AMBILIGHT OLED 4K 65 POUCES 65OLED850/12",
     "image": "https://image.vandenborre.be/WEB/images/products/philips_65oled850-12-2025-_7684851_8.jpg",
     "ean": "8718863046715",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": false
    }
@@ -1950,7 +1950,7 @@
     "nom": "PHILIPS AMBILIGHT OLED 4K 55 POUCES 55OLED851/12",
     "image": "https://image.vandenborre.be/WEB/images/products/philips_55oled851-12-2026-_7611021_1.jpg",
     "ean": "8718863052068",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -1963,7 +1963,7 @@
     "nom": "PHILIPS Ambilight OLED 4K 65 pouces 65OLED851/12",
     "image": "https://image.vandenborre.be/WEB/images/products/philips_65oled851-12-2026-_7610955_1.jpg",
     "ean": "8718863052129",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -1976,7 +1976,7 @@
     "nom": "PHILIPS Ambilight OLED plus 4K 48 pouces 48OLED911/12",
     "image": "https://image.vandenborre.be/WEB/images/products/philips_48oled911-12-2026-_7611080_1.jpg",
     "ean": "8718863052006",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -1989,7 +1989,7 @@
     "nom": "PHILIPS Ambilight OLED plus 4K 55 pouces 55OLED911/12",
     "image": "https://image.vandenborre.be/WEB/images/products/philips_55oled911-12-2026-_7611013_1.jpg",
     "ean": "8718863052075",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -2002,7 +2002,7 @@
     "nom": "PHILIPS Ambilight OLED plus 4K 65 pouces 65OLED911/12",
     "image": "https://image.vandenborre.be/WEB/images/products/philips_65oled911-12-2026-_7610947_1.jpg",
     "ean": "8718863052136",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -2015,7 +2015,7 @@
     "nom": "PHILIPS Ambilight OLED plus 4K 65 pouces 65OLED951/12",
     "image": "https://image.vandenborre.be/WEB/images/products/philips_65oled951-12-2026-_7610939_1.jpg",
     "ean": "8718863052143",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -2028,7 +2028,7 @@
     "nom": "PHILIPS Ambilight OLED 4K 77 pouces 77OLED951/12",
     "image": "https://image.vandenborre.be/WEB/images/products/philips_77oled951-12-2026-_7610823_1.jpg",
     "ean": "8718863052198",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    },
@@ -2039,7 +2039,7 @@
     "nom": "Philips Ambilight 77\" OLED951",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1959763250",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -2052,7 +2052,7 @@
     "nom": "Philips LED 32\" PFS6050",
     "image": "https://image.coolblue.nl/max/2048x2048/products/857606896",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -2065,7 +2065,7 @@
     "nom": "Philips LED 40\" PFS6050",
     "image": "https://image.coolblue.nl/max/2048x2048/products/857606896",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -2078,7 +2078,7 @@
     "nom": "Philips LED 24\" PHS6050",
     "image": "https://image.coolblue.nl/max/2048x2048/products/857606896",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -2091,7 +2091,7 @@
     "nom": "Philips LED 32\" PHS6050",
     "image": "https://image.coolblue.nl/max/2048x2048/products/857606896",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -2104,7 +2104,7 @@
     "nom": "Philips Ambilight 32\" PQS6901",
     "image": "https://image.coolblue.nl/max/2048x2048/products/152049455",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -2117,7 +2117,7 @@
     "nom": "PHILIPS AMBILIGHT QLED FULL HD 40 POUCES 40PQS6901/12",
     "image": "https://image.vandenborre.be/WEB/images/products/philips_40pqs6901-12-2026-_7619634_7.jpg",
     "ean": "8718863051597",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    },
@@ -2128,7 +2128,7 @@
     "nom": "Philips Ambilight 40\" PQS6901",
     "image": "https://image.coolblue.nl/max/2048x2048/products/527865519",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -2141,7 +2141,7 @@
     "nom": "PHILIPS QLED 4K 43 pouces 43PQS7801/12",
     "image": "https://image.vandenborre.be/WEB/images/products/philips_43pqs7801-12-2026-_7611129_1.jpg",
     "ean": "8718863051658",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -2154,7 +2154,7 @@
     "nom": "PHILIPS QLED 4K 50 POUCES 50PQS7801/12",
     "image": "https://image.vandenborre.be/WEB/images/products/philips_50pqs7801-12-2026-_7611072_1.jpg",
     "ean": "8718863051665",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    },
@@ -2165,7 +2165,7 @@
     "nom": "Philips QLED 50\" PQS7801",
     "image": "https://image.coolblue.nl/max/2048x2048/products/804985977",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -2178,7 +2178,7 @@
     "nom": "PHILIPS QLED 4K 55 pouces 55PQS7801/12",
     "image": "https://image.vandenborre.be/WEB/images/products/philips_55pqs7801-12-2026-_7611005_1.jpg",
     "ean": "8718863051672",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -2191,7 +2191,7 @@
     "nom": "PHILIPS QLED 4K 65 pouces 65PQS7801/12",
     "image": "https://image.vandenborre.be/WEB/images/products/philips_65pqs7801-12-2026-_7610920_1.jpg",
     "ean": "8718863051689",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    },
@@ -2202,7 +2202,7 @@
     "nom": "Philips QLED 65\" PQS7801",
     "image": "https://image.coolblue.nl/max/2048x2048/products/804985977",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -2215,7 +2215,7 @@
     "nom": "PHILIPS QLED 4K 75 POUCES 75PQS7801/12",
     "image": "https://image.vandenborre.be/WEB/images/products/philips_75pqs7801-12-2026-_7610890_1.jpg",
     "ean": "8718863051696",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -2228,7 +2228,7 @@
     "nom": "Philips Ambilight 43\" PQS8501",
     "image": "https://image.coolblue.nl/max/2048x2048/products/358564205",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -2241,7 +2241,7 @@
     "nom": "Philips Ambilight 50\" PQS8501",
     "image": "https://image.coolblue.nl/max/2048x2048/products/358564205",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -2254,7 +2254,7 @@
     "nom": "Philips Ambilight 55\" PQS8501",
     "image": "https://image.coolblue.nl/max/2048x2048/products/358564205",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -2267,7 +2267,7 @@
     "nom": "Philips Ambilight 65\" PQS8501",
     "image": "https://image.coolblue.nl/max/2048x2048/products/358564205",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -2280,7 +2280,7 @@
     "nom": "PHILIPS Ambilight QLED 4K 43 pouces 43PQS8601/12",
     "image": "https://image.vandenborre.be/WEB/images/products/philips_43pqs8601-12-2026-_7611110_1.jpg",
     "ean": "8718863052747",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -2293,7 +2293,7 @@
     "nom": "PHILIPS Ambilight QLED 4K 50 pouces 50PQS8601/12",
     "image": "https://image.vandenborre.be/WEB/images/products/philips_50pqs8601-12-2026-_7611064_1.jpg",
     "ean": "8718863052754",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -2306,7 +2306,7 @@
     "nom": "PHILIPS Ambilight QLED 4K 55 pouces 55PQS8601/12",
     "image": "https://image.vandenborre.be/WEB/images/products/philips_55pqs8601-12-2026-_7610998_1.jpg",
     "ean": "8718863052761",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -2319,7 +2319,7 @@
     "nom": "PHILIPS Ambilight QLED 4K 65 pouces 65PQS8601/12",
     "image": "https://image.vandenborre.be/WEB/images/products/philips_65pqs8601-12-2026-_7610912_1.jpg",
     "ean": "8718863052778",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -2332,7 +2332,7 @@
     "nom": "PHILIPS Ambilight QLED 4K 75 pouces 75PQS8601/12",
     "image": "https://image.vandenborre.be/WEB/images/products/philips_75pqs8601-12-2026-_7610882_3.jpg",
     "ean": "8718863052785",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -2345,7 +2345,7 @@
     "nom": "PHILIPS Ambilight QLED 4K 65 pouces 65PQS8651/12",
     "image": "https://image.vandenborre.be/WEB/images/products/philips_65pqs8651-12-2026-_7600011_1.jpg",
     "ean": "8718863052914",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -2358,7 +2358,7 @@
     "nom": "Philips Ambilight 43\" PQS9001",
     "image": "https://image.coolblue.nl/max/2048x2048/products/508380010",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -2371,7 +2371,7 @@
     "nom": "Philips Ambilight 50\" PQS9001",
     "image": "https://image.coolblue.nl/max/2048x2048/products/508380010",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -2384,7 +2384,7 @@
     "nom": "Philips Ambilight 55\" PQS9001",
     "image": "https://image.coolblue.nl/max/2048x2048/products/508380010",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -2397,7 +2397,7 @@
     "nom": "Philips Ambilight 65\" PQS9001",
     "image": "https://image.coolblue.nl/max/2048x2048/products/508380010",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -2410,7 +2410,7 @@
     "nom": "PHILIPS THE ONE AMBILIGHT QLED 4K 75 POUCES 75PQS9001/12",
     "image": "https://image.vandenborre.be/WEB/images/products/philips_75pqs9001-12-2026-_7610874_1.jpg",
     "ean": "8718863051818",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": false
    },
@@ -2421,7 +2421,7 @@
     "nom": "Philips Ambilight 75\" PQS9001",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1498399536",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -2434,7 +2434,7 @@
     "nom": "PHILIPS THE ONE AMBILIGHT QLED 4K 85 POUCES 85PQS9001/12",
     "image": "https://image.vandenborre.be/WEB/images/products/philips_85pqs9001-12-2026-_7610793_1.jpg",
     "ean": "8718863051825",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": false
    }
@@ -2447,7 +2447,7 @@
     "nom": "Philips Ambilight 100\" PQS9001",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1982339169",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -2460,7 +2460,7 @@
     "nom": "PHILIPS THE ONE AMBILIGHT QLED 4K 43-POUCES 43PQS9081/12",
     "image": "https://image.vandenborre.be/WEB/images/products/philips_43pqs9081-12-2026-_7611102_1.jpg",
     "ean": "8718863051900",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -2473,7 +2473,7 @@
     "nom": "PHILIPS THE ONE AMBILIGHT QLED 4K 50 POUCES 50PQS9081/12",
     "image": "https://image.vandenborre.be/WEB/images/products/philips_50pqs9081-12-2026-_7611056_1.jpg",
     "ean": "8718863051917",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -2486,7 +2486,7 @@
     "nom": "PHILIPS THE ONE AMBILIGHT QLED 55 POUCES 55PQS9081/12",
     "image": "https://image.vandenborre.be/WEB/images/products/philips_55pqs9081-12-2026-_7610971_1.jpg",
     "ean": "8718863051924",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -2499,21 +2499,8 @@
     "nom": "PHILIPS THE ONE AMBILIGHT QLED 4K 65 POUCES 65PQS9081/12",
     "image": "https://image.vandenborre.be/WEB/images/products/philips_65pqs9081-12-2026-_7610904_1.jpg",
     "ean": "8718863051931",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
-    "stock": true
-   }
-  },
-  "philips-pus7001-43": {
-   "coolblue": {
-    "prix": 314.0,
-    "url": "https://www.awin1.com/pclick.php?p=45359631284&a=1112904&m=85165",
-    "url_nl": "https://www.awin1.com/cread.php?awinmid=85165&awinaffid=1112904&ued=https%3A%2F%2Fwww.coolblue.be%2Fnl%2Fproduct%2F981640%2Fphilips-led-43-pus7001-2026.html",
-    "nom": "Philips LED 43\" PUS7001",
-    "image": "https://image.coolblue.nl/max/2048x2048/products/614633045",
-    "ean": null,
-    "date": "2026-12-15",
-    "livraison": 0.0,
     "stock": true
    }
   },
@@ -2525,7 +2512,7 @@
     "nom": "Philips LED 50\" PUS7001",
     "image": "https://image.coolblue.nl/max/2048x2048/products/985283197",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -2538,7 +2525,7 @@
     "nom": "Philips LED 65\" PUS7001",
     "image": "https://image.coolblue.nl/max/2048x2048/products/985283197",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -2551,7 +2538,7 @@
     "nom": "Philips LED 75\" PUS7001",
     "image": "https://image.coolblue.nl/max/2048x2048/products/985283197",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -2564,7 +2551,7 @@
     "nom": "Philips Ambilight 43\" PUS8001",
     "image": "https://image.coolblue.nl/max/2048x2048/products/2042372708",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -2577,7 +2564,7 @@
     "nom": "Philips Ambilight 50\" PUS8001",
     "image": "https://image.coolblue.nl/max/2048x2048/products/2042372708",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -2590,7 +2577,7 @@
     "nom": "Philips Ambilight 55\" PUS8001",
     "image": "https://image.coolblue.nl/max/2048x2048/products/2042372708",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -2603,7 +2590,7 @@
     "nom": "Philips Ambilight 65\" PUS8001",
     "image": "https://image.coolblue.nl/max/2048x2048/products/2042372708",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -2616,7 +2603,7 @@
     "nom": "Samsung 32\" Full HD F6000F",
     "image": "https://image.coolblue.nl/max/2048x2048/products/811665310",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -2629,7 +2616,7 @@
     "nom": "Samsung 40\" Full HD F6000F",
     "image": "https://image.coolblue.nl/max/2048x2048/products/2203923",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -2642,7 +2629,7 @@
     "nom": "SAMSUNG Mini LED 4K 85 pouces UE85M70HAUXXN",
     "image": "https://image.vandenborre.be/WEB/images/products/samsung_mini-led-4k-85-m72h-2026_7615906_1.jpg",
     "ean": "8806097974017",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -2655,7 +2642,7 @@
     "nom": "SAMSUNG Mini LED 4K 43 pouces UE43M72HAUXXN",
     "image": "https://image.vandenborre.be/WEB/images/products/samsung_ue43m72hauxxn-2026-_7615841_1.jpg",
     "ean": "8806099134426",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -2668,7 +2655,7 @@
     "nom": "SAMSUNG Mini LED 4K 50 pouces UE50M72HAUXXN",
     "image": "https://image.vandenborre.be/WEB/images/products/samsung_ue50m72hauxxn-2026-_7615868_1.jpg",
     "ean": "8806099134556",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -2681,7 +2668,7 @@
     "nom": "SAMSUNG Mini LED 4K 55 pouces UE55M72HAUXXN",
     "image": "https://image.vandenborre.be/WEB/images/products/samsung_ue55m72hauxxn-2026-_7615876_1.jpg",
     "ean": "8806099134587",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -2694,7 +2681,7 @@
     "nom": "SAMSUNG Mini LED 4K 65 pouces UE65M72HAUXXN",
     "image": "https://image.vandenborre.be/WEB/images/products/samsung_ue65m72hauxxn-2026-_7615884_1.jpg",
     "ean": "8806099134600",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -2707,7 +2694,7 @@
     "nom": "SAMSUNG Mini LED 4K 75 pouces UE75M72HAUXXN",
     "image": "https://image.vandenborre.be/WEB/images/products/samsung_mini-led-4k-75-m72h-2026_7615892_1.jpg",
     "ean": "8806099134358",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -2720,7 +2707,7 @@
     "nom": "Samsung Mini-LED 43\" M73H",
     "image": "https://image.coolblue.nl/max/2048x2048/products/614345920",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -2733,7 +2720,7 @@
     "nom": "Samsung Mini-LED 50\" M73H",
     "image": "https://image.coolblue.nl/max/2048x2048/products/614345920",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -2746,7 +2733,7 @@
     "nom": "Samsung Mini-LED 55\" M73H",
     "image": "https://image.coolblue.nl/max/2048x2048/products/614345920",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -2759,7 +2746,7 @@
     "nom": "Samsung Mini-LED 65\" M73H",
     "image": "https://image.coolblue.nl/max/2048x2048/products/614345920",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -2772,7 +2759,7 @@
     "nom": "Samsung Mini-LED 75\" M73H",
     "image": "https://image.coolblue.nl/max/2048x2048/products/614345920",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -2785,7 +2772,7 @@
     "nom": "Samsung Mini-LED 85\" M73H",
     "image": "https://image.coolblue.nl/max/2048x2048/products/614345920",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -2798,7 +2785,7 @@
     "nom": "Samsung Mini-LED 85\" M80H",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1033380129",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -2811,7 +2798,7 @@
     "nom": "SAMSUNG Mini LED 4K 55 pouces UE55M82HAUXXN",
     "image": "https://image.vandenborre.be/WEB/images/products/samsung_ue55m82hauxxn-2026-_7615957_1.jpg",
     "ean": "8806099133849",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -2824,7 +2811,7 @@
     "nom": "SAMSUNG Mini LED 4K 65 pouces UE65M82HAUXXN",
     "image": "https://image.vandenborre.be/WEB/images/products/samsung_ue65m82hauxxn-2026-_7615965_1.jpg",
     "ean": "8806099134341",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -2837,7 +2824,7 @@
     "nom": "SAMSUNG Mini LED 4K 75 pouces UE75M82HAUXXN",
     "image": "https://image.vandenborre.be/WEB/images/products/samsung_ue75m82hauxxn-2026-_7615973_1.jpg",
     "ean": "8806099134044",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -2850,7 +2837,7 @@
     "nom": "Samsung Mini-LED 55\" M83H",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1033380129",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -2863,7 +2850,7 @@
     "nom": "Samsung Mini-LED 65\" M83H",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1033380129",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -2876,7 +2863,7 @@
     "nom": "Samsung Mini-LED 75\" M83H",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1033380129",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -2889,7 +2876,7 @@
     "nom": "Samsung Mini-LED 100\" M90H",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1547717644",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -2902,7 +2889,7 @@
     "nom": "SAMSUNG Micro-RGB LED 4K 115 pouces MRE115MR95F",
     "image": "https://image.vandenborre.be/WEB/images/products/samsung_micro-rgb-4k-mr95_7643268_14.jpg",
     "ean": "8806097816829",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -2915,7 +2902,7 @@
     "nom": "Samsung 32\" QLED FHD Q5F",
     "image": "https://image.coolblue.nl/max/2048x2048/products/14467765",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -2928,7 +2915,7 @@
     "nom": "SAMSUNG Neo QLED 4K 43 pouces QE43QN73HAUXXN",
     "image": "https://image.vandenborre.be/WEB/images/products/samsung_qe43qn73hauxxn-2026-_7616112_1.jpg",
     "ean": "8806099124410",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -2941,7 +2928,7 @@
     "nom": "SAMSUNG Neo QLED 4K 50 pouces QE50QN73HAUXXN",
     "image": "https://image.vandenborre.be/WEB/images/products/samsung_neo-qled-4k-50-qn73h-2026_7616090_1.jpg",
     "ean": "8806099124434",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -2954,7 +2941,7 @@
     "nom": "SAMSUNG Neo QLED 4K 55 pouces QE55QN73HAUXXN",
     "image": "https://image.vandenborre.be/WEB/images/products/samsung_qe55qn73hauxxn-2026-_7616082_10.jpg",
     "ean": "8806099127046",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -2967,7 +2954,7 @@
     "nom": "SAMSUNG Neo QLED 4K 65 pouces QE65QN73HAUXXN",
     "image": "https://image.vandenborre.be/WEB/images/products/samsung_qe65qn73hauxxn-2026-_7614853_1.jpg",
     "ean": "8806099127077",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -2980,7 +2967,7 @@
     "nom": "SAMSUNG Neo QLED 4K 75 pouces QE75QN73HAUXXN",
     "image": "https://image.vandenborre.be/WEB/images/products/samsung_qe75qn73hauxxn-2026-_7614861_1.jpg",
     "ean": "8806099127107",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -2993,7 +2980,7 @@
     "nom": "Samsung Neo QLED 50\" QN80H",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1468788181",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -3006,7 +2993,7 @@
     "nom": "Samsung Neo QLED 55\" QN80H",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1468788181",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -3019,7 +3006,7 @@
     "nom": "Samsung Neo QLED 65\" QN80H",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1468788181",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -3032,7 +3019,7 @@
     "nom": "Samsung Neo QLED 75\" QN80H",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1468788181",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -3045,7 +3032,7 @@
     "nom": "SAMSUNG Neo QLED 4K 85 pouces QE85QN80HAUXXN",
     "image": "https://image.vandenborre.be/WEB/images/products/samsung_neo-qled-4k-85-qn80h-2026_7616007_1.jpg",
     "ean": "8806097944546",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    },
@@ -3056,7 +3043,7 @@
     "nom": "Samsung Neo QLED 85\" QN80H",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1468788181",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -3069,7 +3056,7 @@
     "nom": "SAMSUNG Neo QLED 4K 100 pouces QE100QN80HUXXN",
     "image": "https://image.vandenborre.be/WEB/images/products/samsung_neo-qled-100-qn80h-2026_7615981_1.jpg",
     "ean": "8806097944447",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -3082,7 +3069,7 @@
     "nom": "SAMSUNG Neo QLED 4K 50 pouces QE50QN83HAUXXN",
     "image": "https://image.vandenborre.be/WEB/images/products/samsung_qe50qn83hauxxn-2026-_7616058_1.jpg",
     "ean": "8806099127657",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -3095,7 +3082,7 @@
     "nom": "SAMSUNG Neo QLED 4K 55 pouces QE55QN83HAUXXN",
     "image": "https://image.vandenborre.be/WEB/images/products/samsung_qe55qn83hauxxn-2026-_7616031_1.jpg",
     "ean": "8806099129590",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -3108,7 +3095,7 @@
     "nom": "SAMSUNG Neo QLED 4K 65 pouces QE65QN83HAUXXN",
     "image": "https://image.vandenborre.be/WEB/images/products/samsung_qe65qn83hauxxn-2026-_7616023_1.jpg",
     "ean": "8806099129613",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -3121,7 +3108,7 @@
     "nom": "SAMSUNG Neo QLED 4K 75 pouces QE75QN83HAUXXN",
     "image": "https://image.vandenborre.be/WEB/images/products/samsung_neo-qled-4k-75-qn83h-2026_7616015_1.jpg",
     "ean": "8806099129637",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -3134,7 +3121,7 @@
     "nom": "Samsung 43\" Neo QLED QN90F 4K",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1496170568",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -3147,7 +3134,7 @@
     "nom": "Samsung 50\" Neo QLED QN90F 4K",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1705522361",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -3160,7 +3147,7 @@
     "nom": "SAMSUNG QN990H Neo QLED 8K 85 pouces QE85QN990HTXXN",
     "image": "https://image.vandenborre.be/WEB/images/products/samsung_qled-8k-85-qn990h-2026_7616562_1.jpg",
     "ean": "8806099179076",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -3173,7 +3160,7 @@
     "nom": "Samsung Micro RGB 55\" R85H",
     "image": "https://image.coolblue.nl/max/2048x2048/products/441042728",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -3186,7 +3173,7 @@
     "nom": "Samsung Micro RGB 65\" R85H",
     "image": "https://image.coolblue.nl/max/2048x2048/products/441042728",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -3199,7 +3186,7 @@
     "nom": "Samsung Micro RGB 75\" R85H",
     "image": "https://image.coolblue.nl/max/2048x2048/products/441042728",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -3212,7 +3199,7 @@
     "nom": "SAMSUNG R85H Micro RGB 4K 85 pouces MRE85R85HAUXXN",
     "image": "https://image.vandenborre.be/WEB/images/products/samsung_mre85r85hauxxn-2026-_7616503_1.jpg",
     "ean": "8806099101374",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    },
@@ -3223,7 +3210,7 @@
     "nom": "Samsung Micro RGB 85\" R85H",
     "image": "https://image.coolblue.nl/max/2048x2048/products/441042728",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -3236,7 +3223,7 @@
     "nom": "SAMSUNG R85H Micro RGB 4K 100 pouces MRE100R85HAUXXN",
     "image": "https://image.vandenborre.be/WEB/images/products/samsung_mre100r85hauxxn-2026-_7616511_1.jpg",
     "ean": "8806099226985",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -3249,7 +3236,7 @@
     "nom": "SAMSUNG R86H Micro RGB 4K 55 pouces MRE55R86HAUXXN",
     "image": "https://image.vandenborre.be/WEB/images/products/samsung_mre55r86hauxxn-2026-_7616457_1.jpg",
     "ean": "8806099136161",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -3262,7 +3249,7 @@
     "nom": "SAMSUNG R86H Micro RGB 4K 65 pouces MRE65R86HAUXXN",
     "image": "https://image.vandenborre.be/WEB/images/products/samsung_mre65r86hauxxn-2026-_7616465_1.jpg",
     "ean": "8806099136130",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -3275,7 +3262,7 @@
     "nom": "SAMSUNG R86H Micro RGB 75 pouces 4K MRE75R86HAUXXN",
     "image": "https://image.vandenborre.be/WEB/images/products/samsung_micro-rgb-75-r86h-2026_7616481_1.jpg",
     "ean": "8806099136147",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -3288,7 +3275,7 @@
     "nom": "SAMSUNG R95H Micro RGB 4K 65 pouces MRE65R95HATXXN",
     "image": "https://image.vandenborre.be/WEB/images/products/samsung_mre65r95hatxxn-2026-_7616554_1.jpg",
     "ean": "8806099017804",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -3301,7 +3288,7 @@
     "nom": "SAMSUNG R95H Micro RGB 4K 75 pouces MRE75R95HATXXN",
     "image": "https://image.vandenborre.be/WEB/images/products/samsung_micro-rgb-75-4k-r95h-2026_7616546_1.jpg",
     "ean": "8806099017835",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    },
@@ -3312,7 +3299,7 @@
     "nom": "Samsung Micro RGB 75\" R95H",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1555882387",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -3325,7 +3312,7 @@
     "nom": "SAMSUNG S83H OLED 4K 48 pouces QE48S83HAEXXN",
     "image": "https://image.vandenborre.be/WEB/images/products/samsung_qe48s83haexxn-2026-_7616201_1.jpg",
     "ean": "8806097979586",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    },
@@ -3336,7 +3323,7 @@
     "nom": "Samsung OLED 48\" S83H",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1935240231",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -3349,7 +3336,7 @@
     "nom": "SAMSUNG S83H OLED 4K 55 pouces QE55S83HAEXXN",
     "image": "https://image.vandenborre.be/WEB/images/products/samsung_qe55s83haexxn-2026-_7616198_1.jpg",
     "ean": "8806097979609",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    },
@@ -3360,7 +3347,7 @@
     "nom": "Samsung OLED 55\" S83H",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1935240231",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -3373,7 +3360,7 @@
     "nom": "SAMSUNG S83H OLED 4K 65 pouces QE65S83HAEXXN",
     "image": "https://image.vandenborre.be/WEB/images/products/samsung_qe65s83haexxn-2026-_7616171_1.jpg",
     "ean": "8806097979623",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    },
@@ -3384,7 +3371,7 @@
     "nom": "Samsung OLED 65\" S83H",
     "image": "https://image.coolblue.nl/max/2048x2048/products/481834072",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -3397,7 +3384,7 @@
     "nom": "SAMSUNG S83H OLED 4K 77 pouces QE77S83HAEXXN",
     "image": "https://image.vandenborre.be/WEB/images/products/samsung_qe77s83haexxn-2026-_7616163_1.jpg",
     "ean": "8806099124250",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    },
@@ -3408,7 +3395,7 @@
     "nom": "Samsung OLED 77\" S83H",
     "image": "https://image.coolblue.nl/max/2048x2048/products/481834072",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -3421,7 +3408,7 @@
     "nom": "Samsung 83\" OLED S85F 4K",
     "image": "https://image.coolblue.nl/max/2048x2048/products/2173609",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -3434,7 +3421,7 @@
     "nom": "SAMSUNG S83H Oled 4K 83 pouces QE83S85HAEXXN",
     "image": "https://image.vandenborre.be/WEB/images/products/samsung_qe83s85haexxn-2026-_7616155_1.jpg",
     "ean": "8806097965756",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -3447,7 +3434,7 @@
     "nom": "Samsung OLED 42\" S90H",
     "image": "https://image.coolblue.nl/max/2048x2048/products/273802308",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -3460,7 +3447,7 @@
     "nom": "Samsung OLED 48\" S90H",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1522728925",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -3473,7 +3460,7 @@
     "nom": "Samsung OLED 55\" S90H",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1991230932",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -3486,7 +3473,7 @@
     "nom": "Samsung OLED 65\" S90H",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1991230932",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -3499,7 +3486,7 @@
     "nom": "SAMSUNG S90H OLED 4K 83 pouces QE83S90HAEXXN",
     "image": "https://image.vandenborre.be/WEB/images/products/samsung_qe83s90haexxn-2026-_7616228_1.jpg",
     "ean": "8806097966692",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    },
@@ -3510,7 +3497,7 @@
     "nom": "Samsung OLED 83\" S90H",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1991230932",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -3523,7 +3510,7 @@
     "nom": "SAMSUNG S93H OLED 4K 42 pouces QE42S93HAEXXN",
     "image": "https://image.vandenborre.be/WEB/images/products/samsung_qe42s93haexxn-2026-_7616279_1.jpg",
     "ean": "8806099127633",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -3536,7 +3523,7 @@
     "nom": "SAMSUNG S93H OLED 4K 48 pouces QE48S93HAEXXN",
     "image": "https://image.vandenborre.be/WEB/images/products/samsung_qe48s93haexxn-2026-_7616260_10.jpg",
     "ean": "8806099124182",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -3549,7 +3536,7 @@
     "nom": "SAMSUNG S93H OLED 4K 55 pouces QE55S93HAEXXN",
     "image": "https://image.vandenborre.be/WEB/images/products/samsung_qe55s93haexxn-2026-_7616252_1.jpg",
     "ean": "8806099124212",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -3562,7 +3549,7 @@
     "nom": "SAMSUNG S93H OLED 4K 65 pouces QE65S93HAEXXN",
     "image": "https://image.vandenborre.be/WEB/images/products/samsung_qe65s93haexxn-2026-_7616244_1.jpg",
     "ean": "8806099124229",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -3575,7 +3562,7 @@
     "nom": "SAMSUNG S93H OLED 4K 77 pouces QE77S93HATXXN",
     "image": "https://image.vandenborre.be/WEB/images/products/samsung_qe77s93hatxxn-2026-_7616236_1.jpg",
     "ean": "8806099124267",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -3588,7 +3575,7 @@
     "nom": "SAMSUNG S95H OLED 4K 55 pouces QE55S95HFTXXN",
     "image": "https://image.vandenborre.be/WEB/images/products/samsung_qe55s95hftxxn-2026-_7616406_1.jpg",
     "ean": "8806099136109",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    },
@@ -3599,7 +3586,7 @@
     "nom": "Samsung OLED 55\" S95H",
     "image": "https://image.coolblue.nl/max/2048x2048/products/176198508",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -3612,7 +3599,7 @@
     "nom": "SAMSUNG S95H OLED 4K 65 pouces QE65S95HFTXXN",
     "image": "https://image.vandenborre.be/WEB/images/products/samsung_qe65s95hftxxn-2026-_7616392_1.jpg",
     "ean": "8806099136116",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    },
@@ -3623,7 +3610,7 @@
     "nom": "Samsung OLED 65\" S95H",
     "image": "https://image.coolblue.nl/max/2048x2048/products/576807617",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -3636,7 +3623,7 @@
     "nom": "SAMSUNG S95H QD-OLED 4K 77 pouces QE77S95HFTXXN",
     "image": "https://image.vandenborre.be/WEB/images/products/samsung_qe77s95hftxxn-2026-_7616384_1.jpg",
     "ean": "8806099136123",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    },
@@ -3647,7 +3634,7 @@
     "nom": "Samsung OLED 77\" S95H",
     "image": "https://image.coolblue.nl/max/2048x2048/products/576807617",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -3660,7 +3647,7 @@
     "nom": "SAMSUNG S99H OLED 4K 55 pouces QE55S99HATXXN",
     "image": "https://image.vandenborre.be/WEB/images/products/samsung_qe55s99hatxxn-2026-_7616449_1.jpg",
     "ean": "8806099121204",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    },
@@ -3671,7 +3658,7 @@
     "nom": "Samsung OLED 55\" S99H",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1564455783",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -3684,7 +3671,7 @@
     "nom": "SAMSUNG S99H OLED 4K 65 pouces QE65S99HATXXN",
     "image": "https://image.vandenborre.be/WEB/images/products/samsung_qe65s99hatxxn-2026-_7616430_1.jpg",
     "ean": "8806099121211",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    },
@@ -3695,7 +3682,7 @@
     "nom": "Samsung OLED 65\" S99H",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1564455783",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -3708,7 +3695,7 @@
     "nom": "SAMSUNG S99H OLED 4K 77 pouces QE77S99HATXXN",
     "image": "https://image.vandenborre.be/WEB/images/products/samsung_qe77s99hatxxn-2026-_7616422_1.jpg",
     "ean": "8806099121235",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    },
@@ -3719,7 +3706,7 @@
     "nom": "Samsung OLED 77\" S99H",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1564455783",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -3732,7 +3719,7 @@
     "nom": "SAMSUNG S99H OLED 4K 83 pouces QE83S99HAEXXN",
     "image": "https://image.vandenborre.be/WEB/images/products/samsung_qe83s99haexxn-2026-_7616414_1.jpg",
     "ean": "8806099121242",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    },
@@ -3743,7 +3730,7 @@
     "nom": "Samsung OLED 83\" S99H",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1564455783",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -3756,7 +3743,7 @@
     "nom": "SAMSUNG The Frame QLED 43 pouces F-QE43LS03HEUX",
     "image": "https://image.vandenborre.be/WEB/images/products/samsung_f-qe43ls03heux-2026-_7615760_1.jpg",
     "ean": "8806099242787",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    },
@@ -3767,7 +3754,7 @@
     "nom": "Samsung 43\" The Frame",
     "image": "https://image.coolblue.nl/max/2048x2048/products/900360227",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -3780,7 +3767,7 @@
     "nom": "Samsung 32\" The Frame LS03C",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1899696",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -3793,7 +3780,7 @@
     "nom": "SAMSUNG The Frame Pro Neo QLED 55 pouces F-QE55LS03HWUX",
     "image": "https://image.vandenborre.be/WEB/images/products/samsung_f-qe55ls03hwux-pro-2026-_7615736_1.jpg",
     "ean": "8806099242800",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    },
@@ -3804,7 +3791,7 @@
     "nom": "Samsung 55\" The Frame Pro",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1161525622",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -3817,7 +3804,7 @@
     "nom": "SAMSUNG The Frame Pro Neo QLED 65 pouces F-QE65LS03HWUX",
     "image": "https://image.vandenborre.be/WEB/images/products/samsung_f-qe65ls03hwux-pro-2026-_7615728_1.jpg",
     "ean": "8806099242824",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    },
@@ -3828,7 +3815,7 @@
     "nom": "Samsung 65\" The Frame Pro",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1161525622",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -3841,7 +3828,7 @@
     "nom": "SAMSUNG The Frame Pro Neo QLED 75 pouces F-QE75LS03HWUX PRO",
     "image": "https://image.vandenborre.be/WEB/images/products/samsung_tf-pro-v-75ls03hw-2026-_7615701_1.jpg",
     "ean": "8806099242831",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    },
@@ -3852,7 +3839,7 @@
     "nom": "Samsung 75\" The Frame Pro",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1161525622",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -3865,7 +3852,7 @@
     "nom": "SAMSUNG The Frame Pro Neo QLED 85 pouces F-QE85LS03HWUX",
     "image": "https://image.vandenborre.be/WEB/images/products/samsung_tf-pro-v-85ls03hw-2026-_7615698_1.jpg",
     "ean": "8806099242848",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    },
@@ -3876,7 +3863,7 @@
     "nom": "Samsung 85\" The Frame Pro",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1161525622",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -3889,7 +3876,7 @@
     "nom": "Samsung 27\" The MovingStyle Smart TV",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1244589732",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -3902,7 +3889,7 @@
     "nom": "Samsung LED 43\" U8070H",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1861029441",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -3915,7 +3902,7 @@
     "nom": "Samsung LED 50\" U8070H",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1861029441",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -3928,7 +3915,7 @@
     "nom": "Samsung LED 55\" U8070H",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1861029441",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -3941,7 +3928,7 @@
     "nom": "Samsung LED 65\" U8070H",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1471703278",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -3954,7 +3941,7 @@
     "nom": "Samsung LED 75\" U8070H",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1471703278",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -3967,7 +3954,7 @@
     "nom": "Samsung LED 85\" U8070H",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1471703278",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -3980,7 +3967,7 @@
     "nom": "SAMSUNG Crystal UHD 4K 43 pouces UE43U8090HUXXN",
     "image": "https://image.vandenborre.be/WEB/images/products/samsung_ue43u8090huxxn-2026-_7615833_1.jpg",
     "ean": "8806097977650",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -3993,7 +3980,7 @@
     "nom": "SAMSUNG Crystal UHD 4K 50 pouces UE50U8090HUXXN",
     "image": "https://image.vandenborre.be/WEB/images/products/samsung_ue50u8090huxxn-2026-_7615825_1.jpg",
     "ean": "8806097977421",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -4006,7 +3993,7 @@
     "nom": "SAMSUNG Crystal UHD 4K 55 pouces UE55U8090HUXXN",
     "image": "https://image.vandenborre.be/WEB/images/products/samsung_ue55u8090huxxn-2026-_7615817_1.jpg",
     "ean": "8806097977704",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -4019,7 +4006,7 @@
     "nom": "SAMSUNG Crystal UHD 4K 65 pouces UE65U8090HUXXN",
     "image": "https://image.vandenborre.be/WEB/images/products/samsung_ue65u8090huxxn-2026-_7615809_1.jpg",
     "ean": "8806097977513",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -4032,7 +4019,7 @@
     "nom": "SAMSUNG Crystal UHD 4K 75 pouces UE75U8090HUXXN",
     "image": "https://image.vandenborre.be/WEB/images/products/samsung_crystal-75-u8090h-2026-_7615795_1.jpg",
     "ean": "8806097977742",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -4045,7 +4032,7 @@
     "nom": "SAMSUNG Crystal UHD 4K 85 pouces UE85U8090HUXXN",
     "image": "https://image.vandenborre.be/WEB/images/products/samsung_crystal-85-u8090h-2026-_7615787_1.jpg",
     "ean": "8806097977544",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -4058,7 +4045,7 @@
     "nom": "SAMSUNG Crystal UHD 4K 98 pouces UE98U9070H",
     "image": "https://image.vandenborre.be/WEB/images/products/samsung_crystal-98-u9070h-2026-_7615779_1.jpg",
     "ean": "8806099157692",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    },
@@ -4069,7 +4056,7 @@
     "nom": "Samsung LED 98\" U9070H",
     "image": "https://image.coolblue.nl/max/2048x2048/products/454619250",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -4082,7 +4069,7 @@
     "nom": "SONY BRAVIA 2 II DIRECT LED 4K 43 POUCES K43S25VM2PB",
     "image": "https://image.vandenborre.be/WEB/images/products/sony_k43s25vm2pb-2026-_7611862_10.jpg",
     "ean": "4548736180147",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    },
@@ -4093,7 +4080,7 @@
     "nom": "Sony Bravia 2 II LED 43\"",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1204429550",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -4106,7 +4093,7 @@
     "nom": "SONY BRAVIA 2 II DIRECT LED 4K 50 POUCES K50S25VM2PB",
     "image": "https://image.vandenborre.be/WEB/images/products/sony_k50s25vm2pb-2026-_7610211_6.jpg",
     "ean": "4548736180123",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    },
@@ -4117,7 +4104,7 @@
     "nom": "Sony Bravia 2 II LED 50\"",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1204429550",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -4130,7 +4117,7 @@
     "nom": "SONY BRAVIA 2 II DIRECT LED 4K 55 POUCES K55S25VM2PB",
     "image": "https://image.vandenborre.be/WEB/images/products/sony_k55s25vm2pb-2026-_7610203_6.jpg",
     "ean": "4548736180109",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    },
@@ -4141,7 +4128,7 @@
     "nom": "Sony Bravia 2 II LED 55\"",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1204429550",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -4154,7 +4141,7 @@
     "nom": "SONY BRAVIA 2 II DIRECT LED 4K 65 POUCES K65S25VM2PB",
     "image": "https://image.vandenborre.be/WEB/images/products/sony_k65s25vm2pb-2026-_7610173_6.jpg",
     "ean": "4548736180086",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    },
@@ -4165,7 +4152,7 @@
     "nom": "Sony Bravia 2 II LED 65\"",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1518602053",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -4178,7 +4165,7 @@
     "nom": "SONY BRAVIA 2 II DIRECT LED 4K 75 POUCES K75S25M2PB",
     "image": "https://image.vandenborre.be/WEB/images/products/sony_k75s25m2pb-2026-_7609639_9.jpg",
     "ean": "4548736180260",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    },
@@ -4189,7 +4176,7 @@
     "nom": "Sony Bravia 2 II Led 75\"",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1518602053",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -4202,7 +4189,7 @@
     "nom": "SONY BRAVIA 3 LED 4K 50 POUCES K50S39B.CEI",
     "image": "https://image.vandenborre.be/WEB/images/products/sony_k50s39b-50bravia3-2025-_7689071_1.jpg",
     "ean": "4548736168022",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": false
    }
@@ -4215,7 +4202,7 @@
     "nom": "SONY BRAVIA 3 LED 4K 55 POUCES K55S39B.CEI",
     "image": "https://image.vandenborre.be/WEB/images/products/sony_k55s39b-bravia3-2025-_7689160_6.jpg",
     "ean": "4548736167933",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": false
    }
@@ -4228,7 +4215,7 @@
     "nom": "SONY BRAVIA 3 II DIRECT LED 4K 43 POUCES K43XR39M2PB",
     "image": "https://image.vandenborre.be/WEB/images/products/sony_k43xr39m2pb-2026-_7609825_1.jpg",
     "ean": "4548736177840",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    },
@@ -4239,7 +4226,7 @@
     "nom": "Sony Bravia 3 II LED 43\"",
     "image": "https://image.coolblue.nl/max/2048x2048/products/597535971",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -4252,19 +4239,8 @@
     "nom": "SONY BRAVIA 3 II DIRECT LED 4K 50 POUCES K50XR39M2PB",
     "image": "https://image.vandenborre.be/WEB/images/products/sony_k50xr39m2pb-2026-_7609809_1.jpg",
     "ean": "4548736177826",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
-    "stock": true
-   },
-   "coolblue": {
-    "prix": 749.0,
-    "url": "https://www.awin1.com/pclick.php?p=45359631301&a=1112904&m=85165",
-    "url_nl": "https://www.awin1.com/cread.php?awinmid=85165&awinaffid=1112904&ued=https%3A%2F%2Fwww.coolblue.be%2Fnl%2Fproduct%2F977093%2Fsony-bravia-3-ii-led-50-2026.html",
-    "nom": "Sony Bravia 3 II LED 50\"",
-    "image": "https://image.coolblue.nl/max/2048x2048/products/597535971",
-    "ean": null,
-    "date": "2026-12-15",
-    "livraison": 0.0,
     "stock": true
    }
   },
@@ -4276,7 +4252,7 @@
     "nom": "SONY Bravia 3 II Direct LED 4K 55 pouces K55XR39M2PB",
     "image": "https://image.vandenborre.be/WEB/images/products/sony_k55xr39m2pb-2026-_7609817_1.jpg",
     "ean": "4548736177802",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    },
@@ -4287,7 +4263,7 @@
     "nom": "Sony Bravia 3 II LED 55\"",
     "image": "https://image.coolblue.nl/max/2048x2048/products/597535971",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -4300,7 +4276,7 @@
     "nom": "SONY Bravia 3 II Direct LED 4K 65 pouces K65XR39M2PB",
     "image": "https://image.vandenborre.be/WEB/images/products/sony_k65xr39m2pb-2026-_7609701_1.jpg",
     "ean": "4548736177789",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    },
@@ -4311,7 +4287,7 @@
     "nom": "Sony Bravia 3 II LED 65\"",
     "image": "https://image.coolblue.nl/max/2048x2048/products/469303524",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -4324,7 +4300,7 @@
     "nom": "SONY Bravia 3 II Direct LED 4K 75 pouces K75XR39M2PB",
     "image": "https://image.vandenborre.be/WEB/images/products/sony_k75xr39m2pb-2026-_7609833_15.jpg",
     "ean": "4548736177765",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    },
@@ -4335,7 +4311,7 @@
     "nom": "Sony Bravia 3 II LED 75\"",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1808236742",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -4348,7 +4324,7 @@
     "nom": "SONY Bravia 3 II Direct LED 4K 85 pouces K85XR35M2PB",
     "image": "https://image.vandenborre.be/WEB/images/products/sony_k85xr35m2pb-2026-_7609841_6.jpg",
     "ean": "4548736177888",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    },
@@ -4359,7 +4335,7 @@
     "nom": "Sony Bravia 3 II LED 85\"",
     "image": "https://image.coolblue.nl/max/2048x2048/products/607339576",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -4372,7 +4348,7 @@
     "nom": "SONY Bravia 3 II Direct LED 4K 100 pouces K100XR35M2PB",
     "image": "https://image.vandenborre.be/WEB/images/products/sony_k100xr35m2pb-2026-_7609868_22.jpg",
     "ean": "4548736177864",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    },
@@ -4383,7 +4359,7 @@
     "nom": "Sony Bravia 3 II LED 100\"",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1996176919",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -4396,7 +4372,7 @@
     "nom": "SONY Bravia 6 OLED 4K 48 pouces K48A69PB",
     "image": "https://image.vandenborre.be/WEB/images/products/sony_k48a69pb-2026-_7598106_1.jpg",
     "ean": "4548736182905",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    },
@@ -4407,7 +4383,7 @@
     "nom": "Sony Bravia 6 48\" OLED",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1378956134",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -4420,7 +4396,7 @@
     "nom": "SONY BRAVIA 6 OLED 4K 55 pouces K55A69PB",
     "image": "https://image.vandenborre.be/WEB/images/products/sony_k55a69pb-2026-_7598637_1.jpg",
     "ean": "4548736182929",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    },
@@ -4431,7 +4407,7 @@
     "nom": "Sony Bravia 6 55\" OLED",
     "image": "https://image.coolblue.nl/max/2048x2048/products/403432401",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -4444,7 +4420,7 @@
     "nom": "SONY Bravia 6 OLED 4K 65-inch K65A69PB",
     "image": "https://image.vandenborre.be/WEB/images/products/sony_k65a69pb-2026-_7598629_1.jpg",
     "ean": "4548736182943",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    },
@@ -4455,7 +4431,7 @@
     "nom": "Sony Bravia 6 65\" OLED",
     "image": "https://image.coolblue.nl/max/2048x2048/products/403432401",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -4468,7 +4444,7 @@
     "nom": "SONY Bravia 6 OLED 4K 77 pouces K77A69PB",
     "image": "https://image.vandenborre.be/WEB/images/products/sony_k77a69pb-2026-_7598653_1.jpg",
     "ean": "4548736182967",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    },
@@ -4479,7 +4455,7 @@
     "nom": "Sony Bravia 6 77\" OLED",
     "image": "https://image.coolblue.nl/max/2048x2048/products/403432401",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -4492,7 +4468,7 @@
     "nom": "SONY Bravia 6 OLED 4K 83 pouces K83A65PB",
     "image": "https://image.vandenborre.be/WEB/images/products/sony_k83a65pb-2026-_7598092_1.jpg",
     "ean": "4548736183087",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    },
@@ -4503,7 +4479,7 @@
     "nom": "Sony Bravia 6 83\" OLED",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1421212590",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -4516,7 +4492,7 @@
     "nom": "SONY Bravia 7 II Mini LED RGB 4K 55 pouces K55XR79M2B",
     "image": "https://image.vandenborre.be/WEB/images/products/sony_k55xr79m2b-2026-_7609647_1.jpg",
     "ean": "4548736180666",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    },
@@ -4527,7 +4503,7 @@
     "nom": "Sony Bravia 7 II True RGB 55\"",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1387708652",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -4540,7 +4516,7 @@
     "nom": "SONY Bravia 7 II Mini LED RGB 4K 65 pouces K65XR79M2B",
     "image": "https://image.vandenborre.be/WEB/images/products/sony_k65xr79m2b-2026-_7609655_1.jpg",
     "ean": "4548736180628",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    },
@@ -4551,7 +4527,7 @@
     "nom": "Sony Bravia 7 II True RGB 65\"",
     "image": "https://image.coolblue.nl/max/2048x2048/products/528029283",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -4564,7 +4540,7 @@
     "nom": "SONY Bravia 7 II Mini-LED RGB 4K 75 pouces K75XR79M2PB",
     "image": "https://image.vandenborre.be/WEB/images/products/sony_k75xr79m2pb-2026-_7610106_8.jpg",
     "ean": "4548736180604",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    },
@@ -4575,7 +4551,7 @@
     "nom": "Sony Bravia 7 II True RGB 75\"",
     "image": "https://image.coolblue.nl/max/2048x2048/products/528029283",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -4588,7 +4564,7 @@
     "nom": "Sony Bravia 7 II True RGB 85\"",
     "image": "https://image.coolblue.nl/max/2048x2048/products/245337542",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -4601,7 +4577,7 @@
     "nom": "SONY BRAVIA 8 OLED 4K 55 POUCES K55XR84PAEP",
     "image": "https://image.vandenborre.be/WEB/images/products/300/sony_k55xr84paep_7753411_1.jpg",
     "ean": "4548736159716",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": false
    }
@@ -4614,7 +4590,7 @@
     "nom": "SONY BRAVIA 8 II QD-OLED 4K 55 POUCES K55XR8M25BP.CEI",
     "image": "https://image.vandenborre.be/WEB/images/products/sony_k55xr8m25bp-oled-2025-_7687613_6.jpg",
     "ean": "4548736170346",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    },
@@ -4625,7 +4601,7 @@
     "nom": "Sony Bravia 8 II 55\" QD-OLED",
     "image": "https://image.coolblue.nl/max/2048x2048/products/2160553",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -4638,7 +4614,7 @@
     "nom": "SONY BRAVIA 8 II QD-OLED 4K 65 POUCES K65XR8M25BP.CEI",
     "image": "https://image.vandenborre.be/WEB/images/products/sony_k65xr8m25bp-oled-2025-_7687621_7.jpg",
     "ean": "4548736170216",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    },
@@ -4649,7 +4625,7 @@
     "nom": "Sony Bravia 8 II 65\" QD-OLED",
     "image": "https://image.coolblue.nl/max/2048x2048/products/2160553",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -4662,7 +4638,7 @@
     "nom": "Sony Bravia 9 II True RGB 65\"",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1556610142",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -4675,7 +4651,7 @@
     "nom": "SONY Bravia 9 II Mini-LED RGB 4K 75-inch K75XR95M2PB",
     "image": "https://image.vandenborre.be/WEB/images/products/sony_k75xr95m2pb-2026-_7609892_11.jpg",
     "ean": "4548736178090",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    },
@@ -4686,7 +4662,7 @@
     "nom": "Sony Bravia 9 II True RGB 75\"",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1556610142",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -4699,7 +4675,7 @@
     "nom": "TCL SQD Mini-LED 55\" 80L",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1654100931",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -4712,7 +4688,7 @@
     "nom": "TCL SQD Mini-LED 65\" 80L",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1654100931",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -4725,7 +4701,7 @@
     "nom": "TCL SQD Mini-LED 75\" 80L",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1654100931",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -4738,7 +4714,7 @@
     "nom": "TCL SQD Mini-LED 85\" 80L",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1665191025",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -4751,7 +4727,7 @@
     "nom": "TCL SQD Mini-LED 98\" 80L",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1930566121",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -4764,7 +4740,7 @@
     "nom": "TCL QLED 32\" A400 Pro",
     "image": "https://image.coolblue.nl/max/2048x2048/products/487723516",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -4777,7 +4753,7 @@
     "nom": "TCL QLED 43\" A400 Pro",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1145072309",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -4790,7 +4766,7 @@
     "nom": "TCL QD Mini-LED 55\" A400 Pro",
     "image": "https://image.coolblue.nl/max/2048x2048/products/479011103",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -4803,7 +4779,7 @@
     "nom": "TCL QD Mini-LED 65\" A400 Pro",
     "image": "https://image.coolblue.nl/max/2048x2048/products/479011103",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -4816,7 +4792,7 @@
     "nom": "TCL QD Mini-LED 75\" A400 Pro",
     "image": "https://image.coolblue.nl/max/2048x2048/products/479011103",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -4829,7 +4805,7 @@
     "nom": "TCL 50\" QD Mini-LED C61K",
     "image": "https://image.coolblue.nl/max/2048x2048/products/2246211",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -4842,7 +4818,7 @@
     "nom": "TCL 98\" QD Mini-LED C61K 4K",
     "image": "https://image.coolblue.nl/max/2048x2048/products/2246221",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -4855,7 +4831,7 @@
     "nom": "TCL QD mini-LED 4K 50 POUCES 50C69K",
     "image": "https://image.vandenborre.be/WEB/images/products/tcl_50c69k_7688040_1.jpg",
     "ean": "5901292528706",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -4868,7 +4844,7 @@
     "nom": "TCL QD mini-LED 4K 98 POUCES 98C69K",
     "image": "https://image.vandenborre.be/WEB/images/products/tcl_98c69k_7687877_1.jpg",
     "ean": "5901292527228",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -4881,7 +4857,7 @@
     "nom": "TCL QD Mini-LED 55\" C69K Pro",
     "image": "https://image.coolblue.nl/max/2048x2048/products/409769497",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -4894,7 +4870,7 @@
     "nom": "TCL QD Mini-LED 65\" C69K Pro",
     "image": "https://image.coolblue.nl/max/2048x2048/products/409769497",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -4907,7 +4883,7 @@
     "nom": "TCL QD MINI-LED 4K 75 POUCES 75C69K PRO",
     "image": "https://image.vandenborre.be/WEB/images/products/tcl_75c69k-pro-2026-_7614004_9.jpg",
     "ean": "5901292532024",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    },
@@ -4918,7 +4894,7 @@
     "nom": "TCL QD Mini-LED 75\" C69K Pro",
     "image": "https://image.coolblue.nl/max/2048x2048/products/409769497",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -4931,7 +4907,7 @@
     "nom": "TCL QD MINI-LED 4K 85 POUCES 85C69K PRO",
     "image": "https://image.vandenborre.be/WEB/images/products/tcl_85c69k-pro-2026-_7613946_1.jpg",
     "ean": "5901292532017",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    },
@@ -4942,7 +4918,7 @@
     "nom": "TCL QD Mini-LED 85\" C69K Pro",
     "image": "https://image.coolblue.nl/max/2048x2048/products/686627206",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -4955,7 +4931,7 @@
     "nom": "TCL 50\" QD Mini-LED C71K 4K",
     "image": "https://image.coolblue.nl/max/2048x2048/products/509017823",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -4968,7 +4944,7 @@
     "nom": "TCL SQD Mini-LED 55\" C89L",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1469325651",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -4981,7 +4957,7 @@
     "nom": "TCL SQD Mini-LED 65\" C89L",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1295357911",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -4994,7 +4970,7 @@
     "nom": "TCL SQD Mini-LED 75\" C89L",
     "image": "https://image.coolblue.nl/max/2048x2048/products/46666670",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -5007,7 +4983,7 @@
     "nom": "TCL SQD Mini-LED 85\" C89L",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1515947337",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -5020,7 +4996,7 @@
     "nom": "TCL SQD Mini-LED 98\" C89L",
     "image": "https://image.coolblue.nl/max/2048x2048/products/359096310",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -5033,7 +5009,7 @@
     "nom": "TCL 85L SQD Mini-LED 4K 75-pouces 75MSQLED85L",
     "image": "https://image.vandenborre.be/WEB/images/products/tcl_75msqled85k-2026-_7613970_1.jpg",
     "ean": "5901292531195",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -5046,7 +5022,7 @@
     "nom": "TCL LED 55\" P6L",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1741820851",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -5059,7 +5035,7 @@
     "nom": "TCL LED 65\" P6L",
     "image": "https://image.coolblue.nl/max/2048x2048/products/359572167",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -5072,7 +5048,7 @@
     "nom": "TCL LED 75\" P6L",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1155738583",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -5085,7 +5061,7 @@
     "nom": "TCL QLED 43\" P79L",
     "image": "https://image.coolblue.nl/max/2048x2048/products/2129849500",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -5098,7 +5074,7 @@
     "nom": "TCL QLED 50\" P79L",
     "image": "https://image.coolblue.nl/max/2048x2048/products/268612710",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -5111,7 +5087,7 @@
     "nom": "TCL QLED 55\" P79L",
     "image": "https://image.coolblue.nl/max/2048x2048/products/459682788",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -5124,7 +5100,7 @@
     "nom": "TCL QLED 4K 65 pouces 65P79L",
     "image": "https://image.vandenborre.be/WEB/images/products/tcl_65p79l-2026-_7614039_1.jpg",
     "ean": "5901292531348",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    },
@@ -5135,7 +5111,7 @@
     "nom": "TCL QLED 65\" P79L",
     "image": "https://image.coolblue.nl/max/2048x2048/products/290475203",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -5148,7 +5124,7 @@
     "nom": "TCL QLED 75\" P79L",
     "image": "https://image.coolblue.nl/max/2048x2048/products/50527093",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -5161,7 +5137,7 @@
     "nom": "TCL QLED 85\" P79L",
     "image": "https://image.coolblue.nl/max/2048x2048/products/249796823",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -5174,7 +5150,7 @@
     "nom": "TCL P89L QD MINI-LED 4K 75 POUCES 75P89L",
     "image": "https://image.vandenborre.be/WEB/images/products/tcl_75p89l-2026-_7613954_10.jpg",
     "ean": "5901292531249",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -5187,7 +5163,7 @@
     "nom": "TCL P89L QD MINI-LED 4K 85 POUCES 85P89L",
     "image": "https://image.vandenborre.be/WEB/images/products/tcl_85p89l-2026-_7613911_10.jpg",
     "ean": "5901292531232",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -5200,7 +5176,7 @@
     "nom": "TCL P89L QD MINI-LED 4K 98 POUCES 98P89L",
     "image": "https://image.vandenborre.be/WEB/images/products/tcl_98p89l-2026-_7613903_1.jpg",
     "ean": "5901292531225",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -5213,7 +5189,7 @@
     "nom": "TCL SQD Mini-LED 4K 55 pouces 55Q7D PRO",
     "image": "https://image.vandenborre.be/WEB/images/products/tcl_55q7d-pro-2026-_7614071_1.jpg",
     "ean": "5901292531782",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -5226,7 +5202,7 @@
     "nom": "TCL SQD Mini-LED 4K 65 pouces 65Q7D PRO",
     "image": "https://image.vandenborre.be/WEB/images/products/tcl_65q7d-pro-2026-_7614055_1.jpg",
     "ean": "5901292531775",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -5239,7 +5215,7 @@
     "nom": "TCL SQD Mini-LED 4K 75 pouces 75Q7D PRO",
     "image": "https://image.vandenborre.be/WEB/images/products/tcl_75q7d-pro-2026-_7614012_1.jpg",
     "ean": "5901292531768",
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 19.0,
     "stock": true
    }
@@ -5252,7 +5228,7 @@
     "nom": "TCL RGB Mini-LED 65\" RM7L",
     "image": "https://image.coolblue.nl/max/2048x2048/products/758771937",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -5265,7 +5241,7 @@
     "nom": "TCL RGB Mini-LED 75\" RM7L",
     "image": "https://image.coolblue.nl/max/2048x2048/products/758771937",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -5278,7 +5254,7 @@
     "nom": "TCL RGB Mini-LED 85\" RM7L",
     "image": "https://image.coolblue.nl/max/2048x2048/products/758771937",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -5291,7 +5267,7 @@
     "nom": "TCL RGB Mini-LED 98\" RM7L",
     "image": "https://image.coolblue.nl/max/2048x2048/products/867725069",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -5304,7 +5280,7 @@
     "nom": "TCL RGB Mini-LED 85\" RM9L",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1675420766",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -5317,7 +5293,7 @@
     "nom": "TCL RGB Mini-LED 98\" RM9L",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1675420766",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -5330,7 +5306,7 @@
     "nom": "TCL QLED 32\" S5L",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1131856107",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -5343,7 +5319,7 @@
     "nom": "TCL QLED 40\" S5L",
     "image": "https://image.coolblue.nl/max/2048x2048/products/665014024",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -5356,7 +5332,7 @@
     "nom": "TCL QLED 43\" S5L",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1475638722",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -5369,7 +5345,7 @@
     "nom": "TCL QLED 50\" S5L",
     "image": "https://image.coolblue.nl/max/2048x2048/products/627886624",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -5382,7 +5358,7 @@
     "nom": "TCL QD Mini-LED 55\" T8D",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1583460016",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -5395,7 +5371,7 @@
     "nom": "TCL QD Mini-LED 65\" T8D",
     "image": "https://image.coolblue.nl/max/2048x2048/products/172781157",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -5408,7 +5384,7 @@
     "nom": "TCL QD Mini-LED 75\" T8D",
     "image": "https://image.coolblue.nl/max/2048x2048/products/172781157",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -5421,7 +5397,7 @@
     "nom": "TCL QD Mini-LED 85\" T8D",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1713862593",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -5434,7 +5410,7 @@
     "nom": "TCL QD Mini-LED 98\" T8D",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1262657102",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -5447,7 +5423,7 @@
     "nom": "TCL SQD Mini-LED 75\" X11L",
     "image": "https://image.coolblue.nl/max/2048x2048/products/967632967",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -5460,7 +5436,7 @@
     "nom": "TCL SQD Mini-LED 85\" X11L",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1786586878",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
@@ -5473,7 +5449,7 @@
     "nom": "TCL SQD Mini-LED 98\" X11L",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1786586878",
     "ean": null,
-    "date": "2026-12-15",
+    "date": "2026-12-16",
     "livraison": 0.0,
     "stock": true
    }
