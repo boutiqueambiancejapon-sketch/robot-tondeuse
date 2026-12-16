@@ -68,7 +68,7 @@ export function UsageC({ c, f, u }: { c: SiteC; f: FichesSite; u: PageUsageC }) 
   const items = listeUsage(f, u)
   // Hubs par budget : leur intro calculée nomme déjà le meilleur du palier.
   const intro = u.budget === undefined && u.reponse ? `${reponseListe(f, items, u.reponse, c.produit)} ${u.intro}`.trim() : u.intro
-  return <Hub c={c} f={f} ariane={arianeUsage(c, u)} perimetre={u.perimetre} sousTete={<><ArianeJsonLd c={c} u={u} siteUrl={SITE_URL} /><PastillesSousHubs c={c} f={f} u={u} /></>} titre={titre} intro={intro} regles={u.regles.map((r) => r.texte)} items={items} sujet={u.sujet ?? u.court.toLowerCase()} apres={
+  return <Hub c={c} f={f} citable={citableC(c, `/${u.slug}`)} ariane={arianeUsage(c, u)} perimetre={u.perimetre} sousTete={<><ArianeJsonLd c={c} u={u} siteUrl={SITE_URL} /><PastillesSousHubs c={c} f={f} u={u} /></>} titre={titre} intro={intro} regles={u.regles.map((r) => r.texte)} items={items} sujet={u.sujet ?? u.court.toLowerCase()} apres={
         <>
           {u.amazon && <AmazonHub c={c} f={f} a={u.amazon} />}
           {u.budget !== undefined && <LiensBudgets c={c} f={f} sauf={u.slug} titre="Les autres budgets" />}
@@ -110,7 +110,7 @@ export function ReculC({ c, f, r }: { c: SiteC; f: FichesSite; r: PageReculC }) 
       <p className="sources">Diagonale au plus grand angle, calculée avec le rapport de projection publié et bornée par la taille d’image maximale annoncée.</p>
     </section>
   )
-  return <Hub c={c} f={f} ariane={`Recul : ${r.court}`} titre={r.titre} intro={r.reponse ? `${reponseListe(f, items, r.reponse, c.produit)} ${r.intro}`.trim() : r.intro} items={items} sujet={r.sujet ?? `avec ${r.court.toLowerCase()} de recul`} avant={tableau} sections={r.sections} faq={r.faq} />
+  return <Hub c={c} f={f} citable={citableC(c, `/${r.slug}`)} ariane={`Recul : ${r.court}`} titre={r.titre} intro={r.reponse ? `${reponseListe(f, items, r.reponse, c.produit)} ${r.intro}`.trim() : r.intro} items={items} sujet={r.sujet ?? `avec ${r.court.toLowerCase()} de recul`} avant={tableau} sections={r.sections} faq={r.faq} />
 }
 
 export function MarqueC({ c, f, id }: { c: SiteC; f: FichesSite; id: string }) {
@@ -126,7 +126,7 @@ export function MarqueC({ c, f, id }: { c: SiteC; f: FichesSite; id: string }) {
       <Grille cartes={autres.map((a) => carteAutre(f, a))} />
     </section>
   ) : null
-  return <Hub c={c} ariane={m.nom} sujet={m.nom} sousTete={m.notes ? <LiensPromos c={c} f={f} marque={{ id: m.id, nom: m.nom }} surMarque /> : undefined} titre={m.notes ? fx(`${meilleur()} ${c.produit[0]} ${m.nom} : ${lequel()} choisir ?`, `Beste ${m.nom}-${c.produit[0]}: welke kiezen?`) : `${majC(c.produit[0])} ${m.nom} : les modèles sur Amazon`} intro={m.intro} items={produitsMarqueC(f, m.nom)} f={f} apres={<>{grille}<ToutSurMarqueC c={c} f={f} marques={[m.nom]} actuel={adresseMarqueC(c, m.id)} /></>} sections={[...(m.texte ?? []), ...sectionsMarque(f, m.nom, produitsMarqueC(f, m.nom), autres, produitsA(f).length)]} />
+  return <Hub c={c} citable={citableC(c, adresseMarqueC(c, m.id))} ariane={m.nom} sujet={m.nom} sousTete={m.notes ? <LiensPromos c={c} f={f} marque={{ id: m.id, nom: m.nom }} surMarque /> : undefined} titre={m.notes ? fx(`${meilleur()} ${c.produit[0]} ${m.nom} : ${lequel()} choisir ?`, `Beste ${m.nom}-${c.produit[0]}: welke kiezen?`) : `${majC(c.produit[0])} ${m.nom} : les modèles sur Amazon`} intro={m.intro} items={produitsMarqueC(f, m.nom)} f={f} apres={<>{grille}<ToutSurMarqueC c={c} f={f} marques={[m.nom]} actuel={adresseMarqueC(c, m.id)} /></>} sections={[...(m.texte ?? []), ...sectionsMarque(f, m.nom, produitsMarqueC(f, m.nom), autres, produitsA(f).length)]} />
 }
 
 export function MarquesIndexC({ c, f }: { c: SiteC; f: FichesSite }) {
@@ -148,4 +148,9 @@ export function MarquesIndexC({ c, f }: { c: SiteC; f: FichesSite }) {
       <Sections sections={sectionsIndexMarques(f, marquesServiesC(c, f).map((m) => ({ nom: m.nom, notes: produitsMarqueC(f, m.nom), autres: autresMarqueC(f, m.id) })))} />
     </PageListe>
   )
+}
+
+/** Adresse de la page si la niche l'a mise au pilote « source citable » (SiteC.citables). */
+function citableC(c: SiteC, chemin: string): string | undefined {
+  return c.citables?.includes(chemin) ? chemin : undefined
 }

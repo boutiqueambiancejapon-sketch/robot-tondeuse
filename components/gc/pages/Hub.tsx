@@ -21,6 +21,7 @@ import { insecables } from '@/lib/gc/insecables'
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? `https://${niche.domain}`
 import { BarreListe, ComparatifListe, ComplementListe, OutilListe, RecoListe, SectionsBandes, TroisListe } from '../HubCro'
 import { fx } from '@/lib/i18n/langue'
+import { SectionCitableHub } from '../CitableHub'
 
 export const MAJ_PRIX = 'Prix du jour chez Amazon et la Fnac, avec l’heure du relevé. Liens partenaires.'
 
@@ -54,9 +55,11 @@ export type HubProps = {
   /** Questions calculées des hubs (meilleur, moins cher…) : coupées sur les pages qui ont leur propre intention. */
   faqCalculee?: boolean
   titreFaq?: string
+  /** Adresse de la page si son comparatif passe dans le bloc « source citable » (SiteC.citables, 16/12/2026). */
+  citable?: string
 }
 
-export function Hub({ c, f, ariane, perimetre, sousTete, titre, intro, items, sujet, regles, avant, apres, sections = [], faq = [], slug = '', carte, question, annonce: annonceDonnee, avantGrille, faqCalculee = true, titreFaq }: HubProps) {
+export function Hub({ c, f, ariane, perimetre, sousTete, titre, intro, items, sujet, regles, avant, apres, sections = [], faq = [], slug = '', carte, question, annonce: annonceDonnee, avantGrille, faqCalculee = true, titreFaq, citable }: HubProps) {
   const P = profilC()
   const produit = P.listes?.produit?.(items) ?? c.produit
   const [, des] = produit
@@ -93,7 +96,7 @@ export function Hub({ c, f, ariane, perimetre, sousTete, titre, intro, items, su
     const comp = L.complement?.({ slug, f, items }) ?? null
     // Longue liste (iPhone : une carte par écran) : le comparatif passe avant la grille.
     const long = items.length > 12
-    const comparatif = <ComparatifListe f={f} items={items} L={L} titre={fx(`Comparatif : les ${des} ${sujet} en un coup d’œil`, `Vergelijking: ${des} ${sujet} in één oogopslag`).replace(/\s{2,}/g, ' ')} />
+    const comparatif = <ComparatifListe f={f} items={items} L={L} citable={citable} titre={fx(`Comparatif : les ${des} ${sujet} en un coup d’œil`, `Vergelijking: ${des} ${sujet} in één oogopslag`).replace(/\s{2,}/g, ' ')} />
     return (
       <PageListe barre>
         {tete0}
@@ -126,6 +129,7 @@ export function Hub({ c, f, ariane, perimetre, sousTete, titre, intro, items, su
     <PageListe>
       {tete}
       {grille}
+      {citable && <SectionCitableHub f={f} items={items} chemin={citable} nom={`${des.charAt(0).toUpperCase()}${des.slice(1)} ${sujet}`.trim().replace(/\s{2,}/g, ' ')} />}
       {avant}
       {apres}
       <OffresFlash />

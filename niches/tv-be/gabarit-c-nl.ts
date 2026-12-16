@@ -71,6 +71,8 @@ function techno(slug: string, nom: string, valeurs: string[], tuile: string, int
 
 export const gabaritNl: SiteC = {
   logo: ['Welke tv ', 'kiezen'],
+  // Bloc « source citable » (pilote du 16/12/2026) : pages les plus vues de la Search Console sur 28 jours.
+  citables: ['/mini-led-tv', '/tv-75-inch', '/hisense-tv'],
   nav: [
     { href: '/beste-tv', label: 'Alle tv’s' },
     { href: '/tv-55-inch', label: '55 inch' },

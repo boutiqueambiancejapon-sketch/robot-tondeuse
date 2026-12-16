@@ -206,6 +206,9 @@ menu sans lien vers une page vide, aucun lien sortant non affilié. Ensuite il g
 intention), ce qui montre à Google un site actif. L'agent **Architecte produits** vérifie chaque nuit les nouvelles pages et
 fait évoluer le menu et les hubs (collection ajoutée au menu quand elle a 4 produits et une demande, hub de marque à 3 fiches).
 
+## Bloc « source citable » (propriétaire, 16/12/2026)
+Composant commun `components/citable/SourceCitable.tsx` (île client `BoutonsCitable`, textes et Dataset dans `lib/citable.ts`, styles `app/citable.css`). Hubs du gabarit C : `citables` dans la niche ; articles QRT : `<TableauCitable>`. Règle de rédaction : au moins un bloc par nouvel article, avec nos données (docs/SEO-GEO-REDACTION.md §7). Tout nouveau site l'a dès le lancement.
+
 ## Ordre
 1. **QRT pilote** (Dév QRT, après le radar et la note) : collections de `tasks/collections-v1.md` + menu avec nombres + calculateur de
    surface + bons plans avec historique ; catalogue complété par Catalogue QRT (toutes marques).

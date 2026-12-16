@@ -13,6 +13,8 @@ const ADULTE = { champ: 'public', egal: 'adulte', texte: 'adulte' }
 export const gabaritC: SiteC = {
   metasAuto: true,
   logo: ['Quel ', 'matelas', ' choisir'],
+  // Bloc « source citable » (pilote du 16/12/2026) : pages les plus vues de la Search Console sur 28 jours.
+  citables: ['/lit-bebe', '/sommier', '/matelas-dormeur-cote'],
   nav: [
     { href: '/meilleur-matelas', label: 'Matelas adulte' },
     { href: '/matelas-bebe', label: 'Bébé' },

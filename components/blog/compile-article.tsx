@@ -13,6 +13,7 @@ import { pieceForSlug } from '@/lib/utils/pieces'
 import { Encart } from './Encart'
 import { ProductCTA, type ProductCTAProps } from './ProductCTA'
 import { mdxComponents } from './mdx-components'
+import { TableauCitableRobots } from './TableauCitableRobots'
 import type { StickyCTAItem } from './sticky-wording'
 
 type Meta = { slug: string; pageType: PageType; stickyCta?: StickyCTAItem[]; stickyCtaMessage?: string; dossier?: string }
@@ -32,6 +33,8 @@ export async function compileArticle(content: string, meta: Meta, alertes: strin
     components: {
       ...mdxComponents,
       ...(alertes.length ? { ProductCTA: (p: ProductCTAProps) => <ProductCTA {...p} alertes={alertes} /> } : {}),
+      // Bloc « source citable » (16/12/2026) : l'adresse de la page vient de l'article, jamais du MDX.
+      TableauCitable: (p: { ids?: string; surface?: string; titre?: string }) => <TableauCitableRobots {...p} chemin={`/${meta.slug}`} />,
       EncartMilieu: () => <Encart kind={encarts.milieu} merchant={merchant} message={meta.stickyCtaMessage} piece={piece} />,
     },
   })

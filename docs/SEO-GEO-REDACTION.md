@@ -212,6 +212,14 @@ Chaque H2 doit pouvoir exister comme réponse standalone à sa propre question d
 - Toujours un header row descriptif
 - Suivi d'une phrase de verdict qui guide la décision
 
+### Bloc « source citable » : au moins un par nouvel article (propriétaire, 16/12/2026)
+
+Chaque nouvel article contient au moins un tableau tiré de NOS données (prix relevés, notes au barème, caractéristiques lues sur les fiches), dans le bloc « source citable » du moteur : rendu serveur, « Données relevées le … » calculé depuis les données, boutons Copier le tableau / Intégrer / Citer, JSON-LD Dataset (CC BY 4.0). Jamais de chiffre inventé ni de date écrite à la main.
+
+- QRT (article MDX) : `<TableauCitable ids="id1,id2,id3" titre="…" />` ou `<TableauCitable surface="800" />` (ids de `data/robots-tondeuses.json` ; 3 robots avec prix au moins, sinon rien ne s'affiche).
+- Gabarit C (vidéoprojecteur, literie, TV) : ajouter l'adresse de la page à `citables` dans `niches/<site>/gabarit-c.ts` (hubs) ; composant commun `components/citable/SourceCitable.tsx` pour un autre tableau.
+- Seulement les nouveaux articles : on ne reprend pas les anciens.
+
 ### Quand utiliser une liste à puces
 - Enumération sans ordre naturel, 4 à 8 items
 - En dessous de 4 items, écrire en prose
