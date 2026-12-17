@@ -1,5 +1,5 @@
 {
- "releve": "2026-12-17T19:12Z",
+ "releve": "2026-12-17T23:09Z",
  "produits": {
   "hisense-a59s-32": {
    "coolblue": {
@@ -249,7 +249,7 @@
     "stock": true
    },
    "coolblue": {
-    "prix": 1329.0,
+    "prix": 1299.0,
     "url": "https://www.awin1.com/pclick.php?p=45041365683&a=1112904&m=85165",
     "url_nl": "https://www.awin1.com/cread.php?awinmid=85165&awinaffid=1112904&ued=https%3A%2F%2Fwww.coolblue.be%2Fnl%2Fproduct%2F979153%2Fhisense-qled-85-e79s-pro-2026.html",
     "nom": "Hisense QLED 85\" E79S PRO",
@@ -2209,19 +2209,6 @@
     "stock": true
    }
   },
-  "philips-pqs8501-50": {
-   "coolblue": {
-    "prix": 564.0,
-    "url": "https://www.awin1.com/pclick.php?p=46232483350&a=1112904&m=85165",
-    "url_nl": "https://www.awin1.com/cread.php?awinmid=85165&awinaffid=1112904&ued=https%3A%2F%2Fwww.coolblue.be%2Fnl%2Fproduct%2F981655%2Fphilips-ambilight-50-pqs8501-2026.html",
-    "nom": "Philips Ambilight 50\" PQS8501",
-    "image": "https://image.coolblue.nl/max/2048x2048/products/358564205",
-    "ean": null,
-    "date": "2026-12-17",
-    "livraison": 0.0,
-    "stock": true
-   }
-  },
   "philips-pqs8501-55": {
    "coolblue": {
     "prix": 549.0,
@@ -2532,7 +2519,7 @@
   },
   "philips-pus7001-75": {
    "coolblue": {
-    "prix": 704.0,
+    "prix": 705.0,
     "url": "https://www.awin1.com/pclick.php?p=45715134595&a=1112904&m=85165",
     "url_nl": "https://www.awin1.com/cread.php?awinmid=85165&awinaffid=1112904&ued=https%3A%2F%2Fwww.coolblue.be%2Fnl%2Fproduct%2F981644%2Fphilips-led-75-pus7001-2026.html",
     "nom": "Philips LED 75\" PUS7001",
@@ -4497,7 +4484,7 @@
     "stock": true
    },
    "coolblue": {
-    "prix": 3219.0,
+    "prix": 3239.0,
     "url": "https://www.awin1.com/pclick.php?p=46191801252&a=1112904&m=85165",
     "url_nl": "https://www.awin1.com/cread.php?awinmid=85165&awinaffid=1112904&ued=https%3A%2F%2Fwww.coolblue.be%2Fnl%2Fproduct%2F983706%2Fsony-bravia-6-83-oled-2026.html",
     "nom": "Sony Bravia 6 83\" OLED",
@@ -5097,19 +5084,6 @@
     "url_nl": "https://www.awin1.com/cread.php?awinmid=85165&awinaffid=1112904&ued=https%3A%2F%2Fwww.coolblue.be%2Fnl%2Fproduct%2F978475%2Ftcl-qled-50-p79l-2026.html",
     "nom": "TCL QLED 50\" P79L",
     "image": "https://image.coolblue.nl/max/2048x2048/products/268612710",
-    "ean": null,
-    "date": "2026-12-17",
-    "livraison": 0.0,
-    "stock": true
-   }
-  },
-  "tcl-p79l-55": {
-   "coolblue": {
-    "prix": 459.0,
-    "url": "https://www.awin1.com/pclick.php?p=44675620803&a=1112904&m=85165",
-    "url_nl": "https://www.awin1.com/cread.php?awinmid=85165&awinaffid=1112904&ued=https%3A%2F%2Fwww.coolblue.be%2Fnl%2Fproduct%2F978474%2Ftcl-qled-55-p79l-2026.html",
-    "nom": "TCL QLED 55\" P79L",
-    "image": "https://image.coolblue.nl/max/2048x2048/products/459682788",
     "ean": null,
     "date": "2026-12-17",
     "livraison": 0.0,

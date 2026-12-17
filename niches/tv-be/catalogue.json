@@ -4839,38 +4839,6 @@
   ]
  },
  {
-  "id": "philips-pqs8501-50",
-  "marque": "Philips",
-  "modele": "PQS8501 50 pouces",
-  "categorie": "tv",
-  "caracteristiques": {
-   "serie": "PQS8501",
-   "taille_po": 50,
-   "diagonale_cm": 127.0,
-   "largeur_ecran_cm": 110.7,
-   "hauteur_ecran_cm": 62.3,
-   "techno": "led",
-   "definition": "4K",
-   "annee": 2026,
-   "ambilight": "oui",
-   "reference": null,
-   "frequence_hz": 50,
-   "luminosite_nits": null,
-   "hdmi21": null
-  },
-  "prix_eur": null,
-  "prix_lu_le": null,
-  "prix_source": null,
-  "asin": null,
-  "sources": [
-   {
-    "label": "Fiche Coolblue",
-    "url": "https://www.coolblue.be/fr/produit/981655/philips-ambilight-50-pqs8501-2026.html",
-    "lu_le": "2026-12-17"
-   }
-  ]
- },
- {
   "id": "philips-pqs8501-55",
   "marque": "Philips",
   "modele": "PQS8501 55 pouces",
@@ -10898,38 +10866,6 @@
    {
     "label": "Fiche Coolblue",
     "url": "https://www.coolblue.be/fr/produit/978475/tcl-qled-50-p79l-2026.html",
-    "lu_le": "2026-12-17"
-   }
-  ]
- },
- {
-  "id": "tcl-p79l-55",
-  "marque": "TCL",
-  "modele": "P79L 55 pouces",
-  "categorie": "tv",
-  "caracteristiques": {
-   "serie": "P79L",
-   "taille_po": 55,
-   "diagonale_cm": 139.7,
-   "largeur_ecran_cm": 121.8,
-   "hauteur_ecran_cm": 68.5,
-   "techno": "qled",
-   "definition": "4K",
-   "annee": 2026,
-   "ambilight": null,
-   "reference": null,
-   "frequence_hz": null,
-   "luminosite_nits": null,
-   "hdmi21": null
-  },
-  "prix_eur": null,
-  "prix_lu_le": null,
-  "prix_source": null,
-  "asin": null,
-  "sources": [
-   {
-    "label": "Fiche Coolblue",
-    "url": "https://www.coolblue.be/fr/produit/978474/tcl-qled-55-p79l-2026.html",
     "lu_le": "2026-12-17"
    }
   ]
