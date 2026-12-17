@@ -2,6 +2,14 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 17/12/2026, jeudi 8 h 30 (heure de Paris) — Nina, Moteur produits (mission : Cdiscount sur le site vidéoprojecteur)
+
+- **Cause** : le relevé VP lisait seulement le flux Awin « multi », dont la partie Cdiscount (197 817 lignes) ne contient que la catégorie INFORMATIQUE, donc aucun vidéoprojecteur. Le flux Cdiscount complet (1,69 million de lignes, téléchargé par le relevé QRT) en a 263 de nos marques, mais sans colonne EAN.
+- **Fait** : `scripts/offres-niche.mjs` lit aussi `cdiscount.csv.gz` posé à côté du flux multi (aucun changement du script serveur) ; ligne sans EAN = marque + modèle exact pour tous les modèles ; « Ultra HD » n'est pas « Ultra » (le Hisense C2 de Cdiscount est écarté) ; liste `exclure` dans `correspondances.json` (MoGo 4 Laser « Collection Extérieure ») ; occasion écartée par la colonne `condition`. Offres Fnac identiques avant/après (22).
+- **Résultat** : relevé automatique de 8 h (Paris) = 9 offres Cdiscount datées (TCL C1 248,78 €, A1s, Epson EF-61W et LS800B, Wanbo Cube 2S, XGIMI Aura 2, MoGo 2 Pro, MoGo 4 Laser, Vibe One). En ligne : 9 boutons Cdiscount sur `/meilleur-videoprojecteur`, 1 par fiche. Marchand laissé actif. Étiquette `sauvegarde-20261217-vp-cdiscount`.
+- **À savoir** : le relevé dure environ 3 min 30 de plus (lecture du gros flux). `/go/` répond 403 à curl (filtre anti-robots, Fnac comprise) : contrôle fait en décodant la cible (m=6948).
+- **Suite** : Moteur produits (moi), au prochain passage : relire le journal du relevé (ligne « videoprojecteur : … cdiscount ») ; ajouter des EAN Cdiscount n'est pas possible (flux sans EAN), donc un nouveau modèle à nom ambigu doit recevoir son `exclure`.
+
 ## 16/12/2026, mercredi 23 h 30 (heure de Paris) — Nina, Moteur produits (mission : bloc « source citable »)
 
 - **Fait** : bloc commun `components/citable/SourceCitable.tsx` + île `BoutonsCitable.tsx` (Copier le tableau en HTML et texte avec « Source : site, adresse », Intégrer, Citer, « Copié »), textes et Dataset dans `lib/citable.ts`, styles `app/citable.css` (variables seulement). Date toujours tirée des données ; 3 lignes avec prix minimum, sinon rien.
