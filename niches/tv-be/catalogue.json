@@ -520,6 +520,38 @@
   ]
  },
  {
+  "id": "hisense-s7s-55",
+  "marque": "Hisense",
+  "modele": "S7S 55 pouces",
+  "categorie": "tv",
+  "caracteristiques": {
+   "serie": "S7S",
+   "taille_po": 55,
+   "diagonale_cm": 139.7,
+   "largeur_ecran_cm": 121.8,
+   "hauteur_ecran_cm": 68.5,
+   "techno": "qled",
+   "definition": "4K",
+   "annee": 2026,
+   "ambilight": null,
+   "reference": null,
+   "frequence_hz": null,
+   "luminosite_nits": null,
+   "hdmi21": null
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": null,
+  "sources": [
+   {
+    "label": "Fiche Coolblue",
+    "url": "https://www.coolblue.be/fr/produit/979177/hisense-qled-55-s7s-2026.html",
+    "lu_le": "2026-12-17"
+   }
+  ]
+ },
+ {
   "id": "hisense-s7s-65",
   "marque": "Hisense",
   "modele": "S7S 65 pouces",
@@ -4105,6 +4137,38 @@
    {
     "label": "Fiche Vanden Borre",
     "url": "https://www.vandenborre.be/fr/tv-lcd-led-oled/48oled811-12",
+    "lu_le": "2026-12-17"
+   }
+  ]
+ },
+ {
+  "id": "philips-oled811-65",
+  "marque": "Philips",
+  "modele": "OLED811 65 pouces",
+  "categorie": "tv",
+  "caracteristiques": {
+   "serie": "OLED811",
+   "taille_po": 65,
+   "diagonale_cm": 165.1,
+   "largeur_ecran_cm": 143.9,
+   "hauteur_ecran_cm": 80.9,
+   "techno": "oled",
+   "definition": "4K",
+   "annee": 2026,
+   "ambilight": "oui",
+   "reference": null,
+   "frequence_hz": null,
+   "luminosite_nits": null,
+   "hdmi21": null
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": null,
+  "sources": [
+   {
+    "label": "Fiche Coolblue",
+    "url": "https://www.coolblue.be/fr/produit/981672/philips-ambilight-65-oled811-2026.html",
     "lu_le": "2026-12-17"
    }
   ]

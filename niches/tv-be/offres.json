@@ -1,5 +1,5 @@
 {
- "releve": "2026-12-17T11:09Z",
+ "releve": "2026-12-17T15:15Z",
  "produits": {
   "hisense-a59s-32": {
    "coolblue": {
@@ -278,6 +278,19 @@
     "url_nl": "https://www.awin1.com/cread.php?awinmid=85165&awinaffid=1112904&ued=https%3A%2F%2Fwww.coolblue.be%2Fnl%2Fproduct%2F979154%2Fhisense-qled-100-e79s-pro-2026.html",
     "nom": "Hisense QLED 100\" E79S PRO",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1312558836",
+    "ean": null,
+    "date": "2026-12-17",
+    "livraison": 0.0,
+    "stock": true
+   }
+  },
+  "hisense-s7s-55": {
+   "coolblue": {
+    "prix": 904.0,
+    "url": "https://www.awin1.com/pclick.php?p=45131215864&a=1112904&m=85165",
+    "url_nl": "https://www.awin1.com/cread.php?awinmid=85165&awinaffid=1112904&ued=https%3A%2F%2Fwww.coolblue.be%2Fnl%2Fproduct%2F979177%2Fhisense-qled-55-s7s-2026.html",
+    "nom": "Hisense QLED 55\" S7S",
+    "image": "https://image.coolblue.nl/max/2048x2048/products/1954529571",
     "ean": null,
     "date": "2026-12-17",
     "livraison": 0.0,
@@ -1846,7 +1859,7 @@
   },
   "philips-oled811-48": {
    "vandenborre": {
-    "prix": 1399.0,
+    "prix": 1379.0,
     "url": "https://www.awin1.com/pclick.php?p=45465944850&a=1112904&m=12677",
     "url_nl": "https://www.awin1.com/cread.php?awinmid=12677&awinaffid=1112904&ued=https%3A%2F%2Fwww.vandenborre.be%2Flcd-led-oled-tv%2F48oled811-12",
     "nom": "PHILIPS Ambilight OLED 4K 48 pouces 48OLED811/12",
@@ -1861,6 +1874,19 @@
     "url": "https://www.awin1.com/pclick.php?p=45758746713&a=1112904&m=85165",
     "url_nl": "https://www.awin1.com/cread.php?awinmid=85165&awinaffid=1112904&ued=https%3A%2F%2Fwww.coolblue.be%2Fnl%2Fproduct%2F981670%2Fphilips-ambilight-48-oled811-2026.html",
     "nom": "Philips Ambilight 48\" OLED811",
+    "image": "https://image.coolblue.nl/max/2048x2048/products/1174225172",
+    "ean": null,
+    "date": "2026-12-17",
+    "livraison": 0.0,
+    "stock": true
+   }
+  },
+  "philips-oled811-65": {
+   "coolblue": {
+    "prix": 2259.0,
+    "url": "https://www.awin1.com/pclick.php?p=45833467957&a=1112904&m=85165",
+    "url_nl": "https://www.awin1.com/cread.php?awinmid=85165&awinaffid=1112904&ued=https%3A%2F%2Fwww.coolblue.be%2Fnl%2Fproduct%2F981672%2Fphilips-ambilight-65-oled811-2026.html",
+    "nom": "Philips Ambilight 65\" OLED811",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1174225172",
     "ean": null,
     "date": "2026-12-17",
@@ -2061,7 +2087,7 @@
   },
   "philips-pqs6901-40": {
    "vandenborre": {
-    "prix": 309.0,
+    "prix": 297.0,
     "url": "https://www.awin1.com/pclick.php?p=44715891996&a=1112904&m=12677",
     "url_nl": "https://www.awin1.com/cread.php?awinmid=12677&awinaffid=1112904&ued=https%3A%2F%2Fwww.vandenborre.be%2Flcd-led-oled-tv%2F40pqs6901-12-2026",
     "nom": "PHILIPS AMBILIGHT QLED FULL HD 40 POUCES 40PQS6901/12",
@@ -2506,7 +2532,7 @@
   },
   "philips-pus7001-75": {
    "coolblue": {
-    "prix": 700.0,
+    "prix": 704.0,
     "url": "https://www.awin1.com/pclick.php?p=45715134595&a=1112904&m=85165",
     "url_nl": "https://www.awin1.com/cread.php?awinmid=85165&awinaffid=1112904&ued=https%3A%2F%2Fwww.coolblue.be%2Fnl%2Fproduct%2F981644%2Fphilips-led-75-pus7001-2026.html",
     "nom": "Philips LED 75\" PUS7001",
@@ -3796,7 +3822,7 @@
   },
   "samsung-the-frame-pro-65": {
    "vandenborre": {
-    "prix": 1669.0,
+    "prix": 1659.0,
     "url": "https://www.awin1.com/pclick.php?p=44781092935&a=1112904&m=12677",
     "url_nl": "https://www.awin1.com/cread.php?awinmid=12677&awinaffid=1112904&ued=https%3A%2F%2Fwww.vandenborre.be%2Flcd-led-oled-tv%2Ftf-pro-v-65ls03hw-2026",
     "nom": "SAMSUNG The Frame Pro Neo QLED 65 pouces F-QE65LS03HWUX",
@@ -3855,7 +3881,7 @@
     "stock": true
    },
    "coolblue": {
-    "prix": 3579.0,
+    "prix": 3159.0,
     "url": "https://www.awin1.com/pclick.php?p=45076686394&a=1112904&m=85165",
     "url_nl": "https://www.awin1.com/cread.php?awinmid=85165&awinaffid=1112904&ued=https%3A%2F%2Fwww.coolblue.be%2Fnl%2Fproduct%2F978784%2Fsamsung-85-the-frame-pro-2026.html",
     "nom": "Samsung 85\" The Frame Pro",
@@ -4460,7 +4486,7 @@
   },
   "sony-bravia-6-83": {
    "vandenborre": {
-    "prix": 3199.0,
+    "prix": 3219.0,
     "url": "https://www.awin1.com/pclick.php?p=45841151290&a=1112904&m=12677",
     "url_nl": "https://www.awin1.com/cread.php?awinmid=12677&awinaffid=1112904&ued=https%3A%2F%2Fwww.vandenborre.be%2Flcd-led-oled-tv%2Fk83a65pb-2026",
     "nom": "SONY Bravia 6 OLED 4K 83 pouces K83A65PB",
@@ -5194,7 +5220,7 @@
   },
   "tcl-q7d-pro-65": {
    "vandenborre": {
-    "prix": 999.0,
+    "prix": 1399.0,
     "url": "https://www.awin1.com/pclick.php?p=44735422619&a=1112904&m=12677",
     "url_nl": "https://www.awin1.com/cread.php?awinmid=12677&awinaffid=1112904&ued=https%3A%2F%2Fwww.vandenborre.be%2Flcd-led-oled-tv%2F65q7d-pro-2026",
     "nom": "TCL SQD Mini-LED 4K 65 pouces 65Q7D PRO",
