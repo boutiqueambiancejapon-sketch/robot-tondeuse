@@ -2,6 +2,14 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 17/12/2026, jeudi 9 h 30 (heure de Paris) — Lou, plume produits (Rédaction QRT)
+
+- **Search Console** (base `qrt`, 28 jours) : `/quel-robot-tondeuse-pour-3000m2-grand-domaine-2026` avait 467 affichages, 5 clics, position 13 (« robot tondeuse 3000m2 » 98 affichages en position 15, « … pour 3000 m2 » 48, « … husqvarna 3000m2 » 44). Title avant « 3 000 m² : quel robot tondeuse pour un grand domaine ? », après « Robot tondeuse 3 000 m² : 5 modèles sans fil selon la pente ».
+- **Guide réécrit** au catalogue du 28/11, au relevé Amazon du 16/12 et aux prix Cdiscount du 17/12 : 5 rôles (Luba 3 AWD 3000 à 2 249 € chez Cdiscount contre 2 899 € sur Amazon, Worx WR330E, Worx WR344E, Dreame A2 3000 « à surveiller » à 2 648 € au-dessus de son prix normal, Luba 3 AWD 5000), arbre « si… alors », `<TableauCitable>` de 10 robots. Retirés : 4 liens sortants, « J'ai croisé… », l'Ecovacs « 180 min / charge 45 min » (la fiche dit 75 min), « 800+ revendeurs », « pièces 10 ans », NetRTK « gratuit à vie », 430X NERA en rôle (arrêté). Étiquette `sauvegarde-20261217-redaction-3000m2`.
+- **Constat** : dans la tranche 3 000 m², seuls le Luba 3 AWD 3000 et les deux Worx ont un prix Amazon ; Dreame A2 3000, A3 AWD Pro, Yuka 3000, Navimow X430, Goat A3000 et Husqvarna 320 NERA n'en ont aucun depuis au moins le 06/12. Cdiscount a les Dreame et le Luba 5000.
+- **Titres** : les 15 hors règle de `titres.py` sont toujours calculés par le code (avis générés, marques) : aucun article à corriger.
+- **Suite (moi)** : Search Console du 3 000 m² vers le 24/12 ; E15 et E18 dans la base (prix Amazon daté) ; duel Mova LiDAX 800 contre A1600 ; hiver : coût annuel d'entretien.
+
 ## 17/12/2026, jeudi 8 h 30 (heure de Paris) — Nina, Moteur produits (mission : Cdiscount sur le site vidéoprojecteur)
 
 - **Cause** : le relevé VP lisait seulement le flux Awin « multi », dont la partie Cdiscount (197 817 lignes) ne contient que la catégorie INFORMATIQUE, donc aucun vidéoprojecteur. Le flux Cdiscount complet (1,69 million de lignes, téléchargé par le relevé QRT) en a 263 de nos marques, mais sans colonne EAN.
