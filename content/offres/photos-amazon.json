@@ -1,5 +1,5 @@
 {
-  "releve": "2026-12-16T20:10Z",
+  "releve": "2026-12-17T20:10Z",
   "produits": {
     "mammotion-luba-3-awd-5000": {
       "asin": "B0GR8MRCYC",
@@ -237,7 +237,7 @@
       "image": "https://m.media-amazon.com/images/I/41vF3I50N7L._SL500_.jpg",
       "largeur": 500,
       "hauteur": 364,
-      "prix": 391.61
+      "prix": 392
     },
     "worx-landroid-vision-ai-l1300-wr213e": {
       "asin": "B0C4YRBKCY",
@@ -271,7 +271,7 @@
       "image": "https://m.media-amazon.com/images/I/41cl80UWosL._SL500_.jpg",
       "largeur": 500,
       "hauteur": 500,
-      "prix": 2303.9
+      "prix": 2299
     },
     "worx-landroid-vision-cloud-4wd-4000-m2-wr344e": {
       "asin": "B0FVG276BP",
@@ -360,7 +360,7 @@
       "image": "https://m.media-amazon.com/images/I/314yDE9RcWL._SL500_.jpg",
       "largeur": 500,
       "hauteur": 378,
-      "prix": 713.49
+      "prix": 721.37
     },
     "gardena-smart-sileno-max-1000": {
       "asin": "B09M76JPSB",
@@ -380,7 +380,7 @@
       "image": "https://m.media-amazon.com/images/I/41t1mGYuDUL._SL500_.jpg",
       "largeur": 500,
       "hauteur": 386,
-      "prix": 598
+      "prix": 598.66
     },
     "gardena-smart-sileno-max-800": {
       "asin": "B0DN25LKDQ",
@@ -426,7 +426,7 @@
       "image": "https://m.media-amazon.com/images/I/41g7gmA5ftL._SL500_.jpg",
       "largeur": 500,
       "hauteur": 500,
-      "prix": 759
+      "prix": 749
     },
     "dreame-a2-3000": {
       "asin": "B0DWFW56NX",
@@ -514,8 +514,7 @@
       "asin": "B0BQ35NDW1",
       "image": "https://m.media-amazon.com/images/I/41J6jurJ-9L._SL500_.jpg",
       "largeur": 500,
-      "hauteur": 500,
-      "prix": 1159.02
+      "hauteur": 500
     },
     "ecovacs-goat-g1-800": {
       "asin": "B0CQRD78P7",
@@ -553,8 +552,7 @@
       "asin": "B0GKH77RLD",
       "image": "https://m.media-amazon.com/images/I/31tPUM8rjML._SL500_.jpg",
       "largeur": 500,
-      "hauteur": 500,
-      "prix": 1021.27
+      "hauteur": 500
     },
     "stiga-a-15v": {
       "asin": "B0GKGLKXXY",
@@ -617,7 +615,7 @@
       "image": "https://m.media-amazon.com/images/I/21ufySrur1L._SL500_.jpg",
       "largeur": 500,
       "hauteur": 500,
-      "prix": 1029.98
+      "prix": 1005.48
     },
     "mova-600-kit": {
       "asin": "B0DXFNG387",
@@ -697,7 +695,7 @@
       "image": "https://m.media-amazon.com/images/I/41iMcE9BeNL._SL500_.jpg",
       "largeur": 500,
       "hauteur": 500,
-      "prix": 509.76
+      "prix": 507.85
     },
     "einhell-freelexo-cam-plus-600": {
       "asin": "B0DCBVRY89",
@@ -708,7 +706,7 @@
     }
   },
   "veille": {
-    "releve": "2026-12-16T20:10Z",
+    "releve": "2026-12-17T20:10Z",
     "produits": {
       "eufy-e15": {
         "asin": "B0DRW11XCJ",
@@ -733,7 +731,7 @@
   "accessoires": {
     "version": 1,
     "trouve": "2026-12-13T20:10Z",
-    "releve": "2026-12-16T20:10Z",
+    "releve": "2026-12-17T20:10Z",
     "rubriques": {
       "abris": [
         {
@@ -1415,7 +1413,7 @@
       },
       "B0FXLPZ5KT": {
         "image": "https://m.media-amazon.com/images/I/31ZdBxouNeL._SL500_.jpg",
-        "prix": 135.4
+        "prix": 134.71
       },
       "B09ZPTZ7DG": {
         "image": "https://m.media-amazon.com/images/I/41cVMavAKCL._SL500_.jpg",
@@ -1483,7 +1481,7 @@
       },
       "B09NBL8SX7": {
         "image": "https://m.media-amazon.com/images/I/31Vk-1CujVL._SL500_.jpg",
-        "prix": 60.99
+        "prix": null
       },
       "B086Q5XGH7": {
         "image": "https://m.media-amazon.com/images/I/419ammn2hUL._SL500_.jpg",
@@ -1591,7 +1589,7 @@
       },
       "B0GN9TSL1R": {
         "image": "https://m.media-amazon.com/images/I/314p67w7eFL._SL500_.jpg",
-        "prix": 284.33
+        "prix": 284.17
       },
       "B0GNB9W9WM": {
         "image": "https://m.media-amazon.com/images/I/31jbzyxBBZL._SL500_.jpg",
