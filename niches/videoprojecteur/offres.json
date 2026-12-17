@@ -1,5 +1,5 @@
 {
- "releve": "2026-12-17T03:07Z",
+ "releve": "2026-12-17T06:37Z",
  "produits": {
   "benq-tk705i": {
    "fnac": {
@@ -56,6 +56,28 @@
     "nom": "Vidéoprojecteur Portatif Epson Lifestudio Pop EF-61W Full HD Blanc diamant",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/c1/ce/b4/28626625/1505-1.jpg",
     "ean": "8715946741529",
+    "date": "2026-12-17",
+    "livraison": 0,
+    "stock": true
+   },
+   "cdiscount": {
+    "prix": 520.89,
+    "url": "https://www.awin1.com/pclick.php?p=46920447225&a=1112904&m=6948",
+    "nom": "Vidéoprojecteur - EPSON - EF-61W - Full HD 1080p - 700 lumens - Google TV",
+    "image": "https://www.cdiscount.com/pdt2/2/1/2/1/700x700/aabpv94212/rw/vidoprojecteur-epson-ef-61w.jpg",
+    "ean": null,
+    "date": "2026-12-17",
+    "livraison": 0,
+    "stock": true
+   }
+  },
+  "epson-eh-ls800b": {
+   "cdiscount": {
+    "prix": 2981.66,
+    "url": "https://www.awin1.com/pclick.php?p=46262108189&a=1112904&m=6948",
+    "nom": "EPSON EH-LS800B - PROJECTEUR 3LCD - 4000 LUMENS (BLANC) - 4000 LUMENS",
+    "image": "https://www.cdiscount.com/pdt2/1/8/8/1/700x700/eps1696260610188/rw/epson-eh-ls800b-projecteur-3lcd-4000-lumens-b.jpg",
+    "ean": null,
     "date": "2026-12-17",
     "livraison": 0,
     "stock": true
@@ -131,6 +153,16 @@
     "date": "2026-12-17",
     "livraison": 0,
     "stock": true
+   },
+   "cdiscount": {
+    "prix": 374.85,
+    "url": "https://www.awin1.com/pclick.php?p=44744969145&a=1112904&m=6948",
+    "nom": "Projecteur - TCL - A1s - Full HD 1080p natif - Dolby Audio - Google TV",
+    "image": "https://www.cdiscount.com/pdt2/8/8/3/1/700x700/aabwf18883/rw/videoprojecteur-tcl-a1s-4k.jpg",
+    "ean": null,
+    "date": "2026-12-17",
+    "livraison": 0,
+    "stock": true
    }
   },
   "tcl-c1": {
@@ -140,6 +172,16 @@
     "nom": "Vidéoprojecteur TCL Projecteur C1 Gris",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/27/4f/ca/30035751/1505-1/tsp20261111140655/Videoprojecteur-TCL-Projecteur-C1-Gris.jpg",
     "ean": "4894461807836",
+    "date": "2026-12-17",
+    "livraison": 0,
+    "stock": true
+   },
+   "cdiscount": {
+    "prix": 248.78,
+    "url": "https://www.awin1.com/pclick.php?p=44362430912&a=1112904&m=6948",
+    "nom": "Vidéoprojecteur portable - TCL - C1 - Full HD 1080p - Audio Dolby 8W - Google TV intégré",
+    "image": "https://www.cdiscount.com/pdt2/3/7/9/1/700x700/aabwg32379/rw/tcl-c1-videoprojecteur-4k.jpg",
+    "ean": null,
     "date": "2026-12-17",
     "livraison": 0,
     "stock": true
@@ -154,6 +196,30 @@
     "ean": "0850067089049",
     "date": "2026-12-17",
     "livraison": 0,
+    "stock": true
+   }
+  },
+  "wanbo-cube-2s": {
+   "cdiscount": {
+    "prix": 348.92,
+    "url": "https://www.awin1.com/pclick.php?p=46795069664&a=1112904&m=6948",
+    "nom": "Vidéoprojecteur Wanbo Cube 2S bleu foncé",
+    "image": "https://www.cdiscount.com/pdt2/1/8/6/1/700x700/aadzu39186/rw/vidoprojecteur-wanbo-cube-2s.jpg",
+    "ean": null,
+    "date": "2026-12-17",
+    "livraison": 0,
+    "stock": true
+   }
+  },
+  "xgimi-aura-2": {
+   "cdiscount": {
+    "prix": 2899,
+    "url": "https://www.awin1.com/pclick.php?p=46570618853&a=1112904&m=6948",
+    "nom": "Vidéoprojecteur Xgimi Aura 2 Beige",
+    "image": "https://www.cdiscount.com/pdt2/8/4/3/1/700x700/xgi1728693044843/rw/videoprojecteur-xgimi-aura-2-beige.jpg",
+    "ean": null,
+    "date": "2026-12-17",
+    "livraison": 4.99,
     "stock": true
    }
   },
@@ -227,6 +293,16 @@
     "date": "2026-12-17",
     "livraison": 0,
     "stock": true
+   },
+   "cdiscount": {
+    "prix": 469,
+    "url": "https://www.awin1.com/pclick.php?p=44650424561&a=1112904&m=6948",
+    "nom": "XGIMI MoGo 2 Pro Vidéoprojecteur Compact - Portable - 1080p 400 ISO Lumens - Android TV - Type C",
+    "image": "https://www.cdiscount.com/pdt2/8/8/2/1/700x700/xgi6935670501882/rw/xgimi-mogo-2-pro-videoprojecteur-compact-portabl.jpg",
+    "ean": null,
+    "date": "2026-12-17",
+    "livraison": 4.99,
+    "stock": true
    }
   },
   "xgimi-mogo-4-laser": {
@@ -239,6 +315,16 @@
     "date": "2026-12-17",
     "livraison": 0,
     "stock": true
+   },
+   "cdiscount": {
+    "prix": 749,
+    "url": "https://www.awin1.com/pclick.php?p=42517008480&a=1112904&m=6948",
+    "nom": "Vidéoprojecteur Xgimi MOGO 4 LASER",
+    "image": "https://www.cdiscount.com/pdt2/7/9/6/1/700x700/aaauf54796/rw/vidoprojecteur-xgimi-mogo-4.jpg",
+    "ean": null,
+    "date": "2026-12-17",
+    "livraison": 0,
+    "stock": true
    }
   },
   "xgimi-vibe-one": {
@@ -248,6 +334,16 @@
     "nom": "Vidéoprojecteur Xgimi Vibe One Gris avec batterie",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/94/b6/b7/28817044/1505-1/tsp20261207093616/Videoprojecteur-Xgimi-Vibe-One-Gris-avec-batterie.jpg",
     "ean": "6935670510051",
+    "date": "2026-12-17",
+    "livraison": 0,
+    "stock": true
+   },
+   "cdiscount": {
+    "prix": 249,
+    "url": "https://www.awin1.com/pclick.php?p=46869008414&a=1112904&m=6948",
+    "nom": "Vidéoprojecteur Xgimi Vibe One avec batterie",
+    "image": "https://www.cdiscount.com/pdt2/8/3/1/1/700x700/aabzv45831/rw/vidoprojecteur-xgimi-vibe.jpg",
+    "ean": null,
     "date": "2026-12-17",
     "livraison": 0,
     "stock": true
