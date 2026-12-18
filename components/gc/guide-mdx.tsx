@@ -16,6 +16,7 @@ import { ListeNums, ListePuces } from './Listes'
 import { ARetenir, Bande, CalculImageGuide, CarrouselGuide, CarteGuide, Etape, Formule, GrapheGuide, GraphePrixGuide } from './GuideBlocs'
 import { insecablesNoeud } from '@/lib/gc/insecables'
 import { PrixEnseignes } from './PrixEnseignes'
+import { CaracsCitable } from './CaracsCitable'
 
 function composants(f: FichesSite | null, chemin = '/') {
   return {
@@ -42,6 +43,8 @@ function composants(f: FichesSite | null, chemin = '/') {
     CalculImage: (p: { liens?: string }) => (f ? <CalculImageGuide f={f} {...p} /> : null),
     // Bloc « source citable » des écarts de prix entre les deux enseignes du site (18/12/2026).
     PrixEnseignes: (p: { sujet?: string; n?: string }) => (f ? <PrixEnseignes f={f} chemin={chemin} {...p} /> : null),
+    // Bloc « source citable » d'une caractéristique du catalogue avec le prix du jour (18/12/2026).
+    CaracsCitable: (p: { champ?: string; titre?: string; ordre?: string; ids?: string }) => (f ? <CaracsCitable f={f} chemin={chemin} {...p} /> : null),
     // Outils propres à la niche (lib/gc/profil.ts) : échelle de fermeté, simulateur… sur Quel matelas choisir.
     ...(profilDeFiches(f).mdx?.(f) ?? {}),
   }
