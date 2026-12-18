@@ -7,6 +7,10 @@ import { historiquePrixQrt } from './releves-qrt'
 import { releves as relevesAwin } from './offres-releves'
 import { noteFr, noteObjective, rangDansCatalogue, type NoteObjective } from './note-objective'
 import { concurrentsParDefaut, nomRobot, type RobotCatalogue } from './radar'
+import { etatAmazon } from './amazon-etat'
+
+/** Plus aucune offre Amazon depuis 7 relevés de suite (lib/amazon-etat.ts) : pas de bouton Amazon. */
+export const amazonHorsStock = (r: RobotCatalogue): boolean => Boolean(r.asin) && etatAmazon(`https://www.amazon.fr/dp/${r.asin}`, nomRobot(r)).horsStock
 
 export type OffreDatee = { marchand: string; prix: number | null; date: string | null; url: string; dispo: boolean | null }
 type PrixDuJour = { date: string; slug: string; prix: number; dispo: boolean; page: string }
@@ -26,7 +30,8 @@ export function offresDatees(r: RobotCatalogue, historique: PrixDuJour[] = histo
   const datees = liste.filter((o) => (o.prix ?? 0) > 0 && o.date).sort((a, b) => (a.prix ?? 0) - (b.prix ?? 0))
   // Amazon (propriétaire, 28/11/2026 : « Amazon ou le flux, sinon hors stock ») : la fiche Amazon du modèle quand on a son ASIN.
   // Pas de prix écrit : Amazon interdit un prix vieux de plus de 24 h, le visiteur voit le prix du jour en cliquant.
-  if (r.asin) datees.push({ marchand: 'Amazon', prix: null, date: null, url: `https://www.amazon.fr/dp/${r.asin}`, dispo: null })
+  // Sans offre Amazon depuis 7 relevés (18/12/2026) : pas de lien vers une fiche « Actuellement indisponible ».
+  if (r.asin && !amazonHorsStock(r)) datees.push({ marchand: 'Amazon', prix: null, date: null, url: `https://www.amazon.fr/dp/${r.asin}`, dispo: null })
   return datees
 }
 

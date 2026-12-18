@@ -7,7 +7,7 @@
 //   flock -w 600 /run/lock/amazon-api.lock node scripts/photos-amazon.mjs
 import { readFileSync, writeFileSync } from 'node:fs'
 import { existsSync } from 'node:fs'
-import { RESSOURCES, construireReleve, construireVeille, lireReponse, lireTitres, paquets } from './lib/photos-amazon.mjs'
+import { RESSOURCES, compterSansPrix, construireReleve, construireVeille, lireReponse, lireTitres, paquets } from './lib/photos-amazon.mjs'
 import { lireRegles, releverAccessoires } from './lib/accessoires-amazon.mjs'
 
 const BASE = new URL('../data/robots-tondeuses.json', import.meta.url)
@@ -30,6 +30,7 @@ if (!jeton.access_token) { console.error("Jeton Amazon refusé : rien n'est écr
 
 const parAsin = {}
 const titres = {}
+const repondus = new Set()
 let echecs = 0
 for (const lot of paquets(asins)) {
   let r
@@ -44,6 +45,7 @@ for (const lot of paquets(asins)) {
   }
   if (!r.ok) { echecs++; console.error(`Paquet de ${lot.length} ASIN : réponse ${r.status}`); continue }
   const json = await r.json().catch(() => ({}))
+  for (const a of lot) repondus.add(a)
   Object.assign(parAsin, lireReponse(json))
   Object.assign(titres, lireTitres(json))
   await new Promise((s) => setTimeout(s, 1500))
@@ -55,7 +57,10 @@ const n = Object.keys(releve.produits).length
 if (!n && echecs) { console.error('Aucune réponse exploitable : rien n\'est écrit.'); process.exit(1) }
 // Accessoires de Quel Robot Tondeuse (niches/robot-tondeuse/accessoires/recherche.json, 06/12/2026), gardés dans ce même
 // fichier (le seul que le relevé de nuit enregistre pour ce site). Une panne ici ne bloque jamais les photos des robots.
-let accessoires = existsSync(SORTIE) ? JSON.parse(readFileSync(SORTIE, 'utf8')).accessoires ?? null : null
+const avant = existsSync(SORTIE) ? JSON.parse(readFileSync(SORTIE, 'utf8')) : {}
+// Relevés de suite sans prix Amazon (robots de la base seulement) : « Hors stock sur Amazon » à partir de 7.
+const sansPrixAmazon = compterSansPrix([...new Set(robots.map((r) => r.asin))], parAsin, repondus, avant.sansPrixAmazon)
+let accessoires = avant.accessoires ?? null
 const reglesAcc = lireRegles('robot-tondeuse')
 if (reglesAcc) {
   const appel = async (route, corps) => {
@@ -74,6 +79,6 @@ if (reglesAcc) {
   try { accessoires = await releverAccessoires({ regles: reglesAcc, appel, avant: accessoires, pause: (ms) => new Promise((s) => setTimeout(s, ms)) }) } catch (e) { console.error(`Accessoires en échec : ${e?.message ?? e}`) }
 }
 const suivi = veille.length ? { veille: construireVeille(veille, parAsin, titres) } : {}
-writeFileSync(SORTIE, JSON.stringify({ ...releve, ...suivi, ...(accessoires ? { accessoires } : {}) }, null, 2) + '\n')
+writeFileSync(SORTIE, JSON.stringify({ ...releve, sansPrixAmazon, ...suivi, ...(accessoires ? { accessoires } : {}) }, null, 2) + '\n')
 console.log(`${n} photos Amazon sur ${robots.length} modèles avec ASIN (${echecs} paquet(s) en échec).`)
 if (veille.length) console.log(`Veille : ${Object.values(suivi.veille.produits).filter((p) => p.trouve).length} ASIN trouvés sur ${veille.length}.`)

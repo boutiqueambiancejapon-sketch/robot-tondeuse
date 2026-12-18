@@ -74,6 +74,8 @@
   .btn:active { transform: translateY(3px); box-shadow: 0 0 0 var(--copper-dark); }
   .btn--full { display: flex; width: 100%; }
   .btn--ivory { background: none; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+  /* Plus d’offre chez le marchand (lib/amazon-etat.ts) : pas de lien, bouton éteint. */
+  .btn--off, .btn--off:hover { background: var(--line); color: var(--muted); box-shadow: none; cursor: default; transform: none; }
   .btn--ivory:hover { background: var(--white); }
   .btn--ivory:active { box-shadow: inset 0 0 0 1.5px var(--ink); transform: scale(.985); }
   .btn--lime { background: var(--lime); color: var(--ink); box-shadow: 0 3px 0 #8fb844; }

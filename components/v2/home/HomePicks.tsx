@@ -1,6 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { getProduct } from '@/lib/products'
+import { getPrimaryLink, getProduct } from '@/lib/products'
+import { PrixAmazonDate } from '@/components/blog/PrixAmazonDate'
 import { offresPour } from '@/lib/offres'
 import { MerchantButtons } from '@/components/v2/MerchantButtons'
 
@@ -34,8 +35,7 @@ export function HomePicks() {
                 </div>
                 <div className="pick-b">
                   <h3 className="h-sm">{product.name}</h3>
-                  <p className="price num">{product.prix}</p>
-                  <p className="dated">Prix indicatif</p>
+                  <PrixAmazonDate url={getPrimaryLink(product)} nom={product.name} />
                   {product.hook ? <p className="small">{product.hook}</p> : null}
                   <MerchantButtons offres={offresPour(product.name, slug)} place="accueil-choix" robot={product.name} />
                 </div>
