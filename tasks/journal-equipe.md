@@ -2,6 +2,14 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 19/12/2026, samedi 1 h (heure de Paris) — Nina, Moteur produits (suite de la mission : rien de perdu au gabarit C)
+
+- **Méthode** : l'ancienne version en ligne a été effacée du serveur ; l'ancien rendu a été reconstruit avec `NEXT_PUBLIC_QRT_GC=0` (dossier `.next-avant`) et comparé page par page (309 pages) au nouveau : `~/drafts/qrt-gamme/diff.mjs` (liens du corps, liens /go/, signature) et `h2.mjs` (titres).
+- **Remis sur les avis générés** (`components/gc/pages/FicheQrt.tsx`, emplacements `extras` de `FicheC`) : bloc « N versions : choisissez la vôtre » avec prix et bouton de chaque version, questions de gamme, signature « Par Mathias » datée, carte auteur, fil Accueil / Marques / marque, radar, « Rivaux proches », pièces Navimow.
+- **Remis partout au gabarit C** : prix Amazon du relevé daté de moins de 24 h (il était vidé dans `fiches-c.ts`), bouton « recherche Amazon » pour les robots sans ASIN, Amazon retiré après 7 relevés sans prix s'il reste un autre marchand. Accueil : « Nos choix du moment », « Nous n'essayons pas les robots », lien « Mesurer ma pelouse ».
+- **Résultat** : 0 lien interne perdu, 0 signature perdue ; 9 liens Amazon écrits autrement (même fiche Amazon). Types, lint 0 erreur, 891 tests, construction. Étiquette `sauvegarde-20261219-qrt-gamme-auteur`, fusion 1579f4ed.
+- **Reste (moi)** : la ligne « Amazon : 2 899 € » des cartes de l'accueil et des listes n'affiche pas sa date (celle du marchand principal oui) ; à dater au prochain passage.
+
 ## 19/12/2026, samedi 0 h 15 (heure de Paris) — Nina, Moteur produits (mission urgente : menu complet de QRT)
 
 - **Fait** : sur QRT, le bouton « Menu » du gabarit C ouvre de nouveau l'ancien menu (MenuV3, code et données identiques à la version d'avant) : classement · 108 robots, quiz, recherche, 4 onglets, 9 accordéons, « Mesurer d'abord ma pelouse ». Le panneau générique (Budget, Marque vide) ne sert plus sur QRT ; les autres sites gardent le leur (`components/gc/MenuQrt.tsx`).
