@@ -590,7 +590,7 @@ export const gabaritC: SiteC = {
       ] },
       { h2: 'Que faut-il prévoir en plus du matelas ?', p: [
         'Un sommier, si l’ancien est creusé ou n’a pas la bonne taille. Au relevé du 8 décembre 2026, un sommier neuf en 140 × 190 coûte de 189 € (cadre à lattes métal Someo, chez lematelas.fr) à 789,90 € (sommier en bois Tediber). Un sommier plat et en bon état se garde : le prix du couchage reste alors celui du matelas.',
-        'Un surmatelas ne remplace pas un matelas neuf. Le surmatelas universel Tediber coûte 250 € en 140 × 190, 49 € de moins que le Someo Aurore 300 neuf. Le guide du surmatelas dit ce qu’il corrige et ce qu’il ne corrige pas.',
+        'Un surmatelas ne remplace pas un matelas neuf. Le surmatelas universel Tediber coûte 250 € en 140 × 190, 49 € de moins que le Someo Aurore 300 neuf. Il adoucit un couchage trop ferme mais ne remet pas à plat un matelas affaissé, d’après Test-Achats (mai 2025).',
       ] },
     ],
     faq: [

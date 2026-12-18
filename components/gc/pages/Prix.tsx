@@ -64,7 +64,7 @@ export function PrixC({ c, f, p }: { c: SiteC; f: FichesSite; p: PagePrix }) {
       )}
       {p.tranches.length > 1 && (
         <section className="sect">
-          <h2>{`Ce que change chaque tranche de prix`}</h2>
+          <h2>{'Que change chaque tranche de prix\u00a0?'}</h2>
           <div className="defile">
             <table className="tableau">
               <thead>
