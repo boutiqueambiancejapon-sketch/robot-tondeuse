@@ -1,74 +1,32 @@
-# Claude Code — 10min-template
+# Moteur produits
 
-> **Équipe d'agents (depuis le 11/11/2026)** : lire `tasks/equipe.md` (rôles, décisions, règles d'honnêteté, tableau des tâches) et le haut de `tasks/journal-equipe.md` avant tout travail. Plan : `tasks/plan-v2.md`. Plan éditorial : `tasks/plan-editorial.md`.
+Ce dépôt construit plusieurs sites comparatifs à partir d'un seul code : Quel Robot Tondeuse (quel-robot-tondeuse.com), Meilleur Vidéoprojecteur (meilleur-videoprojecteur.fr), Quel Matelas Choisir (quel-matelas-choisir.com), Quelle TV Choisir (quelle-tv-choisir.be) et son jumeau néerlandais Welke TV Kiezen (welke-tv-kiezen.be). Une niche par site dans `niches/`, choisie par `NEXT_PUBLIC_SITE`. Robot aspirateur est arrêté (niche écartée) : ne pas le relancer.
 
-Lis PROGRESS.md avant chaque session. Lis /docs/ selon ta tâche.
-Article ou page de contenu → lire SEO-GEO-REDACTION.md ET le fichier AUTHOR correspondant avant la première ligne.
-**Toute rédaction française (article MDX, page, FAQ, méta, copy CTA, scheduled task de génération de contenu) : charger le skill `boileau` (`.claude/skills/boileau/SKILL.md`) AVANT d'écrire — règles préventives à appliquer dès le premier jet, pas une correction post-rédaction.**
+Avant de travailler, lis `~/docs/regles-usine.md` (règles communes des sites), `tasks/equipe.md` (rôles et décisions) et le haut de `tasks/journal-equipe.md`. Pour tout texte en français ou en néerlandais destiné au site, charge le skill `boileau` avant le premier jet. Pour un article, lis aussi `docs/SEO-GEO-REDACTION.md`.
 
-## Projet
-Template générique "10 minutes" · Stack : Next.js ~16.2.1 + Tailwind v4 + TypeScript strict
-Langue : FR uniquement · pas de [locale] · routes racine directes
-Configuration centralisée dans `niche.config.ts`
+## Ce que le code ne dit pas
 
-## DA & images
-DA : typographie configurable · effets aurora/noise CSS · SVG inline · composition dark bold
-Toute section visuellement vide est un bug de DA. Claude Code a toute latitude — documenter dans DECISIONS.md.
+- Branche de prod : `claude/setup-nextjs-apple-guide-En4gb`. Travailler dans une copie (`git worktree`), jamais dans le dossier principal où d'autres agents travaillent, et sans `git commit -a`.
+- Mise en ligne : fusion `--no-ff` dans la branche de prod, `git push origin`, puis `sudo -n systemctl start site-deploy@<site>.service` (sites : robot-tondeuse, videoprojecteur, literie, tv-fr, tv-nl), une mise en ligne à la fois, puis vérification sur le vrai site.
+- Tout build passe par `vps-build -- npm run build` : la file commune du serveur fait passer un build à la fois avec une mémoire bornée. Après 3 échecs dans l'heure elle refuse : corriger avant de relancer.
+- Les prix sont lus au moment de servir la page (relevés Awin, Amazon, Cdiscount, Fnac) : un relevé ne doit jamais déclencher une reconstruction.
+- Les tests vérifient des règles, jamais les données du jour (marchand le moins cher, nombre de produits, date) : un test qui dépend du relevé bloque toutes les mises en ligne.
+- Le dépôt est public : aucun secret dans le code. Les adresses des flux et les clés sont dans `~/.config/toutou/` et `/srv/sites/<site>/shared/.env`, à ne jamais afficher.
 
-## Assets autorisés
-Images : `public/images/` — uploadées via le CMS ou commitées directement
-Utiliser `next/image` avec `alt` descriptif pour toutes les images éditoriales
-Icônes : lucide-react · SVG inline pour éléments décoratifs
-OG : générées via app/opengraph-image.tsx
-Jamais : picsum · unsplash · placeholder.com · images hotlinkées depuis un CDN tiers
+## Règles de contenu, et pourquoi
 
-## Fonts
-Next.js variables : `--next-font-primary` (Space Grotesk) · `--next-font-display` (configurable) · `--next-font-mono` (JetBrains Mono)
-Tailwind theme : `--font-primary` → `var(--next-font-primary)` · idem pour display et mono
-
-## Liens affiliés
-TOUT lien Amazon dans le code ou le contenu MDX doit passer par addAffiliateTag() ou le composant <AffiliateLink>.
-Plugin remark actif sur tous les fichiers MDX.
-Tag affilié configuré dans `niche.config.ts`.
-
-## Configuration centralisée
-`niche.config.ts` est le fichier maître. Tous les composants, configs et pages en dépendent.
-Pour personnaliser un site : modifier uniquement `niche.config.ts`, pas les composants.
-
-## Comportement
-- Tâche 3+ étapes → plan tasks/todo.md avant
-- Blocage → STOP + re-plan
-- Correction → tasks/lessons.md immédiatement
-- Done → prouver avant de marquer
-
-## Build sur le serveur
-- Tout build et tout `npm ci` passent par la file d'attente commune du VPS : `vps-build -- npm run build` (Safeguard : un seul build à la fois sur tout le serveur, mémoire bornée à 9 Go, journal `/var/log/safeguard/builds.log`).
-- La file attend seule son tour : ne jamais chercher soi-même avec `ps` ou `pgrep` si un autre build tourne.
-
-## Filtre qualité — avant chaque commit
-- [ ] tsc --noEmit · next lint · vitest run
-- [ ] Images via next/image uniquement (pas de `<img>` nu) · alt obligatoire
-- [ ] Variables CSS · zéro hardcode · composants < 150 lignes
-- [ ] Secrets hors repo · CSP sans unsafe-eval
-- [ ] zéro fonts.googleapis.com · adjustFontFallback:true
-- [ ] Article : byline + AuthorCard + JSON-LD author (sans photo)
-- [ ] Tous les liens Amazon passent par addAffiliateTag() ou <AffiliateLink>
-- [ ] curl retourne H1 sans JS
-- [ ] Chaque section a un fond traité documenté dans DECISIONS.md
-- [ ] prefers-reduced-motion respecté sur toutes les animations
-- [ ] Contraste texte/fond vérifié pour chaque effet DA (dark-only)
-- [ ] middleware.ts présent et actif
-- [ ] **Rédaction FR : skill `boileau` chargé en amont · zéro mot de la liste #2 du skill sans détail concret · typographie FR correcte · au moins un défaut produit + un anti-conseil par article**
-
-## Git
-Jamais direct sur main · feature = branche = PR · Conventional Commits anglais
-Branches : feature/ · fix/ · content/
+- Jamais « testé », « notre test » ni avis inventé : on compare des fiches officielles, et le dire autrement serait mentir au lecteur.
+- Une note ou un classement ne bouge jamais pour un partenaire : le barème est le même pour tous.
+- Prix toujours datés et venant d'un relevé ; aucun chiffre inventé.
+- Coolblue et Vanden Borre ne s'affichent qu'aux visiteurs belges sur les sites français ; à prix égal, Coolblue passe en premier (meilleure commission).
+- L'année se calcule au rendu, jamais écrite en dur : sinon les titres vieillissent le 1er janvier.
+- Images : photos Unsplash par l'API (clé dans `~/.config/toutou/unsplash.env`), téléchargées et servies par nos soins avec le crédit du photographe ; images IA seulement pour la mascotte, 1 € au plus par site.
+- H1 court (55 signes au plus) et distinct du title Google ; jamais trois paragraphes de suite sans bloc visuel.
+- Tout lien Amazon passe par `addAffiliateTag()` ou `<AffiliateLink>`, pour que le tag ne soit jamais oublié.
 
 ## Code
-TS strict · HTML sémantique · params Promise await
-Jamais 'use client' sur page.tsx · getData() serveur · fetch cache explicite
-Jamais d'event handler (onXxx) dans un Server Component — CSS :hover ou extraire 'use client'
 
-## Fin de session
-git add PROGRESS.md DECISIONS.md && git commit -m "docs: update PROGRESS and DECISIONS"
-Pusher branche courante — jamais main.
+- TypeScript strict, `next/image` pour les images éditoriales, couleurs en variables CSS, composants courts.
+- Pas de `'use client'` dans un `page.tsx` ni de gestionnaire d'événement dans un composant serveur : le texte indexable doit sortir du serveur (vérifiable avec `curl`).
+- Avant fusion : `npx tsc --noEmit`, lint, `npx vitest run`, construction ; après mise en ligne : pages en 200, capture à 390 px.
+- Conventional Commits en anglais. Une correction de défaut s'écrit aussi en une ligne dans `~/docs/erreurs-a-ne-plus-refaire.md`.
