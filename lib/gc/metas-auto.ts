@@ -103,6 +103,8 @@ export const FORMES = {
       'Avis {nom} : bon achat ?[ Forces et défauts]',
       '{nom} : avis[ et prix du jour]',
       '{nomCourt} : avis, défauts et prix du jour[ chez {chez}]',
+      // Nom de flux très long (Mon Lit Cabane, 18/12/2026) : le modèle seul après « Avis ».
+      'Avis {nomCourt}[ : bon achat ?]',
     ],
     descriptions: [
       '{nom} à {prix} chez {chez}[ au prix du jour] : points forts, défauts, essai[ à domicile] et garantie[ du marchand], face aux autres modèles[ du comparatif].',

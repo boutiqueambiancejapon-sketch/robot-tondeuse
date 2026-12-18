@@ -58,7 +58,9 @@ describe('carte des intentions de Meilleur Vidéoprojecteur', () => {
     const paireDe = (i: Intention) => i.paire ?? liste.find((x) => x.adresse === i.adresse && x.paire)?.paire
     for (const i of liste) if (i.type === 'duel' && !servies.has(i.adresse)) expect(paireDe(i)?.every((x) => ids.has(x)), i.adresse).toBe(true)
     // Une ligne « a-produire » de la matrice (scripts/mots-cles/intentions.mjs) vise une page qui reste à écrire.
-    for (const i of liste) if (i.type !== 'duel' && i.statut !== 'a-produire') expect(servies, i.adresse).toContain(i.adresse)
+    // Page marque : servie selon les relevés du jour (une marque sort la nuit où son dernier modèle quitte le relevé Amazon,
+    // Lyncast le 17/12/2026) ; règle du 13/12 : jamais de test sur les données du jour.
+    for (const i of liste) if (i.type !== 'duel' && i.type !== 'marque' && i.statut !== 'a-produire') expect(servies, i.adresse).toContain(i.adresse)
   })
   it('chaque guide publié vise au moins une requête', () => {
     const visees = new Set(liste.map((i) => i.adresse))
