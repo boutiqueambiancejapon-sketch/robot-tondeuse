@@ -12,6 +12,8 @@ import type { SiteC } from '@/lib/gc/types'
 import { prixV2 } from '@/lib/gc/v2'
 import { profilC, type GroupeCritereC } from '@/lib/gc/profil'
 import { Criteres } from './Criteres'
+import { EnteteMenuQrt } from './MenuQrt'
+import type { DonneesMenu } from '@/lib/server/menu-v3'
 import { Mascotte } from './Mascotte'
 import { themesC } from './routes'
 import { fx } from '@/lib/i18n/langue'
@@ -67,10 +69,9 @@ export function GroupesHtml({ groupes, classe = 'groupe' }: { groupes: GroupeCri
   ))
 }
 
-export function EnteteC({ c, f }: { c: SiteC; f: FichesSite }) {
-  return (
-    <header className="top">
-      <div className="wrap">
+export function EnteteC({ c, f, menu }: { c: SiteC; f: FichesSite; menu?: DonneesMenu }) {
+  const haut = (
+    <>
         <Link className="logo" href="/">
           <Mascotte />
           <span>
@@ -87,6 +88,14 @@ export function EnteteC({ c, f }: { c: SiteC; f: FichesSite }) {
           ))}
         </nav>
         {profilC().Bascule?.()}
+    </>
+  )
+  // QRT (18/12/2026) : le menu complet d'avant (MenuV3) remplace le panneau « Choisir par critère ».
+  if (menu) return <EnteteMenuQrt menu={menu}>{haut}</EnteteMenuQrt>
+  return (
+    <header className="top">
+      <div className="wrap">
+        {haut}
         <Criteres>
           <GroupesHtml groupes={groupesCriteres(c, f)} />
         </Criteres>

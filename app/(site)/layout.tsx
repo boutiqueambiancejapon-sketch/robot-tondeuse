@@ -15,7 +15,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
   if (gabaritC)
     return (
       <div className="gc">
-        <EnteteC c={gabaritC.c} f={gabaritC.f} />
+        <EnteteC c={gabaritC.c} f={gabaritC.f} menu={siteActif.id === 'robot-tondeuse' ? menuV3() : undefined} />
         {children}
         <PiedC c={gabaritC.c} f={gabaritC.f} />
         <AffiliateClickBeacon />

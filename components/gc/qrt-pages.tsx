@@ -11,6 +11,8 @@ import { jsonLdFicheC, jsonScript } from '@/lib/gc/jsonld'
 import { majC } from '@/lib/ga/format'
 import { robotDe } from '@/lib/server/avis-base'
 import { niche } from '@/niche.config'
+import { liensMarqueQrt } from '@/lib/maillage-qrt'
+import { ToutSurMarque } from '@/components/marque/ToutSurMarque'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? `https://${niche.domain}`
 
@@ -33,7 +35,7 @@ export function pageQrtC(slug: string): React.ReactNode | null {
     return (
       <>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonScript(jsonLdFicheC(f, x, { nom: niche.siteName, url: SITE_URL }, description, ariane)) }} />
-        <FicheC c={c} f={f} x={x} />
+        <FicheC c={c} f={f} x={x} blocMarque={x.p.marque ? <ToutSurMarque marque={x.p.marque} {...liensMarqueQrt(x.p.marque)} actuel={x.href} classe="sect" /> : null} />
       </>
     )
   }

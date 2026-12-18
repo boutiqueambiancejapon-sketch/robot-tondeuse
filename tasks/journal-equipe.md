@@ -2,6 +2,14 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 19/12/2026, samedi 0 h 15 (heure de Paris) — Nina, Moteur produits (mission urgente : menu complet de QRT)
+
+- **Fait** : sur QRT, le bouton « Menu » du gabarit C ouvre de nouveau l'ancien menu (MenuV3, code et données identiques à la version d'avant) : classement · 108 robots, quiz, recherche, 4 onglets, 9 accordéons, « Mesurer d'abord ma pelouse ». Le panneau générique (Budget, Marque vide) ne sert plus sur QRT ; les autres sites gardent le leur (`components/gc/MenuQrt.tsx`).
+- **Contrôle 390 px** : 42 liens du 1er onglet avant/après, mêmes adresses, même ordre, mêmes libellés (0 perdu) ; 68 liens sur les 4 onglets ; recherche « luba » 8 résultats ; Échap ferme. Pied : les 14 liens d'avant sont présents (+ 4 abris). Captures dans `~/drafts/qrt-menu/apres/`.
+- **Autres pages** (anciens fichiers comparés à la version en ligne, liens du contenu) : outils, guides, duels, listes, promos identiques. Les fiches d'avis générées avaient perdu le bloc « Tout sur <marque> » (13 liens) : remis (`liensMarqueQrt`).
+- **Reste, pour moi** : les pages de gamme n'affichent plus que la version principale et ses offres (Worx Vision Cloud : 1 lien Amazon au lieu de 7 ; Navimow X3 : 1 offre au lieu de 2) ; plus de signature « Mathias » ni de lien `/marques` dans le fil des avis. Tableau des versions avec leur offre à remettre au prochain passage.
+- Types, lint 0 erreur, 891 tests, construction. Étiquette `sauvegarde-20261219-qrt-menu-complet`.
+
 ## 18/12/2026, vendredi 21 h 30 (heure de Paris) — Nina, Moteur produits (accord du propriétaire : QRT au gabarit C EN LIGNE)
 
 - **Fait** : H1 de l'accueil en un seul texte (la copie « tondue » passe en pseudo-élément CSS, animation gardée) ; gabarit C allumé par défaut (`NEXT_PUBLIC_QRT_GC=0` reconstruit l'ancien). Étiquette `sauvegarde-20261218-qrt-gabarit-c-enligne`, fusion 368bc827, en ligne à 21 h 07.

@@ -31,7 +31,7 @@ import { profilC } from '@/lib/gc/profil'
 import { ToutSurMarqueC } from '../ToutSurMarqueC'
 import { fx } from '@/lib/i18n/langue'
 
-export function FicheC({ c, f, x }: { c: SiteC; f: FichesSite; x: ProduitA }) {
+export function FicheC({ c, f, x, blocMarque }: { c: SiteC; f: FichesSite; x: ProduitA; /** Bloc « Tout sur <Marque> » propre au site (QRT : lib/maillage-qrt.ts) ; sinon celui du gabarit C. */ blocMarque?: React.ReactNode }) {
   const t = texteFicheC(f, x)
   const k = x.p.caracteristiques
   const offres = offresV2(f, x.p)
@@ -152,7 +152,7 @@ export function FicheC({ c, f, x }: { c: SiteC; f: FichesSite; x: ProduitA }) {
         <Faq sujet={fx(le(x.nom), `de ${x.nom}`)} items={t.faq} id="questions" classeSection="sect" />
 
         <BlocAccessoires id={x.p.id} />
-        <ToutSurMarqueC c={c} f={f} marques={[x.p.marque]} actuel={x.href} />
+        {blocMarque ?? <ToutSurMarqueC c={c} f={f} marques={[x.p.marque]} actuel={x.href} />}
       </div>
       {b?.date && <FicheAlerte id={x.p.id} nom={x.nom} img={gal[0]?.src ?? null} prix={b.prix as number} marchand={b.marchand} date={b.date as string} />}
       {b && (

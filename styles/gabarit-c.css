@@ -762,3 +762,6 @@ html:has(dialog.alerte-modale[open]){overflow: hidden;}
 .gc .tout-marque-liens a:hover{border-color: var(--c-ligne-forte);}
 .gc .tout-marque .tout-marque-hubs{margin-top: 12px; gap: 6px 18px;}
 .gc .tout-marque-hubs a{color: var(--c-doux); font-size: 14.5px;}
+
+/* QRT (18/12/2026) : bouton « Menu » de l'en-tête qui ouvre le menu complet d'avant (components/gc/MenuQrt.tsx). */
+.gc .top .menu-qrt i{display: block; width: 16px; height: 9px; border-top: 2px solid currentColor; border-bottom: 2px solid currentColor;}
