@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useRef } from 'react'
+import { Fragment, useCallback, useEffect, useRef } from 'react'
 import { Mascotte } from './Mascotte'
 
 type Props = { lines: string[]; eyebrow: string; children: React.ReactNode }
@@ -78,12 +78,12 @@ export function LawnHero({ lines, eyebrow, children }: Props) {
     <section className="lawn" ref={lawn} aria-label={lines.join(' ')}>
       <p className="eyebrow">{eyebrow}</p>
       <button className="replay" type="button" aria-label="Rejouer l’animation" onClick={run}>↻</button>
-      <h1 className="lawn-title" aria-label={lines.join(' ')}>
+      {/* Un seul texte réel dans le H1 (demande du propriétaire, 18/12/2026) : la copie tondue vient de .ln::after (data-t). */}
+      <h1 className="lawn-title">
         {lines.map((text) => (
-          <span className="ln" aria-hidden="true" key={text}>
-            <span className="off">{text}</span>
-            <span className="on">{text}</span>
-          </span>
+          <Fragment key={text}>
+            <span className="ln" data-t={text}>{text}</span>{' '}
+          </Fragment>
         ))}
       </h1>
       <span className="bot" ref={bot} aria-hidden="true"><Mascotte pose="top" size={78} priority /></span>

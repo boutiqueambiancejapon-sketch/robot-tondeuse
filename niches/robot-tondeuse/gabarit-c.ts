@@ -1,6 +1,6 @@
 /**
  * Quel Robot Tondeuse en gabarit C (PRÉVERSION, mission du propriétaire du 18/12/2026, tasks/gabarit-c-qrt.md).
- * Actif seulement avec NEXT_PUBLIC_QRT_GC=1 (niches/robot-tondeuse/index.ts) : le site en ligne n'en voit rien.
+ * Actif par défaut depuis le 18/12/2026 (accord du propriétaire) ; NEXT_PUBLIC_QRT_GC=0 le coupe (niches/robot-tondeuse/index.ts).
  * Règle de la mission : aucune adresse indexée ne change. Chaque adresse du gabarit C pointe donc sur une page qui
  * existe déjà (classement, « Bien choisir », marques) ; les pages que le gabarit C créerait en plus ne sont pas servies
  * sur QRT (ADRESSES_C_QRT, components/gc/qrt.ts).

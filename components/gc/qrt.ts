@@ -6,7 +6,7 @@
  */
 import { siteActif } from '@/niches'
 
-/** QRT construit en gabarit C (NEXT_PUBLIC_QRT_GC=1, préversion seulement). */
+/** QRT construit en gabarit C (par défaut depuis le 18/12/2026 ; NEXT_PUBLIC_QRT_GC=0 pour l'ancien gabarit). */
 export const QRT_C = siteActif.id === 'robot-tondeuse' && Boolean(siteActif.gabaritC)
 
 /**

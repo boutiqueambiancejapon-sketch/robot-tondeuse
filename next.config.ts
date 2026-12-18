@@ -42,8 +42,8 @@ const REDIRECTIONS_SITE: Record<string, ({ source: string; destination: string }
 
 // Aperçu statique pour l'iPhone du propriétaire (apercu.85-190-127-13.sslip.io/<dossier>/), jamais en production :
 // APERCU_BASE=/literie range tout le site sous ce dossier (scripts/usine/apercu-statique.sh).
-// Préversion de QRT en gabarit C (mission du 18/12/2026) : jamais en production tant que le propriétaire n'a pas dit oui.
-const QRT_GC = QRT && process.env.NEXT_PUBLIC_QRT_GC === '1'
+// QRT en gabarit C : en ligne depuis l'accord du propriétaire du 18/12/2026. NEXT_PUBLIC_QRT_GC=0 reconstruit l'ancien gabarit.
+const QRT_GC = QRT && process.env.NEXT_PUBLIC_QRT_GC !== '0'
 
 const APERCU = process.env.APERCU_BASE && /^\/[a-z0-9-]+$/.test(process.env.APERCU_BASE) ? process.env.APERCU_BASE : undefined
 
@@ -62,7 +62,7 @@ const nextConfig: NextConfig = {
   turbopack: {
     resolveAlias: {
       '@site-actif/fonts': `./niches/${SITE}/fonts.ts`,
-      // QRT en gabarit C (préversion du 18/12/2026, NEXT_PUBLIC_QRT_GC=1) : thème et styles du gabarit C aux couleurs de QRT.
+      // QRT en gabarit C (en ligne depuis le 18/12/2026) : thème et styles du gabarit C aux couleurs de QRT.
       '@site-actif/theme.css': QRT_GC ? './niches/robot-tondeuse/theme-c.css' : `./niches/${SITE}/theme.css`,
       // Styles du gabarit A (sites produits à mascotte) ; feuille vide pour les autres sites.
       '@site-actif/gabarit.css': QRT_GC ? './niches/robot-tondeuse/gabarit-c.css' : `./niches/${SITE}/gabarit.css`,

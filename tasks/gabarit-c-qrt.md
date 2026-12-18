@@ -54,3 +54,9 @@ https://apercu.85-190-127-13.sslip.io/qrt-gc-comparaison/ ; vitesse de labo dans
 meilleur, CLS 0, JavaScript +15 % : 1,6 → 1,9 Mo, à réduire).
 
 7. Préversion complète, captures avant/après côte à côte, vitesse, puis accord du propriétaire → mise en ligne.
+
+8. ✅ (18/12, 20 h 40) Accord du propriétaire : gabarit C allumé par défaut (`NEXT_PUBLIC_QRT_GC=0` reconstruit l'ancien),
+   H1 de l'accueil en un seul texte (copie tondue en `.ln::after`). Construction de production en local : 373/373 adresses,
+   titres, descriptions et canoniques identiques sur les 354 pages du plan du site, H1 de plus de 55 signes 151 → 9
+   (codes promo, Black Friday, abri : pages du lot 6 encore à l'ancien rendu). Les tests gardent l'interrupteur à 0
+   (vitest.config.mts) : ils dessinent les fiches de tous les sites avec QRT comme site actif.
