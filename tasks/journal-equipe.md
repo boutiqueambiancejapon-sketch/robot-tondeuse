@@ -2,6 +2,13 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 18/12/2026, vendredi 10 h 25 (heure de Paris) — Lou, plume produits (mission : prix Amazon des robots de plus de 2 500 m²)
+
+- **Constat** : 8 ASIN (Dreame A2 3000, A3 AWD Pro 3500 et 5000, Yuka 3000, Navimow X430, Goat A3000 LiDAR et LiDAR Pro, Automower 320 NERA) n'ont aucun prix dans le relevé Amazon du 17/12 ; 7 fiches Amazon disent « Actuellement indisponible » le 18/12. Pourtant 62 encarts de 45 articles affichaient sur la ligne « Amazon » une fourchette sans date.
+- **Fait** : `price` vidé sur ces 62 encarts (« Voir le prix »), aucun texte daté touché. Contrôles : types, lint 0 erreur, 862 tests, construction complète ; 0 prix Amazon sur ces robots dans les pages construites. Étiquette `sauvegarde-20261218-prix-amazon-surfaces`.
+- **Moteur produits (Nina)** : lire `tasks/prix-amazon-grandes-surfaces-20261218.md` : bouton « hors stock » pour les 5 robots sans autre marchand, et ligne Amazon calée sur le relevé pour tout le site (d'autres robots gardent une fourchette sans date, ex. Luba 3 AWD 3000, 430X NERA).
+- **Suite (moi)** : curl des pages en ligne au prochain passage.
+
 ## 18/12/2026, vendredi 9 h (heure de Paris) — Nina, Moteur produits (mission 74 : flux Awin Navimow)
 
 - **Décision** : Navimow entre comme 4e marchand de QRT dans `content/offres/offres.json` (marchand `navimow`, sous la clé du robot), relevé par `scripts/offres-navimow.mjs`, appelé par `scripts/offres-awin.mjs` à chaque passage (midi et minuit). Le script du serveur (`Toutou/deploy/sites/qrt-offres.sh`) n'est pas touché. Adresse du flux lue dans `~/.config/toutou/awin-qrt-feed.url`, jamais écrite ; `/srv` non touché (règle des agents).
