@@ -14,10 +14,10 @@ export const EMAIL_CLICK_EVENT = 'email_click'
 /** Accepted from the browser by /api/e. The others are recorded by the server only. */
 export const BROWSER_EVENTS = [CLICK_EVENT, QUIZ_EVENT, VITAL_EVENT] as const
 
-export const MERCHANTS = ['amazon', 'cdiscount', 'fnac', 'autre'] as const
+export const MERCHANTS = ['amazon', 'cdiscount', 'fnac', 'navimow', 'autre'] as const
 export type Merchant = (typeof MERCHANTS)[number]
 
-export const MERCHANT_LABELS: Record<string, string> = { amazon: 'Amazon', cdiscount: 'Cdiscount (Awin)', fnac: 'Fnac (Awin)', autre: 'Autre marchand' }
+export const MERCHANT_LABELS: Record<string, string> = { amazon: 'Amazon', cdiscount: 'Cdiscount (Awin)', fnac: 'Fnac (Awin)', navimow: 'Navimow (Awin)', autre: 'Autre marchand' }
 
 export const TOOL_LABELS: Record<string, string> = {
   'quiz-termine': 'Quiz terminé',
@@ -26,7 +26,7 @@ export const TOOL_LABELS: Record<string, string> = {
   'calendrier-gazon': 'Calendrier du gazon',
 }
 
-const AWIN_MID: Record<string, Merchant> = { '6948': 'cdiscount', '12665': 'fnac' }
+const AWIN_MID: Record<string, Merchant> = { '6948': 'cdiscount', '12665': 'fnac', '123746': 'navimow' }
 
 /** Merchant of an outgoing link, or null when the link is not a partner link. */
 export function merchantOf(href: string, base = 'https://quel-robot-tondeuse.com'): Merchant | null {

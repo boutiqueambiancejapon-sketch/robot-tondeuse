@@ -1,5 +1,5 @@
 // Types et mise en forme des offres marchandes, sans accès aux fichiers : utilisable côté client.
-export type Marchand = 'Amazon' | 'Cdiscount' | 'Fnac'
+export type Marchand = 'Amazon' | 'Cdiscount' | 'Fnac' | 'Navimow'
 export type Offre = { marchand: Marchand; url: string; prix?: number; date?: string }
 
 export function formatPrix(prix: number): string {

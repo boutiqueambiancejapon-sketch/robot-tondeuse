@@ -13,12 +13,14 @@ type PrixDuJour = { date: string; slug: string; prix: number; dispo: boolean; pa
 
 const historiqueBoutiques = () => (historiquePrixQrt() as { releves: PrixDuJour[] }).releves
 
-/** Offres relevées et datées : Cdiscount et Fnac (flux Awin), boutique de la marque (relevé du jour). Moins chère d'abord. */
+/** Offres relevées et datées : Cdiscount, Fnac et boutique officielle Navimow (flux Awin, en stock seulement). Moins chère d'abord. */
 export function offresDatees(r: RobotCatalogue, historique: PrixDuJour[] = historiqueBoutiques()): OffreDatee[] {
   const aw = relevesAwin(nomRobot(r), r.id)
   const liste: OffreDatee[] = []
   if (aw?.cdiscount) liste.push({ marchand: 'Cdiscount', prix: aw.cdiscount.prix, date: aw.cdiscount.date, url: aw.cdiscount.url, dispo: null })
   if (aw?.fnac) liste.push({ marchand: 'Fnac', prix: aw.fnac.prix, date: aw.fnac.date, url: aw.fnac.url, dispo: null })
+  // Boutique officielle Navimow : partenaire Awin (13/12/2026), lien profond vers le produit exact, robots en stock seulement.
+  if (aw?.navimow) liste.push({ marchand: 'Navimow', prix: aw.navimow.prix, date: aw.navimow.date, url: aw.navimow.url, dispo: true })
   // Boutique de la marque retirée (28/11/2026) : lien non affilié, interdit par le propriétaire. L'historique reste lu ailleurs.
   void historique
   const datees = liste.filter((o) => (o.prix ?? 0) > 0 && o.date).sort((a, b) => (a.prix ?? 0) - (b.prix ?? 0))

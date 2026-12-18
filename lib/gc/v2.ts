@@ -39,8 +39,8 @@ export const avecPrix = (o: OffreV2[]) => o.filter((x) => x.prix !== null)
 
 /** « relevé le 02/12 à 13 h 00 » ; sans heure, la date seule. */
 export const releveTxt = (o: Enseigne & { heure?: string | null }) => (o.date ? (estNl() ? `gecontroleerd op ${jourFr(o.date)}${o.heure ? ` om ${o.heure}` : ''}` : `relevé le ${jourFr(o.date)}${o.heure ? ` à ${o.heure}` : ''}`) : '')
-export const CHEZ: Record<string, string> = { Amazon: 'chez Amazon', Fnac: 'à la Fnac', Cdiscount: 'chez Cdiscount' }
-export const VOIR: Record<string, string> = { Amazon: 'Voir sur Amazon', Fnac: 'Voir à la Fnac', Cdiscount: 'Voir chez Cdiscount' }
+export const CHEZ: Record<string, string> = { Amazon: 'chez Amazon', Fnac: 'à la Fnac', Cdiscount: 'chez Cdiscount', Navimow: 'chez Navimow' }
+export const VOIR: Record<string, string> = { Amazon: 'Voir sur Amazon', Fnac: 'Voir à la Fnac', Cdiscount: 'Voir chez Cdiscount', Navimow: 'Voir chez Navimow' }
 export const chez = (m: string) => (estNl() ? `bij ${m}` : CHEZ[m] ?? `chez ${m}`)
 export const voir = (m: string) => (estNl() ? `Bekijk bij ${m}` : VOIR[m] ?? `Voir chez ${m}`)
 

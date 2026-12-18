@@ -1,5 +1,5 @@
 /**
- * Boutons marchands Amazon, Cdiscount et Fnac pour un robot.
+ * Boutons marchands Amazon, Cdiscount, Fnac et, quand le flux l'a en stock, Navimow pour un robot.
  * - Prix relevé : content/offres/offres.json (flux Awin, scripts/offres-awin.mjs, chaque nuit).
  * - Sinon : lien partenaire vers la recherche du modèle chez le marchand, sans prix.
  * Aucun prix n'est affiché sans sa date de relevé.
@@ -37,5 +37,7 @@ export function offresPour(nom: string, slug?: string, amazonUrl?: string): Offr
   const autre = (marchand: 'Cdiscount' | 'Fnac', r?: Releve): Offre =>
     r ? { marchand, url: r.url, prix: r.prix, date: r.date } : { marchand, url: awinLink(marchand, SEARCH[marchand](nom)) }
   const list = [amazon, autre('Cdiscount', releve?.cdiscount), autre('Fnac', releve?.fnac)]
+  // Navimow (boutique officielle) seulement avec un relevé du jour : jamais de recherche vers la boutique de la marque.
+  if (releve?.navimow) list.push({ marchand: 'Navimow', url: releve.navimow.url, prix: releve.navimow.prix, date: releve.navimow.date })
   return list.sort((a, b) => (a.prix ?? Infinity) - (b.prix ?? Infinity))
 }
