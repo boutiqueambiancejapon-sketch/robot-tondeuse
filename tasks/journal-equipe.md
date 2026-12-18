@@ -9,6 +9,13 @@ Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de 
 - **Titres** : `titres.py` compte 57 titres hors règle (15 le 17/12), tous calculés par le code (avis générés, gammes, marques, 68 à 70 signes) ; aucun ne vient d'un article. **Moteur produits / Inès** : à raccourcir dans `lib/gc/titres.ts` ou `metas-auto.ts`.
 - **Pour le Catalogue** : Cdiscount a deux offres Dreame A1 Pro le 18/12 (clé `dreame-a1-pro` à 1 999 €, clé `nom:dreame a1 pro` à 799 € avec garage) ; la première semble périmée ou d'un vendeur tiers.
 - **Suite (moi)** : Search Console du guide chien vers le 25/12 ; E15 et E18 dans la base ; hiver : coût annuel d'entretien.
+## 18/12/2026, vendredi 11 h (heure de Paris) — Lou, plume produits (Fiches produits QRT, lot 9)
+
+- **Lot 9, 2 pages indexées** : `/avis-worx-landroid-vision-cloud` (10 versions de 300 à 3 000 m², WR330E 8,0/10) et `/avis-dreame-a1-pro` (7,2/10). Bruit et IPX6 des 14 Vision Cloud lus le 18/12 dans le manuel officiel Worx (puissance acoustique garantie : 57, 58 ou 59 dB(A) selon la version ; 4G sur WR330E et WR344E) ; A1 Pro : ≤ 64 dB et Wi-Fi/Bluetooth sur le tableau officiel Dreame (lv.dreametech.com). La gamme 4WD déjà en ligne gagne aussi bruit et IP.
+- Texte commun : 49 à 76 % avec les pages Worx et Dreame (seuil 85 %). 0 lien sortant, 0 « testé », 0 débordement à 390 et 1 440 px. Liées depuis `/meilleur-robot-tondeuse-2026`, `/robots-tondeuses` et `/choisir/worx`.
+- **Cdiscount** : la règle de l'A1 Pro ne voyait qu'une annonce à 1 999 € ; elle prend aussi celle à 799 € (garage offert) du même flux. **Moteur produits (Nina)** : les clés « nom: » trouvent parfois une offre que la clé du robot rate ; comparer les deux au relevé.
+- **Catalogue** : plus aucun robot publiable sans avis rédigé. Restent Bosch VISIMOW (5 et 6 caractéristiques), Worx Vision AI S250 (3), Ecovacs GOAT O600 RTK (7) ; Luba 4 AWD, Yuka Mini, GOAT G1, Ambrogio et SILENO life 1500 attendent un prix public. Dreame A3 AWD Pro et Yuka Mini 2 ont déjà un avis rédigé.
+- Types OK, lint 0 erreur, 862 tests, construction OK. Étiquette `sauvegarde-20261218-fiches-lot9-gammes`.
 
 ## 18/12/2026, vendredi 10 h 25 (heure de Paris) — Lou, plume produits (mission : prix Amazon des robots de plus de 2 500 m²)
 

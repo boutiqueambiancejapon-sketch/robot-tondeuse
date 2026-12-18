@@ -409,6 +409,31 @@
           ]
         }
       ]
+    },
+    {
+      "n": 9,
+      "publie_le": "2026-12-18",
+      "ids": [
+        "dreame-a1-pro"
+      ],
+      "gammes": [
+        {
+          "id": "worx-landroid-vision-cloud",
+          "nom": "Worx Landroid Vision Cloud",
+          "ids": [
+            "worx-landroid-vision-cloud-3000-m2-wr330e",
+            "worx-landroid-vision-cloud-1800-m2-wr318e",
+            "worx-landroid-vision-cloud-1200-m2-wr312e",
+            "worx-landroid-vision-cloud-800-m2-wr308e",
+            "worx-landroid-vision-cloud-650-m2-cut-to-zero-wr365e-1",
+            "worx-landroid-vision-cloud-650-m2-wr365e",
+            "worx-landroid-vision-cloud-600-m2-wr306e",
+            "worx-landroid-vision-cloud-500-m2-wr305e",
+            "worx-landroid-vision-cloud-400-m2-wr304e",
+            "worx-landroid-vision-cloud-300-m2-wr303e"
+          ]
+        }
+      ]
     }
   ]
 }
