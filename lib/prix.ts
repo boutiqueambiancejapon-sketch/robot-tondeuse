@@ -154,8 +154,10 @@ export function pagePrix(p: PrixNiche, produit: [string, string], slugProduit: s
   faq.push({ q: `Pourquoi le prix d’un ${un} change-t-il d’un jour à l’autre ?`, r: 'Les marchands changent leurs prix sans prévenir, surtout pendant les soldes et le Black Friday. Le site relève les prix chaque jour et date chaque relevé.' })
 
   const fusion = <T,>(calc: T[], main: T[] | undefined, k: (t: T) => string) => {
-    const vues = new Set((main ?? []).map(k))
-    return [...calc.filter((t) => !vues.has(k(t))), ...(main ?? [])]
+    // Espaces normalisées : une question rédigée avec une espace insécable avant « ? » remplace bien la question calculée.
+    const cle = (t: T) => k(t).replace(/\s+/g, ' ')
+    const vues = new Set((main ?? []).map(cle))
+    return [...calc.filter((t) => !vues.has(cle(t))), ...(main ?? [])]
   }
   const description = p.description ?? (med !== null ? `Prix d’un ${un} : ${euros(med)} en prix médian, fourchettes par type, gains d’une tranche à l’autre et ${modeles.length} modèles notés rangés par prix.` : `Prix d’un ${un} : fourchettes par type et modèles notés rangés par prix.`)
   return {

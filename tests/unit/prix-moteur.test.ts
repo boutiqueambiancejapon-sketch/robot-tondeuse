@@ -75,5 +75,7 @@ describe('Quel matelas choisir : /prix-matelas (règles et taille commune)', () 
     }
     expect(p.retenir.filter((r) => r.startsWith('140 × 190'))).toHaveLength(0)
     expect(p.titreTypes).toMatch(/taille/)
+    const qs = p.faq.map((x) => x.q.replace(/\s+/g, ' '))
+    expect(new Set(qs).size).toBe(qs.length)
   })
 })
