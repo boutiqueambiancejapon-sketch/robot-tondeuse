@@ -5,7 +5,6 @@
  * n'entre pas ; moins de 3 écarts d'au moins 1 €, pas de tableau.
  */
 import type { JeuCitable } from '@/lib/citable'
-import { dateCourte } from '@/lib/citable'
 import { euros } from '@/lib/ga/format'
 
 export type LignePrix = { nom: string; href: string; offres: { marchand: string; prix: number | null; date: string | null }[] }
@@ -60,8 +59,9 @@ export function jeuPrixEnseignes(lignes: LignePrix[], { n = 8, langue = 'fr', si
       : `${d.total} modèles vendus dans les deux enseignes : ${d.egal} au même prix, ${d.moinsA} moins chers chez ${p.a}, ${d.moinsB} moins chers chez ${p.b}. Prix relevés par ${site}, hors frais de livraison.`,
     date: dates[dates.length - 1]!,
     debut: dates[0],
-    colonnes: nl ? ['Model', p.a, p.b, 'Verschil', 'Goedkoopst bij', 'Gecontroleerd op'] : ['Modèle', p.a, p.b, 'Écart', 'Moins cher chez', 'Relevé le'],
-    lignes: ecarts.map((x) => [x.l.nom, eur(x.pa), eur(x.pb), eur(Math.abs(x.pb - x.pa)), moinsCher(x), x.date ? dateCourte(x.date, langue) : '–']),
+    // Pas de colonne de date : un seul relevé, déjà dit sous le tableau (« Données relevées le … »), et l'iPhone garde la place.
+    colonnes: nl ? ['Model', p.a, p.b, 'Verschil', 'Goedkoopst bij'] : ['Modèle', p.a, p.b, 'Écart', 'Moins cher chez'],
+    lignes: ecarts.map((x) => [x.l.nom, eur(x.pa), eur(x.pb), eur(Math.abs(x.pb - x.pa)), moinsCher(x)]),
     hrefs: new Map(ecarts.map((x) => [x.l.nom, x.l.href])),
   }
 }
