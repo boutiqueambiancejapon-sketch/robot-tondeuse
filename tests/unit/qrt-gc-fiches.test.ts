@@ -34,7 +34,10 @@ describe('QRT au format du gabarit C', () => {
   it('ne prend jamais le prix public de la marque pour un prix du jour', () => {
     const f = fichesQrt()
     expect(f.catalogue).toHaveLength(robots.length)
-    expect(f.catalogue.every((p) => p.prix_eur === null)).toBe(true)
+    // Prix du jour Amazon : seulement celui du relevé daté (lib/amazon-etat.ts), avec sa source et sa date (19/12/2026).
+    expect(f.catalogue.every((p) => p.prix_eur === null || (p.prix_source === 'Amazon' && Boolean(p.prix_lu_le) && Boolean(p.asin)))).toBe(true)
+    // Sans ASIN : la recherche Amazon du modèle, comme l'ancien rendu.
+    expect(f.catalogue.filter((p) => !p.asin && !p.amazonRecherche).every((p) => robots.find((r) => r.id === p.id)?.asin)).toBe(true)
     for (const p of f.catalogue) for (const o of p.offres ?? []) expect(o.prix > 0 && Boolean(o.date) && !o.url.startsWith('/go/')).toBe(true)
   })
 

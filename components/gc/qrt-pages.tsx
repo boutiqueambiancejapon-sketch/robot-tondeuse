@@ -8,11 +8,12 @@ import { QRT_C } from './qrt'
 import { FicheC } from './pages/Fiche'
 import { produitA } from '@/lib/ga/donnees'
 import { jsonLdFicheC, jsonScript } from '@/lib/gc/jsonld'
-import { majC } from '@/lib/ga/format'
 import { robotDe } from '@/lib/server/avis-base'
 import { niche } from '@/niche.config'
 import { liensMarqueQrt } from '@/lib/maillage-qrt'
 import { ToutSurMarque } from '@/components/marque/ToutSurMarque'
+import { extrasFicheQrt } from './pages/FicheQrt'
+import { hrefMarqueIndexable } from '@/lib/server/marques-base'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? `https://${niche.domain}`
 
@@ -28,14 +29,17 @@ export function pageQrtC(slug: string): React.ReactNode | null {
     // Adresse de la page servie (une version de gamme a pour adresse la page de gamme avec son ancre).
     const x = { ...trouve, href: `/${slug}` }
     const description = `Avis ${x.nom} : prix du jour par marchand, points forts et limites d’après la fiche officielle, ${profilTexte()}.`
+    // Fil comme avant le gabarit C : Accueil / Marques / <Marque> (19/12/2026).
+    const hm = x.p.marque ? hrefMarqueIndexable(x.p.marque) : undefined
     const ariane = [
       { nom: 'Accueil', url: SITE_URL },
-      { nom: majC(c.produit[1]), url: `${SITE_URL}/${c.classement.slug}` },
+      { nom: 'Marques', url: `${SITE_URL}/marques` },
+      ...(hm ? [{ nom: x.p.marque, url: `${SITE_URL}${hm}` }] : []),
     ]
     return (
       <>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonScript(jsonLdFicheC(f, x, { nom: niche.siteName, url: SITE_URL }, description, ariane)) }} />
-        <FicheC c={c} f={f} x={x} blocMarque={x.p.marque ? <ToutSurMarque marque={x.p.marque} {...liensMarqueQrt(x.p.marque)} actuel={x.href} classe="sect" /> : null} />
+        <FicheC c={c} f={f} x={x} blocMarque={x.p.marque ? <ToutSurMarque marque={x.p.marque} {...liensMarqueQrt(x.p.marque)} actuel={x.href} classe="sect" /> : null} extras={extrasFicheQrt(slug)} />
       </>
     )
   }

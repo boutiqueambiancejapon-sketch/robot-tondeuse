@@ -13,6 +13,7 @@ export function enseignes(p: ProduitCatalogue): Enseigne[] {
   const liste = enseignesMarchands(p)
   // Amazon.be (Quelle TV choisir) : aucun prix Amazon n'est lu ni affiché ; le bouton mène à la recherche du modèle.
   if (p.amazonBe) liste.push({ marchand: 'Amazon.be', prix: null, date: null, go: toGo(p.amazonBe) })
+  if (p.amazonRecherche && !p.asin) liste.push({ marchand: 'Amazon', prix: null, date: null, go: toGo(addAffiliateTag(p.amazonRecherche)) })
   if (p.asin) liste.push({ marchand: 'Amazon', prix: p.prix_eur, date: p.prix_eur ? p.prix_lu_le : null, go: toGo(addAffiliateTag(`https://www.amazon.fr/dp/${p.asin}`)) })
   return trierEnseignes(liste)
 }
