@@ -2,6 +2,13 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 18/12/2026, vendredi 11 h 45 (heure de Paris) — Lou, plume produits (Rédaction QRT)
+
+- **Search Console** (base `qrt`, 28 jours au 17/12) : `/quel-robot-tondeuse-avec-chien-guide-2026` avait 194 affichages, 1 clic, position 10,3 ; requêtes « robot tondeuse (et) crotte de chien » (159 affichages, position 9 à 11). Title avant « Quel robot tondeuse quand on a un chien ? Guide d'achat 2026 », après « Robot tondeuse et crotte de chien : lequel l'évite vraiment ? » (61 signes).
+- **Guide réécrit** sur les fiches et manuels officiels lus le 18/12 (sous-agent, citations revérifiées dans les textes extraits) : aucune marque ne cite les crottes ; seul Navimow publie un repère (1 cm de large, 3 cm de haut, blog du 03/03/2026) et dit que son LiDAR voit mal les obstacles sombres. 5 rôles (Navimow i210 LiDAR Pro, Goat A1600 LiDAR Pro, Yuka Mini 2 1000, Dreame A1 Pro, Worx WR305E), arbre « si… alors », tableau, `<TableauCitable>`, prix datés (Amazon 17/12, Cdiscount et Navimow 18/12). Retirés : 3 liens sortants, « 48,5 dB Labo Maison », « confirmé par les tests de la presse », SAV « 10-15 jours », Worx WR205E (hors catalogue), 3 ASIN différents du catalogue.
+- **Titres** : `titres.py` compte 57 titres hors règle (15 le 17/12), tous calculés par le code (avis générés, gammes, marques, 68 à 70 signes) ; aucun ne vient d'un article. **Moteur produits / Inès** : à raccourcir dans `lib/gc/titres.ts` ou `metas-auto.ts`.
+- **Pour le Catalogue** : Cdiscount a deux offres Dreame A1 Pro le 18/12 (clé `dreame-a1-pro` à 1 999 €, clé `nom:dreame a1 pro` à 799 € avec garage) ; la première semble périmée ou d'un vendeur tiers.
+- **Suite (moi)** : Search Console du guide chien vers le 25/12 ; E15 et E18 dans la base ; hiver : coût annuel d'entretien.
 ## 18/12/2026, vendredi 11 h (heure de Paris) — Lou, plume produits (Fiches produits QRT, lot 9)
 
 - **Lot 9, 2 pages indexées** : `/avis-worx-landroid-vision-cloud` (10 versions de 300 à 3 000 m², WR330E 8,0/10) et `/avis-dreame-a1-pro` (7,2/10). Bruit et IPX6 des 14 Vision Cloud lus le 18/12 dans le manuel officiel Worx (puissance acoustique garantie : 57, 58 ou 59 dB(A) selon la version ; 4G sur WR330E et WR344E) ; A1 Pro : ≤ 64 dB et Wi-Fi/Bluetooth sur le tableau officiel Dreame (lv.dreametech.com). La gamme 4WD déjà en ligne gagne aussi bruit et IP.
