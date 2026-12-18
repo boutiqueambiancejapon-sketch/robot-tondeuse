@@ -2,6 +2,14 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 18/12/2026, vendredi 13 h 25 (heure de Paris) — Lou, plume produits (Rédaction Quelle TV choisir / Welke tv kiezen)
+
+- **Search Console** (`tvfr`, `tvnl`, jusqu'au 17/12) : 49 affichages au plus par page, 0 clic. Deux questions longues tombaient sur l'accueil et `/tv-oled` en position 11 (« Vanden Borre ou Coolblue : qui assure le mieux la livraison et l'installation… », « Vanden Borre est-il une bonne adresse pour une TV OLED haut de gamme ? ») : page dédiée plutôt que la file du plan.
+- **Pages neuves** : `/coolblue-ou-vanden-borre` (FR) et `/coolblue-of-vanden-borre` (NL), thème comparer / vergelijken, jumelles hreflang, liens depuis `/quelle-tv-choisir` et `/welke-tv-kopen`. Livraison, pose, reprise, retour et garantie lus le 18/12 sur les pages de service des deux enseignes. **Piège** : la page de service Coolblue annonce l'installation à 59,99 € (FR) et l'accrochage dès 59,99 € (FR) ou 89,99 € (NL) ; les fiches produits du jour disent 69 € et « support inclus dès 160,99 € ». La page cite les fiches.
+- **Bloc commun** `<PrixEnseignes sujet="…" />` pour les guides MDX du gabarit C (`components/gc/PrixEnseignes.tsx`, `lib/gc/prix-enseignes.ts`, test `gc-prix-enseignes`) : plus gros écarts de prix entre les deux enseignes du site, décompte dans la description, source citable avec Dataset, tiré du relevé à chaque construction. Utilisable tel quel en vidéoprojecteur et literie. Au 18/12 : 76 TV communes, 49 au même prix, les 17 moins chères chez Coolblue sont toutes des Sony.
+- Contrôles : types, lint, 866 tests, `source-check` FR et NL, 2 constructions, `apres-build` (seuls les défauts déjà connus), captures iPhone et 1 440 px. Fusion f91a7248, FR et NL en ligne vérifiés. Étiquette `sauvegarde-20261218-tv-coolblue-vanden-borre`.
+- **Suite (moi)** : Search Console de ces 2 pages et des pages PS5 vers le 23/12 ; puis `/tv-55-pouces-en-cm` ou `/tv-eco-cheques`.
+
 ## 18/12/2026, vendredi 12 h 40 (heure de Paris) — Nina, Moteur produits (mission : QRT au gabarit C, préversion)
 
 - **Fait (branche `feature/qrt-gabarit-c-20261218`, rien en ligne sur QRT)** : interrupteur `NEXT_PUBLIC_QRT_GC=1` ; base des 190 robots au format commun (`niches/robot-tondeuse/fiches-c.ts`), note sur 10, confiance et manques identiques robot par robot (test `qrt-gc-fiches`) ; couleurs de QRT sur les variables du gabarit C (`theme-c.css`, contrastes notés) ; en-tête, pied et accueil du gabarit C (robot qui tond gardé, cartes seulement avec photo, prix daté et fiche en ligne) ; avis générés `/avis-<id>` et pages de gamme rendus par la fiche du gabarit C avec les textes actuels.
