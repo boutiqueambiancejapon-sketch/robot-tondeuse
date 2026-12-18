@@ -1888,31 +1888,31 @@
   },
   {
    "requete": "chromecast vidéoprojecteur",
-   "adresse": "/guides/chromecast-videoprojecteur",
+   "adresse": "/guides/fire-tv-chromecast-videoprojecteur",
    "type": "article",
    "famille": "accessoire",
-   "statut": "a-produire"
+   "statut": "servie"
   },
   {
    "requete": "chromecast pour vidéoprojecteur",
-   "adresse": "/guides/chromecast-videoprojecteur",
+   "adresse": "/guides/fire-tv-chromecast-videoprojecteur",
    "type": "article",
    "famille": "accessoire",
-   "statut": "a-produire"
+   "statut": "servie"
   },
   {
    "requete": "fire tv vidéoprojecteur",
-   "adresse": "/guides/fire-tv-videoprojecteur",
+   "adresse": "/guides/fire-tv-chromecast-videoprojecteur",
    "type": "article",
    "famille": "accessoire",
-   "statut": "a-produire"
+   "statut": "servie"
   },
   {
    "requete": "fire tv pour vidéoprojecteur",
-   "adresse": "/guides/fire-tv-videoprojecteur",
+   "adresse": "/guides/fire-tv-chromecast-videoprojecteur",
    "type": "article",
    "famille": "accessoire",
-   "statut": "a-produire"
+   "statut": "servie"
   },
   {
    "requete": "luminosité vidéoprojecteur",

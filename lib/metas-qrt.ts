@@ -1,5 +1,5 @@
 /**
- * lib/metas-qrt.ts — titres Google (60 à 70 signes) et descriptions (150 à 160) des pages de Quel Robot Tondeuse
+ * lib/metas-qrt.ts — titres Google (65 signes au plus, 18/12/2026 ; avant : 60 à 70) et descriptions (150 à 160) des pages de Quel Robot Tondeuse
  * construites par le moteur (mission du 15/12/2026) : fiches et gammes /avis-<id>, pages marque, collection
  * /robots-tondeuses et index /marques. Formes : niches/robot-tondeuse/metas.ts ; moteur : lib/gc/metas-auto.ts.
  * Les articles MDX gardent leur seoTitle et leur description écrits à la main.
@@ -22,6 +22,8 @@ const plage = (b: number[] | null, f: (n: number) => string) => (!b ? null : b[0
 const plagePrix = (b: number[] | null) => (!b ? null : b[0] === b[1] ? eur(b[0]) : `de ${prixFr(b[0])} à ${eur(b[1])}`)
 
 const avecSite = (v: VarsMeta): VarsMeta => ({ site: niche.siteName, ...v })
+/** Titres de 50 à 65 signes : au-delà, Google coupe (règle de l'usine, 65 au plus ; 30 pages à 66-70 signes en ligne le 18/12/2026). */
+const TITRE_QRT: [number, number] = [50, 65]
 
 /** Fiche d'un robot : la note n'entre que si elle est calculée sur tous les critères (confiance 100 %). */
 export function metaFicheQrt(r: RobotBase): MetaC | null {
@@ -39,7 +41,7 @@ export function metaFicheQrt(r: RobotBase): MetaC | null {
     note: n.note !== null && n.confiance === 100 ? `${noteFr(n.note)}/10` : null,
     guidage: r.sans_fil ? 'sans câble' : 'à câble',
   }
-  return metaAuto({ ...FICHE, vars: avecSite(vars), cle: r.id })
+  return metaAuto({ ...FICHE, titre: TITRE_QRT, vars: avecSite(vars), cle: r.id })
 }
 
 /** Page d'une gamme : versions, surfaces et prix publics de toutes ses versions. */
@@ -55,7 +57,7 @@ export function metaGammeQrt(g: { id: string; nom: string; robots: RobotBase[] }
     des: prixSurs && p ? eur(p[0]) : null,
     prixGamme: prixSurs ? plagePrix(p) : null,
   }
-  return metaAuto({ ...GAMME, vars: avecSite(vars), cle: g.id })
+  return metaAuto({ ...GAMME, titre: TITRE_QRT, vars: avecSite(vars), cle: g.id })
 }
 
 /** Page d'une marque. */
@@ -67,8 +69,8 @@ export function metaMarqueQrt(marque: string, l: RobotBase[]): MetaC | null {
     des: p ? eur(p[0]) : null,
     prixGamme: plagePrix(p),
   }
-  return metaAuto({ ...MARQUE, vars: avecSite(vars), cle: marque })
+  return metaAuto({ ...MARQUE, titre: TITRE_QRT, vars: avecSite(vars), cle: marque })
 }
 
-export const metaCollectionQrt = (n: number) => metaAuto({ titres: [], descriptions: [], niche: COLLECTION, vars: avecSite({ n }), cle: 'robots-tondeuses' })
-export const metaIndexMarquesQrt = () => metaAuto({ titres: [], descriptions: [], niche: INDEX_MARQUES, vars: avecSite({}), cle: 'marques' })
+export const metaCollectionQrt = (n: number) => metaAuto({ titres: [], descriptions: [], niche: COLLECTION, titre: TITRE_QRT, vars: avecSite({ n }), cle: 'robots-tondeuses' })
+export const metaIndexMarquesQrt = () => metaAuto({ titres: [], descriptions: [], niche: INDEX_MARQUES, titre: TITRE_QRT, vars: avecSite({}), cle: 'marques' })

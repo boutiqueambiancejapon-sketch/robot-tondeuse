@@ -6737,38 +6737,6 @@
   ]
  },
  {
-  "id": "samsung-qn80h-75",
-  "marque": "Samsung",
-  "modele": "QN80H 75 pouces",
-  "categorie": "tv",
-  "caracteristiques": {
-   "serie": "QN80H",
-   "taille_po": 75,
-   "diagonale_cm": 190.5,
-   "largeur_ecran_cm": 166.0,
-   "hauteur_ecran_cm": 93.4,
-   "techno": "mini-led",
-   "definition": "4K",
-   "annee": 2026,
-   "ambilight": null,
-   "reference": null,
-   "frequence_hz": null,
-   "luminosite_nits": null,
-   "hdmi21": null
-  },
-  "prix_eur": null,
-  "prix_lu_le": null,
-  "prix_source": null,
-  "asin": null,
-  "sources": [
-   {
-    "label": "Fiche Coolblue",
-    "url": "https://www.coolblue.be/fr/produit/978760/samsung-neo-qled-75-qn80h-2026.html",
-    "lu_le": "2026-12-18"
-   }
-  ]
- },
- {
   "id": "samsung-qn80h-85",
   "marque": "Samsung",
   "modele": "QN80H 85 pouces",

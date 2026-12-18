@@ -31,7 +31,7 @@ export async function GuideArticleC({ f, g, content, tous, siteUrl, siteName, th
   const toc = extractToc(content)
   const achat = produitPousse(f, g.produits)
   // CRO (08/12/2026) : le modèle poussé par la barre d'achat revient en encart dans le premier tiers du corps.
-  const corps = await corpsGuide(content, f, { produits: g.produits, graphe: g.graphe, reco: achat?.x.p.id })
+  const corps = await corpsGuide(content, f, { produits: g.produits, graphe: g.graphe, reco: achat?.x.p.id, chemin: pilier?.chemin ?? `/${GUIDES}/${g.slug}` })
   const trois = idsTroisModeles(f, g.produits)
   const recap = contenuRecap(g, content)
   const carte = carteReponseDe(g.carteReponse)

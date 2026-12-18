@@ -1,5 +1,5 @@
 {
- "releve": "2026-12-18T07:11Z",
+ "releve": "2026-12-18T11:16Z",
  "produits": {
   "hisense-a59s-32": {
    "coolblue": {
@@ -286,7 +286,7 @@
   },
   "hisense-s7s-55": {
    "coolblue": {
-    "prix": 904.0,
+    "prix": 899.0,
     "url": "https://www.awin1.com/pclick.php?p=45131215864&a=1112904&m=85165",
     "url_nl": "https://www.awin1.com/cread.php?awinmid=85165&awinaffid=1112904&ued=https%3A%2F%2Fwww.coolblue.be%2Fnl%2Fproduct%2F979177%2Fhisense-qled-55-s7s-2026.html",
     "nom": "Hisense QLED 55\" S7S",
@@ -1482,7 +1482,7 @@
   },
   "lg-qned82-43": {
    "coolblue": {
-    "prix": 473.0,
+    "prix": 476.0,
     "url": "https://www.awin1.com/pclick.php?p=41095968661&a=1112904&m=85165",
     "url_nl": "https://www.awin1.com/cread.php?awinmid=85165&awinaffid=1112904&ued=https%3A%2F%2Fwww.coolblue.be%2Fnl%2Fproduct%2F963271%2Flg-43-qned82-4k-2025.html",
     "nom": "LG 43\" QNED82 4K",
@@ -2211,7 +2211,7 @@
   },
   "philips-pqs8501-55": {
    "coolblue": {
-    "prix": 549.0,
+    "prix": 509.0,
     "url": "https://www.awin1.com/pclick.php?p=45359631281&a=1112904&m=85165",
     "url_nl": "https://www.awin1.com/cread.php?awinmid=85165&awinaffid=1112904&ued=https%3A%2F%2Fwww.coolblue.be%2Fnl%2Fproduct%2F981656%2Fphilips-ambilight-55-pqs8501-2026.html",
     "nom": "Philips Ambilight 55\" PQS8501",
@@ -2480,7 +2480,7 @@
   },
   "philips-pus7001-43": {
    "coolblue": {
-    "prix": 314.0,
+    "prix": 313.0,
     "url": "https://www.awin1.com/pclick.php?p=45359631284&a=1112904&m=85165",
     "url_nl": "https://www.awin1.com/cread.php?awinmid=85165&awinaffid=1112904&ued=https%3A%2F%2Fwww.coolblue.be%2Fnl%2Fproduct%2F981640%2Fphilips-led-43-pus7001-2026.html",
     "nom": "Philips LED 43\" PUS7001",
@@ -2519,7 +2519,7 @@
   },
   "philips-pus7001-75": {
    "coolblue": {
-    "prix": 705.0,
+    "prix": 654.0,
     "url": "https://www.awin1.com/pclick.php?p=45715134595&a=1112904&m=85165",
     "url_nl": "https://www.awin1.com/cread.php?awinmid=85165&awinaffid=1112904&ued=https%3A%2F%2Fwww.coolblue.be%2Fnl%2Fproduct%2F981644%2Fphilips-led-75-pus7001-2026.html",
     "nom": "Philips LED 75\" PUS7001",
@@ -2991,19 +2991,6 @@
     "url": "https://www.awin1.com/pclick.php?p=45076686410&a=1112904&m=85165",
     "url_nl": "https://www.awin1.com/cread.php?awinmid=85165&awinaffid=1112904&ued=https%3A%2F%2Fwww.coolblue.be%2Fnl%2Fproduct%2F978759%2Fsamsung-neo-qled-65-qn80h-2026.html",
     "nom": "Samsung Neo QLED 65\" QN80H",
-    "image": "https://image.coolblue.nl/max/2048x2048/products/1468788181",
-    "ean": null,
-    "date": "2026-12-18",
-    "livraison": 0.0,
-    "stock": true
-   }
-  },
-  "samsung-qn80h-75": {
-   "coolblue": {
-    "prix": 1599.0,
-    "url": "https://www.awin1.com/pclick.php?p=46844030966&a=1112904&m=85165",
-    "url_nl": "https://www.awin1.com/cread.php?awinmid=85165&awinaffid=1112904&ued=https%3A%2F%2Fwww.coolblue.be%2Fnl%2Fproduct%2F978760%2Fsamsung-neo-qled-75-qn80h-2026.html",
-    "nom": "Samsung Neo QLED 75\" QN80H",
     "image": "https://image.coolblue.nl/max/2048x2048/products/1468788181",
     "ean": null,
     "date": "2026-12-18",

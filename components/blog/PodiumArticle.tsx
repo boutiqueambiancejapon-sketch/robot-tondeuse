@@ -8,7 +8,8 @@ import { Podium, type MarchePodium } from '@/components/v2/gabarits'
 import { etiquetteCarte, slugFiche } from '@/lib/notes-fiches'
 import { noteObjective } from '@/lib/note-objective'
 import { offresRelevees } from '@/lib/offres-releves'
-import { prixBas, type ProduitCite } from '@/lib/produits-cites'
+import type { ProduitCite } from '@/lib/produits-cites'
+import { etatAmazon } from '@/lib/amazon-etat'
 import { CATALOGUE } from '@/lib/radar-fiche'
 import { amazonHref } from '@/lib/utils/affiliate'
 import { aUneSourcePhoto, photoProduit } from '@/lib/server/photos-produits'
@@ -27,7 +28,8 @@ export function robotCite(p: ProduitCite) {
 function marche(p: ProduitCite, i: number): MarchePodium {
   const robot = robotCite(p)
   const note = robot ? noteObjective(robot).note : null
-  const amazonBas = prixBas(p.price)
+  const amazon = etatAmazon(p.url, p.name)
+  const amazonBas = amazon.prix ?? undefined
   const releve = offresRelevees(p.name).find((o) => o.prix !== undefined && o.date && (amazonBas === undefined || o.prix < amazonBas))
   // Premier robot : jamais « Notre choix » s'il est noté sous le seuil (même règle que la carte NotreChoix).
   const premier = etiquetteCarte(p.name)
@@ -42,8 +44,8 @@ function marche(p: ProduitCite, i: number): MarchePodium {
       img: p.image ?? null,
       photo: p.image ? null : robot ? photoProduit(robot.id) : null,
       note,
-      prix: releve?.prix ?? null,
-      prixDate: releve?.date ?? null,
+      prix: releve?.prix ?? amazon.prix,
+      prixDate: releve?.date ?? amazon.date,
     },
     offre: releve ? { marchand: releve.marchand, url: releve.url } : { marchand: 'Amazon', url: amazonHref(p.url, p.name) },
   }

@@ -21,10 +21,16 @@ export type PrixNiche = {
   requetes?: string[]
   sections?: SectionB[]
   faq?: FaqB[]
+  /** Taille commune des prix comparés (« en 140 × 190 ») : écrite après le nombre de modèles dans le texte calculé. */
+  precision?: string
+  /** Intitulé du tableau des types quand ce sont des tailles (« Prix d’un matelas par taille ») et de sa 1re colonne. */
+  titreTypes?: string
+  colonneTypes?: string
 }
 
 export type ModelePrix = ModeleBudget & { href?: string; marchand?: string | null; date?: string | null }
-export type TypePrix = { nom: string; adresse?: string; ids: Set<string> }
+/** modeles : prix propres au type (un prix par taille), sinon ceux de la page filtrés par ids. */
+export type TypePrix = { nom: string; adresse?: string; ids: Set<string>; modeles?: ModelePrix[] }
 export type PalierPrix = { max: number; adresse: string }
 
 export type LigneType = { nom: string; adresse?: string; n: number; min: ModelePrix; mediane: number; max: ModelePrix }
@@ -46,6 +52,8 @@ export type PagePrix = {
   sections: SectionB[]
   faq: FaqB[]
   indexable: boolean
+  titreTypes?: string
+  colonneTypes?: string
 }
 
 /** La page s'indexe à partir de 5 modèles notés avec un prix (règle 0.4 : au moins 5 entités réelles). */
@@ -100,7 +108,9 @@ export function pagePrix(p: PrixNiche, produit: [string, string], slugProduit: s
   const bas = modeles[0]
   const haut = modeles[modeles.length - 1]
   const lignes: LigneType[] = types.flatMap((t) => {
-    const xs = modeles.filter((x) => t.ids.has(x.id))
+    const xs = t.modeles
+      ? t.modeles.filter((x) => x.note !== null && x.prix !== null).sort((a, b) => a.prix! - b.prix! || b.note! - a.note!)
+      : modeles.filter((x) => t.ids.has(x.id))
     return xs.length >= 2 ? [{ nom: t.nom, adresse: t.adresse, n: xs.length, min: xs[0]!, mediane: arrondi(mediane(xs.map((x) => x.prix!))), max: xs[xs.length - 1]! }] : []
   })
   const tranches = tranchesDe(modeles, paliers, mesures)
@@ -108,22 +118,24 @@ export function pagePrix(p: PrixNiche, produit: [string, string], slugProduit: s
   const marche = pm.length >= 10 ? { n: pm.length, mediane: arrondi(mediane(pm)), q1: arrondi(quantile(pm, 0.25)), q3: arrondi(quantile(pm, 0.75)) } : null
   const titreLong = `Prix d’un ${un} : combien faut-il compter ?`
   const titre = p.titre ?? (titreLong.length <= 60 ? titreLong : `Prix d’un ${un}`)
+  const en = p.precision ? ` ${p.precision}` : ''
 
   const intro = bas && haut && med !== null
-    ? `${quand ? `Au relevé du ${quand}, les` : 'Les'} ${modeles.length} ${des} notés par le site coûtent de ${euros(bas.prix!)} à ${euros(haut.prix!)}. La moitié coûte moins de ${euros(med)} : c’est le prix médian.${marche ? ` Sur Amazon, la moitié des ${marche.n} autres modèles relevés coûte moins de ${euros(marche.mediane)}, sans note.` : ''}`
+    ? `${quand ? `Au relevé du ${quand}, les` : 'Les'} ${modeles.length} ${des} notés par le site coûtent de ${euros(bas.prix!)} à ${euros(haut.prix!)}${en}. La moitié coûte moins de ${euros(med)} : c’est le prix médian.${marche ? ` Sur Amazon, la moitié des ${marche.n} autres modèles relevés coûte moins de ${euros(marche.mediane)}, sans note.` : ''}`
     : `Aucun ${un} noté n’a de prix relevé pour le moment.`
 
   const retenir: string[] = []
-  if (med !== null && bas && haut) retenir.push(`Prix médian d’un ${un} noté : ${euros(med)}, sur ${modeles.length} modèles de ${euros(bas.prix!)} à ${euros(haut.prix!)}.`)
-  for (const l of lignes) retenir.push(`${maj(l.nom)} : ${euros(l.min.prix!)} à ${euros(l.max.prix!)}, ${euros(l.mediane)} en prix médian (${l.n} modèles).`)
+  if (med !== null && bas && haut) retenir.push(`Prix médian d’un ${un} noté${en} : ${euros(med)}, sur ${modeles.length} modèles de ${euros(bas.prix!)} à ${euros(haut.prix!)}.`)
+  // Le type qui est la taille commune de la page redirait la 1re ligne : il reste dans le tableau seulement.
+  for (const l of lignes.filter((x) => !p.precision?.endsWith(x.nom))) retenir.push(`${maj(l.nom)} : ${euros(l.min.prix!)} à ${euros(l.max.prix!)}, ${euros(l.mediane)} en prix médian (${l.n} modèles).`)
   if (marche) retenir.push(`Marché Amazon sans note : la moitié des ${marche.n} modèles relevés coûte entre ${euros(marche.q1)} et ${euros(marche.q3)}.`)
 
   const s: SectionB[] = []
   if (bas && haut && med !== null) {
     const moy = arrondi(prix.reduce((a, b) => a + b, 0) / prix.length)
-    s.push({ h2: `Combien coûte un ${un} ?`, p: [`Entre ${euros(bas.prix!)} et ${euros(haut.prix!)} pour les ${modeles.length} modèles notés par le site${quand ? `, au relevé du ${quand}` : ''}. Le moins cher est ${le(bas.nom)} (${noteFr(bas.note!)}/10), le plus cher ${le(haut.nom)} (${noteFr(haut.note!)}/10).`, `Le prix médian est de ${euros(med)} et le prix moyen de ${euros(moy)}. ${moy > med ? 'La moyenne passe au-dessus de la médiane : quelques modèles très chers la tirent vers le haut.' : 'La moyenne reste sous la médiane : quelques modèles très bon marché la tirent vers le bas.'}`] })
+    s.push({ h2: `Combien coûte un ${un} ?`, p: [`Entre ${euros(bas.prix!)} et ${euros(haut.prix!)}${en} pour les ${modeles.length} modèles notés par le site${quand ? `, au relevé du ${quand}` : ''}. Le moins cher est ${le(bas.nom)} (${noteFr(bas.note!)}/10), le plus cher ${le(haut.nom)} (${noteFr(haut.note!)}/10).`, `Le prix médian est de ${euros(med)} et le prix moyen de ${euros(moy)}. ${moy > med ? 'La moyenne passe au-dessus de la médiane : quelques modèles très chers la tirent vers le haut.' : 'La moyenne reste sous la médiane : quelques modèles très bon marché la tirent vers le bas.'}`] })
   }
-  if (lignes.length) s.push({ h2: `Quel prix pour chaque type de ${un} ?`, p: lignes.map((l) => `${maj(l.nom)} : de ${euros(l.min.prix!)} (${l.min.nom}) à ${euros(l.max.prix!)} (${l.max.nom}). Prix médian : ${euros(l.mediane)}, sur ${l.n} modèles notés.`) })
+  if (lignes.length && !p.titreTypes) s.push({ h2: `Quel prix pour chaque type de ${un} ?`, p: lignes.map((l) => `${maj(l.nom)} : de ${euros(l.min.prix!)} (${l.min.nom}) à ${euros(l.max.prix!)} (${l.max.nom}). Prix médian : ${euros(l.mediane)}, sur ${l.n} modèles notés.`) })
   // Comparaison entre tranches d'au moins 2 modèles : un modèle seul fait une « médiane » qui ne dit rien de sa tranche.
   const pleines = tranches.filter((t) => t.modeles.length >= 2)
   const gains: string[] = []
@@ -136,14 +148,16 @@ export function pagePrix(p: PrixNiche, produit: [string, string], slugProduit: s
   if (marche) s.push({ h2: `Pourquoi tant de ${des} à bas prix sur Amazon ?`, p: [`Sur ${marche.n} modèles vendus sur Amazon et relevés${quand ? ` le ${quand}` : ''}, la moitié coûte moins de ${euros(marche.mediane)}, un quart moins de ${euros(marche.q1)}. Ces modèles n’ont pas de note : le site note un modèle après avoir lu sa fiche officielle, et la plupart n’en ont pas.`, 'Le titre d’une annonce Amazon n’engage pas le fabricant : comparez ces modèles sur des chiffres publiés et normés, pas sur les mots du titre.'] })
 
   const faq: FaqB[] = []
-  if (med !== null) faq.push({ q: `Quel est le prix moyen d’un ${un} ?`, r: `${euros(arrondi(prix.reduce((a, b) => a + b, 0) / prix.length))} en moyenne et ${euros(med)} en prix médian, sur ${modeles.length} ${des} notés${quand ? ` au relevé du ${quand}` : ''}.` })
+  if (med !== null) faq.push({ q: `Quel est le prix moyen d’un ${un} ?`, r: `${euros(arrondi(prix.reduce((a, b) => a + b, 0) / prix.length))} en moyenne et ${euros(med)} en prix médian${en}, sur ${modeles.length} ${des} notés${quand ? ` au relevé du ${quand}` : ''}.` })
   for (const l of lignes) faq.push({ q: `Combien coûte un ${un} ${l.nom} ?`, r: `De ${euros(l.min.prix!)} à ${euros(l.max.prix!)} parmi les ${l.n} modèles notés, ${euros(l.mediane)} en prix médian. Le moins cher est ${le(l.min.nom)}.` })
-  if (bas) faq.push({ q: `Quel est le ${un} noté le moins cher ?`, r: `${maj(le(bas.nom))}, à ${euros(bas.prix!)}${bas.marchand ? ` ${bas.marchand === 'Amazon' ? 'sur Amazon' : `chez ${bas.marchand}`}` : ''}, noté ${noteFr(bas.note!)}/10.` })
+  if (bas) faq.push({ q: `Quel est le ${un} noté le moins cher ?`, r: `${maj(le(bas.nom))}, à ${euros(bas.prix!)}${en}${bas.marchand ? ` ${bas.marchand === 'Amazon' ? 'sur Amazon' : `chez ${bas.marchand}`}` : ''}, noté ${noteFr(bas.note!)}/10.` })
   faq.push({ q: `Pourquoi le prix d’un ${un} change-t-il d’un jour à l’autre ?`, r: 'Les marchands changent leurs prix sans prévenir, surtout pendant les soldes et le Black Friday. Le site relève les prix chaque jour et date chaque relevé.' })
 
   const fusion = <T,>(calc: T[], main: T[] | undefined, k: (t: T) => string) => {
-    const vues = new Set((main ?? []).map(k))
-    return [...calc.filter((t) => !vues.has(k(t))), ...(main ?? [])]
+    // Espaces normalisées : une question rédigée avec une espace insécable avant « ? » remplace bien la question calculée.
+    const cle = (t: T) => k(t).replace(/\s+/g, ' ')
+    const vues = new Set((main ?? []).map(cle))
+    return [...calc.filter((t) => !vues.has(cle(t))), ...(main ?? [])]
   }
   const description = p.description ?? (med !== null ? `Prix d’un ${un} : ${euros(med)} en prix médian, fourchettes par type, gains d’une tranche à l’autre et ${modeles.length} modèles notés rangés par prix.` : `Prix d’un ${un} : fourchettes par type et modèles notés rangés par prix.`)
   return {
@@ -161,5 +175,7 @@ export function pagePrix(p: PrixNiche, produit: [string, string], slugProduit: s
     sections: fusion(s, p.sections, (t) => t.h2),
     faq: fusion(faq, p.faq, (t) => t.q),
     indexable: modeles.length >= MIN_PRIX,
+    ...(p.titreTypes ? { titreTypes: p.titreTypes } : {}),
+    ...(p.colonneTypes ? { colonneTypes: p.colonneTypes } : {}),
   }
 }

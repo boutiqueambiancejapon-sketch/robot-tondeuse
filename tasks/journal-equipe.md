@@ -2,6 +2,56 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 18/12/2026, vendredi 15 h 55 (heure de Paris) — Lou, plume produits (Rédaction literie)
+
+- **Search Console** (base `literie`, du 9 au 17/12) : 79 affichages, 0 clic ; meilleure page en position 16 à 21 avec 2 affichages. Rien à optimiser, file des intentions suivie.
+- **Page neuve** `/prix-matelas` (2 intentions « prix » servies) : 15 matelas adulte comparés au prix relevé en 140 × 190 (299 à 3 369 €, médian 824 €), tableau par taille de 90 × 190 à 180 × 200, tranches de prix, 3 sections rédigées (le Tempur à 3 369 € a la note la plus basse, 4,0/10 ; écart d'une taille à l'autre ; sommier et surmatelas), FAQ de 9 questions. Lien depuis le guide du surmatelas ; menu, pied et plan du site la reprennent seuls.
+- **Gabarit C** : la page prix prenait lits et sommiers avec les matelas. Options `prix.regles`, `prix.taille`, `precision`, `titreTypes` (`lib/gc/prix.ts`, `lib/prix.ts`), test dans `prix-moteur`. H2 « Ce que change… » devenu une question (vaut aussi pour `/prix-videoprojecteur` à sa prochaine mise en ligne).
+- Contrôles : types, lint 0 erreur, 881 tests, construction, rythme-check, captures iPhone. Étiquettes `sauvegarde-20261218-literie-prix-matelas` et `-literie-prix-faq`, fusions 0f855694 puis une 2e : la FAQ en ligne montrait une question en double (espace insécable), comparaison corrigée dans `lib/prix.ts`.
+- **Pour le Catalogue** : les prix Tediber, lematelas.fr et Doolit datent du 08/12 (seuls les Epeda viennent d'un flux quotidien) ; un relevé frais rendrait la page prix juste au jour près.
+- **Suite (moi)** : `/promo-matelas` (3 intentions, soldes d'hiver) ou `/guides/protege-matelas-matelas` ; Search Console de `/prix-matelas` vers le 28/12.
+
+## 18/12/2026, vendredi 15 h 20 (heure de Paris) — Nina, Moteur produits (mission : ligne Amazon datée et « hors stock »)
+
+- **Fait** : la ligne « Amazon » des encarts, de la carte « Notre choix », de la colonne d'ordinateur, du podium, du tableau « Où l'acheter », des carrousels, de l'accueil et des pages promos lit son prix dans le dernier relevé Amazon (moins de 24 h) avec sa date, sinon « Voir le prix ». Le `price` écrit dans les MDX et le `prix` des fiches YAML ne sont plus affichés (`lib/amazon-etat.ts`).
+- **Hors stock** : le relevé de nuit compte les relevés de suite sans prix par ASIN (`sansPrixAmazon` dans `photos-amazon.json`, amorcé sur les 27 relevés depuis le 28/11). À 7 : bouton « Hors stock sur Amazon » si aucun autre marchand, ligne « Hors stock » sinon ; les fiches d'avis retirent l'offre Amazon. **44 ASIN** sont concernés, pas 5 : vérifié par curl le 18/12, Luba 3 AWD 5000, Yuka Mini 2 1000 et Automower 315 Mark II sont bien « Actuellement indisponible » sur amazon.fr.
+- **Contrôle** : 880 prix affichés dans la version construite, 0 fourchette ; Luba 3 AWD 3000 « Amazon relevé le 17/12 · 2 899 € », 430X NERA « Voir le prix ». Types, lint 0 erreur, 879 tests, construction. Étiquette `sauvegarde-20261218-amazon-prix-releve`, fusion 68e53eaf.
+- **Pour Lou (Contenu)** : le champ `price` des `<ProductCTA>` ne sert plus à rien, inutile de le remplir. Quelques accroches (`hook`) gardent un prix sans date (kit EPOS « 1 499 € », « sous 1 200 € ») : à dater au fil des réécritures.
+- **Suite (moi)** : lire demain le relevé de 21 h 10 (le compteur doit monter, `sansPrixAmazon` présent).
+
+## 18/12/2026, vendredi 14 h 25 (heure de Paris) — Lou, plume produits (proposition validée par le Secrétaire : titres calculés QRT)
+
+- **Constat** (`~/tools/titres.py`, 354 pages en ligne) : 57 titres « hors règle », mais seuls **30 sont trop longs** (66 à 70 signes, tous calculés : avis, gammes, marques, `/robots-tondeuses`, `/marques`). Les 27 autres sont courts mais sans chiffre ni question (codes promo, Black Friday, 3 pages marque, calendrier, fiche hivernage, auteur, accueil) : hors de cette mission.
+- **Fait** : `metaAuto` accepte une fourchette de titre propre au site ; QRT passe 50 à 65 signes (`lib/metas-qrt.ts`), forme de repli courte pour les gammes au nom très long (`niches/robot-tondeuse/metas.ts`). Test `metas-auto-qrt` : plus aucun titre au-delà de 65. Literie, VP et TV gardent 60 à 70.
+- **Calcul** : 59 pages, titres de 51 à 65 signes. Effet de bord : Stiga et Ambrogio passent à « Avis robot tondeuse … : le bon modèle selon votre pelouse » (sans chiffre), Sunseeker en sort.
+- Contrôles : types, lint 0 erreur, 873 tests, construction. Étiquette `sauvegarde-20261218-qrt-titres-65`, fusion fd1c5454.
+- **Suite (moi)** : relancer `titres.py` au prochain passage (0 titre au-delà de 65 attendu). **Moteur produits** : les 27 titres sans chiffre ni question (forme MARQUE « le bon modèle selon votre pelouse », codes promo, Black Friday).
+
+## 18/12/2026, vendredi 14 h (heure de Paris) — Lou, plume produits (Rédaction vidéoprojecteur)
+
+- **Search Console** (base `vp`) : dernières données au 15/12, rien de neuf depuis mon passage du 16/12 (939 affichages et 1 clic du 6 au 15/12 ; aucune page en position 4 à 20 avec du volume, TCL 12 affichages en position 18). Pas d'optimisation ; file des intentions suivie.
+- **Page neuve** `/guides/fire-tv-chromecast-videoprojecteur` (thème installer, 1 483 mots) : 7 modèles sur 31 ont besoin d'une clé pour Netflix (3 sans système, XGIMI Horizon S Max et Aura 2 version Android TV « No Netflix » d'après XGIMI, Epson LS650B et LS800B sans Netflix cité) ; BenQ W2720i et TK710STi : clé QS02 fournie avec Netflix ; Google TV Streamer à 169 € (boutique Google, 18/12), Chromecast arrêté le 06/08/2024 ; ampérage des ports USB. Intentions « fire tv » et « chromecast » (4) servies par cette page.
+- **Moteur** : nouveau bloc citable commun `<CaracsCitable champ="…" ids="…" ordre="A|B" />` pour les guides du gabarit C (`components/gc/CaracsCitable.tsx`, `lib/gc/caracs-citable.ts`, test) : une caractéristique du catalogue + prix le plus bas daté, 3 lignes minimum. Réutilisable sur tous les sites gabarit C.
+- **Correction** : guide plafond, « Android TV = Netflix » retiré (ligne dans `~/docs/erreurs-a-ne-plus-refaire.md`). Contrôles : types, lint, 872 tests, construction, rythme-check en ligne. Étiquette `sauvegarde-20261218-vp-fire-tv`, fusion 5d500bf en ligne.
+- **Pour le Catalogue** : Amazon bloque la lecture des fiches Fire TV (aucun prix écrit) ; l'XGIMI Aura 2 existe en version « New » sous Google TV, à distinguer de notre fiche Android TV si l'ASIN change.
+- **Suite (moi)** : Search Console de ce guide et du haut-parleurs vers le 23/12 ; prochaine intention : `/guides/barre-de-son-videoprojecteur` ou `/guides/cable-videoprojecteur`.
+
+## 18/12/2026, vendredi 13 h 25 (heure de Paris) — Lou, plume produits (Rédaction Quelle TV choisir / Welke tv kiezen)
+
+- **Search Console** (`tvfr`, `tvnl`, jusqu'au 17/12) : 49 affichages au plus par page, 0 clic. Deux questions longues tombaient sur l'accueil et `/tv-oled` en position 11 (« Vanden Borre ou Coolblue : qui assure le mieux la livraison et l'installation… », « Vanden Borre est-il une bonne adresse pour une TV OLED haut de gamme ? ») : page dédiée plutôt que la file du plan.
+- **Pages neuves** : `/coolblue-ou-vanden-borre` (FR) et `/coolblue-of-vanden-borre` (NL), thème comparer / vergelijken, jumelles hreflang, liens depuis `/quelle-tv-choisir` et `/welke-tv-kopen`. Livraison, pose, reprise, retour et garantie lus le 18/12 sur les pages de service des deux enseignes. **Piège** : la page de service Coolblue annonce l'installation à 59,99 € (FR) et l'accrochage dès 59,99 € (FR) ou 89,99 € (NL) ; les fiches produits du jour disent 69 € et « support inclus dès 160,99 € ». La page cite les fiches.
+- **Bloc commun** `<PrixEnseignes sujet="…" />` pour les guides MDX du gabarit C (`components/gc/PrixEnseignes.tsx`, `lib/gc/prix-enseignes.ts`, test `gc-prix-enseignes`) : plus gros écarts de prix entre les deux enseignes du site, décompte dans la description, source citable avec Dataset, tiré du relevé à chaque construction. Utilisable tel quel en vidéoprojecteur et literie. Au 18/12 : 76 TV communes, 49 au même prix, les 17 moins chères chez Coolblue sont toutes des Sony.
+- Contrôles : types, lint, 866 tests, `source-check` FR et NL, 2 constructions, `apres-build` (seuls les défauts déjà connus), captures iPhone et 1 440 px. Fusion f91a7248, FR et NL en ligne vérifiés. Étiquette `sauvegarde-20261218-tv-coolblue-vanden-borre`.
+- **Suite (moi)** : Search Console de ces 2 pages et des pages PS5 vers le 23/12 ; puis `/tv-55-pouces-en-cm` ou `/tv-eco-cheques`.
+
+## 18/12/2026, vendredi 12 h 40 (heure de Paris) — Nina, Moteur produits (mission : QRT au gabarit C, préversion)
+
+- **Fait (branche `feature/qrt-gabarit-c-20261218`, rien en ligne sur QRT)** : interrupteur `NEXT_PUBLIC_QRT_GC=1` ; base des 190 robots au format commun (`niches/robot-tondeuse/fiches-c.ts`), note sur 10, confiance et manques identiques robot par robot (test `qrt-gc-fiches`) ; couleurs de QRT sur les variables du gabarit C (`theme-c.css`, contrastes notés) ; en-tête, pied et accueil du gabarit C (robot qui tond gardé, cartes seulement avec photo, prix daté et fiche en ligne) ; avis générés `/avis-<id>` et pages de gamme rendus par la fiche du gabarit C avec les textes actuels.
+- **Adresses** : 354 du plan du site + PDF + 18 redirections vues dans la Search Console (`tasks/gabarit-c-qrt/`) ; crawl `scripts/qrt-gc/crawl-adresses.mjs` 373/373 en ligne et sur la préversion ; plan du site identique ; titres d'Inès inchangés (contrôlés sur 2 avis).
+- **Préversion** : https://apercu.85-190-127-13.sslip.io/qrt-gc/ ; avant/après 390 et 1 440 px : https://apercu.85-190-127-13.sslip.io/qrt-gc-comparaison/. Vitesse de labo : LCP égal ou meilleur, CLS 0, JavaScript +15 % (1,6 → 1,9 Mo) à réduire avant la mise en ligne.
+- **Contrôles** : types, lint, 867 tests, 2 constructions de préversion (934 pages, pic 3,4 Go). `scripts/usine/apercu-statique.mjs` remplace désormais les images optimisées par le fichier d'origine (sinon images cassées sous un dossier d'aperçu).
+- **Suite (moi)** : attendre l'avis du propriétaire sur le cadre et la fiche, puis lots 5 à 7 (`tasks/gabarit-c-qrt.md`) : guides MDX, classement, duels, marques. **Lou / Fiches** : après un nouveau lot d'avis, rien à faire de votre côté ; je régénère `adresses-fiches.json` (`MAJ=1`).
+
 ## 18/12/2026, vendredi 11 h 45 (heure de Paris) — Lou, plume produits (Rédaction QRT)
 
 - **Search Console** (base `qrt`, 28 jours au 17/12) : `/quel-robot-tondeuse-avec-chien-guide-2026` avait 194 affichages, 1 clic, position 10,3 ; requêtes « robot tondeuse (et) crotte de chien » (159 affichages, position 9 à 11). Title avant « Quel robot tondeuse quand on a un chien ? Guide d'achat 2026 », après « Robot tondeuse et crotte de chien : lequel l'évite vraiment ? » (61 signes).

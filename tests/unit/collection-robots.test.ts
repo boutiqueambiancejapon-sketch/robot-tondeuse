@@ -5,7 +5,7 @@ import { basculer, clesRobot, comparer, compter, filtresActifs, garde, groupesRo
 import { achatDe, cartesRobots, enCarte, groupes, PAGES_ARTICLES, pagesPubliees, robotsCollection } from '@/lib/server/collection-robots'
 import { donneesCollectionRobots } from '@/lib/server/collection-robots-details'
 import { BASE, hrefRobot } from '@/lib/server/avis-base'
-import { offresDatees } from '@/lib/fiche-note'
+import { amazonHorsStock, offresDatees } from '@/lib/fiche-note'
 
 const g = groupesRobots([{ marque: 'Worx' }, { marque: 'Segway Navimow' }])
 
@@ -106,7 +106,9 @@ describe('données de la page', () => {
     for (const c of cartes) {
       if (c.achat) expect(c.achat.url, c.id).toMatch(/^\/go\//)
       const r = robotsCollection().find((x) => x.id === c.id)!
-      if (r.asin) expect(c.achat, c.id).not.toBeNull()
+      // ASIN sans offre Amazon depuis 7 relevés et sans flux : « hors stock » (lib/amazon-etat.ts, 18/12/2026).
+      if (r.asin && !amazonHorsStock(r)) expect(c.achat, c.id).not.toBeNull()
+      if (amazonHorsStock(r) && !offresDatees(r).length) expect(c.achat, c.id).toBeNull()
       if (c.achat && c.prix && c.achat.marchand !== 'Amazon') expect(c.prix.source.startsWith(c.achat.marchand), c.id).toBe(true)
       // Le bouton prend l'offre relevée la moins chère : son prix = le minimum des offres datées du robot.
       const datees = offresDatees(r).filter((o) => o.prix && o.date)

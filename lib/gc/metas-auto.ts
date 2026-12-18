@@ -48,9 +48,10 @@ const FINS_D = [' Comparez avant d’acheter.', ' Notre avis en clair.']
 
 /**
  * Titre et description d'une page. `tourner` : nombre de formes de tête qui tournent d'une page à l'autre (les suivantes
- * restent des solutions de repli, dans l'ordre). Sans forme utilisable, null (la page garde son titre d'avant).
+ * restent des solutions de repli, dans l'ordre). `titre` : fourchette propre au site (QRT : 50 à 65, règle de l'usine).
+ * Sans forme utilisable, null (la page garde son titre d'avant).
  */
-export function metaAuto(o: { niche?: FormesMeta; titres: string[]; descriptions: string[]; vars: VarsMeta; cle: string; tourner?: number }): MetaC | null {
+export function metaAuto(o: { niche?: FormesMeta; titres: string[]; descriptions: string[]; vars: VarsMeta; cle: string; tourner?: number; titre?: [number, number] }): MetaC | null {
   const prep = (formes: string[]) => formes.map((f) => remplit(f, o.vars)).filter((f): f is string => f !== null)
   const tete = (l: string[]) => {
     const k = Math.min(o.tourner ?? 3, l.length)
@@ -61,7 +62,7 @@ export function metaAuto(o: { niche?: FormesMeta; titres: string[]; descriptions
   const d = [...prep(o.niche?.descriptions ?? []), ...prep(tete(o.descriptions))]
   if (!t.length || !d.length) return null
   const fins = (l: string[]) => l.map((f) => remplit(f, o.vars)).filter((f): f is string => f !== null)
-  return { titre: ajuste(t, TITRE, fins(FINS_T)), description: ajuste(d, DESCRIPTION, fins(FINS_D)) }
+  return { titre: ajuste(t, o.titre ?? TITRE, fins(FINS_T)), description: ajuste(d, DESCRIPTION, fins(FINS_D)) }
 }
 
 /** Formes du moteur, par type de page. Emplacements communs : {site}, {M} (« Meilleur lit bébé »), {Q} (« Quel lit bébé choisir ? »), {q} (requête), {lequel}, {n}, {top}, {des}, {a}. */

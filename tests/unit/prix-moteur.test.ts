@@ -4,6 +4,7 @@ import { pagePrixC } from '@/lib/gc/prix'
 import { prixV2 } from '@/lib/gc/v2'
 import { produitsA } from '@/lib/ga/donnees'
 import { videoprojecteur } from '@/niches/videoprojecteur'
+import { literie } from '@/niches/literie'
 import { hubsBudgetC } from '@/lib/gc/donnees'
 
 const m = (id: string, prix: number | null, note: number | null, valeurs: Record<string, unknown> = {}): ModelePrix => ({ id, nom: id.toUpperCase(), prix, note, valeurs })
@@ -47,5 +48,34 @@ describe('Meilleur Vidéoprojecteur : /prix-videoprojecteur', () => {
   it('types demandés : portable, 4K, laser, ultra courte focale', () => {
     expect(p.types.map((t) => t.nom)).toEqual(expect.arrayContaining(['portable', '4K', 'laser', 'ultra courte focale']))
     for (const t of p.types) expect(t.adresse).toMatch(/^\/videoprojecteur-/)
+  })
+})
+
+describe('Quel matelas choisir : /prix-matelas (règles et taille commune)', () => {
+  const f = literie.fiches!
+  const c = literie.gabaritC!
+  const p = pagePrixC(c, f)!
+  const cat = new Map(f.catalogue.map((x) => [x.id, x]))
+  it('matelas adulte seulement, chacun au prix relevé en 140 × 190', () => {
+    expect(p.slug).toBe('prix-matelas')
+    expect(p.modeles.length).toBeGreaterThan(0)
+    for (const x of p.modeles) {
+      const q = cat.get(x.id)!
+      expect(q.caracteristiques.famille).toBe('matelas')
+      expect(q.caracteristiques.public).toBe('adulte')
+      expect(x.prix).toBe(q.prix_tailles!['140x190']!.prix)
+    }
+  })
+  it('tableau par taille : prix relevé dans la taille de la ligne, taille commune absente du « En bref »', () => {
+    const cles: Record<string, string> = { '90 × 190': '90x190', '140 × 200': '140x200', '160 × 200': '160x200', '180 × 200': '180x200', '140 × 190': '140x190' }
+    for (const t of p.types) {
+      const k = cles[t.nom]!
+      expect(t.min.prix).toBe(cat.get(t.min.id)!.prix_tailles![k]!.prix)
+      expect(t.max.prix).toBe(cat.get(t.max.id)!.prix_tailles![k]!.prix)
+    }
+    expect(p.retenir.filter((r) => r.startsWith('140 × 190'))).toHaveLength(0)
+    expect(p.titreTypes).toMatch(/taille/)
+    const qs = p.faq.map((x) => x.q.replace(/\s+/g, ' '))
+    expect(new Set(qs).size).toBe(qs.length)
   })
 })
