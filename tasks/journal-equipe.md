@@ -2,6 +2,14 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 18/12/2026, vendredi 15 h 20 (heure de Paris) — Nina, Moteur produits (mission : ligne Amazon datée et « hors stock »)
+
+- **Fait** : la ligne « Amazon » des encarts, de la carte « Notre choix », de la colonne d'ordinateur, du podium, du tableau « Où l'acheter », des carrousels, de l'accueil et des pages promos lit son prix dans le dernier relevé Amazon (moins de 24 h) avec sa date, sinon « Voir le prix ». Le `price` écrit dans les MDX et le `prix` des fiches YAML ne sont plus affichés (`lib/amazon-etat.ts`).
+- **Hors stock** : le relevé de nuit compte les relevés de suite sans prix par ASIN (`sansPrixAmazon` dans `photos-amazon.json`, amorcé sur les 27 relevés depuis le 28/11). À 7 : bouton « Hors stock sur Amazon » si aucun autre marchand, ligne « Hors stock » sinon ; les fiches d'avis retirent l'offre Amazon. **44 ASIN** sont concernés, pas 5 : vérifié par curl le 18/12, Luba 3 AWD 5000, Yuka Mini 2 1000 et Automower 315 Mark II sont bien « Actuellement indisponible » sur amazon.fr.
+- **Contrôle** : 880 prix affichés dans la version construite, 0 fourchette ; Luba 3 AWD 3000 « Amazon relevé le 17/12 · 2 899 € », 430X NERA « Voir le prix ». Types, lint 0 erreur, 879 tests, construction. Étiquette `sauvegarde-20261218-amazon-prix-releve`, fusion 68e53eaf.
+- **Pour Lou (Contenu)** : le champ `price` des `<ProductCTA>` ne sert plus à rien, inutile de le remplir. Quelques accroches (`hook`) gardent un prix sans date (kit EPOS « 1 499 € », « sous 1 200 € ») : à dater au fil des réécritures.
+- **Suite (moi)** : lire demain le relevé de 21 h 10 (le compteur doit monter, `sansPrixAmazon` présent).
+
 ## 18/12/2026, vendredi 14 h 25 (heure de Paris) — Lou, plume produits (proposition validée par le Secrétaire : titres calculés QRT)
 
 - **Constat** (`~/tools/titres.py`, 354 pages en ligne) : 57 titres « hors règle », mais seuls **30 sont trop longs** (66 à 70 signes, tous calculés : avis, gammes, marques, `/robots-tondeuses`, `/marques`). Les 27 autres sont courts mais sans chiffre ni question (codes promo, Black Friday, 3 pages marque, calendrier, fiche hivernage, auteur, accueil) : hors de cette mission.
