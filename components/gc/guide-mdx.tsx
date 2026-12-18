@@ -15,8 +15,9 @@ import type { FichesSite } from '@/niches/types'
 import { ListeNums, ListePuces } from './Listes'
 import { ARetenir, Bande, CalculImageGuide, CarrouselGuide, CarteGuide, Etape, Formule, GrapheGuide, GraphePrixGuide } from './GuideBlocs'
 import { insecablesNoeud } from '@/lib/gc/insecables'
+import { PrixEnseignes } from './PrixEnseignes'
 
-function composants(f: FichesSite | null) {
+function composants(f: FichesSite | null, chemin = '/') {
   return {
     a: mdxComponents.a,
     h2: ({ children }: { children: ReactNode }) => mdxComponents.h2({ children: insecablesNoeud(children) }),
@@ -39,12 +40,15 @@ function composants(f: FichesSite | null) {
     GrapheGuide: (p: { champ?: string; ids?: string }) => (f ? <GrapheGuide f={f} {...p} /> : null),
     GraphePrix: (p: { ids?: string; tailles?: string }) => (f ? <GraphePrixGuide f={f} {...p} /> : null),
     CalculImage: (p: { liens?: string }) => (f ? <CalculImageGuide f={f} {...p} /> : null),
+    // Bloc « source citable » des écarts de prix entre les deux enseignes du site (18/12/2026).
+    PrixEnseignes: (p: { sujet?: string; n?: string }) => (f ? <PrixEnseignes f={f} chemin={chemin} {...p} /> : null),
     // Outils propres à la niche (lib/gc/profil.ts) : échelle de fermeté, simulateur… sur Quel matelas choisir.
     ...(profilDeFiches(f).mdx?.(f) ?? {}),
   }
 }
 
-export async function corpsGuide(source: string, f: FichesSite | null = null, opts: OptionsRythme = {}): Promise<ReactNode> {
-  const { content } = await compileMDX({ source: rythmer(source, f, opts), options: { mdxOptions: { remarkPlugins: [remarkGfm] } }, components: composants(f) })
+/** `opts.chemin` : adresse de la page (lien du bloc « source citable »). */
+export async function corpsGuide(source: string, f: FichesSite | null = null, opts: OptionsRythme & { chemin?: string } = {}): Promise<ReactNode> {
+  const { content } = await compileMDX({ source: rythmer(source, f, opts), options: { mdxOptions: { remarkPlugins: [remarkGfm] } }, components: composants(f, opts.chemin) })
   return content
 }
