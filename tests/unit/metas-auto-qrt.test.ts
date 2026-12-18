@@ -1,4 +1,4 @@
-// Quel Robot Tondeuse : titres 60-70 et descriptions 150-160 des pages construites par le moteur (15/12/2026) :
+// Quel Robot Tondeuse : titres 50-65 (depuis le 18/12/2026, avant 60-70) et descriptions 150-160 des pages construites par le moteur (15/12/2026) :
 // fiches et gammes /avis-<id>, pages marque, collection /robots-tondeuses et index /marques. Les articles MDX gardent
 // leurs métas écrites à la main. Le test vérifie la règle, jamais les données du jour.
 import { writeFileSync } from 'node:fs'
@@ -27,11 +27,15 @@ describe('métas QRT du moteur', () => {
   ]
   writeFileSync('/tmp/metas-qrt.json', JSON.stringify(lignes, null, 1))
 
-  it('chaque page a un titre de 60 à 70 signes et une description de 150 à 160 (3 % de tolérance, jamais hors 50-78 / 135-170)', () => {
+  it('aucun titre au-delà de 65 signes (Google coupe : règle de l’usine)', () => {
+    expect(lignes.filter((l) => l.titre.length > 65).map((l) => `${l.slug} ${l.titre.length} ${l.titre}`)).toEqual([])
+  })
+
+  it('chaque page a un titre de 50 à 65 signes et une description de 150 à 160 (3 % de tolérance, jamais hors 45-65 / 135-170)', () => {
     expect(lignes.length).toBeGreaterThan(20)
-    const hors = lignes.filter((l) => !dans(l.titre, 60, 70) || !dans(l.description, 150, 160))
+    const hors = lignes.filter((l) => !dans(l.titre, 50, 65) || !dans(l.description, 150, 160))
     expect(hors.length).toBeLessThanOrEqual(Math.ceil(lignes.length * 0.03))
-    expect(lignes.filter((l) => !dans(l.titre, 50, 78) || !dans(l.description, 135, 170)).map((l) => `${l.slug} ${l.titre.length}/${l.description.length}`)).toEqual([])
+    expect(lignes.filter((l) => !dans(l.titre, 45, 65) || !dans(l.description, 135, 170)).map((l) => `${l.slug} ${l.titre.length}/${l.description.length}`)).toEqual([])
   })
 
   it('aucun « testé », « notés sur 10 », année ni « ce qui / ce que » dans un titre', () => {

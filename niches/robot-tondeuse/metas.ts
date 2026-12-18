@@ -1,5 +1,5 @@
 /**
- * niches/robot-tondeuse/metas.ts — formes des titres Google (60 à 70 signes) et descriptions (150 à 160) des pages de
+ * niches/robot-tondeuse/metas.ts — formes des titres Google (50 à 65 signes depuis le 18/12/2026) et descriptions (150 à 160) des pages de
  * Quel Robot Tondeuse construites par le moteur : fiches /avis-<id>, gammes, pages marque, collection et index des marques.
  * Moteur : lib/gc/metas-auto.ts (règles du propriétaire du 14/12/2026). Calcul des emplacements : lib/metas-qrt.ts.
  *
@@ -38,6 +38,8 @@ export const GAMME: Formes = {
     '{nom} : quelle version pour votre pelouse ?[ Avis et limites]',
     'Avis {nom} : versions, limites et prix[ dès {des}]',
     'Avis {nom} : quelle version choisir ?',
+    // Repli des noms très longs (« Husqvarna Automower 305E à 410VE NERA ») : 65 signes au plus.
+    '{nom} : quelle version choisir ?',
   ],
   descriptions: [
     'Quelle version {duNom} choisir ? {nv} versions pour {surfaces}[, {prixGamme} prix public], comparées par note, pente et rivaux[, d’après les fiches officielles].',
