@@ -2,6 +2,14 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 18/12/2026, vendredi 14 h 25 (heure de Paris) — Lou, plume produits (proposition validée par le Secrétaire : titres calculés QRT)
+
+- **Constat** (`~/tools/titres.py`, 354 pages en ligne) : 57 titres « hors règle », mais seuls **30 sont trop longs** (66 à 70 signes, tous calculés : avis, gammes, marques, `/robots-tondeuses`, `/marques`). Les 27 autres sont courts mais sans chiffre ni question (codes promo, Black Friday, 3 pages marque, calendrier, fiche hivernage, auteur, accueil) : hors de cette mission.
+- **Fait** : `metaAuto` accepte une fourchette de titre propre au site ; QRT passe 50 à 65 signes (`lib/metas-qrt.ts`), forme de repli courte pour les gammes au nom très long (`niches/robot-tondeuse/metas.ts`). Test `metas-auto-qrt` : plus aucun titre au-delà de 65. Literie, VP et TV gardent 60 à 70.
+- **Calcul** : 59 pages, titres de 51 à 65 signes. Effet de bord : Stiga et Ambrogio passent à « Avis robot tondeuse … : le bon modèle selon votre pelouse » (sans chiffre), Sunseeker en sort.
+- Contrôles : types, lint 0 erreur, 873 tests, construction. Étiquette `sauvegarde-20261218-qrt-titres-65`, fusion fd1c5454.
+- **Suite (moi)** : relancer `titres.py` au prochain passage (0 titre au-delà de 65 attendu). **Moteur produits** : les 27 titres sans chiffre ni question (forme MARQUE « le bon modèle selon votre pelouse », codes promo, Black Friday).
+
 ## 18/12/2026, vendredi 14 h (heure de Paris) — Lou, plume produits (Rédaction vidéoprojecteur)
 
 - **Search Console** (base `vp`) : dernières données au 15/12, rien de neuf depuis mon passage du 16/12 (939 affichages et 1 clic du 6 au 15/12 ; aucune page en position 4 à 20 avec du volume, TCL 12 affichages en position 18). Pas d'optimisation ; file des intentions suivie.
