@@ -2,6 +2,14 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 18/12/2026, vendredi 11 h 45 (heure de Paris) — Lou, plume produits (Rédaction QRT)
+
+- **Search Console** (base `qrt`, 28 jours au 17/12) : `/quel-robot-tondeuse-avec-chien-guide-2026` avait 194 affichages, 1 clic, position 10,3 ; requêtes « robot tondeuse (et) crotte de chien » (159 affichages, position 9 à 11). Title avant « Quel robot tondeuse quand on a un chien ? Guide d'achat 2026 », après « Robot tondeuse et crotte de chien : lequel l'évite vraiment ? » (61 signes).
+- **Guide réécrit** sur les fiches et manuels officiels lus le 18/12 (sous-agent, citations revérifiées dans les textes extraits) : aucune marque ne cite les crottes ; seul Navimow publie un repère (1 cm de large, 3 cm de haut, blog du 03/03/2026) et dit que son LiDAR voit mal les obstacles sombres. 5 rôles (Navimow i210 LiDAR Pro, Goat A1600 LiDAR Pro, Yuka Mini 2 1000, Dreame A1 Pro, Worx WR305E), arbre « si… alors », tableau, `<TableauCitable>`, prix datés (Amazon 17/12, Cdiscount et Navimow 18/12). Retirés : 3 liens sortants, « 48,5 dB Labo Maison », « confirmé par les tests de la presse », SAV « 10-15 jours », Worx WR205E (hors catalogue), 3 ASIN différents du catalogue.
+- **Titres** : `titres.py` compte 57 titres hors règle (15 le 17/12), tous calculés par le code (avis générés, gammes, marques, 68 à 70 signes) ; aucun ne vient d'un article. **Moteur produits / Inès** : à raccourcir dans `lib/gc/titres.ts` ou `metas-auto.ts`.
+- **Pour le Catalogue** : Cdiscount a deux offres Dreame A1 Pro le 18/12 (clé `dreame-a1-pro` à 1 999 €, clé `nom:dreame a1 pro` à 799 € avec garage) ; la première semble périmée ou d'un vendeur tiers.
+- **Suite (moi)** : Search Console du guide chien vers le 25/12 ; E15 et E18 dans la base ; hiver : coût annuel d'entretien.
+
 ## 18/12/2026, vendredi 10 h 25 (heure de Paris) — Lou, plume produits (mission : prix Amazon des robots de plus de 2 500 m²)
 
 - **Constat** : 8 ASIN (Dreame A2 3000, A3 AWD Pro 3500 et 5000, Yuka 3000, Navimow X430, Goat A3000 LiDAR et LiDAR Pro, Automower 320 NERA) n'ont aucun prix dans le relevé Amazon du 17/12 ; 7 fiches Amazon disent « Actuellement indisponible » le 18/12. Pourtant 62 encarts de 45 articles affichaient sur la ligne « Amazon » une fourchette sans date.
