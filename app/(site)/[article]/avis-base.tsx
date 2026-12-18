@@ -9,7 +9,7 @@ import { BlocAccessoires } from '@/components/accessoires/BlocAccessoires'
 import { BASE, gammeDe, hrefRobot, robotDe, type GammeServie } from '@/lib/server/avis-base'
 import { forcesLimites, mauvaisChoix, questions } from '@/lib/avis-base-texte'
 import { questionsGamme } from '@/lib/avis-gamme-texte'
-import { ficheNote } from '@/lib/fiche-note'
+import { amazonHorsStock, ficheNote } from '@/lib/fiche-note'
 import { jsonLdProduit } from '@/lib/jsonld-produit'
 import { concurrentsParDefaut } from '@/lib/radar'
 import { produitGabarit } from '@/lib/server/photos-produits'
@@ -46,7 +46,8 @@ function donnees(r: RobotBase, g: GammeServie | null): DonneesAvis {
   const amazon = r.asin ? `https://www.amazon.fr/dp/${r.asin}` : `https://www.amazon.fr/s?k=${encodeURIComponent(fiche.nom)}`
   // Une seule ligne Amazon : celle de la fiche (avec son relevé) si elle existe, sinon la page ou la recherche Amazon.
   const autres = fiche.offres.map((o) => ({ marchand: o.marchand, url: o.url, prix: o.prix, date: o.date }))
-  const offres = autres.some((o) => o.marchand === 'Amazon') ? autres : [{ marchand: 'Amazon', url: amazon }, ...autres]
+  // Amazon hors stock depuis 7 relevés : aucune ligne Amazon (« hors stock » si aucun autre marchand).
+  const offres = autres.some((o) => o.marchand === 'Amazon') || amazonHorsStock(r) ? autres : [{ marchand: 'Amazon', url: amazon }, ...autres]
   const { forces, limites } = forcesLimites(r, BASE)
   return {
     robot: r,

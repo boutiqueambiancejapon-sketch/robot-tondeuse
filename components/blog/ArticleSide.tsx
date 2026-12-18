@@ -1,8 +1,8 @@
 import Image from 'next/image'
 import type { ProduitCite } from '@/lib/produits-cites'
-import { prixBas } from '@/lib/produits-cites'
+import { etatAmazon } from '@/lib/amazon-etat'
 import { offresRelevees } from '@/lib/offres-releves'
-import { formatPrix } from '@/lib/offres-format'
+import { formatDate, formatPrix } from '@/lib/offres-format'
 import { amazonHref } from '@/lib/utils/affiliate'
 import { NoteLigne } from './NoteLigne'
 import { etiquetteCarte } from '@/lib/notes-fiches'
@@ -16,18 +16,25 @@ export function ArticleSide({ produit, toc }: { produit?: ProduitCite; toc: TocI
   let card = null
   if (produit) {
     const autres = offresRelevees(produit.name)
-    const amazonBas = prixBas(produit.price)
+    const amazon = etatAmazon(produit.url, produit.name)
+    const amazonBas = amazon.prix ?? undefined
     const meilleur = autres.find((o) => o.prix !== undefined && (amazonBas === undefined || o.prix < amazonBas))
     const url = meilleur?.url ?? amazonHref(produit.url, produit.name)
     const prix = meilleur?.prix ?? amazonBas
+    const date = meilleur ? meilleur.date : amazon.date
+    const horsStock = !meilleur && amazon.horsStock
     card = (
       <div className="side-pick" data-cta="choix-cote" data-place="colonne" data-robot={produit.name}>
         <p className="choix-k">{etiquetteCarte(produit.name)}</p>
         {produit.image ? <Image src={produit.image} alt={produit.name} width={200} height={200} className="side-img" /> : null}
         <p className="side-n">{produit.name}</p>
         <NoteLigne nom={produit.name} />
-        {prix !== undefined ? <p className="side-p">{formatPrix(prix)}<span>{meilleur ? ` chez ${meilleur.marchand}` : ' chez Amazon'}</span></p> : null}
-        <a className="btn btn--lime btn--full" href={url} rel="sponsored nofollow noopener" target="_blank">{meilleur ? `Voir chez ${meilleur.marchand}` : 'Voir le prix chez Amazon'}</a>
+        {prix !== undefined ? <p className="side-p">{formatPrix(prix)}<span>{`${meilleur ? ` chez ${meilleur.marchand}` : ' chez Amazon'}${date ? `, le ${formatDate(date)}` : ''}`}</span></p> : null}
+        {horsStock ? (
+          <span className="btn btn--off btn--full" aria-disabled="true" data-etat="hors-stock">Hors stock sur Amazon</span>
+        ) : (
+          <a className="btn btn--lime btn--full" href={url} rel="sponsored nofollow noopener" target="_blank">{meilleur ? `Voir chez ${meilleur.marchand}` : 'Voir le prix chez Amazon'}</a>
+        )}
         <p className="choix-f">Lien partenaire : commission sans changer votre prix.</p>
       </div>
     )

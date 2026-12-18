@@ -36,6 +36,21 @@ export function construireReleve(robots, parAsin, maintenant = new Date()) {
   return { releve: maintenant.toISOString().slice(0, 16) + 'Z', produits }
 }
 
+/**
+ * Compteur de relevés de suite sans prix Amazon, par ASIN (clé `sansPrixAmazon`, 18/12/2026). Un ASIN qui a un prix
+ * repart à zéro ; un ASIN dont le paquet a échoué (absent de `repondus`) garde son compte sans l'augmenter.
+ * Le site dit « Hors stock sur Amazon » à partir de 7 (lib/amazon-etat.ts).
+ */
+export function compterSansPrix(asins, parAsin, repondus, avant = {}) {
+  const out = {}
+  for (const a of asins) {
+    if (parAsin[a]?.prix) continue
+    const n = (avant?.[a] ?? 0) + (repondus.has(a) ? 1 : 0)
+    if (n > 0) out[a] = n
+  }
+  return out
+}
+
 /** Titre Amazon de chaque article (pour confirmer le modèle d'un ASIN en veille). */
 export function lireTitres(json) {
   const out = {}
