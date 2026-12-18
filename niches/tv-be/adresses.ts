@@ -26,6 +26,7 @@ export const JUMELLES: [fr: string, nl: string][] = [
   ['/qled-ou-oled', '/oled-of-qled'],
   ['/distance-tv-canape', '/tv-kijkafstand'],
   ['/tv-gaming-ps5', '/gaming-tv-ps5'],
+  ['/coolblue-ou-vanden-borre', '/coolblue-of-vanden-borre'],
   // Comparatifs X vs Y (scripts/tv-be/duels.py) : même adresse dans les deux langues.
   ...DUELS_TV.map((d): [string, string] => [`/${d}`, `/${d}`]),
   // Blog à thèmes (15/12/2026) : un thème n'est servi qu'avec au moins une page ; jumelles thème par thème.
