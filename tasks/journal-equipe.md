@@ -2,6 +2,15 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 18/12/2026, vendredi 15 h 55 (heure de Paris) — Lou, plume produits (Rédaction literie)
+
+- **Search Console** (base `literie`, du 9 au 17/12) : 79 affichages, 0 clic ; meilleure page en position 16 à 21 avec 2 affichages. Rien à optimiser, file des intentions suivie.
+- **Page neuve** `/prix-matelas` (2 intentions « prix » servies) : 15 matelas adulte comparés au prix relevé en 140 × 190 (299 à 3 369 €, médian 824 €), tableau par taille de 90 × 190 à 180 × 200, tranches de prix, 3 sections rédigées (le Tempur à 3 369 € a la note la plus basse, 4,0/10 ; écart d'une taille à l'autre ; sommier et surmatelas), FAQ de 9 questions. Lien depuis le guide du surmatelas ; menu, pied et plan du site la reprennent seuls.
+- **Gabarit C** : la page prix prenait lits et sommiers avec les matelas. Options `prix.regles`, `prix.taille`, `precision`, `titreTypes` (`lib/gc/prix.ts`, `lib/prix.ts`), test dans `prix-moteur`. H2 « Ce que change… » devenu une question (vaut aussi pour `/prix-videoprojecteur` à sa prochaine mise en ligne).
+- Contrôles : types, lint 0 erreur, 881 tests, construction, rythme-check, captures iPhone. Étiquettes `sauvegarde-20261218-literie-prix-matelas` et `-literie-prix-faq`, fusions 0f855694 puis une 2e : la FAQ en ligne montrait une question en double (espace insécable), comparaison corrigée dans `lib/prix.ts`.
+- **Pour le Catalogue** : les prix Tediber, lematelas.fr et Doolit datent du 08/12 (seuls les Epeda viennent d'un flux quotidien) ; un relevé frais rendrait la page prix juste au jour près.
+- **Suite (moi)** : `/promo-matelas` (3 intentions, soldes d'hiver) ou `/guides/protege-matelas-matelas` ; Search Console de `/prix-matelas` vers le 28/12.
+
 ## 18/12/2026, vendredi 15 h 20 (heure de Paris) — Nina, Moteur produits (mission : ligne Amazon datée et « hors stock »)
 
 - **Fait** : la ligne « Amazon » des encarts, de la carte « Notre choix », de la colonne d'ordinateur, du podium, du tableau « Où l'acheter », des carrousels, de l'accueil et des pages promos lit son prix dans le dernier relevé Amazon (moins de 24 h) avec sa date, sinon « Voir le prix ». Le `price` écrit dans les MDX et le `prix` des fiches YAML ne sont plus affichés (`lib/amazon-etat.ts`).
