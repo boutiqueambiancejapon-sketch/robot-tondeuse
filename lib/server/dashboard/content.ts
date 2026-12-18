@@ -40,7 +40,7 @@ function priceReading(): ContentData['prices'] {
       if (r.date && (!latest || r.date > latest)) latest = r.date
     }
   }
-  return { robots: Object.keys(releves).length, offers: n, latest }
+  return { robots: Object.keys(releves).filter((k) => !k.startsWith('acc:')).length, offers: n, latest }
 }
 
 async function productCount(): Promise<number> {

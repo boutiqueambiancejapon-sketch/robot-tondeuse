@@ -9,6 +9,7 @@ const [cdiscountFeed, fnacFeed] = process.argv.slice(2)
 const map = JSON.parse(readFileSync('content/offres/correspondances.json', 'utf8'))
 import { readdirSync } from 'node:fs'
 import { ajouterReleve, ecrireHistorique } from './historique-awin.mjs'
+import { offresNavimow } from './offres-navimow.mjs'
 
 // Clé commune : nom en minuscules, sans accents ni ponctuation, « + » lu « plus ».
 export const cle = (n) => n.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\+/g, ' plus ').replace(/[^a-z0-9]+/g, ' ').trim()
@@ -109,6 +110,16 @@ for (const slug of [...cles].sort()) {
   if (fnac[slug]) o.fnac = fnac[slug]
   if (Object.keys(o).length) offres[slug] = o
 }
+// Navimow (flux Awin de la boutique officielle, 13/12/2026) : robots seuls en stock et accessoires, même fichier.
+// Sans flux ce jour : on garde les offres Navimow du relevé précédent si elles ont moins de 3 jours (leur date reste affichée).
+const navimow = await offresNavimow(today)
+const precedent = existsSync('content/offres/offres.json') ? JSON.parse(readFileSync('content/offres/offres.json', 'utf8')) : {}
+const recent = (d) => d && Date.now() - Date.parse(`${d}T12:00:00Z`) < 3 * 86_400_000
+const sourceNavimow = navimow ?? Object.fromEntries(Object.entries(precedent).filter(([, v]) => recent(v?.navimow?.date)).map(([k, v]) => [k, { navimow: v.navimow }]))
+for (const [k, v] of Object.entries(sourceNavimow)) offres[k] = { ...offres[k], navimow: v.navimow }
+const offresTriees = Object.fromEntries(Object.keys(offres).sort().map((k) => [k, offres[k]]))
+for (const k of Object.keys(offres)) delete offres[k]
+Object.assign(offres, offresTriees)
 writeFileSync('content/offres/offres.json', `${JSON.stringify(offres, null, 2)}\n`)
 // Historique daté (date et heure UTC, à la minute) pour la page Deals : 90 jours glissants.
 const HISTO = 'content/offres/historique-awin.json'

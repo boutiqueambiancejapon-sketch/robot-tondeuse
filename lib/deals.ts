@@ -33,7 +33,7 @@ export type Deal = {
 type OffreFlux = { prix?: number; url?: string; nom?: string }
 type OffresFlux = Record<string, Record<string, OffreFlux | undefined>>
 
-const MARCHANDS: Record<string, string> = { cdiscount: 'Cdiscount', fnac: 'Fnac' }
+const MARCHANDS: Record<string, string> = { cdiscount: 'Cdiscount', fnac: 'Fnac', navimow: 'Navimow' }
 
 /** Baisses de l'historique, gardées seulement si le dernier relevé porte le même prix et un lien. */
 export function dealsDepuisHistorique(historique: LigneHistorique[], offres: OffresFlux): Deal[] {

@@ -23,6 +23,7 @@ import type { Ligne, Question } from '@/lib/avis-base-texte'
 import { au, du, type RobotBase } from '@/lib/avis-base'
 import { niche } from '@/niche.config'
 import { ToutSurMarqueQrt } from '@/components/marque/ToutSurMarqueQrt'
+import { AccessoiresNavimow } from './AccessoiresNavimow'
 
 export type DonneesAvis = {
   robot: RobotBase
@@ -92,6 +93,7 @@ export function AvisBase({ d }: { d: DonneesAvis }) {
           <OffresMarchands offres={d.offres} place="avis-base-offres" />
         </section>
         <FenetreAlerteQrt id={r.id} principale />
+        {/navimow/i.test(r.marque) ? <AccessoiresNavimow modele={r.modele} nom={nom} /> : null}
 
         <RadarFiche robots={versions} />
 

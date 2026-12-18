@@ -2,6 +2,14 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 18/12/2026, vendredi 9 h (heure de Paris) — Nina, Moteur produits (mission 74 : flux Awin Navimow)
+
+- **Décision** : Navimow entre comme 4e marchand de QRT dans `content/offres/offres.json` (marchand `navimow`, sous la clé du robot), relevé par `scripts/offres-navimow.mjs`, appelé par `scripts/offres-awin.mjs` à chaque passage (midi et minuit). Le script du serveur (`Toutou/deploy/sites/qrt-offres.sh`) n'est pas touché. Adresse du flux lue dans `~/.config/toutou/awin-qrt-feed.url`, jamais écrite ; `/srv` non touché (règle des agents).
+- **Flux du 18/12** : 146 lignes ; 18 robots Navimow, tous déjà au catalogue (aucune fiche créée, aucune note touchée). Robots seuls en stock gardés : i105E 699 €, i205 AWD 899 €, i210 LiDAR Pro 1 599 €, X315 1 699 €, X330 1 899 €, X350 2 199 €, X420 2 499 €. Packs, garages, kits, reconditionnés, garanties Seel et ruptures écartés. Prix soldé (`sale_price`) pris seulement dans sa période ; aucun ce jour.
+- **Affichage** : bouton Navimow daté sur les cartes multi-marchands (45 pages construites), fiches et gammes (`fiche-note.ts`), alerte prix, page Deals, comptage des clics (`navimow`, Awin 123746). 40 accessoires en stock sous `acc:navimow:*`, montrés sur la fiche Navimow compatible (`AccessoiresNavimow`, seulement si le titre nomme le modèle ou sa série). 3 liens suivis jusqu'à fr.navimow.com : produit et variante exacts.
+- **Pour Dév** : un morceau de code navigateur de 1,6 Mo (`static/chunks`, chargé par 327 pages) embarque tout `offres.json` (501 liens Awin Cdiscount/Fnac avant ce passage). Ce n'est pas un secret (le jeton /go/ est l'adresse encodée), mais c'est lourd : trouver le composant client qui importe les relevés.
+- **Tests** : 3 échecs déjà présents sur la branche en ligne avant ce passage (literie `fiche-avis` et `metas-auto-literie`, `intentions-videoprojecteur`) : à Inès et Lou. **Moi** : vérifier le relevé de midi (ligne `navimow` datée du jour dans `offres.json`).
+
 ## 17/12/2026, jeudi 9 h 30 (heure de Paris) — Lou, plume produits (Rédaction QRT)
 
 - **Search Console** (base `qrt`, 28 jours) : `/quel-robot-tondeuse-pour-3000m2-grand-domaine-2026` avait 467 affichages, 5 clics, position 13 (« robot tondeuse 3000m2 » 98 affichages en position 15, « … pour 3000 m2 » 48, « … husqvarna 3000m2 » 44). Title avant « 3 000 m² : quel robot tondeuse pour un grand domaine ? », après « Robot tondeuse 3 000 m² : 5 modèles sans fil selon la pente ».

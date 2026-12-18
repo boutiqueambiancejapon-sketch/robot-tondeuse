@@ -1,4 +1,364 @@
 {
+  "acc:navimow:47813379883247": {
+    "navimow": {
+      "prix": 100,
+      "url": "https://www.awin1.com/cread.php?awinmid=123746&awinaffid=1112904&ued=https%3A%2F%2Ffr.navimow.com%2Fproducts%2Fblade-assembly-plus-4-pack%3Fvariant%3D47813379883247",
+      "nom": "Navimow Kits de Lames Plus (lot de 4)",
+      "date": "2026-12-18",
+      "image": "https://cdn.shopify.com/s/files/1/0781/1360/3823/files/blade-4.png?v=1796204620"
+    }
+  },
+  "acc:navimow:47813510660335": {
+    "navimow": {
+      "prix": 150,
+      "url": "https://www.awin1.com/cread.php?awinmid=123746&awinaffid=1112904&ued=https%3A%2F%2Ffr.navimow.com%2Fproducts%2Fblade-assembly-plus-6-pack%3Fvariant%3D47813510660335",
+      "nom": "Navimow Kits de Lames Plus (lot de 6)",
+      "date": "2026-12-18",
+      "image": "https://cdn.shopify.com/s/files/1/0781/1360/3823/files/blade-6.png?v=1796204620"
+    }
+  },
+  "acc:navimow:47961662128367": {
+    "navimow": {
+      "prix": 50,
+      "url": "https://www.awin1.com/cread.php?awinmid=123746&awinaffid=1112904&ued=https%3A%2F%2Ffr.navimow.com%2Fproducts%2Fnavimow-ensemble-de-lames-plus-lot-de-2%3Fvariant%3D47961662128367",
+      "nom": "Navimow Kits de Lames Plus (lot de 2)",
+      "date": "2026-12-18",
+      "image": "https://cdn.shopify.com/s/files/1/0781/1360/3823/files/blade-2.png?v=1796204620"
+    }
+  },
+  "acc:navimow:ab000184": {
+    "navimow": {
+      "prix": 39.99,
+      "url": "https://www.awin1.com/cread.php?awinmid=123746&awinaffid=1112904&ued=https%3A%2F%2Ffr.navimow.com%2Fproducts%2Fnavimow-edge-protection-strips%3Fvariant%3D50517136408815",
+      "nom": "Navimow Bandes de protection des bords pour i Series - Orange - i1 Series / i2 AWD",
+      "date": "2026-12-18",
+      "image": "https://cdn.shopify.com/s/files/1/0781/1360/3823/files/EdgeProtectionStrips-i2AWD-Orange-1.png?v=1786871152"
+    }
+  },
+  "acc:navimow:ab000186": {
+    "navimow": {
+      "prix": 39.99,
+      "url": "https://www.awin1.com/cread.php?awinmid=123746&awinaffid=1112904&ued=https%3A%2F%2Ffr.navimow.com%2Fproducts%2Fnavimow-edge-protection-strips%3Fvariant%3D50517136474351",
+      "nom": "Navimow Bandes de protection des bords pour i Series - Orange - i2 LiDAR",
+      "date": "2026-12-18",
+      "image": "https://cdn.shopify.com/s/files/1/0781/1360/3823/files/EdgeProtectionStrips-i2LiDAR-Orange-1.png?v=1786871152"
+    }
+  },
+  "acc:navimow:ac-00-0000-04": {
+    "navimow": {
+      "prix": 49.99,
+      "url": "https://www.awin1.com/cread.php?awinmid=123746&awinaffid=1112904&ued=https%3A%2F%2Ffr.navimow.com%2Fproducts%2Fantenna-extension-kit%3Fvariant%3D46994066374895",
+      "nom": "Navimow Kit d'extension de l'antenne",
+      "date": "2026-12-18",
+      "image": "https://cdn.shopify.com/s/files/1/0781/1360/3823/files/Antennakit2.png?v=1760951288"
+    }
+  },
+  "acc:navimow:ac-00-0000-76": {
+    "navimow": {
+      "prix": 199,
+      "url": "https://www.awin1.com/cread.php?awinmid=123746&awinaffid=1112904&ued=https%3A%2F%2Ffr.navimow.com%2Fproducts%2Fgarage-m-for-navimow-h%3Fvariant%3D46994066899183",
+      "nom": "Garage M",
+      "date": "2026-12-18",
+      "image": "https://cdn.shopify.com/s/files/1/0781/1360/3823/files/GarageM1.png?v=1760951288"
+    }
+  },
+  "acc:navimow:ac-00-0001-10": {
+    "navimow": {
+      "prix": 29.99,
+      "url": "https://www.awin1.com/cread.php?awinmid=123746&awinaffid=1112904&ued=https%3A%2F%2Ffr.navimow.com%2Fproducts%2Fantenna-extension-cable%3Fvariant%3D46994066342127",
+      "nom": "Navimow Câble d'extension de l'antenne",
+      "date": "2026-12-18",
+      "image": "https://cdn.shopify.com/s/files/1/0781/1360/3823/files/Antenna_Extension_Cable01C.png?v=1760951288"
+    }
+  },
+  "acc:navimow:ad-12-00-07-0011": {
+    "navimow": {
+      "prix": 89.99,
+      "url": "https://www.awin1.com/cread.php?awinmid=123746&awinaffid=1112904&ued=https%3A%2F%2Ffr.navimow.com%2Fproducts%2Foff-road-wheels%3Fvariant%3D46994066309359",
+      "nom": "Navimow Roues tout-terrain",
+      "date": "2026-12-18",
+      "image": "https://cdn.shopify.com/s/files/1/0781/1360/3823/files/off-road-wheel-2000.png?v=1760951288"
+    }
+  },
+  "acc:navimow:ad-12-00-12-0011": {
+    "navimow": {
+      "prix": 159.99,
+      "url": "https://www.awin1.com/cread.php?awinmid=123746&awinaffid=1112904&ued=https%3A%2F%2Ffr.navimow.com%2Fproducts%2Fnavimow-battery-2-55ah%3Fvariant%3D50330988249327",
+      "nom": "Navimow Batterie (2.55Ah) pour i205 AWD/i206 AWD",
+      "date": "2026-12-18",
+      "image": "https://cdn.shopify.com/s/files/1/0781/1360/3823/files/NavimowBattery2.55A.png?v=1785983824"
+    }
+  },
+  "acc:navimow:ad-12-00-12-0012": {
+    "navimow": {
+      "prix": 269.99,
+      "url": "https://www.awin1.com/cread.php?awinmid=123746&awinaffid=1112904&ued=https%3A%2F%2Ffr.navimow.com%2Fproducts%2Fnavimow-battery-7-65ah%3Fvariant%3D50357806203119",
+      "nom": "Navimow Batterie (7.65Ah) pour i215 LiDAR/H215",
+      "date": "2026-12-18",
+      "image": "https://cdn.shopify.com/s/files/1/0781/1360/3823/files/NavimowBattery8A.png?v=1786009912"
+    }
+  },
+  "acc:navimow:ad-12-00-12-0014": {
+    "navimow": {
+      "prix": 269.99,
+      "url": "https://www.awin1.com/cread.php?awinmid=123746&awinaffid=1112904&ued=https%3A%2F%2Ffr.navimow.com%2Fproducts%2Fnavimow-battery-10-2ah%3Fvariant%3D50361366741231",
+      "nom": "Navimow Batterie (10.2Ah) pour H3000",
+      "date": "2026-12-18",
+      "image": "https://cdn.shopify.com/s/files/1/0781/1360/3823/files/NavimowBattery5.1A_2.png?v=1786011041"
+    }
+  },
+  "acc:navimow:ad-12-00-12-0015": {
+    "navimow": {
+      "prix": 399.99,
+      "url": "https://www.awin1.com/cread.php?awinmid=123746&awinaffid=1112904&ued=https%3A%2F%2Ffr.navimow.com%2Fproducts%2Fnavimow-battery-10ah%3Fvariant%3D50364963946735",
+      "nom": "Navimow Batterie (10Ah) pour i220 LiDAR/i220 LiDAR Pro/H230/X350/X420",
+      "date": "2026-12-18",
+      "image": "https://cdn.shopify.com/s/files/1/0781/1360/3823/files/NavimowBattery8A_1.png?v=1786014036"
+    }
+  },
+  "acc:navimow:ad-12-00-12-0016": {
+    "navimow": {
+      "prix": 339.99,
+      "url": "https://www.awin1.com/cread.php?awinmid=123746&awinaffid=1112904&ued=https%3A%2F%2Ffr.navimow.com%2Fproducts%2Fnavimow-battery-8ah%3Fvariant%3D50366404657391",
+      "nom": "Navimow Batterie (8Ah) pour X330",
+      "date": "2026-12-18",
+      "image": "https://cdn.shopify.com/s/files/1/0781/1360/3823/files/NavimowBattery8A_1_4b77e929-d421-4c7a-857e-97d36f56018e.png?v=1786015385"
+    }
+  },
+  "acc:navimow:ad-12-00-12-0019": {
+    "navimow": {
+      "prix": 339.99,
+      "url": "https://www.awin1.com/cread.php?awinmid=123746&awinaffid=1112904&ued=https%3A%2F%2Ffr.navimow.com%2Fproducts%2Fnavimow-battery-6ah%3Fvariant%3D50366294065391",
+      "nom": "Navimow Batterie (6Ah) pour X315",
+      "date": "2026-12-18",
+      "image": "https://cdn.shopify.com/s/files/1/0781/1360/3823/files/NavimowBattery8A_1_2eaba654-db5e-4e82-8528-025b46a16d85.png?v=1786014762"
+    }
+  },
+  "acc:navimow:ad-12-00-12-0023": {
+    "navimow": {
+      "prix": 209.99,
+      "url": "https://www.awin1.com/cread.php?awinmid=123746&awinaffid=1112904&ued=https%3A%2F%2Ffr.navimow.com%2Fproducts%2Fnavimow-battery-5-1ah-for-h500-h800%3Fvariant%3D50332339175663",
+      "nom": "Navimow Batterie (5.1Ah) pour H500/H800",
+      "date": "2026-12-18",
+      "image": "https://cdn.shopify.com/s/files/1/0781/1360/3823/files/NavimowBattery5.1A.png?v=1785986501"
+    }
+  },
+  "acc:navimow:ad-12-00-12-0024": {
+    "navimow": {
+      "prix": 449.99,
+      "url": "https://www.awin1.com/cread.php?awinmid=123746&awinaffid=1112904&ued=https%3A%2F%2Ffr.navimow.com%2Fproducts%2Fnavimow-battery-12-8ah%3Fvariant%3D50366423367919",
+      "nom": "Navimow Batterie (12.8Ah) pour X390/X430",
+      "date": "2026-12-18",
+      "image": "https://cdn.shopify.com/s/files/1/0781/1360/3823/files/NavimowBattery8A_1_5c5c00b0-d6ef-4640-971a-a1489529afdc.png?v=1786015871"
+    }
+  },
+  "acc:navimow:ad-12-00-12-0025": {
+    "navimow": {
+      "prix": 499.99,
+      "url": "https://www.awin1.com/cread.php?awinmid=123746&awinaffid=1112904&ued=https%3A%2F%2Ffr.navimow.com%2Fproducts%2Fnavimow-battery-15ah%3Fvariant%3D50366519640303",
+      "nom": "Navimow Batterie (15Ah) pour X450",
+      "date": "2026-12-18",
+      "image": "https://cdn.shopify.com/s/files/1/0781/1360/3823/files/NavimowBattery15A.png?v=1786016259"
+    }
+  },
+  "acc:navimow:ad-12-00-12-0028": {
+    "navimow": {
+      "prix": 239.99,
+      "url": "https://www.awin1.com/cread.php?awinmid=123746&awinaffid=1112904&ued=https%3A%2F%2Ffr.navimow.com%2Fproducts%2Fnavimow-battery-7-65ah-for-h1500%3Fvariant%3D50357214773487",
+      "nom": "Navimow Batterie (7.65Ah) pour H1500",
+      "date": "2026-12-18",
+      "image": "https://cdn.shopify.com/s/files/1/0781/1360/3823/files/NavimowBattery5.1A_1.png?v=1786009401"
+    }
+  },
+  "acc:navimow:ad-12-00-14-0036": {
+    "navimow": {
+      "prix": 149,
+      "url": "https://www.awin1.com/cread.php?awinmid=123746&awinaffid=1112904&ued=https%3A%2F%2Ffr.navimow.com%2Fproducts%2Fgarage-s-for-navimow-i-series%3Fvariant%3D46994066178287",
+      "nom": "Garage S",
+      "date": "2026-12-18",
+      "image": "https://cdn.shopify.com/s/files/1/0781/1360/3823/files/GarageS0122_1.png?v=1760951288"
+    }
+  },
+  "acc:navimow:ad-12-00-14-0044": {
+    "navimow": {
+      "prix": 249,
+      "url": "https://www.awin1.com/cread.php?awinmid=123746&awinaffid=1112904&ued=https%3A%2F%2Ffr.navimow.com%2Fproducts%2Fgarage-l-for-navimow-x3-series%3Fvariant%3D46994066735343",
+      "nom": "Garage L",
+      "date": "2026-12-18",
+      "image": "https://cdn.shopify.com/s/files/1/0781/1360/3823/files/GarageL01.png?v=1760951288"
+    }
+  },
+  "acc:navimow:ad-12-00-14-0049": {
+    "navimow": {
+      "prix": 59.99,
+      "url": "https://www.awin1.com/cread.php?awinmid=123746&awinaffid=1112904&ued=https%3A%2F%2Ffr.navimow.com%2Fproducts%2Fantenna-mounting-kit%3Fvariant%3D46994066571503",
+      "nom": "Navimow Kit de montage d'antenne",
+      "date": "2026-12-18",
+      "image": "https://cdn.shopify.com/s/files/1/0781/1360/3823/files/AntennaMountingKitNew01.png?v=1760951288"
+    }
+  },
+  "acc:navimow:ad-12-00-14-0058": {
+    "navimow": {
+      "prix": 25,
+      "url": "https://www.awin1.com/cread.php?awinmid=123746&awinaffid=1112904&ued=https%3A%2F%2Ffr.navimow.com%2Fproducts%2Fblade-assembly-plus%3Fvariant%3D46994066931951",
+      "nom": "Navimow Kit de Lames Plus",
+      "date": "2026-12-18",
+      "image": "https://cdn.shopify.com/s/files/1/0781/1360/3823/files/bladeplus01.png?v=1760951287"
+    }
+  },
+  "acc:navimow:ad-12-00-14-0134": {
+    "navimow": {
+      "prix": 269,
+      "url": "https://www.awin1.com/cread.php?awinmid=123746&awinaffid=1112904&ued=https%3A%2F%2Ffr.navimow.com%2Fproducts%2Fgarage-x%3Fvariant%3D47969890959599",
+      "nom": "Garage X",
+      "date": "2026-12-18",
+      "image": "https://cdn.shopify.com/s/files/1/0781/1360/3823/files/X4-GarageX-Avatar.png?v=1773307002"
+    }
+  },
+  "acc:navimow:ad-12-00-14-0137": {
+    "navimow": {
+      "prix": 79.99,
+      "url": "https://www.awin1.com/cread.php?awinmid=123746&awinaffid=1112904&ued=https%3A%2F%2Ffr.navimow.com%2Fproducts%2Fnavimow-caster-wheel%3Fvariant%3D50418623709423",
+      "nom": "Navimow Roue pivotante - Pour H2 Series/i2 LiDAR",
+      "date": "2026-12-18",
+      "image": "https://cdn.shopify.com/s/files/1/0781/1360/3823/files/CasterwheelH2_i2.png?v=1786069190"
+    }
+  },
+  "acc:navimow:ad-12-00-14-0138": {
+    "navimow": {
+      "prix": 79.99,
+      "url": "https://www.awin1.com/cread.php?awinmid=123746&awinaffid=1112904&ued=https%3A%2F%2Ffr.navimow.com%2Fproducts%2Fnavimow-caster-wheel%3Fvariant%3D50418623643887",
+      "nom": "Navimow Roue pivotante - Pour i1/H1 Series",
+      "date": "2026-12-18",
+      "image": "https://cdn.shopify.com/s/files/1/0781/1360/3823/files/CasterwheelH1_i1.png?v=1786069189"
+    }
+  },
+  "acc:navimow:ad-12-00-14-0140": {
+    "navimow": {
+      "prix": 39.99,
+      "url": "https://www.awin1.com/cread.php?awinmid=123746&awinaffid=1112904&ued=https%3A%2F%2Ffr.navimow.com%2Fproducts%2Fnavimow-cutting-disc%3Fvariant%3D50368060752111",
+      "nom": "Navimow Disque de coupe - Ø18cm/3-Bolt - pour i1 Series",
+      "date": "2026-12-18",
+      "image": "https://cdn.shopify.com/s/files/1/0781/1360/3823/files/Cuttingdisc_O18cm_3-Bolt.png?v=1786016787"
+    }
+  },
+  "acc:navimow:ad-12-00-14-0146": {
+    "navimow": {
+      "prix": 59.99,
+      "url": "https://www.awin1.com/cread.php?awinmid=123746&awinaffid=1112904&ued=https%3A%2F%2Ffr.navimow.com%2Fproducts%2Fnavimow-anti-clogging-cutting-disc%3Fvariant%3D50381227786479",
+      "nom": "Navimow Disque de coupe anti-bourrage - Ø24.5cm/6-Bolt- pour X3 Series",
+      "date": "2026-12-18",
+      "image": "https://cdn.shopify.com/s/files/1/0781/1360/3823/files/Anticloggingcuttingdisc_O22cm_6-Bolt.png?v=1786021499"
+    }
+  },
+  "acc:navimow:ad-12-00-14-0147": {
+    "navimow": {
+      "prix": 39.99,
+      "url": "https://www.awin1.com/cread.php?awinmid=123746&awinaffid=1112904&ued=https%3A%2F%2Ffr.navimow.com%2Fproducts%2Fnavimow-cutting-disc%3Fvariant%3D50368060784879",
+      "nom": "Navimow Disque de coupe - Ø18cm/5-Bolt - pour i2 AWD/i1 Series",
+      "date": "2026-12-18",
+      "image": "https://cdn.shopify.com/s/files/1/0781/1360/3823/files/Cuttingdisc_O18cm_5-Bolt.png?v=1786016787"
+    }
+  },
+  "acc:navimow:ad-12-00-14-0148": {
+    "navimow": {
+      "prix": 46.99,
+      "url": "https://www.awin1.com/cread.php?awinmid=123746&awinaffid=1112904&ued=https%3A%2F%2Ffr.navimow.com%2Fproducts%2Fnavimow-extension-cable-for-power-supply%3Fvariant%3D50387730432239",
+      "nom": "Navimow Câble de rallonge d’alimentation - 4A/7m - i220 LiDAR/i220 LiDAR Pro",
+      "date": "2026-12-18",
+      "image": "https://cdn.shopify.com/s/files/1/0781/1360/3823/files/Powerextensioncable.png?v=1786024174"
+    }
+  },
+  "acc:navimow:ad-12-00-14-0150": {
+    "navimow": {
+      "prix": 179.99,
+      "url": "https://www.awin1.com/cread.php?awinmid=123746&awinaffid=1112904&ued=https%3A%2F%2Ffr.navimow.com%2Fproducts%2Fnavimow-gnss-antenna-for-i1-series%3Fvariant%3D50418664734959",
+      "nom": "Navimow GNSS Antenne pour i1 Series",
+      "date": "2026-12-18",
+      "image": "https://cdn.shopify.com/s/files/1/0781/1360/3823/files/GNSSAntennafori1.png?v=1786070339"
+    }
+  },
+  "acc:navimow:ad-12-00-14-0151": {
+    "navimow": {
+      "prix": 39.99,
+      "url": "https://www.awin1.com/cread.php?awinmid=123746&awinaffid=1112904&ued=https%3A%2F%2Ffr.navimow.com%2Fproducts%2Fnavimow-extension-cable-for-power-supply%3Fvariant%3D50387730465007",
+      "nom": "Navimow Câble de rallonge d’alimentation - 2.5A/10m - H1 Series/i1 Series/i2 AWD/i208 LiDAR/i210 LiDAR/i215 LiDAR/H206",
+      "date": "2026-12-18",
+      "image": "https://cdn.shopify.com/s/files/1/0781/1360/3823/files/Powerextensioncable.png?v=1786024174"
+    }
+  },
+  "acc:navimow:ad-12-00-14-0158": {
+    "navimow": {
+      "prix": 109.99,
+      "url": "https://www.awin1.com/cread.php?awinmid=123746&awinaffid=1112904&ued=https%3A%2F%2Ffr.navimow.com%2Fproducts%2Fnavimow-power-supply-adapter-for-charging-station%3Fvariant%3D50383446868207",
+      "nom": "Navimow Adaptateur secteur pour station de charge - 32V/4A - i220 LiDAR/i220 LiDAR Pro/H210/H215/H230",
+      "date": "2026-12-18",
+      "image": "https://cdn.shopify.com/s/files/1/0781/1360/3823/files/HT-32V4AWK_EU_260805.png?v=1793619977"
+    }
+  },
+  "acc:navimow:ad-12-00-14-0161": {
+    "navimow": {
+      "prix": 89.99,
+      "url": "https://www.awin1.com/cread.php?awinmid=123746&awinaffid=1112904&ued=https%3A%2F%2Ffr.navimow.com%2Fproducts%2Fnavimow-dual-cutting-discs%3Fvariant%3D50381451985135",
+      "nom": "Navimow Doubles disques de coupe - Ø22cm/6-Bolt x 2 - pour X4 Series",
+      "date": "2026-12-18",
+      "image": "https://cdn.shopify.com/s/files/1/0781/1360/3823/files/Dualcuttingdisc_O22cm_6-Bolt.png?v=1786022232"
+    }
+  },
+  "acc:navimow:ad-12-00-14-0163": {
+    "navimow": {
+      "prix": 79.99,
+      "url": "https://www.awin1.com/cread.php?awinmid=123746&awinaffid=1112904&ued=https%3A%2F%2Ffr.navimow.com%2Fproducts%2Fnavimow-power-supply-adapter-for-charging-station%3Fvariant%3D50383446835439",
+      "nom": "Navimow Adaptateur secteur pour station de - i105/i108/i205 AWD/i206 AWD/i208 AWD/i210 AWD/i208 LiDAR/i210 LiDAR/i215 LiDAR/i210 LiDAR Pro/H",
+      "date": "2026-12-18",
+      "image": "https://cdn.shopify.com/s/files/1/0781/1360/3823/files/HT-32V4AWK_EU_260805.png?v=1793619977"
+    }
+  },
+  "acc:navimow:ad-12-00-14-0164": {
+    "navimow": {
+      "prix": 59.99,
+      "url": "https://www.awin1.com/cread.php?awinmid=123746&awinaffid=1112904&ued=https%3A%2F%2Ffr.navimow.com%2Fproducts%2Fnavimow-anti-clogging-cutting-disc%3Fvariant%3D50381227819247",
+      "nom": "Navimow Disque de coupe anti-bourrage - Ø22cm/6-Bolt- pour H2 Series",
+      "date": "2026-12-18",
+      "image": "https://cdn.shopify.com/s/files/1/0781/1360/3823/files/Anticloggingcuttingdisc_O24.5cm_6-Bolt.png?v=1786021499"
+    }
+  },
+  "acc:navimow:ad-12-00-14-0169": {
+    "navimow": {
+      "prix": 59.99,
+      "url": "https://www.awin1.com/cread.php?awinmid=123746&awinaffid=1112904&ued=https%3A%2F%2Ffr.navimow.com%2Fproducts%2Fnavimow-extension-cable-for-power-supply%3Fvariant%3D50387730530543",
+      "nom": "Navimow Câble de rallonge d’alimentation - 7A/10m - X3/X4 Series",
+      "date": "2026-12-18",
+      "image": "https://cdn.shopify.com/s/files/1/0781/1360/3823/files/Powerextensioncable.png?v=1786024174"
+    }
+  },
+  "acc:navimow:ad-12-00-14-0171": {
+    "navimow": {
+      "prix": 149.99,
+      "url": "https://www.awin1.com/cread.php?awinmid=123746&awinaffid=1112904&ued=https%3A%2F%2Ffr.navimow.com%2Fproducts%2Fnavimow-power-supply-adapter-for-charging-station%3Fvariant%3D50383446900975",
+      "nom": "Navimow Adaptateur secteur pour station de charge - 32V/7A - X3/X4 Series",
+      "date": "2026-12-18",
+      "image": "https://cdn.shopify.com/s/files/1/0781/1360/3823/files/HT-32V7AWK_EU_260805.png?v=1793619978"
+    }
+  },
+  "acc:navimow:ad-12-00-14-0173": {
+    "navimow": {
+      "prix": 49.99,
+      "url": "https://www.awin1.com/cread.php?awinmid=123746&awinaffid=1112904&ued=https%3A%2F%2Ffr.navimow.com%2Fproducts%2Fnavimow-extension-cable-for-power-supply%3Fvariant%3D50387730497775",
+      "nom": "Navimow Câble de rallonge d’alimentation - 4A/10m - H210/H215/H230",
+      "date": "2026-12-18",
+      "image": "https://cdn.shopify.com/s/files/1/0781/1360/3823/files/Powerextensioncable.png?v=1786024174"
+    }
+  },
+  "acc:navimow:ad-12-00-14-0174": {
+    "navimow": {
+      "prix": 99.99,
+      "url": "https://www.awin1.com/cread.php?awinmid=123746&awinaffid=1112904&ued=https%3A%2F%2Ffr.navimow.com%2Fproducts%2Fnavimow-caster-wheel%3Fvariant%3D50418623676655",
+      "nom": "Navimow Roue pivotante - Pour X3 Series",
+      "date": "2026-12-18",
+      "image": "https://cdn.shopify.com/s/files/1/0781/1360/3823/files/CasterwheelX3.png?v=1786069190"
+    }
+  },
   "dreame-a1-pro": {
     "cdiscount": {
       "prix": 1999,
@@ -229,6 +589,13 @@
       "url": "https://www.awin1.com/pclick.php?p=45373932720&a=1112904&m=6948",
       "nom": "Segway Navimow i105E Robot Tondeuse sans Fil périphérique rec. 500 m² Max. 600 m² RTK+Vision IA cartographie Automatique",
       "date": "2026-12-18"
+    },
+    "navimow": {
+      "prix": 699,
+      "url": "https://www.awin1.com/cread.php?awinmid=123746&awinaffid=1112904&ued=https%3A%2F%2Ffr.navimow.com%2Fproducts%2Fnavimow-i1-robot-lawn-mower%3Fvariant%3D47619996680431",
+      "nom": "Segway Navimow i105 Robot Tondeuse｜500 ㎡ - i105e Robot Tondeuse｜500 ㎡",
+      "date": "2026-12-18",
+      "image": "https://cdn.shopify.com/s/files/1/0781/1360/3823/files/FR-_-0704.webp?v=1760951288"
     }
   },
   "nom:segway navimow i205 awd": {
@@ -237,6 +604,13 @@
       "url": "https://www.awin1.com/pclick.php?p=43949255404&a=1112904&m=6948",
       "nom": "Segway Navimow i205 AWD Robot tondeuse sans fil périphérique 500 m² NRTK+Vision Cartographie automatique Trois roues motrices",
       "date": "2026-12-18"
+    },
+    "navimow": {
+      "prix": 899,
+      "url": "https://www.awin1.com/cread.php?awinmid=123746&awinaffid=1112904&ued=https%3A%2F%2Ffr.navimow.com%2Fproducts%2Fnavimow-i2-awd-robot-lawn-mower%3Fvariant%3D47374048952559",
+      "nom": "Navimow i2 AWD robot tondeuse - Navimow i205 AWD | 500 m²",
+      "date": "2026-12-18",
+      "image": "https://cdn.shopify.com/s/files/1/0781/1360/3823/files/Nav_Bar_i2AWD-PDP-EU-Avatar-1.png?v=1774249413"
     }
   },
   "nom:segway navimow i210 lidar pro": {
@@ -245,6 +619,13 @@
       "url": "https://www.awin1.com/pclick.php?p=44266946295&a=1112904&m=6948",
       "nom": "Segway Navimow i210 LiDAR Pro Robot tondeuse+Garage M sans fil périphérique 1000m² LiDAR+Vision+NRTK AWD Xero-Turn cartographie auto",
       "date": "2026-12-18"
+    },
+    "navimow": {
+      "prix": 1599,
+      "url": "https://www.awin1.com/cread.php?awinmid=123746&awinaffid=1112904&ued=https%3A%2F%2Ffr.navimow.com%2Fproducts%2Fnavimow-i2-lidar-pro-robot-lawn-mower%3Fvariant%3D47692508659951",
+      "nom": "Navimow i2 LiDAR Pro robot tondeuse - Navimow i210 LiDAR Pro | 1000 m²",
+      "date": "2026-12-18",
+      "image": "https://cdn.shopify.com/s/files/1/0781/1360/3823/files/Nav_Bar_i2LiDAR-Pro-PDP-EU-Avatar-1.png?v=1774249353"
     }
   },
   "nom:segway navimow i215 lidar": {
@@ -255,12 +636,46 @@
       "date": "2026-12-18"
     }
   },
+  "nom:segway navimow x315": {
+    "navimow": {
+      "prix": 1699,
+      "url": "https://www.awin1.com/cread.php?awinmid=123746&awinaffid=1112904&ued=https%3A%2F%2Ffr.navimow.com%2Fproducts%2Fnavimow-x315-robot-mower%3Fvariant%3D50502674645231",
+      "nom": "Navimow X315 Robot Tondeuse｜1500m²",
+      "date": "2026-12-18",
+      "image": "https://cdn.shopify.com/s/files/1/0781/1360/3823/files/X3_Robot_Lawn_Mower-800x800.png?v=1789372018"
+    }
+  },
+  "nom:segway navimow x330": {
+    "navimow": {
+      "prix": 1899,
+      "url": "https://www.awin1.com/cread.php?awinmid=123746&awinaffid=1112904&ued=https%3A%2F%2Ffr.navimow.com%2Fproducts%2Fnavimow-x330-robot-mower%3Fvariant%3D50502902612207",
+      "nom": "Navimow X330 Robot Tondeuse｜3000m²",
+      "date": "2026-12-18",
+      "image": "https://cdn.shopify.com/s/files/1/0781/1360/3823/files/X3_Robot_Lawn_Mower-800x800.png?v=1789372018"
+    }
+  },
+  "nom:segway navimow x350": {
+    "navimow": {
+      "prix": 2199,
+      "url": "https://www.awin1.com/cread.php?awinmid=123746&awinaffid=1112904&ued=https%3A%2F%2Ffr.navimow.com%2Fproducts%2Fnavimow-x350-robot-tondeuse-5000m%3Fvariant%3D50502918766831",
+      "nom": "Navimow X350 Robot Tondeuse｜5000m²",
+      "date": "2026-12-18",
+      "image": "https://cdn.shopify.com/s/files/1/0781/1360/3823/files/X3_Robot_Lawn_Mower-800x800.png?v=1789372018"
+    }
+  },
   "nom:segway navimow x420": {
     "cdiscount": {
       "prix": 2499,
       "url": "https://www.awin1.com/pclick.php?p=44281802278&a=1112904&m=6948",
       "nom": "Segway Navimow X420 Robot tondeuse sans fil périphérique 2000 m² Zero-Turn AWD+NRTK+Vision pente 84 % cartographie auto",
       "date": "2026-12-18"
+    },
+    "navimow": {
+      "prix": 2499,
+      "url": "https://www.awin1.com/cread.php?awinmid=123746&awinaffid=1112904&ued=https%3A%2F%2Ffr.navimow.com%2Fproducts%2Fnavimow-x4-robot-lawn-mower%3Fvariant%3D47374049181935",
+      "nom": "Navimow X4 robot tondeuse - Navimow X420 | 2000 m²",
+      "date": "2026-12-18",
+      "image": "https://cdn.shopify.com/s/files/1/0781/1360/3823/files/X4_811ee2ee-5151-443c-a0e9-6d59d23af19d.png?v=1781079679"
     }
   },
   "nom:stiga estate 384": {
