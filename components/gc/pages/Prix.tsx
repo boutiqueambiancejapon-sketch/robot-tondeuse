@@ -35,12 +35,12 @@ export function PrixC({ c, f, p }: { c: SiteC; f: FichesSite; p: PagePrix }) {
       {debut && <Sections sections={[debut]} />}
       {p.types.length > 0 && (
         <section className="sect">
-          <h2>{`Prix d’un ${un} par type`}</h2>
+          <h2>{p.titreTypes ?? `Prix d’un ${un} par type`}</h2>
           <div className="defile">
             <table className="tableau">
               <thead>
                 <tr>
-                  <th>Type</th>
+                  <th>{p.colonneTypes ?? 'Type'}</th>
                   <th>Modèles notés</th>
                   <th>Le moins cher</th>
                   <th>Prix médian</th>
@@ -64,7 +64,7 @@ export function PrixC({ c, f, p }: { c: SiteC; f: FichesSite; p: PagePrix }) {
       )}
       {p.tranches.length > 1 && (
         <section className="sect">
-          <h2>{`Ce que change chaque tranche de prix`}</h2>
+          <h2>{'Que change chaque tranche de prix\u00a0?'}</h2>
           <div className="defile">
             <table className="tableau">
               <thead>
