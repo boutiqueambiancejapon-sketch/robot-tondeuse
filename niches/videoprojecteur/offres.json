@@ -1,10 +1,10 @@
 {
- "releve": "2026-12-18T19:16Z",
+ "releve": "2026-12-18T23:11Z",
  "produits": {
   "benq-tk705i": {
    "fnac": {
-    "prix": 1299,
-    "url": "https://www.awin1.com/pclick.php?p=45436121960&a=1112904&m=12665",
+    "prix": 1230,
+    "url": "https://www.awin1.com/pclick.php?p=45438504947&a=1112904&m=12665",
     "nom": "Vidéoprojecteur Lifestyle DLP BenQ TK705i 4K UHD Gris",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/27/dc/b7/28826663/1505-1/tsp20261008152356/Videoprojecteur-Lifestyle-DLP-BenQ-TK705i-4K-UHD-Gris.jpg",
     "ean": "4718755096327",
@@ -15,8 +15,8 @@
   },
   "benq-tk710": {
    "fnac": {
-    "prix": 1499,
-    "url": "https://www.awin1.com/pclick.php?p=46317892542&a=1112904&m=12665",
+    "prix": 1429.7,
+    "url": "https://www.awin1.com/pclick.php?p=45438666852&a=1112904&m=12665",
     "nom": "Vidéoprojecteur Gaming et Home Cinéma BenQ TK710 4K UHD Blanc",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/76/90/8d/26054774/1505-1/tsp20261102113151/Videoprojecteur-Gaming-et-Home-Cinema-BenQ-TK710-4K-UHD-Blanc.jpg",
     "ean": "4718755093548",
@@ -145,13 +145,13 @@
   },
   "tcl-a1s": {
    "fnac": {
-    "prix": 380.08,
+    "prix": 382.75,
     "url": "https://www.awin1.com/pclick.php?p=45948128629&a=1112904&m=12665",
     "nom": "Vidéoprojecteur TCL A1s Noir et Bleu",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/25/4f/ca/30035749/1505-1/tsp20261111140655/Videoprojecteur-TCL-A1s-Noir-et-Bleu.jpg",
     "ean": "4894461807454",
     "date": "2026-12-18",
-    "livraison": 3.99,
+    "livraison": 0,
     "stock": true
    },
    "cdiscount": {
@@ -225,7 +225,7 @@
   },
   "xgimi-horizon-20": {
    "fnac": {
-    "prix": 1694.23,
+    "prix": 1695.55,
     "url": "https://www.awin1.com/pclick.php?p=45438717170&a=1112904&m=12665",
     "nom": "Vidéoprojecteur Xgimi Horizon 20 Gris et Noir",
     "image": "https://static.fnac-static.com/multimedia/Images/FR/MDM/8e/b6/b7/28817038/1505-1/tsp20261209144700/Videoprojecteur-Xgimi-Horizon-20-Gris-et-Noir.jpg",

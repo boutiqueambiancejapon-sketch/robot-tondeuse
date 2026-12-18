@@ -4600,6 +4600,38 @@
   ]
  },
  {
+  "id": "philips-phs6050-24",
+  "marque": "Philips",
+  "modele": "PHS6050 24 pouces",
+  "categorie": "tv",
+  "caracteristiques": {
+   "serie": "PHS6050",
+   "taille_po": 24,
+   "diagonale_cm": 61.0,
+   "largeur_ecran_cm": 53.1,
+   "hauteur_ecran_cm": 29.9,
+   "techno": "led",
+   "definition": "HD",
+   "annee": 2025,
+   "ambilight": null,
+   "reference": null,
+   "frequence_hz": null,
+   "luminosite_nits": null,
+   "hdmi21": null
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": null,
+  "sources": [
+   {
+    "label": "Fiche Coolblue",
+    "url": "https://www.coolblue.be/fr/produit/978006/philips-led-24-phs6050-2025.html",
+    "lu_le": "2026-12-18"
+   }
+  ]
+ },
+ {
   "id": "philips-phs6050-32",
   "marque": "Philips",
   "modele": "PHS6050 32 pouces",
@@ -9790,6 +9822,38 @@
    {
     "label": "Fiche Coolblue",
     "url": "https://www.coolblue.be/fr/produit/980698/sony-bravia-7-ii-true-rgb-85-2026.html",
+    "lu_le": "2026-12-18"
+   }
+  ]
+ },
+ {
+  "id": "sony-bravia-7-ii-98",
+  "marque": "Sony",
+  "modele": "Bravia 7 II 98 pouces",
+  "categorie": "tv",
+  "caracteristiques": {
+   "serie": "Bravia 7 II",
+   "taille_po": 98,
+   "diagonale_cm": 248.9,
+   "largeur_ecran_cm": 217.0,
+   "hauteur_ecran_cm": 122.0,
+   "techno": "mini-led",
+   "definition": "4K",
+   "annee": 2026,
+   "ambilight": null,
+   "reference": null,
+   "frequence_hz": null,
+   "luminosite_nits": null,
+   "hdmi21": null
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": null,
+  "sources": [
+   {
+    "label": "Fiche Coolblue",
+    "url": "https://www.coolblue.be/fr/produit/980699/sony-bravia-7-ii-true-rgb-98-2026.html",
     "lu_le": "2026-12-18"
    }
   ]

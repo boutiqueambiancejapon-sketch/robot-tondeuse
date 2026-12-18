@@ -1,5 +1,5 @@
 {
- "releve": "2026-12-18T19:17Z",
+ "releve": "2026-12-18T23:11Z",
  "produits": {
   "hisense-a59s-32": {
    "coolblue": {
@@ -2078,6 +2078,19 @@
     "url": "https://www.awin1.com/pclick.php?p=44675620799&a=1112904&m=85165",
     "url_nl": "https://www.awin1.com/cread.php?awinmid=85165&awinaffid=1112904&ued=https%3A%2F%2Fwww.coolblue.be%2Fnl%2Fproduct%2F978009%2Fphilips-led-40-pfs6050-2025.html",
     "nom": "Philips LED 40\" PFS6050",
+    "image": "https://image.coolblue.nl/max/2048x2048/products/857606896",
+    "ean": null,
+    "date": "2026-12-18",
+    "livraison": 0.0,
+    "stock": true
+   }
+  },
+  "philips-phs6050-24": {
+   "coolblue": {
+    "prix": 210.0,
+    "url": "https://www.awin1.com/pclick.php?p=44675620796&a=1112904&m=85165",
+    "url_nl": "https://www.awin1.com/cread.php?awinmid=85165&awinaffid=1112904&ued=https%3A%2F%2Fwww.coolblue.be%2Fnl%2Fproduct%2F978006%2Fphilips-led-24-phs6050-2025.html",
+    "nom": "Philips LED 24\" PHS6050",
     "image": "https://image.coolblue.nl/max/2048x2048/products/857606896",
     "ean": null,
     "date": "2026-12-18",
@@ -4521,7 +4534,7 @@
     "stock": true
    },
    "coolblue": {
-    "prix": 3239.0,
+    "prix": 3259.0,
     "url": "https://www.awin1.com/pclick.php?p=46191801252&a=1112904&m=85165",
     "url_nl": "https://www.awin1.com/cread.php?awinmid=85165&awinaffid=1112904&ued=https%3A%2F%2Fwww.coolblue.be%2Fnl%2Fproduct%2F983706%2Fsony-bravia-6-83-oled-2026.html",
     "nom": "Sony Bravia 6 83\" OLED",
@@ -4611,6 +4624,19 @@
     "url_nl": "https://www.awin1.com/cread.php?awinmid=85165&awinaffid=1112904&ued=https%3A%2F%2Fwww.coolblue.be%2Fnl%2Fproduct%2F980698%2Fsony-bravia-7-ii-true-rgb-85-2026.html",
     "nom": "Sony Bravia 7 II True RGB 85\"",
     "image": "https://image.coolblue.nl/max/2048x2048/products/245337542",
+    "ean": null,
+    "date": "2026-12-18",
+    "livraison": 0.0,
+    "stock": true
+   }
+  },
+  "sony-bravia-7-ii-98": {
+   "coolblue": {
+    "prix": 6339.0,
+    "url": "https://www.awin1.com/pclick.php?p=46316386527&a=1112904&m=85165",
+    "url_nl": "https://www.awin1.com/cread.php?awinmid=85165&awinaffid=1112904&ued=https%3A%2F%2Fwww.coolblue.be%2Fnl%2Fproduct%2F980699%2Fsony-bravia-7-ii-true-rgb-98-2026.html",
+    "nom": "Sony Bravia 7 II True RGB 98\"",
+    "image": "https://image.coolblue.nl/max/2048x2048/products/1396863877",
     "ean": null,
     "date": "2026-12-18",
     "livraison": 0.0,
@@ -5140,7 +5166,7 @@
     "stock": true
    },
    "coolblue": {
-    "prix": 641.0,
+    "prix": 614.0,
     "url": "https://www.awin1.com/pclick.php?p=44675620805&a=1112904&m=85165",
     "url_nl": "https://www.awin1.com/cread.php?awinmid=85165&awinaffid=1112904&ued=https%3A%2F%2Fwww.coolblue.be%2Fnl%2Fproduct%2F978473%2Ftcl-qled-65-p79l-2026.html",
     "nom": "TCL QLED 65\" P79L",
