@@ -555,6 +555,49 @@ export const gabaritC: SiteC = {
       ],
     },
   ],
+  // Page « Prix d'un matelas » (lib/gc/prix.ts) : matelas adulte seulement, tous au prix relevé en 140 × 190 ; tableau par
+  // taille à partir des pages de taille (prix relevé dans chaque taille). Texte rédigé le 18/12/2026 (Lou).
+  prix: {
+    slug: 'prix-matelas',
+    titre: 'Prix d’un matelas : combien compter en 140 × 190 ou 160 × 200 ?',
+    requetes: ['prix matelas', 'combien coûte un matelas', 'prix d’un matelas', 'prix matelas 140x190', 'prix matelas 160x200'],
+    regles: [MATELAS, ADULTE],
+    taille: '140x190',
+    description: 'Combien coûte un matelas en 140 × 190, 160 × 200 ou 180 × 200 ? Prix médian par taille, gains d’une tranche à l’autre, matelas notés rangés par prix.',
+    precision: 'en 140 × 190',
+    titreTypes: 'Combien coûte un matelas selon sa taille ?',
+    colonneTypes: 'Taille',
+    types: [
+      { usage: 'matelas-90x190', nom: '90 × 190' },
+      { usage: 'matelas-140x190', nom: '140 × 190' },
+      { usage: 'matelas-140x200', nom: '140 × 200' },
+      { usage: 'matelas-160x200', nom: '160 × 200' },
+      { usage: 'matelas-180x200', nom: '180 × 200' },
+    ],
+    mesures: [
+      { champ: 'essai_nuits', titre: 'l’essai médian', mode: 'mediane', unite: 'nuits' },
+      { champ: 'garantie_ans', titre: 'la garantie médiane', mode: 'mediane', unite: 'ans' },
+      { regle: { champ: 'ressorts', egal: 'oui', texte: 'ressorts ensachés' }, titre: 'la part de matelas à ressorts ensachés', mode: 'part' },
+    ],
+    sections: [
+      { h2: 'Pourquoi le matelas le plus cher a-t-il la note la plus basse ?', p: [
+        'Le Tempur Pro SmartCool coûte 3 369 € en 140 × 190 chez lematelas.fr, au relevé du 8 décembre 2026, et sa note est de 4,0/10, la plus basse des matelas adulte du site. La note ne juge pas le confort : elle dit ce que l’on risque en achetant sans s’allonger dessus. Chez lematelas.fr, les 100 jours d’essai donnent droit à un échange, jamais à un remboursement, et la fiche du Tempur ne publie aucune densité.',
+        'Le Tediber Hybride, lui, coûte 742,90 € et obtient 8,8/10, la meilleure note des matelas adulte : 100 nuits avec retour gratuit, 10 ans de garantie et la densité de chaque couche sur sa fiche. Le Tempur offre la même garantie de 10 ans pour 4,5 fois le prix. Achetez-le seulement si vous avez déjà dormi dessus : à 3 369 €, un essai qui ne rembourse pas ne laisse aucune marge d’erreur.',
+      ] },
+      { h2: 'Combien coûte la taille au-dessus ?', p: [
+        'Passer de 140 × 190 à 160 × 200 ajoute 87 € sur le Tediber Hybride (742,90 € puis 829,90 €) et 116 € sur le Someo Aurore 300 (299 € puis 415 €), au relevé du 8 décembre 2026. Sur le Tempur Pro SmartCool, l’écart monte à 516 €.',
+        'Le 140 × 200 coûte souvent le prix du 140 × 190 : même tarif pour le Tediber Hybride et pour le Simmons SW1 (599 €), 40 € de plus pour l’Aurore 300. Au-delà de 1,80 m, ces 10 cm de long valent la dépense ; vérifiez seulement que le sommier les accepte.',
+      ] },
+      { h2: 'Que faut-il prévoir en plus du matelas ?', p: [
+        'Un sommier, si l’ancien est creusé ou n’a pas la bonne taille. Au relevé du 8 décembre 2026, un sommier neuf en 140 × 190 coûte de 189 € (cadre à lattes métal Someo, chez lematelas.fr) à 789,90 € (sommier en bois Tediber). Un sommier plat et en bon état se garde : le prix du couchage reste alors celui du matelas.',
+        'Un surmatelas ne remplace pas un matelas neuf. Le surmatelas universel Tediber coûte 250 € en 140 × 190, 49 € de moins que le Someo Aurore 300 neuf. Le guide du surmatelas dit ce qu’il corrige et ce qu’il ne corrige pas.',
+      ] },
+    ],
+    faq: [
+      { q: 'Un matelas à 300 € vaut-il un matelas à 1 400 € ?', r: 'Sur la note du site, oui : le Someo Aurore 300 (299 € en 140 × 190) et le Simmons SW2 (1 407 €) ont tous les deux 5,7/10, car lematelas.fr échange le matelas sans le rembourser. Le prix paie l’épaisseur (17 cm contre 24 cm) et les ressorts ensachés du SW2 ; l’essai et le retour dépendent du marchand.' },
+      { q: 'Pourquoi le prix d’un matelas change-t-il d’un jour à l’autre ?', r: 'Les marchands changent leurs prix sans prévenir, surtout pendant les soldes et le Black Friday. Chaque prix de cette page porte la date de son relevé : vérifiez-le chez le marchand avant d’acheter.' },
+    ],
+  },
   budgets: {
     un: 'matelas',
     des: 'matelas',

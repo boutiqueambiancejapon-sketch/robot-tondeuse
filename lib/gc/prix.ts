@@ -5,7 +5,7 @@
 import { produitsA } from '@/lib/ga/donnees'
 import { pagePrix, type MesurePrix, type ModelePrix, type PagePrix } from '@/lib/prix'
 import type { FichesSite } from '@/niches/types'
-import { budgetsIndexables, listeRecul, listeUsage, reculsServis, tientRegleC, usagesServis } from './donnees'
+import { budgetsIndexables, enTaille, listeRecul, listeUsage, reculsServis, tientRegleC, usagesServis } from './donnees'
 import type { SiteC } from './types'
 import { avecPrix, offresV2 } from './v2'
 
@@ -19,7 +19,9 @@ export function pagePrixC(c: SiteC, f: FichesSite): PagePrix | null {
   let page: PagePrix | null = null
   if (p) {
     const mesures: MesurePrix[] = p.mesures.map((m, i) => ({ titre: m.titre, mode: m.mode, unite: m.unite, champ: m.regle ? `@prix-${i}` : m.champ! }))
-    const modeles: ModelePrix[] = produitsA(f).map((x) => {
+    const retenus = produitsA(f).filter((x) => (p.regles ?? []).every((r) => tientRegleC(f, x.p, r)))
+    const vus = p.taille ? retenus.flatMap((x) => enTaille(x, p.taille!) ?? []) : retenus
+    const modeles: ModelePrix[] = vus.map((x) => {
       const o = avecPrix(offresV2(f, x.p))[0]
       const valeurs: Record<string, unknown> = { ...x.p.caracteristiques }
       p.mesures.forEach((m, i) => {
@@ -33,7 +35,10 @@ export function pagePrixC(c: SiteC, f: FichesSite): PagePrix | null {
       const u = c.usages.find((x) => x.slug === t.usage)
       const r = c.reculs.find((x) => x.slug === t.usage)
       const liste = u ? listeUsage(f, u) : r ? listeRecul(f, r) : null
-      return liste ? [{ nom: t.nom, adresse: servis.has(t.usage) ? `/${t.usage}` : undefined, ids: new Set(liste.map((x) => x.p.id)) }] : []
+      if (!liste) return []
+      // Page de taille : chaque modèle à son prix relevé dans cette taille, pas au prix de la page.
+      const propres = u?.taille ? liste.map((x) => ({ id: x.p.id, nom: x.nom, note: x.note.note, prix: avecPrix(offresV2(f, x.p))[0]?.prix ?? null, valeurs: {}, href: x.href })) : undefined
+      return [{ nom: t.nom, adresse: servis.has(t.usage) ? `/${t.usage}` : undefined, ids: new Set(liste.map((x) => x.p.id)), ...(propres ? { modeles: propres } : {}) }]
     })
     const paliers = budgetsIndexables(c, f).map((u) => ({ max: u.budget!, adresse: `/${u.slug}` }))
     const autres = (f.autresAmazon ?? []).map((x) => ({ id: x.asin, nom: x.nom, note: null, prix: x.prix, valeurs: {} }))

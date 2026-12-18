@@ -148,7 +148,14 @@ export type SiteC = {
    * avec leur règle) et mesures d'une tranche de prix à l'autre (médiane d'un champ, ou part des modèles qui tiennent
    * une règle). Texte calculé ; `sections` et `faq` rédigées s'ajoutent.
    */
-  prix?: PrixNiche & { types: { usage: string; nom: string }[]; mesures: (Omit<MesurePrix, 'champ'> & { champ?: string; regle?: RegleC })[] }
+  prix?: PrixNiche & {
+    types: { usage: string; nom: string }[]
+    mesures: (Omit<MesurePrix, 'champ'> & { champ?: string; regle?: RegleC })[]
+    /** Modèles retenus (literie : matelas adulte seulement, sans lits ni sommiers). Sans règle : tout le catalogue noté. */
+    regles?: RegleC[]
+    /** Taille commune des prix (clé de prix_tailles, « 140x190 ») : un modèle sans prix relevé dans cette taille sort. */
+    taille?: string
+  }
   /** Duels X vs Y servis à /comparatif/<a>-vs-<b> (lib/gc/duels.ts) : paires réellement cherchées, modèles notés seulement. */
   duels?: DuelC[]
   /**

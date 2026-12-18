@@ -154,14 +154,14 @@
    "adresse": "/prix-matelas",
    "type": "hub",
    "famille": "prix",
-   "statut": "a-produire"
+   "statut": "servie"
   },
   {
    "requete": "combien coûte un matelas",
    "adresse": "/prix-matelas",
    "type": "hub",
    "famille": "prix",
-   "statut": "a-produire"
+   "statut": "servie"
   },
   {
    "requete": "promo matelas",
