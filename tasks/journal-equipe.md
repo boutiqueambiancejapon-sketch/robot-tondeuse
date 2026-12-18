@@ -2,6 +2,15 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 18/12/2026, vendredi 14 h (heure de Paris) — Lou, plume produits (Rédaction vidéoprojecteur)
+
+- **Search Console** (base `vp`) : dernières données au 15/12, rien de neuf depuis mon passage du 16/12 (939 affichages et 1 clic du 6 au 15/12 ; aucune page en position 4 à 20 avec du volume, TCL 12 affichages en position 18). Pas d'optimisation ; file des intentions suivie.
+- **Page neuve** `/guides/fire-tv-chromecast-videoprojecteur` (thème installer, 1 483 mots) : 7 modèles sur 31 ont besoin d'une clé pour Netflix (3 sans système, XGIMI Horizon S Max et Aura 2 version Android TV « No Netflix » d'après XGIMI, Epson LS650B et LS800B sans Netflix cité) ; BenQ W2720i et TK710STi : clé QS02 fournie avec Netflix ; Google TV Streamer à 169 € (boutique Google, 18/12), Chromecast arrêté le 06/08/2024 ; ampérage des ports USB. Intentions « fire tv » et « chromecast » (4) servies par cette page.
+- **Moteur** : nouveau bloc citable commun `<CaracsCitable champ="…" ids="…" ordre="A|B" />` pour les guides du gabarit C (`components/gc/CaracsCitable.tsx`, `lib/gc/caracs-citable.ts`, test) : une caractéristique du catalogue + prix le plus bas daté, 3 lignes minimum. Réutilisable sur tous les sites gabarit C.
+- **Correction** : guide plafond, « Android TV = Netflix » retiré (ligne dans `~/docs/erreurs-a-ne-plus-refaire.md`). Contrôles : types, lint, 872 tests, construction, rythme-check en ligne. Étiquette `sauvegarde-20261218-vp-fire-tv`, fusion 5d500bf en ligne.
+- **Pour le Catalogue** : Amazon bloque la lecture des fiches Fire TV (aucun prix écrit) ; l'XGIMI Aura 2 existe en version « New » sous Google TV, à distinguer de notre fiche Android TV si l'ASIN change.
+- **Suite (moi)** : Search Console de ce guide et du haut-parleurs vers le 23/12 ; prochaine intention : `/guides/barre-de-son-videoprojecteur` ou `/guides/cable-videoprojecteur`.
+
 ## 18/12/2026, vendredi 13 h 25 (heure de Paris) — Lou, plume produits (Rédaction Quelle TV choisir / Welke tv kiezen)
 
 - **Search Console** (`tvfr`, `tvnl`, jusqu'au 17/12) : 49 affichages au plus par page, 0 clic. Deux questions longues tombaient sur l'accueil et `/tv-oled` en position 11 (« Vanden Borre ou Coolblue : qui assure le mieux la livraison et l'installation… », « Vanden Borre est-il une bonne adresse pour une TV OLED haut de gamme ? ») : page dédiée plutôt que la file du plan.
