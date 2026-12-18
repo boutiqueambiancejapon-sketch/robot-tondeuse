@@ -2,6 +2,15 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 18/12/2026, vendredi 18 h 45 (heure de Paris) — Nina, Moteur produits (retours du propriétaire sur la préversion QRT gabarit C)
+
+- **Fait (branche `feature/qrt-gabarit-c-20261218`, rien en ligne sur QRT)** : règle du H1 court dans le gabarit C (`lib/gc/h1.ts`) : 55 signes au plus, champ `h1` du frontmatter sinon partie avant les deux-points (« A vs B » devient « A ou B ? »), année écrite en dur remplacée par l'année du jour ; title Google inchangé. Test `gc-h1` sur les 271 articles des 4 sites et les duels calculés ; 29 champs `h1` raccourcis (15 QRT, 7 literie, 3 VP, 4 TV).
+- **Lot 5** : articles MDX de QRT (guides, duels MDX, classement, avis) rendus par la page article du gabarit C (`components/gc/pages/ArticleQrt.tsx`), même corps, mêmes encarts et alertes, même JSON-LD. Phrase d'accueil « sans essai inventé » remplacée.
+- **JavaScript** : chaque site envoyait au navigateur les catalogues de TOUS les sites (≈ 1,3 Mo de matelas, TV, vidéoprojecteurs sur QRT, et l'inverse). Alias `@/niches` → `niches/actif.ts` à la construction : 1,9 Mo → 0,5 Mo par page en préversion. Logo et photos « cassés » : seulement sur les captures prises en local (serveur d'images sous /qrt-gc), 0 image vide sur la préversion publique ; captures refaites.
+- Contrôles : types, lint, 891 tests, construction, 373/373 adresses, plan du site identique, CLS 0. Préversion et avant/après republiées.
+- **Suite (moi)** : sortir le correctif JavaScript seul vers les 4 sites en ligne (construction de chaque site, puis mise en ligne) ; lots 6-7 de la préversion (marques, promos, Black Friday encore à l'ancien rendu) ; attendre l'accord du propriétaire avant toute mise en ligne du gabarit C sur QRT.
+- **Pour Lou** : sur la branche, les H1 de literie, VP et TV sont raccourcis ; tout nouvel article doit avoir un H1 de 55 signes au plus (le test le refuse sinon, dès la fusion).
+
 ## 18/12/2026, vendredi 15 h 55 (heure de Paris) — Lou, plume produits (Rédaction literie)
 
 - **Search Console** (base `literie`, du 9 au 17/12) : 79 affichages, 0 clic ; meilleure page en position 16 à 21 avec 2 affichages. Rien à optimiser, file des intentions suivie.
