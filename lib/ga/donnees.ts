@@ -22,7 +22,7 @@ const nf = new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 2 })
 export { euros, dateFr, noteFr } from './format'
 
 export const nomA = (p: ProduitCatalogue) => `${p.marque} ${p.modele}`
-export const hrefA = (p: ProduitCatalogue) => `/${p.categorie}/${p.id}`
+export const hrefA = (p: ProduitCatalogue) => p.href ?? `/${p.categorie}/${p.id}`
 
 /** Valeur lisible d'une caractéristique, ou null si non publiée. */
 export function valeurA(f: FichesSite, p: ProduitCatalogue, champ: string): string | null {

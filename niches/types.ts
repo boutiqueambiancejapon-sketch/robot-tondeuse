@@ -109,6 +109,8 @@ export type ProduitCatalogue = {
   modele: string
   /** Premier segment de l'adresse de la fiche : /<categorie>/<id>. */
   categorie: string
+  /** Adresse de la fiche quand ce n'est pas /<categorie>/<id> (QRT : /avis-<id>, avis MDX, ancre de version d'une gamme). */
+  href?: string
   /** Ligne « pour qui » de l'essentiel, tirée des caractéristiques publiées. */
   pourQui?: string
   caracteristiques: Record<string, number | string | null>

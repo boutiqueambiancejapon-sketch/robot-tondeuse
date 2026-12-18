@@ -9,8 +9,8 @@ import { siteActif } from '@/niches'
 /** QRT construit en gabarit C (NEXT_PUBLIC_QRT_GC=1, préversion seulement). */
 export const QRT_C = siteActif.id === 'robot-tondeuse' && Boolean(siteActif.gabaritC)
 
-/** Adresses de QRT (sans /) rendues par le gabarit C. Lot 3 : aucune (en-tête, pied et accueil seulement). */
-export const ADRESSES_C_QRT: ReadonlySet<string> = new Set<string>([])
-
-/** Cette adresse de premier niveau passe-t-elle par le gabarit C ? (tous les sites du gabarit C, QRT selon la liste.) */
-export const parC = (actif: boolean, slug: string) => actif && (!QRT_C || ADRESSES_C_QRT.has(slug))
+/**
+ * Cette adresse de premier niveau passe-t-elle par les routes du gabarit C ? Jamais sur QRT : ses adresses, ses métas et
+ * son plan du site restent les siens ; le corps de certaines pages est rendu par le gabarit C (components/gc/qrt-pages.tsx).
+ */
+export const parC = (actif: boolean, slug: string) => actif && !QRT_C && slug.length > 0

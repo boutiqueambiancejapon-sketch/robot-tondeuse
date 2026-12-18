@@ -8,6 +8,7 @@
 import type { SiteC } from '@/lib/gc/types'
 import { PIED_V2 } from './menu'
 import { profilQrt } from './profil-c'
+import { gammesPubliees } from '@/lib/avis-base'
 
 const TITRE_ACCUEIL = 'Le guide indépendant pour bien choisir votre robot tondeuse.'
 
@@ -42,7 +43,8 @@ export const gabaritCQrt: SiteC = {
     classementTitre: 'Les mieux notés, au prix du jour',
   },
   produit: ['robot tondeuse', 'robots tondeuses'],
-  gammes: [],
+  // Gammes publiées (data/avis-lots.json) : le choix « Même gamme » de la fiche montre les autres versions.
+  gammes: gammesPubliees().map((g) => g.ids),
   classement: {
     slug: 'meilleur-robot-tondeuse-2026',
     titre: 'Quel est le meilleur robot tondeuse ?',

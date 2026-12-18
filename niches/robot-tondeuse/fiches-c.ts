@@ -14,6 +14,7 @@ import { cleNom } from '@/lib/offres-releves'
 import { offresQrt, photosAmazonQrt } from '@/lib/releves-qrt'
 import { choisirPhoto, type RelevePhotosAmazon } from '@/lib/photos-produits'
 import hebergees from './photos-hebergees.json'
+import adresses from './adresses-fiches.json'
 import { robots } from './catalogue'
 
 
@@ -71,6 +72,13 @@ export const baremeQrt: Bareme = {
 
 const GUIDAGE: Record<string, string> = { fil: 'câble périphérique', rtk: 'RTK', lidar: 'LiDAR', vision: 'caméra' }
 const CONNEXION: Record<string, string> = { wifi: 'Wi-Fi', bluetooth: 'Bluetooth', '4g': '4G' }
+const hote = (u: string) => {
+  try {
+    return new URL(u).hostname.replace(/^www\./, '')
+  } catch {
+    return 'fiche officielle'
+  }
+}
 /** Une valeur absente ou à 0 n'est pas publiée (même lecture que lib/note-objective.ts) : null, jamais 0. */
 const nb = (v: number | null | undefined) => (v ? v : null)
 
@@ -103,6 +111,8 @@ export function produitQrt(r: RobotBase, tous: Releves = {}): ProduitCatalogue {
     marque: r.marque,
     modele: r.modele,
     categorie: CATEGORIE_QRT,
+    // Fiche en ligne du robot (avis MDX, /avis-<id> ou version d'une gamme) ; sans page, aucune adresse inventée.
+    ...((adresses as Record<string, string>)[r.id] ? { href: (adresses as Record<string, string>)[r.id] } : {}),
     caracteristiques: {
       surface_m2: surface,
       pente_pct: nb(r.pente_pct),
@@ -126,7 +136,8 @@ export function produitQrt(r: RobotBase, tous: Releves = {}): ProduitCatalogue {
     prix_lu_le: null,
     prix_source: null,
     asin: r.asin ?? null,
-    sources: (r.sources ?? []).map((s) => ({ label: s.note ?? 'fiche officielle', url: s.url, lu_le: s.lu_le })),
+    // Libellé affiché : le site lu (« fr.dreametech.com »), jamais la note de travail interne du catalogue.
+    sources: (r.sources ?? []).map((s) => ({ label: hote(s.url), url: s.url, lu_le: s.lu_le })),
     offres: offresDe(r, tous),
   }
 }

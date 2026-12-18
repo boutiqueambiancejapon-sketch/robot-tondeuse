@@ -39,6 +39,7 @@ import { estMarqueBase, metaMarqueBase, PageMarqueBase, slugsMarqueBase } from '
 import { gabaritA, racineA, slugsRacine } from '@/components/ga/routes'
 import { gabaritC, racineC, slugsRacineGC } from '@/components/gc/routes'
 import { parC, QRT_C } from '@/components/gc/qrt'
+import { pageQrtC } from '@/components/gc/qrt-pages'
 import { BlocAccessoires } from '@/components/accessoires/BlocAccessoires'
 import { estAccessoire, metaAccessoire, RouteAccessoire, slugsAccessoires } from '@/components/accessoires/routes'
 import { pagesBFQrt } from '@/lib/promos-qrt'
@@ -148,6 +149,9 @@ export default async function StandaloneArticlePage({ params }: { params: Params
   if (estClassement(slug)) return <PageClassement slug={slug} />
   if (estCollectionModele(slug)) return <PageCollectionModele slug={slug} />
   if (estDuel(slug)) return <PageDuel slug={slug} />
+  // QRT en préversion du gabarit C : corps rendu par le gabarit C pour les pages déjà portées (métas inchangées).
+  const qrtC = pageQrtC(slug)
+  if (qrtC) return qrtC
   if (estAvisBase(slug)) return <PageAvisBase slug={slug} />
   if (estMarqueBase(slug)) return <PageMarqueBase slug={slug} />
   const bf = bfQrt(slug)

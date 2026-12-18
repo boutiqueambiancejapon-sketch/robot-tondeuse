@@ -35,10 +35,18 @@ propriétaire** (changement de design global).
    captures et vitesse « avant » (`~/drafts/qrt-gc/avant`, `cwv-avant.txt`).
 2. ✅ Catalogue et note au format commun, test de parité des notes (190 robots).
 3. ✅ En-tête, pied, thème et accueil du gabarit C ; anciennes pages dans le nouveau cadre ; plan du site identique.
-4. Fiches : `/avis-<id>` (générées) et les avis MDX à base (`base:` dans le frontmatter) par la fiche du gabarit C
-   (FicheC), même adresse, mêmes métas (lib/metas-qrt.ts), texte MDX gardé sous la fiche. Rang : ex æquo comme en ligne.
+4. ✅ (avis générés) `/avis-<id>` et pages de gamme par la fiche du gabarit C (`components/gc/qrt-pages.tsx`), mêmes
+   adresses et mêmes titres (vérifié sur 2 pages). Textes repris de lib/avis-base-texte.ts (forces/limites, anti-conseil,
+   FAQ). Adresse de la fiche de chaque robot : `niches/robot-tondeuse/adresses-fiches.json` (150 robots, test
+   `qrt-gc-adresses`, `MAJ=1` pour la réécrire après un lot d'avis). Reste : avis MDX à `base:` (texte MDX sous la fiche),
+   rang ex æquo comme en ligne (le gabarit C numérote 78e là où QRT met les ex æquo au même rang), photos des alternatives,
+   « Convient-il à mon jardin ? » à la place de la section outil.
 5. Guides et comparatifs MDX (217 articles à la racine) par l'article du gabarit C (GuideArticleC, balises MDX de QRT
    déclarées dans `profil.mdx`) ; `/blog/<thème>` par les thèmes du gabarit C à la même adresse.
 6. Classement `/meilleur-robot-tondeuse-2026` (liste du gabarit C + texte MDX), duels `*-vs-*-comparatif`, marques
    (`/choisir/<marque>`, `/robot-tondeuse-<marque>`), promos et Black Friday.
+Préversion publiée (étape 1, 18/12) : https://apercu.85-190-127-13.sslip.io/qrt-gc/ et la page avant/après
+https://apercu.85-190-127-13.sslip.io/qrt-gc-comparaison/ ; vitesse de labo dans `~/drafts/qrt-gc/cwv-*.txt` (LCP égal ou
+meilleur, CLS 0, JavaScript +15 % : 1,6 → 1,9 Mo, à réduire).
+
 7. Préversion complète, captures avant/après côte à côte, vitesse, puis accord du propriétaire → mise en ligne.
