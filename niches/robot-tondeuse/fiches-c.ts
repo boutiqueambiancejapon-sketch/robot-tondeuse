@@ -13,6 +13,7 @@ import { nomRobot, type RobotCatalogue } from '@/lib/radar'
 import { cleNom } from '@/lib/offres-releves'
 import { offresQrt, photosAmazonQrt } from '@/lib/releves-qrt'
 import { choisirPhoto, type RelevePhotosAmazon } from '@/lib/photos-produits'
+import { etatDansReleve } from '@/lib/amazon-etat'
 import hebergees from './photos-hebergees.json'
 import adresses from './adresses-fiches.json'
 import { robots } from './catalogue'
@@ -146,6 +147,17 @@ export function produitQrt(r: RobotBase, tous: Releves = {}): ProduitCatalogue {
 const HEBERGEES: ReadonlySet<string> = new Set(hebergees)
 const HEURE_MS = 3_600_000
 
+/**
+ * Ligne Amazon comme dans l'ancien rendu (19/12/2026) : prix et date du dernier relevé de moins de 24 h (lib/amazon-etat.ts) ;
+ * pas de ligne Amazon après 7 relevés sans prix (hors stock) s'il reste un autre marchand ; sans ASIN, le bouton mène à la recherche Amazon du modèle.
+ */
+function amazonQrt(r: RobotBase, releve: unknown, maintenant: number, autres: number): Partial<ProduitCatalogue> {
+  if (!r.asin) return { amazonRecherche: `https://www.amazon.fr/s?k=${encodeURIComponent(nomRobot(r))}` }
+  const e = etatDansReleve(releve as Parameters<typeof etatDansReleve>[0], r.asin, maintenant)
+  if (e.horsStock) return autres ? { asin: null } : {}
+  return e.prix ? { prix_eur: e.prix, prix_lu_le: e.date, prix_source: 'Amazon' } : {}
+}
+
 /** Fiches de QRT pour le gabarit C, recalculées à chaque nouveau relevé (flux, photos Amazon) et une fois par heure. */
 let memo: { o: unknown; a: unknown; heure: number; fiches: FichesSite } | null = null
 export function fichesQrt(maintenant = Date.now()): FichesSite {
@@ -162,7 +174,8 @@ export function fichesQrt(maintenant = Date.now()): FichesSite {
       const p = produitQrt(r, tous)
       // Photo : hébergée chez nous, sinon Amazon de moins de 24 h (lib/photos-produits.ts), sinon aucune.
       const ph = choisirPhoto([r.id], HEBERGEES, photos, maintenant)
-      return ph ? { ...p, image: ph.src, imageSource: ph.origine === 'amazon' ? 'Amazon' : null } : p
+      const q = { ...p, ...amazonQrt(r, a, maintenant, p.offres?.length ?? 0) }
+      return ph ? { ...q, image: ph.src, imageSource: ph.origine === 'amazon' ? 'Amazon' : null } : q
     }),
     caracteristiques: caracteristiquesQrt,
     bareme: baremeQrt,

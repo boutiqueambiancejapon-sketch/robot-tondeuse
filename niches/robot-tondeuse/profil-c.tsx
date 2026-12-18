@@ -72,6 +72,8 @@ export const profilQrt: ProfilC = {
   attrs: (p) => ({ surface: surfaceCle(p), guidage: guidageCle(p), plus: plus(p).join(' ') }),
   specs,
   court,
+  // Fil des fiches d’avis comme avant le gabarit C : Accueil / Marques / <Marque> (19/12/2026).
+  arianeFiche: () => ({ href: '/marques', label: 'Marques' }),
   repere: () => null,
   comparateur: false,
   // Fiche : mêmes textes que les avis générés en ligne (points forts et limites face à la base, anti-conseil, questions).
@@ -123,6 +125,13 @@ export const profilQrt: ProfilC = {
             </Link>
           ))}
         </div>
+        {/* Liens de l'ancien accueil (19/12/2026) : mesurer la pelouse. */}
+        <p className="dated">
+          Le quiz vous conseille un robot, sans inscription ·{' '}
+          <Link className="lnk" href="/superficie">
+            Mesurer ma pelouse
+          </Link>
+        </p>
       </div>
     </div>
   ),

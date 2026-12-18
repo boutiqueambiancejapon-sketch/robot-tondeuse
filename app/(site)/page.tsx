@@ -27,8 +27,11 @@ export default function HomePage() {
   // QRT en préversion du gabarit C (18/12/2026) : l'accueil garde ses liens vers les piliers (page d'autorité, 13/12/2026).
   const c = accueilC(
     QRT_C ? (
+      // Mêmes blocs que l'ancien accueil (19/12/2026) : choix du moment avec leurs boutons marchands, méthode.
       <div className="v2">
+        <HomePicks />
         <HomeDoors />
+        <HomeMethod count={countRobots()} />
         <HomeSeason />
         <HomeGuides />
       </div>

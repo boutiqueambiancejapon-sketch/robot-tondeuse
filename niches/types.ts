@@ -137,6 +137,8 @@ export type ProduitCatalogue = {
   imageSource?: string | null
   /** Recherche du modèle sur Amazon.be (Quelle TV choisir) : bouton « voir le prix » sans prix, jamais de prix Amazon. */
   amazonBe?: string | null
+  /** Recherche Amazon.fr du modèle quand il n'a pas d'ASIN (QRT, comme l'ancien rendu) : bouton sans prix. */
+  amazonRecherche?: string | null
   /** Relevé Amazon frais sans prix et aucune offre marchand : « pas en vente en ce moment ». */
   horsVente?: boolean
 }

@@ -31,7 +31,10 @@ import { profilC } from '@/lib/gc/profil'
 import { ToutSurMarqueC } from '../ToutSurMarqueC'
 import { fx } from '@/lib/i18n/langue'
 
-export function FicheC({ c, f, x, blocMarque }: { c: SiteC; f: FichesSite; x: ProduitA; /** Bloc « Tout sur <Marque> » propre au site (QRT : lib/maillage-qrt.ts) ; sinon celui du gabarit C. */ blocMarque?: React.ReactNode }) {
+/** Blocs propres à un site (QRT : components/gc/pages/FicheQrt.tsx) : signature, versions de la gamme, compléments, fin. */
+export type ExtrasFicheC = { signature?: React.ReactNode; gamme?: React.ReactNode; complements?: React.ReactNode; fin?: React.ReactNode }
+
+export function FicheC({ c, f, x, blocMarque, extras = {} }: { c: SiteC; f: FichesSite; x: ProduitA; /** Bloc « Tout sur <Marque> » propre au site (QRT : lib/maillage-qrt.ts) ; sinon celui du gabarit C. */ blocMarque?: React.ReactNode; extras?: ExtrasFicheC }) {
   const t = texteFicheC(f, x)
   const k = x.p.caracteristiques
   const offres = offresV2(f, x.p)
@@ -55,6 +58,7 @@ export function FicheC({ c, f, x, blocMarque }: { c: SiteC; f: FichesSite; x: Pr
           })()}{' '}
           / {marque ? <Link href={adresseMarqueC(c, marque.id)}>{marque.nom}</Link> : x.p.marque}
         </nav>
+        {extras.signature}
         <div className="fiche-haut fiche-avis">
           <div className="fh-g">
             <Galerie photos={gal} nom={x.nom} vide={gal.length ? undefined : P.visuel?.(x.p)} />
@@ -63,9 +67,10 @@ export function FicheC({ c, f, x, blocMarque }: { c: SiteC; f: FichesSite; x: Pr
           <div className="fh-d achat">
             <EnteteAvis f={f} x={x} presse={presse} />
             <BlocAchat id={x.p.id} offres={offres} horsVente={x.p.horsVente} alerte={b?.date ? libelleAlerte(x.p.id) : null} />
-            <MemeGamme f={f} x={x} gammes={c.gammes} />
+            {extras.gamme ? null : <MemeGamme f={f} x={x} gammes={c.gammes} />}
           </div>
         </div>
+        {extras.gamme}
 
         <AcheterAvis f={f} x={x} pour={t.pour} contre={t.contre} />
         {t.inconnu && <p className="doux">{t.inconnu}</p>}
@@ -142,6 +147,8 @@ export function FicheC({ c, f, x, blocMarque }: { c: SiteC; f: FichesSite; x: Pr
           </div>
         </section>
 
+        {extras.complements}
+
         <BudgetFiche c={c} f={f} x={x} />
 
         <FicheDuels c={c} f={f} x={x} />
@@ -153,6 +160,7 @@ export function FicheC({ c, f, x, blocMarque }: { c: SiteC; f: FichesSite; x: Pr
 
         <BlocAccessoires id={x.p.id} />
         {blocMarque ?? <ToutSurMarqueC c={c} f={f} marques={[x.p.marque]} actuel={x.href} />}
+        {extras.fin}
       </div>
       {b?.date && <FicheAlerte id={x.p.id} nom={x.nom} img={gal[0]?.src ?? null} prix={b.prix as number} marchand={b.marchand} date={b.date as string} />}
       {b && (
