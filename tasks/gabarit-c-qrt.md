@@ -41,7 +41,11 @@ propriétaire** (changement de design global).
    `qrt-gc-adresses`, `MAJ=1` pour la réécrire après un lot d'avis). Reste : avis MDX à `base:` (texte MDX sous la fiche),
    rang ex æquo comme en ligne (le gabarit C numérote 78e là où QRT met les ex æquo au même rang), photos des alternatives,
    « Convient-il à mon jardin ? » à la place de la section outil.
-5. Guides et comparatifs MDX (217 articles à la racine) par l'article du gabarit C (GuideArticleC, balises MDX de QRT
+5. ✅ (18/12 soir, page article) Articles MDX de la racine (guides, duels MDX, classement, avis à `base:`) par `components/gc/pages/ArticleQrt.tsx` :
+   mise en page de l'article du gabarit C, même corps compilé, mêmes encarts marchands et alertes, même JSON-LD. H1 court
+   (`lib/gc/h1.ts`, 55 signes au plus, champ `h1` sinon dérivé, année du jour ; test `gc-h1` sur toutes les niches).
+   JavaScript : `@/niches` → `niches/actif.ts` à la construction (seul le site construit), 1,9 Mo → 0,5 Mo par page.
+   Reste du lot 5 d'origine :  (217 articles à la racine) par l'article du gabarit C (GuideArticleC, balises MDX de QRT
    déclarées dans `profil.mdx`) ; `/blog/<thème>` par les thèmes du gabarit C à la même adresse.
 6. Classement `/meilleur-robot-tondeuse-2026` (liste du gabarit C + texte MDX), duels `*-vs-*-comparatif`, marques
    (`/choisir/<marque>`, `/robot-tondeuse-<marque>`), promos et Black Friday.

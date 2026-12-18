@@ -40,6 +40,7 @@ import { gabaritA, racineA, slugsRacine } from '@/components/ga/routes'
 import { gabaritC, racineC, slugsRacineGC } from '@/components/gc/routes'
 import { parC, QRT_C } from '@/components/gc/qrt'
 import { pageQrtC } from '@/components/gc/qrt-pages'
+import { ArticleQrtC } from '@/components/gc/pages/ArticleQrt'
 import { BlocAccessoires } from '@/components/accessoires/BlocAccessoires'
 import { estAccessoire, metaAccessoire, RouteAccessoire, slugsAccessoires } from '@/components/accessoires/routes'
 import { pagesBFQrt } from '@/lib/promos-qrt'
@@ -249,15 +250,17 @@ export default async function StandaloneArticlePage({ params }: { params: Params
   ]
 
   const duelRobots = robotsDuDuel(slug, cites)
+  // Préversion du gabarit C (lot 5) : même corps, même JSON-LD, mise en page de l'article du gabarit C.
+  const Vue = QRT_C ? ArticleQrtC : ArticleView
 
   return (
     <>
       {jsonLd.map((schema, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       ))}
-      <ArticleView duel={duelRobots ? <DuelArticle robots={duelRobots} /> : null} produits={cites} slug={slug} meta={meta} catLabel={catLabel} toc={toc} related={related} alerte={alerteBarre} after={slug === CLASSEMENT_GLOBAL ? <>{end}<AutresFiches produits={cites} contenu={content} /><OffresFlash />{modales}</> : <>{end}{fiche ? <BlocAccessoires id={fiche.robot.id} /> : null}<ToutSurMarqueQrt marques={marquesArticleQrt(slug, meta.categorie, fiche?.robot.marque)} actuel={`/${slug}`} />{modales}</>} radar={robots.length ? <RadarFiche robots={robots} /> : null} note={fiche ? <><VariantesGamme robots={robots as RobotBase[]} slug={slug} /><NoteFiche fiche={fiche} alerte={avis ? <BoutonAlerteAvis id={avis} /> : null} /><JardinFiche robots={robots.map((r) => ({ id: r.id, nom: nomRobot(r), surface_m2: r.surface_m2, pente_pct: r.pente_pct }))} /></> : null}>
+      <Vue duel={duelRobots ? <DuelArticle robots={duelRobots} /> : null} produits={cites} slug={slug} meta={meta} catLabel={catLabel} toc={toc} related={related} alerte={alerteBarre} after={slug === CLASSEMENT_GLOBAL ? <>{end}<AutresFiches produits={cites} contenu={content} /><OffresFlash />{modales}</> : <>{end}{fiche ? <BlocAccessoires id={fiche.robot.id} /> : null}<ToutSurMarqueQrt marques={marquesArticleQrt(slug, meta.categorie, fiche?.robot.marque)} actuel={`/${slug}`} />{modales}</>} radar={robots.length ? <RadarFiche robots={robots} /> : null} note={fiche ? <><VariantesGamme robots={robots as RobotBase[]} slug={slug} /><NoteFiche fiche={fiche} alerte={avis ? <BoutonAlerteAvis id={avis} /> : null} /><JardinFiche robots={robots.map((r) => ({ id: r.id, nom: nomRobot(r), surface_m2: r.surface_m2, pente_pct: r.pente_pct }))} /></> : null}>
         {body}
-      </ArticleView>
+      </Vue>
     </>
   )
 }

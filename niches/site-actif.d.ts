@@ -13,3 +13,9 @@ declare module '@site-actif/menu' {
   export const FOOTER_V2: import('./types').LienMenu[]
   export const PIED_V2: import('./types').PiedDePage
 }
+
+// Module « @site-actif/niche » : niches/<site>/index.ts du site construit (alias « @/niches » → niches/actif.ts).
+declare module '@site-actif/niche' {
+  const exports: Record<string, unknown>
+  export = exports
+}

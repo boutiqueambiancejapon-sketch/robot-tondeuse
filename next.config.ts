@@ -67,6 +67,10 @@ const nextConfig: NextConfig = {
       // Styles du gabarit A (sites produits à mascotte) ; feuille vide pour les autres sites.
       '@site-actif/gabarit.css': QRT_GC ? './niches/robot-tondeuse/gabarit-c.css' : `./niches/${SITE}/gabarit.css`,
       '@site-actif/menu': `./niches/${SITE}/menu.ts`,
+      // Seul le site construit dans le JavaScript du navigateur (18/12/2026) : « @/niches » chargeait les catalogues
+      // de tous les sites (≈ 1,3 Mo de trop par page). Tests et scripts gardent niches/index.ts.
+      '@/niches': './niches/actif.ts',
+      '@site-actif/niche': `./niches/${SITE}/index.ts`,
     },
   },
   images: {

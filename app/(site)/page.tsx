@@ -41,7 +41,7 @@ export default function HomePage() {
   return (
     <main id="main-content" className="v2">
       <LawnHero lines={['Quel robot', 'pour votre', 'pelouse ?']} eyebrow={`${count} robots tondeuses comparés`}>
-        <p>Comparatifs, avis et guides pour choisir un robot tondeuse selon votre jardin, sans essai inventé.</p>
+        <p>Comparatifs, avis et guides pour choisir un robot tondeuse selon la surface, la pente et le guidage de votre jardin, chiffres tirés des fiches officielles.</p>
       </LawnHero>
 
       <div className="card quick">

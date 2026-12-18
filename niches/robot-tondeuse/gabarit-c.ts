@@ -39,7 +39,7 @@ export const gabaritCQrt: SiteC = {
     title: TITRE_ACCUEIL,
     description: TITRE_ACCUEIL,
     titre: 'Quel robot pour votre pelouse ?',
-    texte: 'Comparatifs, avis et guides pour choisir un robot tondeuse selon votre jardin, sans essai inventé.',
+    texte: 'Comparatifs, avis et guides pour choisir un robot tondeuse selon la surface, la pente et le guidage de votre jardin, chiffres tirés des fiches officielles.',
     classementTitre: 'Les mieux notés, au prix du jour',
   },
   produit: ['robot tondeuse', 'robots tondeuses'],

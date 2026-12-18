@@ -111,7 +111,7 @@ export const profilQrt: ProfilC = {
   accueil: (_c, f) => (
     <div className="v2">
       <LawnHero lines={['Quel robot', 'pour votre', 'pelouse ?']} eyebrow={`${f.catalogue.length} robots tondeuses comparés`}>
-        <p>Comparatifs, avis et guides pour choisir un robot tondeuse selon votre jardin, sans essai inventé.</p>
+        <p>Comparatifs, avis et guides pour choisir un robot tondeuse selon la surface, la pente et le guidage de votre jardin, chiffres tirés des fiches officielles.</p>
       </LawnHero>
       <div className="card quick">
         <h2>Quelle surface fait votre pelouse ?</h2>
