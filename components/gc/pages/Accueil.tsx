@@ -19,7 +19,8 @@ import { fx } from '@/lib/i18n/langue'
 import { Carrousel } from '../Carrousel'
 import { alertesOuvertes } from '@/lib/server/alertes/envoi'
 
-export function AccueilC({ c, f }: { c: SiteC; f: FichesSite }) {
+/** `suite` : blocs serveur ajoutés par la page (QRT en préversion : portes, saison et guides de son accueil actuel). */
+export function AccueilC({ c, f, suite }: { c: SiteC; f: FichesSite; suite?: React.ReactNode }) {
   const tous = classementA(f).filter((x) => (c.classement.regles ?? []).every((r) => tientRegleC(f, x.p, r)))
   const P = profilC()
   // Site sans note (Quelle TV choisir au lancement) : la niche choisit les modèles de l'accueil.
@@ -48,6 +49,7 @@ export function AccueilC({ c, f }: { c: SiteC; f: FichesSite }) {
         </div>
       </section>
       {P.accueilSuite ? P.accueilSuite(c, f) : null}
+      {suite}
       {trouvez}
       {P.accueilCro ? <AccueilCroFin f={f} a={P.accueilCro} /> : null}
     </main>

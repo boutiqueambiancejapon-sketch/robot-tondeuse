@@ -1,0 +1,9 @@
+/* Quel Robot Tondeuse en gabarit C (PRÉVERSION du 18/12/2026) : chargé à la place de gabarit.css avec NEXT_PUBLIC_QRT_GC=1. */
+@import "../../styles/gabarit-c.css";
+
+/* Blocs de QRT gardés dans le gabarit C (accueil : le robot qui tond le titre) : leurs titres reprennent la police et la
+   graisse de la V2 (app/v2.css), que les règles d'élément du gabarit C (.gc h1…) écraseraient. */
+.gc .v2 h1, .gc .v2 h2, .gc .v2 h3, .gc .v2 h4 { font-family: var(--f-d); font-weight: 800; letter-spacing: -0.025em; line-height: 1.1; word-spacing: .06em; }
+.gc .v2 .lawn-title { line-height: 1.18; letter-spacing: -0.045em; word-spacing: 0; }
+/* Mascotte de QRT (image) dans le logo du gabarit C, à la taille du dessin des autres sites. */
+.gc .logo img { width: 36px; height: auto; flex: none; }

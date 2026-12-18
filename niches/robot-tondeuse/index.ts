@@ -1,11 +1,21 @@
 /**
  * Quel Robot Tondeuse, premier site du moteur. Ses fiches restent les avis MDX (app/(site)/[article]) :
  * `fiches: null`, le gabarit commun ne sert aucune adresse nouvelle sur ce site.
+ * PRÉVERSION du gabarit C (mission du 18/12/2026, tasks/gabarit-c-qrt.md) : avec NEXT_PUBLIC_QRT_GC=1 seulement,
+ * le site reçoit ses fiches au format commun (fiches-c.ts) et son gabarit C (gabarit-c.ts). Sans la variable : rien ne change.
  */
 import type { SiteNiche } from '../types'
 import { email } from './email'
 import { partenaires } from './partenaires'
 import { site } from './site'
 import { accessoires } from './accessoires'
+import { fichesQrt } from './fiches-c'
+import { gabaritCQrt } from './gabarit-c'
 
-export const robotTondeuse: SiteNiche = { id: 'robot-tondeuse', site, indexable: true, partenaires, fiches: null, email, accessoires }
+export const QRT_GC = process.env.NEXT_PUBLIC_QRT_GC === '1'
+
+const base: SiteNiche = { id: 'robot-tondeuse', site, indexable: true, partenaires, fiches: null, email, accessoires }
+
+// `fiches` reste null même en préversion : les routes communes (classement, duel, collection /<categorie>/…) ne créent
+// aucune adresse ; seul le gabarit C lit les fiches, par fichesC.
+export const robotTondeuse: SiteNiche = QRT_GC ? { ...base, gabaritC: gabaritCQrt, fichesC: fichesQrt } : base

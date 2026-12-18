@@ -26,17 +26,22 @@ export function noterProduit(p: ProduitCatalogue, baremeSite: Bareme, unites: Re
   const bareme = baremePour(baremeSite, p.categorie)
   const criteres: CritereNote[] = criteresPour(bareme, p).map((c) => {
     const brut = p.caracteristiques[c.champ]
-    if (typeof brut !== 'number') return { id: c.id, titre: c.titre, points: null, max: c.max, texte: 'valeur non publiée' }
+    if (typeof brut !== 'number') return { id: c.id, titre: c.titre, points: null, max: c.max, texte: c.manque ?? 'valeur non publiée' }
     const u = unites[c.champ] ? ` ${unites[c.champ]}` : ''
-    return { id: c.id, titre: c.titre, points: pointsCritere(c, brut), max: c.max, texte: `${nf.format(brut)}${u}` }
+    return { id: c.id, titre: c.titre, points: pointsCritere(c, brut), max: c.max, texte: c.texte ? c.texte(brut) : `${nf.format(brut)}${u}` }
   })
   const total = criteres.reduce((a, c) => a + c.max, 0)
   const connus = criteres.filter((c) => c.points !== null)
   const maxConnu = connus.reduce((a, c) => a + c.max, 0)
   const confiance = total ? Math.round((maxConnu / total) * 100) : 0
   const points = connus.reduce((a, c) => a + (c.points as number), 0)
-  const note = confiance >= bareme.confianceMin && maxConnu ? Math.round((points / maxConnu) * 100) / 10 : null
-  return { note, confiance, criteres, manques: criteres.filter((c) => c.points === null).map((c) => c.titre.toLowerCase()) }
+  const requisOk = !bareme.requis || typeof p.caracteristiques[bareme.requis] === 'number'
+  const brute = confiance >= bareme.confianceMin && maxConnu && requisOk ? Math.round((points / maxConnu) * 100) / 10 : null
+  // Plafond (QRT) : une note calculée sans tous les critères ne dépasse pas plafondIncomplet.
+  const plafond = bareme.plafondIncomplet
+  const note = brute !== null && plafond !== undefined && confiance < 100 && brute > plafond ? plafond : brute
+  const manques = criteres.filter((c) => c.points === null).map((c) => (c.texte !== 'valeur non publiée' ? c.texte : c.titre.toLowerCase()))
+  return { note, confiance, criteres, manques }
 }
 
 /** Rang d'un produit parmi les produits notés du catalogue (1 = meilleure note). */

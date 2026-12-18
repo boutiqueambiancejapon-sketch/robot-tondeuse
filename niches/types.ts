@@ -163,6 +163,10 @@ export type CritereBareme = {
    * les manques), par exemple la norme des lits en hauteur pour un lit au ras du sol. Absent : toujours applicable.
    */
   applicable?: (p: ProduitCatalogue) => boolean
+  /** Texte du palier atteint (« sans fil, deux repères combinés ») à la place de « valeur + unité » (QRT, 18/12/2026). */
+  texte?: (v: number) => string
+  /** Texte quand la valeur n'est pas publiée (« bruit non publié ») ; sinon « valeur non publiée ». */
+  manque?: string
 }
 
 export type Bareme = {
@@ -171,6 +175,10 @@ export type Bareme = {
   confianceMin: number
   /** Barème propre à une catégorie de fiches (literie : « lits ») ; les autres catégories gardent celui-ci. */
   parCategorie?: Record<string, Bareme>
+  /** Pas de note sans cette caractéristique (QRT : prix public ; sinon le critère du prix retiré gonfle la note). */
+  requis?: string
+  /** Note la plus haute quand un critère manque (QRT : 9,0, lib/note-objective.ts NOTE_MAX_INCOMPLETE). */
+  plafondIncomplet?: number
 }
 
 /** Collection par critère : un filtre sur les caractéristiques (≥ 4 modèles pour ouvrir une page). */
@@ -233,6 +241,11 @@ export type SiteNiche = {
   gabaritA?: import('../lib/ga/types').SiteA
   /** Gabarit « Soirée canapé » (Meilleur Vidéoprojecteur, depuis le 02/12/2026) : textes et règles du site. */
   gabaritC?: import('../lib/gc/types').SiteC
+  /**
+   * Fiches lues par le gabarit C seulement, quand `fiches` reste null pour les routes communes (QRT en préversion du
+   * gabarit C, 18/12/2026 : ses fiches restent les avis MDX et aucune adresse /<categorie>/<id> ne naît).
+   */
+  fichesC?: () => FichesSite
   /** E-mails du site (alertes prix, offres, lettre) : expéditeur, liste Brevo et textes propres à la niche. */
   email: EmailSite
   /** Site bilingue (Quelle TV choisir, FR + NL) : balises hreflang d'une page vers sa jumelle ({} sans jumelle). */

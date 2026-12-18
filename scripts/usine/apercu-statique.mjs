@@ -22,8 +22,20 @@ const decode = (t) => {
   }
 }
 /** Liens absolus du site (« /x ») ramenés sous le dossier ; liens /go/ remplacés par l'adresse du marchand. */
+/**
+ * Image optimisée (/_next/image?url=…) : l'optimiseur ne connaît pas le dossier de l'aperçu (404). Dans l'aperçu
+ * statique, on sert le fichier d'origine (QRT, 18/12/2026) : « /images/x.webp » sous le dossier, Amazon tel quel.
+ */
+const RE_IMG = new RegExp(`(?:${base ?? ''})?/_next/image\\?url=([^&"\\s]+)(?:&amp;|&)w=\\d+(?:(?:&amp;|&)q=\\d+)?`, 'g')
+const origine = (u) => decodeURIComponent(u)
+function images(html) {
+  return html.replace(RE_IMG, (m, u) => {
+    const o = origine(u)
+    return o.startsWith('/') ? (o.startsWith(`${base}/`) ? o : `${base}${o}`) : o
+  })
+}
 function reecrire(html) {
-  return html
+  return images(html)
     .replace(/(href|src|srcset|srcSet)="\/(?!\/)([^"]*)"/g, (m, a, p) => {
       const chemin = `/${p}`
       const sous = chemin.startsWith(`${base}/`) || chemin === base ? chemin : `${base}${chemin}`
@@ -60,6 +72,14 @@ while (file.length) {
     mkdirSync(dossier, { recursive: true })
     writeFileSync(path.join(dossier, 'index.html'), reecrire(html))
     pages++
+    // Fichiers des images optimisées, à copier comme les autres (voir images()).
+    for (const m of html.matchAll(RE_IMG)) {
+      const o = origine(m[1])
+      if (o.startsWith('/')) {
+        const p = o.startsWith(`${base}/`) ? o : `${base}${o}`
+        if (!vus.has(p)) file.push(p)
+      }
+    }
     for (const m of html.matchAll(/(?:href|src|srcset|srcSet)="(\/[^"#?]*)/g)) {
       let p = m[1]
       if (p.startsWith('/_next/') || p.startsWith(`${base}/_next/`) || p.includes('/go/') || p.startsWith('/api/')) continue
@@ -73,5 +93,6 @@ while (file.length) {
     fichiers++
   }
 }
-cpSync('.next/static', path.join(sortie, '_next/static'), { recursive: true })
+// Construction rangée ailleurs que dans .next (NEXT_DIST_DIR, ex. préversion de QRT dans .next-gc).
+cpSync(`${process.env.NEXT_DIST_DIR || '.next'}/static`, path.join(sortie, '_next/static'), { recursive: true })
 console.log(`${pages} pages, ${fichiers} fichiers et .next/static copiés dans ${sortie}`)

@@ -14,7 +14,11 @@ import { adresseFiche, donneesFiche, jsonLdFiche, nomProduit } from '@/lib/model
 import { siteActif } from '@/niches'
 import { niche } from '@/niche.config'
 import { gabaritA, pairesProduit, produitPageA } from '@/components/ga/routes'
-import { gabaritC, pairesProduitC, produitPageC } from '@/components/gc/routes'
+import { gabaritC as gabaritCSite, pairesProduitC, produitPageC } from '@/components/gc/routes'
+import { QRT_C } from '@/components/gc/qrt'
+
+// QRT en préversion du gabarit C : aucune adresse /<a>/<b> nouvelle (components/gc/qrt.ts).
+const gabaritC = QRT_C ? null : gabaritCSite
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? `https://${niche.domain}`
 
