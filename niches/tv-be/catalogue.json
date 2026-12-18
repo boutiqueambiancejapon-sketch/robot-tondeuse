@@ -133,6 +133,38 @@
   ]
  },
  {
+  "id": "hisense-e79s-50",
+  "marque": "Hisense",
+  "modele": "E79S 50 pouces",
+  "categorie": "tv",
+  "caracteristiques": {
+   "serie": "E79S",
+   "taille_po": 50,
+   "diagonale_cm": 127.0,
+   "largeur_ecran_cm": 110.7,
+   "hauteur_ecran_cm": 62.3,
+   "techno": "qled",
+   "definition": "4K",
+   "annee": 2026,
+   "ambilight": null,
+   "reference": null,
+   "frequence_hz": null,
+   "luminosite_nits": null,
+   "hdmi21": null
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": null,
+  "sources": [
+   {
+    "label": "Fiche Coolblue",
+    "url": "https://www.coolblue.be/fr/produit/979143/hisense-qled-50-e79s-2026.html",
+    "lu_le": "2026-12-18"
+   }
+  ]
+ },
+ {
   "id": "hisense-e79s-55",
   "marque": "Hisense",
   "modele": "E79S 55 pouces",
@@ -2404,6 +2436,38 @@
   ]
  },
  {
+  "id": "lg-nu800-43",
+  "marque": "LG",
+  "modele": "NU800 43 pouces",
+  "categorie": "tv",
+  "caracteristiques": {
+   "serie": "NU800",
+   "taille_po": 43,
+   "diagonale_cm": 109.2,
+   "largeur_ecran_cm": 95.2,
+   "hauteur_ecran_cm": 53.5,
+   "techno": "led",
+   "definition": "4K",
+   "annee": 2026,
+   "ambilight": null,
+   "reference": null,
+   "frequence_hz": null,
+   "luminosite_nits": null,
+   "hdmi21": null
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": null,
+  "sources": [
+   {
+    "label": "Fiche Coolblue",
+    "url": "https://www.coolblue.be/fr/produit/977628/lg-led-43-nu800-2026.html",
+    "lu_le": "2026-12-18"
+   }
+  ]
+ },
+ {
   "id": "lg-nu800-50",
   "marque": "LG",
   "modele": "NU800 50 pouces",
@@ -3401,38 +3465,6 @@
   ]
  },
  {
-  "id": "lg-qned85-50",
-  "marque": "LG",
-  "modele": "QNED85 50 pouces",
-  "categorie": "tv",
-  "caracteristiques": {
-   "serie": "QNED85",
-   "taille_po": 50,
-   "diagonale_cm": 127.0,
-   "largeur_ecran_cm": 110.7,
-   "hauteur_ecran_cm": 62.3,
-   "techno": "mini-led",
-   "definition": "4K",
-   "annee": 2026,
-   "ambilight": null,
-   "reference": null,
-   "frequence_hz": null,
-   "luminosite_nits": null,
-   "hdmi21": null
-  },
-  "prix_eur": null,
-  "prix_lu_le": null,
-  "prix_source": null,
-  "asin": null,
-  "sources": [
-   {
-    "label": "Fiche Coolblue",
-    "url": "https://www.coolblue.be/fr/produit/977616/lg-mini-led-50-qned85-2026.html",
-    "lu_le": "2026-12-18"
-   }
-  ]
- },
- {
   "id": "lg-qned85-55",
   "marque": "LG",
   "modele": "QNED85 55 pouces",
@@ -4142,6 +4174,38 @@
   ]
  },
  {
+  "id": "philips-oled811-55",
+  "marque": "Philips",
+  "modele": "OLED811 55 pouces",
+  "categorie": "tv",
+  "caracteristiques": {
+   "serie": "OLED811",
+   "taille_po": 55,
+   "diagonale_cm": 139.7,
+   "largeur_ecran_cm": 121.8,
+   "hauteur_ecran_cm": 68.5,
+   "techno": "oled",
+   "definition": "4K",
+   "annee": 2026,
+   "ambilight": "oui",
+   "reference": null,
+   "frequence_hz": null,
+   "luminosite_nits": null,
+   "hdmi21": null
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": null,
+  "sources": [
+   {
+    "label": "Fiche Coolblue",
+    "url": "https://www.coolblue.be/fr/produit/981671/philips-ambilight-55-oled811-2026.html",
+    "lu_le": "2026-12-18"
+   }
+  ]
+ },
+ {
   "id": "philips-oled811-65",
   "marque": "Philips",
   "modele": "OLED811 65 pouces",
@@ -4790,7 +4854,7 @@
    "annee": 2026,
    "ambilight": null,
    "reference": "75PQS7801/12",
-   "frequence_hz": null,
+   "frequence_hz": 50,
    "luminosite_nits": null,
    "hdmi21": null
   },
@@ -4799,6 +4863,11 @@
   "prix_source": null,
   "asin": null,
   "sources": [
+   {
+    "label": "Fiche Coolblue",
+    "url": "https://www.coolblue.be/fr/produit/981649/philips-qled-75-pqs7801-2026.html",
+    "lu_le": "2026-12-18"
+   },
    {
     "label": "Fiche Vanden Borre",
     "url": "https://www.vandenborre.be/fr/tv-lcd-led-oled/75pqs7801-12-2026",
@@ -9361,6 +9430,38 @@
    {
     "label": "Fiche Vanden Borre",
     "url": "https://www.vandenborre.be/fr/tv-lcd-led-oled/k100xr35m2pb-2026",
+    "lu_le": "2026-12-18"
+   }
+  ]
+ },
+ {
+  "id": "sony-bravia-5-65",
+  "marque": "Sony",
+  "modele": "Bravia 5 65 pouces",
+  "categorie": "tv",
+  "caracteristiques": {
+   "serie": "Bravia 5",
+   "taille_po": 65,
+   "diagonale_cm": 165.1,
+   "largeur_ecran_cm": 143.9,
+   "hauteur_ecran_cm": 80.9,
+   "techno": "mini-led",
+   "definition": "4K",
+   "annee": 2025,
+   "ambilight": null,
+   "reference": null,
+   "frequence_hz": null,
+   "luminosite_nits": null,
+   "hdmi21": null
+  },
+  "prix_eur": null,
+  "prix_lu_le": null,
+  "prix_source": null,
+  "asin": null,
+  "sources": [
+   {
+    "label": "Fiche Coolblue",
+    "url": "https://www.coolblue.be/fr/produit/962916/sony-bravia-5-65-xr-mini-led-2025.html",
     "lu_le": "2026-12-18"
    }
   ]

@@ -359,18 +359,10 @@
       "image": "https://cdn.shopify.com/s/files/1/0781/1360/3823/files/CasterwheelX3.png?v=1786069190"
     }
   },
-  "dreame-a1-pro": {
-    "cdiscount": {
-      "prix": 799,
-      "url": "https://www.awin1.com/pclick.php?p=46847956152&a=1112904&m=6948",
-      "nom": "DREAME A1 Pro Robot Tondeuse 2000 m² avec Garage Offert Sans Fil ni RTK LiDAR 3D 360° Évitement Intelligent des Obstacles",
-      "date": "2026-12-18"
-    }
-  },
   "mova-viax-250": {
     "cdiscount": {
-      "prix": 579,
-      "url": "https://www.awin1.com/pclick.php?p=45114245216&a=1112904&m=6948",
+      "prix": 579.99,
+      "url": "https://www.awin1.com/pclick.php?p=46177896933&a=1112904&m=6948",
       "nom": "Robot tondeuse sans fil - MOVA - ViAX 250 - Gris - Surface de tonte 250 m² - Dimensions 59 5 x 38 x 27 2 cm",
       "date": "2026-12-18"
     }
@@ -407,43 +399,11 @@
       "date": "2026-12-18"
     }
   },
-  "nom:dreame a1 pro": {
-    "cdiscount": {
-      "prix": 799,
-      "url": "https://www.awin1.com/pclick.php?p=46847956152&a=1112904&m=6948",
-      "nom": "DREAME A1 Pro Robot Tondeuse 2000 m² avec Garage Offert Sans Fil ni RTK LiDAR 3D 360° Évitement Intelligent des Obstacles",
-      "date": "2026-12-18"
-    }
-  },
   "nom:dreame a2 1200": {
     "cdiscount": {
       "prix": 759,
       "url": "https://www.awin1.com/pclick.php?p=45536597815&a=1112904&m=6948",
       "nom": "Robot Tondeuse - DREAME - A2 1200",
-      "date": "2026-12-18"
-    }
-  },
-  "nom:dreame a2 3000": {
-    "cdiscount": {
-      "prix": 2648,
-      "url": "https://www.awin1.com/pclick.php?p=47099656024&a=1112904&m=6948",
-      "nom": "DREAME A2 3000 Robot Tondeuse avec Garage 3000 m² OmniSense 2.0 Cartographie 3D Évitement dObstacles Silencieux 55 dB",
-      "date": "2026-12-18"
-    }
-  },
-  "nom:dreame a3 awd 2000": {
-    "cdiscount": {
-      "prix": 1999,
-      "url": "https://www.awin1.com/pclick.php?p=46304063693&a=1112904&m=6948",
-      "nom": "DREAME A3 AWD 2000 Robot Tondeuse sans RTK Double Vision 3D LiDAR et IA Couvre 2000m² Moteurs AWD Pentes 38 7° Obstacles 5 5cm",
-      "date": "2026-12-18"
-    }
-  },
-  "nom:dreame a3 awd pro 3500": {
-    "cdiscount": {
-      "prix": 2748,
-      "url": "https://www.awin1.com/pclick.php?p=46795786981&a=1112904&m=6948",
-      "nom": "DREAME A3 AWD Pro 3500 Robot Tondeuse avec Garage 3500 m² LiDAR 3D 360° et Double Vision IA AWD Pente 80% EdgeMaster 2.0",
       "date": "2026-12-18"
     }
   },
@@ -473,7 +433,7 @@
   },
   "nom:einhell freelexo cam plus 600": {
     "cdiscount": {
-      "prix": 529.44,
+      "prix": 530.23,
       "url": "https://www.awin1.com/pclick.php?p=45953571560&a=1112904&m=6948",
       "nom": "Einhell Professional Robot Tondeuse FREELEXO CAM plus 600 PXC (18V 600 m²) Avec Batterie 4 0Ah et Chargeur",
       "date": "2026-12-18"
@@ -481,7 +441,7 @@
   },
   "nom:gardena sileno minimo 250": {
     "cdiscount": {
-      "prix": 361.4,
+      "prix": 359.25,
       "url": "https://www.awin1.com/pclick.php?p=47020549974&a=1112904&m=6948",
       "nom": "GARDENA Tondeuse robot SILENO minimo 250 – Connexion Bluetooth® – Surface tonte max 250m² – Triple lames pivotantes (15201-26)",
       "date": "2026-12-18"
@@ -543,22 +503,6 @@
       "date": "2026-12-18"
     }
   },
-  "nom:mova lidax ultra 1200": {
-    "cdiscount": {
-      "prix": 1099,
-      "url": "https://www.awin1.com/pclick.php?p=45071528831&a=1112904&m=6948",
-      "nom": "Robot tondeuse - MOVA - LiDAX Ultra 1200 - LiDAR 3D 360° - Sans fil périphérique - 1200 m²",
-      "date": "2026-12-18"
-    }
-  },
-  "nom:mova lidax ultra 1600": {
-    "cdiscount": {
-      "prix": 1648,
-      "url": "https://www.awin1.com/pclick.php?p=45124228341&a=1112904&m=6948",
-      "nom": "TONDEUSE ROBOT - MOVA - LiDAX Ultra 1600 - LiDAR 3D 360° & vision IA - Sans fil périphérique - Jusquà 1600 m²",
-      "date": "2026-12-18"
-    }
-  },
   "nom:mova lidax ultra 800": {
     "cdiscount": {
       "prix": 699.99,
@@ -569,17 +513,9 @@
   },
   "nom:mova viax 250": {
     "cdiscount": {
-      "prix": 579,
-      "url": "https://www.awin1.com/pclick.php?p=45114245216&a=1112904&m=6948",
+      "prix": 579.99,
+      "url": "https://www.awin1.com/pclick.php?p=46177896933&a=1112904&m=6948",
       "nom": "Robot tondeuse sans fil - MOVA - ViAX 250 - Gris - Surface de tonte 250 m² - Dimensions 59 5 x 38 x 27 2 cm",
-      "date": "2026-12-18"
-    }
-  },
-  "nom:mova viax 500": {
-    "cdiscount": {
-      "prix": 749,
-      "url": "https://www.awin1.com/pclick.php?p=45071557078&a=1112904&m=6948",
-      "nom": "TONDEUSE ROBOT - MOVA - ViAX 500 - Sans fil périphérique - UltraEyes 2.0 LiDAR 360° - Jusquà 500 m²",
       "date": "2026-12-18"
     }
   },
