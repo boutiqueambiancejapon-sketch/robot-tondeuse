@@ -12,6 +12,7 @@ import type { FichesSite } from '@/niches/types'
 
 export { GUIDES, NOM_GUIDES } from './adresse-guides'
 import { GUIDES, NOM_GUIDES } from './adresse-guides'
+import { h1Court } from './h1'
 
 export type Guide = StandaloneArticleMeta
 
@@ -73,7 +74,7 @@ export function jsonLdGuide(g: Guide, { siteUrl, siteName, image, theme, carte, 
   const article = {
     '@context': 'https://schema.org',
     '@type': 'Article',
-    headline: g.h1 ?? g.title,
+    headline: h1Court(g.title, g.h1),
     description: g.description,
     datePublished: g.publishedAt,
     dateModified: g.updatedAt ?? g.publishedAt,
@@ -102,7 +103,7 @@ export function jsonLdGuide(g: Guide, { siteUrl, siteName, image, theme, carte, 
           { '@type': 'ListItem', position: 1, name: process.env.NEXT_PUBLIC_LANGUE === 'nl' ? 'Home' : 'Accueil', item: siteUrl },
           { '@type': 'ListItem', position: 2, name: NOM_GUIDES, item: `${siteUrl}/${GUIDES}` },
           ...(theme ? [{ '@type': 'ListItem', position: 3, name: theme.nom, item: `${siteUrl}/${GUIDES}/${theme.slug}` }] : []),
-          { '@type': 'ListItem', position: theme ? 4 : 3, name: pilier?.nom ?? g.h1 ?? g.title, item: url },
+          { '@type': 'ListItem', position: theme ? 4 : 3, name: pilier?.nom ?? h1Court(g.title, g.h1), item: url },
         ],
   }
   const faq = (g.faq ?? []).filter((x) => x.q && x.a)

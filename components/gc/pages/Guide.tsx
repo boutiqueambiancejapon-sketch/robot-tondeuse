@@ -20,6 +20,7 @@ import type { ThemeGuidesC } from '@/lib/gc/types'
 import { EnBrefGuide, FaqGuide, ListeGuides, SommaireCote, SommaireHaut } from './GuideParties'
 import { Bento, CarteMag, Derniers, RangeeTheme, recents, Rubriques } from '../Magazine'
 import { insecables } from '@/lib/gc/insecables'
+import { h1Court } from '@/lib/gc/h1'
 import { CarteReponseImage } from '../CarteReponseImage'
 import { fx } from '@/lib/i18n/langue'
 
@@ -57,7 +58,7 @@ export async function GuideArticleC({ f, g, content, tous, siteUrl, siteName, th
           <article className="g-corps">
             {/* Titre dans la colonne de gauche : le sommaire collant de droite monte à sa hauteur (pas de vide à côté du H1). */}
             <header className="g-tete">
-              <h1>{insecables(g.h1 ?? g.title)}</h1>
+              <h1>{insecables(h1Court(g.title, g.h1))}</h1>
               {carte && <CarteReponseImage slug={g.slug} carte={carte} />}
               <p className="chapo">{insecables(g.chapo ?? g.description)}</p>
               <p className="maj">

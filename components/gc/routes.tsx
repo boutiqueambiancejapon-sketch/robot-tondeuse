@@ -39,13 +39,15 @@ import { FORMES, metaAuto, type FormesMeta, type MetaC, type VarsMeta } from '@/
 import { euros } from '@/lib/gc/titres'
 import { prixV2 } from '@/lib/gc/v2'
 import { meilleurPrix } from '@/lib/gc/enseignes'
+import { QRT_C } from './qrt'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? `https://${niche.domain}`
 /** Image de partage d'une page à carte réponse (format large) : une seule construction pour toutes les pages. */
 const imageCarte = (slug: string, carte: CarteReponse) => ({ url: `${SITE_URL}${cheminCarteReponse(slug)}`, width: FORMATS_CARTE.large.width, height: FORMATS_CARTE.large.height, alt: altCarteReponse(carte) })
 // `f` relu à chaque accès : sur un site à prix lus au rendu (tv-be, docs/usine/prix-au-rendu.md), les fiches suivent le
 // dernier relevé sans reconstruction ; ailleurs c'est toujours le même objet.
-export const gabaritC = siteActif.gabaritC && siteActif.fiches ? { c: siteActif.gabaritC, get f() { return siteActif.fiches! } } : null
+// QRT en préversion (18/12/2026) : fiches lues par fichesC, `fiches` restant null pour les routes communes.
+export const gabaritC = siteActif.gabaritC && (siteActif.fiches || siteActif.fichesC) ? { c: siteActif.gabaritC, get f() { return siteActif.fiches ?? siteActif.fichesC!() } } : null
 /** Valeur calculée une fois par relevé (mémo rangé par objet `fiches`) : remplace les mémos « une fois par processus ». */
 function parReleve<T>(calc: () => T): () => T {
   const m = new WeakMap<object, T>()
@@ -95,11 +97,11 @@ const varsFacette = (u: PageUsageC, items: ReturnType<typeof produitsA>, budget?
 }
 
 export const metaAccueilC = (): Metadata | null => (gabaritC ? meta(gabaritC.c.accueil.titreFixe ?? titreHub(gabaritC.c.accueil.title, gabaritC.f, produitsA(gabaritC.f), niche.siteName), gabaritC.c.accueil.description, '/', true, undefined, auto(FORMES.generique, gabaritC.c.accueil.meta, { titre: gabaritC.c.accueil.titreFixe ?? gabaritC.c.accueil.title, description: gabaritC.c.accueil.description, ...varsListe(produitsA(gabaritC.f)) }, 'accueil')) : null)
-export const accueilC = () =>
+export const accueilC = (suite?: React.ReactNode) =>
   gabaritC ? (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonScript(jsonLdAccueilC({ nom: niche.siteName, url: SITE_URL }, gabaritC.c.accueil.description)) }} />
-      <AccueilC c={gabaritC.c} f={gabaritC.f} />
+      <AccueilC c={gabaritC.c} f={gabaritC.f} suite={suite} />
     </>
   ) : null
 
@@ -343,7 +345,8 @@ const slugCarteFiche = (id: string) => `fiche-${id}`
 export const cartesReponseC = parReleve((): CarteDePageC[] => listerCartesReponseC())
 function listerCartesReponseC(): CarteDePageC[] {
   // Quel Robot Tondeuse (gabarit A) : cartes des pages Promo + marque et Idée cadeau (lib/promos-qrt.ts, 12/12/2026).
-  if (!gabaritC) return siteActif.id === 'robot-tondeuse' ? cartesPromosQrt() : []
+  // QRT en préversion du gabarit C (components/gc/qrt.ts) : mêmes cartes qu'en ligne tant qu'aucune page n'a la sienne.
+  if (!gabaritC || QRT_C) return siteActif.id === 'robot-tondeuse' ? cartesPromosQrt() : []
   const { c, f } = gabaritC
   const guides = guidesC().flatMap((g) => {
     const carte = carteReponseDe(g.carteReponse)

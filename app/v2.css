@@ -126,9 +126,10 @@
   .lawn .eyebrow { color: #a9c0a6; padding: 0 var(--pad); }
   .lawn-title { margin: 10px 0 0; font-size: clamp(50px, 14.4vw, 112px); line-height: 1.18; letter-spacing: -0.045em; word-spacing: 0; }
   .ln { position: relative; display: block; padding: 0 var(--pad); white-space: nowrap; }
-  .ln .off { color: rgba(255, 255, 255, .5); }
-  .ln .on { position: absolute; inset: 0; padding: 0 var(--pad); color: #fff; background: var(--moss); clip-path: inset(0 calc(100% - var(--p, 0) * 100%) 0 0); }
-  .ln:nth-child(even) .on { background: #3b7d46; clip-path: inset(0 0 0 calc(100% - var(--p, 0) * 100%)); }
+  /* Le H1 ne porte qu'un seul texte réel (18/12/2026) : la copie « tondue » est un pseudo-élément, hors du texte de la page. */
+  .ln { color: rgba(255, 255, 255, .5); }
+  .ln::after { content: attr(data-t); position: absolute; inset: 0; padding: 0 var(--pad); color: #fff; background: var(--moss); clip-path: inset(0 calc(100% - var(--p, 0) * 100%) 0 0); }
+  .ln:nth-child(even)::after { background: #3b7d46; clip-path: inset(0 0 0 calc(100% - var(--p, 0) * 100%)); }
   .bot { position: absolute; left: 0; top: 0; width: 78px; z-index: 3; pointer-events: none; will-change: transform; filter: drop-shadow(0 4px 3px rgba(0, 0, 0, .3)); }
   .clip { position: absolute; left: 0; top: 0; z-index: 2; width: 6px; height: 3px; border-radius: 2px; background: var(--lime); pointer-events: none; }
   .lawn-foot { padding: 18px var(--pad) 0; display: grid; grid-template-columns: minmax(0, 1fr) 84px; gap: 12px; align-items: end; }
@@ -139,7 +140,7 @@
   /* Ordinateur : le titre animé, son texte et la station s'alignent sur la largeur du site (29/11/2026, accueil collé au bord). */
   @media (min-width: 1100px) {
     .lawn { --gut: max(var(--pad), calc((100vw - var(--wrap)) / 2 + var(--pad))); }
-    .lawn .eyebrow, .ln, .ln .on, .lawn-foot { padding-left: var(--gut); padding-right: var(--gut); }
+    .lawn .eyebrow, .ln, .ln::after, .lawn-foot { padding-left: var(--gut); padding-right: var(--gut); }
     .replay { right: var(--gut); }
   }
   .quick { margin: 18px var(--pad) 0; padding: 18px; }

@@ -38,6 +38,9 @@ import { AutresFiches, CLASSEMENT_GLOBAL } from '@/components/blog/AutresFiches'
 import { estMarqueBase, metaMarqueBase, PageMarqueBase, slugsMarqueBase } from './marque-base'
 import { gabaritA, racineA, slugsRacine } from '@/components/ga/routes'
 import { gabaritC, racineC, slugsRacineGC } from '@/components/gc/routes'
+import { parC, QRT_C } from '@/components/gc/qrt'
+import { pageQrtC } from '@/components/gc/qrt-pages'
+import { ArticleQrtC } from '@/components/gc/pages/ArticleQrt'
 import { BlocAccessoires } from '@/components/accessoires/BlocAccessoires'
 import { estAccessoire, metaAccessoire, RouteAccessoire, slugsAccessoires } from '@/components/accessoires/routes'
 import { pagesBFQrt } from '@/lib/promos-qrt'
@@ -60,7 +63,8 @@ type Params = Promise<{ article: string }>
 export function generateStaticParams() {
   // Gabarit A (sites produits à mascotte) : seulement ses pages, aucune page de QRT.
   // Catégorie « accessoires » (tous les gabarits) : hubs et sous-pages, même en noindex.
-  if (gabaritC) return [...slugsRacineGC(), ...slugsAccessoires()].map((article) => ({ article }))
+  // QRT en préversion du gabarit C : ses propres adresses, inchangées (components/gc/qrt.ts).
+  if (gabaritC && !QRT_C) return [...slugsRacineGC(), ...slugsAccessoires()].map((article) => ({ article }))
   if (gabaritA) return [...slugsRacine(), ...slugsAccessoires()].map((article) => ({ article }))
   // + catégories des fiches du gabarit commun (/<categorie>/<produit>) ; aucune sur QRT (siteActif.fiches = null).
   const categories = [...new Set((siteActif.fiches?.catalogue ?? []).map((p) => p.categorie))]
@@ -92,7 +96,7 @@ function extractBodyImageUrls(content: string): string[] {
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { article: slug } = await params
   if (estAccessoire(slug)) return metaAccessoire(slug)
-  if (gabaritC) return racineC(slug)?.meta ?? {}
+  if (parC(Boolean(gabaritC), slug)) return racineC(slug)?.meta ?? {}
   if (gabaritA) return racineA(slug)?.meta ?? {}
   if (estClassement(slug)) return metaClassement(slug)
   if (estCollectionModele(slug)) return metaCollectionModele(slug)
@@ -133,7 +137,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 export default async function StandaloneArticlePage({ params }: { params: Params }) {
   const { article: slug } = await params
   if (estAccessoire(slug)) return <RouteAccessoire slug={slug} />
-  if (gabaritC) {
+  if (parC(Boolean(gabaritC), slug)) {
     const r = racineC(slug)
     if (!r) notFound()
     return r.page
@@ -146,6 +150,9 @@ export default async function StandaloneArticlePage({ params }: { params: Params
   if (estClassement(slug)) return <PageClassement slug={slug} />
   if (estCollectionModele(slug)) return <PageCollectionModele slug={slug} />
   if (estDuel(slug)) return <PageDuel slug={slug} />
+  // QRT en préversion du gabarit C : corps rendu par le gabarit C pour les pages déjà portées (métas inchangées).
+  const qrtC = pageQrtC(slug)
+  if (qrtC) return qrtC
   if (estAvisBase(slug)) return <PageAvisBase slug={slug} />
   if (estMarqueBase(slug)) return <PageMarqueBase slug={slug} />
   const bf = bfQrt(slug)
@@ -243,15 +250,17 @@ export default async function StandaloneArticlePage({ params }: { params: Params
   ]
 
   const duelRobots = robotsDuDuel(slug, cites)
+  // Préversion du gabarit C (lot 5) : même corps, même JSON-LD, mise en page de l'article du gabarit C.
+  const Vue = QRT_C ? ArticleQrtC : ArticleView
 
   return (
     <>
       {jsonLd.map((schema, i) => (
         <script key={i} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
       ))}
-      <ArticleView duel={duelRobots ? <DuelArticle robots={duelRobots} /> : null} produits={cites} slug={slug} meta={meta} catLabel={catLabel} toc={toc} related={related} alerte={alerteBarre} after={slug === CLASSEMENT_GLOBAL ? <>{end}<AutresFiches produits={cites} contenu={content} /><OffresFlash />{modales}</> : <>{end}{fiche ? <BlocAccessoires id={fiche.robot.id} /> : null}<ToutSurMarqueQrt marques={marquesArticleQrt(slug, meta.categorie, fiche?.robot.marque)} actuel={`/${slug}`} />{modales}</>} radar={robots.length ? <RadarFiche robots={robots} /> : null} note={fiche ? <><VariantesGamme robots={robots as RobotBase[]} slug={slug} /><NoteFiche fiche={fiche} alerte={avis ? <BoutonAlerteAvis id={avis} /> : null} /><JardinFiche robots={robots.map((r) => ({ id: r.id, nom: nomRobot(r), surface_m2: r.surface_m2, pente_pct: r.pente_pct }))} /></> : null}>
+      <Vue duel={duelRobots ? <DuelArticle robots={duelRobots} /> : null} produits={cites} slug={slug} meta={meta} catLabel={catLabel} toc={toc} related={related} alerte={alerteBarre} after={slug === CLASSEMENT_GLOBAL ? <>{end}<AutresFiches produits={cites} contenu={content} /><OffresFlash />{modales}</> : <>{end}{fiche ? <BlocAccessoires id={fiche.robot.id} /> : null}<ToutSurMarqueQrt marques={marquesArticleQrt(slug, meta.categorie, fiche?.robot.marque)} actuel={`/${slug}`} />{modales}</>} radar={robots.length ? <RadarFiche robots={robots} /> : null} note={fiche ? <><VariantesGamme robots={robots as RobotBase[]} slug={slug} /><NoteFiche fiche={fiche} alerte={avis ? <BoutonAlerteAvis id={avis} /> : null} /><JardinFiche robots={robots.map((r) => ({ id: r.id, nom: nomRobot(r), surface_m2: r.surface_m2, pente_pct: r.pente_pct }))} /></> : null}>
         {body}
-      </ArticleView>
+      </Vue>
     </>
   )
 }

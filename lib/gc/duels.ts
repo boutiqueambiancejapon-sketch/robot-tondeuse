@@ -12,6 +12,8 @@ import { compterMots, MIN_MOTS } from './themes'
 import type { DuelC, SectionC, SiteC } from './types'
 import { avecPrix, chez, offresV2, recul100, reculTxt, releveTxt, typesV2, type OffreV2 } from './v2'
 
+import { H1_MAX } from './h1'
+
 export const COMPARATIF = 'comparatif'
 /** Élision devant une voyelle : « l’Epson », « de l’Epson » (les noms viennent du catalogue). */
 export const el = (t: string) => t.replace(/\b([Ll])e (?=[AEIOUÉ])/g, '$1’').replace(/\bdu (?=[AEIOUÉ])/g, 'de l’')
@@ -203,8 +205,10 @@ export function texteDuel(f: FichesSite, s: DuelServi): DuelTexte {
       .filter((l) => l.a !== 'non publié' || l.b !== 'non publié'),
   ]
 
-  const h1 = `${a.nom} ou ${b.nom} : lequel choisir ?`
-  const titre = h1.length <= 60 ? h1 : `${a.nom} ou ${b.nom}`.length <= 60 ? `${a.nom} ou ${b.nom}` : `${a.nom} vs ${b.nom}`
+  const long = `${a.nom} ou ${b.nom} : lequel choisir ?`
+  // Titre Google inchangé ; H1 court, 55 signes au plus (retour du propriétaire, 18/12/2026, lib/gc/h1.ts).
+  const titre = long.length <= 60 ? long : `${a.nom} ou ${b.nom}`.length <= 60 ? `${a.nom} ou ${b.nom}` : `${a.nom} vs ${b.nom}`
+  const h1 = long.length <= H1_MAX ? long : `${a.nom} ou ${b.nom} ?`
   const chapo = `${haut.nom} : ${noteFr(haut.note.note as number)}/10, ${bas.nom} : ${noteFr(bas.note.note as number)}/10 au barème du site.${verdicts[0] ? ` ${verdicts[0]}` : ''}`
   const bref = [
     `Le ${a.nom} est noté ${noteFr(na)}/10, le ${b.nom} ${noteFr(nb)}/10.`,

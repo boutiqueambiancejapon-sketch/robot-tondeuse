@@ -1,5 +1,6 @@
 import { accueilA, metaAccueilA } from '@/components/ga/routes'
 import { accueilC, metaAccueilC } from '@/components/gc/routes'
+import { QRT_C } from '@/components/gc/qrt'
 import Link from 'next/link'
 import { LawnHero } from '@/components/v2/LawnHero'
 import { HomePicks } from '@/components/v2/home/HomePicks'
@@ -23,7 +24,16 @@ export function generateMetadata() {
 }
 
 export default function HomePage() {
-  const c = accueilC()
+  // QRT en préversion du gabarit C (18/12/2026) : l'accueil garde ses liens vers les piliers (page d'autorité, 13/12/2026).
+  const c = accueilC(
+    QRT_C ? (
+      <div className="v2">
+        <HomeDoors />
+        <HomeSeason />
+        <HomeGuides />
+      </div>
+    ) : undefined,
+  )
   if (c) return c
   const a = accueilA()
   if (a) return a
@@ -31,7 +41,7 @@ export default function HomePage() {
   return (
     <main id="main-content" className="v2">
       <LawnHero lines={['Quel robot', 'pour votre', 'pelouse ?']} eyebrow={`${count} robots tondeuses comparés`}>
-        <p>Comparatifs, avis et guides pour choisir un robot tondeuse selon votre jardin, sans essai inventé.</p>
+        <p>Comparatifs, avis et guides pour choisir un robot tondeuse selon la surface, la pente et le guidage de votre jardin, chiffres tirés des fiches officielles.</p>
       </LawnHero>
 
       <div className="card quick">

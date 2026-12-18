@@ -1,0 +1,19 @@
+# Redirections attendues : « /avant /apres code ». Les 308 existaient avant le gabarit C (relevé du 18/12/2026, pages vues par Google hors plan du site).
+/auteurs/thomas /auteurs/mathias 308
+/avis-kress-kr285e /avis-kress-eyepilot-4x4-rtk 308
+/avis-mammotion-luba-2-awd-5000x /avis-mammotion-luba-2-awd-x 308
+/avis-mammotion-luba-3-awd-3000 /avis-mammotion-luba-3-awd 308
+/avis-mammotion-yuka-3000 /avis-mammotion-yuka 308
+/avis-mova-lidax-ultra-2000-awd /avis-mova-lidax-ultra-awd 308
+/avis-stiga-a-140v /avis-stiga-serie-a 308
+/avis-worx-landroid-vision-cloud-4wd-4000-m2-wr344e /avis-worx-landroid-vision-cloud-4wd 308
+/black-friday-robot-tondeuse/einhell /black-friday-einhell 308
+/black-friday-robot-tondeuse/husqvarna /black-friday-husqvarna 308
+/black-friday-robot-tondeuse/mammotion /black-friday-mammotion 308
+/black-friday-robot-tondeuse/mova /black-friday-mova 308
+/black-friday-robot-tondeuse/worx /black-friday-worx 308
+/quel-robot-tondeuse-pour-mon-jardin /quiz 308
+/robot-tondeuse-2000m2 /quel-robot-tondeuse-pour-2000m2-guide-achat 308
+/robot-tondeuse-terrain-complexe /robot-tondeuse-terrain-complexe-pentes-obstacles 308
+/test-husqvarna-automower-450x-nera-avis /avis-husqvarna-automower-450x-nera 308
+/test-mammotion-luba-2-awd-avis /avis-mammotion-luba-3-awd 308

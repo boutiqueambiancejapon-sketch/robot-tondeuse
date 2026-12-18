@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next'
 import { niche } from '@/niche.config'
 import { urlsSitemapA } from '@/components/ga/routes'
 import { imagesSitemapC, urlsSitemapC } from '@/components/gc/routes'
+import { QRT_C } from '@/components/gc/qrt'
 import { urlsSitemapAccessoires } from '@/components/accessoires/routes'
 import { getAllArticles, articleHref, getCategories } from '@/lib/blog'
 import { STUB_SLUGS } from '@/lib/stub-slugs'
@@ -20,7 +21,8 @@ const SITE_URL =
 
 export default function sitemap(): MetadataRoute.Sitemap {
   // Gabarit A : seulement les pages du site (aucune page de QRT).
-  const a = [...urlsSitemapA(), ...urlsSitemapC()]
+  // QRT en préversion du gabarit C : son plan du site actuel, inchangé (components/gc/qrt.ts).
+  const a = QRT_C ? [] : [...urlsSitemapA(), ...urlsSitemapC()]
   // Catégorie « accessoires » : seulement les pages ouvertes à Google (assez d'articles et 500 mots).
   if (a.length) a.push(...urlsSitemapAccessoires())
   if (a.length) {

@@ -1,0 +1,39 @@
+/*
+ * Quel Robot Tondeuse en gabarit C (PRÉVERSION, mission du 18/12/2026, tasks/gabarit-c-qrt.md) : chargé à la place de
+ * theme.css seulement quand NEXT_PUBLIC_QRT_GC=1 (next.config.ts). La DA de QRT reste la sienne : forêt, papier, cuivre
+ * et vert tendre de app/globals.css, posés sur les variables --c-* du gabarit C (styles/gabarit-c.css).
+ * Contrastes : forêt #14241A sur ivoire 15,9:1 et sur papier 14,4:1 ; texte doux #3D4A3F sur papier 8,3:1 et sur sauge
+ * pâle 7,9:1 ; blanc sur cuivre #B04F2A 5,3:1 ; forêt sur vert tendre #C6F26B 12,6:1 ; sauge #D6E2CF sur forêt 12,1:1 ;
+ * mousse #2F6B3C sur ivoire 6,3:1 ; cuivre foncé #A8461F sur ivoire 5,8:1.
+ */
+@import "./theme.css";
+
+:root {
+  --c-blanc: #fffdf7;
+  --c-fond: #f6f1e7;
+  --c-lavande: #e6efe1;
+  --c-nuit: #14241a;
+  --c-nuit-2: #1d3526;
+  --c-nuit-3: #2f6b3c;
+  --c-doux: #3d4a3f;
+  --c-ligne: #ddd4c0;
+  --c-ligne-forte: #c9bfa6;
+  --c-plaque: #efe7d6;
+  --c-texte: #14241a;
+  --c-sur-nuit: #d6e2cf;
+  --c-mais: #c6f26b;
+  --c-mais-clair: #e3f5bd;
+  --c-menthe: #3c6b45;
+  --c-menthe-texte: #2f6b3c;
+  --c-voile: rgba(20, 36, 26, .55);
+  --c-tomate: #b04f2a;
+  --c-tomate-c: #f6ddcc;
+  --c-tomate-texte: #a8461f;
+  --c-creme-pop: #efe7d6;
+  --c-bande-a: #e6efe1;
+  --c-bande-b: #efe7d6;
+  --c-titre: var(--next-font-display), system-ui, sans-serif;
+  --c-corps: var(--next-font-primary), system-ui, sans-serif;
+  --c-r: 14px;
+  --c-max: 1240px;
+}
