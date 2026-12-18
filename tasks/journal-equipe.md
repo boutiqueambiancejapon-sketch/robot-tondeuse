@@ -2,6 +2,14 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 18/12/2026, vendredi 21 h 30 (heure de Paris) — Nina, Moteur produits (accord du propriétaire : QRT au gabarit C EN LIGNE)
+
+- **Fait** : H1 de l'accueil en un seul texte (la copie « tondue » passe en pseudo-élément CSS, animation gardée) ; gabarit C allumé par défaut (`NEXT_PUBLIC_QRT_GC=0` reconstruit l'ancien). Étiquette `sauvegarde-20261218-qrt-gabarit-c-enligne`, fusion 368bc827, en ligne à 21 h 07.
+- **Vérifié sur quel-robot-tondeuse.com** : 373/373 adresses (354 en 200, 18 redirections voulues, PDF), plan du site identique (354), titres, descriptions et canoniques identiques sur les 354 pages, 1 seul H1 partout ; H1 de plus de 55 signes 151 → 9 ; 0 image vide ; vrai clic sur 3 fiches → Cdiscount, Amazon, Amazon. Vitesse (390 px, processeur ×4, 3 mesures) : JS 1,6 Mo → 0,2-0,6 Mo, CLS 0 (une mesure à 0,285 sur la fiche à froid, juste après la mise en ligne, puis 0 deux fois), LCP 0,7 à 1,5 s contre 0,9 à 1,0 s avant : un peu plus lent sur l'accueil et le classement, toujours sous 2,5 s.
+- **Effets** : VP et TV NL reconstruits et en ligne avec le même code (H1 courts, JS réduit). TV FR : échec de téléchargement GitHub (503) à 21 h 10, rien de changé, le minuteur réessaie. Literie : pas encore passée à cette heure.
+- **Suite (moi)** : relire au prochain passage la mise en ligne de tv-fr et literie ; lot 6 (codes promo, Black Friday, abri : les 9 H1 longs restants) ; LCP de l'accueil et du classement à regarder (image ou police principale).
+- **Pour Lou** : QRT est désormais rendu par le gabarit C ; un nouvel article MDX garde ses balises, mais son H1 doit tenir en 55 signes (champ `h1`).
+
 ## 18/12/2026, vendredi 18 h 45 (heure de Paris) — Nina, Moteur produits (retours du propriétaire sur la préversion QRT gabarit C)
 
 - **Fait (branche `feature/qrt-gabarit-c-20261218`, rien en ligne sur QRT)** : règle du H1 court dans le gabarit C (`lib/gc/h1.ts`) : 55 signes au plus, champ `h1` du frontmatter sinon partie avant les deux-points (« A vs B » devient « A ou B ? »), année écrite en dur remplacée par l'année du jour ; title Google inchangé. Test `gc-h1` sur les 271 articles des 4 sites et les duels calculés ; 29 champs `h1` raccourcis (15 QRT, 7 literie, 3 VP, 4 TV).
