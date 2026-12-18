@@ -2,6 +2,14 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 18/12/2026, vendredi 12 h 40 (heure de Paris) — Nina, Moteur produits (mission : QRT au gabarit C, préversion)
+
+- **Fait (branche `feature/qrt-gabarit-c-20261218`, rien en ligne sur QRT)** : interrupteur `NEXT_PUBLIC_QRT_GC=1` ; base des 190 robots au format commun (`niches/robot-tondeuse/fiches-c.ts`), note sur 10, confiance et manques identiques robot par robot (test `qrt-gc-fiches`) ; couleurs de QRT sur les variables du gabarit C (`theme-c.css`, contrastes notés) ; en-tête, pied et accueil du gabarit C (robot qui tond gardé, cartes seulement avec photo, prix daté et fiche en ligne) ; avis générés `/avis-<id>` et pages de gamme rendus par la fiche du gabarit C avec les textes actuels.
+- **Adresses** : 354 du plan du site + PDF + 18 redirections vues dans la Search Console (`tasks/gabarit-c-qrt/`) ; crawl `scripts/qrt-gc/crawl-adresses.mjs` 373/373 en ligne et sur la préversion ; plan du site identique ; titres d'Inès inchangés (contrôlés sur 2 avis).
+- **Préversion** : https://apercu.85-190-127-13.sslip.io/qrt-gc/ ; avant/après 390 et 1 440 px : https://apercu.85-190-127-13.sslip.io/qrt-gc-comparaison/. Vitesse de labo : LCP égal ou meilleur, CLS 0, JavaScript +15 % (1,6 → 1,9 Mo) à réduire avant la mise en ligne.
+- **Contrôles** : types, lint, 867 tests, 2 constructions de préversion (934 pages, pic 3,4 Go). `scripts/usine/apercu-statique.mjs` remplace désormais les images optimisées par le fichier d'origine (sinon images cassées sous un dossier d'aperçu).
+- **Suite (moi)** : attendre l'avis du propriétaire sur le cadre et la fiche, puis lots 5 à 7 (`tasks/gabarit-c-qrt.md`) : guides MDX, classement, duels, marques. **Lou / Fiches** : après un nouveau lot d'avis, rien à faire de votre côté ; je régénère `adresses-fiches.json` (`MAJ=1`).
+
 ## 18/12/2026, vendredi 11 h 45 (heure de Paris) — Lou, plume produits (Rédaction QRT)
 
 - **Search Console** (base `qrt`, 28 jours au 17/12) : `/quel-robot-tondeuse-avec-chien-guide-2026` avait 194 affichages, 1 clic, position 10,3 ; requêtes « robot tondeuse (et) crotte de chien » (159 affichages, position 9 à 11). Title avant « Quel robot tondeuse quand on a un chien ? Guide d'achat 2026 », après « Robot tondeuse et crotte de chien : lequel l'évite vraiment ? » (61 signes).
