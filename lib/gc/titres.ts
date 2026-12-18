@@ -44,6 +44,25 @@ export function titreHub(base: string, f: FichesSite, items: ProduitA[], site: s
   return avecSite(t, site)
 }
 
+/** Coupe un nom aux mots entiers pour tenir en `max` signes (aucun mot coupé, pas de points de suspension). */
+export const auxMots = (nom: string, max: number) => {
+  let out = ''
+  for (const mot of nom.split(' ')) if (`${out} ${mot}`.trim().length <= max) out = `${out} ${mot}`.trim(); else break
+  return out
+}
+
+/** Nom de produit trop long (flux marchand, « Mon Lit Cabane Matelas Ovale en Trois Parties pour Berceau 9 en 1 Évolutif ») :
+ *  le modèle sans la marque, puis le nom coupé aux mots, pour rester sous 65 signes (18/12/2026). */
+function nomTropLong(x: ProduitA, il: string) {
+  const modele = x.p.modele && x.p.modele !== x.nom ? x.p.modele : null
+  return [
+    modele && `Avis ${modele} : vaut-${il} son prix ?`,
+    modele && `${modele} : avis et défauts`,
+    modele && `Avis ${modele}`,
+    `Avis ${auxMots(x.nom, MAX_TITRE - 5)}`,
+  ]
+}
+
 /**
  * Fiche « page avis » (propriétaire, 07/12/2026), deux formes alternées d'une fiche à l'autre (rang dans le catalogue) :
  * « Avis BenQ TK705i : vaut-il ses 1 272 € ? » ou « XGIMI Horizon 20 Max : avis, défauts et prix ». Jamais « test » ni
@@ -71,6 +90,6 @@ export function titreFiche(f: FichesSite, x: ProduitA, site: string) {
     const sans = [question, ...questions, liste].filter((v): v is string => typeof v === 'string' && !/\bavis\b/i.test(v))
     return avecSite(premierQuiTient(...(i % 2 === 0 ? sans : [`${x.nom} : prix, points forts et défauts`, ...sans]), `${x.nom} : prix et défauts`, x.nom), site)
   }
-  const t = premierQuiTient(...ordre, `${x.nom} : avis et défauts`, `Avis ${x.nom}`)
+  const t = premierQuiTient(...ordre, `${x.nom} : avis et défauts`, `Avis ${x.nom}`, ...nomTropLong(x, il))
   return avecSite(t, site)
 }

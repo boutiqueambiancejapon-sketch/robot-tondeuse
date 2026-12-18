@@ -43,7 +43,7 @@ describe.each(sitesC)('fiches « avis » : %s', (_site, s) => {
       expect(t.length, t).toBeLessThanOrEqual(65)
       expect(t, t).not.toMatch(/\btest/i)
       if (!f.bareme.criteres.length) expect(t, t).not.toMatch(/\bavis\b/i)
-      expect(t.startsWith(`${x.nom} : prix`) || t.startsWith(`${x.nom} : vaut-elle`) || t.startsWith(`Avis ${x.nom}`) || t.startsWith(`${x.nom} : avis`) || t.startsWith(`${x.nom} : vaut-il`) || t.startsWith(`${x.nom} : bon achat`) || t.startsWith(`${x.nom} : quel avis`), t).toBe(true)
+      expect(t.startsWith(`${x.nom} : prix`) || t.startsWith(`${x.nom} : vaut-elle`) || t.startsWith(`Avis ${x.nom}`) || t.startsWith(`${x.nom} : avis`) || t.startsWith(`${x.nom} : vaut-il`) || t.startsWith(`${x.nom} : bon achat`) || t.startsWith(`${x.nom} : quel avis`) || (x.nom.length > 50 && t.startsWith(`Avis ${x.p.modele}`)), t).toBe(true)
       // Règle du 06/12 : un chiffre ou une question, même pour un nom long (« Mon Lit Cabane Lit Dakar Premium Tiroir », 09/12).
       expect(/\d|\?/.test(t), t).toBe(true)
       formes.add(t.includes('?') ? 'question' : 'liste')
