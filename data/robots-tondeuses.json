@@ -2459,7 +2459,7 @@
       "wifi",
       "bluetooth"
     ],
-    "bruit_db": null,
+    "bruit_db": 58,
     "largeur_coupe_cm": 22,
     "hauteur_coupe_mm": [
       20,
@@ -2467,7 +2467,7 @@
     ],
     "autonomie_min": null,
     "zones_max": null,
-    "ip": null,
+    "ip": "IPX6",
     "poids_kg": 16.9,
     "prix_eur": 1999,
     "prix_lu_le": "2026-11-28",
@@ -2479,6 +2479,11 @@
         "url": "https://eu.worx.com/fr-fr/robot-tondeuse-landroid-vision-cloud-4wd-pour-pelouses-jusqua-1000-m2-wr341e/",
         "lu_le": "2026-11-28",
         "note": "fiche produit officielle Worx FR, bloc « Spécifications techniques et manuel »"
+      },
+      {
+        "url": "https://media.adeo.com/media/5376748/media.pdf",
+        "lu_le": "2026-12-18",
+        "note": "manuel d'utilisation officiel Worx Landroid Vision Cloud (WR303E à WR344E, copie hébergée par Leroy Merlin), pages « Technical data » : indice d'étanchéité IPX6, module 4G pour WR330E et WR344E seulement ; « Declaration of conformity » : puissance acoustique garantie retenue (mesurée entre parenthèses) : WR303E-WR306E, WR308E, WR365E 57 dB(A) (55,0) ; WR310E, WR312E, WR318E, WR330E 59 dB(A) (56,0) ; WR340E 57 dB(A) (55,4) ; WR341E, WR342E, WR344E 58 dB(A) (55,7) ; autonomie non publiée"
       }
     ]
   },
@@ -2495,7 +2500,7 @@
       "wifi",
       "bluetooth"
     ],
-    "bruit_db": null,
+    "bruit_db": 58,
     "largeur_coupe_cm": 22,
     "hauteur_coupe_mm": [
       20,
@@ -2503,7 +2508,7 @@
     ],
     "autonomie_min": null,
     "zones_max": null,
-    "ip": null,
+    "ip": "IPX6",
     "poids_kg": 16.9,
     "prix_eur": 2499,
     "prix_lu_le": "2026-11-28",
@@ -2515,6 +2520,11 @@
         "url": "https://eu.worx.com/fr-fr/robot-tondeuse-landroid-vision-cloud-4wd-pour-pelouses-jusqua-2000-m2-wr342e/",
         "lu_le": "2026-11-28",
         "note": "fiche produit officielle Worx FR, bloc « Spécifications techniques et manuel »"
+      },
+      {
+        "url": "https://media.adeo.com/media/5376748/media.pdf",
+        "lu_le": "2026-12-18",
+        "note": "manuel d'utilisation officiel Worx Landroid Vision Cloud (WR303E à WR344E, copie hébergée par Leroy Merlin), pages « Technical data » : indice d'étanchéité IPX6, module 4G pour WR330E et WR344E seulement ; « Declaration of conformity » : puissance acoustique garantie retenue (mesurée entre parenthèses) : WR303E-WR306E, WR308E, WR365E 57 dB(A) (55,0) ; WR310E, WR312E, WR318E, WR330E 59 dB(A) (56,0) ; WR340E 57 dB(A) (55,4) ; WR341E, WR342E, WR344E 58 dB(A) (55,7) ; autonomie non publiée"
       }
     ]
   },
@@ -2529,9 +2539,10 @@
     "transmission": "4rm",
     "connectivite": [
       "wifi",
-      "bluetooth"
+      "bluetooth",
+      "4g"
     ],
-    "bruit_db": null,
+    "bruit_db": 58,
     "largeur_coupe_cm": 22,
     "hauteur_coupe_mm": [
       20,
@@ -2539,7 +2550,7 @@
     ],
     "autonomie_min": null,
     "zones_max": null,
-    "ip": null,
+    "ip": "IPX6",
     "poids_kg": 18.1,
     "prix_eur": 2999,
     "prix_lu_le": "2026-11-28",
@@ -2551,6 +2562,11 @@
         "url": "https://eu.worx.com/fr-fr/robot-tondeuse-landroid-vision-cloud-4wd-pour-pelouses-jusqua-4000-m2-wr344e/",
         "lu_le": "2026-11-28",
         "note": "fiche produit officielle Worx FR, bloc « Spécifications techniques et manuel »"
+      },
+      {
+        "url": "https://media.adeo.com/media/5376748/media.pdf",
+        "lu_le": "2026-12-18",
+        "note": "manuel d'utilisation officiel Worx Landroid Vision Cloud (WR303E à WR344E, copie hébergée par Leroy Merlin), pages « Technical data » : indice d'étanchéité IPX6, module 4G pour WR330E et WR344E seulement ; « Declaration of conformity » : puissance acoustique garantie retenue (mesurée entre parenthèses) : WR303E-WR306E, WR308E, WR365E 57 dB(A) (55,0) ; WR310E, WR312E, WR318E, WR330E 59 dB(A) (56,0) ; WR340E 57 dB(A) (55,4) ; WR341E, WR342E, WR344E 58 dB(A) (55,7) ; autonomie non publiée"
       }
     ]
   },
@@ -2567,7 +2583,7 @@
       "wifi",
       "bluetooth"
     ],
-    "bruit_db": null,
+    "bruit_db": 57,
     "largeur_coupe_cm": 20,
     "hauteur_coupe_mm": [
       20,
@@ -2575,7 +2591,7 @@
     ],
     "autonomie_min": null,
     "zones_max": null,
-    "ip": null,
+    "ip": "IPX6",
     "poids_kg": 16.9,
     "prix_eur": 1499,
     "prix_lu_le": "2026-11-28",
@@ -2587,6 +2603,11 @@
         "url": "https://eu.worx.com/fr-fr/robot-tondeuse-landroid-vision-cloud-4wd-pour-pelouses-jusqua-600-m2-wr340e/",
         "lu_le": "2026-11-28",
         "note": "fiche produit officielle Worx FR, bloc « Spécifications techniques et manuel »"
+      },
+      {
+        "url": "https://media.adeo.com/media/5376748/media.pdf",
+        "lu_le": "2026-12-18",
+        "note": "manuel d'utilisation officiel Worx Landroid Vision Cloud (WR303E à WR344E, copie hébergée par Leroy Merlin), pages « Technical data » : indice d'étanchéité IPX6, module 4G pour WR330E et WR344E seulement ; « Declaration of conformity » : puissance acoustique garantie retenue (mesurée entre parenthèses) : WR303E-WR306E, WR308E, WR365E 57 dB(A) (55,0) ; WR310E, WR312E, WR318E, WR330E 59 dB(A) (56,0) ; WR340E 57 dB(A) (55,4) ; WR341E, WR342E, WR344E 58 dB(A) (55,7) ; autonomie non publiée"
       }
     ]
   },
@@ -2603,7 +2624,7 @@
       "wifi",
       "bluetooth"
     ],
-    "bruit_db": null,
+    "bruit_db": 59,
     "largeur_coupe_cm": 22,
     "hauteur_coupe_mm": [
       30,
@@ -2611,7 +2632,7 @@
     ],
     "autonomie_min": null,
     "zones_max": null,
-    "ip": null,
+    "ip": "IPX6",
     "poids_kg": 14.3,
     "prix_eur": 1199,
     "prix_lu_le": "2026-11-28",
@@ -2623,6 +2644,11 @@
         "url": "https://eu.worx.com/fr-fr/robot-tondeuse-landroid-vision-cloud-pour-pelouses-jusqua-1200-m2-wr312e/",
         "lu_le": "2026-11-28",
         "note": "fiche produit officielle Worx FR, bloc « Spécifications techniques et manuel »"
+      },
+      {
+        "url": "https://media.adeo.com/media/5376748/media.pdf",
+        "lu_le": "2026-12-18",
+        "note": "manuel d'utilisation officiel Worx Landroid Vision Cloud (WR303E à WR344E, copie hébergée par Leroy Merlin), pages « Technical data » : indice d'étanchéité IPX6, module 4G pour WR330E et WR344E seulement ; « Declaration of conformity » : puissance acoustique garantie retenue (mesurée entre parenthèses) : WR303E-WR306E, WR308E, WR365E 57 dB(A) (55,0) ; WR310E, WR312E, WR318E, WR330E 59 dB(A) (56,0) ; WR340E 57 dB(A) (55,4) ; WR341E, WR342E, WR344E 58 dB(A) (55,7) ; autonomie non publiée"
       }
     ]
   },
@@ -2639,7 +2665,7 @@
       "wifi",
       "bluetooth"
     ],
-    "bruit_db": null,
+    "bruit_db": 59,
     "largeur_coupe_cm": 22,
     "hauteur_coupe_mm": [
       30,
@@ -2647,7 +2673,7 @@
     ],
     "autonomie_min": null,
     "zones_max": null,
-    "ip": null,
+    "ip": "IPX6",
     "poids_kg": 14.3,
     "prix_eur": 1499,
     "prix_lu_le": "2026-11-28",
@@ -2659,6 +2685,11 @@
         "url": "https://eu.worx.com/fr-fr/robot-tondeuse-landroid-vision-cloud-pour-pelouses-jusqua-1800-m2-wr318e/",
         "lu_le": "2026-11-28",
         "note": "fiche produit officielle Worx FR, bloc « Spécifications techniques et manuel »"
+      },
+      {
+        "url": "https://media.adeo.com/media/5376748/media.pdf",
+        "lu_le": "2026-12-18",
+        "note": "manuel d'utilisation officiel Worx Landroid Vision Cloud (WR303E à WR344E, copie hébergée par Leroy Merlin), pages « Technical data » : indice d'étanchéité IPX6, module 4G pour WR330E et WR344E seulement ; « Declaration of conformity » : puissance acoustique garantie retenue (mesurée entre parenthèses) : WR303E-WR306E, WR308E, WR365E 57 dB(A) (55,0) ; WR310E, WR312E, WR318E, WR330E 59 dB(A) (56,0) ; WR340E 57 dB(A) (55,4) ; WR341E, WR342E, WR344E 58 dB(A) (55,7) ; autonomie non publiée"
       }
     ]
   },
@@ -2675,7 +2706,7 @@
       "wifi",
       "bluetooth"
     ],
-    "bruit_db": null,
+    "bruit_db": 57,
     "largeur_coupe_cm": 18,
     "hauteur_coupe_mm": [
       30,
@@ -2683,7 +2714,7 @@
     ],
     "autonomie_min": null,
     "zones_max": null,
-    "ip": null,
+    "ip": "IPX6",
     "poids_kg": 11.2,
     "prix_eur": 699,
     "prix_lu_le": "2026-11-28",
@@ -2695,6 +2726,11 @@
         "url": "https://eu.worx.com/fr-fr/robot-tondeuse-landroid-vision-cloud-pour-pelouses-jusqua-300-m2-wr303e/",
         "lu_le": "2026-11-28",
         "note": "fiche produit officielle Worx FR, bloc « Spécifications techniques et manuel »"
+      },
+      {
+        "url": "https://media.adeo.com/media/5376748/media.pdf",
+        "lu_le": "2026-12-18",
+        "note": "manuel d'utilisation officiel Worx Landroid Vision Cloud (WR303E à WR344E, copie hébergée par Leroy Merlin), pages « Technical data » : indice d'étanchéité IPX6, module 4G pour WR330E et WR344E seulement ; « Declaration of conformity » : puissance acoustique garantie retenue (mesurée entre parenthèses) : WR303E-WR306E, WR308E, WR365E 57 dB(A) (55,0) ; WR310E, WR312E, WR318E, WR330E 59 dB(A) (56,0) ; WR340E 57 dB(A) (55,4) ; WR341E, WR342E, WR344E 58 dB(A) (55,7) ; autonomie non publiée"
       }
     ]
   },
@@ -2709,9 +2745,10 @@
     "transmission": null,
     "connectivite": [
       "wifi",
-      "bluetooth"
+      "bluetooth",
+      "4g"
     ],
-    "bruit_db": null,
+    "bruit_db": 59,
     "largeur_coupe_cm": 22,
     "hauteur_coupe_mm": [
       30,
@@ -2719,7 +2756,7 @@
     ],
     "autonomie_min": null,
     "zones_max": null,
-    "ip": null,
+    "ip": "IPX6",
     "poids_kg": 14.3,
     "prix_eur": 2499,
     "prix_lu_le": "2026-11-28",
@@ -2731,6 +2768,11 @@
         "url": "https://eu.worx.com/fr-fr/robot-tondeuse-landroid-vision-cloud-pour-pelouses-jusqua-3000-m2-wr330e/",
         "lu_le": "2026-11-28",
         "note": "fiche produit officielle Worx FR, bloc « Spécifications techniques et manuel »"
+      },
+      {
+        "url": "https://media.adeo.com/media/5376748/media.pdf",
+        "lu_le": "2026-12-18",
+        "note": "manuel d'utilisation officiel Worx Landroid Vision Cloud (WR303E à WR344E, copie hébergée par Leroy Merlin), pages « Technical data » : indice d'étanchéité IPX6, module 4G pour WR330E et WR344E seulement ; « Declaration of conformity » : puissance acoustique garantie retenue (mesurée entre parenthèses) : WR303E-WR306E, WR308E, WR365E 57 dB(A) (55,0) ; WR310E, WR312E, WR318E, WR330E 59 dB(A) (56,0) ; WR340E 57 dB(A) (55,4) ; WR341E, WR342E, WR344E 58 dB(A) (55,7) ; autonomie non publiée"
       }
     ]
   },
@@ -2747,7 +2789,7 @@
       "wifi",
       "bluetooth"
     ],
-    "bruit_db": null,
+    "bruit_db": 57,
     "largeur_coupe_cm": 18,
     "hauteur_coupe_mm": [
       30,
@@ -2755,7 +2797,7 @@
     ],
     "autonomie_min": null,
     "zones_max": null,
-    "ip": null,
+    "ip": "IPX6",
     "poids_kg": 11.1,
     "prix_eur": 749,
     "prix_lu_le": "2026-11-28",
@@ -2767,6 +2809,11 @@
         "url": "https://eu.worx.com/fr-fr/robot-tondeuse-landroid-vision-cloud-pour-pelouses-jusqua-400-m2-wr304e/",
         "lu_le": "2026-11-28",
         "note": "fiche produit officielle Worx FR, bloc « Spécifications techniques et manuel »"
+      },
+      {
+        "url": "https://media.adeo.com/media/5376748/media.pdf",
+        "lu_le": "2026-12-18",
+        "note": "manuel d'utilisation officiel Worx Landroid Vision Cloud (WR303E à WR344E, copie hébergée par Leroy Merlin), pages « Technical data » : indice d'étanchéité IPX6, module 4G pour WR330E et WR344E seulement ; « Declaration of conformity » : puissance acoustique garantie retenue (mesurée entre parenthèses) : WR303E-WR306E, WR308E, WR365E 57 dB(A) (55,0) ; WR310E, WR312E, WR318E, WR330E 59 dB(A) (56,0) ; WR340E 57 dB(A) (55,4) ; WR341E, WR342E, WR344E 58 dB(A) (55,7) ; autonomie non publiée"
       }
     ]
   },
@@ -2783,7 +2830,7 @@
       "wifi",
       "bluetooth"
     ],
-    "bruit_db": null,
+    "bruit_db": 57,
     "largeur_coupe_cm": 18,
     "hauteur_coupe_mm": [
       30,
@@ -2791,7 +2838,7 @@
     ],
     "autonomie_min": null,
     "zones_max": null,
-    "ip": null,
+    "ip": "IPX6",
     "poids_kg": 11.4,
     "prix_eur": 799,
     "prix_lu_le": "2026-11-28",
@@ -2803,6 +2850,11 @@
         "url": "https://eu.worx.com/fr-fr/robot-tondeuse-landroid-vision-cloud-pour-pelouses-jusqua-500-m2-wr305e/",
         "lu_le": "2026-11-28",
         "note": "fiche produit officielle Worx FR, bloc « Spécifications techniques et manuel »"
+      },
+      {
+        "url": "https://media.adeo.com/media/5376748/media.pdf",
+        "lu_le": "2026-12-18",
+        "note": "manuel d'utilisation officiel Worx Landroid Vision Cloud (WR303E à WR344E, copie hébergée par Leroy Merlin), pages « Technical data » : indice d'étanchéité IPX6, module 4G pour WR330E et WR344E seulement ; « Declaration of conformity » : puissance acoustique garantie retenue (mesurée entre parenthèses) : WR303E-WR306E, WR308E, WR365E 57 dB(A) (55,0) ; WR310E, WR312E, WR318E, WR330E 59 dB(A) (56,0) ; WR340E 57 dB(A) (55,4) ; WR341E, WR342E, WR344E 58 dB(A) (55,7) ; autonomie non publiée"
       }
     ]
   },
@@ -2819,7 +2871,7 @@
       "wifi",
       "bluetooth"
     ],
-    "bruit_db": null,
+    "bruit_db": 57,
     "largeur_coupe_cm": 18,
     "hauteur_coupe_mm": [
       30,
@@ -2827,7 +2879,7 @@
     ],
     "autonomie_min": null,
     "zones_max": null,
-    "ip": null,
+    "ip": "IPX6",
     "poids_kg": 12.8,
     "prix_eur": 899,
     "prix_lu_le": "2026-11-28",
@@ -2839,6 +2891,11 @@
         "url": "https://eu.worx.com/fr-fr/robot-tondeuse-landroid-vision-cloud-pour-pelouses-jusqua-600-m2-wr306e/",
         "lu_le": "2026-11-28",
         "note": "fiche produit officielle Worx FR, bloc « Spécifications techniques et manuel »"
+      },
+      {
+        "url": "https://media.adeo.com/media/5376748/media.pdf",
+        "lu_le": "2026-12-18",
+        "note": "manuel d'utilisation officiel Worx Landroid Vision Cloud (WR303E à WR344E, copie hébergée par Leroy Merlin), pages « Technical data » : indice d'étanchéité IPX6, module 4G pour WR330E et WR344E seulement ; « Declaration of conformity » : puissance acoustique garantie retenue (mesurée entre parenthèses) : WR303E-WR306E, WR308E, WR365E 57 dB(A) (55,0) ; WR310E, WR312E, WR318E, WR330E 59 dB(A) (56,0) ; WR340E 57 dB(A) (55,4) ; WR341E, WR342E, WR344E 58 dB(A) (55,7) ; autonomie non publiée"
       }
     ]
   },
@@ -2855,7 +2912,7 @@
       "wifi",
       "bluetooth"
     ],
-    "bruit_db": null,
+    "bruit_db": 57,
     "largeur_coupe_cm": 18,
     "hauteur_coupe_mm": [
       30,
@@ -2863,7 +2920,7 @@
     ],
     "autonomie_min": null,
     "zones_max": null,
-    "ip": null,
+    "ip": "IPX6",
     "poids_kg": 12.8,
     "prix_eur": 999,
     "prix_lu_le": "2026-11-28",
@@ -2875,6 +2932,11 @@
         "url": "https://eu.worx.com/fr-fr/robot-tondeuse-landroid-vision-cloud-pour-pelouses-jusqua-650-m2-wr365e-1/",
         "lu_le": "2026-11-28",
         "note": "fiche produit officielle Worx FR, bloc « Spécifications techniques et manuel »"
+      },
+      {
+        "url": "https://media.adeo.com/media/5376748/media.pdf",
+        "lu_le": "2026-12-18",
+        "note": "manuel d'utilisation officiel Worx Landroid Vision Cloud (WR303E à WR344E, copie hébergée par Leroy Merlin), pages « Technical data » : indice d'étanchéité IPX6, module 4G pour WR330E et WR344E seulement ; « Declaration of conformity » : puissance acoustique garantie retenue (mesurée entre parenthèses) : WR303E-WR306E, WR308E, WR365E 57 dB(A) (55,0) ; WR310E, WR312E, WR318E, WR330E 59 dB(A) (56,0) ; WR340E 57 dB(A) (55,4) ; WR341E, WR342E, WR344E 58 dB(A) (55,7) ; autonomie non publiée"
       }
     ]
   },
@@ -2891,7 +2953,7 @@
       "wifi",
       "bluetooth"
     ],
-    "bruit_db": null,
+    "bruit_db": 57,
     "largeur_coupe_cm": 18,
     "hauteur_coupe_mm": [
       30,
@@ -2899,7 +2961,7 @@
     ],
     "autonomie_min": null,
     "zones_max": null,
-    "ip": null,
+    "ip": "IPX6",
     "poids_kg": 11.4,
     "prix_eur": 849,
     "prix_lu_le": "2026-11-28",
@@ -2911,6 +2973,11 @@
         "url": "https://eu.worx.com/fr-fr/robot-tondeuse-landroid-vision-cloud-pour-pelouses-jusqua-650-m2-wr365e/",
         "lu_le": "2026-11-28",
         "note": "fiche produit officielle Worx FR, bloc « Spécifications techniques et manuel »"
+      },
+      {
+        "url": "https://media.adeo.com/media/5376748/media.pdf",
+        "lu_le": "2026-12-18",
+        "note": "manuel d'utilisation officiel Worx Landroid Vision Cloud (WR303E à WR344E, copie hébergée par Leroy Merlin), pages « Technical data » : indice d'étanchéité IPX6, module 4G pour WR330E et WR344E seulement ; « Declaration of conformity » : puissance acoustique garantie retenue (mesurée entre parenthèses) : WR303E-WR306E, WR308E, WR365E 57 dB(A) (55,0) ; WR310E, WR312E, WR318E, WR330E 59 dB(A) (56,0) ; WR340E 57 dB(A) (55,4) ; WR341E, WR342E, WR344E 58 dB(A) (55,7) ; autonomie non publiée"
       }
     ]
   },
@@ -2927,7 +2994,7 @@
       "wifi",
       "bluetooth"
     ],
-    "bruit_db": null,
+    "bruit_db": 57,
     "largeur_coupe_cm": 18,
     "hauteur_coupe_mm": [
       30,
@@ -2935,7 +3002,7 @@
     ],
     "autonomie_min": null,
     "zones_max": null,
-    "ip": null,
+    "ip": "IPX6",
     "poids_kg": 12.8,
     "prix_eur": 999,
     "prix_lu_le": "2026-11-28",
@@ -2947,6 +3014,11 @@
         "url": "https://eu.worx.com/fr-fr/robot-tondeuse-landroid-vision-cloud-pour-pelouses-jusqua-800-m2-wr308e/",
         "lu_le": "2026-11-28",
         "note": "fiche produit officielle Worx FR, bloc « Spécifications techniques et manuel »"
+      },
+      {
+        "url": "https://media.adeo.com/media/5376748/media.pdf",
+        "lu_le": "2026-12-18",
+        "note": "manuel d'utilisation officiel Worx Landroid Vision Cloud (WR303E à WR344E, copie hébergée par Leroy Merlin), pages « Technical data » : indice d'étanchéité IPX6, module 4G pour WR330E et WR344E seulement ; « Declaration of conformity » : puissance acoustique garantie retenue (mesurée entre parenthèses) : WR303E-WR306E, WR308E, WR365E 57 dB(A) (55,0) ; WR310E, WR312E, WR318E, WR330E 59 dB(A) (56,0) ; WR340E 57 dB(A) (55,4) ; WR341E, WR342E, WR344E 58 dB(A) (55,7) ; autonomie non publiée"
       }
     ]
   },
@@ -3499,8 +3571,11 @@
     "guidage": "lidar",
     "sans_fil": true,
     "transmission": null,
-    "connectivite": null,
-    "bruit_db": null,
+    "connectivite": [
+      "wifi",
+      "bluetooth"
+    ],
+    "bruit_db": 64,
     "largeur_coupe_cm": 22,
     "hauteur_coupe_mm": [
       30,
@@ -3520,6 +3595,11 @@
         "url": "https://fr.dreametech.com/products/robot-tondeuse-dreame-a1-pro",
         "lu_le": "2026-11-28",
         "note": "fiche produit officielle Dreame FR, tableau « Caractéristiques techniques » ; détecteur LiDAR 3D OmniSense (360° × 59°), ni câble ni station RTK ; « Gestion de plusieurs zones : OUI » sans nombre ; temps de recharge 65 min (autonomie non publiée) ; bruit non publié ; transmission non précisée par le tableau"
+      },
+      {
+        "url": "https://lv.dreametech.com/en/products/roboticmower-a1-pro",
+        "lu_le": "2026-12-18",
+        "note": "fiche officielle Dreame (boutique Lettonie, en anglais), tableau comparatif A1 Pro / A2 : bruit ≤ 64 dB (valeur maximale, mode de mesure non précisé), Bluetooth / Wi-Fi ; la fiche française ne donne ni l'un ni l'autre"
       }
     ]
   },
