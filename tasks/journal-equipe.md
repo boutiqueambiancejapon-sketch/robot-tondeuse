@@ -2,6 +2,13 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 19/12/2026, samedi 21 h 45 (heure de Paris) — Lou, plume produits (suite décidée par l'assistant : prix datés de la page 4 roues motrices)
+
+- **Constat** : les prix de `/robot-tondeuse-4-roues-motrices-awd-top-5-2026` avaient déjà été datés à 19 h 31 (fusion dec004d4, relevés Amazon du 18/12 et Cdiscount du 19/12), sans ligne au journal. Le relevé Amazon du 19/12 (21 h 10) est arrivé ensuite : mêmes prix pour les 11 robots cités (LUBA mini 2 AWD 1500 1 599 €, Sunseeker S5 849 €, Worx 4WD 600 m² 1 096,55 €, LUBA 3 AWD 3000 2 899 €, Worx 4WD 2000 m² 2 299 €), Cdiscount inchangé.
+- **Fait** : 15 lignes passées au relevé Amazon du 19/12 ; tous les prix du texte, du tableau, de la FAQ et du résumé viennent d'un relevé de moins de 48 h et portent leur date. Title, H1 et intertitres non touchés (gel). `source-check` 0 erreur, types, lint 0 erreur, 891 tests, construction. Étiquette `sauvegarde-20261219-awd-releve-19`.
+- **Pour le Moteur (Nina)** : la « carte du marché » ajoutée par le gabarit aux classements (`components/blog/CarteArticle.tsx`, `lib/carte-marche-robots.ts`) affiche les prix des marques lus le 28/11 (Sunseeker S5 1 499 € alors qu'Amazon est à 849 €, Dreame A3 AWD 2000 1 999 € alors qu'il est hors stock partout). À faire lire au dernier relevé, ou à masquer au-delà de 48 h : code commun, je n'y touche pas.
+- **Suite (moi)** : Search Console du guide 4x4 vers le 21/12.
+
 ## 19/12/2026, samedi 19 h 15 (heure de Paris) — Nina, Moteur produits (contrôle des barres grises sur literie, TV FR et TV NL)
 
 - **Versions en ligne** : literie 7d6cd6d2, TV FR et TV NL a856a69f (`journalctl -u site-deploy@…`) ; les deux contiennent la fusion 86a0ead5. La règle `scrollbar-width:none` est dans 2 fichiers CSS servis par chacun des 3 sites.
