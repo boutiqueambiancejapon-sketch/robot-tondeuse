@@ -1,5 +1,5 @@
 {
- "releve": "2026-12-19T11:12Z",
+ "releve": "2026-12-19T15:12Z",
  "produits": {
   "hisense-a59s-32": {
    "coolblue": {
@@ -592,8 +592,8 @@
     "image": "https://image.vandenborre.be/WEB/images/products/jvc_lt-65fv850-qled_7691084_1.jpg",
     "ean": "4975769487040",
     "date": "2026-12-19",
-    "livraison": 0.0,
-    "stock": true
+    "livraison": 19.0,
+    "stock": false
    }
   },
   "lg-b6-48": {
@@ -2124,7 +2124,7 @@
     "stock": true
    },
    "coolblue": {
-    "prix": 309.0,
+    "prix": 316.0,
     "url": "https://www.awin1.com/pclick.php?p=45359631276&a=1112904&m=85165",
     "url_nl": "https://www.awin1.com/cread.php?awinmid=85165&awinaffid=1112904&ued=https%3A%2F%2Fwww.coolblue.be%2Fnl%2Fproduct%2F981639%2Fphilips-ambilight-40-pqs6901-2026.html",
     "nom": "Philips Ambilight 40\" PQS6901",
@@ -2634,7 +2634,7 @@
   },
   "samsung-f6000f-40": {
    "coolblue": {
-    "prix": 385.0,
+    "prix": 370.0,
     "url": "https://www.awin1.com/pclick.php?p=42363771997&a=1112904&m=85165",
     "url_nl": "https://www.awin1.com/cread.php?awinmid=85165&awinaffid=1112904&ued=https%3A%2F%2Fwww.coolblue.be%2Fnl%2Fproduct%2F958520%2Fsamsung-40-full-hd-f6000f-2025.html",
     "nom": "Samsung 40\" Full HD F6000F",
@@ -2803,7 +2803,7 @@
   },
   "samsung-m80h-85": {
    "coolblue": {
-    "prix": 1799.0,
+    "prix": 1839.0,
     "url": "https://www.awin1.com/pclick.php?p=45076686407&a=1112904&m=85165",
     "url_nl": "https://www.awin1.com/cread.php?awinmid=85165&awinaffid=1112904&ued=https%3A%2F%2Fwww.coolblue.be%2Fnl%2Fproduct%2F978766%2Fsamsung-mini-led-85-m80h-2026.html",
     "nom": "Samsung Mini-LED 85\" M80H",
