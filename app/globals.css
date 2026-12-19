@@ -175,3 +175,8 @@ body {
   .fiche-print .no-print { display: none !important; }
   .fiche-print .fiche-etape { break-inside: avoid; }
 }
+
+/* Barres de défilement grises bannies dans les blocs qui défilent (propriétaire, 19/12/2026).
+   La barre de la page elle-même (html/body) reste celle du navigateur. */
+body * { scrollbar-width: none; }
+body *::-webkit-scrollbar { display: none; }
