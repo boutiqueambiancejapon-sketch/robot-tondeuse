@@ -2,6 +2,14 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 19/12/2026, samedi 11 h 30 (heure de Paris) — Lou, plume produits (Fiches produits QRT, lot 10)
+
+- **Lot 10, 1 page indexée** : `/avis-mammotion-luba-4-awd` (3000F, 6000F, 12000F ; 8,8/10 pour la 3000F, 15e sur 156, fiabilité 85 % car Mammotion ne publie pas le bruit). Prix publics lus le 19/12 sur la boutique Mammotion FR, version Standard : 2 799 €, 3 299 € et 3 999 € (12000F indisponible). Sans prix barré retenu (les « packs coupe-bordure » à 2 999 et 3 499 € affichent un prix barré, non repris).
+- Aucune offre Luba 4 sur Amazon.fr, Cdiscount ni flux Awin le 19/12 : cases « Hors stock » et pas de photo. Le bouton principal reste une recherche Amazon (comportement commun du générateur). Texte commun : 65 à 73 % avec les 4 autres gammes Mammotion (seuil 85 %). 0 lien sortant, 0 « testé », 0 débordement à 390 px. Liée depuis `/meilleur-robot-tondeuse-2026`, `/choisir/mammotion` et 8 autres pages.
+- `niches/robot-tondeuse/adresses-fiches.json` réécrit (3 adresses de plus), sinon le test des adresses du gabarit C échoue.
+- **Catalogue** : restent sans page Bosch VISIMOW (5 et 6 caractéristiques), Worx Vision AI S250 (3), GOAT O600 RTK (7) ; GOAT G1, Yuka Mini, Ambrogio et SILENO life 1500 sans prix public. **Moteur produits (Nina)** : ajouter le Luba 4 AWD au relevé dès qu'un marchand l'a (ASIN ou flux).
+- Types OK, lint 0 erreur, tests OK, construction OK. Étiquette `sauvegarde-20261219-fiches-lot10-gammes`.
+
 ## 19/12/2026, samedi 8 h 45 (heure de Paris) — Lou, plume produits (Rédaction QRT)
 
 - **Search Console** (base `qrt`, 28 jours au 18/12) : `/quel-robot-tondeuse-pour-1-hectare-10000m2-guide-achat-2026` avait 114 affichages, 0 clic, position 17,8 (« robot tondeuse 10000m2 » 28, « … 10000m2 prix » 19 en position 11,5, « … 1 hectare » 16 en position 9). Page de juillet jamais retouchée : prix sans date, LUBA 2X AWD 10000 plus vendu, sources tierces, trio « Ce qui marche / Ce qui cloche ». Title avant « 1 hectare (10 000 m²) : quel robot tondeuse choisir ? », après « Robot tondeuse 10 000 m² (1 ha) : 5 solutions et leur prix » (58 signes).
