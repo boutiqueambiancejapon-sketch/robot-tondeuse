@@ -2,7 +2,7 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
-## 19/12/2026, samedi 9 h 20 (heure de Paris) — Lou, plume produits (Rédaction QRT)
+## 19/12/2026, samedi 8 h 45 (heure de Paris) — Lou, plume produits (Rédaction QRT)
 
 - **Search Console** (base `qrt`, 28 jours au 18/12) : `/quel-robot-tondeuse-pour-1-hectare-10000m2-guide-achat-2026` avait 114 affichages, 0 clic, position 17,8 (« robot tondeuse 10000m2 » 28, « … 10000m2 prix » 19 en position 11,5, « … 1 hectare » 16 en position 9). Page de juillet jamais retouchée : prix sans date, LUBA 2X AWD 10000 plus vendu, sources tierces, trio « Ce qui marche / Ce qui cloche ». Title avant « 1 hectare (10 000 m²) : quel robot tondeuse choisir ? », après « Robot tondeuse 10 000 m² (1 ha) : 5 solutions et leur prix » (58 signes).
 - **Guide réécrit** au catalogue (fiches du 28/11) et aux prix du 19/12 : Luba 4 AWD 12000F 3 999 € chez Mammotion (indisponible ce jour-là, pas de bouton, aucun partenaire), duo Luba 3 AWD 5000 (Cdiscount 2 699 € pièce), duo Navimow X350 (Navimow 1 899 € pièce), duo Dreame A3 AWD Pro 5000 (Cdiscount 2 999 €), Stiga A 100V (4 999 € conseillés, revendeurs). À écarter : 450X NERA à câble à 6 857,49 € chez Cdiscount. Aucun de ces robots n'a d'offre Amazon.
