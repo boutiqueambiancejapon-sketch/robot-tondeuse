@@ -2,6 +2,13 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 19/12/2026, samedi 19 h 15 (heure de Paris) — Nina, Moteur produits (contrôle des barres grises sur literie, TV FR et TV NL)
+
+- **Versions en ligne** : literie 7d6cd6d2, TV FR et TV NL a856a69f (`journalctl -u site-deploy@…`) ; les deux contiennent la fusion 86a0ead5. La règle `scrollbar-width:none` est dans 2 fichiers CSS servis par chacun des 3 sites.
+- **Mesure** (`~/drafts/scrollbar/mesure.mjs`, barres non cachées dans le navigateur de contrôle) : accueil + page liste (`/meilleur-matelas`, `/meilleure-tv`, `/beste-tv`) à 1 440 et 390 px : **0 barre grise sur 12 vues** ; barre de la page gardée (15 px). Les 6 pages répondent en 200.
+- La règle est donc en ligne sur les 5 sites. Aucun code changé, aucune construction ; seuls ce journal et le tableau changent.
+- **Suite** : rien à faire sur les barres ; lots 6-7 du gabarit C et date de la ligne « Amazon » des cartes, comme prévu.
+
 ## 19/12/2026, samedi 15 h (heure de Paris) — Nina, Moteur produits (mission du propriétaire : barres de défilement grises bannies)
 
 - **Fait** : `body * { scrollbar-width: none; }` et `body *::-webkit-scrollbar { display: none; }` à la fin de `app/globals.css`, feuille commune aux 5 sites. La barre de la page reste celle du navigateur. Fusion 86a0ead5, étiquette `sauvegarde-20261219-barres-defilement`. Types, lint 0 erreur, 891 tests, construction.
