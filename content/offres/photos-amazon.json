@@ -1,5 +1,5 @@
 {
-  "releve": "2026-12-18T20:10Z",
+  "releve": "2026-12-19T20:10Z",
   "produits": {
     "mammotion-luba-3-awd-5000": {
       "asin": "B0GR8MRCYC",
@@ -230,14 +230,14 @@
       "image": "https://m.media-amazon.com/images/I/31jsCimG6uL._SL500_.jpg",
       "largeur": 500,
       "hauteur": 500,
-      "prix": 748.07
+      "prix": 704.92
     },
     "worx-landroid-m500-plus-wr165e": {
       "asin": "B0913J9BTB",
       "image": "https://m.media-amazon.com/images/I/41vF3I50N7L._SL500_.jpg",
       "largeur": 500,
       "hauteur": 364,
-      "prix": 386.21
+      "prix": 391.95
     },
     "worx-landroid-vision-ai-l1300-wr213e": {
       "asin": "B0C4YRBKCY",
@@ -360,7 +360,7 @@
       "image": "https://m.media-amazon.com/images/I/314yDE9RcWL._SL500_.jpg",
       "largeur": 500,
       "hauteur": 378,
-      "prix": 722.24
+      "prix": 722.29
     },
     "gardena-smart-sileno-max-1000": {
       "asin": "B09M76JPSB",
@@ -380,7 +380,7 @@
       "image": "https://m.media-amazon.com/images/I/41t1mGYuDUL._SL500_.jpg",
       "largeur": 500,
       "hauteur": 386,
-      "prix": 598.66
+      "prix": 599.31
     },
     "gardena-smart-sileno-max-800": {
       "asin": "B0DN25LKDQ",
@@ -418,8 +418,7 @@
       "asin": "B0F6NVVW8D",
       "image": "https://m.media-amazon.com/images/I/413g6v3Mo8L._SL500_.jpg",
       "largeur": 500,
-      "hauteur": 451,
-      "prix": 742
+      "hauteur": 451
     },
     "dreame-a2-1200": {
       "asin": "B0GH7HVQV4",
@@ -514,7 +513,8 @@
       "asin": "B0BQ35NDW1",
       "image": "https://m.media-amazon.com/images/I/41J6jurJ-9L._SL500_.jpg",
       "largeur": 500,
-      "hauteur": 500
+      "hauteur": 500,
+      "prix": 1154.14
     },
     "ecovacs-goat-g1-800": {
       "asin": "B0CQRD78P7",
@@ -695,67 +695,67 @@
       "image": "https://m.media-amazon.com/images/I/41iMcE9BeNL._SL500_.jpg",
       "largeur": 500,
       "hauteur": 500,
-      "prix": 513.6
+      "prix": 513.35
     },
     "einhell-freelexo-cam-plus-600": {
       "asin": "B0DCBVRY89",
       "image": "https://m.media-amazon.com/images/I/41drYIxxVZL._SL500_.jpg",
       "largeur": 500,
       "hauteur": 500,
-      "prix": 482.5
+      "prix": 479.61
     }
   },
   "sansPrixAmazon": {
-    "B0GR8MRCYC": 28,
-    "B0GN5PVH94": 22,
-    "B0GJ4TWVVV": 28,
-    "B0DT487MM4": 28,
-    "B0DT46VJPG": 28,
-    "B0GVYFFTFS": 28,
-    "B0FJFW87T4": 28,
-    "B0DT48KY1S": 28,
-    "B0GRV87TPH": 20,
-    "B0GQGJCKSL": 28,
-    "B0GDYSQXNM": 28,
-    "B0GQGM9K4V": 21,
-    "B0GDYQYLD4": 28,
-    "B0GDYL779G": 28,
-    "B0GDYS8XHW": 22,
-    "B0GVYT6G45": 22,
-    "B0G8Y8CNH7": 28,
-    "B0G8XZMMR5": 28,
-    "B0CDC2KH5Q": 28,
-    "B0BWN38TQZ": 28,
-    "B0CF5Q64QS": 28,
-    "B0C4YRBKCY": 28,
-    "B0GR5J1ZQF": 28,
-    "B0DMF6FZ1M": 23,
-    "B0DN25MLX3": 8,
-    "B0DN25LKDQ": 14,
-    "B0G4DLKMXV": 28,
-    "B0G4DZ2G5F": 28,
-    "B0DWFW56NX": 14,
-    "B0GSWVGNLV": 28,
-    "B0GSX54L9X": 28,
-    "B0GJRDXKBH": 28,
-    "B0GJRPFR8Y": 4,
-    "B0G632KXYD": 8,
-    "B0GGYYQLXL": 13,
-    "B0DRFY1BDV": 13,
-    "B0DQBQ5S57": 28,
-    "B0DPW56QYY": 28,
-    "B0BQ35NDW1": 2,
-    "B0CQRD78P7": 28,
-    "B0CQRD7DV4": 12,
-    "B0CWF8JLPL": 28,
-    "B0GKH77RLD": 2,
-    "B0DXFNG387": 28,
-    "B0GNMHBGRX": 28,
-    "B0GNMLJD2F": 28,
-    "B0BQ723P6H": 28
+    "B0GR8MRCYC": 29,
+    "B0GN5PVH94": 23,
+    "B0GJ4TWVVV": 29,
+    "B0DT487MM4": 29,
+    "B0DT46VJPG": 29,
+    "B0GVYFFTFS": 29,
+    "B0FJFW87T4": 29,
+    "B0DT48KY1S": 29,
+    "B0GRV87TPH": 21,
+    "B0GQGJCKSL": 29,
+    "B0GDYSQXNM": 29,
+    "B0GQGM9K4V": 22,
+    "B0GDYQYLD4": 29,
+    "B0GDYL779G": 29,
+    "B0GDYS8XHW": 23,
+    "B0GVYT6G45": 23,
+    "B0G8Y8CNH7": 29,
+    "B0G8XZMMR5": 29,
+    "B0CDC2KH5Q": 29,
+    "B0BWN38TQZ": 29,
+    "B0CF5Q64QS": 29,
+    "B0C4YRBKCY": 29,
+    "B0GR5J1ZQF": 29,
+    "B0DMF6FZ1M": 24,
+    "B0DN25MLX3": 9,
+    "B0DN25LKDQ": 15,
+    "B0G4DLKMXV": 29,
+    "B0G4DZ2G5F": 29,
+    "B0F6NVVW8D": 1,
+    "B0DWFW56NX": 15,
+    "B0GSWVGNLV": 29,
+    "B0GSX54L9X": 29,
+    "B0GJRDXKBH": 29,
+    "B0GJRPFR8Y": 5,
+    "B0G632KXYD": 9,
+    "B0GGYYQLXL": 14,
+    "B0DRFY1BDV": 14,
+    "B0DQBQ5S57": 29,
+    "B0DPW56QYY": 29,
+    "B0CQRD78P7": 29,
+    "B0CQRD7DV4": 13,
+    "B0CWF8JLPL": 29,
+    "B0GKH77RLD": 3,
+    "B0DXFNG387": 29,
+    "B0GNMHBGRX": 29,
+    "B0GNMLJD2F": 29,
+    "B0BQ723P6H": 29
   },
   "veille": {
-    "releve": "2026-12-18T20:10Z",
+    "releve": "2026-12-19T20:10Z",
     "produits": {
       "eufy-e15": {
         "asin": "B0DRW11XCJ",
@@ -780,7 +780,7 @@
   "accessoires": {
     "version": 1,
     "trouve": "2026-12-13T20:10Z",
-    "releve": "2026-12-18T20:10Z",
+    "releve": "2026-12-19T20:10Z",
     "rubriques": {
       "abris": [
         {
@@ -1462,7 +1462,7 @@
       },
       "B0FXLPZ5KT": {
         "image": "https://m.media-amazon.com/images/I/31ZdBxouNeL._SL500_.jpg",
-        "prix": 134.04
+        "prix": 134.09
       },
       "B09ZPTZ7DG": {
         "image": "https://m.media-amazon.com/images/I/41cVMavAKCL._SL500_.jpg",
@@ -1482,7 +1482,7 @@
       },
       "B088C32FKW": {
         "image": "https://m.media-amazon.com/images/I/317AubpdEVL._SL500_.jpg",
-        "prix": 76.16
+        "prix": 79.04
       },
       "B09Y8YZ71B": {
         "image": "https://m.media-amazon.com/images/I/51UQ84eveqL._SL500_.jpg",
