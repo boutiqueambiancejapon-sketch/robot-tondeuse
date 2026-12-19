@@ -2,6 +2,13 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 19/12/2026, samedi 15 h (heure de Paris) — Nina, Moteur produits (mission du propriétaire : barres de défilement grises bannies)
+
+- **Fait** : `body * { scrollbar-width: none; }` et `body *::-webkit-scrollbar { display: none; }` à la fin de `app/globals.css`, feuille commune aux 5 sites. La barre de la page reste celle du navigateur. Fusion 86a0ead5, étiquette `sauvegarde-20261219-barres-defilement`. Types, lint 0 erreur, 891 tests, construction.
+- **Avant** (en ligne, barres visibles forcées dans le navigateur de contrôle) : 6 barres grises de 15 px. QRT : filtres déroulants de `/robots-tondeuses` (1 440 et 390 px), menu (390 px), tableau large, sommaire défilant et boutons du bloc citable du guide 1 hectare (390 px). VP : panneau de filtres de `/meilleur-videoprojecteur` (1 440 px).
+- **Après** (QRT et VP mis en ligne à la main, l'un après l'autre) : 0 barre grise sur 10 vues ; barre de la page toujours là. Captures identiques au pixel près sur le guide et la collection ; seul écart voulu : le guide en 390 px perd 45 px de haut (3 barres de 15 px). Écarts sur l'accueil QRT dus à l'animation du robot. Captures : `~/drafts/scrollbar/`.
+- **Pour le déploiement automatique** : literie, TV FR et TV NL prennent la règle à leur prochaine construction (dans l'heure) ; rien d'autre à faire.
+
 ## 19/12/2026, samedi 13 h 55 (heure de Paris) — Inès, Architecte produits (reprise de la mission audit Google, QRT seul)
 
 - **Livrable** : `tasks/audit-gsc-qrt-20261219.md` : changements du 19/12, chiffres Search Console de départ (5 requêtes sur 2 périodes, 6 pages sur 28 jours), requête de revue, lecture attendue. Revue le **02/01/2027**.
