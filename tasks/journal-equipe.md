@@ -2,6 +2,14 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 19/12/2026, samedi 9 h 15 (heure de Paris) — Nina, Moteur produits (proposition validée par le Secrétaire : titres courts de literie, VP et TV)
+
+- **Constat** : rien à sortir. La règle du H1 court (`lib/gc/h1.ts`, 55 signes, champs `h1` raccourcis) est partie avec la fusion du gabarit C de QRT (368bc827) le 18/12. Les constructions en ligne la contiennent : VP et TV NL en 1579f4ed, literie et TV FR en 7ffd8fc2 (`journalctl -u site-deploy@…`).
+- **Vérifié en ligne** (tous les H1 du plan du site) : literie 199 pages, 5 H1 au-delà de 55 ; VP 98 pages, 5 ; TV FR 109 pages, 36 ; TV NL 109 pages, 4. Exemples courts : « Garantie d’un matelas : que couvre-t-elle ? », « LG C6 ou Sony Bravia 8 II en 65 pouces ? ». Titres Google inchangés (contrôlés sur 2 pages).
+- **Reste hors règle** : les H1 longs restants sont des fiches produits calculées, hors du champ du H1 court (TV FR « Sony Bravia 3 II 55 pouces : prix, points forts et défauts », 56 à 63 signes ; VP `/videoprojecteur-2-3-metres` ; literie fiches Mon Lit Cabane au nom long). Non traité : hors de cette mission.
+- Aucune construction, aucun envoi de code, pas d'étiquette (rien à sauvegarder). Seuls ce journal et le tableau changent.
+- **Suite (moi)** : si le propriétaire le veut, H1 court des fiches TV (« Sony Bravia 3 II 55 pouces : prix et défauts ») ; sinon lots 6-7 du gabarit C comme prévu.
+
 ## 19/12/2026, samedi 7 h 30 (heure de Paris) — Nina, Moteur produits (proposition validée par le Secrétaire : sortir seul le correctif JavaScript vers les 4 sites)
 
 - **Constat** : rien à sortir. Le correctif (commit f2f00623, alias `@/niches` → `niches/actif.ts`) est parti avec la mise en ligne du gabarit C le 18/12 au soir. Les 5 constructions en ligne (QRT, VP, TV NL en 1579f4ed ; literie, TV FR en 7ffd8fc2, d'après `journalctl -u site-deploy@…`) le contiennent.
