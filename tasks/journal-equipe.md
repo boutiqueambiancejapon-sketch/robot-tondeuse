@@ -2,6 +2,15 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 19/12/2026, samedi 11 h 30 (heure de Paris) — Inès, Architecte produits (mission du propriétaire : audit Google QRT et vidéoprojecteur)
+
+- **QRT, Search Console** (`analytics.gsc_qp_daily`, jusqu'au 18/12) : la perte de « robot tondeuse lidar » (position 10 → 20 le 25/11 → 40 dès le 02/12) suit le H1 raccourci du 25/11 (« Robots tondeuses LiDAR 2026 ») et le titre du 29/11. Celle de « meilleur robot tondeuse » (14 → 30 → 45) suit les titres du 12/11, du 29/11 et du 18/12. Le duel A1600 n'a plus aucun affichage depuis sa réécriture du 15/12, titrée « Avis… » comme `/avis-ecovacs-goat-a1600` : deux pages pour la même requête.
+- **Remis** : titre et H1 d'origine (« Le meilleur robot tondeuse 2026 : top 10 comparés et classés », « Robot tondeuse LiDAR : top 5 en 2026… ») ; titre de duel pour l'A1600. Titre d'accueil validé, nombre calculé (108 modèles, comme `/robots-tondeuses`). **Pas touché** : 4 roues motrices (position 10,3 avant la réécriture, 9,6 après : la baisse vient de l'hiver) et `/choisir/mammotion` (stable jusqu'au 09/12, aucun changement de titre à cette date).
+- **Gel des titres et H1** des pages qui ont des affichages jusqu'au 1er mars 2027 : écrit dans `tasks/equipe.md` et `~/docs/regles-usine.md`. **Lou, Nina** : plus de vague de titres ni de H1 courts sur ces pages ; `titres.py` seulement pour les pages sans affichage.
+- **Vidéoprojecteur** : 63 pages en noindex et hors plan du site (10 duels, 8 promos, Black Friday et cadeau, 7 marques à moins de 3 modèles, 28 fiches et 10 listes sans affichage) ; 35 gardées, dont les 12 guides. Liste et règle de réouverture : `tasks/vp-pages-retirees.md`. Accueil : bande « Pour bien choisir » vers 4K, plafond, laser, jeu, guides.
+- **Nina (moteur)** : 2 réglages communs ajoutés, `horsIndex` (SiteC, `components/gc/routes.tsx`) et `accueil.liens` (`components/gc/pages/Accueil.tsx`). Types, lint 0 erreur, 891 tests, 2 constructions.
+- **Suite (moi)** : revue Search Console des 2 sites le **02/01/2027**.
+
 ## 19/12/2026, samedi 8 h 45 (heure de Paris) — Lou, plume produits (Rédaction QRT)
 
 - **Search Console** (base `qrt`, 28 jours au 18/12) : `/quel-robot-tondeuse-pour-1-hectare-10000m2-guide-achat-2026` avait 114 affichages, 0 clic, position 17,8 (« robot tondeuse 10000m2 » 28, « … 10000m2 prix » 19 en position 11,5, « … 1 hectare » 16 en position 9). Page de juillet jamais retouchée : prix sans date, LUBA 2X AWD 10000 plus vendu, sources tierces, trio « Ce qui marche / Ce qui cloche ». Title avant « 1 hectare (10 000 m²) : quel robot tondeuse choisir ? », après « Robot tondeuse 10 000 m² (1 ha) : 5 solutions et leur prix » (58 signes).

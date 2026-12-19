@@ -48,6 +48,20 @@ export function AccueilC({ c, f, suite }: { c: SiteC; f: FichesSite; suite?: Rea
           <Grille cartes={top.map((x) => carteProduit(f, x))} quatre comparer={donneesComparateur(f, top)} />
         </div>
       </section>
+      {c.accueil.liens ? (
+        <section className="bande">
+          <div className="wrap">
+            <h2>{c.accueil.liens.titre}</h2>
+            <ul className="puces grille">
+              {c.accueil.liens.items.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href}>{l.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ) : null}
       {P.accueilSuite ? P.accueilSuite(c, f) : null}
       {suite}
       {trouvez}

@@ -6,6 +6,7 @@ import { LawnHero } from '@/components/v2/LawnHero'
 import { HomePicks } from '@/components/v2/home/HomePicks'
 import { HomeDoors } from '@/components/v2/home/HomeDoors'
 import { countRobots } from '@/components/v2/listes/comparatifs-data'
+import { cartesRobots } from '@/lib/server/collection-robots'
 import { HomeMethod, HomeSeason, HomeGuides } from '@/components/v2/home/HomeMore'
 
 // La saison suit le calendrier ; sur les sites à prix lus au rendu (tv-be), les prix suivent le relevé : régénérée au plus une fois par heure.
@@ -18,9 +19,14 @@ const SURFACES = [
   { label: 'Plus de 2 000 m²', hint: 'terrain, verger' },
 ]
 
+/** Title de l'accueil QRT validé par le propriétaire (19/12/2026), nombre de modèles calculé comme sur /robots-tondeuses. */
+const titreAccueilQrt = (n: number) => `Quel Robot Tondeuse Choisir ? Comparatif, Avis & Prix de ${n} Modèles`
+
 export function generateMetadata() {
   // Gabarit A (sites produits à mascotte) : titre et description du site ; QRT garde ceux du layout.
-  return metaAccueilC() ?? metaAccueilA() ?? {}
+  const c = metaAccueilC()
+  if (c && QRT_C) return { ...c, title: { absolute: titreAccueilQrt(cartesRobots().length) } }
+  return c ?? metaAccueilA() ?? {}
 }
 
 export default function HomePage() {

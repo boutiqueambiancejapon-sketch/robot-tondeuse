@@ -225,7 +225,13 @@ function pilierC(c: SiteC, chemin: string, slug = c.guide.slug): Page {
   }
 }
 
-export function racineC(slug: string): Page | null {
+/** Page de la liste `horsIndex` du site (19/12/2026) : servie, mais noindex. */
+const horsIndexC = (chemin: string, p: Page | null): Page | null =>
+  p && gabaritC?.c.horsIndex?.includes(chemin) ? { ...p, meta: { ...p.meta, robots: { index: false, follow: true } } } : p
+
+export const racineC = (slug: string): Page | null => horsIndexC(`/${slug}`, racineBrutC(slug))
+
+function racineBrutC(slug: string): Page | null {
   if (!gabaritC) return null
   const { c, f } = gabaritC
   const chemin = `/${slug}`
@@ -297,7 +303,9 @@ export const pairesProduitC = () =>
       ]
     : []
 
-export function produitPageC(categorie: string, id: string): Page | null {
+export const produitPageC = (categorie: string, id: string): Page | null => horsIndexC(`/${categorie}/${id}`, produitPageBrutC(categorie, id))
+
+function produitPageBrutC(categorie: string, id: string): Page | null {
   if (!gabaritC) return null
   if (categorie === GUIDES) return themePageC(id) ?? guidePageC(id)
   if (categorie === COMPARATIF) return duelPageC(id)
@@ -378,7 +386,7 @@ export const imagesSitemapC = (): Map<string, string[]> => new Map(cartesReponse
 export const urlsSitemapC = () => {
   if (!gabaritC) return []
   const { c, f } = gabaritC
-  const minces = new Set(mincesC())
+  const minces = new Set([...mincesC(), ...(c.horsIndex ?? [])])
   const exclus = new Set([...marquesMincesC(c, f), ...budgetsMincesC(c, f), ...usagesMincesC(c, f)])
   const px = prixServi()
   const guidesOk = nbGuidesC() >= MIN_GUIDES_INDEX
