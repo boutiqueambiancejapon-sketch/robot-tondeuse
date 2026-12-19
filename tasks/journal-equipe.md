@@ -2,6 +2,14 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 19/12/2026, samedi 13 h 40 (heure de Paris) — Lou, plume produits (mission : prix et titre du guide suivant)
+
+- **Choix** (Search Console, 28 jours au 18/12, 0 clic, position 8 à 20) : `/quel-robot-tondeuse-pour-1200m2-guide-achat-2026`, 261 affichages, position 11,9 (« robot tondeuse 1200m2 » 121 en position 9,1). La page 4 roues motrices (447, position 9,1) est un classement rangé en « astuces », pas un guide d'achat.
+- **Prix** : relevé Amazon du 18/12 (20 h 10 UTC, dernier relevé) et Cdiscount du 19/12. Changés : Dreame A2 1200 759 → 749 € (759 € chez Cdiscount), Luba Mini 2 AWD 1500 à 1 499 € chez Cdiscount (1 599 € sur Amazon), SILENO free 1200 809,54 €, Worx L2000 748,07 €. Aucun robot retiré : les 5 conseillés ont un prix Amazon, et le Husqvarna 312V reste vendu par la marque à 1 749 € (fiche officielle lue le 19/12).
+- **Titre non changé** : la mission demandait un titre de 60 signes, mais le gel du 19/12 (`tasks/equipe.md`) interdit de toucher le title des pages qui ont des affichages, sauf demande écrite du propriétaire. Ancien titre = titre en ligne : « Robot tondeuse 1 200 m² sans fil : lequel pour votre terrain ? » (62 signes). Titre proposé au propriétaire, non appliqué : « Robot tondeuse 1200 m² sans fil : 5 modèles et leurs prix » (57 signes).
+- Contrôle des textes 0 erreur, types, lint 0 erreur, 891 tests, construction ; en ligne à 13 h 36 (66c59bea), page en 200. Étiquette `sauvegarde-20261219-prix-guide-1200m2`.
+- **Suite (moi)** : appliquer le titre proposé seulement si le propriétaire l'écrit ; Search Console du guide vers le 29/12.
+
 ## 19/12/2026, samedi 11 h 30 (heure de Paris) — Lou, plume produits (Fiches produits QRT, lot 10)
 
 - **Lot 10, 1 page indexée** : `/avis-mammotion-luba-4-awd` (3000F, 6000F, 12000F ; 8,8/10 pour la 3000F, 15e sur 156, fiabilité 85 % car Mammotion ne publie pas le bruit). Prix publics lus le 19/12 sur la boutique Mammotion FR, version Standard : 2 799 €, 3 299 € et 3 999 € (12000F indisponible). Sans prix barré retenu (les « packs coupe-bordure » à 2 999 et 3 499 € affichent un prix barré, non repris).
