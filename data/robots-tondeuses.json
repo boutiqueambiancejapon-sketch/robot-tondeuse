@@ -23,9 +23,9 @@
     "zones_max": 30,
     "ip": "IPX6",
     "poids_kg": 24.5,
-    "prix_eur": null,
-    "prix_lu_le": null,
-    "prix_source": null,
+    "prix_eur": 2799,
+    "prix_lu_le": "2026-12-19",
+    "prix_source": "prix normal affiché par la boutique Mammotion FR (version Standard, hors pack coupe-bordure)",
     "asin": null,
     "awin": null,
     "sources": [
@@ -33,6 +33,11 @@
         "url": "https://cdn.shopify.com/s/files/1/0745/1436/6753/files/compare-models-data_V5.json",
         "lu_le": "2026-11-28",
         "note": "tableau technique officiel Mammotion (site FR, généré le 19/11/2026), utilisé par https://fr.mammotion.com/pages/robots-tondeuses-comparez"
+      },
+      {
+        "url": "https://fr.mammotion.com/products/robot-tondeuse-luba-4-awd",
+        "lu_le": "2026-12-19",
+        "note": "boutique officielle Mammotion FR : 2 799 € (3000F), 3 299 € (6000F), 3 999 € (12000F, indisponible le 19/12), version Standard"
       }
     ]
   },
@@ -60,9 +65,9 @@
     "zones_max": 50,
     "ip": "IPX6",
     "poids_kg": 24.5,
-    "prix_eur": null,
-    "prix_lu_le": null,
-    "prix_source": null,
+    "prix_eur": 3299,
+    "prix_lu_le": "2026-12-19",
+    "prix_source": "prix normal affiché par la boutique Mammotion FR (version Standard, hors pack coupe-bordure)",
     "asin": null,
     "awin": null,
     "sources": [
@@ -70,6 +75,11 @@
         "url": "https://cdn.shopify.com/s/files/1/0745/1436/6753/files/compare-models-data_V5.json",
         "lu_le": "2026-11-28",
         "note": "tableau technique officiel Mammotion (site FR, généré le 19/11/2026), utilisé par https://fr.mammotion.com/pages/robots-tondeuses-comparez"
+      },
+      {
+        "url": "https://fr.mammotion.com/products/robot-tondeuse-luba-4-awd",
+        "lu_le": "2026-12-19",
+        "note": "boutique officielle Mammotion FR : 2 799 € (3000F), 3 299 € (6000F), 3 999 € (12000F, indisponible le 19/12), version Standard"
       }
     ]
   },
@@ -97,9 +107,9 @@
     "zones_max": 100,
     "ip": "IPX6",
     "poids_kg": 26.6,
-    "prix_eur": null,
-    "prix_lu_le": null,
-    "prix_source": null,
+    "prix_eur": 3999,
+    "prix_lu_le": "2026-12-19",
+    "prix_source": "prix normal affiché par la boutique Mammotion FR (version Standard, hors pack coupe-bordure)",
     "asin": null,
     "awin": null,
     "sources": [
@@ -107,6 +117,11 @@
         "url": "https://cdn.shopify.com/s/files/1/0745/1436/6753/files/compare-models-data_V5.json",
         "lu_le": "2026-11-28",
         "note": "tableau technique officiel Mammotion (site FR, généré le 19/11/2026), utilisé par https://fr.mammotion.com/pages/robots-tondeuses-comparez"
+      },
+      {
+        "url": "https://fr.mammotion.com/products/robot-tondeuse-luba-4-awd",
+        "lu_le": "2026-12-19",
+        "note": "boutique officielle Mammotion FR : 2 799 € (3000F), 3 299 € (6000F), 3 999 € (12000F, indisponible le 19/12), version Standard"
       }
     ]
   },
