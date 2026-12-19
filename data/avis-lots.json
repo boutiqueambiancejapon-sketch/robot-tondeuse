@@ -434,6 +434,22 @@
           ]
         }
       ]
+    },
+    {
+      "n": 10,
+      "publie_le": "2026-12-19",
+      "ids": [],
+      "gammes": [
+        {
+          "id": "mammotion-luba-4-awd",
+          "nom": "Mammotion LUBA 4 AWD",
+          "ids": [
+            "mammotion-luba-4-awd-3000f",
+            "mammotion-luba-4-awd-6000f",
+            "mammotion-luba-4-awd-12000f"
+          ]
+        }
+      ]
     }
   ]
 }

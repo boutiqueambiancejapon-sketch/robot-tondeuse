@@ -2,6 +2,13 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 19/12/2026, samedi 11 h 30 (heure de Paris) — Lou, plume produits (Fiches produits QRT, lot 10)
+
+- **Lot 10, 1 page indexée** : `/avis-mammotion-luba-4-awd` (3000F, 6000F, 12000F ; 8,8/10 pour la 3000F, 15e sur 156, fiabilité 85 % car Mammotion ne publie pas le bruit). Prix publics lus le 19/12 sur la boutique Mammotion FR, version Standard : 2 799 €, 3 299 € et 3 999 € (12000F indisponible). Sans prix barré retenu (les « packs coupe-bordure » à 2 999 et 3 499 € affichent un prix barré, non repris).
+- Aucune offre Luba 4 sur Amazon.fr, Cdiscount ni flux Awin le 19/12 : cases « Hors stock » et pas de photo. Le bouton principal reste une recherche Amazon (comportement commun du générateur). Texte commun : 65 à 73 % avec les 4 autres gammes Mammotion (seuil 85 %). 0 lien sortant, 0 « testé », 0 débordement à 390 px. Liée depuis `/meilleur-robot-tondeuse-2026`, `/choisir/mammotion` et 8 autres pages.
+- `niches/robot-tondeuse/adresses-fiches.json` réécrit (3 adresses de plus), sinon le test des adresses du gabarit C échoue.
+- **Catalogue** : restent sans page Bosch VISIMOW (5 et 6 caractéristiques), Worx Vision AI S250 (3), GOAT O600 RTK (7) ; GOAT G1, Yuka Mini, Ambrogio et SILENO life 1500 sans prix public. **Moteur produits (Nina)** : ajouter le Luba 4 AWD au relevé dès qu'un marchand l'a (ASIN ou flux).
+- Types OK, lint 0 erreur, tests OK, construction OK. Étiquette `sauvegarde-20261219-fiches-lot10-gammes`.
 ## 19/12/2026, samedi 11 h 30 (heure de Paris) — Inès, Architecte produits (mission du propriétaire : audit Google QRT et vidéoprojecteur)
 
 - **QRT, Search Console** (`analytics.gsc_qp_daily`, jusqu'au 18/12) : la perte de « robot tondeuse lidar » (position 10 → 20 le 25/11 → 40 dès le 02/12) suit le H1 raccourci du 25/11 (« Robots tondeuses LiDAR 2026 ») et le titre du 29/11. Celle de « meilleur robot tondeuse » (14 → 30 → 45) suit les titres du 12/11, du 29/11 et du 18/12. Le duel A1600 n'a plus aucun affichage depuis sa réécriture du 15/12, titrée « Avis… » comme `/avis-ecovacs-goat-a1600` : deux pages pour la même requête.
