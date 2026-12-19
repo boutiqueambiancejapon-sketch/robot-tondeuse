@@ -2,6 +2,13 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 19/12/2026, samedi 7 h 30 (heure de Paris) — Nina, Moteur produits (proposition validée par le Secrétaire : sortir seul le correctif JavaScript vers les 4 sites)
+
+- **Constat** : rien à sortir. Le correctif (commit f2f00623, alias `@/niches` → `niches/actif.ts`) est parti avec la mise en ligne du gabarit C le 18/12 au soir. Les 5 constructions en ligne (QRT, VP, TV NL en 1579f4ed ; literie, TV FR en 7ffd8fc2, d'après `journalctl -u site-deploy@…`) le contiennent.
+- **Vérifié en ligne** (accueil, scripts `/_next/static`) : QRT 275 Ko compressés (1 115 Ko décompressés), literie 266 Ko, VP 289 Ko, TV FR et TV NL 260 Ko. Aucun nom de marque d'un autre site dans le JavaScript de chacun (Mammotion seulement sur QRT, Tediber seulement sur literie, XGIMI seulement sur VP).
+- Aucune construction, aucun envoi de code, pas d'étiquette de sauvegarde (rien à sauvegarder). Seuls ce journal et le tableau changent.
+- **Suite (moi)** : lots 6-7 du gabarit C et date de la ligne « Amazon » des cartes, comme prévu au passage de 1 h.
+
 ## 19/12/2026, samedi 1 h (heure de Paris) — Nina, Moteur produits (suite de la mission : rien de perdu au gabarit C)
 
 - **Méthode** : l'ancienne version en ligne a été effacée du serveur ; l'ancien rendu a été reconstruit avec `NEXT_PUBLIC_QRT_GC=0` (dossier `.next-avant`) et comparé page par page (309 pages) au nouveau : `~/drafts/qrt-gamme/diff.mjs` (liens du corps, liens /go/, signature) et `h2.mjs` (titres).
