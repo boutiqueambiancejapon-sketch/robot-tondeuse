@@ -110,6 +110,11 @@ export type PageReculC = {
 export type PageTexteC = { slug: string; titre: string; description: string; intro: string; sections: SectionC[]; meta?: FormesMeta }
 
 export type SiteC = {
+  /**
+   * Pages retirées de l'index (adresse avec /) : servies au visiteur, mais noindex et hors plan du site, pour concentrer un
+   * site jeune sur ses pages fortes (accord du propriétaire, 19/12/2026). On les rouvre une fois enrichies.
+   */
+  horsIndex?: string[]
   /** Pages (adresse avec /) dont le comparatif passe dans le bloc « source citable » : pilote du 16/12/2026. */
   citables?: string[]
   /** Titres 60-70 et descriptions 150-160 calculés par lib/gc/metas-auto.ts (P655, 14/12/2026). */
@@ -119,7 +124,7 @@ export type SiteC = {
   logo: [string, string] | [string, string, string]
   nav: LienMenu[]
   pied: { liens: LienMenu[]; texte: string }
-  accueil: { title: string; description: string; titre: string; texte: string; classementTitre: string; /** Title écrit à la main, sans chiffre calculé (quand le catalogue mêle plusieurs publics). */ titreFixe?: string; meta?: FormesMeta }
+  accueil: { title: string; description: string; titre: string; texte: string; classementTitre: string; /** Title écrit à la main, sans chiffre calculé (quand le catalogue mêle plusieurs publics). */ titreFixe?: string; meta?: FormesMeta; /** Liens de l'accueil vers les pages fortes (19/12/2026) : titre de la bande et liens. */ liens?: { titre: string; items: { href: string; label: string }[] } }
   /** title : balise de titre si elle doit différer du H1 (mot-clé devant, H1 en question). */
   classement: { slug: string; titre: string; title?: string; description: string; intro: string; sections?: SectionC[]; faq?: FaqC[]; /** Produits du classement (ex. matelas seulement) ; sans règle, tout le catalogue. */ regles?: RegleC[]; meta?: FormesMeta }
   /** Nom du produit vendu, au singulier et au pluriel (FAQ des hubs). */
