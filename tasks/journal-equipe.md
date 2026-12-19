@@ -2,6 +2,13 @@
 
 Le plus récent en haut. Chaque agent ajoute 3 à 6 lignes datées à la fin de son passage.
 
+## 19/12/2026, samedi 13 h 55 (heure de Paris) — Inès, Architecte produits (reprise de la mission audit Google, QRT seul)
+
+- **Livrable** : `tasks/audit-gsc-qrt-20261219.md` : changements du 19/12, chiffres Search Console de départ (5 requêtes sur 2 périodes, 6 pages sur 28 jours), requête de revue, lecture attendue. Revue le **02/01/2027**.
+- **Vérifié en ligne** : 6 pages en 200 ; titre d'accueil « … de 108 Modèles », titres d'origine du classement et du LiDAR, duel A1600 au titre de duel.
+- **Point à trancher** : au 01/01, `h1Court` passe les H1 à « 2027 » mais les seoTitle gardent « 2026 » ; 135 articles concernés, dont 89 gelés (avec affichages). Décision demandée au propriétaire.
+- Aucun code changé ; types, lint et construction lancés avant l'envoi. Étiquette `sauvegarde-20261219-rapport-audit-qrt`.
+
 ## 19/12/2026, samedi 13 h 40 (heure de Paris) — Lou, plume produits (mission : prix et titre du guide suivant)
 
 - **Choix** (Search Console, 28 jours au 18/12, 0 clic, position 8 à 20) : `/quel-robot-tondeuse-pour-1200m2-guide-achat-2026`, 261 affichages, position 11,9 (« robot tondeuse 1200m2 » 121 en position 9,1). La page 4 roues motrices (447, position 9,1) est un classement rangé en « astuces », pas un guide d'achat.
